@@ -1,0 +1,236 @@
+--- a/generate-spec.php
++++ b/generate-spec.php
+@@ -149,6 +149,19 @@
+ if ($appIsCore) {
+ 	$namespaceRoots['OC'] = $sourceDir . '/../lib/private';
+ }
++$scopedPsr4 = $dir . '/vendor-wrapped/composer/autoload_psr4.php';
++if (!$appIsCore && is_file($scopedPsr4)) {
++	foreach (require $scopedPsr4 as $prefix => $paths) {
++		if ($prefix === '') {
++			continue;
++		}
++		$prefix = trim($prefix, '\\');
++		$namespaceRoots[$prefix] ??= $paths;
++		if (!str_starts_with($prefix, $appNamespace . '\\Wrapped\\')) {
++			$namespaceRoots[$appNamespace . '\\Wrapped\\' . $prefix] ??= $paths;
++		}
++	}
++}
+ $classResolver = new ClassResolver($astParser, $nodeTraverser, $nodeFinder, $namespaceRoots);
+ $enumResolver = new EnumResolver($classResolver, $phpDocParser, $lexer);
+ 
+@@ -294,6 +307,7 @@
+ 		Logger::error($controllerName, "Controller '$controllerName' not found");
+ 		continue;
+ 	}
++	$routeExpressions = new RouteExpressionResolver($classResolver, $controllerClass);
+ 
+ 	/** @var ClassMethod $classMethod */
+ 	foreach ($nodeFinder->findInstanceOf($controllerClass->stmts, ClassMethod::class) as $classMethod) {
+@@ -337,7 +351,7 @@
+ 						continue;
+ 					}
+ 
+-					$args[$argName] = Helpers::exprToValue($name, $arg->value);
++					$args[$argName] = $routeExpressions->evaluate($name, $arg->value);
+ 				}
+ 
+ 				$parsedRoutes[$key] ??= [];
+--- a/src/ClassResolver.php
++++ b/src/ClassResolver.php
+@@ -20,10 +20,10 @@
+ 	/** @var array<string, ClassLike|false> */
+ 	private array $cache = [];
+ 
+-	/** @var array<string, string> Namespace prefix => source directory */
++	/** @var array<string, list<string>> Namespace prefix => source directories */
+ 	private readonly array $namespaceRoots;
+ 
+-	/** @param array<string, string> $namespaceRoots Namespace prefix => source directory */
++	/** @param array<string, string|list<string>> $namespaceRoots Namespace prefix => source directories */
+ 	public function __construct(
+ 		private readonly Parser $astParser,
+ 		private readonly NodeTraverser $nodeTraverser,
+@@ -32,7 +32,7 @@
+ 	) {
+ 		$this->namespaceRoots = array_combine(
+ 			array_map(static fn (string $prefix): string => trim($prefix, '\\'), array_keys($namespaceRoots)),
+-			array_values($namespaceRoots),
++			array_map(static fn (string|array $paths): array => (array)$paths, array_values($namespaceRoots)),
+ 		);
+ 	}
+ 
+@@ -48,21 +48,20 @@
+ 	}
+ 
+ 	private function load(string $fqcn): ?ClassLike {
+-		$path = $this->findFile($fqcn);
+-		if ($path === null || !is_file($path)) {
+-			return null;
+-		}
+-
+-		$contents = file_get_contents($path);
+-		if ($contents === false) {
+-			return null;
+-		}
+-
+-		/** @var ClassLike $node */
+-		foreach ($this->nodeFinder->findInstanceOf($this->nodeTraverser->traverse($this->astParser->parse($contents)), ClassLike::class) as $node) {
+-			if ($node->namespacedName?->toString() === $fqcn) {
+-				$node->setAttribute('sourceFile', $path);
+-				return $node;
++		foreach ($this->findFiles($fqcn) as $path) {
++			if (!is_file($path)) {
++				continue;
++			}
++			$contents = file_get_contents($path);
++			if ($contents === false) {
++				continue;
++			}
++			/** @var ClassLike $node */
++			foreach ($this->nodeFinder->findInstanceOf($this->nodeTraverser->traverse($this->astParser->parse($contents)), ClassLike::class) as $node) {
++				if ($node->namespacedName?->toString() === $fqcn) {
++					$node->setAttribute('sourceFile', $path);
++					return $node;
++				}
+ 			}
+ 		}
+ 
+@@ -70,7 +69,7 @@
+ 	}
+ 
+ 	/** Maps the class name to a file path via its longest matching namespace prefix. */
+-	private function findFile(string $fqcn): ?string {
++	private function findFiles(string $fqcn): array {
+ 		$bestPrefix = null;
+ 		foreach (array_keys($this->namespaceRoots) as $prefix) {
+ 			if (!str_starts_with($fqcn . '\\', $prefix . '\\')) {
+@@ -82,10 +81,13 @@
+ 		}
+ 
+ 		if ($bestPrefix === null) {
+-			return null;
++			return [];
+ 		}
+ 
+ 		$relativeName = substr($fqcn, strlen($bestPrefix) + 1);
+-		return $this->namespaceRoots[$bestPrefix] . '/' . str_replace('\\', '/', $relativeName) . '.php';
++		return array_map(
++			static fn (string $root): string => $root . '/' . str_replace('\\', '/', $relativeName) . '.php',
++			$this->namespaceRoots[$bestPrefix],
++		);
+ 	}
+ }
+--- /dev/null
++++ b/src/RouteExpressionResolver.php
+@@ -0,0 +1,109 @@
++<?php
++
++/**
++ * SPDX-FileCopyrightText: 2026 Nextcloud contributors
++ * SPDX-License-Identifier: AGPL-3.0-or-later
++ */
++
++namespace OpenAPIExtractor;
++
++use PhpParser\Node;
++use PhpParser\Node\Expr;
++use PhpParser\Node\Stmt\Class_;
++use PhpParser\Node\Stmt\ClassConst;
++use PhpParser\Node\Stmt\ClassLike;
++use PhpParser\Node\Stmt\Enum_;
++use PhpParser\Node\Stmt\EnumCase;
++
++/** Evaluates route attribute expressions from syntax trees without loading app classes. */
++class RouteExpressionResolver {
++	/** @var array<string, true> */
++	private array $resolving = [];
++
++	public function __construct(
++		private readonly ClassResolver $classes,
++		private readonly ClassLike $controller,
++	) {
++	}
++
++	public function evaluate(string $context, Expr $expr, ?ClassLike $scope = null): mixed {
++		$scope ??= $this->controller;
++		if ($expr instanceof Expr\BinaryOp\Concat) {
++			return $this->evaluate($context, $expr->left, $scope) . $this->evaluate($context, $expr->right, $scope);
++		}
++		if ($expr instanceof Expr\Array_) {
++			$result = [];
++			foreach ($expr->items as $item) {
++				if ($item === null || $item->unpack) {
++					throw new UnsupportedExprException($expr, $context);
++				}
++				$value = $this->evaluate($context, $item->value, $scope);
++				if ($item->key === null) {
++					$result[] = $value;
++				} else {
++					$result[$this->evaluate($context, $item->key, $scope)] = $value;
++				}
++			}
++			return $result;
++		}
++		if ($expr instanceof Expr\UnaryMinus) {
++			return -$this->evaluate($context, $expr->expr, $scope);
++		}
++		if ($expr instanceof Expr\PropertyFetch
++			&& $expr->name instanceof Node\Identifier && $expr->name->toString() === 'value'
++			&& $expr->var instanceof Expr\ClassConstFetch) {
++			return $this->classConstant($context, $expr->var, $scope, true);
++		}
++		if ($expr instanceof Expr\ClassConstFetch) {
++			return $this->classConstant($context, $expr, $scope, false);
++		}
++		return Helpers::exprToValue($context, $expr);
++	}
++
++	private function classConstant(string $context, Expr\ClassConstFetch $expr, ClassLike $scope, bool $enumValue): mixed {
++		if (!$expr->class instanceof Node\Name || !$expr->name instanceof Node\Identifier) {
++			throw new UnsupportedExprException($expr, $context);
++		}
++		$className = $expr->class->toString();
++		if (in_array(strtolower($className), ['self', 'static'], true)) {
++			$class = $scope;
++		} elseif (strtolower($className) === 'parent') {
++			$class = $scope instanceof Class_ && $scope->extends !== null
++				? $this->classes->resolve($scope->extends->toString()) : null;
++		} else {
++			$class = $className === $scope->namespacedName?->toString()
++				? $scope : $this->classes->resolve($className);
++		}
++		$name = $expr->name->toString();
++		while ($class !== null) {
++			$key = $class->namespacedName?->toString() . '::' . $name;
++			if (isset($this->resolving[$key])) {
++				Logger::panic($context, 'Circular class constant reference: ' . $key);
++			}
++			foreach ($class->stmts as $stmt) {
++				$value = null;
++				if ($enumValue && $class instanceof Enum_ && $stmt instanceof EnumCase && $stmt->name->toString() === $name) {
++					$value = $stmt->expr;
++				} elseif (!$enumValue && $stmt instanceof ClassConst) {
++					foreach ($stmt->consts as $constant) {
++						if ($constant->name->toString() === $name) {
++							$value = $constant->value;
++							break;
++						}
++					}
++				}
++				if ($value !== null) {
++					$this->resolving[$key] = true;
++					try {
++						return $this->evaluate($context, $value, $class);
++					} finally {
++						unset($this->resolving[$key]);
++					}
++				}
++			}
++			$class = $class instanceof Class_ && $class->extends !== null
++				? $this->classes->resolve($class->extends->toString()) : null;
++		}
++		Logger::panic($context, 'Unable to resolve class constant: ' . $className . '::' . $name);
++	}
++}

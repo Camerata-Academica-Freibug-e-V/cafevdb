@@ -29,6 +29,7 @@ use OCA\RotDrop\DevScripts\PhpToTypeScript;
 use ReflectionClass;
 
 use OCP\AppFramework\OCSController;
+use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute as CoreAttributes;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\IL10N;
@@ -69,23 +70,29 @@ class MusiciansController extends OCSController
   // phpcs:enable
 
   /**
-   * Search by user-id and names. Pattern may contain wildcards (* and %).
+   * Search musicians by user ID and names
    *
-   * @param string $pattern
+   * The pattern may contain wildcards (* and %).
    *
-   * @param null|int $limit
+   * @param string $pattern Search pattern, or an empty string to match all musicians.
    *
-   * @param null|int $offset
+   * @param null|int $limit Maximum number of pattern matches, or null for no limit.
    *
-   * @param null|string $projectName
+   * @param null|int $offset Offset into the pattern matches.
    *
-   * @param null|int $projectId
+   * @param null|string $projectName Restrict results to the project with this name when no project ID is given.
    *
-   * @param array $ids
+   * @param null|int $projectId Restrict results to this project.
    *
-   * @param string $scope
+   * @param list<int> $ids Additional musician IDs to include, subject to the project filter.
    *
-   * @return DataResponse
+   * @param string $scope Search scope; cloud users and address books are not yet supported.
+   *
+   * @return DataResponse<Http::STATUS_OK, array{entities: array<string, list<string>>|list<empty>, repositories: array<string, array<string, array<string, mixed>>>|list<empty>}, array{}>
+   * 200: Serialized musician entities and their repositories
+   *
+   * @return DataResponse<Http::STATUS_BAD_REQUEST, array{class: string, file: string, line: int, value: null, messages: list<string>, message: string}, array{}>
+   * 400: The selected search scope is not supported
    */
   #[CoreAttributes\NoAdminRequired]
   #[CoreAttributes\ApiRoute(verb: 'GET', url: '/' . self::END_POINT . '/{pattern}', defaults: ['pattern' => ''])]

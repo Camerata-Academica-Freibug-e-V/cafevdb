@@ -109,12 +109,12 @@ class Notifier implements \OCP\Notification\INotifier
         foreach ($notification->getActions() as $action) {
           switch ($action->getLabel()) {
             case self::ACCEPT_ACTION:
-              $url = $this->urlGenerator->linkToOCSRouteAbsolute($this->appName . '.encryption.handleRecryptRequest', [ 'apiVersion' => 'v1', 'userId' => $notification->getObjectId() ]);
+              $url = $this->urlGenerator->linkToOCSRouteAbsolute($this->appName . '.encryption.handleRecryptRequest', [ 'userId' => $notification->getObjectId() ]);
               $action->setParsedLabel($l->t('Accept'))
                 ->setLink($url, 'POST');
               break;
             case self::DECLINE_ACTION:
-              $url = $this->urlGenerator->linkToOCSRouteAbsolute($this->appName . '.encryption.deleteRecryptRequest', [ 'apiVersion' => 'v1', 'userId' => $notification->getObjectId() ]);
+              $url = $this->urlGenerator->linkToOCSRouteAbsolute($this->appName . '.encryption.deleteRecryptRequest', [ 'userId' => $notification->getObjectId() ]);
               $action->setParsedLabel($l->t('Decline'))
                 ->setLink($url, 'DELETE');
               break;
@@ -183,7 +183,7 @@ class Notifier implements \OCP\Notification\INotifier
         foreach ($notification->getActions() as $action) {
           switch ($action->getLabel()) {
             case self::PROTEST_ACTION:
-              $url = $this->urlGenerator->linkToOCSRouteAbsolute($this->appName . '.encryption.putRecryptRequest', [ 'apiVersion' => 'v1', 'userId' => $notification->getObjectId() ]);
+              $url = $this->urlGenerator->linkToOCSRouteAbsolute($this->appName . '.encryption.putRecryptRequest', [ 'userId' => $notification->getObjectId() ]);
               $action->setParsedLabel($l->t('Protest'))
                 ->setLink($url, 'PUT');
               break;

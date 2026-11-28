@@ -1,0 +1,19 @@
+{
+  "require-dev": {
+    "cweagans/composer-patches": "^1.7",
+    "nextcloud/openapi-extractor": "1.9.1"
+  },
+  "config": {
+    "allow-plugins": {
+      "cweagans/composer-patches": true
+    }
+  },
+  "extra": {
+    "composer-exit-on-patch-failure": true,
+    "patches": {
+      "nextcloud/openapi-extractor": {
+        "Resolve route attribute constant expressions": "patches/route-constant-expressions.patch"
+      }
+    }
+  }
+}

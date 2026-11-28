@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<info>
+  <id>example</id>
+  <namespace>Example</namespace>
+  <summary>OpenAPI fixture</summary>
+  <version>1.0.0</version>
+  <licence>agpl</licence>
+</info>
