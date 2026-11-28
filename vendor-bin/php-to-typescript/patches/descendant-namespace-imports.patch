@@ -22,3 +22,5 @@
 -              $line = str_replace($erasePrefix . $importNamespace . '.', $importNamespace . '.', $line);
 +              $line = str_replace($descendantDirectory ? $namespaceForMatch . '.' : $erasePrefix . $importNamespace . '.', $importNamespace . '.', $line);
                $headerData[] = "import type * as {$importNamespace} from '{$importPath}.ts';";
+             }
+           }
