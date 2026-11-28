@@ -1,7 +1,21 @@
 {
   "require-dev": {
     "rotdrop/php-to-typescript": "^2.0",
-    "rotdrop/nextcloud-app-toolkit": "dev-main"
+    "rotdrop/nextcloud-app-toolkit": "dev-main",
+    "cweagans/composer-patches": "^1.7"
+  },
+  "config": {
+    "allow-plugins": {
+      "cweagans/composer-patches": true
+    }
+  },
+  "extra": {
+    "patches": {
+      "rotdrop/php-to-typescript": {
+        "Fix imports from descendant namespaces": "patches/descendant-namespace-imports.patch"
+      }
+    },
+    "composer-exit-on-patch-failure": true
   },
   "repositories": [
     {

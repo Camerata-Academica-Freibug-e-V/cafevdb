@@ -1,0 +1,24 @@
+--- a/src/PhpToTypeScript.php
++++ b/src/PhpToTypeScript.php
+@@ -618,6 +618,7 @@
+               // EntityMetadata
+               // Util
+               // prefix = [ Database, Doctrine, ORM ]
++              $descendantDirectory = empty($selfNS) && !empty($refNS) && !empty($prefix) ? end($prefix) . '/' : '';
+               //
+               //
+               if (!empty($selfNS) && !empty($refNS)) {
+@@ -635,13 +636,13 @@
+                 $erasePrefix = implode('.', $prefix) . '.';
+               }
+               $upFolders = str_repeat('../', count($selfNS));
+-              $importPath = "./{$upFolders}{$importNamespace}";
++              $importPath = "./{$upFolders}{$descendantDirectory}{$importNamespace}";
+               while (!empty($refNS)) {
+                 $erasePrefix .= $importNamespace . '.';
+                 $importNamespace = array_shift($refNS);
+                 $importPath .= '/' . $importNamespace;
+               }
+-              $line = str_replace($erasePrefix . $importNamespace . '.', $importNamespace . '.', $line);
++              $line = str_replace($descendantDirectory ? $namespaceForMatch . '.' : $erasePrefix . $importNamespace . '.', $importNamespace . '.', $line);
+               $headerData[] = "import type * as {$importNamespace} from '{$importPath}.ts';";
