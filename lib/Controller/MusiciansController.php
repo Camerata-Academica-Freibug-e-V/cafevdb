@@ -69,6 +69,8 @@ class MusiciansController extends OCSController
   }
   // phpcs:enable
 
+  // PHPCS does not recognize list<T> as an array type hint.
+  // phpcs:disable Squiz.Commenting.FunctionComment.IncorrectTypeHint
   /**
    * Search musicians by user ID and names
    *
@@ -89,9 +91,8 @@ class MusiciansController extends OCSController
    * @param string $scope Search scope; cloud users and address books are not yet supported.
    *
    * @return DataResponse<Http::STATUS_OK, array{entities: array<string, list<string>>|list<empty>, repositories: array<string, array<string, array<string, mixed>>>|list<empty>}, array{}>
+   *   |DataResponse<Http::STATUS_BAD_REQUEST, array{class: string, file: string, line: int, value: null, messages: list<string>, message: string}, array{}>
    * 200: Serialized musician entities and their repositories
-   *
-   * @return DataResponse<Http::STATUS_BAD_REQUEST, array{class: string, file: string, line: int, value: null, messages: list<string>, message: string}, array{}>
    * 400: The selected search scope is not supported
    */
   #[CoreAttributes\NoAdminRequired]
@@ -190,4 +191,5 @@ class MusiciansController extends OCSController
     }
     return new DataResponse($this->entitySerializer->export());
   }
+  // phpcs:enable Squiz.Commenting.FunctionComment.IncorrectTypeHint
 }
