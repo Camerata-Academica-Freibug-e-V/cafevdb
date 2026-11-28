@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">35.45% </span>
+                <span class="strong">35.32% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>189/533</span>
+                <span class='fraction'>189/535</span>
             </div>
         
             
@@ -37,16 +37,16 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">26.76% </span>
+                <span class="strong">26.57% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>38/142</span>
+                <span class='fraction'>38/143</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">35.61% </span>
+                <span class="strong">35.54% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>182/511</span>
+                <span class='fraction'>182/512</span>
             </div>
         
             
@@ -1716,7 +1716,8 @@
 <a name='L1651'></a><a href='#L1651'>1651</a>
 <a name='L1652'></a><a href='#L1652'>1652</a>
 <a name='L1653'></a><a href='#L1653'>1653</a>
-<a name='L1654'></a><a href='#L1654'>1654</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L1654'></a><a href='#L1654'>1654</a>
+<a name='L1655'></a><a href='#L1655'>1655</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -2820,6 +2821,7 @@
 <span class="cline-any cline-yes">6x</span>
 <span class="cline-any cline-yes">6x</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -3889,7 +3891,7 @@
 import type { OCSResponse } from '@nextcloud/typings/ocs'
 import type { AxiosResponse } from 'axios'
 import type { Component } from 'vue'
-import type { AdminSettingsResponse, UserRecryptionResponse } from '../../build/ts-types/php-modules/Controller/DTO.ts'
+import type { AdminSettingsResponse, RecryptionRequestsResponse, UserRecryptionResponse } from '../../build/ts-types/php-modules/Controller/DTO.ts'
 import type { FontFileNames } from '../../build/ts-types/php-modules/Service/DTO.ts'
 import type { AdminInitialState } from '../../build/ts-types/php-modules/Settings.ts'
 import type { Project } from '../stores/app-data.ts'
@@ -4052,7 +4054,7 @@ interface AppAdminSettings {
 }
 &nbsp;
 type CloudUserGetResponse = AxiosResponse&lt;OCSResponse&lt;CloudUser&gt;&gt;
-type RecryptionGetResponse = AxiosResponse&lt;OCSResponse&lt;{ requests: Record&lt;string, number&gt; }&gt;&gt;
+type RecryptionGetResponse = AxiosResponse&lt;OCSResponse&lt;RecryptionRequestsResponse&gt;&gt;
 &nbsp;
 type BulkRecryptionCountResponse = AxiosResponse&lt;OCSResponse&lt;{ count: number }&gt;&gt;
 type BulkRecryptionResponse = AxiosResponse&lt;OCSResponse&lt;UserRecryptionResponse[]&gt;&gt;
@@ -4473,9 +4475,10 @@ async function updateRecryptionRequests() {
     const url = generateAppOcsUrl(`${encryptionBasePath}/${END_POINT_RECRYPT}`)
     const response = (await axios.get(url + '?format=json')) as RecryptionGetResponse
     const recryptionRequests = <span class="cstat-no" title="statement not covered" >response.data.ocs.data.requests</span>
+    const requestUserIds = <span class="cstat-no" title="statement not covered" >new Set(recryptionRequests.<span class="fstat-no" title="function not covered" >map((r</span>equest) =&gt; <span class="cstat-no" title="statement not covered" >request.userId)</span>)</span>
     // remove requests which are no longer there
 <span class="cstat-no" title="statement not covered" >    for (const userId of Object.keys(recryption.requests)) {</span>
-<span class="cstat-no" title="statement not covered" >      if (!recryptionRequests[userId]) {</span>
+<span class="cstat-no" title="statement not covered" >      if (!requestUserIds.has(userId)) {</span>
 <span class="cstat-no" title="statement not covered" >        delete recryption.requests[userId]</span>
       }
     }
@@ -4483,7 +4486,7 @@ async function updateRecryptionRequests() {
     // ones. Initiate the AJAX calls in parallel, then serialize
     // later
     const cloudUserPromises = <span class="cstat-no" title="statement not covered" >[] as { userId: string, timeStamp: number, promise: Promise&lt;CloudUserGetResponse&gt; }[]</span>
-<span class="cstat-no" title="statement not covered" >    for (const [userId, timeStamp] of Object.entries(recryptionRequests)) {</span>
+<span class="cstat-no" title="statement not covered" >    for (const { userId, timeStamp } of recryptionRequests) {</span>
 <span class="cstat-no" title="statement not covered" >      if (!recryption.requests[userId] || recryption.requests[userId].timeStamp !== timeStamp) {</span>
 <span class="cstat-no" title="statement not covered" >        cloudUserPromises.push({</span>
           userId,
@@ -5029,7 +5032,7 @@ onUnmounted(() =&gt; {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-27T16:46:26.072Z
+                at 2026-11-28T14:40:01.937Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
