@@ -85,7 +85,7 @@ class FileData implements \ArrayAccess
    * OneToMany-ManyToOne associations.
    */
   #[ORM\Id]
-  #[ORM\Column(type: 'boolean', nullable: false, options: [ 'default' => true ])]
+  #[ORM\Column(type: 'boolean', updatable: false, nullable: false, options: [ 'default' => true ])]
   #[TSAttributes\Hidden]
   protected readonly bool $lazyFileDataDummy;
 
