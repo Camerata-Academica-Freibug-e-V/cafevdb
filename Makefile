@@ -75,6 +75,12 @@ MAKEFILE_DEP = Makefile
 # Needed before the include of phpdoc.mk as it is used in a prerequisite list.
 APP_BUILD_HASH = app-git-build-hash
 
+# Use the shared, locked tool environments of the build-system (build/vendor-bin).
+# PHPUnit stays app-local as it needs the app's autoload-dev and the
+# rotdrop/nextcloud-app-phpunit helpers.
+SHARED_VENDOR_BIN = 1
+PHPUNIT = $(ABSSRCDIR)/vendor-bin/phpunit/vendor/bin/phpunit
+
 include $(DEV_LIB_DIR)/makefile/app.mk
 include $(DEV_LIB_DIR)/makefile/phpunit.mk
 PHPUNIT_ARGS += --stop-on-failure --stop-on-error
@@ -96,7 +102,7 @@ build dev: post-build word-splitter
 
 PHPUNIT_COMPOSER_JSON = $(ABSSRCDIR)/vendor-bin/phpunit/composer.json
 PHPUNIT_COMPOSER_LOCK = $(wildcard $(ABSSRCDIR)/vendor-bin/phpunit/composer.lock)
-$(PHING) $(PHPUNIT): composer.lock $(PHPUNIT_COMPOSER_JSON) $(PHPUNIT_COMPOSER_LOCK)
+$(PHPUNIT): composer.lock $(PHPUNIT_COMPOSER_JSON) $(PHPUNIT_COMPOSER_LOCK)
 	if [ ! -f $(ABSSRCDIR)/vendor-bin/phpunit/composer.lock ] || [ $(PHPUNIT_COMPOSER_JSON) -nt $(ABSSRCDIR)/vendor-bin/phpunit/composer.lock ]; then \
 	  $(COMPOSER) bin phpunit update && touch $@; \
 	else \
