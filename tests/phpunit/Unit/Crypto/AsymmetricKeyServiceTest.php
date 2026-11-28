@@ -38,6 +38,7 @@ use Psr\Container\ContainerInterface;
 
 use OCA\CAFEVDB\Crypto;
 use OCA\CAFEVDB\Crypto\AsymmetricKeyService;
+use OCA\CAFEVDB\Controller\DTO\RecryptionRequest;
 use OCA\CAFEVDB\Events;
 use OCA\CAFEVDB\Exceptions\RecryptionRequestNotFoundException;
 use OCA\CAFEVDB\Notifications\Notifier;
@@ -55,6 +56,8 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\CoversClass(Events\AfterEncryptionKeyPairChanged::class)]
 #[Attributes\CoversClass(Events\BeforeEncryptionKeyPairChanged::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\AppInfo\AbstractApplication::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\DTO\AbstractDTO::class)]
+#[Attributes\UsesClass(RecryptionRequest::class)]
 class AsymmetricKeyServiceTest extends TestCase
 {
   private MockProvider $mockProvider;
@@ -201,6 +204,33 @@ class AsymmetricKeyServiceTest extends TestCase
     $this->requestNotificationService(0, $manager)->pushRecryptionRequestHandledNotification('member');
   }
 
+  /** @return void */
+  public function testRecryptionRequestsAreSortedDtos(): void
+  {
+    $config = $this->createMock(IUserConfig::class);
+    $config->expects(self::once())->method('getValuesByUsers')
+      ->with($this->mockProvider->appName, AsymmetricKeyService::RECRYPTION_REQUEST_KEY)
+      ->willReturn(['older' => '42', 'newer' => '123', 'missing' => '']);
+    $service = $this->serviceWithConfig($config, $this->createStub(ContainerInterface::class));
+    self::assertEquals(
+      [new RecryptionRequest('newer', 123), new RecryptionRequest('older', 42)],
+      $service->getRecryptionRequests(),
+    );
+  }
+
+  /** @return void */
+  public function testSingleRecryptionRequestAndMissingRequest(): void
+  {
+    $config = $this->createStub(IUserConfig::class);
+    $config->method('getValueType')->willReturn(ValueType::INT);
+    $config->method('getValueInt')->willReturnCallback(
+      static fn(string $userId) => $userId === 'member' ? 123 : 0,
+    );
+    $service = $this->serviceWithConfig($config, $this->createStub(ContainerInterface::class));
+    self::assertEquals([new RecryptionRequest('member', 123)], $service->getRecryptionRequests('member'));
+    self::assertSame([], $service->getRecryptionRequests('missing'));
+  }
+
   /**
    * @param int $timestamp
    *
@@ -220,8 +250,19 @@ class AsymmetricKeyServiceTest extends TestCase
       self::assertSame(NotificationManager::class, $service);
       return $manager;
     });
-    $appContainer = $this->mockProvider->getAppContainer();
+    return $this->serviceWithConfig($config, $container);
+  }
 
+  /**
+   * @param IUserConfig $config
+   *
+   * @param ContainerInterface $container
+   *
+   * @return AsymmetricKeyService
+   */
+  private function serviceWithConfig(IUserConfig $config, ContainerInterface $container): AsymmetricKeyService
+  {
+    $appContainer = $this->mockProvider->getAppContainer();
     return new AsymmetricKeyService(
       appName: $this->mockProvider->appName,
       appContainer: $container,

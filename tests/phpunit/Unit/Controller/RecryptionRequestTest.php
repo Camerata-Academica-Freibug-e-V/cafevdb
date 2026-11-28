@@ -27,6 +27,8 @@ use RuntimeException;
 
 use OCA\CAFEVDB\AppInfo\Application;
 use OCA\CAFEVDB\Controller\EncryptionController;
+use OCA\CAFEVDB\Controller\DTO\RecryptionRequest;
+use OCA\CAFEVDB\Controller\DTO\RecryptionRequestsResponse;
 use OCA\CAFEVDB\Crypto\AsymmetricKeyService;
 use OCA\CAFEVDB\Middleware\ExceptionMiddleware;
 use OCA\CAFEVDB\Service\AuthorizationService;
@@ -36,8 +38,11 @@ use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Middleware\ExceptionMiddleware as To
 /** Recryption requests and their OCS error responses. */
 #[Attributes\CoversClass(EncryptionController::class)]
 #[Attributes\CoversClass(ExceptionMiddleware::class)]
+#[Attributes\UsesClass(RecryptionRequest::class)]
+#[Attributes\UsesClass(RecryptionRequestsResponse::class)]
 #[Attributes\UsesClass(Application::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Controller\DTO\UserRecryptionResponse::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\DTO\AbstractDTO::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\DTO\AbstractResponseDTO::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Listener\BeforeMessageLoggedEventListener::class)]
@@ -92,21 +97,64 @@ class RecryptionRequestTest extends TestCase
   }
 
   /** @return void */
-  public function testMissingRequestIsNotFound(): void
+  public function testMissingRequestReturnsEmptyListAndMessage(): void
   {
     $this->keyService->method('getRecryptionRequests')->willReturn([]);
-    $this->expectException(OCSNotFoundException::class);
-    $this->controller->getRecryptRequests('member');
+    $response = $this->controller->getRecryptRequests('member');
+    self::assertSame(200, $response->getStatus());
+    $this->controller->setOCSVersion(2);
+    $payload = json_decode($this->controller->buildResponse($response, 'json')->render(), true, flags: JSON_THROW_ON_ERROR);
+    self::assertSame('ok', $payload['ocs']['meta']['status']);
+    self::assertSame([], $payload['ocs']['data']['requests']);
+    self::assertSame(['Recryption-request for user "member" not found.'], $payload['ocs']['data']['messages']);
   }
 
   /** @return void */
   public function testExistingRequestIsReturned(): void
   {
-    $this->keyService->method('getRecryptionRequests')->willReturn(['member' => 123]);
-    self::assertSame(
-      ['request' => 123, 'userId' => 'member'],
-      $this->controller->getRecryptRequests('member')->getData(),
-    );
+    $keyService = $this->createMock(AsymmetricKeyService::class);
+    $keyService->expects(self::once())->method('getRecryptionRequests')->with('member')
+      ->willReturn([new RecryptionRequest('member', 123)]);
+    $this->keyService = $keyService;
+    $this->createController();
+    $response = $this->controller->getRecryptRequests('member');
+    self::assertSame(200, $response->getStatus());
+    $this->controller->setOCSVersion(2);
+    $payload = json_decode($this->controller->buildResponse($response, 'json')->render(), true, flags: JSON_THROW_ON_ERROR);
+    self::assertSame([['userId' => 'member', 'timeStamp' => 123]], $payload['ocs']['data']['requests']);
+    self::assertSame([], $payload['ocs']['data']['messages']);
+  }
+
+  /** @return void */
+  public function testAdminReceivesAllRequestsInSameFormat(): void
+  {
+    $authorization = $this->createStub(AuthorizationService::class);
+    $authorization->method('isAdmin')->willReturn(true);
+    $session = $this->createStub(IUserSession::class);
+    $user = $this->createStub(IUser::class);
+    $user->method('getUID')->willReturn('admin');
+    $session->method('getUser')->willReturn($user);
+    $this->container = $this->createStub(ContainerInterface::class);
+    $this->container->method('get')->willReturnMap([
+      [IUserSession::class, $session],
+      [AuthorizationService::class, $authorization],
+    ]);
+    $keyService = $this->createMock(AsymmetricKeyService::class);
+    $keyService->expects(self::exactly(2))->method('getRecryptionRequests')->with(null)
+      ->willReturnOnConsecutiveCalls([new RecryptionRequest('first', 123), new RecryptionRequest('second', 42)], []);
+    $this->keyService = $keyService;
+    $this->createController();
+    $response = $this->controller->getRecryptRequests();
+    $this->controller->setOCSVersion(2);
+    $payload = json_decode($this->controller->buildResponse($response, 'json')->render(), true, flags: JSON_THROW_ON_ERROR);
+    self::assertSame([
+      ['userId' => 'first', 'timeStamp' => 123],
+      ['userId' => 'second', 'timeStamp' => 42],
+    ], $payload['ocs']['data']['requests']);
+    self::assertSame([], $payload['ocs']['data']['messages']);
+    $response = $this->controller->getRecryptRequests();
+    $payload = json_decode($this->controller->buildResponse($response, 'json')->render(), true, flags: JSON_THROW_ON_ERROR);
+    self::assertSame(['requests' => [], 'messages' => []], $payload['ocs']['data']);
   }
 
   /** @return void */
@@ -118,6 +166,15 @@ class RecryptionRequestTest extends TestCase
     $this->createController();
     $this->expectException(OCSForbiddenException::class);
     $this->controller->getRecryptRequests('another');
+  }
+
+  /** @return void */
+  public function testRequestLookupFailureIsNotReportedAsAnEmptyList(): void
+  {
+    $this->keyService->method('getRecryptionRequests')->willThrowException(new RuntimeException('lookup failed'));
+    $this->expectException(RuntimeException::class);
+    $this->expectExceptionMessage('lookup failed');
+    $this->controller->getRecryptRequests('member');
   }
 
   /** @return void */
@@ -136,7 +193,7 @@ class RecryptionRequestTest extends TestCase
   public function testPendingRequestIsRecrypted(): void
   {
     $keyService = $this->createMock(AsymmetricKeyService::class);
-    $keyService->method('getRecryptionRequests')->willReturn(['member' => 123]);
+    $keyService->method('getRecryptionRequests')->willReturn([new RecryptionRequest('member', 123)]);
     $keyService->expects(self::once())->method('pushRecryptionRequestHandledNotification')
       ->with('member')->willReturn($this->createStub(INotification::class));
     $userEncryptionService = $this->createMock(UserEncryptionService::class);

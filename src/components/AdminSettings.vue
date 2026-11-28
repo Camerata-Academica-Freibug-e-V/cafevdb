@@ -518,7 +518,7 @@
 import type { OCSResponse } from '@nextcloud/typings/ocs'
 import type { AxiosResponse } from 'axios'
 import type { Component } from 'vue'
-import type { AdminSettingsResponse, UserRecryptionResponse } from '../../build/ts-types/php-modules/Controller/DTO.ts'
+import type { AdminSettingsResponse, RecryptionRequestsResponse, UserRecryptionResponse } from '../../build/ts-types/php-modules/Controller/DTO.ts'
 import type { FontFileNames } from '../../build/ts-types/php-modules/Service/DTO.ts'
 import type { AdminInitialState } from '../../build/ts-types/php-modules/Settings.ts'
 import type { Project } from '../stores/app-data.ts'
@@ -681,7 +681,7 @@ interface AppAdminSettings {
 }
 
 type CloudUserGetResponse = AxiosResponse<OCSResponse<CloudUser>>
-type RecryptionGetResponse = AxiosResponse<OCSResponse<{ requests: Record<string, number> }>>
+type RecryptionGetResponse = AxiosResponse<OCSResponse<RecryptionRequestsResponse>>
 
 type BulkRecryptionCountResponse = AxiosResponse<OCSResponse<{ count: number }>>
 type BulkRecryptionResponse = AxiosResponse<OCSResponse<UserRecryptionResponse[]>>
@@ -1102,9 +1102,10 @@ async function updateRecryptionRequests() {
     const url = generateAppOcsUrl(`${encryptionBasePath}/${END_POINT_RECRYPT}`)
     const response = (await axios.get(url + '?format=json')) as RecryptionGetResponse
     const recryptionRequests = response.data.ocs.data.requests
+    const requestUserIds = new Set(recryptionRequests.map((request) => request.userId))
     // remove requests which are no longer there
     for (const userId of Object.keys(recryption.requests)) {
-      if (!recryptionRequests[userId]) {
+      if (!requestUserIds.has(userId)) {
         delete recryption.requests[userId]
       }
     }
@@ -1112,7 +1113,7 @@ async function updateRecryptionRequests() {
     // ones. Initiate the AJAX calls in parallel, then serialize
     // later
     const cloudUserPromises = [] as { userId: string, timeStamp: number, promise: Promise<CloudUserGetResponse> }[]
-    for (const [userId, timeStamp] of Object.entries(recryptionRequests)) {
+    for (const { userId, timeStamp } of recryptionRequests) {
       if (!recryption.requests[userId] || recryption.requests[userId].timeStamp !== timeStamp) {
         cloudUserPromises.push({
           userId,
