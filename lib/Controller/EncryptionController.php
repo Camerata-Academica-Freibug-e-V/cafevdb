@@ -96,26 +96,11 @@ class EncryptionController extends OCSController
     if (!$this->isMatchingUserOrAdmin($userId)) {
       throw new OCS\OCSForbiddenException($this->l->t('Access denied for mis-matching user id "%s".', $userId));
     }
-    $recryptRequests = $this->keyService->getRecryptionRequests();
-    // Testing
-    // $testUser = 'bilbo.baggins';
-    // $recryptRequests[$testUser] = time(); // $this->keyService->getCryptor($testUser)->getPublicKey();
-    // $testUser = 'claus';
-    // $recryptRequests[$testUser] = time(); $this->keyService->getCryptor($testUser)->getPublicKey();
-    //
-    if (!empty($userId)) {
-      $recryptRequest = $recryptRequests[$userId] ?? null;
-      if (empty($recryptRequest)) {
-        throw new OCS\OCSNotFoundException($this->l->t('Recryption-request for user "%s" not found.', $userId));
-      }
-      return new DataResponse([
-        'request' => $recryptRequest,
-        'userId' => $userId,
-      ]);
-    }
-    return new DataResponse([
-      'requests' => $recryptRequests,
-    ]);
+    $requests = $this->keyService->getRecryptionRequests($userId);
+    $messages = !empty($userId) && empty($requests)
+      ? [$this->l->t('Recryption-request for user "%s" not found.', $userId)]
+      : [];
+    return new DataResponse(new DTO\RecryptionRequestsResponse($requests, $messages)->toArray());
   }
 
   /**
@@ -237,6 +222,10 @@ class EncryptionController extends OCSController
   public function handleRecryptRequest(string $userId, bool $notifyUser = true, bool $allowFailure = false):Response
   {
     try {
+      if ($notifyUser && empty($this->keyService->getRecryptionRequests($userId))) {
+        throw new OCS\OCSNotFoundException($this->l->t('Recryption-request for user "%s" not found.', $userId));
+      }
+
       try {
         $appEncryptionKey = $this->userEncryptionService->recrypt($userId);
       } catch (Throwable $t) {

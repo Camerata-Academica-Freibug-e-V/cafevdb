@@ -429,6 +429,12 @@ For each linked musician this renews the row access token and recrypts their
 bank accounts and encrypted file data, including soft-deleted entries. Users
 with app permissions also receive the app encryption key.
 
+The OCS GET endpoint `api/v1/maintenance/encryption/recrypt/{userId}` returns
+`requests` as a list of `{userId, timeStamp}` objects and `messages` as a list
+of informational strings in `ocs.data`. When the user has no pending request,
+`requests` is empty and `messages` contains a localized notice. The admin
+collection endpoint uses the same format, with an empty `messages` list.
+
 File data has separate creation and modification timestamps. For data that
 predates the timestamp migration these are initially unknown (NULL); subsequent
 content changes set the modification timestamp.

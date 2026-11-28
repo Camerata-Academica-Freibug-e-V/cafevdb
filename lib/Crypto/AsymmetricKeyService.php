@@ -42,6 +42,7 @@ use Psr\Log\LoggerInterface as ILogger;
 
 use OCA\CAFEVDB\Events;
 use OCA\CAFEVDB\Exceptions;
+use OCA\CAFEVDB\Controller\DTO\RecryptionRequest;
 use OCA\CAFEVDB\Notifications\Notifier;
 use OCA\CAFEVDB\Service\OrganizationalRolesService;
 use OCA\CAFEVDB\Traits\UserPreferencesTrait;
@@ -447,22 +448,27 @@ class AsymmetricKeyService
   /**
    * Fetch the list of all or a matching encryption request.
    *
-   * @param string $ownerId The owner-id. If used for a group then it should
-   * be prefixed by '@'. If null then the currently logged in user is used.
+   * @param null|string $ownerId The owner-id, or null for all users.
    *
-   * @return array<string, string> USER_ID => REQUEST_VALUE
+   * @return list<RecryptionRequest>
    */
   public function getRecryptionRequests(?string $ownerId = null):array
   {
     if (!empty($ownerId)) {
       $requestValue = $this->getUserValue(self::RECRYPTION_REQUEST_KEY, userId: $ownerId);
-      $requests[$ownerId] = $requestValue;
+      $requests = empty($requestValue) ? [] : [$ownerId => $requestValue];
     } else {
       $requests = $this->cloudUserConfig->getValuesByUsers($this->appName, self::RECRYPTION_REQUEST_KEY);
       // sort by value, value is a timestamp
       arsort($requests, SORT_NUMERIC);
     }
-    return $requests;
+    $result = [];
+    foreach ($requests as $userId => $timeStamp) {
+      if (!empty($timeStamp)) {
+        $result[] = new RecryptionRequest(userId: (string)$userId, timeStamp: (int)$timeStamp);
+      }
+    }
+    return $result;
   }
 
   /**
@@ -609,7 +615,7 @@ class AsymmetricKeyService
    */
   public function pushRecryptionRequestHandledNotification(string $ownerId):INotification
   {
-    $requestData = $this->getUserValue($this->appName, self::RECRYPTION_REQUEST_KEY, userId: $ownerId);
+    $requestData = $this->getUserValue(self::RECRYPTION_REQUEST_KEY, userId: $ownerId);
 
     if (empty($requestData)) {
       throw new Exceptions\RecryptionRequestNotFoundException($this->l->t('No pending recryption-request for user "%s".', $ownerId));
