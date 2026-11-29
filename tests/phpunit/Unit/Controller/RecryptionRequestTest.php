@@ -83,6 +83,54 @@ class RecryptionRequestTest extends TestCase
   }
 
   /** @return void */
+  public function testOpenApiDocumentsRecryptionResponseSchemas(): void
+  {
+    $openApi = json_decode(
+      file_get_contents(dirname(__DIR__, 4) . '/openapi.json'),
+      true,
+      flags: JSON_THROW_ON_ERROR,
+    );
+    $recryptPath = '/ocs/v2.php/apps/cafevdb/api/v1/maintenance/encryption/recrypt';
+    $collection = $openApi['paths'][$recryptPath]['get'];
+    $userRequest = $openApi['paths'][$recryptPath . '/{userId}']['get'];
+    $putRequest = $openApi['paths'][$recryptPath . '/{userId}']['put'];
+    $dataSchema = static fn(array $operation, string $status): array =>
+      $operation['responses'][$status]['content']['application/json']['schema']['properties']['ocs']['properties']['data'];
+    $userData = $dataSchema($userRequest, '200');
+    $requestItem = $userData['properties']['requests']['items'];
+
+    self::assertSame(['OCS-APIRequest'], array_column($collection['parameters'], 'name'));
+    self::assertSame(['requests', 'messages'], $dataSchema($collection, '200')['required']);
+    self::assertArrayNotHasKey('minItems', $userData['properties']['requests']);
+    self::assertSame(['userId', 'timeStamp'], $requestItem['required']);
+    self::assertSame('string', $requestItem['properties']['userId']['type']);
+    self::assertSame('integer', $requestItem['properties']['timeStamp']['type']);
+    self::assertSame('string', $userData['properties']['messages']['items']['type']);
+    self::assertSame('string', $userRequest['parameters'][0]['schema']['type']);
+    self::assertArrayNotHasKey('nullable', $userRequest['parameters'][0]['schema']);
+
+    $putData = $dataSchema($putRequest, '200');
+    self::assertSame(['ownerId', 'request'], $putData['required']);
+    self::assertSame('string', $putData['properties']['ownerId']['type']);
+    self::assertSame(['timestamp'], $putData['properties']['request']['required']);
+    self::assertSame('integer', $putData['properties']['request']['properties']['timestamp']['type']);
+
+    foreach ([$collection, $userRequest, $putRequest] as $operation) {
+      $forbiddenSchema = $operation['responses']['403']['content']['application/json']['schema'];
+      self::assertSame(['ocs'], $forbiddenSchema['required']);
+      self::assertSame(['meta', 'data'], $forbiddenSchema['properties']['ocs']['required']);
+      self::assertSame(
+        ['$ref' => '#/components/schemas/OCSMeta'],
+        $forbiddenSchema['properties']['ocs']['properties']['meta'],
+      );
+      self::assertSame(
+        [],
+        $forbiddenSchema['properties']['ocs']['properties']['data'],
+      );
+    }
+  }
+
+  /** @return void */
   private function createController(): void
   {
     $this->controller = new EncryptionController(
@@ -100,7 +148,7 @@ class RecryptionRequestTest extends TestCase
   public function testMissingRequestReturnsEmptyListAndMessage(): void
   {
     $this->keyService->method('getRecryptionRequests')->willReturn([]);
-    $response = $this->controller->getRecryptRequests('member');
+    $response = $this->controller->getRecryptRequest('member');
     self::assertSame(200, $response->getStatus());
     $this->controller->setOCSVersion(2);
     $payload = json_decode($this->controller->buildResponse($response, 'json')->render(), true, flags: JSON_THROW_ON_ERROR);
@@ -117,7 +165,7 @@ class RecryptionRequestTest extends TestCase
       ->willReturn([new RecryptionRequest('member', 123)]);
     $this->keyService = $keyService;
     $this->createController();
-    $response = $this->controller->getRecryptRequests('member');
+    $response = $this->controller->getRecryptRequest('member');
     self::assertSame(200, $response->getStatus());
     $this->controller->setOCSVersion(2);
     $payload = json_decode($this->controller->buildResponse($response, 'json')->render(), true, flags: JSON_THROW_ON_ERROR);
@@ -165,7 +213,7 @@ class RecryptionRequestTest extends TestCase
     $this->keyService = $keyService;
     $this->createController();
     $this->expectException(OCSForbiddenException::class);
-    $this->controller->getRecryptRequests('another');
+    $this->controller->getRecryptRequest('another');
   }
 
   /** @return void */
@@ -174,7 +222,7 @@ class RecryptionRequestTest extends TestCase
     $this->keyService->method('getRecryptionRequests')->willThrowException(new RuntimeException('lookup failed'));
     $this->expectException(RuntimeException::class);
     $this->expectExceptionMessage('lookup failed');
-    $this->controller->getRecryptRequests('member');
+    $this->controller->getRecryptRequest('member');
   }
 
   /** @return void */
@@ -240,8 +288,8 @@ class RecryptionRequestTest extends TestCase
     $dispatcher = new MiddlewareDispatcher();
     $dispatcher->registerMiddleware(new OCSMiddleware($this->request));
     $dispatcher->registerMiddleware($appMiddleware);
-    $dispatcher->beforeController($this->controller, 'getRecryptRequests');
-    $response = $dispatcher->afterException($this->controller, 'getRecryptRequests', $exception);
+    $dispatcher->beforeController($this->controller, 'getRecryptRequest');
+    $response = $dispatcher->afterException($this->controller, 'getRecryptRequest', $exception);
     $payload = json_decode($response->render(), true, flags: JSON_THROW_ON_ERROR);
 
     self::assertSame($status, $response->getStatus());
@@ -265,7 +313,7 @@ class RecryptionRequestTest extends TestCase
     $middleware = Application::getAppContainer()->get(ToolkitExceptionMiddleware::class);
     $response = $middleware->afterException(
       $this->controller,
-      'getRecryptRequests',
+      'getRecryptRequest',
       new RuntimeException('unexpected failure'),
     );
 

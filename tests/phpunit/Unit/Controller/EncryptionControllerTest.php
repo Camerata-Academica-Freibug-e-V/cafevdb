@@ -50,6 +50,7 @@ class EncryptionControllerTest extends TestCase
     'ocs' => [
       'bulkrecryptionrequest',
       'deleterecryptrequest',
+      'getrecryptrequest',
       'getrecryptrequests',
       'handlerecryptrequest',
       'putrecryptrequest',

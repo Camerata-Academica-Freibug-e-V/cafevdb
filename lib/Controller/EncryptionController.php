@@ -80,22 +80,69 @@ class EncryptionController extends OCSController
   // phpcs:enable
 
   /**
-   * Get the pending recryption requests, optionally of a single user
+   * Get all pending recryption requests
    *
-   * @param null|string $userId Restrict the result to this user, defaults to all users.
-   *
-   * @return DataResponse<Http::STATUS_OK, array<string, mixed>, array{}>
+   * @return DataResponse<
+   *   Http::STATUS_OK,
+   *   array{requests: list<array{userId: string, timeStamp: int}>, messages: list<string>},
+   *   array{}
+   * >|DataResponse<
+   *   Http::STATUS_FORBIDDEN,
+   *   list<empty>,
+   *   array{}
+   * >
    *
    * 200: The operation result.
+   * 403: The current user is not authorized to view recryption requests for this scope.
+   */
+  #[CoreAttributes\NoAdminRequired]
+  #[Attributes\NoGroupMemberRequired]
+  #[CoreAttributes\ApiRoute(
+    verb: 'GET',
+    url: '/' . self::BASE_PATH . '/' . self::END_POINT_RECRYPT,
+  )]
+  public function getRecryptRequests():Response
+  {
+    return $this->getRecryptionRequests(null);
+  }
+
+  /**
+   * Get the pending recryption request for a single user
+   *
+   * @param string $userId Restrict the result to this user.
+   *
+   * @return DataResponse<
+   *   Http::STATUS_OK,
+   *   array{requests: list<array{userId: string, timeStamp: int}>, messages: list<string>},
+   *   array{}
+   * >|DataResponse<
+   *   Http::STATUS_FORBIDDEN,
+   *   list<empty>,
+   *   array{}
+   * >
+   *
+   * 200: The operation result.
+   * 403: The current user is not authorized to view recryption requests for this scope.
    */
   #[CoreAttributes\NoAdminRequired]
   #[Attributes\NoGroupMemberRequired]
   #[CoreAttributes\ApiRoute(
     verb: 'GET',
     url: '/' . self::BASE_PATH . '/' . self::END_POINT_RECRYPT . '/{userId}',
-    defaults: [ 'userId' => null ],
   )]
-  public function getRecryptRequests(?string $userId = null):Response
+  public function getRecryptRequest(string $userId):Response
+  {
+    return $this->getRecryptionRequests($userId);
+  }
+
+  /**
+   * Get recryption requests after verifying access to the selected scope.
+   *
+   * @param null|string $userId Restrict the result to this user, defaults to all users.
+   *
+   * @return Response
+   */
+  private function getRecryptionRequests(?string $userId):Response
   {
     if (!$this->isMatchingUserOrAdmin($userId)) {
       throw new OCS\OCSForbiddenException($this->l->t('Access denied for mis-matching user id "%s".', $userId));
@@ -143,9 +190,18 @@ class EncryptionController extends OCSController
    *
    * @param string $userId The id of the requesting user.
    *
-   * @return DataResponse<Http::STATUS_OK, array<string, mixed>, array{}>
+   * @return DataResponse<
+   *   Http::STATUS_OK,
+   *   array{ownerId: string, request: array{timestamp: int}},
+   *   array{}
+   * >|DataResponse<
+   *   Http::STATUS_FORBIDDEN,
+   *   list<empty>,
+   *   array{}
+   * >
    *
    * 200: The operation result.
+   * 403: The current user is not authorized to view recryption requests for this scope.
    */
   #[CoreAttributes\NoAdminRequired]
   #[Attributes\NoGroupMemberRequired]
