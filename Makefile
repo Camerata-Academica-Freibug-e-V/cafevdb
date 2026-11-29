@@ -355,9 +355,8 @@ verifydb: orm-clear-cache $(ABSSRCDIR)/$(SCOPED_VENDOR_DIR)
 updatesql: orm-clear-cache $(ABSSRCDIR)/$(SCOPED_VENDOR_DIR)
 	$(ORM_CLI) orm:schema-tool:update --dump-sql
 
-run-jstest:
-	npm run test
-.PHONY: run-jstest
+# The frontend tests generate their fixtures with the PHP test framework.
+run-frontend-tests: $(PHPUNIT_DEPS)
 
-jstest: dev-setup ts-app-config ts-types-files run-jstest post-build ## Runs integration test for TypeScript code
+jstest: frontend-tests ## Alias for frontend-tests
 .PHONY: jstest
