@@ -281,7 +281,7 @@ class EncryptionController extends OCSController
    *
    * @param int $offset Start at the given offset.
    *
-   * @param int $limit Work at most on that many musicians before returning.
+   * @param int $limit Work at most on that many musicians before returning. If both offset and limit are zero, only the number of matching musicians is returned.
    *
    * @param int $projectId Restrict the operation to the participants of the given project, 0 for all musicians.
    *

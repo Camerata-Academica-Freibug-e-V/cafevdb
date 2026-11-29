@@ -88,9 +88,10 @@ class MusiciansController extends OCSController
    *
    * @param string $scope The search scope, one of the values of EnumMusiciansSearchScope.
    *
-   * @return DataResponse<Http::STATUS_OK, array<string, mixed>, array{}>
+   * @return DataResponse<Http::STATUS_OK|Http::STATUS_BAD_REQUEST, array<string, mixed>, array{}>
    *
    * 200: The operation result.
+   * 400: The requested search scope is not supported.
    */
   #[CoreAttributes\NoAdminRequired]
   #[CoreAttributes\ApiRoute(verb: 'GET', url: '/' . self::END_POINT . '/{pattern}', defaults: ['pattern' => ''])]
