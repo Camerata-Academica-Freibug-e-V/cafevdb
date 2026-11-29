@@ -89,6 +89,10 @@ jobs:
         working-directory: server/apps/${{ env.APP_NAME }}
         run: php tests/phpunit/verify-scoped-doctrine.php
 
+      - name: Generate OpenAPI specification
+        working-directory: server/apps/${{ env.APP_NAME }}
+        run: make openapi
+
       - name: Enable app
         working-directory: server
         run: php occ app:enable ${{ env.APP_NAME }}
