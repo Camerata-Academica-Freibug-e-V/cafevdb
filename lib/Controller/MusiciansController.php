@@ -69,6 +69,8 @@ class MusiciansController extends OCSController
   }
   // phpcs:enable
 
+  // The OpenAPI extractor requires list<int> for JSON arrays.
+  // phpcs:disable Squiz.Commenting.FunctionComment.IncorrectTypeHint
   /**
    * Search by user-id and names. Pattern may contain wildcards (* and %)
    *
@@ -82,7 +84,7 @@ class MusiciansController extends OCSController
    *
    * @param null|int $projectId Restrict the search to the participants of the project with the given id.
    *
-   * @param array<int> $ids Additionally return the musicians with these ids.
+   * @param list<int> $ids Additionally return the musicians with these ids.
    *
    * @param string $scope The search scope, one of the values of EnumMusiciansSearchScope.
    *
@@ -101,6 +103,7 @@ class MusiciansController extends OCSController
     array $ids = [],
     string $scope = EnumMusiciansSearchScope::MUSICIANS->value,
   ): DataResponse {
+    // phpcs:enable Squiz.Commenting.FunctionComment.IncorrectTypeHint
 
     $scope = EnumMusiciansSearchScope::get($scope);
 
