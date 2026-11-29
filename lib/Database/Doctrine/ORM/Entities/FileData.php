@@ -24,7 +24,6 @@
 
 namespace OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 
-use Spatie\TypeScriptTransformer\Attributes as TSAttributes;
 use OCA\RotDrop\DevScripts\PhpToTypeScript;
 
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumFileType;
@@ -52,6 +51,7 @@ use OCA\CAFEVDB\Wrapped\Gedmo\Mapping\Annotation as Gedmo;
 class FileData implements \ArrayAccess
 {
   use CAFEVDB\Traits\ArrayTrait;
+  use CAFEVDB\Traits\AutoIncrementTrait;
   use CAFEVDB\Traits\FactoryTrait;
   use CAFEVDB\Traits\TimestampableEntity;
 
@@ -74,20 +74,9 @@ class FileData implements \ArrayAccess
    * inverse side we use a OneToMany - ManyToOne trick which inserts a lazy
    * association in between.
    */
-  #[ORM\Id]
   #[ORM\ManyToOne(targetEntity: File::class, inversedBy: 'fileData', cascade: ['all'])]
+  #[ORM\JoinColumn(name: 'file_id', referencedColumnName: 'id', nullable: false, unique: true)]
   protected File $file;
-
-  /**
-   * @var bool
-   *
-   * As of ORM v3.7.x the schema validator emits an error on artifical
-   * OneToMany-ManyToOne associations.
-   */
-  #[ORM\Id]
-  #[ORM\Column(type: 'boolean', updatable: false, nullable: false, options: [ 'default' => true ])]
-  #[TSAttributes\Hidden]
-  protected readonly bool $lazyFileDataDummy;
 
   /**
    * @var string
@@ -122,7 +111,6 @@ class FileData implements \ArrayAccess
   public function __construct()
   {
     $this->arrayCTOR();
-    $this->lazyFileDataDummy = 1;
   }
   // phpcs:enable
 
