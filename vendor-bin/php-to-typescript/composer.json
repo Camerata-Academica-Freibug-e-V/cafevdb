@@ -1,0 +1,12 @@
+{
+  "require-dev": {
+    "rotdrop/php-to-typescript": "^2.0.5"
+  },
+  "repositories": [
+    { "type": "vcs", "url": "https://github.com/rotdrop/php-to-typescript" }
+  ],
+  "config": {
+    "allow-plugins": { "cweagans/composer-patches": true },
+    "platform": { "php": "8.4.1" }
+  }
+}
