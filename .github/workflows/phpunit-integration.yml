@@ -93,6 +93,10 @@ jobs:
         working-directory: server/apps/${{ env.APP_NAME }}
         run: make openapi
 
+      - name: Check that the tracked OpenAPI specifications are current
+        working-directory: server/apps/${{ env.APP_NAME }}
+        run: git diff --exit-code -- openapi.json openapi-full.json openapi-administration.json
+
       - name: Enable app
         working-directory: server
         run: php occ app:enable ${{ env.APP_NAME }}

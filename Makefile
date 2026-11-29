@@ -87,6 +87,28 @@ PHPUNIT_ARGS += --stop-on-failure --stop-on-error
 include $(DEV_LIB_DIR)/makefile/phpdoc.mk
 include $(ABSSRCDIR)/dev-scripts/word-splitter.mk
 
+# The generated OpenAPI specifications are tracked in git.
+OPENAPI_BRANCH ?= chore/update-openapi
+OPENAPI_REPO ?= Camerata-Academica-Freibug-e-V/cafevdb
+OPENAPI_FILES ?= openapi.json openapi-full.json openapi-administration.json
+
+commit-openapi: openapi ## Regenerate the OpenAPI specs and open a draft pull request (no-op if unchanged)
+	@if git diff --quiet HEAD -- $(OPENAPI_FILES) && [ -z "$$(git ls-files --others --exclude-standard -- $(OPENAPI_FILES))" ]; then\
+	  echo "The OpenAPI specifications are unchanged, nothing to do.";\
+	else\
+	  base=$$(git rev-parse --abbrev-ref HEAD) && \
+	  git checkout -B "$(OPENAPI_BRANCH)" && \
+	  git add -- $(OPENAPI_FILES) && \
+	  git commit -m "chore(openapi): update the OpenAPI specifications" -- $(OPENAPI_FILES) && \
+	  git push -u origin "$(OPENAPI_BRANCH)" && \
+	  { gh pr create --repo "$(OPENAPI_REPO)" --draft --base "$$base" --head "$(OPENAPI_BRANCH)" \
+	      --title "chore(openapi): update the OpenAPI specifications" \
+	      --body "Automated regeneration of the OpenAPI specifications." \
+	    || echo "A pull request for $(OPENAPI_BRANCH) may already exist."; }; \
+	  status=$$?; git checkout "$$base"; exit $$status;\
+	fi
+.PHONY: commit-openapi
+
 DOC_BUILD_DIR = $(ABSBUILDDIR)/artifacts/doc
 SOURCE_BUILD_DIR = $(BUILDDIR)/artifacts/source
 SOURCE_PACKAGE_NAME = $(SOURCE_BUILD_DIR)/$(APP_NAME)
