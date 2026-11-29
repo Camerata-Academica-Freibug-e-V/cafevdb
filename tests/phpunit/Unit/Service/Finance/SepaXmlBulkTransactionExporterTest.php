@@ -90,7 +90,7 @@ class SepaXmlBulkTransactionExporterTest extends TestCase
 {
   use EntityGeneratorTrait;
 
-  private const FIXTURE_DIR = __DIR__ . '/../../../fixtures/sepa-xml';
+  private const FIXTURE_DIR = __DIR__ . '/../../../Fixtures/sepa-xml';
   private const CONFIG_MOCK = [
     ConfigConstants::BANK_ACCOUNT_OWNER => 'Örchester e.V.',
     ConfigConstants::BANK_ACCOUNT_IBAN => 'DE07123412341234123412',

@@ -9,7 +9,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../vendor-wrapped/autoload.php';
-require_once __DIR__ . '/fixtures/scoped-doctrine/ScopedDoctrineEntity.php';
+require_once __DIR__ . '/Fixtures/scoped-doctrine/ScopedDoctrineEntity.php';
 
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\DriverManager;
 use OCA\CAFEVDB\Wrapped\Doctrine\ORM\Configuration;
@@ -20,7 +20,7 @@ use OCA\CAFEVDB\Wrapped\Doctrine\ORM\Tools\SchemaValidator;
 use OCA\CAFEVDB\Tests\ScopedDoctrine\ScopedDoctrineEntity;
 
 $configuration = new Configuration();
-$configuration->setMetadataDriverImpl(new AttributeDriver([__DIR__ . '/fixtures/scoped-doctrine']));
+$configuration->setMetadataDriverImpl(new AttributeDriver([__DIR__ . '/Fixtures/scoped-doctrine']));
 $configuration->enableNativeLazyObjects(true);
 
 $connection = DriverManager::getConnection([

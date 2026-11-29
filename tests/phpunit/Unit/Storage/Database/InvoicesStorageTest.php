@@ -814,7 +814,7 @@ class InvoicesStorageTest extends TestCase
     ]);
     $databaseProvider = \OCP\Server::get(\OCA\RotDrop\Tests\DatabaseProvider::class);
     $database = $databaseProvider->getDatabaseConfig();
-    $process = proc_open([PHP_BINARY, '-d', 'xdebug.mode=off', __DIR__ . '/../../../fixtures/DebitMandatesSynchronizationWorker.php'], [
+    $process = proc_open([PHP_BINARY, '-d', 'xdebug.mode=off', __DIR__ . '/../../../Fixtures/DebitMandatesSynchronizationWorker.php'], [
       0 => ['pipe', 'r'],
       1 => ['pipe', 'w'],
       2 => ['pipe', 'w'],
