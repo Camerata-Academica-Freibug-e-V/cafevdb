@@ -109,7 +109,7 @@ jobs:
         run: make phpunit PHPCOVERAGE='-d xdebug.mode=coverage' PHPUNIT_ARGS='--display-all-issues'
 
       - name: Upload PHPUnit coverage report
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: phpunit-coverage
           path: server/apps/${{ env.APP_NAME }}/build/artifacts/tests/phpunit/code-coverage/
@@ -157,7 +157,7 @@ jobs:
             --admin-user=admin --admin-pass=admin --no-interaction
           php occ config:system:set debug --value=true --type=boolean
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -181,7 +181,7 @@ jobs:
         run: make jstest
 
       - name: Upload Vitest coverage report
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: vitest-coverage
           path: server/apps/${{ env.APP_NAME }}/build/artifacts/tests/vitest/coverage/
@@ -201,13 +201,13 @@ jobs:
           path: gh-pages
 
       - name: Download PHPUnit coverage report
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v7
         with:
           name: phpunit-coverage
           path: coverage-report
 
       - name: Download Vitest coverage report
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v7
         with:
           name: vitest-coverage
           path: vitest-coverage-report
