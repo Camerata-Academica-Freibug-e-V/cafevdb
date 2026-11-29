@@ -78,7 +78,8 @@ class File implements \ArrayAccess
    *
    * As ORM still does not support lazy one-to-one associations from the
    * inverse side we use a OneToMany - ManyToOne trick which inserts a lazy
-   * association in between.
+   * association in between. The unique file_id in FileData limits it to
+   * at most one element.
    */
   #[ORM\OneToMany(targetEntity: FileData::class, mappedBy: 'file', cascade: ['all'], orphanRemoval: true, fetch: 'EXTRA_LAZY')]
   protected Collection $fileData;
@@ -289,6 +290,8 @@ class File implements \ArrayAccess
 
   /**
    * Set FileData.
+   * For a persisted file, update the existing data instead of replacing its
+   * entity: Doctrine may insert the replacement before deleting the orphan.
    *
    * @param FileData $fileData
    *

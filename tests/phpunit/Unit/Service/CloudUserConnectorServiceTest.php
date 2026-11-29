@@ -31,6 +31,7 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 use ReflectionProperty;
+use RuntimeException;
 
 use OCP\App\IAppManager;
 use OCP\Http\Client\IClientService;
@@ -116,6 +117,7 @@ use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\RequestService;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261125155000::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261125161000::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261127091000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261129220000::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\WopiCredentialsViewService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\WopiCredentialStore::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ConnectorDatabaseCredentials::class)]
@@ -461,6 +463,84 @@ class CloudUserConnectorServiceTest extends TestCase
     $this->cloudUserConnectorService->removeUserSqlViews($cloudConnectorDatabase);
 
     $this->unapplyMigrations();
+  }
+
+  /**
+   * @param bool $separateDatabase
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('personalizedViewDatabases')]
+  public function testFileDataMigrationRefreshesViewsAndCanRetry(bool $separateDatabase): void
+  {
+    $this->applyMigrations('20261127091000');
+    $database = $separateDatabase ? $this->databaseProvider->dataBaseName(EnumDatabasePurpose::CLOUD_CONNECTOR) : null;
+    $dbConfig = $this->databaseProvider->getDatabaseConfig();
+    $this->cloudConfig->setSystemValue('dbhost', $dbConfig->databaseServer);
+    $this->cloudConfig->setSystemValue('dbuser', DatabaseProvider::CLOUD_DB_USER);
+    $this->cloudConfig->setSystemValue('dbtype', 'mysql');
+    $this->cloudUserConnectorService->updateMusicianPersonalizedViews($database);
+    $viewDatabase = $database ?? $dbConfig->databaseName;
+    $this->cloudConfig->setAppValue($this->appName, EnumSimpleSettingsKey::MUSICIAN_PERSONALIZED_VIEWS->value, 'on');
+    if ($database !== null) {
+      $this->cloudConfig->setAppValue($this->appName, EnumSimpleSettingsKey::CLOUD_USER_VIEWS_DATABASE->value, $database);
+    }
+
+    $failingConnector = $this->createStub(CloudUserConnectorService::class);
+    $failingConnector->method('updateMusicianPersonalizedViews')->willThrowException(new RuntimeException('Simulated view failure'));
+    try {
+      $this->mockProvider->registerClassInstance(CloudUserConnectorService::class, $failingConnector);
+      try {
+        $this->applyMigrations('latest');
+        self::fail('A failed view refresh must abort the upgrade.');
+      } catch (RuntimeException $exception) {
+        self::assertStringContainsString('retry migration 20261129220000', $exception->getMessage());
+      }
+
+      $this->mockProvider->registerClassInstance(CloudUserConnectorService::class, $this->cloudUserConnectorService);
+      $this->applyMigrations('latest');
+      $connection = $this->entityManager->getConnection();
+      $columns = $connection->fetchFirstColumn(
+        'SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?',
+        [$viewDatabase, 'PersonalizedFileDataView'],
+      );
+      self::assertContains('id', $columns);
+      self::assertNotContains('lazy_file_data_dummy', $columns);
+      $this->assertPersonalizedStorageViews($viewDatabase);
+
+      $this->mockProvider->registerClassInstance(CloudUserConnectorService::class, $failingConnector);
+      try {
+        $this->unapplyMigrations('20261129220000');
+        self::fail('A failed view refresh must abort the rollback.');
+      } catch (RuntimeException $exception) {
+        self::assertStringContainsString('retry migration 20261129220000', $exception->getMessage());
+      }
+
+      $this->mockProvider->registerClassInstance(CloudUserConnectorService::class, $this->cloudUserConnectorService);
+      $this->unapplyMigrations('20261129220000');
+      $columns = $connection->fetchFirstColumn(
+        'SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = ? AND TABLE_NAME = ?',
+        [$viewDatabase, 'PersonalizedFileDataView'],
+      );
+      self::assertContains('lazy_file_data_dummy', $columns);
+      self::assertNotContains('id', $columns);
+      $this->assertPersonalizedStorageViews($viewDatabase);
+    } finally {
+      $this->mockProvider->registerClassInstance(CloudUserConnectorService::class, $this->cloudUserConnectorService);
+      $this->cloudConfig->deleteAppValue($this->appName, EnumSimpleSettingsKey::MUSICIAN_PERSONALIZED_VIEWS->value);
+      $this->cloudConfig->deleteAppValue($this->appName, EnumSimpleSettingsKey::CLOUD_USER_VIEWS_DATABASE->value);
+      $this->cloudUserConnectorService->removeMusicianPersonalizedViews($database);
+      $this->unapplyMigrations();
+    }
+  }
+
+  /** @return array */
+  public static function personalizedViewDatabases(): array
+  {
+    return [
+      'default database' => [false],
+      'separate database' => [true],
+    ];
   }
 
   /** @return void */

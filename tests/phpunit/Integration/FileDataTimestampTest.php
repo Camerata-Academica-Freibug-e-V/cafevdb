@@ -13,7 +13,11 @@ namespace OCA\CAFEVDB\Tests\Integration;
 
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations\SetupMigrationTrait;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use OCA\CAFEVDB\Wrapped\Doctrine\ORM\PersistentCollection;
+use OCA\CAFEVDB\Wrapped\Doctrine\ORM\Tools\SchemaValidator;
 use PHPUnit\Framework\TestCase;
+use ReflectionProperty;
 
 /** Exercise file-data timestamps and their migration against the app database. */
 class FileDataTimestampTest extends TestCase
@@ -36,12 +40,24 @@ class FileDataTimestampTest extends TestCase
       );
 
       $this->applyMigrations('latest');
-      $row = $connection->fetchAssociative('SELECT data, created, updated FROM FileData WHERE file_id = ?', [$id]);
+      $row = $connection->fetchAssociative('SELECT id, data, created, updated FROM FileData WHERE file_id = ?', [$id]);
+      self::assertGreaterThan(0, $row['id']);
       self::assertSame('legacy', $row['data']);
       self::assertNull($row['created']);
       self::assertNull($row['updated']);
 
+      try {
+        $connection->executeStatement(
+          "INSERT INTO FileData (file_id, data_hash, data, type) VALUES (?, ?, ?, 'generic')",
+          [$id, md5('duplicate'), 'duplicate'],
+        );
+        self::fail('A file must not have more than one payload.');
+      } catch (UniqueConstraintViolationException $exception) {
+        self::assertNotEmpty($exception->getMessage());
+      }
+
       $file = $this->entityManager->find(Entities\File::class, $id);
+      self::assertSame((int)$row['id'], $file->getFileData()->getId());
       $file->getFileData()->setData('changed');
       $this->entityManager->flush();
       $this->entityManager->clear();
@@ -61,6 +77,11 @@ class FileDataTimestampTest extends TestCase
       $row = $connection->fetchAssociative('SELECT created, updated FROM FileData WHERE file_id = ?', [$newId]);
       self::assertNotNull($row['created']);
       self::assertNotNull($row['updated']);
+
+      $this->unapplyMigrations('20261129220000');
+      $row = $connection->fetchAssociative('SELECT data, lazy_file_data_dummy FROM FileData WHERE file_id = ?', [$id]);
+      self::assertSame('changed', $row['data']);
+      self::assertSame(1, (int)$row['lazy_file_data_dummy']);
     } finally {
       $this->unapplyMigrations();
     }
@@ -75,6 +96,8 @@ class FileDataTimestampTest extends TestCase
         $metadata = $this->entityManager->getClassMetadata($class);
         self::assertTrue($metadata->hasField('created'));
         self::assertTrue($metadata->hasField('updated'));
+        $entityManager = $this->entityManager->getWrappedObject();
+        self::assertSame([], new SchemaValidator($entityManager)->validateClass($entityManager->getClassMetadata($class)));
       }
 
       foreach ([new Entities\File('plain.txt', 'before', 'text/plain'), new Entities\EncryptedFile('sealed.txt', 'before', 'text/plain')] as $file) {
@@ -88,7 +111,12 @@ class FileDataTimestampTest extends TestCase
         $this->entityManager->clear();
 
         $file = $this->entityManager->find($file::class, $id);
+        $collection = new ReflectionProperty(Entities\File::class, 'fileData')->getValue($file);
+        self::assertInstanceOf(PersistentCollection::class, $collection);
+        self::assertFalse($collection->isInitialized());
+        self::assertArrayNotHasKey(Entities\FileData::class, $this->entityManager->getUnitOfWork()->getIdentityMap());
         $data = $file->getFileData();
+        self::assertArrayHasKey(Entities\FileData::class, $this->entityManager->getUnitOfWork()->getIdentityMap());
         $created = $data->getCreated();
         self::assertNotNull($created);
         self::assertSame('2000-01-01', $data->getUpdated()->format('Y-m-d'));
@@ -102,6 +130,25 @@ class FileDataTimestampTest extends TestCase
         self::assertEquals($created, $data->getCreated());
         self::assertGreaterThan('2000-01-01', $data->getUpdated()->format('Y-m-d'));
       }
+
+      $connection = $this->entityManager->getConnection();
+      $connection->executeStatement(
+        "INSERT INTO Files (file_name, mime_type, size, type) VALUES ('image.png', 'image/png', 5, 'image')",
+      );
+      $id = $connection->lastInsertId();
+      $connection->executeStatement(
+        "INSERT INTO FileData (file_id, data_hash, data, type) VALUES (?, ?, ?, 'image')",
+        [$id, md5('image'), 'image'],
+      );
+      $this->entityManager->clear();
+
+      $file = $this->entityManager->find(Entities\Image::class, $id);
+      $collection = new ReflectionProperty(Entities\File::class, 'fileData')->getValue($file);
+      self::assertInstanceOf(PersistentCollection::class, $collection);
+      self::assertFalse($collection->isInitialized());
+      self::assertArrayNotHasKey(Entities\FileData::class, $this->entityManager->getUnitOfWork()->getIdentityMap());
+      self::assertInstanceOf(Entities\ImageFileData::class, $file->getFileData());
+      self::assertSame('image', $file->getData());
     } finally {
       $this->unapplyMigrations();
     }
