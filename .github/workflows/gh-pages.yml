@@ -36,7 +36,7 @@ jobs:
         run: git config --global url."https://github.com/".insteadOf "git@github.com:"
 
       - name: Checkout modified Nextcloud server
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.NC_REPO }}
           ref: ${{ env.NC_BRANCH }}
@@ -44,20 +44,20 @@ jobs:
           path: server
 
       - name: Checkout app
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: server/apps/${{ env.APP_NAME }}
           submodules: recursive
 
       - name: Checkout gh-pages branch where the Makefile expects it
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: gh-pages
           path: server/apps/${{ env.APP_NAME }}/build/artifacts/doc/gh-pages
           fetch-depth: 2
 
       - name: Checkout members app
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.MEMBERS_APP_REPO }}
           ref: ${{ env.MEMBERS_APP_BRANCH }}
@@ -90,7 +90,7 @@ jobs:
           tools: composer:v2
           ini-values: apc.enable_cli=1, memory_limit=1G
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
 
@@ -150,7 +150,7 @@ jobs:
           php occ "${APP_NAME}:database:migrate" -v \
             --user="${cafevdb_user}" --password-file="${password_file}"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm

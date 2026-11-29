@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout modified Nextcloud server
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.NC_REPO }}
           ref: ${{ env.NC_BRANCH }}
@@ -28,7 +28,7 @@ jobs:
           path: server
 
       - name: Checkout app
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: server/apps/${{ env.APP_NAME }}
           submodules: recursive
@@ -38,7 +38,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libxml-xpath-perl 7zip curl
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
 
@@ -58,7 +58,7 @@ jobs:
             --admin-user=admin --admin-pass=admin --no-interaction
           php occ config:system:set debug --value=true --type=boolean
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm

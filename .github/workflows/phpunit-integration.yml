@@ -22,7 +22,7 @@ jobs:
       MARIADB_MAJOR: '12'
     steps:
       - name: Checkout modified Nextcloud server
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.NC_REPO }}
           ref: ${{ env.NC_BRANCH }}
@@ -30,7 +30,7 @@ jobs:
           path: server
 
       - name: Checkout app
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: server/apps/${{ env.APP_NAME }}
           submodules: recursive

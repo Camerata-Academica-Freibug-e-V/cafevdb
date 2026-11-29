@@ -13,7 +13,7 @@ jobs:
   phpmd:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Checkout build-system patches
         run: git -c url."https://github.com/".insteadOf="git@github.com:" submodule update --init dev-scripts/lib
