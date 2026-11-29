@@ -29,6 +29,7 @@ use OCA\RotDrop\DevScripts\PhpToTypeScript;
 use ReflectionClass;
 
 use OCP\AppFramework\OCSController;
+use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute as CoreAttributes;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\IL10N;
@@ -71,21 +72,21 @@ class MusiciansController extends OCSController
   /**
    * Search by user-id and names. Pattern may contain wildcards (* and %).
    *
-   * @param string $pattern
+   * @param string $pattern The search pattern.
    *
-   * @param null|int $limit
+   * @param null|int $limit Return at most that many musicians.
    *
-   * @param null|int $offset
+   * @param null|int $offset Start at the given offset.
    *
-   * @param null|string $projectName
+   * @param null|string $projectName Restrict the search to the participants of the named project.
    *
-   * @param null|int $projectId
+   * @param null|int $projectId Restrict the search to the participants of the project with the given id.
    *
-   * @param array $ids
+   * @param list<int> $ids Additionally return the musicians with these ids.
    *
-   * @param string $scope
+   * @param string $scope The search scope, one of the values of EnumMusiciansSearchScope.
    *
-   * @return DataResponse
+   * @return DataResponse<Http::STATUS_OK, array<string, mixed>, array{}>
    */
   #[CoreAttributes\NoAdminRequired]
   #[CoreAttributes\ApiRoute(verb: 'GET', url: '/' . self::END_POINT . '/{pattern}', defaults: ['pattern' => ''])]
