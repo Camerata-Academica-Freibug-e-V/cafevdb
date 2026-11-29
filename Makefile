@@ -131,17 +131,6 @@ $(PHPUNIT): composer.lock $(PHPUNIT_COMPOSER_JSON) $(PHPUNIT_COMPOSER_LOCK)
 	  $(COMPOSER) bin phpunit install && touch $@; \
 	fi
 
-# The shared php-to-typescript lock lags behind (v2.0.4 misses the fix for
-# descendant namespace imports), so use an app-local, unlocked tool environment
-# resolving the newest release instead of the shared one.
-TS_TYPES_LOCAL_DIR = $(ABSSRCDIR)/vendor-bin/php-to-typescript
-TS_TYPES_AUTOLOAD = $(TS_TYPES_LOCAL_DIR)/vendor/autoload.php
-TS_TYPES_COMPOSER_DEPS = $(TS_TYPES_LOCAL_DIR)/composer.json
-TS_TYPES_PACKAGE_DIR = $(TS_TYPES_LOCAL_DIR)/vendor/rotdrop/php-to-typescript
-$(TS_TYPES_LOCAL_DIR)/vendor/autoload.php: $(TS_TYPES_LOCAL_DIR)/composer.json
-	$(COMPOSER) -d$(TS_TYPES_LOCAL_DIR) update --no-interaction && touch $@
-$(TS_TYPES_FILES): $(TS_TYPES_LOCAL_DIR)/vendor/autoload.php
-
 # Copy from node_modules/ to 3rdparty/tinymce/
 .PHONY: tinymce
 tinymce: $(ABSSRCDIR)/3rdparty/tinymce/__ready__
