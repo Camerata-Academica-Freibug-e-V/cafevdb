@@ -47,10 +47,158 @@
         }
     },
     "paths": {
-        "/ocs/v2.php/apps/cafevdb/api/v1/maintenance/encryption/recrypt/{userId}": {
+        "/ocs/v2.php/apps/cafevdb/api/v1/maintenance/encryption/recrypt": {
             "get": {
                 "operationId": "encryption-get-recrypt-requests",
-                "summary": "Get the pending recryption requests, optionally of a single user",
+                "summary": "Get all pending recryption requests",
+                "tags": [
+                    "encryption"
+                ],
+                "security": [
+                    {
+                        "bearer_auth": []
+                    },
+                    {
+                        "basic_auth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "name": "OCS-APIRequest",
+                        "in": "header",
+                        "description": "Required to be true for the API request to pass",
+                        "required": true,
+                        "schema": {
+                            "type": "boolean",
+                            "default": true
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "The operation result.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "ocs"
+                                    ],
+                                    "properties": {
+                                        "ocs": {
+                                            "type": "object",
+                                            "required": [
+                                                "meta",
+                                                "data"
+                                            ],
+                                            "properties": {
+                                                "meta": {
+                                                    "$ref": "#/components/schemas/OCSMeta"
+                                                },
+                                                "data": {
+                                                    "type": "object",
+                                                    "required": [
+                                                        "requests",
+                                                        "messages"
+                                                    ],
+                                                    "properties": {
+                                                        "requests": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "required": [
+                                                                    "userId",
+                                                                    "timeStamp"
+                                                                ],
+                                                                "properties": {
+                                                                    "userId": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "timeStamp": {
+                                                                        "type": "integer",
+                                                                        "format": "int64"
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "messages": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The current user is not authorized to view recryption requests for this scope.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "ocs"
+                                    ],
+                                    "properties": {
+                                        "ocs": {
+                                            "type": "object",
+                                            "required": [
+                                                "meta",
+                                                "data"
+                                            ],
+                                            "properties": {
+                                                "meta": {
+                                                    "$ref": "#/components/schemas/OCSMeta"
+                                                },
+                                                "data": {}
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Current user is not logged in",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "ocs"
+                                    ],
+                                    "properties": {
+                                        "ocs": {
+                                            "type": "object",
+                                            "required": [
+                                                "meta",
+                                                "data"
+                                            ],
+                                            "properties": {
+                                                "meta": {
+                                                    "$ref": "#/components/schemas/OCSMeta"
+                                                },
+                                                "data": {}
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/ocs/v2.php/apps/cafevdb/api/v1/maintenance/encryption/recrypt/{userId}": {
+            "get": {
+                "operationId": "encryption-get-recrypt-request",
+                "summary": "Get the pending recryption request for a single user",
                 "tags": [
                     "encryption"
                 ],
@@ -66,12 +214,10 @@
                     {
                         "name": "userId",
                         "in": "path",
-                        "description": "Restrict the result to this user, defaults to all users.",
+                        "description": "Restrict the result to this user.",
                         "required": true,
                         "schema": {
-                            "type": "string",
-                            "nullable": true,
-                            "default": null
+                            "type": "string"
                         }
                     },
                     {
@@ -108,10 +254,66 @@
                                                 },
                                                 "data": {
                                                     "type": "object",
-                                                    "additionalProperties": {
-                                                        "type": "object"
+                                                    "required": [
+                                                        "requests",
+                                                        "messages"
+                                                    ],
+                                                    "properties": {
+                                                        "requests": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "object",
+                                                                "required": [
+                                                                    "userId",
+                                                                    "timeStamp"
+                                                                ],
+                                                                "properties": {
+                                                                    "userId": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "timeStamp": {
+                                                                        "type": "integer",
+                                                                        "format": "int64"
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        "messages": {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string"
+                                                            }
+                                                        }
                                                     }
                                                 }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The current user is not authorized to view recryption requests for this scope.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "ocs"
+                                    ],
+                                    "properties": {
+                                        "ocs": {
+                                            "type": "object",
+                                            "required": [
+                                                "meta",
+                                                "data"
+                                            ],
+                                            "properties": {
+                                                "meta": {
+                                                    "$ref": "#/components/schemas/OCSMeta"
+                                                },
+                                                "data": {}
                                             }
                                         }
                                     }
@@ -207,10 +409,56 @@
                                                 },
                                                 "data": {
                                                     "type": "object",
-                                                    "additionalProperties": {
-                                                        "type": "object"
+                                                    "required": [
+                                                        "ownerId",
+                                                        "request"
+                                                    ],
+                                                    "properties": {
+                                                        "ownerId": {
+                                                            "type": "string"
+                                                        },
+                                                        "request": {
+                                                            "type": "object",
+                                                            "required": [
+                                                                "timestamp"
+                                                            ],
+                                                            "properties": {
+                                                                "timestamp": {
+                                                                    "type": "integer",
+                                                                    "format": "int64"
+                                                                }
+                                                            }
+                                                        }
                                                     }
                                                 }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "The current user is not authorized to view recryption requests for this scope.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "ocs"
+                                    ],
+                                    "properties": {
+                                        "ocs": {
+                                            "type": "object",
+                                            "required": [
+                                                "meta",
+                                                "data"
+                                            ],
+                                            "properties": {
+                                                "meta": {
+                                                    "$ref": "#/components/schemas/OCSMeta"
+                                                },
+                                                "data": {}
                                             }
                                         }
                                     }
