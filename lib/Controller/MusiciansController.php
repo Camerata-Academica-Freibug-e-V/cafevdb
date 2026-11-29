@@ -70,11 +70,11 @@ class MusiciansController extends OCSController
   // phpcs:enable
 
   /**
-   * Search by user-id and names. Pattern may contain wildcards (* and %).
+   * Search by user-id and names. Pattern may contain wildcards (* and %)
    *
    * @param string $pattern The search pattern.
    *
-   * @param null|int $limit Return at most that many musicians.
+   * @param null|int<1, 1000> $limit Return at most that many musicians.
    *
    * @param null|int $offset Start at the given offset.
    *
@@ -87,6 +87,8 @@ class MusiciansController extends OCSController
    * @param string $scope The search scope, one of the values of EnumMusiciansSearchScope.
    *
    * @return DataResponse<Http::STATUS_OK, array<string, mixed>, array{}>
+   *
+   * 200: The operation result.
    */
   #[CoreAttributes\NoAdminRequired]
   #[CoreAttributes\ApiRoute(verb: 'GET', url: '/' . self::END_POINT . '/{pattern}', defaults: ['pattern' => ''])]
