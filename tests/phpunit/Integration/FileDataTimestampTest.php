@@ -96,7 +96,8 @@ class FileDataTimestampTest extends TestCase
         $metadata = $this->entityManager->getClassMetadata($class);
         self::assertTrue($metadata->hasField('created'));
         self::assertTrue($metadata->hasField('updated'));
-        self::assertSame([], new SchemaValidator($this->entityManager)->validateClass($metadata));
+        $entityManager = $this->entityManager->getWrappedObject();
+        self::assertSame([], new SchemaValidator($entityManager)->validateClass($entityManager->getClassMetadata($class)));
       }
 
       foreach ([new Entities\File('plain.txt', 'before', 'text/plain'), new Entities\EncryptedFile('sealed.txt', 'before', 'text/plain')] as $file) {
