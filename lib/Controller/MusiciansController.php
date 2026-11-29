@@ -29,6 +29,7 @@ use OCA\RotDrop\DevScripts\PhpToTypeScript;
 use ReflectionClass;
 
 use OCP\AppFramework\OCSController;
+use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute as CoreAttributes;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\IL10N;
@@ -68,24 +69,29 @@ class MusiciansController extends OCSController
   }
   // phpcs:enable
 
+  // The OpenAPI extractor requires list<int> for JSON arrays.
+  // phpcs:disable Squiz.Commenting.FunctionComment.IncorrectTypeHint
   /**
-   * Search by user-id and names. Pattern may contain wildcards (* and %).
+   * Search by user-id and names. Pattern may contain wildcards (* and %)
    *
-   * @param string $pattern
+   * @param string $pattern The search pattern.
    *
-   * @param null|int $limit
+   * @param null|int $limit Return at most that many musicians.
    *
-   * @param null|int $offset
+   * @param null|int $offset Start at the given offset.
    *
-   * @param null|string $projectName
+   * @param null|string $projectName Restrict the search to the participants of the named project.
    *
-   * @param null|int $projectId
+   * @param null|int $projectId Restrict the search to the participants of the project with the given id.
    *
-   * @param array $ids
+   * @param list<int> $ids Additionally return the musicians with these ids.
    *
-   * @param string $scope
+   * @param string $scope The search scope, one of the values of EnumMusiciansSearchScope.
    *
-   * @return DataResponse
+   * @return DataResponse<Http::STATUS_OK|Http::STATUS_BAD_REQUEST, array<string, mixed>, array{}>
+   *
+   * 200: The operation result.
+   * 400: The requested search scope is not supported.
    */
   #[CoreAttributes\NoAdminRequired]
   #[CoreAttributes\ApiRoute(verb: 'GET', url: '/' . self::END_POINT . '/{pattern}', defaults: ['pattern' => ''])]
@@ -98,6 +104,7 @@ class MusiciansController extends OCSController
     array $ids = [],
     string $scope = EnumMusiciansSearchScope::MUSICIANS->value,
   ): DataResponse {
+    // phpcs:enable Squiz.Commenting.FunctionComment.IncorrectTypeHint
 
     $scope = EnumMusiciansSearchScope::get($scope);
 

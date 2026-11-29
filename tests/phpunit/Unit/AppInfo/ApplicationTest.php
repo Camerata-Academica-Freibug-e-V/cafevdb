@@ -22,7 +22,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-namespace OCA\CAFEVDB\Tests\Unit\Maintenance;
+namespace OCA\CAFEVDB\Tests\Unit\AppInfo;
 
 use Throwable;
 use UnexpectedValueException;

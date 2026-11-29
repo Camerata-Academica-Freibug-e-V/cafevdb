@@ -24,7 +24,7 @@
  * @phpcs:disable PSR1.Classes.ClassDeclaration.MultipleClasses
  */
 
-namespace OCA\CAFEVDB\Tests\Unit\Toolkit\Traits;
+namespace OCA\CAFEVDB\Tests\Unit\EmailForm;
 
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;

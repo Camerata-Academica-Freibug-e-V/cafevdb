@@ -75,11 +75,36 @@ MAKEFILE_DEP = Makefile
 # Needed before the include of phpdoc.mk as it is used in a prerequisite list.
 APP_BUILD_HASH = app-git-build-hash
 
+# Use the shared, locked tool environments of the build-system (build/vendor-bin).
+SHARED_VENDOR_BIN = 1
+
 include $(DEV_LIB_DIR)/makefile/app.mk
 include $(DEV_LIB_DIR)/makefile/phpunit.mk
 PHPUNIT_ARGS += --stop-on-failure --stop-on-error
 include $(DEV_LIB_DIR)/makefile/phpdoc.mk
 include $(ABSSRCDIR)/dev-scripts/word-splitter.mk
+
+# The generated OpenAPI specifications are tracked in git.
+OPENAPI_BRANCH ?= chore/update-openapi
+OPENAPI_REPO ?= Camerata-Academica-Freibug-e-V/cafevdb
+OPENAPI_FILES ?= openapi.json openapi-full.json openapi-administration.json
+
+commit-openapi: openapi ## Regenerate the OpenAPI specs and open a draft pull request (no-op if unchanged)
+	@if git diff --quiet HEAD -- $(OPENAPI_FILES) && [ -z "$$(git ls-files --others --exclude-standard -- $(OPENAPI_FILES))" ]; then\
+	  echo "The OpenAPI specifications are unchanged, nothing to do.";\
+	else\
+	  base=$$(git rev-parse --abbrev-ref HEAD) && \
+	  git checkout -B "$(OPENAPI_BRANCH)" && \
+	  git add -- $(OPENAPI_FILES) && \
+	  git commit -m "chore(openapi): update the OpenAPI specifications" -- $(OPENAPI_FILES) && \
+	  git push -u origin "$(OPENAPI_BRANCH)" && \
+	  { gh pr create --repo "$(OPENAPI_REPO)" --draft --base "$$base" --head "$(OPENAPI_BRANCH)" \
+	      --title "chore(openapi): update the OpenAPI specifications" \
+	      --body "Automated regeneration of the OpenAPI specifications." \
+	    || echo "A pull request for $(OPENAPI_BRANCH) may already exist."; }; \
+	  status=$$?; git checkout "$$base"; exit $$status;\
+	fi
+.PHONY: commit-openapi
 
 DOC_BUILD_DIR = $(ABSBUILDDIR)/artifacts/doc
 SOURCE_BUILD_DIR = $(BUILDDIR)/artifacts/source
@@ -93,15 +118,6 @@ fi
 .PHONY: post-build
 
 build dev: post-build word-splitter
-
-PHPUNIT_COMPOSER_JSON = $(ABSSRCDIR)/vendor-bin/phpunit/composer.json
-PHPUNIT_COMPOSER_LOCK = $(wildcard $(ABSSRCDIR)/vendor-bin/phpunit/composer.lock)
-$(PHING) $(PHPUNIT): composer.lock $(PHPUNIT_COMPOSER_JSON) $(PHPUNIT_COMPOSER_LOCK)
-	if [ ! -f $(ABSSRCDIR)/vendor-bin/phpunit/composer.lock ] || [ $(PHPUNIT_COMPOSER_JSON) -nt $(ABSSRCDIR)/vendor-bin/phpunit/composer.lock ]; then \
-	  $(COMPOSER) bin phpunit update && touch $@; \
-	else \
-	  $(COMPOSER) bin phpunit install && touch $@; \
-	fi
 
 # Copy from node_modules/ to 3rdparty/tinymce/
 .PHONY: tinymce
@@ -339,9 +355,8 @@ verifydb: orm-clear-cache $(ABSSRCDIR)/$(SCOPED_VENDOR_DIR)
 updatesql: orm-clear-cache $(ABSSRCDIR)/$(SCOPED_VENDOR_DIR)
 	$(ORM_CLI) orm:schema-tool:update --dump-sql
 
-run-jstest:
-	npm run test
-.PHONY: run-jstest
+# The frontend tests generate their fixtures with the PHP test framework.
+run-frontend-tests: $(PHPUNIT_DEPS)
 
-jstest: dev-setup ts-app-config ts-types-files run-jstest post-build ## Runs integration test for TypeScript code
+jstest: frontend-tests ## Alias for frontend-tests
 .PHONY: jstest

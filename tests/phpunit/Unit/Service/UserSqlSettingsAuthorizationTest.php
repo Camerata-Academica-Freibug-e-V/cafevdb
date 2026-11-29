@@ -65,7 +65,7 @@ class UserSqlSettingsAuthorizationTest extends TestCase
     bool $allowed,
   ): void {
     if (!class_exists(UserSqlAdminSettings::class)) {
-      require_once __DIR__ . '/../../fixtures/user-sql-admin-settings.php';
+      require_once __DIR__ . '/../../Fixtures/user-sql-admin-settings.php';
     }
     $settings = (new ReflectionClass(UserSqlAdminSettings::class))->newInstanceWithoutConstructor();
     $user = $this->createStub(IUser::class);

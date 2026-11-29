@@ -28,6 +28,7 @@ use OCA\RotDrop\DevScripts\PhpToTypeScript;
 
 use Throwable;
 
+use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute as CoreAttributes;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\Http\Response;
@@ -79,16 +80,19 @@ class EncryptionController extends OCSController
   // phpcs:enable
 
   /**
-   * @param null|string $userId
+   * Get the pending recryption requests, optionally of a single user
    *
-   * @return Response
+   * @param null|string $userId Restrict the result to this user, defaults to all users.
+   *
+   * @return DataResponse<Http::STATUS_OK, array<string, mixed>, array{}>
+   *
+   * 200: The operation result.
    */
   #[CoreAttributes\NoAdminRequired]
   #[Attributes\NoGroupMemberRequired]
   #[CoreAttributes\ApiRoute(
     verb: 'GET',
     url: '/' . self::BASE_PATH . '/' . self::END_POINT_RECRYPT . '/{userId}',
-    requirements: [ 'apiVersion' => 'v1' ],
     defaults: [ 'userId' => null ],
   )]
   public function getRecryptRequests(?string $userId = null):Response
@@ -104,17 +108,20 @@ class EncryptionController extends OCSController
   }
 
   /**
-   * @param null|string $userId
+   * Delete the recryption request of the given user
    *
-   * @param bool $notifyUser
+   * @param string $userId The id of the requesting user.
    *
-   * @return Response
+   * @param bool $notifyUser Notify the user about the denied request.
+   *
+   * @return DataResponse<Http::STATUS_OK, array<string, mixed>, array{}>
+   *
+   * 200: The operation result.
    */
   #[CoreAttributes\AuthorizedAdminSetting(settings: \OCA\CAFEVDB\Settings\Admin::class)]
   #[CoreAttributes\ApiRoute(
     verb: 'DELETE',
     url: '/' . self::BASE_PATH . '/' . self::END_POINT_RECRYPT . '/{userId}',
-    requirements: [ 'apiVersion' => 'v1' ],
   )]
   public function deleteRecryptRequest(string $userId, bool $notifyUser = true):Response
   {
@@ -132,16 +139,19 @@ class EncryptionController extends OCSController
   }
 
   /**
-   * @param null|string $userId
+   * Submit a recryption request for the given user
    *
-   * @return Response
+   * @param string $userId The id of the requesting user.
+   *
+   * @return DataResponse<Http::STATUS_OK, array<string, mixed>, array{}>
+   *
+   * 200: The operation result.
    */
   #[CoreAttributes\NoAdminRequired]
   #[Attributes\NoGroupMemberRequired]
   #[CoreAttributes\ApiRoute(
     verb: 'PUT',
     url: '/' . self::BASE_PATH . '/' . self::END_POINT_RECRYPT . '/{userId}',
-    requirements: [ 'apiVersion' => 'v1' ],
   )]
   public function putRecryptRequest(string $userId):Response
   {
@@ -158,19 +168,20 @@ class EncryptionController extends OCSController
 
   /**
    * Remove the row access token from the database table and the cloud's user
-   * settings.
+   * settings
    *
-   * @param string $userId
+   * @param string $userId The id of the user whose access is revoked.
    *
-   * @param bool $allowFailure
+   * @param bool $allowFailure Report failures in the response instead of throwing.
    *
-   * @return Response
+   * @return DataResponse<Http::STATUS_OK, array<string, mixed>, array{}>
+   *
+   * 200: The operation result.
    */
   #[CoreAttributes\AuthorizedAdminSetting(settings: \OCA\CAFEVDB\Settings\Admin::class)]
   #[CoreAttributes\ApiRoute(
     verb: 'POST',
     url: '/' . self::BASE_PATH . '/' . self::END_POINT_REVOKE . '/{userId}',
-    requirements: [ 'apiVersion' => 'v1' ],
   )]
   public function revokeCloudAccess(string $userId, bool $allowFailure = false):Response
   {
@@ -205,19 +216,22 @@ class EncryptionController extends OCSController
   }
 
   /**
-   * @param null|string $userId
+   * Handle the recryption request of the given user
    *
-   * @param bool $notifyUser
+   * @param string $userId The id of the requesting user.
    *
-   * @param bool $allowFailure
+   * @param bool $notifyUser Notify the user about the handled request.
    *
-   * @return Response
+   * @param bool $allowFailure Report failures in the response instead of throwing.
+   *
+   * @return DataResponse<Http::STATUS_OK, array<string, mixed>, array{}>
+   *
+   * 200: The operation result.
    */
   #[CoreAttributes\AuthorizedAdminSetting(settings: \OCA\CAFEVDB\Settings\Admin::class)]
   #[CoreAttributes\ApiRoute(
     verb: 'POST',
     url: '/' . self::BASE_PATH . '/' . self::END_POINT_RECRYPT . '/{userId}',
-    requirements: [ 'apiVersion' => 'v1' ],
   )]
   public function handleRecryptRequest(string $userId, bool $notifyUser = true, bool $allowFailure = false):Response
   {
@@ -257,27 +271,28 @@ class EncryptionController extends OCSController
   }
 
   /**
-   * Handle bulk recryption requests.
+   * Handle bulk recryption requests
    *
    * @param bool $grantAccess If true grant access, if false deny access.
    *
-   * @param bool $includeDisabled
+   * @param bool $includeDisabled Include disabled cloud accounts.
    *
-   * @param bool $includeDeactivated
+   * @param bool $includeDeactivated Include deactivated cloud accounts.
    *
    * @param int $offset Start at the given offset.
    *
-   * @param int $limit Work at most on that many musicians before returning.
+   * @param int $limit Work at most on that many musicians before returning. If both offset and limit are zero, only the number of matching musicians is returned.
    *
-   * @param int $projectId
+   * @param int $projectId Restrict the operation to the participants of the given project, 0 for all musicians.
    *
-   * @return Response
+   * @return DataResponse<Http::STATUS_OK, array<string, mixed>, array{}>
+   *
+   * 200: The operation result.
    */
   #[CoreAttributes\AuthorizedAdminSetting(settings: \OCA\CAFEVDB\Settings\Admin::class)]
   #[CoreAttributes\ApiRoute(
     verb: 'POST',
     url: '/' . self::BASE_PATH . '/' . self::END_POINT_BULK_ENCRYPTION,
-    requirements: [ 'apiVersion' => 'v1' ],
   )]
   public function bulkRecryptionRequest(bool $grantAccess, bool $includeDisabled, bool $includeDeactivated, int $offset, int $limit = 1, int $projectId = 0):Response
   {

@@ -22,7 +22,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-namespace OCA\CAFEVDB\Tests\Unit\Common;
+namespace OCA\CAFEVDB\Tests\Unit\Toolkit\Common;
 
 use OutOfBoundsException;
 use InvalidArgumentException;

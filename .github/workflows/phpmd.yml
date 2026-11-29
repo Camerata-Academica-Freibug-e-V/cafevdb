@@ -13,7 +13,7 @@ jobs:
   phpmd:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Checkout build-system patches
         run: git -c url."https://github.com/".insteadOf="git@github.com:" submodule update --init dev-scripts/lib
@@ -26,13 +26,12 @@ jobs:
           tools: composer:v2
 
       - name: Install PHPMD
-        working-directory: vendor-bin/phpmd
-        run: composer install --no-interaction --no-progress
+        run: sh dev-scripts/lib/scripts/install-vendor-bin.sh "$PWD/dev-scripts/lib" "$PWD/build/vendor-bin" phpmd bin/phpmd --no-interaction --no-progress
 
       - name: Check lib/
         # The patched single-command entry point cannot dispatch worker subcommands.
         run: >-
-          vendor-bin/phpmd/vendor/bin/phpmd lib/ --format text --ruleset .phpmd.xml
+          build/vendor-bin/phpmd/vendor/bin/phpmd lib/ --format text --ruleset .phpmd.xml
           --suffixes php --exclude '*/lib/Service/IMAP/*'
           --exclude '*/lib/Legacy/PhpMyEdit/*'
           --exclude '*/lib/Database/Doctrine/ORM/Proxies/*' --threads 1 --no-cache
@@ -40,5 +39,5 @@ jobs:
       - name: Check tests/phpunit/
         # The patched single-command entry point cannot dispatch worker subcommands.
         run: >-
-          vendor-bin/phpmd/vendor/bin/phpmd tests/phpunit/ --format text --ruleset .phpmd.xml
+          build/vendor-bin/phpmd/vendor/bin/phpmd tests/phpunit/ --format text --ruleset .phpmd.xml
           --suffixes php --threads 1 --no-cache

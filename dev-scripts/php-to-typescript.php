@@ -34,7 +34,7 @@ try {
   require_once(__DIR__ . '/lib/scripts/console-setup.php');
   require_once($appDir . '/vendor/autoload.php');
   require_once($appDir . '/vendor-wrapped/autoload.php');
-  $autoloader = require_once($appDir . '/vendor-bin/php-to-typescript/vendor/autoload.php');
+  $autoloader = require_once(getenv('TS_TYPES_AUTOLOAD') ?: $appDir . '/build/vendor-bin/php-to-typescript/vendor/autoload.php');
 } catch (\Throwable $t) {
   fwrite(STDERR, 'Composer autoloads not set up: ' . $t->getMessage() . PHP_EOL);
   exit(1);

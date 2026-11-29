@@ -72,6 +72,11 @@
   "autoload": {
     "files": ["lib/Common/Functions.php"]
   },
+  "autoload-dev": {
+    "psr-4": {
+      "OCA\\CAFEVDB\\Tests\\": "tests/phpunit/"
+    }
+  },
   "repositories": [
     {
       "type": "path",

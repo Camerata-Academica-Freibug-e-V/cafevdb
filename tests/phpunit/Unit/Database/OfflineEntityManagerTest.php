@@ -95,7 +95,8 @@ class OfflineEntityManagerTest extends TestCase
   /** @return void */
   public function testMetadataWithExplicitServerVersion(): void
   {
-    require_once dirname(__DIR__, 4) . '/vendor-bin/php-to-typescript/vendor/autoload.php';
+    require_once getenv('TS_TYPES_AUTOLOAD')
+      ?: dirname(__DIR__, 4) . '/build/vendor-bin/php-to-typescript/vendor/autoload.php';
 
     $entityManager = $this->createEntityManager('11.7.0-MariaDB');
     $entityManager->decorateClassMetadata(false);

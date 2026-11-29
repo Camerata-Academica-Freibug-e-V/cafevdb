@@ -22,7 +22,7 @@ jobs:
       MARIADB_MAJOR: '12'
     steps:
       - name: Checkout modified Nextcloud server
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.NC_REPO }}
           ref: ${{ env.NC_BRANCH }}
@@ -30,7 +30,7 @@ jobs:
           path: server
 
       - name: Checkout app
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: server/apps/${{ env.APP_NAME }}
           submodules: recursive
@@ -89,6 +89,14 @@ jobs:
         working-directory: server/apps/${{ env.APP_NAME }}
         run: php tests/phpunit/verify-scoped-doctrine.php
 
+      - name: Generate OpenAPI specification
+        working-directory: server/apps/${{ env.APP_NAME }}
+        run: make openapi
+
+      - name: Check that the tracked OpenAPI specifications are current
+        working-directory: server/apps/${{ env.APP_NAME }}
+        run: git diff --exit-code -- openapi.json openapi-full.json openapi-administration.json
+
       - name: Enable app
         working-directory: server
         run: php occ app:enable ${{ env.APP_NAME }}
@@ -99,4 +107,6 @@ jobs:
 
       - name: Run PHPUnit integration suite
         working-directory: server/apps/${{ env.APP_NAME }}
-        run: vendor-bin/phpunit/vendor/bin/phpunit -c phpunit.integration.xml
+        run: |
+          sh dev-scripts/lib/scripts/install-vendor-bin.sh "$PWD/dev-scripts/lib" "$PWD/build/vendor-bin" phpunit bin/phpunit --no-interaction --no-progress
+          build/vendor-bin/phpunit/vendor/bin/phpunit -c phpunit.integration.xml
