@@ -74,7 +74,7 @@ class MusiciansController extends OCSController
    *
    * @param string $pattern The search pattern.
    *
-   * @param null|int<1, 1000> $limit Return at most that many musicians.
+   * @param null|int $limit Return at most that many musicians.
    *
    * @param null|int $offset Start at the given offset.
    *
@@ -82,7 +82,7 @@ class MusiciansController extends OCSController
    *
    * @param null|int $projectId Restrict the search to the participants of the project with the given id.
    *
-   * @param list<int> $ids Additionally return the musicians with these ids.
+   * @param array<int> $ids Additionally return the musicians with these ids.
    *
    * @param string $scope The search scope, one of the values of EnumMusiciansSearchScope.
    *
