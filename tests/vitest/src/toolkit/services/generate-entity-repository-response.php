@@ -29,7 +29,7 @@
 
 $appDir = __DIR__ . '/../../../../../';
 
-require_once($appDir . 'vendor-bin/phpunit/vendor/autoload.php');
+require_once($appDir . 'build/vendor-bin/phpunit/vendor/autoload.php');
 require_once($appDir . 'tests/phpunit/bootstrap.php');
 
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;

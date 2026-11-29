@@ -29,7 +29,9 @@ date_default_timezone_set('UTC');
 putenv('TEST_DONT_LOAD_APPS=1');
 require_once __DIR__ . '/../../../../tests/bootstrap.php';
 
-require_once __DIR__ . "/../../vendor-bin/phpunit/vendor/autoload.php";
+$phpunitAutoloader = require_once __DIR__ . "/../../build/vendor-bin/phpunit/vendor/autoload.php";
+$phpunitAutoloader->addPsr4('OCA\\CAFEVDB\\', __DIR__ . '/../../lib/');
+$phpunitAutoloader->addPsr4('OCA\\CAFEVDB\\Tests\\', __DIR__);
 require_once __DIR__ . "/../../vendor/autoload.php";
 require_once __DIR__ . "/../../vendor-wrapped/autoload.php";
 
