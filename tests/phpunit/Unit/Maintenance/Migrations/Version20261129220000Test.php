@@ -9,6 +9,8 @@
 
 namespace OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations;
 
+use OCA\CAFEVDB\Common\ConsoleLogger;
+use OCA\CAFEVDB\Database\Doctrine\DeprecationLogger;
 use OCA\CAFEVDB\Database\Doctrine\Migrations\AbstractMigration;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Maintenance\Migrations\Version20261129220000;
@@ -26,6 +28,8 @@ use RuntimeException;
 /** Test the file-data migration's retry and view-refresh behavior. */
 #[CoversClass(Version20261129220000::class)]
 #[UsesClass(AbstractMigration::class)]
+#[UsesClass(ConsoleLogger::class)]
+#[UsesClass(DeprecationLogger::class)]
 class Version20261129220000Test extends TestCase
 {
   /** @return void */
