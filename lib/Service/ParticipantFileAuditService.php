@@ -13,6 +13,7 @@ use RuntimeException;
 
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Query\QueryBuilder;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Query\UnionType;
 
 /** Inspect file grants and participant links without loading encrypted data or ORM entities. */
 class ParticipantFileAuditService
@@ -625,21 +626,22 @@ class ParticipantFileAuditService
           'd.supporting_document_id', 'd.deleted', 'HEX(d.option_key)')
         ->from('ProjectParticipantFieldsData', 'd')->where('d.supporting_document_id IS NOT NULL'),
     ];
-    return $this->connection->createQueryBuilder()->select('*')->from('(' . $this->unionAll($queries) . ')', 'documents')
+    return $this->connection->createQueryBuilder()->select('*')->from('(' . $this->unionAll($queries)->getSQL() . ')', 'documents')
       ->fetchAllAssociative();
   }
 
   /**
-   * DBAL 4.0 does not expose a UNION builder. The component SELECTs still use
-   * the query builder, and their SQL contains no bound parameters.
+   * @param array $queries Non-empty list of queries without bound parameters.
    *
-   * @param array<QueryBuilder> $queries
-   *
-   * @return string
+   * @return QueryBuilder
    */
-  private function unionAll(array $queries): string
+  private function unionAll(array $queries): QueryBuilder
   {
-    return implode(' UNION ALL ', array_map(static fn(QueryBuilder $query): string => $query->getSQL(), $queries));
+    $union = $this->connection->createQueryBuilder()->union(array_shift($queries));
+    foreach ($queries as $query) {
+      $union->addUnion($query, UnionType::ALL);
+    }
+    return $union;
   }
 
   /**
@@ -785,7 +787,7 @@ class ParticipantFileAuditService
     ];
     $rows = $this->connection->createQueryBuilder()
       ->select('documents.source', 'documents.source_id', 'documents.musician_id', 'documents.project_id', 'documents.entry_id')
-      ->from('(' . $this->unionAll($queries) . ')', 'documents')
+      ->from('(' . $this->unionAll($queries)->getSQL() . ')', 'documents')
       ->innerJoin('documents', 'Musicians', 'musician', 'musician.id = documents.musician_id AND musician.deleted IS NULL')
       ->innerJoin('documents', 'Projects', 'project', 'project.id = documents.project_id AND project.deleted IS NULL')
       ->innerJoin(

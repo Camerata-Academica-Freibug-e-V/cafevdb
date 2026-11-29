@@ -19,7 +19,7 @@
     "bytestream/horde-imap-client": "*",
     "firehed/dbal-logger": "^2.0.0",
     "doctrine/annotations": "*",
-    "doctrine/dbal": "^4.0",
+    "doctrine/dbal": "^4.1",
     "doctrine/migrations": "*",
     "doctrine/orm": "dev-production/3.8.x/cafevdb",
     "gedmo/doctrine-extensions": "3.8.x-dev",
