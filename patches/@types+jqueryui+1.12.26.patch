@@ -1,5 +1,5 @@
 diff --git a/node_modules/@types/jqueryui/index.d.ts b/node_modules/@types/jqueryui/index.d.ts
-index d938805..7918eef 100644
+index 1248566..a81a2e9 100644
 --- a/node_modules/@types/jqueryui/index.d.ts
 +++ b/node_modules/@types/jqueryui/index.d.ts
 @@ -36,14 +36,14 @@ declare namespace JQueryUI {
@@ -28,7 +28,7 @@ index d938805..7918eef 100644
          escapeRegex: (value: string) => string;
          filter: (array: any, term: string) => any;
      }
-@@ -95,7 +95,7 @@ declare namespace JQueryUI {
+@@ -132,7 +132,7 @@ declare namespace JQueryUI {
  
      // Datepicker //////////////////////////////////////////////////
  
@@ -37,7 +37,7 @@ index d938805..7918eef 100644
          /**
           * An input element that is to be updated with the selected date from the datepicker. Use the altFormat option to change the format of the date within this field. Leave as blank for no alternate field.
           */
-@@ -115,7 +115,7 @@ declare namespace JQueryUI {
+@@ -152,7 +152,7 @@ declare namespace JQueryUI {
          /**
           * A function that takes an input field and current datepicker instance and returns an options object to update the datepicker with. It is called just before the datepicker is displayed.
           */
@@ -46,7 +46,7 @@ index d938805..7918eef 100644
          /**
           * A function that takes a date as a parameter and must return an array with:
           * [0]: true/false indicating whether or not this date is selectable
-@@ -250,11 +250,11 @@ declare namespace JQueryUI {
+@@ -287,11 +287,11 @@ declare namespace JQueryUI {
          /**
           * Called when the datepicker is closed, whether or not a date is selected. The function receives the selected date as text ("" if none) and the datepicker instance as parameters. this refers to the associated input field.
           */
@@ -60,7 +60,7 @@ index d938805..7918eef 100644
          /**
           * The text to display for the previous month link. With the standard ThemeRoller styling, this value is replaced by an icon.
           */
-@@ -335,9 +335,9 @@ declare namespace JQueryUI {
+@@ -372,9 +372,9 @@ declare namespace JQueryUI {
          monthNames?: string[] | undefined;
      }
  
@@ -72,7 +72,7 @@ index d938805..7918eef 100644
          formatDate(format: string, date: Date, settings?: DatepickerFormatDateOptions): string;
          parseDate(format: string, date: string, settings?: DatepickerFormatDateOptions): Date;
          iso8601Week(date: Date): number;
-@@ -346,7 +346,7 @@ declare namespace JQueryUI {
+@@ -383,7 +383,7 @@ declare namespace JQueryUI {
  
      // Dialog //////////////////////////////////////////////////
  
@@ -81,7 +81,7 @@ index d938805..7918eef 100644
          autoOpen?: boolean | undefined;
          buttons?: { [buttonText: string]: (event?: Event) => void } | DialogButtonOptions[] | undefined;
          closeOnEscape?: boolean | undefined;
-@@ -371,8 +371,8 @@ declare namespace JQueryUI {
+@@ -408,8 +408,8 @@ declare namespace JQueryUI {
          width?: any; // number or string
          zIndex?: number | undefined;
  
@@ -92,7 +92,7 @@ index d938805..7918eef 100644
      }
  
      interface DialogClasses {
-@@ -407,25 +407,25 @@ declare namespace JQueryUI {
+@@ -444,25 +444,25 @@ declare namespace JQueryUI {
      interface DialogUIParams {
      }
  
@@ -133,7 +133,7 @@ index d938805..7918eef 100644
      }
  
      // Draggable //////////////////////////////////////////////////
-@@ -1087,7 +1087,7 @@ declare namespace JQueryUI {
+@@ -1124,7 +1124,7 @@ declare namespace JQueryUI {
          UP: number;
      }
  
@@ -142,7 +142,7 @@ index d938805..7918eef 100644
          mouse(method: string): JQuery;
          mouse(options: MouseOptions): JQuery;
          mouse(optionLiteral: string, optionName: string, optionValue: any): JQuery;
-@@ -1144,66 +1144,66 @@ declare namespace JQueryUI {
+@@ -1182,79 +1182,79 @@ declare namespace JQueryUI {
      ////////////////////////////////////////////////////////////////////////////////////////////////////
  }
  
@@ -227,6 +227,28 @@ index d938805..7918eef 100644
 -    buttonset(optionLiteral: string, optionName: string, optionValue: any): JQuery;
 +    buttonset(optionLiteral: string, optionName: string, optionValue: any): JQuery<TElement>;
  
+-    controlgroup(): JQuery;
+-    controlgroup(methodName: "destroy"): JQuery;
+-    controlgroup(methodName: "disable"): JQuery;
+-    controlgroup(methodName: "enable"): JQuery;
++    controlgroup(): JQuery<TElement>;
++    controlgroup(methodName: "destroy"): JQuery<TElement>;
++    controlgroup(methodName: "disable"): JQuery<TElement>;
++    controlgroup(methodName: "enable"): JQuery<TElement>;
+     controlgroup(methodName: "instance"): any;
+-    controlgroup(methodName: "refresh"): JQuery;
+-    controlgroup(methodName: "widget"): JQuery;
+-    controlgroup(methodName: string): JQuery;
+-    controlgroup(options: JQueryUI.ControlgroupOptions): JQuery;
++    controlgroup(methodName: "refresh"): JQuery<TElement>;
++    controlgroup(methodName: "widget"): JQuery<TElement>;
++    controlgroup(methodName: string): JQuery<TElement>;
++    controlgroup(options: JQueryUI.ControlgroupOptions): JQuery<TElement>;
+     controlgroup(optionLiteral: string, optionName: string): any;
+     controlgroup(optionLiteral: string, options: JQueryUI.ControlgroupOptions): any;
+-    controlgroup(optionLiteral: string, optionName: string, optionValue: any): JQuery;
++    controlgroup(optionLiteral: string, optionName: string, optionValue: any): JQuery<TElement>;
+ 
      /**
       * Initialize a datepicker
       */
@@ -242,7 +264,7 @@ index d938805..7918eef 100644
      /**
       * Opens the datepicker in a dialog box.
       *
-@@ -1217,9 +1217,9 @@ interface JQuery {
+@@ -1268,9 +1268,9 @@ interface JQuery {
          methodName: "dialog",
          date: Date,
          onSelect?: () => void,
@@ -254,7 +276,7 @@ index d938805..7918eef 100644
      /**
       * Opens the datepicker in a dialog box.
       *
-@@ -1233,9 +1233,9 @@ interface JQuery {
+@@ -1284,9 +1284,9 @@ interface JQuery {
          methodName: "dialog",
          date: Date,
          onSelect?: () => void,
@@ -266,7 +288,7 @@ index d938805..7918eef 100644
      /**
       * Opens the datepicker in a dialog box.
       *
-@@ -1249,9 +1249,9 @@ interface JQuery {
+@@ -1300,9 +1300,9 @@ interface JQuery {
          methodName: "dialog",
          date: string,
          onSelect?: () => void,
@@ -278,7 +300,7 @@ index d938805..7918eef 100644
      /**
       * Opens the datepicker in a dialog box.
       *
-@@ -1265,9 +1265,9 @@ interface JQuery {
+@@ -1316,9 +1316,9 @@ interface JQuery {
          methodName: "dialog",
          date: string,
          onSelect?: () => void,
@@ -290,7 +312,7 @@ index d938805..7918eef 100644
      /**
       * Returns the current date for the datepicker or null if no date has been selected.
       *
-@@ -1279,7 +1279,7 @@ interface JQuery {
+@@ -1330,7 +1330,7 @@ interface JQuery {
       *
       * @param methodName 'hide'
       */
@@ -299,7 +321,7 @@ index d938805..7918eef 100644
      /**
       * Determine whether a date picker has been disabled.
       *
-@@ -1291,33 +1291,33 @@ interface JQuery {
+@@ -1342,33 +1342,33 @@ interface JQuery {
       *
       * @param methodName 'refresh'
       */
@@ -338,7 +360,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the altField option, after initialization
-@@ -1333,7 +1333,7 @@ interface JQuery {
+@@ -1384,7 +1384,7 @@ interface JQuery {
       * @param optionName 'altField'
       * @param altFieldValue An input element that is to be updated with the selected date from the datepicker. Use the altFormat option to change the format of the date within this field. Leave as blank for no alternate field.
       */
@@ -347,7 +369,7 @@ index d938805..7918eef 100644
      /**
       * Set the altField option, after initialization
       *
-@@ -1341,7 +1341,7 @@ interface JQuery {
+@@ -1392,7 +1392,7 @@ interface JQuery {
       * @param optionName 'altField'
       * @param altFieldValue An input element that is to be updated with the selected date from the datepicker. Use the altFormat option to change the format of the date within this field. Leave as blank for no alternate field.
       */
@@ -356,7 +378,7 @@ index d938805..7918eef 100644
      /**
       * Set the altField option, after initialization
       *
-@@ -1349,7 +1349,7 @@ interface JQuery {
+@@ -1400,7 +1400,7 @@ interface JQuery {
       * @param optionName 'altField'
       * @param altFieldValue An input element that is to be updated with the selected date from the datepicker. Use the altFormat option to change the format of the date within this field. Leave as blank for no alternate field.
       */
@@ -365,7 +387,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the altFormat option, after initialization
-@@ -1365,7 +1365,7 @@ interface JQuery {
+@@ -1416,7 +1416,7 @@ interface JQuery {
       * @param optionName 'altFormat'
       * @param altFormatValue The dateFormat to be used for the altField option. This allows one date format to be shown to the user for selection purposes, while a different format is actually sent behind the scenes. For a full list of the possible formats see the formatDate function
       */
@@ -374,7 +396,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the appendText option, after initialization
-@@ -1381,7 +1381,7 @@ interface JQuery {
+@@ -1432,7 +1432,7 @@ interface JQuery {
       * @param optionName 'appendText'
       * @param appendTextValue The text to display after each date field, e.g., to show the required format.
       */
@@ -383,7 +405,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the autoSize option, after initialization
-@@ -1397,7 +1397,7 @@ interface JQuery {
+@@ -1448,7 +1448,7 @@ interface JQuery {
       * @param optionName 'autoSize'
       * @param autoSizeValue Set to true to automatically resize the input field to accommodate dates in the current dateFormat.
       */
@@ -392,7 +414,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the beforeShow option, after initialization
-@@ -1405,10 +1405,10 @@ interface JQuery {
+@@ -1456,10 +1456,10 @@ interface JQuery {
       * @param methodName 'option'
       * @param optionName 'beforeShow'
       */
@@ -405,7 +427,7 @@ index d938805..7918eef 100644
      /**
       * Set the beforeShow option, after initialization
       *
-@@ -1419,8 +1419,8 @@ interface JQuery {
+@@ -1470,8 +1470,8 @@ interface JQuery {
      datepicker(
          methodName: "option",
          optionName: "beforeShow",
@@ -416,7 +438,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the beforeShow option, after initialization
-@@ -1440,7 +1440,7 @@ interface JQuery {
+@@ -1491,7 +1491,7 @@ interface JQuery {
       * [2]: an optional popup tooltip for this date
       * The function is called for each day in the datepicker before it is displayed.
       */
@@ -425,7 +447,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the buttonImage option, after initialization
-@@ -1456,7 +1456,7 @@ interface JQuery {
+@@ -1507,7 +1507,7 @@ interface JQuery {
       * @param optionName 'buttonImage'
       * @param buttonImageValue A URL of an image to use to display the datepicker when the showOn option is set to "button" or "both". If set, the buttonText option becomes the alt value and is not directly displayed.
       */
@@ -434,7 +456,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the buttonImageOnly option, after initialization
-@@ -1472,7 +1472,7 @@ interface JQuery {
+@@ -1523,7 +1523,7 @@ interface JQuery {
       * @param optionName 'buttonImageOnly'
       * @param buttonImageOnlyValue Whether the button image should be rendered by itself instead of inside a button element. This option is only relevant if the buttonImage option has also been set.
       */
@@ -443,7 +465,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the buttonText option, after initialization
-@@ -1504,7 +1504,7 @@ interface JQuery {
+@@ -1555,7 +1555,7 @@ interface JQuery {
       * @param optionName 'buttonText'
       * @param buttonTextValue The text to display on the trigger button. Use in conjunction with the showOn option set to "button" or "both".
       */
@@ -452,7 +474,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the calculateWeek option, after initialization
-@@ -1520,7 +1520,7 @@ interface JQuery {
+@@ -1571,7 +1571,7 @@ interface JQuery {
       * @param optionName 'calculateWeek'
       * @param calculateWeekValue A function to calculate the week of the year for a given date. The default implementation uses the ISO 8601 definition: weeks start on a Monday; the first week of the year contains the first Thursday of the year.
       */
@@ -461,7 +483,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the changeMonth option, after initialization
-@@ -1536,7 +1536,7 @@ interface JQuery {
+@@ -1587,7 +1587,7 @@ interface JQuery {
       * @param optionName 'changeMonth'
       * @param changeMonthValue Whether the month should be rendered as a dropdown instead of text.
       */
@@ -470,7 +492,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the changeYear option, after initialization
-@@ -1552,7 +1552,7 @@ interface JQuery {
+@@ -1603,7 +1603,7 @@ interface JQuery {
       * @param optionName 'changeYear'
       * @param changeYearValue Whether the year should be rendered as a dropdown instead of text. Use the yearRange option to control which years are made available for selection.
       */
@@ -479,7 +501,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the closeText option, after initialization
-@@ -1568,7 +1568,7 @@ interface JQuery {
+@@ -1619,7 +1619,7 @@ interface JQuery {
       * @param optionName 'closeText'
       * @param closeTextValue The text to display for the close link. Use the showButtonPanel option to display this button.
       */
@@ -488,7 +510,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the constrainInput option, after initialization
-@@ -1584,7 +1584,7 @@ interface JQuery {
+@@ -1635,7 +1635,7 @@ interface JQuery {
       * @param optionName 'constrainInput'
       * @param constrainInputValue When true, entry in the input field is constrained to those characters allowed by the current dateFormat option.
       */
@@ -497,7 +519,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the currentText option, after initialization
-@@ -1600,7 +1600,7 @@ interface JQuery {
+@@ -1651,7 +1651,7 @@ interface JQuery {
       * @param optionName 'currentText'
       * @param currentTextValue The text to display for the current day link. Use the showButtonPanel option to display this button.
       */
@@ -506,7 +528,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the dateFormat option, after initialization
-@@ -1616,7 +1616,7 @@ interface JQuery {
+@@ -1667,7 +1667,7 @@ interface JQuery {
       * @param optionName 'dateFormat'
       * @param dateFormatValue The format for parsed and displayed dates. For a full list of the possible formats see the formatDate function.
       */
@@ -515,7 +537,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the dayNames option, after initialization
-@@ -1632,7 +1632,7 @@ interface JQuery {
+@@ -1683,7 +1683,7 @@ interface JQuery {
       * @param optionName 'dayNames'
       * @param dayNamesValue The list of long day names, starting from Sunday, for use as requested via the dateFormat option.
       */
@@ -524,7 +546,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the dayNamesMin option, after initialization
-@@ -1648,7 +1648,7 @@ interface JQuery {
+@@ -1699,7 +1699,7 @@ interface JQuery {
       * @param optionName 'dayNamesMin'
       * @param dayNamesMinValue The list of minimised day names, starting from Sunday, for use as column headers within the datepicker.
       */
@@ -533,7 +555,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the dayNamesShort option, after initialization
-@@ -1664,7 +1664,7 @@ interface JQuery {
+@@ -1715,7 +1715,7 @@ interface JQuery {
       * @param optionName 'dayNamesShort'
       * @param dayNamesShortValue The list of abbreviated day names, starting from Sunday, for use as requested via the dateFormat option.
       */
@@ -542,7 +564,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the defaultDate option, after initialization
-@@ -1680,7 +1680,7 @@ interface JQuery {
+@@ -1731,7 +1731,7 @@ interface JQuery {
       * @param optionName 'defaultDate'
       * @param defaultDateValue A date object containing the default date.
       */
@@ -551,7 +573,7 @@ index d938805..7918eef 100644
      /**
       * Set the defaultDate option, after initialization
       *
-@@ -1688,7 +1688,7 @@ interface JQuery {
+@@ -1739,7 +1739,7 @@ interface JQuery {
       * @param optionName 'defaultDate'
       * @param defaultDateValue A number of days from today. For example 2 represents two days from today and -1 represents yesterday.
       */
@@ -560,7 +582,7 @@ index d938805..7918eef 100644
      /**
       * Set the defaultDate option, after initialization
       *
-@@ -1696,7 +1696,7 @@ interface JQuery {
+@@ -1747,7 +1747,7 @@ interface JQuery {
       * @param optionName 'defaultDate'
       * @param defaultDateValue A string in the format defined by the dateFormat option, or a relative date. Relative dates must contain value and period pairs; valid periods are "y" for years, "m" for months, "w" for weeks, and "d" for days. For example, "+1m +7d" represents one month and seven days from today.
       */
@@ -569,7 +591,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the duration option, after initialization
-@@ -1712,7 +1712,7 @@ interface JQuery {
+@@ -1763,7 +1763,7 @@ interface JQuery {
       * @param optionName 'duration'
       * @param durationValue Control the speed at which the datepicker appears, it may be a time in milliseconds or a string representing one of the three predefined speeds ("slow", "normal", "fast").
       */
@@ -578,7 +600,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the firstDay option, after initialization
-@@ -1728,7 +1728,7 @@ interface JQuery {
+@@ -1779,7 +1779,7 @@ interface JQuery {
       * @param optionName 'firstDay'
       * @param firstDayValue Set the first day of the week: Sunday is 0, Monday is 1, etc.
       */
@@ -587,7 +609,7 @@ index d938805..7918eef 100644
  
      /**
       * Get the gotoCurrent option, after initialization
-@@ -1744,7 +1744,7 @@ interface JQuery {
+@@ -1795,7 +1795,7 @@ interface JQuery {
       * @param optionName 'gotoCurrent'
       * @param gotoCurrentValue When true, the current day link moves to the currently selected date instead of today.
       */
@@ -596,7 +618,7 @@ index d938805..7918eef 100644
  
      /**
       * Gets the value currently associated with the specified optionName.
-@@ -1761,71 +1761,71 @@ interface JQuery {
+@@ -1812,71 +1812,71 @@ interface JQuery {
      /**
       * Initialize a datepicker with the given options
       */
@@ -704,7 +726,7 @@ index d938805..7918eef 100644
      progressbar(methodName: "destroy"): void;
      progressbar(methodName: "disable"): void;
      progressbar(methodName: "enable"): void;
-@@ -1833,52 +1833,52 @@ interface JQuery {
+@@ -1884,52 +1884,52 @@ interface JQuery {
      progressbar(methodName: "value"): any; // number or boolean
      progressbar(methodName: "value", value: number): void;
      progressbar(methodName: "value", value: boolean): void;
@@ -784,7 +806,7 @@ index d938805..7918eef 100644
      slider(methodName: "destroy"): void;
      slider(methodName: "disable"): void;
      slider(methodName: "enable"): void;
-@@ -1891,30 +1891,30 @@ interface JQuery {
+@@ -1942,30 +1942,30 @@ interface JQuery {
      slider(methodName: "values", index: number, value: number): void;
      slider(methodName: string, values: number[]): void;
      slider(methodName: "values", values: number[]): void;
@@ -825,7 +847,7 @@ index d938805..7918eef 100644
      spinner(methodName: "destroy"): void;
      spinner(methodName: "disable"): void;
      spinner(methodName: "enable"): void;
-@@ -1924,14 +1924,14 @@ interface JQuery {
+@@ -1975,14 +1975,14 @@ interface JQuery {
      spinner(methodName: "stepUp", steps?: number): void;
      spinner(methodName: "value"): number;
      spinner(methodName: "value", value: number): void;
@@ -845,7 +867,7 @@ index d938805..7918eef 100644
      tabs(methodName: "destroy"): void;
      tabs(methodName: "disable"): void;
      tabs(methodName: "disable", index: number): void;
-@@ -1939,26 +1939,26 @@ interface JQuery {
+@@ -1990,26 +1990,26 @@ interface JQuery {
      tabs(methodName: "enable", index: number): void;
      tabs(methodName: "load", index: number): void;
      tabs(methodName: "refresh"): void;
@@ -882,7 +904,7 @@ index d938805..7918eef 100644
  
      addClass(classNames: string, speed?: number, callback?: Function): this;
      addClass(classNames: string, speed?: string, callback?: Function): this;
-@@ -2006,7 +2006,7 @@ interface JQuery {
+@@ -2057,7 +2057,7 @@ interface JQuery {
      toggle(effect: string, options?: any, duration?: number, complete?: Function): this;
      toggle(effect: string, options?: any, duration?: string, complete?: Function): this;
  
@@ -891,7 +913,7 @@ index d938805..7918eef 100644
  
      /**
       * Transfers the outline of an element to another element.
-@@ -2024,14 +2024,14 @@ interface JQuery {
+@@ -2075,14 +2075,14 @@ interface JQuery {
       */
      transfer(options: JQueryUI.TransferOptions, complete?: () => void): this;
  
