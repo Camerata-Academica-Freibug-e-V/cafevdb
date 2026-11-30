@@ -33,8 +33,8 @@ final class Version20261125155000 extends AbstractStructuralMigration
       'CREATE TABLE ' . $table . ' (
         id INT AUTO_INCREMENT NOT NULL,
         storage_id VARCHAR(512) NOT NULL,
-        path TEXT NOT NULL,
-        old_path TEXT DEFAULT NULL,
+        path LONGTEXT NOT NULL,
+        old_path LONGTEXT DEFAULT NULL,
         created DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
         created_by VARCHAR(255) NOT NULL DEFAULT \'unknown\',
         INDEX IDX_STORAGE_CACHE_CHANGE_STORAGE (storage_id, id),
