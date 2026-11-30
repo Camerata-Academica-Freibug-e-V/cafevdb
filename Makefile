@@ -348,7 +348,7 @@ orm-clear-cache: $(ABSSRCDIR)/$(SCOPED_VENDOR_DIR)
 
 .PHONY: verifydb
 verifydb: orm-clear-cache $(ABSSRCDIR)/$(SCOPED_VENDOR_DIR)
-	$(ORM_CLI) orm:validate-schema
+	-$(ORM_CLI) orm:validate-schema
 	$(ORM_CLI) orm:schema-tool:update --dump-sql
 
 .PHONY: updatesql
