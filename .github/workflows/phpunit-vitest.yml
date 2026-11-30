@@ -176,6 +176,10 @@ jobs:
         working-directory: server
         run: php occ app:enable ${{ env.APP_NAME }}
 
+      - name: ROLLDOWN VERSION
+        working-directory: server/apps/${{ env.APP_NAME }}
+        run: npm list rolldown
+
       - name: Run Vitest suite
         working-directory: server/apps/${{ env.APP_NAME }}
         run: make jstest
