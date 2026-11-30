@@ -36,6 +36,10 @@ export default defineConfig(async (configEnv) => {
     mergeConfig(
       await viteConfig(configEnv),
       defineConfig({
+        // Explicit tsconfig, otherwise the dependency optimizer auto-discovers
+        // one per file and fails with "Tsconfig not found" for the linked
+        // vue-router dist.
+        tsconfig: path.resolve(import.meta.dirname, 'tsconfig.json'),
         define: {
           APP_ROOT: JSON.stringify(APP_ROOT),
           TEST_ARTIFACTS: JSON.stringify(`${APP_ROOT}/build/artifacts/tests/vitest`),
