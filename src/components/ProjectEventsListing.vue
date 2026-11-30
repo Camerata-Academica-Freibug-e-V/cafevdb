@@ -160,10 +160,16 @@
                       v-show="showCalendarEvent(matrixEntry)"
           >
             <template #details>
-              <NcSelect v-model="matrixEntryYear[matrixEntry.uri]"
-                        :options="Object.keys(eventsByYear[matrixEntry.uri] ?? {})"
-                        :placeholder="t(appName, 'select a year')"
-              />
+              <div @mousedown.stop
+                   @pointerdown.stop
+                   @touchstart.stop
+                   @click.stop
+              >
+                <NcSelect v-model="matrixEntryYear[matrixEntry.uri]"
+                          :options="Object.keys(eventsByYear[matrixEntry.uri] ?? {})"
+                          :placeholder="t(appName, 'select a year')"
+                />
+              </div>
             </template>
           </NcListItem>
           <NcListItem v-for="event in matrixEntry.events"
