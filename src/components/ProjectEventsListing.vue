@@ -158,6 +158,7 @@
           </NcListItem>
           <div v-if="matrixEntry.events.length > 20 && Object.keys(eventsByYear[matrixEntry.uri] ?? {}).length > 1"
                v-show="showCalendarEvent(matrixEntry)"
+               class="year-select-wrapper"
           >
             <NcSelect v-model="matrixEntryYear[matrixEntry.uri]"
                       :options="Object.keys(eventsByYear[matrixEntry.uri] ?? {})"
@@ -1358,7 +1359,12 @@ onUnmounted(() => {
     }
   }
 }
-
+.year-select-wrapper {
+  display: flex;
+  justify-content: right;
+  padding-left: 4px;
+  padding-right: 4px;
+}
 .simple-editor-anchor {
   position: relative;
 }
