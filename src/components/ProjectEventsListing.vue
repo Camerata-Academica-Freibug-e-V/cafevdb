@@ -156,16 +156,16 @@
               </NcButton>
             </template>
           </NcListItem>
-          <div v-if="matrixEntry.events.length > 20 && Object.keys(eventsByYear[matrixEntry.uri] ?? {}).length > 1"
-               v-show="showCalendarEvent(matrixEntry)"
-               class="year-select-wrapper"
+          <li v-if="matrixEntry.events.length > 20 && Object.keys(eventsByYear[matrixEntry.uri] ?? {}).length > 1"
+              v-show="showCalendarEvent(matrixEntry)"
+              class="year-select-wrapper"
           >
             <NcSelect v-model="matrixEntryYear[matrixEntry.uri]"
                       :options="Object.keys(eventsByYear[matrixEntry.uri] ?? {})"
                       :inputLabel="t(appName, 'Year')"
                       :placeholder="t(appName, 'select a year')"
             />
-          </div>
+          </li>
           <NcListItem v-for="event in matrixEntry.events"
                       v-show="showCalendarEvent(matrixEntry, event)"
                       :key="event.instanceId"
