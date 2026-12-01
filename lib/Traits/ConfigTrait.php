@@ -819,6 +819,9 @@ trait ConfigTrait
     if (empty($financeFolder)) {
       return null;
     }
+    // TRANSLATORS: This is the name of the sub-folder inside the
+    // TRANSLATORS: orchjestra/finance/ folder which mounts the debit mandates
+    // TRANSLATORS: virtual file system.
     return $financeFolder . Constants::PATH_SEP . $this->appL10n()->t('debit-mandates');
   }
 
