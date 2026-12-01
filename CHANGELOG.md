@@ -26,6 +26,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
+- Database-storage file and folder names use case-sensitive comparisons and
+  uniqueness, matching the cloud filesystem. Debit-mandate synchronization
+  consistently uses lowercase file extensions.
 - Updating SEPA bulk-transaction submission events preserves date objects rather
   than serializing them to strings. Typed calendar change-sets distinguish
   omitted properties from explicit updates and also correctly apply timed dates.

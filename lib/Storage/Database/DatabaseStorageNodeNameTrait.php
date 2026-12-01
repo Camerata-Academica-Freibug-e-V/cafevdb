@@ -209,6 +209,8 @@ trait DatabaseStorageNodeNameTrait
   /**
    * PME-legacy.
    *
+   * Preserve the mandate reference and normalize only the extension.
+   *
    * @param string $debitMandateReference
    *
    * @param null|string $extension
@@ -218,7 +220,7 @@ trait DatabaseStorageNodeNameTrait
   protected function getLegacyDebitMandateFileName(string $debitMandateReference, ?string $extension = null):string
   {
     if (!empty($extension)) {
-      $debitMandateReference .= '.' . $extension;
+      $debitMandateReference .= '.' . strtolower($extension);
     }
     return $debitMandateReference;
   }

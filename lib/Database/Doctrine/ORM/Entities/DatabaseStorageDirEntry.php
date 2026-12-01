@@ -54,7 +54,7 @@ class DatabaseStorageDirEntry implements \ArrayAccess
   /** @var string */
   protected static $type = DirEntryType::GENERIC;
 
-  #[ORM\Column(type: 'string', length: 256)]
+  #[ORM\Column(type: 'string', length: 256, options: ['collation' => 'utf8mb4_bin'])]
   protected string $name;
 
   #[ORM\ManyToOne(targetEntity: DatabaseStorageFolder::class, inversedBy: 'directoryEntries', cascade: ['persist'])]

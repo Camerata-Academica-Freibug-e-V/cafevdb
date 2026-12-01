@@ -70,6 +70,7 @@ use OCA\CAFEVDB\Wrapped\Doctrine\Migrations\DependencyFactory;
 #[Attributes\UsesClass(MigrationsNamespace\Version20261125161000::class)]
 #[Attributes\UsesClass(MigrationsNamespace\Version20261127091000::class)]
 #[Attributes\UsesClass(MigrationsNamespace\Version20261129220000::class)]
+#[Attributes\UsesClass(MigrationsNamespace\Version20261201014543::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\WopiCredentialsViewService::class)]
 #[Attributes\CoversClass(Migrations\AbstractMigration::class)]
 #[Attributes\CoversClass(Migrations\DependencyFactory::class)]

@@ -54,6 +54,7 @@ use OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations\SetupMigrationTrait;
 #[Attributes\CoversClass(MigrationsNamespace\Version20261125161000::class)]
 #[Attributes\CoversClass(MigrationsNamespace\Version20261127091000::class)]
 #[Attributes\CoversClass(MigrationsNamespace\Version20261129220000::class)]
+#[Attributes\CoversClass(MigrationsNamespace\Version20261201014543::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\WopiCredentialsViewService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\AppInfo\Application::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\ConsoleLogger::class)]
