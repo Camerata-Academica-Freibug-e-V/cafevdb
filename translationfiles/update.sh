@@ -5,11 +5,37 @@ trap 'status=$?; echo "Translation update failed (exit status ${status})." >&2' 
 
 LANG=${1:-de}
 
+for tool in php realpath rsync xgettext msguniq msgmerge; do
+    if ! command -v "$tool" > /dev/null; then
+        echo "Missing required command: ${tool}" >&2
+        exit 1
+    fi
+done
+
 APPDIR=$(realpath "$(dirname "$0")/..")
 APP=$(basename "$APPDIR")
 
 CLOUDDIR=$(realpath "${APPDIR}/../..")
 CLOUDTOOL=${CLOUDTOOL:-${CLOUDDIR}/tools/translationtool/translations/translationtool/translationtool.phar}
+
+for file in \
+    "$CLOUDTOOL" \
+    "$CLOUDDIR/lib/versioncheck.php" \
+    "$CLOUDDIR/lib/base.php" \
+    "$APPDIR/dev-scripts/lib/scripts/console-setup.php" \
+    "$APPDIR/vendor/autoload.php" \
+    "$APPDIR/vendor-wrapped/autoload.php"; do
+    if [[ ! -r "$file" ]]; then
+        echo "Missing or unreadable translation dependency: ${file}" >&2
+        exit 1
+    fi
+done
+for extension in SimpleXML posix; do
+    if ! php -r 'exit(extension_loaded($argv[1]) ? 0 : 1);' "$extension"; then
+        echo "Missing required PHP extension: ${extension}" >&2
+        exit 1
+    fi
+done
 
 WORKDIR=$(mktemp -d)
 STAGEDIR=${WORKDIR}/${APP}
