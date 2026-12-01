@@ -1582,7 +1582,7 @@ onUnmounted(() => {
     padding-right:20px;
   }
   &.major :deep() &__title {
-    background-image:url('../../img/caf-logo/caf-logo-black.svg');
+    background-image:url('../../img/caf-logo/caf-logo-black-square.svg');
     background-repeat:no-repeat;
     background-origin:padding-box;
     background-size:contain;
@@ -1636,7 +1636,7 @@ onUnmounted(() => {
 }
 
 :global(body[data-themes*='dark']) .settings-section.major :deep(.settings-section__title) {
-  background-image:url('../../img/caf-logo/caf-logo-white.svg');
+  background-image:url('../../img/caf-logo/caf-logo-white-square.svg');
 }
 </style>
 

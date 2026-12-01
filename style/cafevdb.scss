@@ -254,9 +254,9 @@ input[type=checkbox],input[type=submit],input[type=radio],input[type=button] {
 
 ##{$appName}-#{$pageTag} {
   &-config-check-header {
-    background-image:url('../img/caf-logo/caf-logo-black.svg');
+    background-image:url('../img/caf-logo/caf-logo-black-square.svg');
     body[data-themes*='dark'] & {
-      background-image:url('../img/caf-logo/caf-logo-white.svg');
+      background-image:url('../img/caf-logo/caf-logo-white-square.svg');
     }
     background-repeat:no-repeat;
     background-origin:padding-box;
@@ -431,9 +431,9 @@ input[type=submit]:active:not(:disabled) {
 /* } */
 
 div[class|='#{$appName}-nav'] {
-  background-image:url('../img/caf-logo/caf-logo-black.svg');
+  background-image:url('../img/caf-logo/caf-logo-black-square.svg');
   body[data-themes*='dark'] & {
-    background-image:url('../img/caf-logo/caf-logo-white.svg');
+    background-image:url('../img/caf-logo/caf-logo-white-square.svg');
   }
   background-size:auto 128px;
   background-repeat:repeat-x;

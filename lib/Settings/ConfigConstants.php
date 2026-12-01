@@ -62,7 +62,7 @@ class ConfigConstants
 
   public const DEFAULT_LOCALE = 'en_US';
 
-  public const APP_LOGO = 'caf-logo/caf-logo.svg';
+  public const APP_LOGO = 'caf-logo/caf-logo-square.svg';
 
   /*-**************************************************************************
    *
