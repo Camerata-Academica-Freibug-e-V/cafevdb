@@ -56,10 +56,10 @@ through the personalized `Files` and `FileData` views.
 After deploying this change, use **Recreate personalized views** in the sharing
 settings to apply the updated definitions to an existing connector database.
 
-If debit-mandate synchronization fails, its previously cached finance mount is
-made unavailable while other mounts remain available when the database and
-transaction are healthy. Without a trusted cached mandate mount, or if the
-database cannot safely continue, the existing all-mount fallback applies.
+If a debit-mandate refresh fails, the finance view may remain stale until a
+later successful refresh; the failure does not itself make the mount
+unavailable. The existing unavailable-mount fallback still applies when mount
+authentication or database access fails.
 
 To inspect an existing orchestra database before changing personalized storage
 views, run `occ cafevdb:storage:database --audit-access`. This authenticates with
