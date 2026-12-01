@@ -65,7 +65,7 @@ class DatabaseStorageTimestampTest extends TestCase
       self::assertSame($lowerId, $lower->getId());
       self::assertSame('signed', $lower->getFile()->getFileData()->getData());
 
-      $upper = $root->addDocument($lower->getFile(), 'mandate.PDF');
+      $upper = $root->addDocument($lower->getFile(), 'Mandate.pdf');
       $this->entityManager->persist($upper);
       $this->flushTransaction();
       $upperId = $upper->getId();
@@ -74,7 +74,7 @@ class DatabaseStorageTimestampTest extends TestCase
 
       $repository = $this->entityManager->getRepository(Entities\DatabaseStorageFile::class);
       self::assertSame($lowerId, $repository->findOneBy(['parent' => $rootId, 'name' => 'mandate.pdf'])->getId());
-      self::assertSame($upperId, $repository->findOneBy(['parent' => $rootId, 'name' => 'mandate.PDF'])->getId());
+      self::assertSame($upperId, $repository->findOneBy(['parent' => $rootId, 'name' => 'Mandate.pdf'])->getId());
 
       $this->expectException(UniqueConstraintViolationException::class);
       $this->entityManager->getConnection()->executeStatement(

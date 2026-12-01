@@ -744,9 +744,12 @@ class InvoicesStorageTest extends TestCase
         ->getFolderByName($participant->getProject()->getName());
       $entry = $folder->getFileByName($expectedName);
       $entryId = $entry->getId();
-      $participantLink->setName('PERSISTED-1.PDF');
-      $entityManager->flush();
       $connection = $entityManager->getConnection();
+      $connection->executeStatement(
+        'UPDATE DatabaseStorageDirEntries SET name = ? WHERE id = ?',
+        ['PERSISTED-1.PDF', $participantLink->getId()],
+      );
+      $entityManager->refresh($participantLink);
 
       $storage->synchronize();
       $storage->synchronize();
@@ -758,7 +761,31 @@ class InvoicesStorageTest extends TestCase
       ));
       self::assertSame($file, $entry->getFile());
       self::assertSame($file, $participantLink->getFile());
+      self::assertNotSame($participantLink, $entry);
+      self::assertSame($participantLink, $mandate->getWrittenMandate());
       self::assertSame('PERSISTED-1.PDF', $participantLink->getName());
+      self::assertCount(1, $folder->getDocuments());
+
+      $connection->executeStatement(
+        'UPDATE DatabaseStorageDirEntries SET name = ? WHERE id = ?',
+        ['PERSISTED-1.PDF', $entryId],
+      );
+      $entityManager->refresh($entry);
+      $storage->synchronize();
+      $storage->synchronize();
+      $replacement = $folder->getFileByName($expectedName);
+      self::assertNotNull($replacement);
+      self::assertNotSame($entryId, $replacement->getId());
+      self::assertSame($file, $replacement->getFile());
+      self::assertSame($participantLink, $mandate->getWrittenMandate());
+      self::assertSame($file, $participantLink->getFile());
+      self::assertSame(
+        $participantLink->getId(),
+        (int)$connection->fetchOne(
+          'SELECT written_mandate_id FROM SepaDebitMandates WHERE musician_id = ? AND sequence = ?',
+          [$musician->getId(), $mandate->getSequence()],
+        ),
+      );
       self::assertCount(1, $folder->getDocuments());
     } finally {
       $entityManager->rollBack();
