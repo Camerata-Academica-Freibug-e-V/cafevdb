@@ -67,9 +67,9 @@ div.#{$appName}-#{$pageTag}-container.blog-page {
 }
 
 ##{$appName}-#{$pageTag}-blog-header {
-  background-image:url('../img/caf-logo/caf-logo-black-square.svg');
+  background-image:url('../img/caf-logo/caf-logo-black.svg');
   body[data-themes*='dark'] & {
-    background-image:url('../img/caf-logo/caf-logo-white-square.svg');
+    background-image:url('../img/caf-logo/caf-logo-white.svg');
   }
   background-repeat:no-repeat;
   background-origin:padding-box;
