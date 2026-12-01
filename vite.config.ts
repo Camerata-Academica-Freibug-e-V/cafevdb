@@ -215,6 +215,7 @@ const appConfig = createAppConfig(
   {
     // entry points: {name: script}
     app: path.resolve(path.join('src', 'app.ts')),
+    'app-menu': path.resolve(path.join('src', 'app-menu.ts')),
     'vue-app': path.resolve(path.join('src', 'vue-app.ts')),
     'admin-settings': path.resolve(path.join('src', 'admin-settings.ts')),
     'personal-settings': path.resolve(path.join('src', 'personal-settings.ts')),
