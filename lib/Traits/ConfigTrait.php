@@ -766,6 +766,8 @@ trait ConfigTrait
     if (empty($financeFolder)) {
       return null;
     }
+    // TRANSLATORS: This is the name of the sub-folder inside the
+    // TRANSLATORS: orchestra/finance/ folder containing tax authority data.
     $taxAuthoritiesFolder = $this->appL10n()->t('tax-authorities');
     return $financeFolder . Constants::PATH_SEP . $taxAuthoritiesFolder;
   }
@@ -780,6 +782,8 @@ trait ConfigTrait
     if (empty($taxAuthoritiesFolder)) {
       return null;
     }
+    // TRANSLATORS: This is the name of the sub-folder inside the
+    // TRANSLATORS: tax-authorities/ folder containing tax exemption notices.
     $taxExemptionNoticesFolder = $this->appL10n()->t('exemption-notices');
     return $taxAuthoritiesFolder . Constants::PATH_SEP . $taxExemptionNoticesFolder;
   }
@@ -794,6 +798,8 @@ trait ConfigTrait
     if (empty($taxAuthoritiesFolder)) {
       return null;
     }
+    // TRANSLATORS: This is the name of the sub-folder inside the
+    // TRANSLATORS: tax-authorities/ folder containing sent-out donation receipts.
     $donationReceiptsFolder = $this->appL10n()->t('donation-receipts');
     return $taxAuthoritiesFolder . Constants::PATH_SEP . $donationReceiptsFolder;
   }
@@ -808,6 +814,8 @@ trait ConfigTrait
     if (empty($financeFolder)) {
       return null;
     }
+    // TRANSLATORS: This is the name of the sub-folder inside the
+    // TRANSLATORS: orchestra/finance/ folder containing sent-out invoices.
     $invoicesFolder = $this->appL10n()->t('invoices');
     return $financeFolder . Constants::PATH_SEP . $invoicesFolder;
   }
