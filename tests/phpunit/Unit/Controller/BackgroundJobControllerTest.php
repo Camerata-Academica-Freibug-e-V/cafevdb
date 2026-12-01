@@ -47,7 +47,7 @@ class BackgroundJobControllerTest extends TestCase
   private const CONTROLLER_CLASS = Controller\BackgroundJobController::class;
   private const EXPECTED_ROUTES = [
     'trigger',
-    'refreshDebitMandates',
+    'refreshdebitmandates',
   ];
 
   private MockProvider $mockProvider;

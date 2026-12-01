@@ -20,7 +20,6 @@ use OCP\IUserSession;
 use OCP\Lock\ILockingProvider;
 use OCP\Lock\LockedException;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use RuntimeException;
@@ -29,30 +28,34 @@ use RuntimeException;
 #[CoversClass(DebitMandatesRefreshService::class)]
 class DebitMandatesRefreshServiceTest extends TestCase
 {
-  private IUserSession&MockObject $session;
-  private AuthorizationService&MockObject $authorization;
-  private ILockingProvider&MockObject $locking;
-  private IConfig&MockObject $config;
-  private ITimeFactory&MockObject $clock;
-  private ContainerInterface&MockObject $container;
-  private DebitMandatesStorage&MockObject $storage;
-  private DebitMandatesRefreshService $service;
+  private IUserSession $session;
+  private AuthorizationService $authorization;
+  private ILockingProvider $locking;
+  private IConfig $config;
+  private ITimeFactory $clock;
+  private ContainerInterface $container;
+  private DebitMandatesStorage $storage;
 
   /** {@inheritdoc} */
   protected function setUp(): void
   {
     $user = $this->createStub(IUser::class);
     $user->method('getUID')->willReturn('alice');
-    $this->session = $this->createMock(IUserSession::class);
+    $this->session = $this->createStub(IUserSession::class);
     $this->session->method('getUser')->willReturn($user);
     $this->session->method('isLoggedIn')->willReturn(true);
-    $this->authorization = $this->createMock(AuthorizationService::class);
-    $this->locking = $this->createMock(ILockingProvider::class);
-    $this->config = $this->createMock(IConfig::class);
-    $this->clock = $this->createMock(ITimeFactory::class);
-    $this->container = $this->createMock(ContainerInterface::class);
-    $this->storage = $this->createMock(DebitMandatesStorage::class);
-    $this->service = new DebitMandatesRefreshService(
+    $this->authorization = $this->createStub(AuthorizationService::class);
+    $this->locking = $this->createStub(ILockingProvider::class);
+    $this->config = $this->createStub(IConfig::class);
+    $this->clock = $this->createStub(ITimeFactory::class);
+    $this->container = $this->createStub(ContainerInterface::class);
+    $this->storage = $this->createStub(DebitMandatesStorage::class);
+  }
+
+  /** @return DebitMandatesRefreshService */
+  private function service(): DebitMandatesRefreshService
+  {
+    return new DebitMandatesRefreshService(
       'cafevdb',
       $this->session,
       $this->authorization,
@@ -67,9 +70,11 @@ class DebitMandatesRefreshServiceTest extends TestCase
   public function testUnauthorizedUserDoesNotAccessStorage(): void
   {
     $this->authorization->method('authorized')->willReturn(false);
-    $this->container->expects(self::never())->method('get');
-    $this->locking->expects(self::never())->method('acquireLock');
-    $this->service->refreshIfDue();
+    $container = $this->container = $this->createMock(ContainerInterface::class);
+    $locking = $this->locking = $this->createMock(ILockingProvider::class);
+    $container->expects(self::never())->method('get');
+    $locking->expects(self::never())->method('acquireLock');
+    $this->service()->refreshIfDue();
   }
 
   /** @return void */
@@ -78,61 +83,74 @@ class DebitMandatesRefreshServiceTest extends TestCase
     $this->authorization->method('authorized')->willReturn(true);
     $this->clock->method('getTime')->willReturn(1000);
     $this->config->method('getAppValue')->willReturn('701');
-    $this->container->expects(self::never())->method('get');
-    $this->locking->expects(self::once())->method('releaseLock');
-    $this->service->refreshIfDue();
+    $container = $this->container = $this->createMock(ContainerInterface::class);
+    $locking = $this->locking = $this->createMock(ILockingProvider::class);
+    $container->expects(self::never())->method('get');
+    $locking->expects(self::once())->method('releaseLock');
+    $this->service()->refreshIfDue();
   }
 
   /** @return void */
   public function testSuccessfulRefreshRecordsCompletion(): void
   {
+    $storage = $this->storage = $this->createMock(DebitMandatesStorage::class);
+    $config = $this->config = $this->createMock(IConfig::class);
+    $locking = $this->locking = $this->createMock(ILockingProvider::class);
     $this->prepareDueRefresh();
-    $this->storage->expects(self::once())->method('synchronize');
-    $this->config->expects(self::once())->method('setAppValue')
+    $storage->expects(self::once())->method('synchronize');
+    $config->expects(self::once())->method('setAppValue')
       ->with('cafevdb', 'debitMandatesLastRefresh', '1000');
-    $this->locking->expects(self::once())->method('releaseLock');
-    $this->service->refreshIfDue();
+    $locking->expects(self::once())->method('releaseLock');
+    $this->service()->refreshIfDue();
   }
 
   /** @return void */
   public function testFailureDoesNotThrottleRetry(): void
   {
+    $storage = $this->storage = $this->createMock(DebitMandatesStorage::class);
+    $config = $this->config = $this->createMock(IConfig::class);
+    $locking = $this->locking = $this->createMock(ILockingProvider::class);
     $this->prepareDueRefresh();
-    $this->storage->expects(self::once())->method('synchronize')
+    $storage->expects(self::once())->method('synchronize')
       ->willThrowException(new RuntimeException('Reconciliation failed'));
-    $this->config->expects(self::never())->method('setAppValue');
-    $this->locking->expects(self::once())->method('releaseLock');
+    $config->expects(self::never())->method('setAppValue');
+    $locking->expects(self::once())->method('releaseLock');
     $this->expectException(RuntimeException::class);
     $this->expectExceptionMessage('Reconciliation failed');
-    $this->service->refreshIfDue();
+    $this->service()->refreshIfDue();
   }
 
   /** @return void */
   public function testExplicitScanIgnoresThrottle(): void
   {
+    $storage = $this->storage = $this->createMock(DebitMandatesStorage::class);
+    $config = $this->config = $this->createMock(IConfig::class);
     $this->prepareDueRefresh('999');
-    $this->storage->expects(self::once())->method('synchronize');
-    $this->config->expects(self::once())->method('setAppValue');
-    $this->service->refreshIfDue(force: true);
+    $storage->expects(self::once())->method('synchronize');
+    $config->expects(self::once())->method('setAppValue');
+    $this->service()->refreshIfDue(force: true);
   }
 
   /** @return void */
   public function testConcurrentRefreshIsSkipped(): void
   {
     $this->authorization->method('authorized')->willReturn(true);
-    $this->locking->method('acquireLock')->willThrowException(new LockedException('busy'));
-    $this->locking->expects(self::never())->method('releaseLock');
-    $this->container->expects(self::never())->method('get');
-    $this->service->refreshIfDue();
+    $locking = $this->locking = $this->createMock(ILockingProvider::class);
+    $container = $this->container = $this->createMock(ContainerInterface::class);
+    $locking->method('acquireLock')->willThrowException(new LockedException('busy'));
+    $locking->expects(self::never())->method('releaseLock');
+    $container->expects(self::never())->method('get');
+    $this->service()->refreshIfDue();
   }
 
   /** @return void */
   public function testExplicitScanRequiresFinanceAccess(): void
   {
     $this->authorization->method('authorized')->willReturn(false);
-    $this->container->expects(self::never())->method('get');
+    $container = $this->container = $this->createMock(ContainerInterface::class);
+    $container->expects(self::never())->method('get');
     $this->expectException(RuntimeException::class);
-    $this->service->refreshIfDue(force: true);
+    $this->service()->refreshIfDue(force: true);
   }
 
   /**
