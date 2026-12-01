@@ -5,6 +5,10 @@
 - Open pull requests from the topic branch against the original base branch.
 - Base branches and pull requests must target the repository's remote default branch unless the user explicitly specifies another. Determine it with `gh repo view --json defaultBranchRef`, not from a possibly stale local branch or saved project metadata, and fetch it before branching.
 
+## Translations
+
+- Do not modify translation files under `l10n/` or `translationfiles/` unless explicitly requested. They are maintained using separate shell scripts.
+
 ## Shared PHPUnit helpers
 
 - Before changing code inside a git subrepo, read its `.gitrepo` to identify the boundary and upstream. Treat its contents as reusable upstream code, not app-local code; never edit `.gitrepo` manually.
