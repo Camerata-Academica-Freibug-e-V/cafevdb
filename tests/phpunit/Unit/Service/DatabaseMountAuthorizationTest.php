@@ -11,8 +11,6 @@
 
 namespace OCA\CAFEVDB\Tests\Unit\Service;
 
-use UnexpectedValueException;
-
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Database\Doctrine\Util as DoctrineUtil;
 use OCA\CAFEVDB\Service\AuthorizationService;
@@ -25,11 +23,9 @@ use OCA\CAFEVDB\Storage\Database;
 use OCA\CAFEVDB\Storage\Database\UnavailableCache;
 use OCA\CAFEVDB\Storage\Database\UnavailableMount;
 use OCA\CAFEVDB\Settings\ConfigConstants;
-use OCA\CAFEVDB\Wrapped\Doctrine\ORM\EntityManagerInterface;
 use OCA\CAFEVDB\Wrapped\Doctrine\ORM\EntityRepository;
 use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\GroupFoldersService;
 use OCA\GroupFolders\Folder\FolderDefinitionWithPermissions;
-use OC\Files\Storage\FailedStorage;
 use OC\Files\Storage\StorageFactory;
 use OCP\DB\IResult;
 use OCP\DB\QueryBuilder\IExpressionBuilder;
@@ -38,14 +34,12 @@ use OCP\Files\Cache\ICacheEntry;
 use OCP\Files\Config\ICachedMountInfo;
 use OCP\Files\Config\IUserMountCache;
 use OCP\Files\Storage\IStorageFactory;
-use OCP\Files\StorageNotAvailableException;
 use OCP\IDBConnection;
 use OCP\IL10N;
 use OCP\IUser;
 use OCP\IUserSession;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
@@ -186,35 +180,9 @@ class DatabaseMountAuthorizationTest extends TestCase
     self::assertSame([], $provider->getMountsForUser($user, $this->createStub(IStorageFactory::class)));
   }
 
-  /** @return array */
-  public static function synchronizationFailures(): array
+  /** @return void */
+  public function testFinanceMountDoesNotSynchronizeMandates(): void
   {
-    return [
-      'cached mount can be isolated' => [true, false, false, true, 5],
-      'no cached mandate mount' => [false, false, false, true, 0],
-      'outer transaction is active' => [true, true, true, true, 1],
-      'transaction remains active' => [true, false, true, true, 1],
-      'entity manager is closed' => [true, false, false, false, 1],
-    ];
-  }
-
-  /**
-   * @param bool $hasCachedMount
-   * @param bool $hadTransaction
-   * @param bool $transactionActive
-   * @param bool $managerOpen
-   * @param int $expectedMounts
-   *
-   * @return void
-   */
-  #[DataProvider('synchronizationFailures')]
-  public function testSynchronizationFailureRestoresUnavailableCachedMount(
-    bool $hasCachedMount,
-    bool $hadTransaction,
-    bool $transactionActive,
-    bool $managerOpen,
-    int $expectedMounts,
-  ): void {
     require_once \OC::$SERVERROOT . '/apps/groupfolders/lib/Folder/FolderDefinition.php';
     require_once \OC::$SERVERROOT . '/apps/groupfolders/lib/Folder/FolderDefinitionWithPermissions.php';
 
@@ -247,10 +215,6 @@ class DatabaseMountAuthorizationTest extends TestCase
     $entityManager = $this->createStub(EntityManager::class);
     $entityManager->method('getUserId')->willReturn('alice');
     $entityManager->method('connected')->willReturn(true);
-    $entityManager->method('isTransactionActive')->willReturnOnConsecutiveCalls($hadTransaction, $transactionActive);
-    $wrappedEntityManager = $this->createStub(EntityManagerInterface::class);
-    $wrappedEntityManager->method('isOpen')->willReturn($managerOpen);
-    $entityManager->method('getWrappedObject')->willReturn($wrappedEntityManager);
     $projectRepository = $this->createStub(EntityRepository::class);
     $projectRepository->method('findBy')->willReturn([]);
     $entityManager->method('getRepository')->willReturn($projectRepository);
@@ -275,8 +239,7 @@ class DatabaseMountAuthorizationTest extends TestCase
     $authentication->expects($this->once())->method('authenticate')->with($user)->willReturn(true);
 
     $mandates = $this->createMock(Database\DebitMandatesStorage::class);
-    $mandates->expects($this->once())->method('synchronize')
-      ->willThrowException(new UnexpectedValueException('Invalid mandate path.'));
+    $mandates->expects($this->never())->method('synchronize');
     $mandates->method('getId')->willReturn('cafevdb::database-storage/finance/debit-mandates/');
     $factory = $this->createStub(Factory::class);
     $factory->method('getBankTransactionsStorage')->willReturn($this->createStub(Database\BankTransactionsStorage::class));
@@ -295,7 +258,7 @@ class DatabaseMountAuthorizationTest extends TestCase
     $cached->method('getRootInternalPath')->willReturn('');
     $cached->method('getMountProvider')->willReturn(MountProvider::class);
     $mountCache = $this->createMock(IUserMountCache::class);
-    $mountCache->method('getMountsForUser')->willReturn($hasCachedMount ? [$cached] : []);
+    $mountCache->method('getMountsForUser')->willReturn([$cached]);
 
     $expression = $this->createStub(IExpressionBuilder::class);
     $expression->method('eq')->willReturn('condition');
@@ -312,27 +275,13 @@ class DatabaseMountAuthorizationTest extends TestCase
 
     $provider = new MountProvider($config, $authorization, $factory, $mountCache, $connection, $session, $authentication);
     $mounts = $provider->getMountsForUser($user, $loader);
-    self::assertCount($expectedMounts, $mounts, implode("\n", array_map(
+    self::assertCount(5, $mounts, implode("\n", array_map(
       static fn(\Throwable $exception) => $exception->getMessage(),
       $exceptions,
     )));
-    if (!$hasCachedMount) {
-      return;
-    }
-    $mandateMount = $mounts[$expectedMounts - 1];
-    if ($expectedMounts === 5) {
-      self::assertNotInstanceOf(FailedStorage::class, $mounts[0]->getStorage());
-      try {
-        $mandateMount->getStorage()->getCache()->get('');
-        self::fail('Unavailable mandate cache must fail closed.');
-      } catch (StorageNotAvailableException $exception) {
-        self::assertStringContainsString('synchronize debit-mandate', $exception->getMessage());
-      }
-    }
-    self::assertInstanceOf(UnavailableMount::class, $mandateMount);
+    $mandateMount = $mounts[4];
     self::assertSame('/alice/files/Shared/Finance/debit-mandates/', $mandateMount->getMountPoint());
-    self::assertInstanceOf(FailedStorage::class, $mandateMount->getStorage());
-    $this->expectException(StorageNotAvailableException::class);
-    $mandateMount->getStorage()->file_get_contents('mandate');
+    self::assertSame($mandates, $mandateMount->getStorage());
+    self::assertTrue($mandateMount->getOption('readonly', false));
   }
 }

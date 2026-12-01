@@ -41,10 +41,16 @@ const control = {
 };
 
 const url = generateAppUrl(END_POINT);
+const debitMandatesUrl = generateAppUrl('backgroundjob/debit-mandates');
 
 const runner = async function() {
   if (cloudUser) {
     console.info('Triggering background jobs.');
+    void axios.post(debitMandatesUrl).catch((error: unknown) => {
+      if (!isAxiosError(error) || error.status !== 403) {
+        console.error('Failed refreshing debit-mandate storage', error);
+      }
+    });
     try {
       await axios.get(url);
       console.info('Successful return from background jobs.');

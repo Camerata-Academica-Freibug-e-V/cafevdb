@@ -56,10 +56,10 @@ through the personalized `Files` and `FileData` views.
 After deploying this change, use **Recreate personalized views** in the sharing
 settings to apply the updated definitions to an existing connector database.
 
-If debit-mandate synchronization fails, its previously cached finance mount is
-made unavailable while other mounts remain available when the database and
-transaction are healthy. Without a trusted cached mandate mount, or if the
-database cannot safely continue, the existing all-mount fallback applies.
+If a debit-mandate refresh fails, the finance view may remain stale until a
+later successful refresh; the failure does not itself make the mount
+unavailable. The existing unavailable-mount fallback still applies when mount
+authentication or database access fails.
 
 To inspect an existing orchestra database before changing personalized storage
 views, run `occ cafevdb:storage:database --audit-access`. This authenticates with
@@ -416,6 +416,21 @@ After clearing, rescan each affected mount with
 to that user, before resuming normal access. A rescan may assign new file IDs to
 renamed entries. Historical deletions outside the outbox also require a manual
 file scan.
+
+The global debit-mandate view is reconciled by the authenticated interactive
+background-job trigger, not when mounts are created. A finance-authorized user
+with filesystem access must have an active session; refreshes are throttled to
+at most one per five minutes and the browser normally triggers jobs every ten
+minutes. The view can therefore lag by roughly fifteen minutes while such a
+session is active, and longer when no eligible session is open or a refresh
+fails. Failures are logged and retried on the next trigger. File locking must be
+enabled. To reconcile immediately or repair stale entries, run
+`occ cafevdb:storage:debit-mandates:sync` with credentials that can access the
+app database. The existing cache outbox handles file-cache updates after the
+reconciliation. To reconcile immediately before an authenticated file-cache
+scan, add `--sync-debit-mandates` to `occ cafevdb:files-scan`; the authenticated
+user must have finance and filesystem access. Without that option, a files
+scan scans the existing tree without first reconciling mandates.
 
 User database recryption
 ------------------------

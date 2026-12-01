@@ -36,6 +36,7 @@ use OCP\IRequest;
 
 use OCA\CAFEVDB\BackgroundJob\LazyUpdateGeoCoding;
 use OCA\CAFEVDB\Service\ConfigService;
+use OCA\CAFEVDB\Service\DebitMandatesRefreshService;
 use OCA\CAFEVDB\BackgroundJob\ScanFiles;
 use OCA\CAFEVDB\BackgroundJob\CleanupProjectEvents;
 use OCA\CAFEVDB\BackgroundJob\CleanupFilesCache;
@@ -51,6 +52,7 @@ class BackgroundJobController extends Controller
   use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\ResponseTrait;
 
   public const END_POINT = 'backgroundjob/trigger';
+  public const DEBIT_MANDATES_END_POINT = 'backgroundjob/debit-mandates';
 
   /**
    * @var int
@@ -71,6 +73,20 @@ class BackgroundJobController extends Controller
     $this->l = $this->l10N();
   }
   // phpcs:enable
+
+  /** @return DataResponse */
+  #[CoreAttributes\NoAdminRequired]
+  #[CoreAttributes\FrontpageRoute(verb: 'POST', url: '/' . self::DEBIT_MANDATES_END_POINT)]
+  public function refreshDebitMandates():DataResponse
+  {
+    try {
+      $this->di(DebitMandatesRefreshService::class)->refreshIfDue();
+      return new DataResponse(['status' => 'ok']);
+    } catch (Throwable $t) {
+      $this->logException($t, 'Unable to refresh debit-mandate storage.');
+      return new DataResponse(['status' => 'error'], Http::STATUS_INTERNAL_SERVER_ERROR);
+    }
+  }
 
   /**
    * @return DataResponse

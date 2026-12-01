@@ -36,6 +36,8 @@ use OCP\IUserManager;
 use OCP\IUserSession;
 use Psr\Container\ContainerInterface;
 
+use OCA\CAFEVDB\Service\DebitMandatesRefreshService;
+
 /** Authenticated files-scan which is thus also able to scan the database-backed mounts */
 #[AsCommand(
   name: 'cafevdb:files-scan',
@@ -76,9 +78,15 @@ class FilesScan
     bool $shallow = false,
     #[Option(name: 'home-only', description: 'only scan the home storage, ignoring any mounted external storage or share')]
     bool $homeOnly = false,
+    #[Option(name: 'sync-debit-mandates', description: 'reconcile the global debit-mandate storage before scanning')]
+    bool $syncDebitMandates = false,
   ): ExitCode {
     if ($this->authenticate($input, $output) !== ExitCode::Success->value) {
       return ExitCode::Failure;
+    }
+
+    if ($syncDebitMandates) {
+      $this->appContainer->get(DebitMandatesRefreshService::class)->refreshIfDue(force: true);
     }
 
     return $this->filesScan->__invoke(
