@@ -46,10 +46,49 @@ if ($argv[1] === 'create-pot-files') {
         "msgid \\"\\"\\nmsgstr \\"\\"\\n\\"Content-Type: text/plain; charset=UTF-8\\\\n\\"\\n\\n"
         . "#: " . getcwd() . "/src/example.js:1\\nmsgid \\"Source string\\"\\nmsgstr \\"\\"\\n");
 } elseif ($argv[1] === 'convert-po-files') {
+    $mtime = is_file('l10n/de.json') ? filemtime('l10n/de.json') : false;
     file_put_contents('l10n/de.json', 'converted');
+    if ($mtime !== false && getenv('PRESERVE_MTIME')) { touch('l10n/de.json', $mtime); }
 } else { exit(1); }
 `)
     return { root, app, catalog }
+}
+
+function installEnumExtractor(app) {
+    copyFileSync(
+        path.join(repository, 'dev-scripts/extract-translatable-enum-values.php'),
+        path.join(app, 'dev-scripts/extract-translatable-enum-values.php'),
+    )
+    write(app, 'appinfo/info.xml', '<?xml version="1.0"?><info><id>cafevdb</id><name>CafeVDB</name><namespace>CAFEVDB</namespace></info>\n')
+    write(app, 'dev-scripts/lib/scripts/console-setup.php', '<?php\n')
+    write(app, 'vendor/autoload.php', `<?php
+spl_autoload_register(function ($class) {
+    $prefix = 'OCA\\\\CAFEVDB\\\\';
+    if (str_starts_with($class, $prefix)) {
+        require __DIR__ . '/../lib/' . str_replace('\\\\', '/', substr($class, strlen($prefix))) . '.php';
+    }
+});
+`)
+    write(app, 'vendor-wrapped/autoload.php', '<?php\n')
+    write(app, 'lib/Example.php', `<?php
+namespace OCA\\CAFEVDB;
+enum Example: string {
+    case FIRST = 'first';
+    public static function getL10NValues() { return []; }
+    public static function l10nTag() { return 'enum:'; }
+    public static function toArray() { return ['FIRST' => 'first']; }
+}
+`)
+    write(app, 'lib/Nested/Other.php', `<?php
+namespace OCA\\CAFEVDB\\Nested;
+enum Other: string {
+    case SECOND = 'second';
+    public static function getL10NValues() { return []; }
+    public static function l10nTag() { return 'enum:'; }
+    public static function toArray() { return ['SECOND' => 'second']; }
+}
+`)
+    write(app, 'lib/.ignored/Hidden.php', '<?php\nenum Hidden: string { case HIDDEN = "hidden"; }\n')
 }
 
 test('translation update excludes built apps and preserves catalog symlinks and backups', (t) => {
@@ -75,13 +114,77 @@ test('translation update leaves outputs untouched when the tool fails', (t) => {
         env: { ...process.env, CLOUDTOOL: path.join(root, 'missing.php'), XDEBUG_MODE: 'off' },
     })
     assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /Translation update failed/)
     assert.equal(readFileSync(path.join(app, 'translationfiles/de/cafevdb.po'), 'utf8'), catalog)
     assert.equal(readFileSync(path.join(app, 'translationfiles/templates/cafevdb.pot'), 'utf8'), 'original template')
     assert.ok(!existsSync(path.join(app, 'l10n/de.json')))
 })
 
-test('translation update completes when extraction emits non-fatal warnings', (t) => {
+test('translation update publishes changed translations with the same size and timestamp', (t) => {
+    const { root, app } = fixture(t)
+    write(app, 'l10n/de.json', 'previous!')
+    const result = spawnSync('bash', ['translationfiles/update.sh'], {
+        cwd: app,
+        encoding: 'utf8',
+        env: { ...process.env, CLOUDTOOL: path.join(root, 'tool.php'), PRESERVE_MTIME: '1', XDEBUG_MODE: 'off' },
+    })
+    assert.equal(result.status, 0, result.stderr)
+    assert.equal(readFileSync(path.join(app, 'l10n/de.json'), 'utf8'), 'converted')
+})
+
+test('real Nextcloud tool extracts and publishes a new source string', {
+    skip: !process.env.TRANSLATIONTOOL_PHAR,
+}, (t) => {
+    const { app } = fixture(t)
+    installEnumExtractor(app)
+    write(app, 'src/example.js', "t('cafevdb', 'Source string');\nt('cafevdb', 'New source string');\n")
+    const result = spawnSync('bash', ['translationfiles/update.sh'], {
+        cwd: app,
+        encoding: 'utf8',
+        env: { ...process.env, CLOUDTOOL: process.env.TRANSLATIONTOOL_PHAR, XDEBUG_MODE: 'off' },
+    })
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`)
+    assert.match(readFileSync(path.join(app, 'translationfiles/templates/cafevdb.pot'), 'utf8'), /msgid "New source string"/)
+    assert.match(readFileSync(path.join(app, 'translationfiles/templates/cafevdb.pot'), 'utf8'), /msgid "enum:first"/)
+    assert.match(readFileSync(path.join(app, 'translationfiles/de/cafevdb.po'), 'utf8'), /msgid "New source string"/)
+    assert.match(readFileSync(path.join(app, 'translationfiles/de/cafevdb.po'), 'utf8'), /msgid "enum:first"/)
+    assert.equal(JSON.parse(readFileSync(path.join(app, 'l10n/de.json'), 'utf8')).translations['Source string'], 'Translation')
+    assert.match(result.stdout, /Translation update complete/)
+})
+
+test('enum extraction does not require Symfony Finder', (t) => {
+    const { app } = fixture(t)
+    installEnumExtractor(app)
+    const result = spawnSync('php', ['dev-scripts/extract-translatable-enum-values.php'], {
+        cwd: app,
+        encoding: 'utf8',
+        env: { ...process.env, XDEBUG_MODE: 'off' },
+    })
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`)
+    assert.match(result.stdout, /#: lib\/Example\.php:\d+/)
+    assert.match(result.stdout, /msgid "enum:first"/)
+    assert.match(result.stdout, /#: lib\/Nested\/Other\.php:\d+/)
+    assert.match(result.stdout, /msgid "enum:second"/)
+    assert.doesNotMatch(result.stdout, /Hidden/)
+})
+
+test('translation update reports enum bootstrap errors written to stdout', (t) => {
     const { root, app, catalog } = fixture(t)
+    write(app, 'dev-scripts/extract-translatable-enum-values.php', '<?php echo "Bootstrap failed\\n"; exit(42);\n')
+    const result = spawnSync('bash', ['translationfiles/update.sh'], {
+        cwd: app,
+        encoding: 'utf8',
+        env: { ...process.env, CLOUDTOOL: path.join(root, 'tool.php'), XDEBUG_MODE: 'off' },
+    })
+    assert.equal(result.status, 42, result.stderr)
+    assert.match(result.stderr, /Bootstrap failed/)
+    assert.match(result.stderr, /Failed to extract translatable enum values/)
+    assert.equal(readFileSync(path.join(app, 'translationfiles/de/cafevdb.po'), 'utf8'), catalog)
+    assert.equal(readFileSync(path.join(app, 'translationfiles/templates/cafevdb.pot'), 'utf8'), 'original template')
+})
+
+test('translation update completes when extraction emits non-fatal warnings', (t) => {
+    const { root, app } = fixture(t)
     const result = spawnSync('bash', ['translationfiles/update.sh'], {
         cwd: app,
         encoding: 'utf8',
@@ -100,7 +203,7 @@ test('constant extraction propagates PHP failures', (t) => {
         path.join(app, 'translationfiles/generate-pot-files-for-php-constants.sh'),
     )
     write(app, 'lib/example.php', '<?php $l->t(\\Example::MESSAGE);\n')
-    write(root, 'bin/php', '#!/bin/sh\nexit 42\n')
+    write(root, 'bin/php', '#!/bin/sh\necho "Bootstrap failed"\nexit 42\n')
     chmodSync(path.join(root, 'bin/php'), 0o755)
     const result = spawnSync('bash', ['translationfiles/generate-pot-files-for-php-constants.sh'], {
         cwd: app,
@@ -108,4 +211,6 @@ test('constant extraction propagates PHP failures', (t) => {
         env: { ...process.env, PATH: `${path.join(root, 'bin')}:${process.env.PATH}` },
     })
     assert.equal(result.status, 42, result.stderr)
+    assert.match(result.stderr, /Bootstrap failed/)
+    assert.match(result.stderr, /Failed to extract .*Example::MESSAGE/)
 })

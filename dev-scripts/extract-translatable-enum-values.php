@@ -41,22 +41,25 @@ require_once(__DIR__ . '/lib/scripts/console-setup.php');
 require_once(__DIR__ . '/../vendor/autoload.php');
 require_once(__DIR__ . '/../vendor-wrapped/autoload.php');
 
-use Symfony\Component\Finder\Finder;
-use Symfony\Component\Finder\SplFileInfo;
-
 $topDir = realpath(__DIR__ . '/..') . '/';
 $topDirLen = strlen($topDir);
 $prefix = $topDir . 'lib/';
 $prefixLen = strlen($prefix);
 $namespace = 'OCA\\' . (string)(new SimpleXMLElement(file_get_contents($topDir . 'appinfo/info.xml'))->namespace);
 
-$finder = Finder::create()
-  ->in($prefix)
-  ->name(['*.php'])
-  ->sortByName();
+$directory = new RecursiveDirectoryIterator($prefix, FilesystemIterator::SKIP_DOTS);
+$visibleFiles = new RecursiveCallbackFilterIterator(
+  $directory,
+  fn(SplFileInfo $file): bool => !str_starts_with($file->getFilename(), '.'),
+);
+$files = iterator_to_array(new RecursiveIteratorIterator($visibleFiles));
+ksort($files, SORT_STRING);
 
 /** @var SplFileInfo $fileInfo */
-foreach ($finder as $path => $fileInfo) {
+foreach ($files as $path => $fileInfo) {
+  if ($fileInfo->getExtension() !== 'php') {
+    continue;
+  }
   $content = file_get_contents($path);
   if (!preg_match('/(^|\n)enum\\s+\\w+/', $content)) {
     continue;
