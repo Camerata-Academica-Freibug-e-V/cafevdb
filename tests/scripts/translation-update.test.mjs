@@ -19,7 +19,7 @@ function write(root, name, content) {
 function fixture(t) {
     const root = mkdtempSync(path.join(os.tmpdir(), 'translation-update-test-'))
     t.after(() => rmSync(root, { recursive: true, force: true }))
-    const app = path.join(root, 'cafevdb')
+    const app = path.join(root, 'nextcloud/apps/cafevdb')
     mkdirSync(path.join(app, 'translationfiles/de_DE'), { recursive: true })
     mkdirSync(path.join(app, 'l10n'), { recursive: true })
     copyFileSync(path.join(repository, 'translationfiles/update.sh'), path.join(app, 'translationfiles/update.sh'))
@@ -33,6 +33,11 @@ function fixture(t) {
     write(app, 'translationfiles/additions/extra.pot', '')
     write(app, 'translationfiles/generate-pot-files-for-php-constants.sh', '#!/bin/bash\n')
     write(app, 'dev-scripts/extract-translatable-enum-values.php', '<?php\n')
+    write(app, 'dev-scripts/lib/scripts/console-setup.php', '<?php\n')
+    write(app, 'vendor/autoload.php', '<?php\n')
+    write(app, 'vendor-wrapped/autoload.php', '<?php\n')
+    write(root, 'nextcloud/lib/versioncheck.php', '<?php\n')
+    write(root, 'nextcloud/lib/base.php', '<?php\n')
     const catalog = 'msgid ""\nmsgstr ""\n"Content-Type: text/plain; charset=UTF-8\\n"\n\nmsgid "Source string"\nmsgstr "Translation"\n'
     write(app, 'translationfiles/de/cafevdb.po', catalog)
     write(app, 'translationfiles/templates/cafevdb.pot', 'original template')
@@ -114,10 +119,25 @@ test('translation update leaves outputs untouched when the tool fails', (t) => {
         env: { ...process.env, CLOUDTOOL: path.join(root, 'missing.php'), XDEBUG_MODE: 'off' },
     })
     assert.notEqual(result.status, 0)
-    assert.match(result.stderr, /Translation update failed/)
+    assert.match(result.stderr, /Missing or unreadable translation dependency: .*missing\.php/)
     assert.equal(readFileSync(path.join(app, 'translationfiles/de/cafevdb.po'), 'utf8'), catalog)
     assert.equal(readFileSync(path.join(app, 'translationfiles/templates/cafevdb.pot'), 'utf8'), 'original template')
     assert.ok(!existsSync(path.join(app, 'l10n/de.json')))
+})
+
+test('translation update reports missing app dependencies before extraction', (t) => {
+    const { root, app, catalog } = fixture(t)
+    rmSync(path.join(app, 'vendor/autoload.php'))
+    const result = spawnSync('bash', ['translationfiles/update.sh'], {
+        cwd: app,
+        encoding: 'utf8',
+        env: { ...process.env, CLOUDTOOL: path.join(root, 'tool.php'), XDEBUG_MODE: 'off' },
+    })
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /Missing or unreadable translation dependency: .*vendor\/autoload\.php/)
+    assert.doesNotMatch(result.stdout, /Extracting translation template/)
+    assert.equal(readFileSync(path.join(app, 'translationfiles/de/cafevdb.po'), 'utf8'), catalog)
+    assert.equal(readFileSync(path.join(app, 'translationfiles/templates/cafevdb.pot'), 'utf8'), 'original template')
 })
 
 test('translation update publishes changed translations with the same size and timestamp', (t) => {
@@ -179,6 +199,26 @@ test('translation update reports enum bootstrap errors written to stdout', (t) =
     assert.equal(result.status, 42, result.stderr)
     assert.match(result.stderr, /Bootstrap failed/)
     assert.match(result.stderr, /Failed to extract translatable enum values/)
+    assert.equal(readFileSync(path.join(app, 'translationfiles/de/cafevdb.po'), 'utf8'), catalog)
+    assert.equal(readFileSync(path.join(app, 'translationfiles/templates/cafevdb.pot'), 'utf8'), 'original template')
+})
+
+test('translation update reports constant bootstrap errors written to stdout', (t) => {
+    const { root, app, catalog } = fixture(t)
+    copyFileSync(
+        path.join(repository, 'translationfiles/generate-pot-files-for-php-constants.sh'),
+        path.join(app, 'translationfiles/generate-pot-files-for-php-constants.sh'),
+    )
+    write(app, 'lib/example.php', '<?php $l->t(\\Example::MESSAGE);\n')
+    write(app, 'dev-scripts/extract-constants.php', '<?php echo "Constant bootstrap failed\\n"; exit(42);\n')
+    const result = spawnSync('bash', ['translationfiles/update.sh'], {
+        cwd: app,
+        encoding: 'utf8',
+        env: { ...process.env, CLOUDTOOL: path.join(root, 'tool.php'), XDEBUG_MODE: 'off' },
+    })
+    assert.equal(result.status, 42, result.stderr)
+    assert.match(result.stderr, /Constant bootstrap failed/)
+    assert.match(result.stderr, /Failed to extract .*Example::MESSAGE/)
     assert.equal(readFileSync(path.join(app, 'translationfiles/de/cafevdb.po'), 'utf8'), catalog)
     assert.equal(readFileSync(path.join(app, 'translationfiles/templates/cafevdb.pot'), 'utf8'), 'original template')
 })
