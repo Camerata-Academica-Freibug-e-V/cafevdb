@@ -417,6 +417,21 @@ to that user, before resuming normal access. A rescan may assign new file IDs to
 renamed entries. Historical deletions outside the outbox also require a manual
 file scan.
 
+The global debit-mandate view is reconciled by the authenticated interactive
+background-job trigger, not when mounts are created. A finance-authorized user
+with filesystem access must have an active session; refreshes are throttled to
+at most one per five minutes and the browser normally triggers jobs every ten
+minutes. The view can therefore lag by roughly fifteen minutes while such a
+session is active, and longer when no eligible session is open or a refresh
+fails. Failures are logged and retried on the next trigger. File locking must be
+enabled. To reconcile immediately or repair stale entries, run
+`occ cafevdb:storage:debit-mandates:sync` with credentials that can access the
+app database. The existing cache outbox handles file-cache updates after the
+reconciliation. To reconcile immediately before an authenticated file-cache
+scan, add `--sync-debit-mandates` to `occ cafevdb:files-scan`; the authenticated
+user must have finance and filesystem access. Without that option, a files
+scan scans the existing tree without first reconciling mandates.
+
 User database recryption
 ------------------------
 

@@ -352,52 +352,28 @@ class MountProvider implements IMountProvider
         UserStorage::PATH_SEP,
         [ $userId, 'files', $this->getDebitMandatesPath(), ],
       ));
-      $hadTransaction = $this->entityManager->isTransactionActive();
-      try {
-        $storage->synchronize();
-      } catch (Throwable $t) {
-        $failure = new StorageNotAvailableException(
-          'Unable to synchronize debit-mandate storage.',
-          StorageNotAvailableException::STATUS_ERROR,
-          $t instanceof \Exception ? $t : null,
-        );
-        $this->logException($t, 'Unable to synchronize debit-mandate storage for ' . $userId);
-        if ($hadTransaction
-            || $this->entityManager->isTransactionActive()
-            || !$this->entityManager->getWrappedObject()->isOpen()
-            || !$this->entityManager->connected()) {
-          throw $failure;
-        }
-        $unavailable = $this->getUnavailableMounts($user, $mandatePath . '/', $storage->getId(), $failure);
-        if (count($unavailable) !== 1) {
-          throw $failure;
-        }
-        $mounts[] = $unavailable[0];
-      }
-      if (!isset($failure)) {
-        $bulkLoadStorageIds[] = $storage->getId();
-        $mounts[] = new class(
-          storage: $storage,
-          mountpoint: $mandatePath,
-          mountId: null,
-          loader: $loader,
-          mountProvider: MountProvider::class,
-          mountOptions: [
-            'filesystem_check_changes' => 1,
-            'readonly' => true,
-            'previews' => true,
-            'enable_sharing' => false,
-            'authenticated' => true,
-          ],
-        ) extends MountPoint
+      $bulkLoadStorageIds[] = $storage->getId();
+      $mounts[] = new class(
+        storage: $storage,
+        mountpoint: $mandatePath,
+        mountId: null,
+        loader: $loader,
+        mountProvider: MountProvider::class,
+        mountOptions: [
+          'filesystem_check_changes' => 1,
+          'readonly' => true,
+          'previews' => true,
+          'enable_sharing' => false,
+          'authenticated' => true,
+        ],
+      ) extends MountPoint
+      {
+        /** {@inheritdoc} */
+        public function getMountType()
         {
-          /** {@inheritdoc} */
-          public function getMountType()
-          {
-            return MountProvider::MOUNT_TYPE;
-          }
-        };
-      }
+          return MountProvider::MOUNT_TYPE;
+        }
+      };
     }
 
     try {

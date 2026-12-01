@@ -243,6 +243,8 @@ class AuthenticatedDebitMandateMountTest extends TestCase
 
       $path = $folderName . '/Finance/' . $mountName . '/'
         . $this->musician->getUserIdSlug() . '/' . $this->project->getName() . '/MOUNT-1';
+      self::assertFalse($root->getUserFolder($uid)->nodeExists($path));
+      $appContainer->get(Factory::class)->getDebitMandatesStorage()->synchronize();
       $mountedFile = $root->getUserFolder($uid)->get($path);
       self::assertInstanceOf(File::class, $mountedFile);
       self::assertSame('signed mandate', $mountedFile->getContent());
