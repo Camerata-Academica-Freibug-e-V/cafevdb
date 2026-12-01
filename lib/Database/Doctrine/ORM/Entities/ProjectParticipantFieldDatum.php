@@ -774,7 +774,7 @@ class ProjectParticipantFieldDatum implements \ArrayAccess
     $fieldName =  ($this->field instanceof ProjectParticipantField)
       ? (string)$this->field
       : '?';
-    $personName = ($this->projectParticipant instanceof ProjectParticipant)
+    $personName = (($this->projectParticipant ?? null) instanceof ProjectParticipant)
       ? (string)$this->projectParticipant
       : '?';
 
