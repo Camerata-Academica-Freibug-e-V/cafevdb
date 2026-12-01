@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
-"POT-Creation-Date: 2026-12-01 14:36+0100\n"
+"POT-Creation-Date: 2026-12-01 19:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5093,13 +5093,17 @@ msgstr ""
 msgid "no one"
 msgstr ""
 
+#. TRANSLATORS: This is the name of the sub-folder inside the
+#. TRANSLATORS: orchestra/finance/ folder containing sent-out invoices.
 #: lib/Listener/FilesHooksListener.php:198
-#: lib/Traits/ConfigTrait.php:811
+#: lib/Traits/ConfigTrait.php:819
 msgid "invoices"
 msgstr ""
 
+#. TRANSLATORS: This is the name of the sub-folder inside the
+#. TRANSLATORS: tax-authorities/ folder containing sent-out donation receipts.
 #: lib/Listener/FilesHooksListener.php:199
-#: lib/Traits/ConfigTrait.php:797
+#: lib/Traits/ConfigTrait.php:803
 msgid "donation-receipts"
 msgstr ""
 
@@ -5618,7 +5622,7 @@ msgstr ""
 msgid "Next Total Insurance Amount from %s"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:214
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:214
 #. TRANSLATORS src/components/AdminSettings.vue:215
 #. TRANSLATORS src/views/FilesTab.vue:77
 #: lib/PageRenderer/Export/PMETableSpreadsheetExporter.php:95
@@ -6894,7 +6898,7 @@ msgstr ""
 msgid "Display"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:210
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:210
 #. TRANSLATORS src/components/AdminSettings.vue:211
 #: lib/PageRenderer/ProjectParticipantFields.php:293
 #: specialVueFakeDummyForL10nScript.js:1011
@@ -12268,7 +12272,7 @@ msgstr ""
 msgid "Management"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:290
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:290
 #. TRANSLATORS src/components/AdminSettings.vue:307
 #: lib/Settings/OrchestraSettingsInitialState.php:261
 #: specialVueFakeDummyForL10nScript.js:1035
@@ -12525,18 +12529,22 @@ msgstr ""
 msgid "Cannot find directory entry \"%s\"."
 msgstr ""
 
-#: lib/Traits/ConfigTrait.php:769
+#. TRANSLATORS: This is the name of the sub-folder inside the
+#. TRANSLATORS: orchestra/finance/ folder containing tax authority data.
+#: lib/Traits/ConfigTrait.php:771
 msgid "tax-authorities"
 msgstr ""
 
-#: lib/Traits/ConfigTrait.php:783
+#. TRANSLATORS: This is the name of the sub-folder inside the
+#. TRANSLATORS: tax-authorities/ folder containing tax exemption notices.
+#: lib/Traits/ConfigTrait.php:787
 msgid "exemption-notices"
 msgstr ""
 
 #. TRANSLATORS: This is the name of the sub-folder inside the
 #. TRANSLATORS: orchjestra/finance/ folder which mounts the debit mandates
 #. TRANSLATORS: virtual file system.
-#: lib/Traits/ConfigTrait.php:825
+#: lib/Traits/ConfigTrait.php:833
 msgid "debit-mandates"
 msgstr ""
 
@@ -12764,7 +12772,7 @@ msgstr ""
 msgid "Choose {file}"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:26
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:26
 #. TRANSLATORS src/components/AdminSettings.vue:26
 #: specialVueFakeDummyForL10nScript.js:971
 #: specialVueFakeDummyForL10nScript.js:2807
@@ -12772,43 +12780,43 @@ msgstr ""
 msgid "Camerata DB"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:35
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:35
 #. TRANSLATORS src/components/AdminSettings.vue:35
 #: specialVueFakeDummyForL10nScript.js:973
 #: specialVueFakeDummyForL10nScript.js:2809
 msgid "User and group backend"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:48
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:48
 #. TRANSLATORS src/components/AdminSettings.vue:48
 #: specialVueFakeDummyForL10nScript.js:975
 #: specialVueFakeDummyForL10nScript.js:2811
 msgid "Sychronize User Backends"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:60
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:60
 #. TRANSLATORS src/components/AdminSettings.vue:61
 #: specialVueFakeDummyForL10nScript.js:977
 #: specialVueFakeDummyForL10nScript.js:2813
 msgid "User Group"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:70
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:70
 #. TRANSLATORS src/components/AdminSettings.vue:71
 #: specialVueFakeDummyForL10nScript.js:979
 #: specialVueFakeDummyForL10nScript.js:2815
 msgid "User Group Admins"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:110
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:110
 #. TRANSLATORS src/components/AdminSettings.vue:111
 #: specialVueFakeDummyForL10nScript.js:981
 #: specialVueFakeDummyForL10nScript.js:2817
 msgid "Create Group"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:124
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:130
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:124
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:130
 #. TRANSLATORS src/components/AdminSettings.vue:125
 #. TRANSLATORS src/components/AdminSettings.vue:131
 #: specialVueFakeDummyForL10nScript.js:983
@@ -12818,7 +12826,7 @@ msgstr ""
 msgid "Wiki Name-Space"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:137
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:137
 #. TRANSLATORS src/components/AdminSettings.vue:138
 #: specialVueFakeDummyForL10nScript.js:987
 #: specialVueFakeDummyForL10nScript.js:2823
@@ -12826,7 +12834,7 @@ msgstr ""
 msgid "Configure User Backend"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:145
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:145
 #. TRANSLATORS src/components/AdminSettings.vue:146
 #: specialVueFakeDummyForL10nScript.js:989
 #: specialVueFakeDummyForL10nScript.js:2825
@@ -12834,7 +12842,7 @@ msgstr ""
 msgid "Autoconfigure \"{cloudUserBackend}\" app"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:156
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:156
 #. TRANSLATORS src/components/AdminSettings.vue:157
 #: specialVueFakeDummyForL10nScript.js:991
 #: specialVueFakeDummyForL10nScript.js:2827
@@ -12842,7 +12850,7 @@ msgstr ""
 msgid "Recryption Requests"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:168
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:168
 #. TRANSLATORS src/components/AdminSettings.vue:169
 #: specialVueFakeDummyForL10nScript.js:993
 #: specialVueFakeDummyForL10nScript.js:1005
@@ -12851,7 +12859,7 @@ msgstr ""
 msgid "recrypt"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:171
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:171
 #. TRANSLATORS src/components/AdminSettings.vue:172
 #: specialVueFakeDummyForL10nScript.js:995
 #: specialVueFakeDummyForL10nScript.js:1007
@@ -12861,42 +12869,42 @@ msgstr ""
 msgid "reject"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:178
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:178
 #. TRANSLATORS src/components/AdminSettings.vue:179
 #: specialVueFakeDummyForL10nScript.js:997
 #: specialVueFakeDummyForL10nScript.js:2833
 msgid "organizer"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:180
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:180
 #. TRANSLATORS src/components/AdminSettings.vue:181
 #: specialVueFakeDummyForL10nScript.js:999
 #: specialVueFakeDummyForL10nScript.js:2835
 msgid "group-admin"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:190
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:190
 #. TRANSLATORS src/components/AdminSettings.vue:191
 #: specialVueFakeDummyForL10nScript.js:1001
 #: specialVueFakeDummyForL10nScript.js:2837
 msgid "mark/unmark all."
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:192
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:192
 #. TRANSLATORS src/components/AdminSettings.vue:193
 #: specialVueFakeDummyForL10nScript.js:1003
 #: specialVueFakeDummyForL10nScript.js:2839
 msgid "With the marked requests perform the following action:"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:204
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:204
 #. TRANSLATORS src/components/AdminSettings.vue:205
 #: specialVueFakeDummyForL10nScript.js:1009
 #: specialVueFakeDummyForL10nScript.js:2845
 msgid "No recryption requests are pending."
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:215
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:215
 #. TRANSLATORS src/components/AdminSettings.vue:216
 #. TRANSLATORS src/views/FilesTab.vue:131
 #: specialVueFakeDummyForL10nScript.js:1015
@@ -12905,14 +12913,14 @@ msgstr ""
 msgid "e.g. Jane Doe"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:226
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:226
 #. TRANSLATORS src/components/AdminSettings.vue:227
 #: specialVueFakeDummyForL10nScript.js:1017
 #: specialVueFakeDummyForL10nScript.js:2853
 msgid "Restrict User Selection to Project"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:227
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:227
 #. TRANSLATORS src/components/AdminSettings.vue:228
 #. TRANSLATORS src/views/FilesTab.vue:142
 #: specialVueFakeDummyForL10nScript.js:1019
@@ -12921,57 +12929,57 @@ msgstr ""
 msgid "e.g. Auvergne2019"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:238
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:238
 #. TRANSLATORS src/components/AdminSettings.vue:239
 #: specialVueFakeDummyForL10nScript.js:1021
 #: specialVueFakeDummyForL10nScript.js:2857
 msgid "include disabled accounts"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:247
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:247
 #. TRANSLATORS src/components/AdminSettings.vue:248
 #: specialVueFakeDummyForL10nScript.js:1023
 #: specialVueFakeDummyForL10nScript.js:2859
 msgid "include deactivated accounts"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:254
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:254
 #. TRANSLATORS src/components/AdminSettings.vue:255
 #: specialVueFakeDummyForL10nScript.js:1025
 #: specialVueFakeDummyForL10nScript.js:2861
 msgid "Remove the status feedback from the last action."
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:257
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:257
 #. TRANSLATORS src/components/AdminSettings.vue:258
 #: specialVueFakeDummyForL10nScript.js:1027
 #: specialVueFakeDummyForL10nScript.js:2863
 msgid "Ok"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:266
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:266
 #. TRANSLATORS src/components/AdminSettings.vue:267
 #: specialVueFakeDummyForL10nScript.js:1029
 #: specialVueFakeDummyForL10nScript.js:2865
 msgid "With the selected musicians perform the following action:"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:270
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:270
 #. TRANSLATORS src/components/AdminSettings.vue:271
 #: specialVueFakeDummyForL10nScript.js:1031
 #: specialVueFakeDummyForL10nScript.js:2867
 msgid "deny access"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:273
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:273
 #. TRANSLATORS src/components/AdminSettings.vue:274
 #: specialVueFakeDummyForL10nScript.js:1033
 #: specialVueFakeDummyForL10nScript.js:2869
 msgid "grant access"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:294
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:300
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:294
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:300
 #. TRANSLATORS src/components/AdminSettings.vue:311
 #. TRANSLATORS src/components/AdminSettings.vue:317
 #: specialVueFakeDummyForL10nScript.js:1037
@@ -12981,7 +12989,7 @@ msgstr ""
 msgid "GnuCash Participant Receivables Account"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:301
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:301
 #. TRANSLATORS src/components/AdminSettings.vue:318
 #: specialVueFakeDummyForL10nScript.js:1041
 #: specialVueFakeDummyForL10nScript.js:2879
@@ -12990,8 +12998,8 @@ msgid ""
 "&quot;."
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:306
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:312
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:306
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:312
 #. TRANSLATORS src/components/AdminSettings.vue:323
 #. TRANSLATORS src/components/AdminSettings.vue:329
 #: specialVueFakeDummyForL10nScript.js:1043
@@ -13001,7 +13009,7 @@ msgstr ""
 msgid "GnuCash Instrument Insurances Balancing Account"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:313
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:313
 #. TRANSLATORS src/components/AdminSettings.vue:330
 #: specialVueFakeDummyForL10nScript.js:1047
 #: specialVueFakeDummyForL10nScript.js:2885
@@ -13010,35 +13018,35 @@ msgid ""
 "&quot;."
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:318
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:318
 #. TRANSLATORS src/components/AdminSettings.vue:335
 #: specialVueFakeDummyForL10nScript.js:1049
 #: specialVueFakeDummyForL10nScript.js:2887
 msgid "GnuCash Accounts Tree"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:324
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:324
 #. TRANSLATORS src/components/AdminSettings.vue:341
 #: specialVueFakeDummyForL10nScript.js:1051
 #: specialVueFakeDummyForL10nScript.js:2889
 msgid "GnuCash Accounts Tree (CSV export)"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:325
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:325
 #. TRANSLATORS src/components/AdminSettings.vue:342
 #: specialVueFakeDummyForL10nScript.js:1053
 #: specialVueFakeDummyForL10nScript.js:2891
 msgid "e.g. &quot;{sharedFolder}/finance/ledger/accounts.csv&quot;."
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:331
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:331
 #. TRANSLATORS src/components/AdminSettings.vue:348
 #: specialVueFakeDummyForL10nScript.js:1055
 #: specialVueFakeDummyForL10nScript.js:2893
 msgid "choose"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:346
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:346
 #. TRANSLATORS src/components/AdminSettings.vue:363
 #: specialVueFakeDummyForL10nScript.js:1057
 #: specialVueFakeDummyForL10nScript.js:2895
@@ -13046,42 +13054,42 @@ msgstr ""
 msgid "Configure Office Fonts for Office Exports"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:349
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:349
 #. TRANSLATORS src/components/AdminSettings.vue:366
 #: specialVueFakeDummyForL10nScript.js:1059
 #: specialVueFakeDummyForL10nScript.js:2897
 msgid "Font Data Folder"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:371
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:371
 #. TRANSLATORS src/components/AdminSettings.vue:388
 #: specialVueFakeDummyForL10nScript.js:1061
 #: specialVueFakeDummyForL10nScript.js:2899
 msgid "Default Font"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:376
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:376
 #. TRANSLATORS src/components/AdminSettings.vue:393
 #: specialVueFakeDummyForL10nScript.js:1063
 #: specialVueFakeDummyForL10nScript.js:2901
 msgid "Update Font Data"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:379
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:379
 #. TRANSLATORS src/components/AdminSettings.vue:396
 #: specialVueFakeDummyForL10nScript.js:1065
 #: specialVueFakeDummyForL10nScript.js:2903
 msgid "Rescan Font Data"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:382
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:382
 #. TRANSLATORS src/components/AdminSettings.vue:399
 #: specialVueFakeDummyForL10nScript.js:1067
 #: specialVueFakeDummyForL10nScript.js:2905
 msgid "Purge Font Data"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:390
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:390
 #. TRANSLATORS src/components/AdminSettings.vue:407
 #: specialVueFakeDummyForL10nScript.js:1069
 #: specialVueFakeDummyForL10nScript.js:2907
@@ -13089,42 +13097,42 @@ msgstr ""
 msgid "Configure Problem Report Handling"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:396
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:396
 #. TRANSLATORS src/components/AdminSettings.vue:413
 #: specialVueFakeDummyForL10nScript.js:1071
 #: specialVueFakeDummyForL10nScript.js:2909
 msgid "Problem Report Email Recipient"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:421
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:421
 #. TRANSLATORS src/components/AdminSettings.vue:438
 #: specialVueFakeDummyForL10nScript.js:1073
 #: specialVueFakeDummyForL10nScript.js:2911
 msgid "Email Verification Code"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:440
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:440
 #. TRANSLATORS src/components/AdminSettings.vue:457
 #: specialVueFakeDummyForL10nScript.js:1075
 #: specialVueFakeDummyForL10nScript.js:2913
 msgid "resend verification code"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:448
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:448
 #. TRANSLATORS src/components/AdminSettings.vue:465
 #: specialVueFakeDummyForL10nScript.js:1077
 #: specialVueFakeDummyForL10nScript.js:2915
 msgid "cancel verification"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:462
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:462
 #. TRANSLATORS src/components/AdminSettings.vue:479
 #: specialVueFakeDummyForL10nScript.js:1079
 #: specialVueFakeDummyForL10nScript.js:2917
 msgid "GitHub Repository for Problem Reports (owner/name)"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:470
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:470
 #. TRANSLATORS src/components/AdminSettings.vue:487
 #: specialVueFakeDummyForL10nScript.js:1081
 #: specialVueFakeDummyForL10nScript.js:2919
@@ -13136,7 +13144,7 @@ msgstr ""
 msgid "GitHub Access Token"
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:479
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:479
 #. TRANSLATORS src/components/AdminSettings.vue:496
 #: specialVueFakeDummyForL10nScript.js:1083
 #: specialVueFakeDummyForL10nScript.js:2921
@@ -13145,7 +13153,7 @@ msgid ""
 "configured reporting methods."
 msgstr ""
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:482
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:482
 #. TRANSLATORS src/components/AdminSettings.vue:499
 #: specialVueFakeDummyForL10nScript.js:1085
 #: specialVueFakeDummyForL10nScript.js:2923

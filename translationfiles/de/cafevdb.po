@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cafevdb 10.2.3\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
-"POT-Creation-Date: 2026-12-01 14:36+0100\n"
+"POT-Creation-Date: 2026-12-01 19:56+0100\n"
 "PO-Revision-Date: 2026-12-01 14:34+0100\n"
 "Last-Translator: Claus-Justus Heine <himself@claus-justus-heine.de>\n"
 "Language-Team: de <himself@claus-justus-heine.de>\n"
@@ -1787,7 +1787,9 @@ msgstr ""
 #: lib/Controller/AdminSettingsController.php:312
 #, php-format
 msgid "The GitHub repository must be specified as \"owner/name\", got \"%s\"."
-msgstr "Das GitHub-Repository muss als „owner/name“ angegeben werden, erhalten wurde „%s“."
+msgstr ""
+"Das GitHub-Repository muss als „owner/name“ angegeben werden, erhalten wurde "
+"„%s“."
 
 #: lib/Controller/AdminSettingsController.php:326
 #, php-format
@@ -3083,7 +3085,10 @@ msgstr "Kann das User-Backend für die Vereinsmitglieder nicht deaktivieren."
 msgid ""
 "The user_sql settings could not be fully updated or verified. Check the "
 "configuration; access to its administrative settings may be required."
-msgstr "Die user_sql-Einstellungen konnten nicht vollständig aktualisiert oder geprüft werden. Prüfen Sie die Konfiguration; möglicherweise ist Zugriff auf die administrativen Einstellungen erforderlich."
+msgstr ""
+"Die user_sql-Einstellungen konnten nicht vollständig aktualisiert oder "
+"geprüft werden. Prüfen Sie die Konfiguration; möglicherweise ist Zugriff auf "
+"die administrativen Einstellungen erforderlich."
 
 #: lib/Controller/OrchestraSettingsController.php:1394
 msgid "Unable to recreate the views for the cloud user backend."
@@ -3103,15 +3108,19 @@ msgstr ""
 
 #: lib/Controller/OrchestraSettingsController.php:1462
 msgid "Unable to enable WOPI access to database storage."
-msgstr "Der WOPI-Zugriff auf den Datenbankspeicher konnte nicht aktiviert werden."
+msgstr ""
+"Der WOPI-Zugriff auf den Datenbankspeicher konnte nicht aktiviert werden."
 
 #: lib/Controller/OrchestraSettingsController.php:1463
 msgid "Unable to disable WOPI access to database storage."
-msgstr "Der WOPI-Zugriff auf den Datenbankspeicher konnte nicht deaktiviert werden."
+msgstr ""
+"Der WOPI-Zugriff auf den Datenbankspeicher konnte nicht deaktiviert werden."
 
 #: lib/Controller/OrchestraSettingsController.php:1479
 msgid "Unable to reconfigure WOPI access to database storage."
-msgstr "Der WOPI-Zugriff auf den Datenbankspeicher konnte nicht neu konfiguriert werden."
+msgstr ""
+"Der WOPI-Zugriff auf den Datenbankspeicher konnte nicht neu konfiguriert "
+"werden."
 
 #: lib/Controller/OrchestraSettingsController.php:1507
 #: lib/Controller/OrchestraSettingsController.php:1531
@@ -3359,7 +3368,8 @@ msgstr "Es gibt keine Template-Datei für das Template \"%s\""
 #: lib/Controller/OrchestraSettingsController.php:2268
 #: lib/Controller/OrchestraSettingsController.php:2376
 msgid "Enter a database username, account host and password."
-msgstr "Geben Sie einen Datenbank-Benutzernamen, den Kontohost und das Passwort ein."
+msgstr ""
+"Geben Sie einen Datenbank-Benutzernamen, den Kontohost und das Passwort ein."
 
 #: lib/Controller/OrchestraSettingsController.php:2282
 #: lib/Controller/OrchestraSettingsController.php:2383
@@ -3370,13 +3380,17 @@ msgstr "Geben Sie das Passwort für das Datenbankkonto der Ansichten ein."
 #: lib/Controller/OrchestraSettingsController.php:2389
 msgid ""
 "The connected MariaDB account host does not match the specified account host."
-msgstr "Der Kontohost des verbundenen MariaDB-Kontos stimmt nicht mit dem angegebenen Kontohost überein."
+msgstr ""
+"Der Kontohost des verbundenen MariaDB-Kontos stimmt nicht mit dem "
+"angegebenen Kontohost überein."
 
 #: lib/Controller/OrchestraSettingsController.php:2328
 msgid ""
 "Unable to save or restore the connector account. Check the views account and "
 "consumer settings."
-msgstr "Das Verbindungskonto konnte nicht gespeichert oder wiederhergestellt werden. Prüfen Sie das Ansichtenkonto und die Verbraucher-Einstellungen."
+msgstr ""
+"Das Verbindungskonto konnte nicht gespeichert oder wiederhergestellt werden. "
+"Prüfen Sie das Ansichtenkonto und die Verbraucher-Einstellungen."
 
 #: lib/Controller/OrchestraSettingsController.php:2331
 #: lib/Controller/OrchestraSettingsController.php:2337
@@ -3388,7 +3402,10 @@ msgstr "Das Datenbankkonto des Verbinders konnte nicht gespeichert werden."
 msgid ""
 "The user_sql settings could not be updated. Check the configuration; access "
 "to its administrative settings may be required."
-msgstr "Die user_sql-Einstellungen konnten nicht aktualisiert werden. Prüfen Sie die Konfiguration; möglicherweise ist Zugriff auf die administrativen Einstellungen erforderlich."
+msgstr ""
+"Die user_sql-Einstellungen konnten nicht aktualisiert werden. Prüfen Sie die "
+"Konfiguration; möglicherweise ist Zugriff auf die administrativen "
+"Einstellungen erforderlich."
 
 #: lib/Controller/OrchestraSettingsController.php:2351
 msgid "Connector database account saved."
@@ -3401,7 +3418,9 @@ msgstr "Geben Sie einen Datenbank-Benutzernamen und ein Passwort ein."
 #: lib/Controller/OrchestraSettingsController.php:2400
 #: specialVueFakeDummyForL10nScript.js:9464
 msgid "Unable to save connector database credentials."
-msgstr "Die Datenbank-Anmeldeinformationen des Verbinders konnten nicht gespeichert werden."
+msgstr ""
+"Die Datenbank-Anmeldeinformationen des Verbinders konnten nicht gespeichert "
+"werden."
 
 #: lib/Controller/OrchestraSettingsController.php:2404
 msgid "Restored Nextcloud database credentials."
@@ -5681,11 +5700,15 @@ msgstr "alle Personen AUSSER vorläufig Teilnehmende"
 msgid "no one"
 msgstr "niemand"
 
-#: lib/Listener/FilesHooksListener.php:198 lib/Traits/ConfigTrait.php:811
+#. TRANSLATORS: This is the name of the sub-folder inside the
+#. TRANSLATORS: orchestra/finance/ folder containing sent-out invoices.
+#: lib/Listener/FilesHooksListener.php:198 lib/Traits/ConfigTrait.php:819
 msgid "invoices"
 msgstr "Rechnungen"
 
-#: lib/Listener/FilesHooksListener.php:199 lib/Traits/ConfigTrait.php:797
+#. TRANSLATORS: This is the name of the sub-folder inside the
+#. TRANSLATORS: tax-authorities/ folder containing sent-out donation receipts.
+#: lib/Listener/FilesHooksListener.php:199 lib/Traits/ConfigTrait.php:803
 msgid "donation-receipts"
 msgstr "Zuwendungsbestätigungen"
 
@@ -5853,15 +5876,20 @@ msgstr ""
 
 #: lib/Maintenance/Migrations/Version20261118191044.php:28
 msgid "Create storage for encrypted WOPI mount credentials."
-msgstr "Speicher für verschlüsselte WOPI-Einhänge-Anmeldeinformationen erstellen."
+msgstr ""
+"Speicher für verschlüsselte WOPI-Einhänge-Anmeldeinformationen erstellen."
 
 #: lib/Maintenance/Migrations/Version20261125155000.php:25
 msgid "Create durable queue for database-storage cache updates."
-msgstr "Dauerhafte Warteschlange für Aktualisierungen des Datenbankspeicher-Zwischenspeichers erstellen."
+msgstr ""
+"Dauerhafte Warteschlange für Aktualisierungen des Datenbankspeicher-"
+"Zwischenspeichers erstellen."
 
 #: lib/Maintenance/Migrations/Version20261125161000.php:25
 msgid "Record directory-entry identities for database-storage cache updates."
-msgstr "Verzeichnis-Eintragsidentitäten für Aktualisierungen des Datenbankspeicher-Zwischenspeichers erfassen."
+msgstr ""
+"Verzeichnis-Eintragsidentitäten für Aktualisierungen des Datenbankspeicher-"
+"Zwischenspeichers erfassen."
 
 #: lib/Maintenance/Migrations/Version20261127091000.php:25
 msgid "Add creation and modification timestamps to file data."
@@ -5869,11 +5897,15 @@ msgstr "Erstellungs- und Änderungszeitstempel zu den Datei-Daten hinzufügen."
 
 #: lib/Maintenance/Migrations/Version20261129220000.php:31
 msgid "Replace the file-data dummy identifier with an independent identifier."
-msgstr "Den Platzhalterbezeichner der Datei-Daten durch einen unabhängigen Bezeichner ersetzen."
+msgstr ""
+"Den Platzhalterbezeichner der Datei-Daten durch einen unabhängigen "
+"Bezeichner ersetzen."
 
 #: lib/Maintenance/Migrations/Version20261201014543.php:26
 msgid "Make database-storage file and folder names case-sensitive."
-msgstr "Datei- und Ordnernamen im Datenbankspeicher von der Groß-/Kleinschreibung abhängig machen."
+msgstr ""
+"Datei- und Ordnernamen im Datenbankspeicher von der Groß-/Kleinschreibung "
+"abhängig machen."
 
 #: lib/Maintenance/Sanitizers/AbstractSanitizer.php:138
 #: lib/Maintenance/Sanitizers/AbstractSanitizer.php:147
@@ -5945,7 +5977,9 @@ msgstr "Protestieren"
 #: lib/Notifications/Notifier.php:198
 msgid ""
 "Upload renamed because its name is reserved for a participant-field folder"
-msgstr "Upload umbenannt, weil sein Name für einen Teilnehmerfeldordner reserviert ist"
+msgstr ""
+"Upload umbenannt, weil sein Name für einen Teilnehmerfeldordner reserviert "
+"ist"
 
 #: lib/Notifications/Notifier.php:199
 msgid "Upload conflicts with a participant-field folder"
@@ -5961,7 +5995,9 @@ msgstr "Die Datei „%1$s“ wurde in „%2$s“ umbenannt."
 msgid ""
 "The file \"%s\" could not be renamed automatically. Move or rename it to "
 "free the reserved folder path."
-msgstr "Die Datei „%s“ konnte nicht automatisch umbenannt werden. Verschieben oder benennen Sie sie um, um den reservierten Ordnerpfad freizugeben."
+msgstr ""
+"Die Datei „%s“ konnte nicht automatisch umbenannt werden. Verschieben oder "
+"benennen Sie sie um, um den reservierten Ordnerpfad freizugeben."
 
 #: lib/Notifications/Notifier.php:211
 msgid "Lost+found deletion blocked"
@@ -5970,7 +6006,8 @@ msgstr "Löschen in Lost+found blockiert"
 #: lib/Notifications/Notifier.php:213
 #, php-format
 msgid "The entry \"%1$s\" was not deleted because it has references: %2$s"
-msgstr "Der Eintrag „%1$s“ wurde nicht gelöscht, da er Referenzen besitzt: %2$s"
+msgstr ""
+"Der Eintrag „%1$s“ wurde nicht gelöscht, da er Referenzen besitzt: %2$s"
 
 #: lib/Notifications/Notifier.php:231
 msgid ""
@@ -6238,7 +6275,7 @@ msgstr "Gesamtversicherungssumme"
 msgid "Next Total Insurance Amount from %s"
 msgstr "Gesamtversicherungssumme ab %s"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:214
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:214
 #. TRANSLATORS src/components/AdminSettings.vue:215
 #. TRANSLATORS src/views/FilesTab.vue:77
 #: lib/PageRenderer/Export/PMETableSpreadsheetExporter.php:95
@@ -7525,7 +7562,7 @@ msgstr ""
 msgid "Display"
 msgstr "Anzeige"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:210
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:210
 #. TRANSLATORS src/components/AdminSettings.vue:211
 #: lib/PageRenderer/ProjectParticipantFields.php:293
 #: specialVueFakeDummyForL10nScript.js:1011
@@ -8248,7 +8285,10 @@ msgstr ""
 msgid ""
 "Nextcloud must use MySQL or MariaDB on the orchestra database server, or you "
 "must configure a connector database account."
-msgstr "Nextcloud muss MySQL oder MariaDB auf dem Orchester-Datenbankserver verwenden, oder Sie müssen ein Datenbankkonto für den Verbinder konfigurieren."
+msgstr ""
+"Nextcloud muss MySQL oder MariaDB auf dem Orchester-Datenbankserver "
+"verwenden, oder Sie müssen ein Datenbankkonto für den Verbinder "
+"konfigurieren."
 
 #: lib/Service/CloudUserConnectorService.php:306
 msgid "The connector database account is invalid."
@@ -8258,11 +8298,15 @@ msgstr "Das Datenbankkonto des Verbinders ist ungültig."
 msgid ""
 "Enter a dedicated database username and account host, not the orchestra "
 "database username."
-msgstr "Geben Sie einen eigenen Datenbank-Benutzernamen und Kontohost ein, nicht den Benutzernamen der Orchester-Datenbank."
+msgstr ""
+"Geben Sie einen eigenen Datenbank-Benutzernamen und Kontohost ein, nicht den "
+"Benutzernamen der Orchester-Datenbank."
 
 #: lib/Service/CloudUserConnectorService.php:361
 msgid "The orchestra database account cannot access the connector views."
-msgstr "Das Orchester-Datenbankkonto kann nicht auf die Verbinder-Ansichten zugreifen."
+msgstr ""
+"Das Orchester-Datenbankkonto kann nicht auf die Verbinder-Ansichten "
+"zugreifen."
 
 #: lib/Service/CloudUserConnectorService.php:391
 #, php-format
@@ -8317,13 +8361,17 @@ msgstr ""
 msgid ""
 "Configure the views database password in CafeVDB and check the user_sql "
 "database connection."
-msgstr "Konfigurieren Sie das Passwort der Ansichten-Datenbank in CafeVDB und prüfen Sie die user_sql-Datenbankverbindung."
+msgstr ""
+"Konfigurieren Sie das Passwort der Ansichten-Datenbank in CafeVDB und prüfen "
+"Sie die user_sql-Datenbankverbindung."
 
 #: lib/Service/CloudUserConnectorService.php:689
 msgid ""
 "The user_sql database connection cannot use the configured port or socket. "
 "Configure it separately."
-msgstr "Die user_sql-Datenbankverbindung kann den konfigurierten Port oder Socket nicht verwenden. Konfigurieren Sie ihn separat."
+msgstr ""
+"Die user_sql-Datenbankverbindung kann den konfigurierten Port oder Socket "
+"nicht verwenden. Konfigurieren Sie ihn separat."
 
 #: lib/Service/CloudUserConnectorService.php:736
 msgid "Unable to configure the user_sql backend."
@@ -8338,7 +8386,9 @@ msgstr "Die Datenbank-Anmeldeinformationen des Verbinders sind ungültig."
 msgid ""
 "Access to the user_sql administrative settings is required to configure the "
 "backend."
-msgstr "Für die Konfiguration des Backends ist Zugriff auf die administrativen user_sql-Einstellungen erforderlich."
+msgstr ""
+"Für die Konfiguration des Backends ist Zugriff auf die administrativen "
+"user_sql-Einstellungen erforderlich."
 
 #: lib/Service/CloudUserConnectorService.php:1341
 #, php-format
@@ -8367,13 +8417,18 @@ msgstr "Ausstehende Datenmigrationen: %s."
 #: lib/Service/ConnectorDatabaseCredentials.php:139
 msgid ""
 "Enter a dedicated database username, not the orchestra database username."
-msgstr "Geben Sie einen eigenen Datenbank-Benutzernamen ein, nicht den Benutzernamen der Orchester-Datenbank."
+msgstr ""
+"Geben Sie einen eigenen Datenbank-Benutzernamen ein, nicht den Benutzernamen "
+"der Orchester-Datenbank."
 
 #: lib/Service/ConnectorDatabaseCredentials.php:227
 msgid ""
 "Cannot access the connector database with these credentials. Check the "
 "MariaDB account, password, and view privileges."
-msgstr "Mit diesen Anmeldeinformationen kann nicht auf die Verbinderdatenbank zugegriffen werden. Prüfen Sie das MariaDB-Konto, das Passwort und die Ansichtenberechtigungen."
+msgstr ""
+"Mit diesen Anmeldeinformationen kann nicht auf die Verbinderdatenbank "
+"zugegriffen werden. Prüfen Sie das MariaDB-Konto, das Passwort und die "
+"Ansichtenberechtigungen."
 
 #: lib/Service/DoctrineMigrationsService.php:180
 #, php-format
@@ -9271,7 +9326,8 @@ msgstr ""
 #: lib/Service/ProblemReportService.php:160
 #, php-format
 msgid "Submitting the problem report via \"%1$s\" has failed: %2$s"
-msgstr "Das Übermitteln des Problemberichts über „%1$s“ ist fehlgeschlagen: %2$s"
+msgstr ""
+"Das Übermitteln des Problemberichts über „%1$s“ ist fehlgeschlagen: %2$s"
 
 #: lib/Service/ProblemReportService.php:208
 #: lib/Service/ProblemReportService.php:332
@@ -9342,7 +9398,9 @@ msgstr "Zusätzliche Kommentare von %s"
 #: lib/Service/ProblemReportService.php:300
 #, php-format
 msgid "Pseudonym of the reporting user (as used in public reports): %s"
-msgstr "Pseudonym des meldenden Benutzers (wie in öffentlichen Berichten verwendet): %s"
+msgstr ""
+"Pseudonym des meldenden Benutzers (wie in öffentlichen Berichten verwendet): "
+"%s"
 
 #: lib/Service/ProblemReportService.php:303
 #: specialVueFakeDummyForL10nScript.js:3726
@@ -9413,7 +9471,9 @@ msgstr "GitHub ist nicht als Empfänger für Problemberichte konfiguriert."
 msgid ""
 "The submitted user-id differs from what the server thinks is the currently "
 "logged in user."
-msgstr "Die übermittelte Benutzer-ID unterscheidet sich von der Benutzer-ID, die der Server für den aktuell angemeldeten Benutzer hält."
+msgstr ""
+"Die übermittelte Benutzer-ID unterscheidet sich von der Benutzer-ID, die der "
+"Server für den aktuell angemeldeten Benutzer hält."
 
 #: lib/Service/ProblemReportService.php:431
 msgid "Too many problem reports, please try again later."
@@ -9429,7 +9489,9 @@ msgstr "Ihr Problembericht wurde als GitHub-Issue %s übermittelt."
 msgid ""
 "The problem has already been reported, your report has been added to the "
 "existing GitHub issue %s."
-msgstr "Das Problem wurde bereits gemeldet; Ihr Bericht wurde dem bestehenden GitHub-Issue %s hinzugefügt."
+msgstr ""
+"Das Problem wurde bereits gemeldet; Ihr Bericht wurde dem bestehenden GitHub-"
+"Issue %s hinzugefügt."
 
 #: lib/Service/ProblemReportService.php:478
 msgid "Comment"
@@ -9454,7 +9516,9 @@ msgstr "Nicht näher bezeichneter Fehler"
 #: lib/Service/ProblemReportService.php:616
 msgid ""
 "This issue has been created automatically from an end-user problem report."
-msgstr "Dieses Issue wurde automatisch aus einem Problembericht eines Endbenutzers erstellt."
+msgstr ""
+"Dieses Issue wurde automatisch aus einem Problembericht eines Endbenutzers "
+"erstellt."
 
 #: lib/Service/ProblemReportService.php:629
 msgid "Error page"
@@ -13672,7 +13736,8 @@ msgstr ""
 #: lib/Service/ToolTipsDataService.php:1485
 msgid ""
 "Move the users of the executive board to the configured default backend."
-msgstr "Die Benutzer des Vorstandes zum konfigurierten Standard-Backend verschieben."
+msgstr ""
+"Die Benutzer des Vorstandes zum konfigurierten Standard-Backend verschieben."
 
 #: lib/Service/ToolTipsDataService.php:1490
 msgid ""
@@ -14315,13 +14380,19 @@ msgstr "Die WOPI-Anmeldeinformationsansicht konnte nicht konfiguriert werden."
 msgid ""
 "Nextcloud must use MySQL or MariaDB on the orchestra database server, or you "
 "must configure separate connector credentials."
-msgstr "Nextcloud muss MySQL oder MariaDB auf dem Orchester-Datenbankserver verwenden, oder Sie müssen separate Verbindungs-Anmeldeinformationen konfigurieren."
+msgstr ""
+"Nextcloud muss MySQL oder MariaDB auf dem Orchester-Datenbankserver "
+"verwenden, oder Sie müssen separate Verbindungs-Anmeldeinformationen "
+"konfigurieren."
 
 #: lib/Settings/OrchestraSettingsInitialState.php:86
 msgid ""
 "Unable to load orchestra settings. The remaining administration settings are "
 "still available. See the server log for details."
-msgstr "Die Orchester-Einstellungen konnten nicht geladen werden. Die übrigen administrativen Einstellungen sind weiterhin verfügbar. Einzelheiten finden Sie im Server-Log."
+msgstr ""
+"Die Orchester-Einstellungen konnten nicht geladen werden. Die übrigen "
+"administrativen Einstellungen sind weiterhin verfügbar. Einzelheiten finden "
+"Sie im Server-Log."
 
 #: lib/Settings/OrchestraSettingsInitialState.php:152
 msgid "ClubMembers"
@@ -14343,7 +14414,7 @@ msgstr "Sonstiges"
 msgid "Management"
 msgstr "Vorstand"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:290
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:290
 #. TRANSLATORS src/components/AdminSettings.vue:307
 #: lib/Settings/OrchestraSettingsInitialState.php:261
 #: specialVueFakeDummyForL10nScript.js:1035
@@ -14606,18 +14677,22 @@ msgstr "Unbekannter Datei-Typ \"%s\" für Download-Datei \"%s\"."
 msgid "Cannot find directory entry \"%s\"."
 msgstr "Kann den Datei-Ornder \"%s\" nicht finden."
 
-#: lib/Traits/ConfigTrait.php:769
+#. TRANSLATORS: This is the name of the sub-folder inside the
+#. TRANSLATORS: orchestra/finance/ folder containing tax authority data.
+#: lib/Traits/ConfigTrait.php:771
 msgid "tax-authorities"
 msgstr "Finanzamt"
 
-#: lib/Traits/ConfigTrait.php:783
+#. TRANSLATORS: This is the name of the sub-folder inside the
+#. TRANSLATORS: tax-authorities/ folder containing tax exemption notices.
+#: lib/Traits/ConfigTrait.php:787
 msgid "exemption-notices"
 msgstr "FreistellungsBescheide"
 
 #. TRANSLATORS: This is the name of the sub-folder inside the
 #. TRANSLATORS: orchjestra/finance/ folder which mounts the debit mandates
 #. TRANSLATORS: virtual file system.
-#: lib/Traits/ConfigTrait.php:825
+#: lib/Traits/ConfigTrait.php:833
 msgid "debit-mandates"
 msgstr "LastschriftMandate"
 
@@ -14850,7 +14925,7 @@ msgstr "Wähle die CSV-Datei mit den GnuCash-Konten aus."
 msgid "Choose {file}"
 msgstr "{file} auswählen"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:26
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:26
 #. TRANSLATORS src/components/AdminSettings.vue:26
 #: specialVueFakeDummyForL10nScript.js:971
 #: specialVueFakeDummyForL10nScript.js:2807
@@ -14858,43 +14933,43 @@ msgstr "{file} auswählen"
 msgid "Camerata DB"
 msgstr "Camerata DB"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:35
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:35
 #. TRANSLATORS src/components/AdminSettings.vue:35
 #: specialVueFakeDummyForL10nScript.js:973
 #: specialVueFakeDummyForL10nScript.js:2809
 msgid "User and group backend"
 msgstr "Benutzer- und Gruppen-Backend"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:48
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:48
 #. TRANSLATORS src/components/AdminSettings.vue:48
 #: specialVueFakeDummyForL10nScript.js:975
 #: specialVueFakeDummyForL10nScript.js:2811
 msgid "Sychronize User Backends"
 msgstr "Benutzer-Backend synchronisieren"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:60
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:60
 #. TRANSLATORS src/components/AdminSettings.vue:61
 #: specialVueFakeDummyForL10nScript.js:977
 #: specialVueFakeDummyForL10nScript.js:2813
 msgid "User Group"
 msgstr "Benutzer-Gruppe"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:70
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:70
 #. TRANSLATORS src/components/AdminSettings.vue:71
 #: specialVueFakeDummyForL10nScript.js:979
 #: specialVueFakeDummyForL10nScript.js:2815
 msgid "User Group Admins"
 msgstr "Gruppen-Administratoren"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:110
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:110
 #. TRANSLATORS src/components/AdminSettings.vue:111
 #: specialVueFakeDummyForL10nScript.js:981
 #: specialVueFakeDummyForL10nScript.js:2817
 msgid "Create Group"
 msgstr "Gruppe erzeugen"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:124
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:130
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:124
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:130
 #. TRANSLATORS src/components/AdminSettings.vue:125
 #. TRANSLATORS src/components/AdminSettings.vue:131
 #: specialVueFakeDummyForL10nScript.js:983
@@ -14904,7 +14979,7 @@ msgstr "Gruppe erzeugen"
 msgid "Wiki Name-Space"
 msgstr "Wiki Namensraum"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:137
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:137
 #. TRANSLATORS src/components/AdminSettings.vue:138
 #: specialVueFakeDummyForL10nScript.js:987
 #: specialVueFakeDummyForL10nScript.js:2823
@@ -14912,7 +14987,7 @@ msgstr "Wiki Namensraum"
 msgid "Configure User Backend"
 msgstr "Konfiguration des Benutzer-Backends"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:145
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:145
 #. TRANSLATORS src/components/AdminSettings.vue:146
 #: specialVueFakeDummyForL10nScript.js:989
 #: specialVueFakeDummyForL10nScript.js:2825
@@ -14920,7 +14995,7 @@ msgstr "Konfiguration des Benutzer-Backends"
 msgid "Autoconfigure \"{cloudUserBackend}\" app"
 msgstr "Autokonfiguration für die \"{cloudUserBackend}\"-App vornehmen"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:156
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:156
 #. TRANSLATORS src/components/AdminSettings.vue:157
 #: specialVueFakeDummyForL10nScript.js:991
 #: specialVueFakeDummyForL10nScript.js:2827
@@ -14928,7 +15003,7 @@ msgstr "Autokonfiguration für die \"{cloudUserBackend}\"-App vornehmen"
 msgid "Recryption Requests"
 msgstr "Neuverschlüsselungs-Anfragen"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:168
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:168
 #. TRANSLATORS src/components/AdminSettings.vue:169
 #: specialVueFakeDummyForL10nScript.js:993
 #: specialVueFakeDummyForL10nScript.js:1005
@@ -14937,7 +15012,7 @@ msgstr "Neuverschlüsselungs-Anfragen"
 msgid "recrypt"
 msgstr "neu verschlüsseln"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:171
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:171
 #. TRANSLATORS src/components/AdminSettings.vue:172
 #: specialVueFakeDummyForL10nScript.js:995
 #: specialVueFakeDummyForL10nScript.js:1007
@@ -14947,42 +15022,42 @@ msgstr "neu verschlüsseln"
 msgid "reject"
 msgstr "zurückweisen"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:178
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:178
 #. TRANSLATORS src/components/AdminSettings.vue:179
 #: specialVueFakeDummyForL10nScript.js:997
 #: specialVueFakeDummyForL10nScript.js:2833
 msgid "organizer"
 msgstr "Organisator"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:180
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:180
 #. TRANSLATORS src/components/AdminSettings.vue:181
 #: specialVueFakeDummyForL10nScript.js:999
 #: specialVueFakeDummyForL10nScript.js:2835
 msgid "group-admin"
 msgstr "Gruppen-Administrator"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:190
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:190
 #. TRANSLATORS src/components/AdminSettings.vue:191
 #: specialVueFakeDummyForL10nScript.js:1001
 #: specialVueFakeDummyForL10nScript.js:2837
 msgid "mark/unmark all."
 msgstr "alle aus-/abwählen"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:192
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:192
 #. TRANSLATORS src/components/AdminSettings.vue:193
 #: specialVueFakeDummyForL10nScript.js:1003
 #: specialVueFakeDummyForL10nScript.js:2839
 msgid "With the marked requests perform the following action:"
 msgstr "Mit den ausgewählten Anfragen die folgende Aktion ausführen:"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:204
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:204
 #. TRANSLATORS src/components/AdminSettings.vue:205
 #: specialVueFakeDummyForL10nScript.js:1009
 #: specialVueFakeDummyForL10nScript.js:2845
 msgid "No recryption requests are pending."
 msgstr "Keine Neuverschlüsselungs-Anfragen anhängig."
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:215
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:215
 #. TRANSLATORS src/components/AdminSettings.vue:216
 #. TRANSLATORS src/views/FilesTab.vue:131
 #: specialVueFakeDummyForL10nScript.js:1015
@@ -14991,14 +15066,14 @@ msgstr "Keine Neuverschlüsselungs-Anfragen anhängig."
 msgid "e.g. Jane Doe"
 msgstr "z.B. Maximiliane Musterfrau"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:226
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:226
 #. TRANSLATORS src/components/AdminSettings.vue:227
 #: specialVueFakeDummyForL10nScript.js:1017
 #: specialVueFakeDummyForL10nScript.js:2853
 msgid "Restrict User Selection to Project"
 msgstr "Benutzerauswahl auf ein Projekt einschränken"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:227
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:227
 #. TRANSLATORS src/components/AdminSettings.vue:228
 #. TRANSLATORS src/views/FilesTab.vue:142
 #: specialVueFakeDummyForL10nScript.js:1019
@@ -15007,57 +15082,57 @@ msgstr "Benutzerauswahl auf ein Projekt einschränken"
 msgid "e.g. Auvergne2019"
 msgstr "z.B. Auvergne2019"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:238
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:238
 #. TRANSLATORS src/components/AdminSettings.vue:239
 #: specialVueFakeDummyForL10nScript.js:1021
 #: specialVueFakeDummyForL10nScript.js:2857
 msgid "include disabled accounts"
 msgstr "gesperrte Benutzerkonten einschließen"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:247
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:247
 #. TRANSLATORS src/components/AdminSettings.vue:248
 #: specialVueFakeDummyForL10nScript.js:1023
 #: specialVueFakeDummyForL10nScript.js:2859
 msgid "include deactivated accounts"
 msgstr "deaktivierte Benutzerkonten einschließen"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:254
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:254
 #. TRANSLATORS src/components/AdminSettings.vue:255
 #: specialVueFakeDummyForL10nScript.js:1025
 #: specialVueFakeDummyForL10nScript.js:2861
 msgid "Remove the status feedback from the last action."
 msgstr "Die Status-Rückmeldung der letzten Aktion entfernden."
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:257
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:257
 #. TRANSLATORS src/components/AdminSettings.vue:258
 #: specialVueFakeDummyForL10nScript.js:1027
 #: specialVueFakeDummyForL10nScript.js:2863
 msgid "Ok"
 msgstr "Fertig"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:266
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:266
 #. TRANSLATORS src/components/AdminSettings.vue:267
 #: specialVueFakeDummyForL10nScript.js:1029
 #: specialVueFakeDummyForL10nScript.js:2865
 msgid "With the selected musicians perform the following action:"
 msgstr "Mit den ausgewählten Personen die folgende Aktion ausführen:"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:270
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:270
 #. TRANSLATORS src/components/AdminSettings.vue:271
 #: specialVueFakeDummyForL10nScript.js:1031
 #: specialVueFakeDummyForL10nScript.js:2867
 msgid "deny access"
 msgstr "Zugriff entziehen"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:273
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:273
 #. TRANSLATORS src/components/AdminSettings.vue:274
 #: specialVueFakeDummyForL10nScript.js:1033
 #: specialVueFakeDummyForL10nScript.js:2869
 msgid "grant access"
 msgstr "Zugriff gewähren"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:294
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:300
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:294
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:300
 #. TRANSLATORS src/components/AdminSettings.vue:311
 #. TRANSLATORS src/components/AdminSettings.vue:317
 #: specialVueFakeDummyForL10nScript.js:1037
@@ -15067,7 +15142,7 @@ msgstr "Zugriff gewähren"
 msgid "GnuCash Participant Receivables Account"
 msgstr "GnuCash Teilnehmende-Forderungen-Konto"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:301
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:301
 #. TRANSLATORS src/components/AdminSettings.vue:318
 #: specialVueFakeDummyForL10nScript.js:1041
 #: specialVueFakeDummyForL10nScript.js:2879
@@ -15078,8 +15153,8 @@ msgstr ""
 "z.B. &quot;Aktiva:Forderungen:Teilnehmende:{PERSON}:{PROJEKT}:"
 "{GENERATOR_MARKER}&quot;"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:306
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:312
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:306
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:312
 #. TRANSLATORS src/components/AdminSettings.vue:323
 #. TRANSLATORS src/components/AdminSettings.vue:329
 #: specialVueFakeDummyForL10nScript.js:1043
@@ -15089,7 +15164,7 @@ msgstr ""
 msgid "GnuCash Instrument Insurances Balancing Account"
 msgstr "GnuCash Instrumentversicherung-Ausgleichskonto"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:313
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:313
 #. TRANSLATORS src/components/AdminSettings.vue:330
 #: specialVueFakeDummyForL10nScript.js:1047
 #: specialVueFakeDummyForL10nScript.js:2885
@@ -15101,35 +15176,35 @@ msgstr ""
 "&quot;Fremdkapital:Treuhandkonten:InstrumentenVersicherungen:VersicherungErtrag:"
 "{MAKLER}&quot;"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:318
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:318
 #. TRANSLATORS src/components/AdminSettings.vue:335
 #: specialVueFakeDummyForL10nScript.js:1049
 #: specialVueFakeDummyForL10nScript.js:2887
 msgid "GnuCash Accounts Tree"
 msgstr "GnuCash Kontenhierarchie"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:324
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:324
 #. TRANSLATORS src/components/AdminSettings.vue:341
 #: specialVueFakeDummyForL10nScript.js:1051
 #: specialVueFakeDummyForL10nScript.js:2889
 msgid "GnuCash Accounts Tree (CSV export)"
 msgstr "GnuCash Kontenhierarchie (CSV export)"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:325
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:325
 #. TRANSLATORS src/components/AdminSettings.vue:342
 #: specialVueFakeDummyForL10nScript.js:1053
 #: specialVueFakeDummyForL10nScript.js:2891
 msgid "e.g. &quot;{sharedFolder}/finance/ledger/accounts.csv&quot;."
 msgstr "z.B. &quot;{sharedFolder}/Finanzen/Kassenbuch/Konten.csv&quot;."
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:331
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:331
 #. TRANSLATORS src/components/AdminSettings.vue:348
 #: specialVueFakeDummyForL10nScript.js:1055
 #: specialVueFakeDummyForL10nScript.js:2893
 msgid "choose"
 msgstr "auswählen"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:346
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:346
 #. TRANSLATORS src/components/AdminSettings.vue:363
 #: specialVueFakeDummyForL10nScript.js:1057
 #: specialVueFakeDummyForL10nScript.js:2895
@@ -15137,42 +15212,42 @@ msgstr "auswählen"
 msgid "Configure Office Fonts for Office Exports"
 msgstr "Schriftarten für den Export der Office-Tabellen konfigurieren."
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:349
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:349
 #. TRANSLATORS src/components/AdminSettings.vue:366
 #: specialVueFakeDummyForL10nScript.js:1059
 #: specialVueFakeDummyForL10nScript.js:2897
 msgid "Font Data Folder"
 msgstr "Schriftarten Daten-Ordner"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:371
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:371
 #. TRANSLATORS src/components/AdminSettings.vue:388
 #: specialVueFakeDummyForL10nScript.js:1061
 #: specialVueFakeDummyForL10nScript.js:2899
 msgid "Default Font"
 msgstr "Voreinstellung"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:376
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:376
 #. TRANSLATORS src/components/AdminSettings.vue:393
 #: specialVueFakeDummyForL10nScript.js:1063
 #: specialVueFakeDummyForL10nScript.js:2901
 msgid "Update Font Data"
 msgstr "Schriftarten aktualisieren"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:379
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:379
 #. TRANSLATORS src/components/AdminSettings.vue:396
 #: specialVueFakeDummyForL10nScript.js:1065
 #: specialVueFakeDummyForL10nScript.js:2903
 msgid "Rescan Font Data"
 msgstr "Erneut nach Schriftarten suchen"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:382
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:382
 #. TRANSLATORS src/components/AdminSettings.vue:399
 #: specialVueFakeDummyForL10nScript.js:1067
 #: specialVueFakeDummyForL10nScript.js:2905
 msgid "Purge Font Data"
 msgstr "Schriftarten-Daten löschen"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:390
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:390
 #. TRANSLATORS src/components/AdminSettings.vue:407
 #: specialVueFakeDummyForL10nScript.js:1069
 #: specialVueFakeDummyForL10nScript.js:2907
@@ -15180,42 +15255,42 @@ msgstr "Schriftarten-Daten löschen"
 msgid "Configure Problem Report Handling"
 msgstr "Fehlerberichte konfigurieren"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:396
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:396
 #. TRANSLATORS src/components/AdminSettings.vue:413
 #: specialVueFakeDummyForL10nScript.js:1071
 #: specialVueFakeDummyForL10nScript.js:2909
 msgid "Problem Report Email Recipient"
 msgstr "Em@il-Adressat für Fehlerberichte."
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:421
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:421
 #. TRANSLATORS src/components/AdminSettings.vue:438
 #: specialVueFakeDummyForL10nScript.js:1073
 #: specialVueFakeDummyForL10nScript.js:2911
 msgid "Email Verification Code"
 msgstr "Em@il-Bestätigungs-Code"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:440
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:440
 #. TRANSLATORS src/components/AdminSettings.vue:457
 #: specialVueFakeDummyForL10nScript.js:1075
 #: specialVueFakeDummyForL10nScript.js:2913
 msgid "resend verification code"
 msgstr "Verifikations-Code erneut senden"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:448
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:448
 #. TRANSLATORS src/components/AdminSettings.vue:465
 #: specialVueFakeDummyForL10nScript.js:1077
 #: specialVueFakeDummyForL10nScript.js:2915
 msgid "cancel verification"
 msgstr "Bestätigung abbrechen"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:462
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:462
 #. TRANSLATORS src/components/AdminSettings.vue:479
 #: specialVueFakeDummyForL10nScript.js:1079
 #: specialVueFakeDummyForL10nScript.js:2917
 msgid "GitHub Repository for Problem Reports (owner/name)"
 msgstr "GitHub-Repository für Problemberichte (Besitzer/Name)"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:470
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:470
 #. TRANSLATORS src/components/AdminSettings.vue:487
 #: specialVueFakeDummyForL10nScript.js:1081
 #: specialVueFakeDummyForL10nScript.js:2919
@@ -15227,16 +15302,18 @@ msgstr "GitHub-Zugriffstoken (gesetzt, neuen Wert zum Ersetzen eingeben)"
 msgid "GitHub Access Token"
 msgstr "GitHub-Zugriffstoken"
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:479
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:479
 #. TRANSLATORS src/components/AdminSettings.vue:496
 #: specialVueFakeDummyForL10nScript.js:1083
 #: specialVueFakeDummyForL10nScript.js:2921
 msgid ""
 "Generate an artificial error, then submit its problem report to test the "
 "configured reporting methods."
-msgstr "Einen künstlichen Fehler erzeugen und dessen Problembericht übermitteln, um die konfigurierten Meldeverfahren zu testen."
+msgstr ""
+"Einen künstlichen Fehler erzeugen und dessen Problembericht übermitteln, um "
+"die konfigurierten Meldeverfahren zu testen."
 
-#. TRANSLATORS ivate/claus/tmp.lyC53rGAmj/cafevdb/blah.vue:482
+#. TRANSLATORS ivate/claus/tmp.6p0dkeJz7U/cafevdb/blah.vue:482
 #. TRANSLATORS src/components/AdminSettings.vue:499
 #: specialVueFakeDummyForL10nScript.js:1085
 #: specialVueFakeDummyForL10nScript.js:2923
@@ -15559,13 +15636,17 @@ msgstr "irgendein Fehler"
 
 #: specialVueFakeDummyForL10nScript.js:3228
 msgid "Unable to download the donation receipt with id {receiptId}: {error}."
-msgstr "Der Spendenbeleg mit der ID {receiptId} konnte nicht heruntergeladen werden: {error}."
+msgstr ""
+"Der Spendenbeleg mit der ID {receiptId} konnte nicht heruntergeladen werden: "
+"{error}."
 
 #: specialVueFakeDummyForL10nScript.js:3229
 msgid ""
 "Unable to download the mail-merge substitutions for donation receipt with id "
 "{receiptId}: {error}."
-msgstr "Die Seriendruck-Ersetzungen für den Spendenbeleg mit der ID {receiptId} konnten nicht heruntergeladen werden: {error}."
+msgstr ""
+"Die Seriendruck-Ersetzungen für den Spendenbeleg mit der ID {receiptId} "
+"konnten nicht heruntergeladen werden: {error}."
 
 #. TRANSLATORS src/components/DonationReceiptsActionMenu.vue:35
 #. TRANSLATORS src/components/ProjectPaymentActionsMenu.vue:34
@@ -15861,7 +15942,12 @@ msgid ""
 "Personal data has been removed automatically as far as possible, you are "
 "identified only by a pseudonym. Please check the text below, it is exactly "
 "what will be published."
-msgstr "Der Bericht wird zusätzlich als Issue in einem öffentlichen GitHub-Repository veröffentlicht. Personenbezogene Daten wurden soweit wie möglich automatisch entfernt; Sie werden nur durch ein Pseudonym identifiziert. Bitte prüfen Sie den folgenden Text, er entspricht genau dem, was veröffentlicht wird."
+msgstr ""
+"Der Bericht wird zusätzlich als Issue in einem öffentlichen GitHub-"
+"Repository veröffentlicht. Personenbezogene Daten wurden soweit wie möglich "
+"automatisch entfernt; Sie werden nur durch ein Pseudonym identifiziert. "
+"Bitte prüfen Sie den folgenden Text, er entspricht genau dem, was "
+"veröffentlicht wird."
 
 #: specialVueFakeDummyForL10nScript.js:3940
 msgid "Sorry, an Error Occurred"
@@ -17071,7 +17157,10 @@ msgid ""
 "The views account and password are shared with the members app and, when "
 "permitted, configured in user_sql. The account host is the host part of the "
 "MariaDB account, not the database server address."
-msgstr "Das Ansichtenkonto und das Passwort werden mit der Mitglieder-App geteilt und, sofern zulässig, in user_sql konfiguriert. Der Kontohost ist der Host-Anteil des MariaDB-Kontos, nicht die Adresse des Datenbankservers."
+msgstr ""
+"Das Ansichtenkonto und das Passwort werden mit der Mitglieder-App geteilt "
+"und, sofern zulässig, in user_sql konfiguriert. Der Kontohost ist der Host-"
+"Anteil des MariaDB-Kontos, nicht die Adresse des Datenbankservers."
 
 #. TRANSLATORS src/components/settings/SharingSettings.vue:31
 #: specialVueFakeDummyForL10nScript.js:10615
