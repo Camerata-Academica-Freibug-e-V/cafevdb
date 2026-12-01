@@ -1,6 +1,7 @@
 #! /bin/bash
 
 set -euo pipefail
+trap 'status=$?; echo "Translation update failed (exit status ${status})." >&2' ERR
 
 LANG=${1:-de}
 
@@ -23,6 +24,7 @@ function cleanup() {
 trap cleanup EXIT
 
 # The translation tool discovers nested apps before applying .l10nignore.
+echo "Preparing translation sources..."
 mkdir -p "$STAGEDIR"
 EXCLUDES=(--exclude='/.git' --exclude='/node_modules' --include='/l10n/***' --exclude='l10n')
 while IFS= read -r ignored || [[ -n "$ignored" ]]; do
@@ -32,6 +34,7 @@ done < "$APPDIR/.l10nignore"
 rsync -a "${EXCLUDES[@]}" "$APPDIR/" "$STAGEDIR/"
 
 cd "$STAGEDIR"
+echo "Extracting translation template..."
 php "$CLOUDTOOL" create-pot-files
 
 cp "${STAGEDIR}/translationfiles/templates/${APP}.pot" "${TMPFILE}"
@@ -39,17 +42,27 @@ for f in "${APPDIR}"/translationfiles/additions/*.pot ; do
     cat "$f" >> "${TMPFILE}"
 done
 
+echo "Extracting PHP constants and enum values..."
 bash "$APPDIR"/translationfiles/generate-pot-files-for-php-constants.sh >> "${TMPFILE}"
-php "$APPDIR"/dev-scripts/extract-translatable-enum-values.php >> "${TMPFILE}"
+if php "$APPDIR"/dev-scripts/extract-translatable-enum-values.php > "$WORKDIR/enums.pot"; then
+    cat "$WORKDIR/enums.pot" >> "${TMPFILE}"
+else
+    status=$?
+    cat "$WORKDIR/enums.pot" >&2
+    echo "Failed to extract translatable enum values." >&2
+    exit "$status"
+fi
 msguniq "${TMPFILE}" | grep -vF '#-#-#-#-#' > "${STAGEDIR}/translationfiles/templates/${APP}.pot"
 
 sed -i -e "s|${STAGEDIR}/||g" -e "s|${APPDIR}/||g" "${STAGEDIR}/translationfiles/templates/${APP}.pot"
 
 STAGED_TRANSLATION=$(realpath "${STAGEDIR}/translationfiles/${LANG}/${APP}.po")
+echo "Merging and converting translations for ${LANG}..."
 msgmerge -vU --previous --backup=numbered "${STAGED_TRANSLATION}" \
     "${STAGEDIR}/translationfiles/templates/${APP}.pot"
 php "$CLOUDTOOL" convert-po-files
 
 cp "${STAGEDIR}/translationfiles/templates/${APP}.pot" "${TEMPLATE}"
 cp --backup=numbered "${STAGED_TRANSLATION}" "${TRANSLATION}"
-rsync -a "${STAGEDIR}/l10n/" "${APPDIR}/l10n/"
+rsync -ac "${STAGEDIR}/l10n/" "${APPDIR}/l10n/"
+echo "Translation update complete."

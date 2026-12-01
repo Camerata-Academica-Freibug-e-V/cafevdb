@@ -124,7 +124,14 @@ while read -r MATCH; do
                 fi
             fi
         fi
-        CONSTANT_VALUE=$(extractConstant "$CLASS" "$CONSTANT") || exit $?
+        if CONSTANT_VALUE=$(extractConstant "$CLASS" "$CONSTANT"); then
+            :
+        else
+            STATUS=$?
+            printf 'Failed to extract %s::%s from %s:%s\n' "$CLASS" "$CONSTANT" "$FILE" "$(echo "$MATCH"|cut -d: -f 2)" >&2
+            [ -n "$CONSTANT_VALUE" ] && printf '%s\n' "$CONSTANT_VALUE" >&2
+            exit "$STATUS"
+        fi
         VALUE="${VALUE}${CONSTANT_VALUE}"
         EXPRESSION="${EXPRESSION}${EXPR_JOIN}$CLASS::$CONSTANT"
         EXPR_JOIN=' . '
