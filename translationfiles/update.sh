@@ -1,40 +1,55 @@
 #! /bin/bash
 
+set -euo pipefail
+
 LANG=${1:-de}
 
 APPDIR=$(realpath "$(dirname "$0")/..")
 APP=$(basename "$APPDIR")
 
 CLOUDDIR=$(realpath "${APPDIR}/../..")
-CLOUDTOOL="php ${CLOUDDIR}/tools/translationtool/translations/translationtool/translationtool.phar"
+CLOUDTOOL=${CLOUDTOOL:-${CLOUDDIR}/tools/translationtool/translations/translationtool/translationtool.phar}
 
-TMPFILE=$(mktemp)
+WORKDIR=$(mktemp -d)
+STAGEDIR=${WORKDIR}/${APP}
+TMPFILE=${WORKDIR}/combined.pot
 TEMPLATE=${APPDIR}/translationfiles/templates/${APP}.pot
 TRANSLATION=${APPDIR}/translationfiles/${LANG}/${APP}.po
+TRANSLATION=$(realpath "$TRANSLATION")
 
 function cleanup() {
-    rm -f "${TMPFILE}"
+    rm -rf -- "${WORKDIR}"
 }
+trap cleanup EXIT
 
-cd "$APPDIR" || exit 1
+# The translation tool discovers nested apps before applying .l10nignore.
+mkdir -p "$STAGEDIR"
+EXCLUDES=(--exclude='/.git' --exclude='/node_modules' --include='/l10n/***' --exclude='l10n')
+while IFS= read -r ignored || [[ -n "$ignored" ]]; do
+    [[ -z "$ignored" || "$ignored" == \#* ]] && continue
+    EXCLUDES+=(--exclude="/${ignored%/}")
+done < "$APPDIR/.l10nignore"
+rsync -a "${EXCLUDES[@]}" "$APPDIR/" "$STAGEDIR/"
 
-${CLOUDTOOL} create-pot-files
+cd "$STAGEDIR"
+php "$CLOUDTOOL" create-pot-files
 
-cp "${TEMPLATE}" "${TMPFILE}"
+cp "${STAGEDIR}/translationfiles/templates/${APP}.pot" "${TMPFILE}"
 for f in "${APPDIR}"/translationfiles/additions/*.pot ; do
     cat "$f" >> "${TMPFILE}"
 done
 
 bash "$APPDIR"/translationfiles/generate-pot-files-for-php-constants.sh >> "${TMPFILE}"
 php "$APPDIR"/dev-scripts/extract-translatable-enum-values.php >> "${TMPFILE}"
-if msguniq "${TMPFILE}" > /dev/null 2>&1 ; then
-    msguniq "${TMPFILE}"|grep -vF '#-#-#-#-#' > "${TEMPLATE}"
-else
-    echo "Broken POT template file" 1>&2
-    exit 1
-fi
+msguniq "${TMPFILE}" | grep -vF '#-#-#-#-#' > "${STAGEDIR}/translationfiles/templates/${APP}.pot"
 
-sed -i 's|'$APPDIR'/||g' "${TEMPLATE}"
+sed -i -e "s|${STAGEDIR}/||g" -e "s|${APPDIR}/||g" "${STAGEDIR}/translationfiles/templates/${APP}.pot"
 
-msgmerge -vU --previous --backup=numbered "${TRANSLATION}" "${TEMPLATE}"
-${CLOUDTOOL} convert-po-files
+STAGED_TRANSLATION=$(realpath "${STAGEDIR}/translationfiles/${LANG}/${APP}.po")
+msgmerge -vU --previous --backup=numbered "${STAGED_TRANSLATION}" \
+    "${STAGEDIR}/translationfiles/templates/${APP}.pot"
+php "$CLOUDTOOL" convert-po-files
+
+cp "${STAGEDIR}/translationfiles/templates/${APP}.pot" "${TEMPLATE}"
+cp --backup=numbered "${STAGED_TRANSLATION}" "${TRANSLATION}"
+rsync -a "${STAGEDIR}/l10n/" "${APPDIR}/l10n/"

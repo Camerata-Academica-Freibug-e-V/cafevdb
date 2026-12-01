@@ -124,7 +124,8 @@ while read -r MATCH; do
                 fi
             fi
         fi
-        VALUE="${VALUE}$(extractConstant "$CLASS" "$CONSTANT")"
+        CONSTANT_VALUE=$(extractConstant "$CLASS" "$CONSTANT") || exit $?
+        VALUE="${VALUE}${CONSTANT_VALUE}"
         EXPRESSION="${EXPRESSION}${EXPR_JOIN}$CLASS::$CONSTANT"
         EXPR_JOIN=' . '
     done
