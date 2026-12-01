@@ -47,6 +47,50 @@ class DatabaseStorageTimestampTest extends TestCase
   private DateTimeImmutable $now;
 
   /** @return void */
+  public function testFilenameCollationMigrationPreservesEntriesAndAllowsCaseVariants(): void
+  {
+    $this->applyMigrations('20261129220000');
+    $upperId = null;
+    try {
+      $root = (new Entities\DatabaseStorageFolder())->setName('case-sensitive');
+      $lower = $root->addDocument(new Entities\EncryptedFile('mandate.pdf', 'signed', 'application/pdf'));
+      $this->entityManager->persist($root);
+      $this->flushTransaction();
+      $rootId = $root->getId();
+      $lowerId = $lower->getId();
+
+      $this->applyMigrations('latest');
+      $root = $this->folder($rootId);
+      $lower = $root->getFileByName('mandate.pdf');
+      self::assertSame($lowerId, $lower->getId());
+      self::assertSame('signed', $lower->getFile()->getFileData()->getData());
+
+      $upper = $root->addDocument($lower->getFile(), 'Mandate.pdf');
+      $this->entityManager->persist($upper);
+      $this->flushTransaction();
+      $upperId = $upper->getId();
+      self::assertNotSame($lowerId, $upperId);
+      $this->entityManager->clear();
+
+      $repository = $this->entityManager->getRepository(Entities\DatabaseStorageFile::class);
+      self::assertSame($lowerId, $repository->findOneBy(['parent' => $rootId, 'name' => 'mandate.pdf'])->getId());
+      self::assertSame($upperId, $repository->findOneBy(['parent' => $rootId, 'name' => 'Mandate.pdf'])->getId());
+
+      $this->expectException(UniqueConstraintViolationException::class);
+      $this->entityManager->getConnection()->executeStatement(
+        'INSERT INTO DatabaseStorageDirEntries (parent_id, name, type, file_id) '
+        . 'SELECT parent_id, name, type, file_id FROM DatabaseStorageDirEntries WHERE id = ?',
+        [$lowerId],
+      );
+    } finally {
+      if ($upperId !== null) {
+        $this->entityManager->getConnection()->executeStatement('DELETE FROM DatabaseStorageDirEntries WHERE id = ?', [$upperId]);
+      }
+      $this->unapplyMigrations();
+    }
+  }
+
+  /** @return void */
   public function testCacheChangeMigrationPreservesLegacyRows(): void
   {
     $this->applyMigrations('20261125155000');

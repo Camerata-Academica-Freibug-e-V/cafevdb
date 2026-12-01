@@ -136,6 +136,7 @@ use OCA\CAFEVDB\Tests\MockProvider;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261125161000::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261127091000::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261129220000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261201014543::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\CalDavService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\CalendarObjectFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ConfigService::class)]
@@ -701,6 +702,100 @@ class InvoicesStorageTest extends TestCase
 
   /** @return void */
   #[Attributes\Depends('testApplyMigrations')]
+  public function testDebitMandateReusesPersistedFile(): void
+  {
+    $expectedName = 'PERSISTED-1.pdf';
+    $entityManager = $this->getEntityManager();
+    $participant = $entityManager->find(Entities\ProjectParticipant::class, [
+      'project' => self::$projectId,
+      'musician' => self::$musicianId,
+    ]);
+    $musician = $participant->getMusician();
+    $participantStorage = new DatabaseStorage\ProjectParticipantsStorage([
+      'configService' => $this->mockProvider->getConfigService(),
+      'participant' => $participant,
+    ]);
+    $storage = new DatabaseStorage\DebitMandatesStorage([
+      'configService' => $this->mockProvider->getConfigService(),
+    ]);
+    $mandate = new Entities\SepaDebitMandate()
+      ->setMusician($musician)
+      ->setProject($participant->getProject())
+      ->setSepaBankAccount($musician->getSepaBankAccounts()->first())
+      ->setMandateReference('PERSISTED-1')
+      ->setSequence(1)
+      ->setNonRecurring(false)
+      ->setMandateDate('2099-01-01');
+    self::assertSame($expectedName, new ReflectionMethod($storage, 'getDebitMandateFileName')->invoke($storage, $mandate, 'PdF'));
+    $file = new Entities\EncryptedFile('mandate.PDF', 'signed', 'application/pdf', $musician);
+
+    $entityManager->beginTransaction();
+    try {
+      $entityManager->persist($file);
+      $entityManager->persist($mandate);
+      $participantLink = $participantStorage->addDebitMandate($mandate, $file, flush: false);
+      self::assertSame($expectedName, $participantLink->getName());
+      $mandate->setWrittenMandate($participantLink);
+      $entityManager->flush();
+      $storage->synchronize();
+      $root = $entityManager->getRepository(Entities\DatabaseStorage::class)
+        ->findOneBy(['storageId' => $storage->getShortId()])->getRoot();
+      $folder = $root->getFolderByName($musician->getUserIdSlug())
+        ->getFolderByName($participant->getProject()->getName());
+      $entry = $folder->getFileByName($expectedName);
+      $entryId = $entry->getId();
+      $connection = $entityManager->getConnection();
+      $connection->executeStatement(
+        'UPDATE DatabaseStorageDirEntries SET name = ? WHERE id = ?',
+        ['PERSISTED-1.PDF', $participantLink->getId()],
+      );
+      $entityManager->refresh($participantLink);
+
+      $storage->synchronize();
+      $storage->synchronize();
+
+      self::assertSame($entry, $folder->getFileByName($expectedName));
+      self::assertSame($entryId, (int)$connection->fetchOne(
+        'SELECT id FROM DatabaseStorageDirEntries WHERE parent_id = ? AND name = ?',
+        [$folder->getId(), $expectedName],
+      ));
+      self::assertSame($file, $entry->getFile());
+      self::assertSame($file, $participantLink->getFile());
+      self::assertNotSame($participantLink, $entry);
+      self::assertSame($participantLink, $mandate->getWrittenMandate());
+      self::assertSame('PERSISTED-1.PDF', $participantLink->getName());
+      self::assertCount(1, $folder->getDocuments());
+
+      $connection->executeStatement(
+        'UPDATE DatabaseStorageDirEntries SET name = ? WHERE id = ?',
+        ['PERSISTED-1.PDF', $entryId],
+      );
+      $entityManager->refresh($entry);
+      $storage->synchronize();
+      $storage->synchronize();
+      $replacement = $folder->getFileByName($expectedName);
+      self::assertNotNull($replacement);
+      self::assertNotSame($entryId, $replacement->getId());
+      self::assertSame($file, $replacement->getFile());
+      self::assertSame($participantLink, $mandate->getWrittenMandate());
+      self::assertSame($file, $participantLink->getFile());
+      self::assertSame(
+        $participantLink->getId(),
+        (int)$connection->fetchOne(
+          'SELECT written_mandate_id FROM SepaDebitMandates WHERE musician_id = ? AND sequence = ?',
+          [$musician->getId(), $mandate->getSequence()],
+        ),
+      );
+      self::assertCount(1, $folder->getDocuments());
+    } finally {
+      $entityManager->rollBack();
+      $entityManager->clear();
+      Entities\DatabaseStorageFile::clearOrphans();
+    }
+  }
+
+  /** @return void */
+  #[Attributes\Depends('testApplyMigrations')]
   public function testDebitMandateOutermostRollbackAndRetry(): void
   {
     $entityManager = $this->getEntityManager();
@@ -885,6 +980,7 @@ class InvoicesStorageTest extends TestCase
   #[Attributes\Depends('testDebitMandateRootInitializationFromLockedStorageRow')]
   #[Attributes\Depends('testDebitMandateFirstAccessWaitsForConcurrentRootCreation')]
   #[Attributes\Depends('testDebitMandateFinanceStorage')]
+  #[Attributes\Depends('testDebitMandateReusesPersistedFile')]
   #[Attributes\Depends('testDebitMandateOutermostRollbackAndRetry')]
   #[Attributes\Depends('testConcurrentDebitMandateReconciliations')]
   public function testUnapplyMigrations(): void
