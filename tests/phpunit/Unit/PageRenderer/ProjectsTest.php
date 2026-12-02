@@ -98,6 +98,7 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\InstrumentFamily::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\LogEntry::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Musician::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\MusicianEmailAddress::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectInstrumentationNumber::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DatabaseStorageTimestampListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\StorageChangeCollector::class)]
@@ -123,12 +124,15 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EncryptionServiceBound::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EntityManagerBoundEvent::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EntityManagerClosedEvent::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Events\MusicianEmailEvent::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Exceptions\UndoableRunQueueException::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\CalendarObjectFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\DTO\CalendarEventData::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Legacy\PhpMyEdit\PhpMyEdit::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Legacy\PhpMyEdit\PhpMyEditTimer::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\ProjectEntityListener::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Listener\ContactsCardEventListener::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Listener\MusicianEmailAddressEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\MusicianEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version19700101000001::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version19700101000002::class)]
@@ -159,6 +163,7 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\CloudUserConnectorService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ConfigService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ContactsService::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\EmailAddressService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\DoctrineMigrationsService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\EncryptionService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\EventsService::class)]
@@ -181,7 +186,9 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EnumOrderByOptions::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Response\PreRenderedTemplateResponse::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\SimpleSharingService::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\ExecutableFinder::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\ArrayTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\UpdatedAt::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\TranslatableTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\PageRenderer\FieldTraits\MusicianPublicNameTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\FindLikeTrait::class)]
@@ -344,14 +351,6 @@ class ProjectsTest extends TestCase
     $this->assertNotEmpty($this->renderer->navigationItems());
   }
 
-  /** {@inheritdoc} */
-  #[Attributes\Depends('testDelete')]
-  public function testUnapplyMigrations(): void
-  {
-    $this->unapplyMigrations();
-    self::$migrationsApplied = false;
-  }
-
   // BEFORE INSERT TRIGGER NEWVALS
 
   private const BEFORE_INSERT_TRIGGER_NEWVALS = [
@@ -433,7 +432,11 @@ class ProjectsTest extends TestCase
     try {
       $organizers = [];
       foreach (['First', 'Second', 'Third'] as $name) {
-        $organizer = new Entities\Musician()->setFirstName($name)->setSurName('OrganizerTest');
+        $organizer = new Entities\Musician()
+          ->setFirstName($name)
+          ->setSurName('OrganizerTest')
+          ->setEmail(strtolower($name) . '.organizer@example.org')
+          ->setCloudAccountDeactivated(true);
         $this->entityManager->persist($organizer);
         $organizers[] = $organizer;
       }
@@ -853,5 +856,22 @@ class ProjectsTest extends TestCase
     $domDoc->encoding = 'UTF-8';
     $result = $domDoc->loadHTML($html, LIBXML_PEDANTIC);
     $this->assertTrue($result);
+  }
+
+  /** @return void */
+  #[Attributes\Depends('testApplyMigrations')]
+  #[Attributes\Depends('testInsert')]
+  #[Attributes\Depends('testOrganizerUpdates')]
+  #[Attributes\Depends('testChange')]
+  #[Attributes\Depends('testRenderList')]
+  #[Attributes\Depends('testRenderAdd')]
+  #[Attributes\Depends('testRenderView')]
+  #[Attributes\Depends('testRenderDelete')]
+  #[Attributes\Depends('testRenderChange')]
+  #[Attributes\Depends('testDelete')]
+  public function testUnapplyMigrations(): void
+  {
+    $this->unapplyMigrations();
+    self::$migrationsApplied = false;
   }
 }
