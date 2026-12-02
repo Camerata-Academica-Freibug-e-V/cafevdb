@@ -25,6 +25,7 @@
 namespace OCA\CAFEVDB\Service;
 
 use InvalidArgumentException;
+use RuntimeException;
 
 use Psr\Container\ContainerInterface;
 use OCP\IL10N;
@@ -227,6 +228,36 @@ class DoctrineMigrationsService implements MigrationsServiceInterface
           unset($this->executedMigrations[$versionString]);
         }
       }
+    }
+    if ($planItems !== []) {
+      $this->clearOrmCaches();
+    }
+  }
+
+  /**
+   * Invalidate persistent ORM caches for subsequent entity managers.
+   *
+   * @return void
+   */
+  private function clearOrmCaches(): void
+  {
+    $configuration = $this->entityManager->getConfiguration();
+    $caches = [
+      'metadata' => $configuration->getMetadataCache(),
+      'query' => $configuration->getQueryCache(),
+      'result' => $configuration->getResultCache(),
+    ];
+    $cleared = [];
+    foreach ($caches as $name => $cache) {
+      if ($cache === null || in_array($cache, $cleared, true)) {
+        continue;
+      }
+      if (!$cache->clear()) {
+        throw new RuntimeException(
+          $this->l->t('The migration was applied, but the ORM %s cache could not be cleared.', [$name]),
+        );
+      }
+      $cleared[] = $cache;
     }
   }
 
