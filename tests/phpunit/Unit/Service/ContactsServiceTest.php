@@ -104,6 +104,8 @@ class ContactsServiceTest extends TestCase
 
   private IAvatarManager $avatarManager;
 
+  private ?string $avatarData = 'a data string';
+
   private const COUNTRY_NAMES = [
     'en' => [
       'AQ' => 'Antarctica',
@@ -153,7 +155,7 @@ class ContactsServiceTest extends TestCase
     $this->avatarManager = $this->createStub(IAvatarManager::class);
     $image = $this->createStub(Image::class);
     $image->method('mimeType')->willReturn('a string');
-    $image->method('data')->willReturn('a data string');
+    $image->method('data')->willReturnCallback(fn() => $this->avatarData);
     $avatar = $this->createStub(IAvatar::class);
     $avatar->method('get')->willReturn($image);
     $this->avatarManager->method('getAvatar')->willReturn($avatar);
@@ -424,6 +426,7 @@ END:VCARD
   {
     $vCard = $this->service->export($this->musician);
     $this->assertInstanceOf(VCard::class, $vCard);
+    $this->assertSame('data:a string;base64,' . base64_encode($this->avatarData), $vCard->PHOTO->getValue());
     /** @var VCard $vCard */
     $this->assertEqualsCanonicalizing([$this->mockProvider->appName, $this->project->getName()], $vCard->CATEGORIES->getParts());
 
@@ -445,6 +448,20 @@ END:VCARD
     $addressParts = $vCard->ADR->getParts();
     $appLanguage = $this->appContainer->get(Service\Registration::APP_LANGUAGE);
     $this->assertEquals(self::COUNTRY_NAMES[$appLanguage][$this->musician->getCountry()], $addressParts[6]);
+  }
+
+  /** @return void */
+  public function testExportWithoutAvatarData(): void
+  {
+    foreach ([null, ''] as $data) {
+      $this->avatarData = $data;
+      foreach (['3.0', '4.0'] as $version) {
+        $vCard = $this->service->export($this->musician, $version);
+        $this->assertInstanceOf(VCard::class, $vCard);
+        $this->assertFalse(isset($vCard->PHOTO));
+        $this->assertSame($this->musician->getPublicName(firstNameFirst: true), $vCard->FN->getValue());
+      }
+    }
   }
 
   /** @return void */
