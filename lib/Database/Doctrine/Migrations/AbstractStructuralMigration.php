@@ -28,6 +28,8 @@ namespace OCA\CAFEVDB\Database\Doctrine\Migrations;
 
 /**
  * Abstract base class for transactional migrations.
+ *
+ * @SuppressWarnings(PHPMD.NumberOfChildren)
  */
 abstract class AbstractStructuralMigration extends AbstractMigration
 {

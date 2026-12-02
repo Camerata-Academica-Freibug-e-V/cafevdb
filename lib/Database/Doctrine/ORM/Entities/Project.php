@@ -222,7 +222,7 @@ class Project implements \ArrayAccess
   }
 
   /**
-   * @param Collection<int, Musician> $organizers
+   * @param Collection $organizers
    *
    * @return Project
    */
