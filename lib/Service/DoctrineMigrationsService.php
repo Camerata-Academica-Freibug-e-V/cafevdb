@@ -28,7 +28,6 @@ use InvalidArgumentException;
 use Throwable;
 
 use Psr\Container\ContainerInterface;
-use Psr\Cache\CacheItemPoolInterface;
 use OCP\IL10N;
 
 use OCA\CAFEVDB\Common\ConsoleLogger;
@@ -46,6 +45,7 @@ use OCA\CAFEVDB\Wrapped\Doctrine\Migrations\Metadata\ExecutedMigration;
 use OCA\CAFEVDB\Wrapped\Doctrine\Migrations\MigratorConfiguration;
 use OCA\CAFEVDB\Wrapped\Doctrine\Migrations\Version\Version;
 use OCA\CAFEVDB\Wrapped\Doctrine\ORM\Mapping\ClassMetadata;
+use OCA\CAFEVDB\Wrapped\Psr\Cache\CacheItemPoolInterface;
 
 /**
  * Manage doctrine database migrations. As Doctrine\Migrations comes with its

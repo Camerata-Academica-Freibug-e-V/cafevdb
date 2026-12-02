@@ -26,7 +26,6 @@ namespace OCA\CAFEVDB\Tests\Unit\Service;
 
 use InvalidArgumentException;
 use ReflectionClass;
-use Psr\Cache\CacheItemPoolInterface;
 
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes;
@@ -47,6 +46,7 @@ use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\MockProvider;
 use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Console\ConsoleOutput;
 use OCA\CAFEVDB\Wrapped\Doctrine\Migrations\DependencyFactory;
+use OCA\CAFEVDB\Wrapped\Psr\Cache\CacheItemPoolInterface;
 use OCA\CAFEVDB\Wrapped\Symfony\Component\Cache\Adapter\ArrayAdapter;
 
 /** Test aspects of the DoctrineMigrationsService class. */
@@ -246,6 +246,10 @@ class DoctrineMigrationsServiceTest extends TestCase
     $configuration->setQueryCache($queryCache);
     $configuration->setResultCache($resultCache);
 
+    $this->migrationsService->clearOrmCaches();
+    $configuration->setMetadataCache($this->ormCaches[0]);
+    $configuration->setQueryCache($this->ormCaches[1]);
+    $configuration->setResultCache($this->ormCaches[2]);
     $this->migrationsService->clearOrmCaches();
     $this->migrationsService->clearOrmCaches();
   }
