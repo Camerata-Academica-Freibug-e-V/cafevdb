@@ -26,6 +26,7 @@ namespace OCA\CAFEVDB\Tests\Unit\Service;
 
 use InvalidArgumentException;
 use ReflectionClass;
+use Psr\Cache\CacheItemPoolInterface;
 
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes;
@@ -225,6 +226,28 @@ class DoctrineMigrationsServiceTest extends TestCase
         $this->assertSame('cached', $cache->getItem('migration_cache_test')->get());
       }
     }
+  }
+
+  /** @return void */
+  public function testClearOrmCachesRetriesFailedPools(): void
+  {
+    $metadataCache = $this->createMock(CacheItemPoolInterface::class);
+    $metadataCache->expects($this->exactly(2))->method('clear')
+      ->willReturnOnConsecutiveCalls(false, true);
+
+    $queryCache = $this->createMock(CacheItemPoolInterface::class);
+    $queryCache->expects($this->once())->method('clear')->willReturn(true);
+
+    $resultCache = $this->createMock(CacheItemPoolInterface::class);
+    $resultCache->expects($this->once())->method('clear')->willReturn(true);
+
+    $configuration = $this->entityManager->getConfiguration();
+    $configuration->setMetadataCache($metadataCache);
+    $configuration->setQueryCache($queryCache);
+    $configuration->setResultCache($resultCache);
+
+    $this->migrationsService->clearOrmCaches();
+    $this->migrationsService->clearOrmCaches();
   }
 
   /** @return void */

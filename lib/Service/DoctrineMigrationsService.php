@@ -25,9 +25,10 @@
 namespace OCA\CAFEVDB\Service;
 
 use InvalidArgumentException;
-use RuntimeException;
+use Throwable;
 
 use Psr\Container\ContainerInterface;
+use Psr\Cache\CacheItemPoolInterface;
 use OCP\IL10N;
 
 use OCA\CAFEVDB\Common\ConsoleLogger;
@@ -61,6 +62,9 @@ class DoctrineMigrationsService implements MigrationsServiceInterface
   private ?array $unappliedMigrations = null;
 
   private ?array $executedMigrations = null;
+
+  /** @var array<string, CacheItemPoolInterface> */
+  private array $failedOrmCaches = [];
 
   // phpcs:disabled Squiz.Commenting.FunctionComment.Missing
   public function __construct(
@@ -239,22 +243,33 @@ class DoctrineMigrationsService implements MigrationsServiceInterface
    *
    * @return void
    */
-  private function clearOrmCaches(): void
+  public function clearOrmCaches(): void
   {
     $configuration = $this->entityManager->getConfiguration();
     $caches = [
       'metadata' => $configuration->getMetadataCache(),
       'query' => $configuration->getQueryCache(),
       'result' => $configuration->getResultCache(),
+      ...$this->failedOrmCaches,
     ];
     $cleared = [];
     foreach ($caches as $name => $cache) {
       if ($cache === null || in_array($cache, $cleared, true)) {
         continue;
       }
-      if (!$cache->clear()) {
-        throw new RuntimeException(
-          $this->l->t('The migration was applied, but the ORM %s cache could not be cleared.', [$name]),
+      try {
+        if ($cache->clear()) {
+          unset($this->failedOrmCaches[$name]);
+        } else {
+          $this->failedOrmCaches[$name] = $cache;
+          $this->logError(
+            $this->l->t('The migration was applied, but the ORM %s cache could not be cleared.', [$name]),
+          );
+        }
+      } catch (Throwable $t) {
+        $this->failedOrmCaches[$name] = $cache;
+        $this->logError(
+          $this->l->t('The migration was applied, but clearing the ORM %s cache failed: %s', [$name, $t->getMessage()]),
         );
       }
       $cleared[] = $cache;

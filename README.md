@@ -599,6 +599,11 @@ are cleared only once. Failed migrations and dry-run previews do not clear them.
 Already-loaded entity metadata remains in the current entity manager; use a new
 request or entity manager to load the updated mappings.
 
+Cache clearing is reported separately from migration success: a failed cache
+clear is logged, every configured pool is still attempted, and the failed pool
+remains stored for a later `clearOrmCaches()` retry. Calling that method again
+does not re-run the migration.
+
 Cache clearing affects the backend visible to the migration process. In
 particular, CLI APCu is separate from PHP-FPM APCu, so migrations run from the
 command line cannot clear the web workers' APCu caches.
