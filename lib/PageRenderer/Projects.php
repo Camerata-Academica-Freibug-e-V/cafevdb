@@ -686,18 +686,25 @@ class Projects extends PMETableViewBase
       [
         'tab' => ['id' => 'miscinfo'],
         'name' => $this->l->t('Organizers'),
-        'options' => 'AVCPD',
-        'display|VD' => ['popup' => 'data'],
+        'options' => 'AVCPDLF',
+        'display|LFVD' => [
+          'popup' => 'data',
+          'prefix' => '<div class="' . CssClasses::PME_CELL_WRAPPER . '"><div class="' . CssClasses::PME_CELL_SQUEEZER . '">',
+          'postfix' => '</div></div>',
+        ],
+        'css' => [ 'postfix' => [ 'squeeze-subsequent-lines', CssClasses::CLIP_LONG_TEXT, ], ],
         'sql' => 'GROUP_CONCAT(DISTINCT $join_col_fqn ORDER BY $order_by)',
         'select' => 'M',
         'values' => [
           'description' => [
-            'columns' => [static::musicianPublicNameSql()],
+            // 'divs' => ['<br/>'],
+            'columns' => [static::musicianPublicNameSql(firstNameFirst: true)],
             'ifnull' => [false],
             'cast' => [false],
           ],
           'orderby' => '$description ASC',
         ],
+        'values2glue|LF' => '<br/>',
       ]);
 
     if (empty($this->project) || $this->project->getType() == ProjectType::TEMPORARY) {
