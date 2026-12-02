@@ -97,6 +97,7 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Instrument::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\InstrumentFamily::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\LogEntry::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Musician::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectInstrumentationNumber::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DatabaseStorageTimestampListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\StorageChangeCollector::class)]
@@ -128,6 +129,7 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Legacy\PhpMyEdit\PhpMyEdit::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Legacy\PhpMyEdit\PhpMyEditTimer::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\ProjectEntityListener::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Listener\MusicianEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version19700101000001::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version19700101000002::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version19700101000003::class)]
@@ -149,12 +151,14 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261127091000::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261129220000::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261201014543::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261202140000::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\WopiCredentialsViewService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\EmailTemplateDefaultsService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\PageRenderer\Util\Navigation::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\CalDavService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\CloudUserConnectorService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ConfigService::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\ContactsService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\DoctrineMigrationsService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\EncryptionService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\EventsService::class)]
@@ -179,6 +183,7 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\SimpleSharingService::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\ArrayTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\TranslatableTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\PageRenderer\FieldTraits\MusicianPublicNameTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\FindLikeTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\BackedEnumTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\CamelCaseToDashesTrait::class)]
@@ -411,6 +416,14 @@ class ProjectsTest extends TestCase
 
     $this->renderer->render(execute: false);
     $this->phpMyEdit->tb = PageRenderer\Projects::TABLE;
+    $fields = $this->phpMyEdit->getOptions()['fdd'];
+    $fieldNames = array_keys($fields);
+    $this->assertSame(
+      array_search('registration_start_date', $fieldNames, true) - 1,
+      array_search('Musicians:id', $fieldNames, true),
+    );
+    $this->assertSame('M', $fields['Musicians:id']['select']);
+    $this->assertStringContainsString('C', $fields['Musicians:id']['options']);
 
     $oldValues = [];
     $newValues = self::BEFORE_INSERT_TRIGGER_NEWVALS;
@@ -418,6 +431,16 @@ class ProjectsTest extends TestCase
 
     $this->entityManager->beginTransaction();
     try {
+      $organizers = [];
+      foreach (['First', 'Second', 'Third'] as $name) {
+        $organizer = new Entities\Musician()->setFirstName($name)->setSurName('OrganizerTest');
+        $this->entityManager->persist($organizer);
+        $organizers[] = $organizer;
+      }
+      $this->entityManager->flush();
+      $newValues['Musicians:id'] = $organizers[0]->getId() . ',' . $organizers[1]->getId();
+      $changed[] = 'Musicians:id';
+
       $result = $this->renderer->beforeInsertTrigger(
         pme: $this->phpMyEdit,
         op: 'do not care',
@@ -454,6 +477,10 @@ class ProjectsTest extends TestCase
     $this->assertEquals(1, count($allProjects));
     /** @var Entities\Project $project */
     $project = array_pop($allProjects);
+    $this->assertEqualsCanonicalizing(
+      [$organizers[0]->getId(), $organizers[1]->getId()],
+      $project->getOrganizers()->map(fn(Entities\Musician $musician) => $musician->getId())->toArray(),
+    );
     $instrumentIds = explode(PageRenderer\DataConstants::VALUES_SEP, self::BEFORE_INSERT_TRIGGER_NEWVALS['ProjectInstrumentationNumbers:instrument_id']);
     $instruments = $project->getInstrumentationNumbers();
     $this->assertEquals(count($instrumentIds), $instruments->count());
@@ -503,6 +530,61 @@ class ProjectsTest extends TestCase
 
   /** @return void */
   #[Attributes\Depends('testInsert')]
+  public function testOrganizerUpdates(): void
+  {
+    $projects = $this->entityManager->getRepository(Entities\Project::class);
+    $musicians = $this->entityManager->getRepository(Entities\Musician::class);
+    $project = $projects->findOneBy(['name' => self::BEFORE_INSERT_TRIGGER_NEWVALS['name']]);
+    $first = $musicians->findOneBy(['firstName' => 'First', 'surName' => 'OrganizerTest']);
+    $second = $musicians->findOneBy(['firstName' => 'Second', 'surName' => 'OrganizerTest']);
+    $third = $musicians->findOneBy(['firstName' => 'Third', 'surName' => 'OrganizerTest']);
+    $projectId = $project->getId();
+    $firstId = $first->getId();
+    $secondId = $second->getId();
+    $thirdId = $third->getId();
+
+    $this->renderer->render(execute: false);
+    $this->phpMyEdit->tb = PageRenderer\Projects::TABLE;
+    $this->phpMyEdit->rec = ['id' => $projectId];
+    foreach ([
+      [$firstId . ',' . $secondId, $secondId . ',' . $thirdId, [$secondId, $thirdId]],
+      [$secondId . ',' . $thirdId, '', []],
+    ] as [$oldIds, $newIds, $expectedIds]) {
+      $oldValues = ['id' => $projectId, 'Musicians:id' => $oldIds];
+      $newValues = ['id' => $projectId, 'Musicians:id' => $newIds];
+      $changed = ['Musicians:id'];
+      $this->entityManager->beginTransaction();
+      try {
+        $this->renderer->beforeUpdateDoUpdateAll(
+          pme: $this->phpMyEdit,
+          op: 'change',
+          step: 'before',
+          oldValues: $oldValues,
+          changed: $changed,
+          newValues: $newValues,
+        );
+        $this->entityManager->commit();
+      } catch (Throwable $t) {
+        if ($this->entityManager->isTransactionActive()) {
+          $this->entityManager->rollBack();
+        }
+        throw $t;
+      }
+      $this->assertEmpty($changed);
+      $this->entityManager->clear();
+      $project = $projects->find($projectId);
+      $this->assertEqualsCanonicalizing(
+        $expectedIds,
+        $project->getOrganizers()->map(fn(Entities\Musician $musician) => $musician->getId())->toArray(),
+      );
+    }
+    $this->assertNotNull($musicians->find($firstId));
+    $this->assertNotNull($musicians->find($secondId));
+    $this->assertNotNull($musicians->find($thirdId));
+  }
+
+  /** @return void */
+  #[Attributes\Depends('testOrganizerUpdates')]
   public function testChange(): void
   {
     $cloudUserConnectorService = $this

@@ -534,6 +534,7 @@ class EntityArrayAdapterTest extends TestCase
         "invoices": [],
         "mailingListId": null,
         "name": "TestProject2099",
+        "organizers": [],
         "participantFields": {
             "entityClassName": "ProjectParticipantField",
             "entities": [
@@ -1077,6 +1078,7 @@ class EntityArrayAdapterTest extends TestCase
                 "invoices": [],
                 "mailingListId": null,
                 "name": "TestProject2099",
+                "organizers": [],
                 "participantFields": {
                     "entityClassName": "ProjectParticipantField",
                     "entities": [
@@ -1300,6 +1302,7 @@ class EntityArrayAdapterTest extends TestCase
                 "invoices": [],
                 "mailingListId": null,
                 "name": "TestProject2099",
+                "organizers": [],
                 "participantFields": {
                     "entityClassName": "ProjectParticipantField",
                     "entities": [
@@ -1538,6 +1541,7 @@ class EntityArrayAdapterTest extends TestCase
         "invoices": [],
         "mailingListId": null,
         "name": "TestProject2099",
+        "organizers": [],
         "participantFields": [
             {
                 "__DEPTH__": 0,

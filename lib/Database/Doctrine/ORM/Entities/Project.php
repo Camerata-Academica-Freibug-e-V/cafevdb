@@ -78,6 +78,13 @@ class Project implements \ArrayAccess
   #[ORM\Column(type: 'string', nullable: true, length: '128', options: ['collation' => 'ascii_general_ci'])]
   private ?string $mailingListId = null;
 
+  /** @var Collection<int, Musician> */
+  #[ORM\JoinTable(name: DatabaseTables::PROJECT_ORGANIZERS_TABLE)]
+  #[ORM\JoinColumn(name: 'project_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+  #[ORM\InverseJoinColumn(name: 'musician_id', referencedColumnName: 'id', onDelete: 'CASCADE')]
+  #[ORM\ManyToMany(targetEntity: Musician::class, fetch: 'EXTRA_LAZY')]
+  private Collection $organizers;
+
   /**
    * Optional registration start date. If not set then the online registration
    * is NOT available.
@@ -171,6 +178,7 @@ class Project implements \ArrayAccess
     $this->compositePayments = new ArrayCollection();
     $this->instrumentationNumbers = new ArrayCollection();
     $this->invoices = new ArrayCollection();
+    $this->organizers = new ArrayCollection();
     $this->participantFields = new ArrayCollection();
     $this->participantFieldsData = new ArrayCollection();
     $this->participantInstruments = new ArrayCollection();
@@ -211,6 +219,23 @@ class Project implements \ArrayAccess
     }
 
     // anything else stays empty
+  }
+
+  /**
+   * @param Collection<int, Musician> $organizers
+   *
+   * @return Project
+   */
+  public function setOrganizers(Collection $organizers): Project
+  {
+    $this->organizers = $organizers;
+    return $this;
+  }
+
+  /** @return Collection<int, Musician> */
+  public function getOrganizers(): Collection
+  {
+    return $this->organizers;
   }
 
   /**
