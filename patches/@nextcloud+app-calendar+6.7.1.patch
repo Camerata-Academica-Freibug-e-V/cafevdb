@@ -1224,24 +1224,28 @@ index 9d499ec..42943cd 100644
  export default {
  	name: 'PropertySelect',
 diff --git a/node_modules/@nextcloud/app-calendar/src/components/Editor/Properties/PropertySelectMultiple.vue b/node_modules/@nextcloud/app-calendar/src/components/Editor/Properties/PropertySelectMultiple.vue
-index b757ee0..6b2c1e1 100644
+index c816585..f98359a 100644
 --- a/node_modules/@nextcloud/app-calendar/src/components/Editor/Properties/PropertySelectMultiple.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/components/Editor/Properties/PropertySelectMultiple.vue
-@@ -57,9 +57,9 @@
- import { getLocale } from '@nextcloud/l10n'
+@@ -67,11 +67,11 @@ import { getLocale, translate as t } from '@nextcloud/l10n'
  import { NcSelect } from '@nextcloud/vue'
+ import debounce from 'debounce'
  import InformationVariant from 'vue-material-design-icons/InformationVariant.vue'
 -import PropertySelectMultipleColoredOption from '@/components/Editor/Properties/PropertySelectMultipleColoredOption.vue'
 -import PropertySelectMultipleColoredTag from '@/components/Editor/Properties/PropertySelectMultipleColoredTag.vue'
 -import PropertyMixin from '@/mixins/PropertyMixin.js'
+-import { classifyCategories, searchCategories } from '@/services/categoryService.ts'
+-import logger from '@/utils/logger.js'
 +import PropertySelectMultipleColoredOption from '../../../../src/components/Editor/Properties/PropertySelectMultipleColoredOption.vue'
 +import PropertySelectMultipleColoredTag from '../../../../src/components/Editor/Properties/PropertySelectMultipleColoredTag.vue'
 +import PropertyMixin from '../../../../src/mixins/PropertyMixin.js'
++import { classifyCategories, searchCategories } from '../../../../src/services/categoryService.ts'
++import logger from '../../../../src/utils/logger.js'
  
  export default {
  	name: 'PropertySelectMultiple',
 diff --git a/node_modules/@nextcloud/app-calendar/src/components/Editor/Properties/PropertySelectMultipleColoredOption.vue b/node_modules/@nextcloud/app-calendar/src/components/Editor/Properties/PropertySelectMultipleColoredOption.vue
-index 31c350a..b8f406d 100644
+index 9e26431..ce5c615 100644
 --- a/node_modules/@nextcloud/app-calendar/src/components/Editor/Properties/PropertySelectMultipleColoredOption.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/components/Editor/Properties/PropertySelectMultipleColoredOption.vue
 @@ -13,8 +13,8 @@
@@ -2152,12 +2156,12 @@ index a26e2b9..85c71a4 100644
  const pinia = createPinia()
  
 diff --git a/node_modules/@nextcloud/app-calendar/src/mixins/EditorMixin.js b/node_modules/@nextcloud/app-calendar/src/mixins/EditorMixin.js
-index 25c1a08..ba2ceb7 100644
+index dc04f53..963f2b6 100644
 --- a/node_modules/@nextcloud/app-calendar/src/mixins/EditorMixin.js
 +++ b/node_modules/@nextcloud/app-calendar/src/mixins/EditorMixin.js
-@@ -9,21 +9,21 @@ import { generateUrl } from '@nextcloud/router'
+@@ -8,21 +8,21 @@ import { translate as t } from '@nextcloud/l10n'
+ import { generateUrl } from '@nextcloud/router'
  import { useHotKey } from '@nextcloud/vue/composables/useHotKey'
- import { loadState } from '@nextcloud/initial-state'
  import { mapState, mapStores } from 'pinia'
 -import { getRFCProperties } from '@/models/rfcProps.js'
 -import { containsRoomUrl } from '@/services/talkService.ts'
@@ -3229,7 +3233,7 @@ index efdac3c..46a3587 100644
  /**
   * Gets the initial view
 diff --git a/node_modules/@nextcloud/app-calendar/src/views/Appointments/Booking.vue b/node_modules/@nextcloud/app-calendar/src/views/Appointments/Booking.vue
-index 5c90e7a..34f43f1 100644
+index 877e582..d5b8641 100644
 --- a/node_modules/@nextcloud/app-calendar/src/views/Appointments/Booking.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/views/Appointments/Booking.vue
 @@ -10,7 +10,7 @@ import type {
@@ -3296,7 +3300,7 @@ index 4e27f6b..d3f9382 100644
  import { generateUrl } from '@nextcloud/router'
  import {
 diff --git a/node_modules/@nextcloud/app-calendar/src/views/Calendar.vue b/node_modules/@nextcloud/app-calendar/src/views/Calendar.vue
-index ad35652..0c56e1a 100644
+index 87c336b..a568bfc 100644
 --- a/node_modules/@nextcloud/app-calendar/src/views/Calendar.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/views/Calendar.vue
 @@ -108,48 +108,48 @@ import {
@@ -3409,10 +3413,10 @@ index be53e68..c681fc5 100644
  export default {
  	name: 'ContactsMenuAvailability',
 diff --git a/node_modules/@nextcloud/app-calendar/src/views/EditFull.vue b/node_modules/@nextcloud/app-calendar/src/views/EditFull.vue
-index 7753c36..07e70e0 100644
+index 70781bb..901c122 100644
 --- a/node_modules/@nextcloud/app-calendar/src/views/EditFull.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/views/EditFull.vue
-@@ -383,29 +383,29 @@ import HelpCircleIcon from 'vue-material-design-icons/HelpCircleOutline.vue'
+@@ -384,29 +384,29 @@ import HelpCircleIcon from 'vue-material-design-icons/HelpCircleOutline.vue'
  import Delete from 'vue-material-design-icons/TrashCanOutline.vue'
  import Download from 'vue-material-design-icons/TrayArrowDown.vue'
  import IconVideo from 'vue-material-design-icons/VideoOutline.vue'
@@ -3466,7 +3470,7 @@ index 7753c36..07e70e0 100644
  export default {
  	name: 'EditFull',
 diff --git a/node_modules/@nextcloud/app-calendar/src/views/EditSimple.vue b/node_modules/@nextcloud/app-calendar/src/views/EditSimple.vue
-index d0c56ef..c727e46 100644
+index 763c97c..6ac3e48 100644
 --- a/node_modules/@nextcloud/app-calendar/src/views/EditSimple.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/views/EditSimple.vue
 @@ -333,26 +333,26 @@ import EditIcon from 'vue-material-design-icons/PencilOutline.vue'
