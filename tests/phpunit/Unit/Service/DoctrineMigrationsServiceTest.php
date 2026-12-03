@@ -250,7 +250,32 @@ class DoctrineMigrationsServiceTest extends TestCase
     $configuration->setMetadataCache($this->ormCaches[0]);
     $configuration->setQueryCache($this->ormCaches[1]);
     $configuration->setResultCache($this->ormCaches[2]);
+    foreach ($this->ormCaches as $cache) {
+      $cache->save($cache->getItem('migration_cache_test')->set('cached'));
+    }
     $this->migrationsService->clearOrmCaches();
+    foreach ($this->ormCaches as $cache) {
+      $this->assertFalse($cache->hasItem('migration_cache_test'));
+    }
+    $this->migrationsService->clearOrmCaches();
+  }
+
+  /** @return void */
+  public function testClearOrmCachesReleasesSuccessfulSharedPool(): void
+  {
+    $sharedCache = $this->createMock(CacheItemPoolInterface::class);
+    $sharedCache->expects($this->exactly(2))->method('clear')
+      ->willReturnOnConsecutiveCalls(false, true);
+
+    $configuration = $this->entityManager->getConfiguration();
+    $configuration->setQueryCache($sharedCache);
+    $this->migrationsService->clearOrmCaches();
+
+    $configuration->setMetadataCache($sharedCache);
+    $this->migrationsService->clearOrmCaches();
+
+    $configuration->setMetadataCache($this->ormCaches[0]);
+    $configuration->setQueryCache($this->ormCaches[1]);
     $this->migrationsService->clearOrmCaches();
   }
 
