@@ -1,4 +1,5 @@
 diff --git a/node_modules/@nextcloud/vue/dist/chunks/NcModal.mjs b/node_modules/@nextcloud/vue/dist/chunks/NcModal.mjs
+index 0098d64..1050aea 100644
 --- a/node_modules/@nextcloud/vue/dist/chunks/NcModal.mjs
 +++ b/node_modules/@nextcloud/vue/dist/chunks/NcModal.mjs
 @@ -219,6 +219,9 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
