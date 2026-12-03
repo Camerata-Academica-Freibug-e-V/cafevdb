@@ -291,13 +291,6 @@ class ProjectBalanceSupportingDocumentsStorage extends Storage
 
     $path1 = $this->buildPath($path1);
     $path2 = $this->buildPath($path2);
-
-    // WebDAV writes upload data to an ocTransferId .part file and renames
-    // that file to the final name.  Re-read the database before resolving
-    // the source entry, as the in-request cache may otherwise still contain
-    // only the generated README entry for the destination directory.
-    $this->clearPathCache();
-
     list('dirname' => $dirName1, /* 'basename' => $baseName1 */) = self::pathinfo($path1);
     list('dirname' => $dirName2, 'basename' => $baseName2) = self::pathinfo($path2);
     $baseName2 = self::pathInfo($path2, PATHINFO_BASENAME);
@@ -446,14 +439,6 @@ class ProjectBalanceSupportingDocumentsStorage extends Storage
     /** @var Entities\DatabaseStorageFile $dirEntry */
     $dirEntry = $this->fileFromFileName($path);
     if (empty($dirEntry)) {
-      // WebDAV cleanup unlinks the temporary .part file after a failed
-      // move.  If the move already removed or never created the entity,
-      // report successful cleanup instead of turning the failed move into
-      // a database-storage exception.
-      $baseName = self::pathInfo($path, PATHINFO_BASENAME);
-      if (str_contains($baseName, '.ocTransferId') && str_ends_with($baseName, '.part')) {
-        return true;
-      }
       throw new Exceptions\DatabaseStorageException(
         $this->l->t('Unable to find database entity for path "%s".', $path)
       );
