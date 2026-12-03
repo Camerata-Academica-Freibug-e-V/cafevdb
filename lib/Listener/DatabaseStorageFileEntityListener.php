@@ -81,8 +81,14 @@ class DatabaseStorageFileEntityListener
     if (isset($pathInfo['extension'])) {
       $name .= '.' . strtolower($pathInfo['extension']);
     }
+    // Nextcloud forbids user filenames ending in .part, but WebDAV needs
+    // that exact suffix to find and finalize its internal upload files.
+    $isPartialUpload = preg_match('/\.ocTransferId\d+\.part$/D', $name) === 1;
+    if ($isPartialUpload) {
+      $name = substr($name, 0, -strlen('.part'));
+    }
     $name = $this->systemSanitizeFilename($name);
-    $dirEntry->setName($name);
+    $dirEntry->setName($name . ($isPartialUpload ? '.part' : ''));
   }
 
   /**
