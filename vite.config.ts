@@ -197,6 +197,8 @@ const appOptions: AppOptions = {
   extractLicenseInformation: {},
   codeSplitting: {
     groups: [
+      // keep the tiny app-menu stylesheet entry out of the merged common chunks
+      { name: 'app-menu', test: /src\/app-menu\.ts|style\/app-menu\.scss/ },
       { name: 'ckeditor', test: /app\/ckeditor-provider.ts|node_modules\/ckeditor5/ },
       { name: 'tinymce', test: /app\/tinymceinit.ts|node_modules\/@?tinymce/ },
       { name: 'shared', minShareCount: 2, minSize: 70_000 },
@@ -215,6 +217,7 @@ const appConfig = createAppConfig(
   {
     // entry points: {name: script}
     app: path.resolve(path.join('src', 'app.ts')),
+    'app-menu': path.resolve(path.join('src', 'app-menu.ts')),
     'vue-app': path.resolve(path.join('src', 'vue-app.ts')),
     'admin-settings': path.resolve(path.join('src', 'admin-settings.ts')),
     'personal-settings': path.resolve(path.join('src', 'personal-settings.ts')),
