@@ -63,7 +63,7 @@ class DoctrineMigrationsService implements MigrationsServiceInterface
 
   private ?array $executedMigrations = null;
 
-  /** @var array<string, CacheItemPoolInterface> */
+  /** @var array<array{string, CacheItemPoolInterface}> */
   private array $failedOrmCaches = [];
 
   // phpcs:disabled Squiz.Commenting.FunctionComment.Missing
@@ -247,27 +247,26 @@ class DoctrineMigrationsService implements MigrationsServiceInterface
   {
     $configuration = $this->entityManager->getConfiguration();
     $caches = [
-      'metadata' => $configuration->getMetadataCache(),
-      'query' => $configuration->getQueryCache(),
-      'result' => $configuration->getResultCache(),
+      ['metadata', $configuration->getMetadataCache()],
+      ['query', $configuration->getQueryCache()],
+      ['result', $configuration->getResultCache()],
       ...$this->failedOrmCaches,
     ];
+    $this->failedOrmCaches = [];
     $cleared = [];
-    foreach ($caches as $name => $cache) {
+    foreach ($caches as [$name, $cache]) {
       if ($cache === null || in_array($cache, $cleared, true)) {
         continue;
       }
       try {
-        if ($cache->clear()) {
-          unset($this->failedOrmCaches[$name]);
-        } else {
-          $this->failedOrmCaches[$name] = $cache;
+        if (!$cache->clear()) {
+          $this->failedOrmCaches[] = [$name, $cache];
           $this->logError(
             $this->l->t('The migration was applied, but the ORM %s cache could not be cleared.', [$name]),
           );
         }
       } catch (Throwable $t) {
-        $this->failedOrmCaches[$name] = $cache;
+        $this->failedOrmCaches[] = [$name, $cache];
         $this->logError(
           $this->l->t('The migration was applied, but clearing the ORM %s cache failed: %s', [$name, $t->getMessage()]),
         );
