@@ -694,6 +694,7 @@ class Projects extends PMETableViewBase
         ],
         'css' => [ 'postfix' => [ 'squeeze-subsequent-lines', CssClasses::CLIP_LONG_TEXT, ], ],
         'sql' => 'GROUP_CONCAT(DISTINCT $join_col_fqn ORDER BY $order_by)',
+        'filter' => ['having' => true],
         'select' => 'M',
         'values' => [
           'description' => [
