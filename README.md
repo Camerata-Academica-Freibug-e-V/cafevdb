@@ -590,6 +590,24 @@ all-day end dates are inclusive in the DTO and exclusive in iCalendar.
 Calling `updateCalendarEntry()` without a change-set still writes the existing
 calendar object unchanged.
 
+Doctrine migration caches
+-------------------------
+
+After successfully applying or reverting a migration, the migration service
+clears the configured ORM metadata, query, and result cache pools. Shared pools
+are cleared only once. Failed migrations and dry-run previews do not clear them.
+Already-loaded entity metadata remains in the current entity manager; use a new
+request or entity manager to load the updated mappings.
+
+Cache clearing is reported separately from migration success: a failed cache
+clear is logged, every configured pool is still attempted, and the failed pool
+remains stored for a later `clearOrmCaches()` retry. Calling that method again
+does not re-run the migration.
+
+Cache clearing affects the backend visible to the migration process. In
+particular, CLI APCu is separate from PHP-FPM APCu, so migrations run from the
+command line cannot clear the web workers' APCu caches.
+
 PHP code quality
 ----------------
 

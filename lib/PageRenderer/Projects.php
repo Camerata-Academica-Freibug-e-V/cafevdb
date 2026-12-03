@@ -56,6 +56,7 @@ class Projects extends PMETableViewBase
 {
   use FieldTraits\ActionMenuToggleTrait;
   use FieldTraits\InstrumentsTrait;
+  use FieldTraits\MusicianPublicNameTrait;
   use FieldTraits\ProjectEntityTrait;
   use FieldTraits\QueryFieldTrait;
   use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\ResponseTrait;
@@ -80,6 +81,26 @@ class Projects extends PMETableViewBase
     self::TABLE => [
       'flags' => self::JOIN_MASTER,
       'entity' => self::ENTITY,
+    ],
+    DatabaseTables::PROJECT_ORGANIZERS_TABLE => [
+      'entity' => null,
+      'flags' => self::JOIN_READONLY,
+      'identifier' => [
+        'project_id' => 'id',
+        'musician_id' => false,
+      ],
+      'column' => 'project_id',
+    ],
+    DatabaseTables::MUSICIANS_TABLE => [
+      'entity' => Entities\Musician::class,
+      'identifier' => [
+        'id' => [
+          'table' => DatabaseTables::PROJECT_ORGANIZERS_TABLE,
+          'column' => 'musician_id',
+        ],
+      ],
+      'column' => 'id',
+      'association' => 'organizers',
     ],
     DatabaseTables::PROJECT_INSTRUMENTATION_NUMBERS_TABLE => [
       'entity' => Entities\ProjectInstrumentationNumber::class,
@@ -658,6 +679,33 @@ class Projects extends PMETableViewBase
     " . $this->joinTables[DatabaseTables::INSTRUMENTS_TABLE].".sort_order ASC,
     " . $this->joinTables[DatabaseTables::PROJECT_INSTRUMENTATION_NUMBERS_TABLE].".voice ASC)",
         'default' => 0,
+      ]);
+
+    $this->makeJoinTableField(
+      $opts['fdd'], DatabaseTables::MUSICIANS_TABLE, 'id',
+      [
+        'tab' => ['id' => 'miscinfo'],
+        'name' => $this->l->t('Organizers'),
+        'options' => 'AVCPDLF',
+        'display|LFVD' => [
+          'popup' => 'data',
+          'prefix' => '<div class="' . CssClasses::PME_CELL_WRAPPER . '"><div class="' . CssClasses::PME_CELL_SQUEEZER . '">',
+          'postfix' => '</div></div>',
+        ],
+        'css' => [ 'postfix' => [ 'squeeze-subsequent-lines', CssClasses::CLIP_LONG_TEXT, ], ],
+        'sql' => 'GROUP_CONCAT(DISTINCT $join_col_fqn ORDER BY $order_by)',
+        'filter' => ['having' => true],
+        'select' => 'M',
+        'values' => [
+          'description' => [
+            // 'divs' => ['<br/>'],
+            'columns' => [static::musicianPublicNameSql(firstNameFirst: true)],
+            'ifnull' => [false],
+            'cast' => [false],
+          ],
+          'orderby' => '$description ASC',
+        ],
+        'values2glue|LF' => '<br/>',
       ]);
 
     if (empty($this->project) || $this->project->getType() == ProjectType::TEMPORARY) {

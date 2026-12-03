@@ -864,15 +864,17 @@ class ContactsService
       if ($avatar) {
         /** @var \OCP\IImage $image */
         $image = $avatar->get(self::AVATAR_SIZE);
-        $mimeType = $image->mimeType();
-        $data = $image->data();
-        if ($version == '4.0') {
-          $vCard->add('PHOTO', 'data:' . $mimeType . ';base64,' . base64_encode($data));
-        } else {
-          $type = Util::explode('/', $mimeType);
-          $type = strtoupper(array_pop($type));
-          $data = base64_decode($data);
-          $vCard->add('PHOTO', $data, ['ENCODING' => 'b', 'TYPE' => $type ]);
+        $data = $image ? $image->data() : null;
+        if (is_string($data) && $data !== '') {
+          $mimeType = $image->mimeType();
+          if ($version == '4.0') {
+            $vCard->add('PHOTO', 'data:' . $mimeType . ';base64,' . base64_encode($data));
+          } else {
+            $type = Util::explode('/', $mimeType);
+            $type = strtoupper(array_pop($type));
+            $data = base64_decode($data);
+            $vCard->add('PHOTO', $data, ['ENCODING' => 'b', 'TYPE' => $type ]);
+          }
         }
       }
     }

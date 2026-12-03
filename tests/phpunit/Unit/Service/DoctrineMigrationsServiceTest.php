@@ -46,6 +46,8 @@ use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\MockProvider;
 use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Console\ConsoleOutput;
 use OCA\CAFEVDB\Wrapped\Doctrine\Migrations\DependencyFactory;
+use OCA\CAFEVDB\Wrapped\Psr\Cache\CacheItemPoolInterface;
+use OCA\CAFEVDB\Wrapped\Symfony\Component\Cache\Adapter\ArrayAdapter;
 
 /** Test aspects of the DoctrineMigrationsService class. */
 #[Attributes\CoversClass(DoctrineMigrationsListener::class)]
@@ -71,6 +73,7 @@ use OCA\CAFEVDB\Wrapped\Doctrine\Migrations\DependencyFactory;
 #[Attributes\UsesClass(MigrationsNamespace\Version20261127091000::class)]
 #[Attributes\UsesClass(MigrationsNamespace\Version20261129220000::class)]
 #[Attributes\UsesClass(MigrationsNamespace\Version20261201014543::class)]
+#[Attributes\UsesClass(MigrationsNamespace\Version20261202140000::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\WopiCredentialsViewService::class)]
 #[Attributes\CoversClass(Migrations\AbstractMigration::class)]
 #[Attributes\CoversClass(Migrations\DependencyFactory::class)]
@@ -144,6 +147,9 @@ class DoctrineMigrationsServiceTest extends TestCase
 
   private IL10N $l;
 
+  /** @var ArrayAdapter[] */
+  private array $ormCaches;
+
   /** {@inheritdoc} */
   public function setup(): void
   {
@@ -160,6 +166,11 @@ class DoctrineMigrationsServiceTest extends TestCase
     }
 
     $this->entityManager = $mockProvider->getEntityManager();
+    $this->ormCaches = [new ArrayAdapter(), new ArrayAdapter(), new ArrayAdapter()];
+    $configuration = $this->entityManager->getConfiguration();
+    $configuration->setMetadataCache($this->ormCaches[0]);
+    $configuration->setQueryCache($this->ormCaches[1]);
+    $configuration->setResultCache($this->ormCaches[2]);
 
     $consoleLogger = new ConsoleLogger(
       consoleOutput: $this->createStub(ConsoleOutput::class),
@@ -204,8 +215,68 @@ class DoctrineMigrationsServiceTest extends TestCase
   /** @return void */
   public function testApplyInvalidArgument(): void
   {
+    foreach ($this->ormCaches as $cache) {
+      $cache->save($cache->getItem('migration_cache_test')->set('cached'));
+    }
     $this->expectException(InvalidArgumentException::class);
-    $this->migrationsService->apply('HutzliPutzli');
+    try {
+      $this->migrationsService->apply('HutzliPutzli');
+    } finally {
+      foreach ($this->ormCaches as $cache) {
+        $this->assertSame('cached', $cache->getItem('migration_cache_test')->get());
+      }
+    }
+  }
+
+  /** @return void */
+  public function testClearOrmCachesRetriesFailedPools(): void
+  {
+    $metadataCache = $this->createMock(CacheItemPoolInterface::class);
+    $metadataCache->expects($this->exactly(2))->method('clear')
+      ->willReturnOnConsecutiveCalls(false, true);
+
+    $queryCache = $this->createMock(CacheItemPoolInterface::class);
+    $queryCache->expects($this->once())->method('clear')->willReturn(true);
+
+    $resultCache = $this->createMock(CacheItemPoolInterface::class);
+    $resultCache->expects($this->once())->method('clear')->willReturn(true);
+
+    $configuration = $this->entityManager->getConfiguration();
+    $configuration->setMetadataCache($metadataCache);
+    $configuration->setQueryCache($queryCache);
+    $configuration->setResultCache($resultCache);
+
+    $this->migrationsService->clearOrmCaches();
+    $configuration->setMetadataCache($this->ormCaches[0]);
+    $configuration->setQueryCache($this->ormCaches[1]);
+    $configuration->setResultCache($this->ormCaches[2]);
+    foreach ($this->ormCaches as $cache) {
+      $cache->save($cache->getItem('migration_cache_test')->set('cached'));
+    }
+    $this->migrationsService->clearOrmCaches();
+    foreach ($this->ormCaches as $cache) {
+      $this->assertFalse($cache->hasItem('migration_cache_test'));
+    }
+    $this->migrationsService->clearOrmCaches();
+  }
+
+  /** @return void */
+  public function testClearOrmCachesReleasesSuccessfulSharedPool(): void
+  {
+    $sharedCache = $this->createMock(CacheItemPoolInterface::class);
+    $sharedCache->expects($this->exactly(2))->method('clear')
+      ->willReturnOnConsecutiveCalls(false, true);
+
+    $configuration = $this->entityManager->getConfiguration();
+    $configuration->setQueryCache($sharedCache);
+    $this->migrationsService->clearOrmCaches();
+
+    $configuration->setMetadataCache($sharedCache);
+    $this->migrationsService->clearOrmCaches();
+
+    $configuration->setMetadataCache($this->ormCaches[0]);
+    $configuration->setQueryCache($this->ormCaches[1]);
+    $this->migrationsService->clearOrmCaches();
   }
 
   /** @return void */
@@ -213,14 +284,26 @@ class DoctrineMigrationsServiceTest extends TestCase
   {
     $unapplied = $this->migrationsService->getUnapplied();
     foreach (array_keys($unapplied) as $version) {
+      foreach ($this->ormCaches as $cache) {
+        $cache->save($cache->getItem('migration_cache_test')->set('cached'));
+      }
       $this->migrationsService->apply($version, EnumMigrationDirection::UP);
+      foreach ($this->ormCaches as $cache) {
+        $this->assertFalse($cache->hasItem('migration_cache_test'));
+      }
     }
     $result = $this->migrationsService->getUnapplied();
     $this->assertEquals([], $result);
     $result = $this->migrationsService->getApplied();
     $this->assertEquals(count($unapplied), count($result));
     foreach (array_reverse(array_keys($unapplied)) as $version) {
+      foreach ($this->ormCaches as $cache) {
+        $cache->save($cache->getItem('migration_cache_test')->set('cached'));
+      }
       $this->migrationsService->apply($version, EnumMigrationDirection::DOWN);
+      foreach ($this->ormCaches as $cache) {
+        $this->assertFalse($cache->hasItem('migration_cache_test'));
+      }
     }
     $result = $this->migrationsService->getUnapplied();
     $this->assertEquals(count($unapplied), count($result));

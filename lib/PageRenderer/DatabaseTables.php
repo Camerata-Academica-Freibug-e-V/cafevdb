@@ -54,6 +54,7 @@ class DatabaseTables
   const MUSICIAN_INSTRUMENTS_TABLE = 'MusicianInstruments';
   const MUSICIAN_PHOTO_JOIN_TABLE = 'MusicianPhoto';
   const PROJECTS_TABLE = 'Projects';
+  const PROJECT_ORGANIZERS_TABLE = 'ProjectOrganizers';
   const PROJECT_INSTRUMENTATION_NUMBERS_TABLE = 'ProjectInstrumentationNumbers';
   const PROJECT_INSTRUMENTS_TABLE = 'ProjectInstruments';
   const PROJECT_PARTICIPANTS_TABLE = 'ProjectParticipants';

@@ -872,6 +872,9 @@ abstract class PMETableViewBase extends AbstractPageRenderer
     $masterTable = null;
     $masterEntity = null; // cache for a reference to the master entity
     foreach ((empty($changeSets) ? [] : $this->joinStructure) as $table => $joinInfo) {
+      if ($joinInfo['flags'] & self::JOIN_MASTER) {
+        $masterTable = $table;
+      }
       $changeSet = $changeSets[$table]??[];
       if (empty($changeSet)) {
         $this->debug('TABLE ' . $table . ' HAS EMPTY CHANGESET');
