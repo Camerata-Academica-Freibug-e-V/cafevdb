@@ -34,7 +34,7 @@ final class Version20261202140000 extends AbstractStructuralMigration
         project_id INT NOT NULL,
         musician_id INT NOT NULL,
         PRIMARY KEY (project_id, musician_id),
-        INDEX IDX_PROJECT_ORGANIZERS_MUSICIAN (musician_id),
+        INDEX IDX_EFC5EE1C9523AA8A (musician_id),
         CONSTRAINT FK_PROJECT_ORGANIZERS_PROJECT FOREIGN KEY (project_id) REFERENCES '
       . DatabaseTables::PROJECTS_TABLE . ' (id) ON DELETE CASCADE,
         CONSTRAINT FK_PROJECT_ORGANIZERS_MUSICIAN FOREIGN KEY (musician_id) REFERENCES '
