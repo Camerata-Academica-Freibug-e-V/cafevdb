@@ -435,7 +435,7 @@ class SepaBulkTransactionsController extends Controller
         // In general we do not use non-recurring, but play
         // safe. Mixing recurring and non-recurring debit-notes may
         // lead to errors when submitting the data to the bank.
-        if ($nonRecurring !== ngull && $debitMandate->getNonRecurring() != $nonRecurring) {
+        if ($nonRecurring !== null && $debitMandate->getNonRecurring() != $nonRecurring) {
           throw new Exceptions\EnduserNotificationException(
             $this->l->t(
               'The debit-mandate for a bulk-transaction must either be all recurring or all one-time-only.'
