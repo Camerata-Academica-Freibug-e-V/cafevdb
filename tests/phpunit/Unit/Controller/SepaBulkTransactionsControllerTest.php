@@ -454,19 +454,13 @@ class SepaBulkTransactionsControllerTest extends TestCase
       ->setBankAccountOwner($recipient->getPublicName());
     $field = $this->entityManager->find(Entities\ProjectParticipantField::class, self::$fieldId);
     $this->assertInstanceOf(Entities\ProjectParticipantField::class, $field);
-    $receivable = $field->getSelectableOptions()->filter(
-      fn(Entities\ProjectParticipantFieldDataOption $option) => $option->getMusicianFieldData($this->musician)->count() > 0,
-    )->first();
-    $this->assertInstanceOf(Entities\ProjectParticipantFieldDataOption::class, $receivable);
-    $recipientDatum = new Entities\ProjectParticipantFieldDatum()
-      ->setDataOption($receivable)
-      ->setProjectParticipant($recipientParticipant)
-      ->setOptionValue('-7.00');
+    $defaultValue = $field->getDefaultValue();
+    $this->assertInstanceOf(Entities\ProjectParticipantFieldDataOption::class, $defaultValue);
+    $defaultValue->setData('-7.00');
     $this->entityManager->beginTransaction();
     try {
       $this->entityManager->persist($recipientParticipant);
       $this->entityManager->persist($recipientAccount);
-      $this->entityManager->persist($recipientDatum);
       $this->entityManager->flush();
       $this->entityManager->commit();
     } catch (Throwable $t) {
