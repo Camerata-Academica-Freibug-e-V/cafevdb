@@ -41,9 +41,11 @@ use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Database\Legacy\PME\PHPMyEdit;
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
 use OCA\CAFEVDB\PageRenderer\PMETableViewBase;
+use OCA\CAFEVDB\Service\EventsService;
 use OCA\CAFEVDB\Service\Finance\DoNothingReceivablesGenerator;
 use OCA\CAFEVDB\Service\Finance\FinanceService;
 use OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService;
+use OCA\CAFEVDB\Service\Finance\SepaTransliterator;
 use OCA\CAFEVDB\Service\OrganizationalRolesService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Service\VCalendarService;
@@ -352,14 +354,37 @@ class SepaBulkTransactionsControllerTest extends TestCase
       );
     $this->mockProvider->registerClassInstance(OrganizationalRolesService::class, $organizationalRolesService, global: true);
 
+    $configService = $this->mockProvider->getConfigService();
+    $eventsService = $appContainer->get(EventsService::class);
+    $sepaTransliterator = $appContainer->get(SepaTransliterator::class);
+    $financeService = new FinanceService(
+      configService: $configService,
+      entityManager: $this->entityManager,
+      eventsService: $eventsService,
+      rolesService: $organizationalRolesService,
+      sepaTransliterator: $sepaTransliterator,
+    );
+    $bulkTransactionService = new SepaBulkTransactionService(
+      appContainer: $appContainer,
+      configService: $configService,
+      dateTimeFormatter: $appContainer->get(IDateTimeFormatter::class),
+      entityManager: $this->entityManager,
+      eventsService: $eventsService,
+      financeService: $financeService,
+      l: $this->mockProvider->getL10N(),
+      logger: $this->mockProvider->getLoggerInterface(),
+      sepaTransliterator: $sepaTransliterator,
+      timeFactory: $appContainer->get(TimeFactory::class),
+    );
+
     $this->controller = new Controller\SepaBulkTransactionsController(
       appName: $this->mockProvider->appName,
       request: $request,
-      bulkTransactionService: $appContainer->get(SepaBulkTransactionService::class),
-      configService: $this->mockProvider->getConfigService(),
+      bulkTransactionService: $bulkTransactionService,
+      configService: $configService,
       dateTimeFormatter: $appContainer->get(IDateTimeFormatter::class),
       entityManager: $this->entityManager,
-      financeService: $appContainer->get(FinanceService::class),
+      financeService: $financeService,
       pme: $this->pme,
       projectService: $this->createStub(ProjectService::class),
     );
