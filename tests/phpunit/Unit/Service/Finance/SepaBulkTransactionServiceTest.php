@@ -43,6 +43,7 @@ use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Tests\MockProvider;
 use OCA\CAFEVDB\Tests\Unit\Common\TimeFactoryTrait;
 use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\EntityGeneratorTrait;
+use OCA\CAFEVDB\Tests\Unit\Service\WordSplitterServiceTrait;
 
 /** Test the SepaBulkTransactionsService */
 #[Attributes\CoversClass(SepaBulkTransactionService::class)]
@@ -66,6 +67,8 @@ use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\EntityGeneratorTrait;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantFieldDatum::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectPayment::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankAccount::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankTransfer::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBulkTransaction::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\Util::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EncryptionServiceBound::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ConfigService::class)]
@@ -76,6 +79,7 @@ use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\EntityGeneratorTrait;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\L10N\L10NFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\Registration::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ToolTipsService::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\WordSplitterService::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\ArrayTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\CreatedAt::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\DateTimeTrait::class)]
@@ -92,6 +96,7 @@ class SepaBulkTransactionServiceTest extends TestCase
 {
   use EntityGeneratorTrait;
   use TimeFactoryTrait;
+  use WordSplitterServiceTrait;
 
   private FinanceService $financeService;
 
@@ -158,5 +163,29 @@ class SepaBulkTransactionServiceTest extends TestCase
     );
     $expected = 'TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 uemlaeuetessWeitereUemlaeuetess';
     $this->assertEquals($expected, $compositePayment->getSubject());
+  }
+
+  /** @return void */
+  public function testUpdateBulkTransactionSubject(): void
+  {
+    $this->registerWordSplitterService();
+    $transfer = $this->generateSepaBankTransfer();
+    $payment = $transfer->getPayments()->first();
+    $this->assertInstanceOf(Entities\CompositePayment::class, $payment);
+
+    $this->sepaBulkTransactionsService->updateBulkTransaction($transfer);
+    $this->assertSame(
+      'TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 uemlaeuetessWeitereUemlaeuetess',
+      $payment->getSubject(),
+    );
+
+    $projectPayment = $payment->getProjectPayments()->first();
+    $this->assertInstanceOf(Entities\ProjectPayment::class, $projectPayment);
+    $projectPayment->setSubject(str_repeat('Buchung 1234567890 ', 15));
+    $this->assertGreaterThan(FinanceService::SEPA_PURPOSE_LENGTH, strlen($payment->generateSubject()));
+
+    $this->sepaBulkTransactionsService->updateBulkTransaction($transfer);
+    $this->assertLessThanOrEqual(FinanceService::SEPA_PURPOSE_LENGTH, strlen($payment->getSubject()));
+    $this->assertNotSame('', $payment->getSubject());
   }
 }

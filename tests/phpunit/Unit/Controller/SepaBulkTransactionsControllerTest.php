@@ -26,6 +26,7 @@ namespace OCA\CAFEVDB\Tests\Unit\Controller;
 
 use DateTimeInterface;
 use DateTimeImmutable;
+use Throwable;
 
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -36,14 +37,20 @@ use OCP\IRequest;
 
 use OCA\CAFEVDB\Common\TimeFactory;
 use OCA\CAFEVDB\Controller;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Database\Legacy\PME\PHPMyEdit;
+use OCA\CAFEVDB\PageRenderer\DatabaseTables;
+use OCA\CAFEVDB\PageRenderer\PMETableViewBase;
+use OCA\CAFEVDB\Service\EventsService;
 use OCA\CAFEVDB\Service\Finance\DoNothingReceivablesGenerator;
 use OCA\CAFEVDB\Service\Finance\FinanceService;
 use OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService;
+use OCA\CAFEVDB\Service\Finance\SepaTransliterator;
 use OCA\CAFEVDB\Service\OrganizationalRolesService;
 use OCA\CAFEVDB\Service\ProjectService;
+use OCA\CAFEVDB\Service\VCalendarService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\MockProvider;
@@ -100,7 +107,10 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantFieldDatum::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectPayment::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankAccount::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankTransfer::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBulkTransaction::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaDebitMandate::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaDebitNote::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DatabaseStorageTimestampListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\StorageChangeCollector::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\DatabaseStorageCacheChange::class)]
@@ -292,7 +302,12 @@ class SepaBulkTransactionsControllerTest extends TestCase
       self::$projectId = $this->project->getId();
       self::$musicianId = $this->musician->getId();
       $datum = $this->generateReceivable(persist: true, generatorClass: DoNothingReceivablesGenerator::class);
+      $datum->getField()->setDataType(EnumParticipantFieldDataType::RECEIVABLES);
+      $this->entityManager->flush();
+      $datum->setOptionValue('12.23');
+      $this->entityManager->flush();
       self::$fieldId = $datum->getField()->getId();
+      $this->assertTrue($datum->amountPayable()->gt(0));
 
       self::$migrationsApplied = true;
     }
@@ -347,14 +362,37 @@ class SepaBulkTransactionsControllerTest extends TestCase
       );
     $this->mockProvider->registerClassInstance(OrganizationalRolesService::class, $organizationalRolesService, global: true);
 
+    $configService = $this->mockProvider->getConfigService();
+    $eventsService = $appContainer->get(EventsService::class);
+    $sepaTransliterator = $appContainer->get(SepaTransliterator::class);
+    $financeService = new FinanceService(
+      configService: $configService,
+      entityManager: $this->entityManager,
+      eventsService: $eventsService,
+      rolesService: $organizationalRolesService,
+      sepaTransliterator: $sepaTransliterator,
+    );
+    $bulkTransactionService = new SepaBulkTransactionService(
+      appContainer: $appContainer,
+      configService: $configService,
+      dateTimeFormatter: $appContainer->get(IDateTimeFormatter::class),
+      entityManager: $this->entityManager,
+      eventsService: $eventsService,
+      financeService: $financeService,
+      l: $this->mockProvider->getL10N(),
+      logger: $this->mockProvider->getLoggerInterface(),
+      sepaTransliterator: $sepaTransliterator,
+      timeFactory: $appContainer->get(TimeFactory::class),
+    );
+
     $this->controller = new Controller\SepaBulkTransactionsController(
       appName: $this->mockProvider->appName,
       request: $request,
-      bulkTransactionService: $appContainer->get(SepaBulkTransactionService::class),
-      configService: $this->mockProvider->getConfigService(),
+      bulkTransactionService: $bulkTransactionService,
+      configService: $configService,
       dateTimeFormatter: $appContainer->get(IDateTimeFormatter::class),
       entityManager: $this->entityManager,
-      financeService: $appContainer->get(FinanceService::class),
+      financeService: $financeService,
       pme: $this->pme,
       projectService: $this->createStub(ProjectService::class),
     );
@@ -383,20 +421,135 @@ class SepaBulkTransactionsControllerTest extends TestCase
   /** @return void */
   public function testGenerateBulkTransactions(): void
   {
-    // PME_sys_mrecs[] = "{\"musician_id\":\"1\",\"sequence\":\"1\"}"
+    $account = $this->entityManager->find(Entities\SepaBankAccount::class, [
+      'musician' => self::$musicianId,
+      'sequence' => 1,
+    ]);
+    $this->assertInstanceOf(Entities\SepaBankAccount::class, $account);
+    $mandate = new Entities\SepaDebitMandate()
+      ->setMusician($this->musician)
+      ->setSepaBankAccount($account)
+      ->setProject($this->project)
+      ->setSequence(1)
+      ->setMandateReference('MANDATE-0001')
+      ->setMandateDate('2098-01-01')
+      ->setNonRecurring(false);
+    $this->entityManager->persist($mandate);
+    $this->entityManager->flush();
+
+    $recipient = new Entities\Musician()
+      ->setFirstName('Transfer')
+      ->setSurName('Recipient')
+      ->setEmail('transfer.recipient@example.org')
+      ->setCloudAccountDeactivated(true);
+    $this->entityManager->persist($recipient);
+    $this->entityManager->flush();
+    $recipientParticipant = new Entities\ProjectParticipant($recipient, $this->project);
+    $recipientAccount = new Entities\SepaBankAccount()
+      ->setMusician($recipient)
+      ->setSequence(1)
+      ->setIban('DE02700100800030876808')
+      ->setBic('PBNKDEFFXXX')
+      ->setBlz('70010080')
+      ->setBankAccountOwner($recipient->getPublicName());
+    $field = $this->entityManager->find(Entities\ProjectParticipantField::class, self::$fieldId);
+    $this->assertInstanceOf(Entities\ProjectParticipantField::class, $field);
+    $defaultValue = $field->getDefaultValue();
+    $this->assertInstanceOf(Entities\ProjectParticipantFieldDataOption::class, $defaultValue);
+    $defaultValue->setData('-7.00');
+    $this->entityManager->beginTransaction();
+    try {
+      $this->entityManager->persist($recipientParticipant);
+      $this->entityManager->persist($recipientAccount);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+    } catch (Throwable $t) {
+      if ($this->entityManager->isTransactionActive()) {
+        $this->entityManager->rollBack();
+      }
+      throw $t;
+    }
+
     $this->postData[$this->pme->cgiSysName(PHPMyEdit::MRECS_KEY)] = [
       json_encode([
         'musician_id' => self::$musicianId,
         'sequence' => 1,
+        PMETableViewBase::joinTableMasterFieldName(DatabaseTables::SEPA_DEBIT_MANDATES_TABLE) => 1,
+      ]),
+      json_encode([
+        'musician_id' => $recipient->getId(),
+        'sequence' => 1,
+        PMETableViewBase::joinTableMasterFieldName(DatabaseTables::SEPA_DEBIT_MANDATES_TABLE) => null,
       ]),
     ];
 
-    $this->controller->serviceSwitch(
+    $response = $this->controller->serviceSwitch(
       bulkTransactionId: 0, // only needed for export
       projectId: self::$projectId,
       sepaBulkTransactions: [ self::$fieldId ],
-      sepaDueDeadline: null,
+      sepaDueDeadline: '2099-01-15',
       topic: Controller\EnumSepaBulkTransactionsTopic::CREATE,
     );
+    $this->assertSame(200, $response->getStatus());
+    $data = $response->getData();
+    $this->assertGreaterThan(0, $data['debitNoteId']);
+    $this->assertGreaterThan(0, $data['bankTransferId']);
+
+    $debitNote = $this->entityManager->find(Entities\SepaDebitNote::class, $data['debitNoteId']);
+    $this->assertInstanceOf(Entities\SepaDebitNote::class, $debitNote);
+    $bankTransfer = $this->entityManager->find(Entities\SepaBankTransfer::class, $data['bankTransferId']);
+    $this->assertInstanceOf(Entities\SepaBankTransfer::class, $bankTransfer);
+    $uri = $debitNote->getPreNotificationEventUri();
+    $this->assertNotEmpty($uri);
+    $calendarId = $this->defaultCalendars[ConfigConstants::FINANCE_CALENDAR_URI];
+    $this->assertArrayHasKey("{$calendarId}-{$uri}", self::$calendarObjects);
+    $calendar = VCalendarService::getVCalendar(self::$calendarObjects["{$calendarId}-{$uri}"]);
+    $this->assertNotNull($calendar);
+    $event = VCalendarService::getVObject($calendar);
+    $this->assertSame(
+      $this->configService->getL10n()->t('Debit notes pre-notification deadline for %s', $this->project->getName()),
+      (string)$event->SUMMARY,
+    );
+    $this->assertContains($this->project->getName(), VCalendarService::getCategories($event));
+    $this->assertSame(
+      $debitNote->getPreNotificationDeadline()->format('Y-m-d'),
+      $event->DTSTART->getDateTime()->format('Y-m-d'),
+    );
+    $this->assertCalendarRelations($debitNote);
+    $this->assertCalendarRelations($bankTransfer);
+  }
+
+  /**
+   * @param Entities\SepaBulkTransaction $transaction
+   *
+   * @return void
+   */
+  private function assertCalendarRelations(Entities\SepaBulkTransaction $transaction): void
+  {
+    $objects = [
+      $transaction->getSubmissionEventUri() => $transaction->getSubmissionEventUid(),
+      $transaction->getSubmissionTaskUri() => $transaction->getSubmissionTaskUid(),
+      $transaction->getDueEventUri() => $transaction->getDueEventUid(),
+    ];
+    if ($transaction instanceof Entities\SepaDebitNote) {
+      $objects[$transaction->getPreNotificationEventUri()] = $transaction->getPreNotificationEventUid();
+      $objects[$transaction->getPreNotificationTaskUri()] = $transaction->getPreNotificationTaskUid();
+    }
+    $this->assertCount($transaction instanceof Entities\SepaDebitNote ? 5 : 3, $objects);
+    $calendarId = $this->defaultCalendars[ConfigConstants::FINANCE_CALENDAR_URI];
+    foreach ($objects as $uri => $uid) {
+      $this->assertNotEmpty($uri);
+      $this->assertNotEmpty($uid);
+      $this->assertArrayHasKey("{$calendarId}-{$uri}", self::$calendarObjects);
+      $calendar = VCalendarService::getVCalendar(self::$calendarObjects["{$calendarId}-{$uri}"]);
+      $this->assertNotNull($calendar);
+      $component = VCalendarService::getVObject($calendar);
+      $related = [];
+      foreach ($component->{'RELATED-TO'} ?? [] as $property) {
+        $this->assertSame('SIBLING', (string)$property['RELTYPE']);
+        $related[] = (string)$property;
+      }
+      $this->assertEqualsCanonicalizing(array_values(array_diff($objects, [$uid])), $related);
+    }
   }
 }
