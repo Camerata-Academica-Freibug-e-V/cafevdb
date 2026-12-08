@@ -71,6 +71,8 @@ use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\EntityGeneratorTrait;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectPayment::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankAccount::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBulkTransaction::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaDebitMandate::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaDebitNote::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EncryptionServiceBound::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\TranslationNotFoundListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\AuthorizationService::class)]
@@ -158,5 +160,42 @@ class AqBankingBulkTransactionExporterTest extends TestCase
       . 'MARKDEFFXXX;DE07123412341234123412;"Örchester e.V.";BYLADEM1001;DE02120300000000202051;"Inhaber:in, Konto";'
       . '2099/01/01;12.23;EUR;"TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ümläüteßWeitereÜmläüteß";;;';
     $this->assertEquals($expectedData, $data);
+  }
+
+  /** @return void */
+  public function testDebitNoteFileData(): void
+  {
+    $account = $this->generateSepaBankAccount();
+    $mandate = new Entities\SepaDebitMandate()
+      ->setMusician($this->musician)
+      ->setSepaBankAccount($account)
+      ->setSequence(1)
+      ->setMandateReference('MANDATE-0001')
+      ->setMandateDate('2024-02-29')
+      ->setNonRecurring(true);
+    $payment = new Entities\CompositePayment()
+      ->setProjectParticipant($this->participant)
+      ->setAmount('12.23')
+      ->setSubject('Test debit payment')
+      ->setSepaBankAccount($account)
+      ->setSepaDebitMandate($mandate);
+    $debitNote = new Entities\SepaDebitNote()
+      ->setDueDate('2099-01-01')
+      ->addPayment($payment);
+
+    $lines = explode("\n", $this->exporter->fileData($debitNote));
+    $this->assertCount(2, $lines);
+    $headings = str_getcsv($lines[0], separator: ';', escape: '');
+    $values = str_getcsv($lines[1], separator: ';', escape: '');
+    $this->assertCount(count($headings), $values);
+    $row = array_combine($headings, $values);
+    $this->assertSame('MANDATE-0001', $row['mandateId']);
+    $this->assertSame('2024/02/29', $row['mandateDate/dateString']);
+    $this->assertSame('once', $row['sequence']);
+    $this->assertSame('12.23', $row['value/value']);
+    $this->assertSame('Test debit payment', $row['purpose[0]']);
+    $this->assertSame('', $row['purpose[1]']);
+    $this->assertSame('', $row['purpose[2]']);
+    $this->assertSame('', $row['purpose[3]']);
   }
 }

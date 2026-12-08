@@ -39,11 +39,14 @@ use OCA\CAFEVDB\Controller;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Database\Legacy\PME\PHPMyEdit;
+use OCA\CAFEVDB\PageRenderer\DatabaseTables;
+use OCA\CAFEVDB\PageRenderer\PMETableViewBase;
 use OCA\CAFEVDB\Service\Finance\DoNothingReceivablesGenerator;
 use OCA\CAFEVDB\Service\Finance\FinanceService;
 use OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService;
 use OCA\CAFEVDB\Service\OrganizationalRolesService;
 use OCA\CAFEVDB\Service\ProjectService;
+use OCA\CAFEVDB\Service\VCalendarService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\MockProvider;
@@ -101,6 +104,8 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectPayment::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankAccount::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBulkTransaction::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaDebitMandate::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaDebitNote::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DatabaseStorageTimestampListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\StorageChangeCollector::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\DatabaseStorageCacheChange::class)]
@@ -383,20 +388,56 @@ class SepaBulkTransactionsControllerTest extends TestCase
   /** @return void */
   public function testGenerateBulkTransactions(): void
   {
-    // PME_sys_mrecs[] = "{\"musician_id\":\"1\",\"sequence\":\"1\"}"
+    $account = $this->entityManager->find(Entities\SepaBankAccount::class, [
+      'musician' => self::$musicianId,
+      'sequence' => 1,
+    ]);
+    $this->assertInstanceOf(Entities\SepaBankAccount::class, $account);
+    $mandate = new Entities\SepaDebitMandate()
+      ->setMusician($this->musician)
+      ->setSepaBankAccount($account)
+      ->setProject($this->project)
+      ->setSequence(1)
+      ->setMandateReference('MANDATE-0001')
+      ->setMandateDate('2098-01-01')
+      ->setNonRecurring(false);
+    $this->entityManager->persist($mandate);
+    $this->entityManager->flush();
+
     $this->postData[$this->pme->cgiSysName(PHPMyEdit::MRECS_KEY)] = [
       json_encode([
         'musician_id' => self::$musicianId,
         'sequence' => 1,
+        PMETableViewBase::joinTableMasterFieldName(DatabaseTables::SEPA_DEBIT_MANDATES_TABLE) => 1,
       ]),
     ];
 
-    $this->controller->serviceSwitch(
+    $response = $this->controller->serviceSwitch(
       bulkTransactionId: 0, // only needed for export
       projectId: self::$projectId,
       sepaBulkTransactions: [ self::$fieldId ],
       sepaDueDeadline: null,
       topic: Controller\EnumSepaBulkTransactionsTopic::CREATE,
+    );
+    $this->assertSame(200, $response->getStatus());
+    $data = $response->getData();
+    $this->assertGreaterThan(0, $data['debitNoteId']);
+    $this->assertSame(0, $data['bankTransferId']);
+
+    $debitNote = $this->entityManager->find(Entities\SepaDebitNote::class, $data['debitNoteId']);
+    $this->assertInstanceOf(Entities\SepaDebitNote::class, $debitNote);
+    $uri = $debitNote->getPreNotificationEventUri();
+    $this->assertNotEmpty($uri);
+    $calendarId = $this->defaultCalendars[ConfigConstants::FINANCE_CALENDAR_URI];
+    $this->assertArrayHasKey("{$calendarId}-{$uri}", self::$calendarObjects);
+    $calendar = VCalendarService::getVCalendar(self::$calendarObjects["{$calendarId}-{$uri}"]);
+    $this->assertNotNull($calendar);
+    $event = VCalendarService::getVObject($calendar);
+    $this->assertSame('Debit notes pre-notification deadline for ' . $this->project->getName(), (string)$event->SUMMARY);
+    $this->assertContains($this->project->getName(), VCalendarService::getCategories($event));
+    $this->assertSame(
+      $debitNote->getPreNotificationDeadline()->format('Y-m-d'),
+      $event->DTSTART->getDateTime()->format('Y-m-d'),
     );
   }
 }
