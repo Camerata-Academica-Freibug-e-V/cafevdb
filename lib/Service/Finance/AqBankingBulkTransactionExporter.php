@@ -187,7 +187,7 @@ class AqBankingBulkTransactionExporter implements IBulkTransactionExporter
     /** @var Entities\CompositePayment $compositePayment */
     foreach ($transaction->getPayments() as $compositePayment) {
 
-      $purpose = $this->generatePurpose($compositePayment->getSubject());
+      $purpose = $this->generatePurpose($compositePayment);
 
       $transactionTable[] = [
         'localBic' => $this->bic,
