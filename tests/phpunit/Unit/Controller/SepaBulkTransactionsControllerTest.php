@@ -464,7 +464,10 @@ class SepaBulkTransactionsControllerTest extends TestCase
     $calendar = VCalendarService::getVCalendar(self::$calendarObjects["{$calendarId}-{$uri}"]);
     $this->assertNotNull($calendar);
     $event = VCalendarService::getVObject($calendar);
-    $this->assertSame('Debit notes pre-notification deadline for ' . $this->project->getName(), (string)$event->SUMMARY);
+    $this->assertSame(
+      $this->configService->getL10n()->t('Debit notes pre-notification deadline for %s', $this->project->getName()),
+      (string)$event->SUMMARY,
+    );
     $this->assertContains($this->project->getName(), VCalendarService::getCategories($event));
     $this->assertSame(
       $debitNote->getPreNotificationDeadline()->format('Y-m-d'),
