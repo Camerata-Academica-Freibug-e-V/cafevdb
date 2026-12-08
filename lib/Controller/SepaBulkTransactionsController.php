@@ -684,9 +684,9 @@ class SepaBulkTransactionsController extends Controller
           ->registerPreCommitAction(
             function() use (
               $bulkTransaction,
+              $summary,
               $description,
               $project,
-              $title,
               &$calendarObjects,
             ) {
               list(
@@ -694,7 +694,7 @@ class SepaBulkTransactionsController extends Controller
               ) = $this->financeService->financeEvent(
                 title: $summary,
                 description: $description,
-                procted: $project,
+                project: $project,
                 start: $bulkTransaction->getPreNotificationDeadline(),
                 alarm: SepaBulkTransactionService::BULK_TRANSACTION_REMINDER_SECONDS,
                 payments: $bulkTransaction->getPayments(),
