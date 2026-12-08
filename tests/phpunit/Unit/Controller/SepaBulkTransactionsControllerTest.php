@@ -302,6 +302,8 @@ class SepaBulkTransactionsControllerTest extends TestCase
       $datum = $this->generateReceivable(persist: true, generatorClass: DoNothingReceivablesGenerator::class);
       $datum->getField()->setDataType(EnumParticipantFieldDataType::RECEIVABLES);
       $this->entityManager->flush();
+      $datum->setOptionValue('12.23');
+      $this->entityManager->flush();
       self::$fieldId = $datum->getField()->getId();
       $this->assertTrue($datum->amountPayable()->gt(0));
 
