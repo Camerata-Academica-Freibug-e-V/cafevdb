@@ -26,6 +26,7 @@ namespace OCA\CAFEVDB\Tests\Unit\Controller;
 
 use DateTimeInterface;
 use DateTimeImmutable;
+use Throwable;
 
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -461,10 +462,19 @@ class SepaBulkTransactionsControllerTest extends TestCase
       ->setDataOption($receivable)
       ->setProjectParticipant($recipientParticipant)
       ->setOptionValue('-7.00');
-    $this->entityManager->persist($recipientParticipant);
-    $this->entityManager->persist($recipientAccount);
-    $this->entityManager->persist($recipientDatum);
-    $this->entityManager->flush();
+    $this->entityManager->beginTransaction();
+    try {
+      $this->entityManager->persist($recipientParticipant);
+      $this->entityManager->persist($recipientAccount);
+      $this->entityManager->persist($recipientDatum);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+    } catch (Throwable $t) {
+      if ($this->entityManager->isTransactionActive()) {
+        $this->entityManager->rollBack();
+      }
+      throw $t;
+    }
 
     $this->postData[$this->pme->cgiSysName(PHPMyEdit::MRECS_KEY)] = [
       json_encode([
