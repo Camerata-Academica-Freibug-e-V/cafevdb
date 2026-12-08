@@ -416,7 +416,7 @@ class SepaBulkTransactionsControllerTest extends TestCase
       bulkTransactionId: 0, // only needed for export
       projectId: self::$projectId,
       sepaBulkTransactions: [ self::$fieldId ],
-      sepaDueDeadline: null,
+      sepaDueDeadline: '2099-01-15',
       topic: Controller\EnumSepaBulkTransactionsTopic::CREATE,
     );
     $this->assertSame(200, $response->getStatus());
