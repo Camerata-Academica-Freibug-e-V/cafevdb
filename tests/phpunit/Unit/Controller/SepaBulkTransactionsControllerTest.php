@@ -36,6 +36,7 @@ use OCP\IRequest;
 
 use OCA\CAFEVDB\Common\TimeFactory;
 use OCA\CAFEVDB\Controller;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Database\Legacy\PME\PHPMyEdit;
@@ -299,7 +300,10 @@ class SepaBulkTransactionsControllerTest extends TestCase
       self::$projectId = $this->project->getId();
       self::$musicianId = $this->musician->getId();
       $datum = $this->generateReceivable(persist: true, generatorClass: DoNothingReceivablesGenerator::class);
+      $datum->getField()->setDataType(EnumParticipantFieldDataType::RECEIVABLES);
+      $this->entityManager->flush();
       self::$fieldId = $datum->getField()->getId();
+      $this->assertTrue($datum->amountPayable()->gt(0));
 
       self::$migrationsApplied = true;
     }
