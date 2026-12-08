@@ -543,6 +543,8 @@ class SepaBulkTransactionsController extends Controller
         continue;
       }
 
+      // Each transaction's deferred callbacks must share only its own objects.
+      unset($calendarObjects);
       $calendarObjects = [];
 
       $eventData = $this->bulkTransactionService->createSubmissionEventData($bulkTransaction);

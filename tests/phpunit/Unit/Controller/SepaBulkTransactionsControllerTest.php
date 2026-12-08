@@ -106,6 +106,7 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantFieldDatum::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectPayment::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankAccount::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankTransfer::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBulkTransaction::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaDebitMandate::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaDebitNote::class)]
@@ -435,11 +436,46 @@ class SepaBulkTransactionsControllerTest extends TestCase
     $this->entityManager->persist($mandate);
     $this->entityManager->flush();
 
+    $recipient = new Entities\Musician()
+      ->setFirstName('Transfer')
+      ->setSurName('Recipient')
+      ->setEmail('transfer.recipient@example.org')
+      ->setCloudAccountDeactivated(true);
+    $this->entityManager->persist($recipient);
+    $this->entityManager->flush();
+    $recipientParticipant = new Entities\ProjectParticipant($recipient, $this->project);
+    $recipientAccount = new Entities\SepaBankAccount()
+      ->setMusician($recipient)
+      ->setSequence(1)
+      ->setIban('DE02700100800030876808')
+      ->setBic('PBNKDEFFXXX')
+      ->setBlz('70010080')
+      ->setBankAccountOwner($recipient->getPublicName());
+    $field = $this->entityManager->find(Entities\ProjectParticipantField::class, self::$fieldId);
+    $this->assertInstanceOf(Entities\ProjectParticipantField::class, $field);
+    $receivable = $field->getSelectableOptions()->filter(
+      fn(Entities\ProjectParticipantFieldDataOption $option) => $option->getMusicianFieldData($this->musician)->count() > 0,
+    )->first();
+    $this->assertInstanceOf(Entities\ProjectParticipantFieldDataOption::class, $receivable);
+    $recipientDatum = new Entities\ProjectParticipantFieldDatum()
+      ->setDataOption($receivable)
+      ->setProjectParticipant($recipientParticipant)
+      ->setOptionValue('-7.00');
+    $this->entityManager->persist($recipientParticipant);
+    $this->entityManager->persist($recipientAccount);
+    $this->entityManager->persist($recipientDatum);
+    $this->entityManager->flush();
+
     $this->postData[$this->pme->cgiSysName(PHPMyEdit::MRECS_KEY)] = [
       json_encode([
         'musician_id' => self::$musicianId,
         'sequence' => 1,
         PMETableViewBase::joinTableMasterFieldName(DatabaseTables::SEPA_DEBIT_MANDATES_TABLE) => 1,
+      ]),
+      json_encode([
+        'musician_id' => $recipient->getId(),
+        'sequence' => 1,
+        PMETableViewBase::joinTableMasterFieldName(DatabaseTables::SEPA_DEBIT_MANDATES_TABLE) => null,
       ]),
     ];
 
@@ -453,10 +489,12 @@ class SepaBulkTransactionsControllerTest extends TestCase
     $this->assertSame(200, $response->getStatus());
     $data = $response->getData();
     $this->assertGreaterThan(0, $data['debitNoteId']);
-    $this->assertSame(0, $data['bankTransferId']);
+    $this->assertGreaterThan(0, $data['bankTransferId']);
 
     $debitNote = $this->entityManager->find(Entities\SepaDebitNote::class, $data['debitNoteId']);
     $this->assertInstanceOf(Entities\SepaDebitNote::class, $debitNote);
+    $bankTransfer = $this->entityManager->find(Entities\SepaBankTransfer::class, $data['bankTransferId']);
+    $this->assertInstanceOf(Entities\SepaBankTransfer::class, $bankTransfer);
     $uri = $debitNote->getPreNotificationEventUri();
     $this->assertNotEmpty($uri);
     $calendarId = $this->defaultCalendars[ConfigConstants::FINANCE_CALENDAR_URI];
@@ -473,5 +511,41 @@ class SepaBulkTransactionsControllerTest extends TestCase
       $debitNote->getPreNotificationDeadline()->format('Y-m-d'),
       $event->DTSTART->getDateTime()->format('Y-m-d'),
     );
+    $this->assertCalendarRelations($debitNote);
+    $this->assertCalendarRelations($bankTransfer);
+  }
+
+  /**
+   * @param Entities\SepaBulkTransaction $transaction
+   *
+   * @return void
+   */
+  private function assertCalendarRelations(Entities\SepaBulkTransaction $transaction): void
+  {
+    $objects = [
+      $transaction->getSubmissionEventUri() => $transaction->getSubmissionEventUid(),
+      $transaction->getSubmissionTaskUri() => $transaction->getSubmissionTaskUid(),
+      $transaction->getDueEventUri() => $transaction->getDueEventUid(),
+    ];
+    if ($transaction instanceof Entities\SepaDebitNote) {
+      $objects[$transaction->getPreNotificationEventUri()] = $transaction->getPreNotificationEventUid();
+      $objects[$transaction->getPreNotificationTaskUri()] = $transaction->getPreNotificationTaskUid();
+    }
+    $this->assertCount($transaction instanceof Entities\SepaDebitNote ? 5 : 3, $objects);
+    $calendarId = $this->defaultCalendars[ConfigConstants::FINANCE_CALENDAR_URI];
+    foreach ($objects as $uri => $uid) {
+      $this->assertNotEmpty($uri);
+      $this->assertNotEmpty($uid);
+      $this->assertArrayHasKey("{$calendarId}-{$uri}", self::$calendarObjects);
+      $calendar = VCalendarService::getVCalendar(self::$calendarObjects["{$calendarId}-{$uri}"]);
+      $this->assertNotNull($calendar);
+      $component = VCalendarService::getVObject($calendar);
+      $related = [];
+      foreach ($component->{'RELATED-TO'} ?? [] as $property) {
+        $this->assertSame('SIBLING', (string)$property['RELTYPE']);
+        $related[] = (string)$property;
+      }
+      $this->assertEqualsCanonicalizing(array_values(array_diff($objects, [$uid])), $related);
+    }
   }
 }
