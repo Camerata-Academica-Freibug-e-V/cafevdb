@@ -33,9 +33,6 @@ use DateTimeZone;
 use InvalidArgumentException;
 use Throwable;
 
-use Carbon\Carbon;
-use Carbon\CarbonImmutable;
-
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -53,6 +50,16 @@ class TestClass
   }
 }
 
+/** A non-Carbon mutable date subclass. */
+class OtherDateTime extends DateTime
+{
+}
+
+/** A non-Carbon immutable date subclass. */
+class OtherDateTimeImmutable extends DateTimeImmutable
+{
+}
+
 /** Test the DateTimeTrait which manufactures dates from any arguments. */
 #[Attributes\CoversTrait(DateTimeTrait::class)]
 class DateTimeTraitTest extends TestCase
@@ -60,8 +67,8 @@ class DateTimeTraitTest extends TestCase
   private const DATE_TIME_CLASSES = [
     DateTime::class => false,
     DateTimeImmutable::class => false,
-    Carbon::class => false,
-    CarbonImmutable::class => false,
+    OtherDateTime::class => false,
+    OtherDateTimeImmutable::class => false,
     WrappedCarbon::class => false,
     WrappedCarbonImmutable::class => true,
   ];

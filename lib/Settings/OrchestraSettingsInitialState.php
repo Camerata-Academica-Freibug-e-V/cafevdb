@@ -29,8 +29,6 @@ use Throwable;
 
 use OCP\IInitialStateService;
 
-use Cmixin\BusinessDay;
-
 use OCA\CAFEVDB\AddressBook\AddressBookProvider;
 use OCA\CAFEVDB\Common\Util;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationStatus as ParticipationStatus;
@@ -43,6 +41,7 @@ use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Service\WebPagesRPC;
 use OCA\CAFEVDB\Service\WopiCredentialStore;
 use OCA\CAFEVDB\Wrapped\Carbon\CarbonImmutable;
+use OCA\CAFEVDB\Wrapped\Cmixin\BusinessDay;
 
 /** Initial state for the orchestra configuration. */
 class OrchestraSettingsInitialState
