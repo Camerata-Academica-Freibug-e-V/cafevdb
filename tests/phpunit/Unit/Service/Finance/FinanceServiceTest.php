@@ -176,6 +176,18 @@ class FinanceServiceTest extends TestCase
   }
 
   /** @return void */
+  public function testTargetDeadlineSkipsHolidaysAndHonorsCalendarOffset(): void
+  {
+    $start = new DateTimeImmutable('2026-04-02 12:00:00');
+    $deadline = $this->financeService->targetDeadline(1, null, $start);
+    $this->assertSame('2026-04-07', $deadline->format('Y-m-d'));
+
+    $start = new DateTimeImmutable('2026-04-07 12:00:00');
+    $deadline = $this->financeService->targetDeadline(1, 4, $start);
+    $this->assertSame('2026-04-13', $deadline->format('Y-m-d'));
+  }
+
+  /** @return void */
   public function testGenerateSepaMandateReference(): void
   {
     $sepaDebitMandate = new Entities\SepaDebitMandate()

@@ -30,7 +30,6 @@ use InvalidArgumentException;
 use RuntimeException;
 use UnexpectedValueException;
 
-use Cmixin\BusinessDay;
 use PHP_IBAN;
 
 use OCA\CAFEVDB\Common\NumberFormatter;
@@ -52,6 +51,7 @@ use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EntitySerializer\EntityArrayAdapter;
 use OCA\CAFEVDB\Wrapped\Carbon\Carbon;
 use OCA\CAFEVDB\Wrapped\Carbon\CarbonImmutable;
+use OCA\CAFEVDB\Wrapped\Cmixin\BusinessDay;
 
 /** Finance and bank related stuff. */
 class FinanceService
