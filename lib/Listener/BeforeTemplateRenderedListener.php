@@ -33,9 +33,11 @@ use Psr\Container\ContainerInterface;
 use OCP\EventDispatcher\Event;
 use OCP\EventDispatcher\IEventListener;
 use OCP\INavigationManager;
+use OCP\Util;
 use OCP\IURLGenerator;
 use OCP\IUserSession;
 
+use OCA\CAFEVDB\Service\AssetService;
 use OCA\CAFEVDB\Service\AuthorizationService;
 use OCA\CAFEVDB\Documents\TemplateService;
 use OCA\CAFEVDB\Service\ImagesService;
@@ -117,5 +119,13 @@ class BeforeTemplateRenderedListener implements IEventListener
     // $this->logInfo('NAV ' . print_r($navEntry, true));
 
     $navigationManager->add($navEntry);
+
+    try {
+      /** @var AssetService $assetService */
+      $assetService = $this->appContainer->get(AssetService::class);
+      Util::addStyle($appName, $assetService->getCSSAsset('app-menu'));
+    } catch (Throwable $t) {
+      $this->logException($t, 'Unable to add app-menu style asset');
+    }
   }
 }
