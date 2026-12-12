@@ -111,6 +111,8 @@ class ParticipantFileAuditServiceTest extends TestCase
       self::assertSame([], $findingsForFiles($audit->audit()));
 
       $projectService->deleteProjectParticipant($this->participant);
+      self::assertSame(1, $supportFile->getNumberOfLinks());
+      self::assertNotContains($supportFile, Entities\DatabaseStorageFile::getOrphans());
       $this->entityManager->clear();
 
       $filterState = $this->entityManager->setFilterEnabled(EntityManager::SOFT_DELETEABLE_FILTER, false);
@@ -139,7 +141,51 @@ class ParticipantFileAuditServiceTest extends TestCase
         $this->entityManager->setFilterEnabled(EntityManager::SOFT_DELETEABLE_FILTER, $filterState);
       }
     } finally {
+      Entities\DatabaseStorageFile::clearOrphans();
       $config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $previousClubProject);
+      $this->unapplyMigrations();
+    }
+  }
+
+  /** @return void */
+  public function testRemovingFileEntriesCleansUpOnlyTheLastLink(): void
+  {
+    $this->generateCalendarBackend();
+    $this->applyMigrations('latest');
+    try {
+      $this->generateProjectParticipant(persist: true, now: new DateTimeImmutable('2099-01-01'), delete: false);
+      $root = (new Entities\DatabaseStorageFolder)->setName('');
+      $file = new EncryptedFile('linked.txt', 'shared document', 'text/plain', $this->musician);
+      $first = $root->addDocument($file, 'first.txt');
+      $last = $root->addDocument($file, 'last.txt');
+      self::assertNotNull($first);
+      self::assertNotNull($last);
+      $this->entityManager->beginTransaction();
+      $this->entityManager->persist($root);
+      $this->entityManager->persist($first);
+      $this->entityManager->persist($last);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+      $fileId = $file->getId();
+      $lastId = $last->getId();
+
+      $this->entityManager->beginTransaction();
+      $this->entityManager->remove($first);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+      $this->entityManager->clear();
+      self::assertNotNull($this->entityManager->find(Entities\EncryptedFile::class, $fileId));
+
+      $last = $this->entityManager->find(Entities\DatabaseStorageFile::class, $lastId);
+      self::assertNotNull($last);
+      $this->entityManager->beginTransaction();
+      $this->entityManager->remove($last);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+      $this->entityManager->clear();
+      self::assertNull($this->entityManager->find(Entities\EncryptedFile::class, $fileId));
+    } finally {
+      Entities\DatabaseStorageFile::clearOrphans();
       $this->unapplyMigrations();
     }
   }

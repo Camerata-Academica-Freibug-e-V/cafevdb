@@ -186,8 +186,8 @@ class DatabaseStorageFile extends DatabaseStorageDirEntry
    * Update the inverse side of the file-association and mark the file as
    * orphan when it is no longer owned by other directory entries.
    */
-  #[ORM\PreRemove]
-  public function preRemove(Event\PreRemoveEventArgs $event)
+  #[ORM\PostRemove]
+  public function postRemove(Event\PostRemoveEventArgs $event)
   {
     if (empty($this->file)) {
       return;
