@@ -128,9 +128,9 @@ function u(string $arg):int {
              id="bankAccountOwner"
              name="bankAccountOwner"
              required
-             value="<?= $bankAccountOwner; ?>"
+             value="<?php p($bankAccountOwner); ?>"
              title="<?= $l->t('owner of the bank account, probably same as musician'); ?>"
-             data-autocomplete='<?= json_encode([$musicianName]); ?>'
+             data-autocomplete="<?php p(json_encode([$musicianSepaName])); ?>"
              autocomplete="name"
              placeholder="<?= $l->t('owner of bank account'); ?>"/><br/>
       <div class="bank-account-identifier">
