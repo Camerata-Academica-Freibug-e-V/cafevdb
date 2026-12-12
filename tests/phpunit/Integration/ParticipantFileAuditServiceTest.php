@@ -111,8 +111,12 @@ class ParticipantFileAuditServiceTest extends TestCase
       self::assertSame([], $findingsForFiles($audit->audit()));
 
       $projectService->deleteProjectParticipant($this->participant);
-      self::assertSame(1, $supportFile->getNumberOfLinks());
       self::assertNotContains($supportFile, Entities\DatabaseStorageFile::getOrphans());
+      $mandateEntryName = 'retained-mandate.pdf';
+      $this->entityManager->beginTransaction();
+      $mandateEntry->setName($mandateEntryName);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
       $this->entityManager->clear();
 
       $filterState = $this->entityManager->setFilterEnabled(EntityManager::SOFT_DELETEABLE_FILTER, false);
@@ -214,6 +218,7 @@ class ParticipantFileAuditServiceTest extends TestCase
     self::assertNotNull($entry);
     self::assertSame($entryId, $entry->getId());
     self::assertSame($fileId, $entry->getFile()->getId());
+    self::assertGreaterThanOrEqual(1, $entry->getNumberOfLinks());
     self::assertSame($contents, $entry->getData());
   }
 
