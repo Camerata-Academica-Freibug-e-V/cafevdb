@@ -348,7 +348,7 @@ class SepaDebitMandatesController extends Controller
         case ConfigConstants::BANK_ACCOUNT_OWNER:
           $this->logInfo('OWNER ' . $value . ' ' . $this->sepaTransliterator->translit($value));
           $value = $this->sepaTransliterator->translit($value);
-          if (!$this->financeService->validateSepaString($value)) {
+          if (!$this->sepaTransliterator->validate($value)) {
             throw new Exceptions\EnduserNotificationException(
               $this->l->t('Account owner contains invalid characters: "%s"', $value),
             );
@@ -675,7 +675,8 @@ Therefore you have to enable the validation checkbox again before you are allowe
       if (empty($bankAccount)) {
         $bankAccount = (new Entities\SepaBankAccount)
           ->setMusician($musician)
-          ->setSequence(0);
+          ->setSequence(0)
+          ->setBankAccountOwner($this->sepaTransliterator->translit($musician->getPublicName(firstNameFirst: true)));
       }
     }
 
@@ -756,6 +757,7 @@ Therefore you have to enable the validation checkbox again before you are allowe
 
       'musicianId' => $musicianId,
       'musicianName' => $musician->getPublicName(),
+      'musicianSepaName' => $this->sepaTransliterator->translit($musician->getPublicName(firstNameFirst: true)),
 
       'mandateProjectId' => $mandate->getProject() ? $mandate->getProject()->getId() : 0,
       'mandateProjectName' => $mandate->getProject() ? $mandate->getProject()->getName() : null,

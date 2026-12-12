@@ -86,9 +86,7 @@ $formCss = implode(' ', array_filter([
   (empty($mandateDeleted) ? null : 'debit-mandate-deleted'),
 ]));
 
-function u(string $arg):int {
-  return print $arg;
-}
+$u = static fn(string $arg): int => print $arg;
 
 ?>
 <div id="sepa-debit-mandate-dialog"
@@ -128,9 +126,9 @@ function u(string $arg):int {
              id="bankAccountOwner"
              name="bankAccountOwner"
              required
-             value="<?= $bankAccountOwner; ?>"
+             value="<?php p($bankAccountOwner); ?>"
              title="<?= $l->t('owner of the bank account, probably same as musician'); ?>"
-             data-autocomplete='<?= json_encode([$musicianName]); ?>'
+             data-autocomplete="<?php p(json_encode([$musicianSepaName])); ?>"
              autocomplete="name"
              placeholder="<?= $l->t('owner of bank account'); ?>"/><br/>
       <div class="bank-account-identifier">
@@ -173,7 +171,7 @@ function u(string $arg):int {
                name="mandateRegistration"
                class="checkbox debit-mandate-registration hidden-have-data-unused"
                type="checkbox"
-               <?php $mandateImpossible && u('disabled'); ?>
+               <?php $mandateImpossible && $u('disabled'); ?>
         />
         <label for="debit-mandate-registration" class="debit-mandate-registration block hidden-have-data-unused">
           <?php if ($mandateImpossible) { ?>
@@ -199,7 +197,7 @@ function u(string $arg):int {
           <input type="checkbox"
                  id="debit-mandate-binding-lock"
                  class="checkbox hidden-no-data debit-mandate-binding-lock"
-                 <?php !empty($haveMandate) && u('checked'); ?>
+                 <?php !empty($haveMandate) && $u('checked'); ?>
           />
 
           <?php if (count($projectOptions) > 0) { ?>
@@ -209,7 +207,7 @@ function u(string $arg):int {
                    type="radio"
                    name="mandateBinding"
                    value="<?= Binding::ONLY_FOR_PROJECT->value ?>
-                   <?php ($mandateBinding == Binding::ONLY_FOR_PROJECT) && u('checked') ?>
+                   <?php ($mandateBinding == Binding::ONLY_FOR_PROJECT) && $u('checked') ?>
             />
             <label for="sepa-debit-mandate-<?= Binding::ONLY_FOR_PROJECT->value ?>
                    title="<?= $toolTips['sepa-bank-data-form:debit-mandate:' . Binding::ONLY_FOR_PROJECT->value]; ?>"
@@ -220,8 +218,8 @@ function u(string $arg):int {
             <select name="mandateProjectId"
                     class="mandateProjectId <?= Binding::ONLY_FOR_PROJECT->value  ?> <?= $appName ?>-vue-select--ordered"
                     placeholder="<?php p($l->t('Select a Project')); ?>"
-                    <?php ($mandateBinding == Binding::FOR_ALL_RECEIVABLES) && u('disabled'); ?>
-                    <?php ($mandateBinding == Binding::ONLY_FOR_PROJECT) && u('required'); ?>
+                    <?php ($mandateBinding == Binding::FOR_ALL_RECEIVABLES) && $u('disabled'); ?>
+                    <?php ($mandateBinding == Binding::ONLY_FOR_PROJECT) && $u('required'); ?>
             >
               <option value=""></option>
               <?= PageNaviation::selectOptions($projectOptions, $mandateProjectId); ?>
@@ -232,7 +230,7 @@ function u(string $arg):int {
               <input type="hidden"
                      class="mandateProjectId <?= Binding::ONLY_FOR_PROJECT->value ?>"
                      name="mandateProjectId"
-                     <?php ($mandateBinding == Binding::FOR_ALL_RECEIVABLES) && u('disabled'); ?>
+                     <?php ($mandateBinding == Binding::FOR_ALL_RECEIVABLES) && $u('disabled'); ?>
                      value="<?php p($projectOption['value']); ?>"
               />
               <?php p($projectOption['name']); ?>
@@ -243,7 +241,7 @@ function u(string $arg):int {
           <input type="hidden"
                  class="mandateProjectId <?= Binding::ONLY_FOR_PROJECT->value ?>
                  name="mandateProjectId"
-                 <?php ($mandateBinding == Binding::FOR_ALL_RECEIVABLES) && u('disabled'); ?>
+                 <?php ($mandateBinding == Binding::FOR_ALL_RECEIVABLES) && $u('disabled'); ?>
                  value="0"
           />
           <?php } ?>
@@ -252,16 +250,16 @@ function u(string $arg):int {
                    class="mandateProjectId <?= Binding::FOR_ALL_RECEIVABLES->value ?>"
                    name="mandateProjectId"
                    value="<?php p($memberProjectId); ?>"
-                   <?php ($mandateBinding == Binding::ONLY_FOR_PROJECT) && u('disabled'); ?>
+                   <?php ($mandateBinding == Binding::ONLY_FOR_PROJECT) && $u('disabled'); ?>
             />
             <input id="sepa-debit-mandate-<?= Binding::FOR_ALL_RECEIVABLES->value ?>"
                    class="<?= Binding::FOR_ALL_RECEIVABLES->value ?> bankAccount projectMandate checkbox"
                    type="radio"
                    name="mandateBinding"
                    value="<?= Binding::FOR_ALL_RECEIVABLES->value ?>"
-                   <?php !$isClubMember && u('data-no-club-member="1"'); ?>
-                   <?php !$isClubMember && u('disabled'); ?>
-                   <?php ($isClubMember && $mandateBinding == Binding::FOR_ALL_RECEIVABLES) && u('checked'); ?>
+                   <?php !$isClubMember && $u('data-no-club-member="1"'); ?>
+                   <?php !$isClubMember && $u('disabled'); ?>
+                   <?php ($isClubMember && $mandateBinding == Binding::FOR_ALL_RECEIVABLES) && $u('checked'); ?>
             />
             <label for="sepa-debit-mandate-<?= Binding::FOR_ALL_RECEIVABLES->value ?>"
                    title="<?= $toolTips['sepa-bank-data-form:debit-mandate:' . Binding::FOR_ALL_RECEIVABLES->value]; ?>"
@@ -328,7 +326,7 @@ function u(string $arg):int {
                      type="text"
                      name="uploadPlaceholder"
                      value="<?php p($writtenMandateFileName); ?>"
-                     <?php !empty($haveMandate) && u('required'); ?>
+                     <?php !empty($haveMandate) && $u('required'); ?>
               />
               <input type="hidden" name="<?= Controller::WRITTEN_MANDATE_FILE_UPLOAD ?>" value=""/>
             </div>

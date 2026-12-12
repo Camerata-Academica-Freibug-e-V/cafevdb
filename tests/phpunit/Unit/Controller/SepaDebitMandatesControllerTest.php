@@ -26,6 +26,7 @@ namespace OCA\CAFEVDB\Tests\Unit\Controller;
 
 use DateTimeImmutable;
 use DOMDocument;
+use InvalidArgumentException;
 use Throwable;
 
 use PHPUnit\Framework\Attributes;
@@ -36,6 +37,7 @@ use OCP\AppFramework\Http;
 use Psr\Container\ContainerInterface;
 use OCP\IDateTimeFormatter;
 use OCP\ITempManager;
+use Symfony\Component\DomCrawler\Crawler;
 
 use OCA\CAFEVDB\Common\TimeFactory;
 use OCA\CAFEVDB\Controller\DTO;
@@ -47,6 +49,7 @@ use OCA\CAFEVDB\Controller\SepaDebitMandatesController;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\EntityRepository;
 use OCA\CAFEVDB\Database\EntityManager;
+use OCA\CAFEVDB\Exceptions;
 use OCA\CAFEVDB\Service\Finance\FinanceService;
 use OCA\CAFEVDB\Service\Finance\SepaTransliterator;
 use OCA\CAFEVDB\Service\FuzzyInputService;
@@ -271,6 +274,8 @@ class SepaDebitMandatesControllerTest extends TestCase
 
   private static int $musicianId;
 
+  private static int $bankAccountSequence;
+
   private DateTimeImmutable $now;
 
   /** {@inheritdoc} */
@@ -341,6 +346,20 @@ class SepaDebitMandatesControllerTest extends TestCase
     restore_error_handler();
   }
 
+  /** @return void */
+  private function registerBankAccountFixture(): void
+  {
+    MockProvider::$ibanInfo[self::MUSICIAN_IBAN] = [
+      'iban' => self::MUSICIAN_IBAN,
+      'country' => 'Deutschland (DE)',
+      'bic' => self::MUSICIAN_BIC,
+      'blz' => self::MUSICIAN_BLZ,
+      'account' => self::MUSICIAN_BANK_ACCOUNT,
+      'bank' => 'Blah Bank',
+      'city' => 'Neustadt',
+    ];
+  }
+
   private const INITIAL_FORM_VALUES = [
     'mandateProjectName' => '',
     'projectId' => '1',
@@ -396,15 +415,28 @@ class SepaDebitMandatesControllerTest extends TestCase
   #[Attributes\Depends('testMandateFormBlank')]
   public function testMandateStore(): void
   {
-    MockProvider::$ibanInfo[self::MUSICIAN_IBAN] = [
-      'iban' => self::MUSICIAN_IBAN,
-      'country' => 'Deutschland (DE)',
-      'bic' => self::MUSICIAN_BIC,
-      'blz' => self::MUSICIAN_BLZ,
-      'account' => self::MUSICIAN_BANK_ACCOUNT,
-      'bank' => 'Blah Bank',
-      'city' => 'Neustadt',
-    ];
+    $firstName = $this->musician->getFirstName();
+    $this->musician->setFirstName("Mäx O'Neil");
+    try {
+      $form = $this->controller->mandateForm(
+        musicianId: $this->musician->getId(),
+        projectId: self::$projectId,
+        bankAccountSequence: 0,
+        mandateSequence: 0,
+      )->getData();
+    } finally {
+      $this->musician->setFirstName($firstName);
+    }
+    $formValues = $this->getFormValues($form->contents, '#sepa-debit-mandate-form');
+    $this->assertSame("Maex O'Neil Musterperson", $formValues['bankAccountOwner']);
+    $this->assertSame("Musterperson, Mäx O'Neil", $formValues['musicianName']);
+    $crawler = new Crawler($form->contents);
+    $this->assertSame(
+      ["Maex O'Neil Musterperson"],
+      json_decode($crawler->filter('#bankAccountOwner')->attr('data-autocomplete'), true),
+    );
+
+    $this->registerBankAccountFixture();
     $numBankAccounts = count($this->entityManager->getRepository(Entities\SepaBankAccount::class)->findAll());
     $numDebitMandates = count($this->entityManager->getRepository(Entities\SepaDebitMandate::class)->findAll());
     $result = $this->controller->mandateStore(
@@ -417,7 +449,7 @@ class SepaDebitMandatesControllerTest extends TestCase
       bankAccountIBAN: self::MUSICIAN_IBAN,
       bankAccountBIC: self::MUSICIAN_BIC,
       bankAccountBLZ: self::MUSICIAN_BLZ,
-      bankAccountOwner: self::MUSICIAN_BANK_ACCOUNT_OWNER,
+      bankAccountOwner: $formValues['bankAccountOwner'],
       // debit-mandate data
       mandateRegistration: 'on',
       mandateBinding: EnumSepaDebitMandateBinding::FOR_ALL_RECEIVABLES->value,
@@ -437,11 +469,92 @@ class SepaDebitMandatesControllerTest extends TestCase
 
     $data = $result->getData();
     $this->assertInstanceOf(DTO\SepaDebitMandate::class, $data);
+    self::$bankAccountSequence = $data->bankAccountSequence;
 
     $bankAccounts = $this->entityManager->getRepository(Entities\SepaBankAccount::class)->findAll();
     $debitMandates = $this->entityManager->getRepository(Entities\SepaDebitMandate::class)->findAll();
     $this->assertEquals($numBankAccounts + 1, count($bankAccounts));
     $this->assertEquals($numDebitMandates + 1, count($debitMandates));
+    $account = $this->entityManager->getRepository(Entities\SepaBankAccount::class)->find([
+      'musician' => self::$musicianId,
+      'sequence' => self::$bankAccountSequence,
+    ]);
+    $this->assertSame("Maex O'Neil Musterperson", $account->getBankAccountOwner());
+  }
+
+  /** @return void */
+  #[Attributes\Depends('testMandateStore')]
+  public function testMandateFormPreservesExistingOwner(): void
+  {
+    $account = $this->entityManager->getRepository(Entities\SepaBankAccount::class)->find([
+      'musician' => self::$musicianId,
+      'sequence' => self::$bankAccountSequence,
+    ]);
+    $owner = $account->getBankAccountOwner();
+    $account->setBankAccountOwner("Müller O'Neil");
+    try {
+      $form = $this->controller->mandateForm(
+        musicianId: $this->musician->getId(),
+        projectId: self::$projectId,
+        bankAccountSequence: $account->getSequence(),
+        mandateSequence: 0,
+      )->getData();
+      $formValues = $this->getFormValues($form->contents, '#sepa-debit-mandate-form');
+      $this->assertSame("Müller O'Neil", $formValues['bankAccountOwner']);
+    } finally {
+      $account->setBankAccountOwner($owner);
+    }
+  }
+
+  /** @return void */
+  public function testUnsupportedCharactersInDefaultOwnerAreRejected(): void
+  {
+    $firstName = $this->musician->getFirstName();
+    $this->musician->setFirstName('Mäx#');
+    try {
+      $form = $this->controller->mandateForm(
+        musicianId: $this->musician->getId(),
+        projectId: self::$projectId,
+        bankAccountSequence: 0,
+        mandateSequence: 0,
+      )->getData();
+    } finally {
+      $this->musician->setFirstName($firstName);
+    }
+    $formValues = $this->getFormValues($form->contents, '#sepa-debit-mandate-form');
+    $this->assertSame('Maex# Musterperson', $formValues['bankAccountOwner']);
+    $this->registerBankAccountFixture();
+
+    try {
+      $this->controller->mandateStore(
+        projectId: self::$projectId,
+        musicianId: self::$musicianId,
+        bankAccountSequence: 0,
+        mandateSequence: 0,
+        bankAccountIBAN: self::MUSICIAN_IBAN,
+        bankAccountBIC: self::MUSICIAN_BIC,
+        bankAccountBLZ: self::MUSICIAN_BLZ,
+        bankAccountOwner: $formValues['bankAccountOwner'],
+        mandateRegistration: null,
+        mandateBinding: null,
+        mandateProjectId: 0,
+        mandateNonRecurring: 0,
+        mandateDate: '',
+        mandateLastUsedDate: null,
+        writtenMandateId: 0,
+        writtenMandateFileUpload: '',
+        mandateUploadLater: null,
+        uploadPlaceholder: '',
+      );
+      $this->fail('An account owner with unsupported characters must be rejected.');
+    } catch (Exceptions\EnduserNotificationException $exception) {
+      $previous = $exception->getPrevious();
+      $this->assertInstanceOf(InvalidArgumentException::class, $previous);
+      $this->assertSame(
+        $this->mockProvider->getConfigService()->getL10n()->t('Illegal characters in bank account owner field.'),
+        $previous->getMessage(),
+      );
+    }
   }
 
   /**
@@ -465,15 +578,7 @@ class SepaDebitMandatesControllerTest extends TestCase
     ?EnumFileUploadMode $uploadMode,
     int|string $originalName = self::FILE_NAME,
   ): void {
-    MockProvider::$ibanInfo[self::MUSICIAN_IBAN] = [
-      'iban' => self::MUSICIAN_IBAN,
-      'country' => 'Deutschland (DE)',
-      'bic' => self::MUSICIAN_BIC,
-      'blz' => self::MUSICIAN_BLZ,
-      'account' => self::MUSICIAN_BANK_ACCOUNT,
-      'bank' => 'Blah Bank',
-      'city' => 'Neustadt',
-    ];
+    $this->registerBankAccountFixture();
 
     // The expected uploads file data is a JSON encoded DTO\UploadFileData instance
     $uploadFileData = new DTO\UploadFileData(
@@ -667,12 +772,14 @@ class SepaDebitMandatesControllerTest extends TestCase
    * @return void
    */
   #[Attributes\Depends('testMandateFormBlank')]
+  #[Attributes\Depends('testMandateFormPreservesExistingOwner')]
   #[Attributes\Depends('testMandateStore')]
   #[Attributes\Depends('testMandateStoreWithCloudCopyHardCopy')]
   #[Attributes\Depends('testMandateStoreWithCloudLinkHardCopy')]
   #[Attributes\Depends('testMandateStoreWithCloudMoveHardCopy')]
   #[Attributes\Depends('testMandateStoreWithUploadHardCopy')]
   #[Attributes\Depends('testRoutesAreDefined')]
+  #[Attributes\Depends('testUnsupportedCharactersInDefaultOwnerAreRejected')]
   public function testUnapplyMigrations(): void
   {
     $this->unapplyMigrations();
