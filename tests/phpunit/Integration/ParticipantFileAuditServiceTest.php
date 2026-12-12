@@ -19,6 +19,9 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Service\ParticipantFileAuditService;
 use OCA\CAFEVDB\Service\ParticipantFileRepairService;
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
+use OCA\CAFEVDB\Settings\ConfigConstants;
+use OCA\CAFEVDB\Storage\Database\Factory as StorageFactory;
+use OCA\CAFEVDB\Storage\Database\ProjectParticipantsStorage;
 use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\EntityGeneratorTrait;
 use OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations\SetupMigrationTrait;
 use OCA\CAFEVDB\Tests\Unit\Service\SetupCalendarBackendTrait;
@@ -30,6 +33,67 @@ class ParticipantFileAuditServiceTest extends TestCase
   use EntityGeneratorTrait;
   use SetupMigrationTrait;
   use SetupCalendarBackendTrait;
+
+  /** @return void */
+  public function testClubMandateLinksForNewAndExistingParticipants(): void
+  {
+    $this->generateCalendarBackend();
+    $this->applyMigrations('latest');
+    $config = $this->mockProvider->getConfigService();
+    $previousClubProject = $config->getConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, 0);
+    try {
+      $this->generateProjectParticipant(persist: true, now: new DateTimeImmutable('2099-01-01'), delete: false);
+      self::assertTrue($config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $this->project->getId()));
+
+      $oldProject = (new Entities\Project)->setId(2147483000)->setName('MandateOld2099')->setYear(2099);
+      $oldParticipant = new Entities\ProjectParticipant(musician: $this->musician, project: $oldProject);
+      $this->entityManager->beginTransaction();
+      $this->entityManager->persist($oldProject);
+      $this->entityManager->persist($oldParticipant);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+
+      $mandate = (new Entities\SepaDebitMandate)
+        ->setMusician($this->musician)
+        ->setProject($this->project)
+        ->setSepaBankAccount($this->musician->getSepaBankAccounts()->first())
+        ->setMandateReference('CLUB-RECONCILE')
+        ->setSequence(1)
+        ->setNonRecurring(false)
+        ->setMandateDate('2099-01-01');
+      $file = new EncryptedFile('mandate', 'signed mandate', 'application/octet-stream', $this->musician);
+      $this->entityManager->beginTransaction();
+      $this->entityManager->persist($file);
+      $this->entityManager->persist($mandate);
+      $storage = new ProjectParticipantsStorage(['configService' => $config, 'participant' => $this->participant]);
+      $source = $storage->addDebitMandate($mandate, $file, flush: false);
+      $mandate->setWrittenMandate($source);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+
+      $newProject = (new Entities\Project)->setId(2147483001)->setName('MandateNew2099')->setYear(2099);
+      $newParticipant = new Entities\ProjectParticipant(musician: $this->musician, project: $newProject);
+      $this->entityManager->beginTransaction();
+      $this->entityManager->persist($newProject);
+      $this->entityManager->persist($newParticipant);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+
+      $factory = new StorageFactory($config);
+      $report = $factory->reconcileClubMandates();
+      self::assertSame(['unchanged' => 2, 'planned' => 1], $report['summary']);
+      self::assertSame(['unchanged' => 2, 'applied' => 1], $factory->reconcileClubMandates(true)['summary']);
+      self::assertSame(['unchanged' => 3], $factory->reconcileClubMandates(true)['summary']);
+      self::assertSame($source->getId(), $mandate->getWrittenMandate()->getId());
+      self::assertSame(3, (int)$this->entityManager->getConnection()->fetchOne(
+        'SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE file_id = ?',
+        [$file->getId()],
+      ));
+    } finally {
+      $config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $previousClubProject);
+      $this->unapplyMigrations();
+    }
+  }
 
   /** @return void */
   public function testEncryptionDiagnosticsReadBinarySealMetadata(): void

@@ -2175,6 +2175,7 @@ Whatever.',
     $this->entityManager->beginTransaction();
     try {
 
+      ClubMemberMandateService::lockMusician($this->entityManager->getConnection(), $musician->getId());
       $bestInstrument = null;
 
       if (empty($participant)) {

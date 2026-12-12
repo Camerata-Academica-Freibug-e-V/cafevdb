@@ -43,9 +43,11 @@ use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Events;
 use OCA\CAFEVDB\Exceptions;
 use OCA\CAFEVDB\Service\AuthorizationService;
+use OCA\CAFEVDB\Service\ClubMemberMandateService;
 use OCA\CAFEVDB\Service\ContactsService;
 use OCA\CAFEVDB\Service\EncryptionService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
+use OCA\CAFEVDB\Storage\Database\Factory as StorageFactory;
 
 /**
  * Entity listener for project participation.
@@ -141,6 +143,9 @@ class ProjectParticipantEntityListener
     $field = 'deleted';
     if ($event->hasChangedField($field)) {
       $oldValue = $event->getOldValue($field);
+      if ($oldValue !== null && $event->getNewValue($field) === null) {
+        ClubMemberMandateService::lockMusician($this->entityManager->getConnection(), $entity->getMusician()->getId());
+      }
       $key = self::entityId($entity, $field);
       $this->preUpdateValues[$key] = $oldValue;
     }
@@ -166,12 +171,16 @@ class ProjectParticipantEntityListener
     $field = 'deleted';
     $key = self::entityId($entityId, $field);
     if (array_key_exists($key, $this->preUpdateValues)) {
+      if ($this->preUpdateValues[$key] !== null && !$entity->isDeleted()) {
+        $this->scheduleMandateLinks($entity);
+      }
       // This is just like persist and remove with the respective actions to perform
       if (empty($this->preUpdateValues[$key]) && !$entity->isDeleted()) {
         $this->registerPreCommitAction($entity, remove: false);
       } elseif ($entity->isDeleted() && empty($this->preUpdateValues[$key])) {
         $this->registerPreCommitAction($entity, remove: true);
       }
+      unset($this->preUpdateValues[$key]);
     }
   }
 
@@ -207,11 +216,28 @@ class ProjectParticipantEntityListener
    */
   public function postPersist(Entity $entity, ORMEvent\PostPersistEventArgs $eventArgs)
   {
+    $this->scheduleMandateLinks($entity);
     // Maybe register a pre-commit hook with undo ...
     // Move person to ldap user backend
     // Add person to orchestra user group
     // Add person to management user group
     $this->registerPreCommitAction($entity, remove: false);
+  }
+
+  /**
+   * Run after flush, inside the participant transaction, including project copies.
+   *
+   * @param Entity $entity
+   *
+   * @return void
+   */
+  private function scheduleMandateLinks(Entity $entity): void
+  {
+    $this->entityManager->registerPreCommitAction(function() use ($entity): void {
+      if (!$entity->isDeleted() && !$entity->getProject()->isDeleted() && !$entity->getMusician()->isDeleted()) {
+        $this->appContainer->get(StorageFactory::class)->reconcileClubMandates(true, $entity);
+      }
+    });
   }
 
   /**

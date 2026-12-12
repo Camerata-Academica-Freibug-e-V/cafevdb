@@ -84,8 +84,10 @@ class DatabaseStorage extends Command
       )
       ->addOption('audit-encryption', null, InputOption::VALUE_NONE, 'Read-only audit of encryption seals and user key indicators.')
       ->addOption('repair-access', null, InputOption::VALUE_NONE, 'Backfill audit-approved participant links and ownership; does not reconcile seals.')
+      ->addOption('audit-club-mandates', null, InputOption::VALUE_NONE, 'Read-only audit of expected club mandate links in participant storage.')
+      ->addOption('repair-club-mandates', null, InputOption::VALUE_NONE, 'Backfill missing club mandate links without replacing conflicts.')
       ->addOption('lost+found', null, InputOption::VALUE_NONE, 'Collect remaining orphan trees after --repair-access.')
-      ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Preview --repair-access without changing records.')
+      ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Preview --repair-access or --repair-club-mandates without changing records.')
       ->addOption('json', null, InputOption::VALUE_NONE, 'Output the audit, repair report or orphan-tree listing as JSON.')
       ->addOption(
         'include-file-names',
@@ -129,16 +131,23 @@ class DatabaseStorage extends Command
     $audit = $input->getOption('audit-access');
     $auditEncryption = $input->getOption('audit-encryption');
     $repair = $input->getOption('repair-access');
+    $clubAudit = $input->getOption('audit-club-mandates');
+    $clubRepair = $input->getOption('repair-club-mandates');
+    $clubMandates = $clubAudit || $clubRepair;
     $orphanMode = $input->getOption('find-orphan-trees');
     $orphanTrees = $orphanMode !== false;
-    if (($orphanTrees && !in_array($orphanMode, [null, 'prune-empty'], true))
+    if (($clubMandates && ($clubAudit && $clubRepair || $audit || $auditEncryption || $repair || $orphanTrees
+                          || $input->getOption('list-storages') !== false || $input->getOption('find-orphans')
+                          || $input->getOption('remove-orphans') || $input->getOption('lost+found')
+                          || $input->getOption('include-file-names') || $input->getOption('include-field-names')))
+        || ($orphanTrees && !in_array($orphanMode, [null, 'prune-empty'], true))
         || ($audit && $auditEncryption)
         || ($repair && ($audit || $auditEncryption || $orphanTrees || $input->getOption('list-storages') !== false
                      || $input->getOption('find-orphans') || $input->getOption('remove-orphans')
                      || $input->getOption('include-file-names') || $input->getOption('include-field-names')))
-        || ($input->getOption('dry-run') && !$repair)
+        || ($input->getOption('dry-run') && !$repair && !$clubRepair)
         || ($input->getOption('lost+found') && !$repair)
-        || ($input->getOption('json') && !$audit && !$auditEncryption && !$orphanTrees && !$repair)
+        || ($input->getOption('json') && !$audit && !$auditEncryption && !$orphanTrees && !$repair && !$clubMandates)
         || ($input->getOption('include-file-names') && !$audit && !$orphanTrees)
         || ($input->getOption('include-field-names') && !$audit)
         || ($orphanTrees && ($audit || $auditEncryption || $input->getOption('list-storages') !== false
@@ -146,18 +155,22 @@ class DatabaseStorage extends Command
         || (($audit || $auditEncryption) && ($input->getOption('list-storages') !== false
                       || $input->getOption('find-orphans') || $input->getOption('remove-orphans')))) {
       $output->writeln(
-        '<error>Use --audit-access, --audit-encryption, --repair-access or --find-orphan-trees[=prune-empty] alone, optionally with --json. '
+        '<error>Use --audit-access, --audit-encryption, --repair-access, --audit-club-mandates, '
+        . '--repair-club-mandates or --find-orphan-trees[=prune-empty] alone, optionally with --json. '
         . '--include-file-names requires --audit-access or --find-orphan-trees; --include-field-names requires --audit-access. '
-        . '--dry-run and --lost+found require --repair-access.</error>',
+        . '--dry-run requires a repair mode; --lost+found requires --repair-access.</error>',
       );
       return self::INVALID;
     }
-    $authenticationOutput = ($audit || $auditEncryption || $orphanTrees || $repair) && $input->getOption('json') && $output instanceof ConsoleOutputInterface
+    $authenticationOutput = ($audit || $auditEncryption || $orphanTrees || $repair || $clubMandates) && $input->getOption('json') && $output instanceof ConsoleOutputInterface
       ? $output->getErrorOutput()
       : $output;
     $result = $this->authenticate($input, $authenticationOutput);
     if ($result != 0) {
       return $result;
+    }
+    if ($clubMandates) {
+      return $this->clubMandates($input, $output);
     }
     if ($audit) {
       return $this->auditAccess($input, $output);
@@ -249,6 +262,41 @@ class DatabaseStorage extends Command
       $output->writeln('Removed ' . count($orphans) . ' orphans.');
     }
     return 0;
+  }
+
+  /**
+   * @param InputInterface $input
+   * @param OutputInterface $output
+   *
+   * @return int
+   */
+  private function clubMandates(InputInterface $input, OutputInterface $output): int
+  {
+    $config = $this->appContainer->get(ConfigService::class);
+    if ((int)$config->getConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, 0) <= 0) {
+      $message = 'The club-members project is not configured.';
+      if ($input->getOption('json')) {
+        $output->writeln(json_encode(['error' => $message], JSON_THROW_ON_ERROR), OutputInterface::OUTPUT_RAW);
+      } else {
+        $output->writeln('<error>' . $message . '</error>');
+      }
+      return self::FAILURE;
+    }
+    $repair = $input->getOption('repair-club-mandates');
+    $report = $this->appContainer->get(StorageFactory::class)->reconcileClubMandates(
+      $repair && !$input->getOption('dry-run'),
+    );
+    if ($input->getOption('json')) {
+      $output->writeln(json_encode($report, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR), OutputInterface::OUTPUT_RAW);
+    } else {
+      $output->writeln($repair && !$input->getOption('dry-run') ? 'Club mandate link repair.' : 'Club mandate links (read-only).');
+      $output->writeln(json_encode($report['summary'], JSON_THROW_ON_ERROR));
+      foreach ($report['links'] as $link) {
+        $output->writeln(OutputFormatter::escape(json_encode($link, JSON_THROW_ON_ERROR)));
+      }
+    }
+    return !empty($report['summary']['blocked']) || (!$repair && !empty($report['summary']['planned']))
+      ? self::FAILURE : self::SUCCESS;
   }
 
   /**

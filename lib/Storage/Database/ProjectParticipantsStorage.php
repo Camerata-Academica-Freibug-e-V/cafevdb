@@ -225,6 +225,32 @@ class ProjectParticipantsStorage extends Storage
   }
 
   /**
+   * Link a validated club mandate without replacing a different file.
+   *
+   * @param Entities\EncryptedFile $file
+   * @param string $name
+   * @param null|int $expectedRootId
+   *
+   * @return Entities\DatabaseStorageFile
+   */
+  public function linkClubMandate(Entities\EncryptedFile $file, string $name, ?int $expectedRootId): Entities\DatabaseStorageFile
+  {
+    if ($expectedRootId === null && $this->getRootFolder(create: false) !== null) {
+      throw new UnexpectedValueException('An unattached participant storage already exists.');
+    }
+    $root = $this->getRootFolder(create: true);
+    if ($root === null || ($expectedRootId !== null && $root->getId() !== $expectedRootId)) {
+      throw new UnexpectedValueException('The participant mandate storage root changed during reconciliation.');
+    }
+    $folder = $root->addSubFolder($this->getDebitMandatesFolderName());
+    $this->persist($folder);
+    $entry = $folder->addDocument($file, $name);
+    $this->persist($entry);
+    $this->flush();
+    return $entry;
+  }
+
+  /**
    * Add an directory entry for the given debit-mandate and file.
    *
    * @param Entities\SepaDebitMandate $debitMandate

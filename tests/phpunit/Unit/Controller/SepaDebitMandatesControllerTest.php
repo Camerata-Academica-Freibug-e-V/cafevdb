@@ -27,6 +27,7 @@ namespace OCA\CAFEVDB\Tests\Unit\Controller;
 use DateTimeImmutable;
 use DOMDocument;
 use InvalidArgumentException;
+use ReflectionMethod;
 use Throwable;
 
 use PHPUnit\Framework\Attributes;
@@ -54,6 +55,7 @@ use OCA\CAFEVDB\Service\Finance\FinanceService;
 use OCA\CAFEVDB\Service\Finance\SepaTransliterator;
 use OCA\CAFEVDB\Service\FuzzyInputService;
 use OCA\CAFEVDB\Service\ProjectService;
+use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\AppStorage;
 use OCA\CAFEVDB\Storage\Database as DatabaseStorage;
 use OCA\CAFEVDB\Storage\Database\Factory as StorageFactory;
@@ -149,6 +151,7 @@ use OCA\CAFEVDB\Tests\Unit\Storage\RootFolderStubTrait;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\MusicianEmailAddressEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\MusicianEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\ProjectEntityListener::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\ClubMemberMandateService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\ProjectParticipantEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version19700101000001::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version19700101000002::class)]
@@ -766,6 +769,113 @@ class SepaDebitMandatesControllerTest extends TestCase
   }
 
   /**
+   * @return void
+   */
+  #[Attributes\Depends('testMandateStoreWithCloudLinkHardCopy')]
+  public function testReplaceHardcopyWithSoftDeletedCanonicalParticipant(): void
+  {
+    $config = $this->mockProvider->getConfigService();
+    $previousClubProject = $config->getConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, 0);
+    $connection = $this->entityManager->getConnection();
+    $file = new Entities\EncryptedFile('replacement.pdf', 'replacement mandate', 'text/plain', $this->musician);
+    $this->entityManager->persist($file);
+    $this->entityManager->flush();
+    $replacementId = $file->getId();
+    try {
+      self::assertTrue($config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, self::$projectId));
+      $connection->executeStatement(
+        'UPDATE ProjectParticipants SET deleted = ? WHERE project_id = ? AND musician_id = ?',
+        ['2000-01-01 00:00:00', self::$projectId, self::$musicianId],
+      );
+      $this->entityManager->clear();
+      $mandates = $this->entityManager->getRepository(Entities\SepaDebitMandate::class)->findAll();
+      $mandate = array_pop($mandates);
+      $method = new ReflectionMethod(SepaDebitMandatesController::class, 'storeMandateHardCopy');
+      $result = $method->invoke($this->controller, [[
+        'name' => self::FILE_NAME,
+        'error' => UPLOAD_ERR_OK,
+        'tmp_name' => null,
+        'type' => 'text/plain',
+        'size' => strlen('replacement mandate'),
+        'original_name' => (string)$replacementId,
+        'upload_max_file_size' => 1 << 16,
+        'max_human_file_size' => '64 kiB',
+        'origin' => EnumFileUploadOrigin::CLOUD->value,
+        'upload_mode' => EnumFileUploadMode::LINK->value,
+      ]], $mandate);
+      self::assertInstanceOf(Http\DataResponse::class, $result);
+      $writtenMandate = $mandate->getWrittenMandate();
+      self::assertNotNull($writtenMandate);
+      self::assertSame('replacement mandate', $writtenMandate->getData());
+      self::assertSame($replacementId, $writtenMandate->getFile()->getId());
+      self::assertSame($writtenMandate->getId(), (int)$connection->fetchOne(
+        'SELECT written_mandate_id FROM SepaDebitMandates WHERE musician_id = ? AND sequence = ?',
+        [self::$musicianId, $mandate->getSequence()],
+      ));
+    } finally {
+      $connection->executeStatement(
+        'UPDATE ProjectParticipants SET deleted = NULL WHERE project_id = ? AND musician_id = ?',
+        [self::$projectId, self::$musicianId],
+      );
+      $config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $previousClubProject);
+      $this->entityManager->clear();
+    }
+  }
+
+  /** @return void */
+  #[Attributes\Depends('testReplaceHardcopyWithSoftDeletedCanonicalParticipant')]
+  public function testMissingCanonicalParticipantDoesNotReplaceHardcopy(): void
+  {
+    $connection = $this->entityManager->getConnection();
+    $config = $this->mockProvider->getConfigService();
+    $previousClubProject = $config->getConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, 0);
+    $mandates = $this->entityManager->getRepository(Entities\SepaDebitMandate::class)->findAll();
+    $mandate = array_pop($mandates);
+    $sequence = $mandate->getSequence();
+    $writtenId = $mandate->getWrittenMandate()->getId();
+    $fileId = $mandate->getWrittenMandate()->getFile()->getId();
+    $project = (new Entities\Project)->setId(2147483002)->setName('MissingMandateParticipant2099')->setYear(2099);
+    $this->entityManager->beginTransaction();
+    $this->entityManager->persist($project);
+    $this->entityManager->flush();
+    $this->entityManager->commit();
+    try {
+      self::assertTrue($config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $project->getId()));
+      $connection->executeStatement(
+        'UPDATE SepaDebitMandates SET project_id = ? WHERE musician_id = ? AND sequence = ?',
+        [$project->getId(), self::$musicianId, $sequence],
+      );
+      $method = new ReflectionMethod(SepaDebitMandatesController::class, 'storeMandateHardCopy');
+      try {
+        $method->invoke($this->controller, [[
+          'name' => self::FILE_NAME,
+          'error' => UPLOAD_ERR_OK,
+          'original_name' => self::FILE_NAME,
+          'upload_mode' => EnumFileUploadMode::COPY->value,
+        ]], $mandate);
+        self::fail('Replacement must fail when the canonical participant is missing.');
+      } catch (Exceptions\EnduserNotificationException $exception) {
+        self::assertStringContainsString('canonical mandate participant is missing', $exception->getPrevious()->getMessage());
+      }
+      self::assertSame($writtenId, (int)$connection->fetchOne(
+        'SELECT written_mandate_id FROM SepaDebitMandates WHERE musician_id = ? AND sequence = ?',
+        [self::$musicianId, $sequence],
+      ));
+      self::assertSame($fileId, (int)$connection->fetchOne(
+        'SELECT file_id FROM DatabaseStorageDirEntries WHERE id = ?',
+        [$writtenId],
+      ));
+    } finally {
+      $connection->executeStatement(
+        'UPDATE SepaDebitMandates SET project_id = ? WHERE musician_id = ? AND sequence = ?',
+        [self::$projectId, self::$musicianId, $sequence],
+      );
+      $config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $previousClubProject);
+      $this->entityManager->clear();
+    }
+  }
+
+  /**
    * This is quas a tearDownAfterClass() but we need some mocked / stubbed
    * classes for the entity-manager.
    *
@@ -778,6 +888,8 @@ class SepaDebitMandatesControllerTest extends TestCase
   #[Attributes\Depends('testMandateStoreWithCloudLinkHardCopy')]
   #[Attributes\Depends('testMandateStoreWithCloudMoveHardCopy')]
   #[Attributes\Depends('testMandateStoreWithUploadHardCopy')]
+  #[Attributes\Depends('testReplaceHardcopyWithSoftDeletedCanonicalParticipant')]
+  #[Attributes\Depends('testMissingCanonicalParticipantDoesNotReplaceHardcopy')]
   #[Attributes\Depends('testRoutesAreDefined')]
   #[Attributes\Depends('testUnsupportedCharactersInDefaultOwnerAreRejected')]
   public function testUnapplyMigrations(): void
