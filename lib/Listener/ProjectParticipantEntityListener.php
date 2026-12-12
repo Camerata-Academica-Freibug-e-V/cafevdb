@@ -43,6 +43,7 @@ use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Events;
 use OCA\CAFEVDB\Exceptions;
 use OCA\CAFEVDB\Service\AuthorizationService;
+use OCA\CAFEVDB\Service\ClubMemberMandateService;
 use OCA\CAFEVDB\Service\ContactsService;
 use OCA\CAFEVDB\Service\EncryptionService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
@@ -142,6 +143,9 @@ class ProjectParticipantEntityListener
     $field = 'deleted';
     if ($event->hasChangedField($field)) {
       $oldValue = $event->getOldValue($field);
+      if ($oldValue !== null && $event->getNewValue($field) === null) {
+        ClubMemberMandateService::lockMusician($this->entityManager->getConnection(), $entity->getMusician()->getId());
+      }
       $key = self::entityId($entity, $field);
       $this->preUpdateValues[$key] = $oldValue;
     }

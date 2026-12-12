@@ -52,6 +52,7 @@ class DatabaseStorageTest extends TestCase
   private bool $privateKeyPresent = true;
   private array $mandateReport = ['summary' => [], 'links' => []];
   private ?bool $mandateRepair = null;
+  private int $clubProjectId = 20;
 
   /** {@inheritdoc} */
   protected function setUp(): void
@@ -73,10 +74,10 @@ class DatabaseStorageTest extends TestCase
       fn(string $uid, string $app, string $key) => $key === 'privateEncryptionKey' && !$this->privateKeyPresent ? '' : 'key',
     );
     $config->method('getCloudUserConfig')->willReturn($userConfig);
-    $config->method('getConfigValue')->willReturnCallback(static function(string $key, mixed $default = null): mixed {
+    $config->method('getConfigValue')->willReturnCallback(function(string $key, mixed $default = null): mixed {
       self::assertSame($key === ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY ? 0 : null, $default);
       return match ($key) {
-        ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY => 20,
+        ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY => $this->clubProjectId,
         ConfigConstants::SHARED_FOLDER => 'ORCHESTRA',
         ConfigConstants::PROJECTS_FOLDER => 'projects',
         ConfigConstants::PROJECT_PARTICIPANTS_FOLDER => 'participants',
@@ -193,6 +194,32 @@ class DatabaseStorageTest extends TestCase
     self::assertSame($exitCode, $this->tester->execute($options, ['capture_stderr_separately' => true]));
     self::assertSame($repair, $this->mandateRepair);
     self::assertSame($this->mandateReport, json_decode($this->tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR));
+  }
+
+  /** @return iterable */
+  public static function unconfiguredMandateModes(): iterable
+  {
+    yield 'audit' => [['--audit-club-mandates' => true]];
+    yield 'repair' => [['--repair-club-mandates' => true]];
+    yield 'preview' => [['--repair-club-mandates' => true, '--dry-run' => true]];
+  }
+
+  /**
+   * @param array $options
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('unconfiguredMandateModes')]
+  public function testUnconfiguredClubProjectReportsJsonError(array $options): void
+  {
+    $this->clubProjectId = 0;
+    $options['--json'] = true;
+    self::assertSame(DatabaseStorage::FAILURE, $this->tester->execute($options, ['capture_stderr_separately' => true]));
+    self::assertSame(
+      ['error' => 'The club-members project is not configured.'],
+      json_decode($this->tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR),
+    );
+    self::assertNull($this->mandateRepair);
   }
 
   /** @return void */

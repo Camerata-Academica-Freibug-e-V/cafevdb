@@ -274,7 +274,12 @@ class DatabaseStorage extends Command
   {
     $config = $this->appContainer->get(ConfigService::class);
     if ((int)$config->getConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, 0) <= 0) {
-      $output->writeln('<error>The club-members project is not configured.</error>');
+      $message = 'The club-members project is not configured.';
+      if ($input->getOption('json')) {
+        $output->writeln(json_encode(['error' => $message], JSON_THROW_ON_ERROR), OutputInterface::OUTPUT_RAW);
+      } else {
+        $output->writeln('<error>' . $message . '</error>');
+      }
       return self::FAILURE;
     }
     $repair = $input->getOption('repair-club-mandates');

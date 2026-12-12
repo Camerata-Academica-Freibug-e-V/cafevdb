@@ -1495,6 +1495,7 @@ Therefore you have to enable the validation checkbox again before you are allowe
           $writtenMandateFileName = $writtenMandate->getName();
         }
       }
+      $writtenMandate = $debitMandate->getWrittenMandate();
 
       $this->flush();
 
@@ -1502,7 +1503,7 @@ Therefore you have to enable the validation checkbox again before you are allowe
     } catch (Throwable $t) {
       $this->logException($t);
       $this->entityManager->rollback();
-      if ($t instanceof Execptions\EnduserNotificationException) {
+      if ($t instanceof Exceptions\EnduserNotificationException) {
         throw $t;
       } else {
         throw new Exceptions\EnduserNotificationException(
@@ -1593,21 +1594,30 @@ Therefore you have to enable the validation checkbox again before you are allowe
     if ($document !== null) {
       $this->entityManager->refresh($document, LockMode::PESSIMISTIC_WRITE);
     }
-    if ($mandate->getProject()->getId() !== $this->getClubMembersProjectId()) {
-      return [$mandate->getMusician()->getProjectParticipantOf($mandate->getProject())];
-    }
+    $projectId = $mandate->getProject()->getId();
+    $isClubMandate = $projectId === $this->getClubMembersProjectId();
     $locking = $connection->getDatabasePlatform() instanceof SQLitePlatform ? '' : ' FOR UPDATE';
     $projectIds = $connection->fetchFirstColumn(
-      'SELECT project_id FROM ProjectParticipants WHERE musician_id = ? AND deleted IS NULL ORDER BY project_id' . $locking,
-      [$musicianId],
+      'SELECT project_id FROM ProjectParticipants WHERE musician_id = ? AND '
+      . ($isClubMandate ? '(deleted IS NULL OR project_id = ?)' : 'project_id = ?')
+      . ' ORDER BY project_id' . $locking,
+      [$musicianId, $projectId],
     );
-    return array_map(
-      fn($projectId) => $this->entityManager->find(Entities\ProjectParticipant::class, [
-        'musician' => $musicianId,
-        'project' => (int)$projectId,
-      ]) ?? throw new RuntimeException('A project participant disappeared during mandate synchronization.'),
-      $projectIds,
-    );
+    if (!in_array($projectId, array_map('intval', $projectIds), true)) {
+      throw new RuntimeException('The canonical mandate participant is missing.');
+    }
+    $filterState = $this->disableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
+    try {
+      return array_map(
+        fn($id) => $this->entityManager->find(Entities\ProjectParticipant::class, [
+          'musician' => $musicianId,
+          'project' => (int)$id,
+        ]) ?? throw new RuntimeException('A project participant disappeared during mandate synchronization.'),
+        $projectIds,
+      );
+    } finally {
+      $this->enableFilter(EntityManager::SOFT_DELETEABLE_FILTER, $filterState);
+    }
   }
 
   /**
