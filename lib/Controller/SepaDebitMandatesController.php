@@ -348,7 +348,7 @@ class SepaDebitMandatesController extends Controller
         case ConfigConstants::BANK_ACCOUNT_OWNER:
           $this->logInfo('OWNER ' . $value . ' ' . $this->sepaTransliterator->translit($value));
           $value = $this->sepaTransliterator->translit($value);
-          if (!$this->financeService->validateSepaString($value)) {
+          if (!$this->sepaTransliterator->validate($value)) {
             throw new Exceptions\EnduserNotificationException(
               $this->l->t('Account owner contains invalid characters: "%s"', $value),
             );
