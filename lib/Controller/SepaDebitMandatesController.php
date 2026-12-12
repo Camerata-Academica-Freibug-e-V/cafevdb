@@ -28,6 +28,7 @@ use OCA\RotDrop\DevScripts\PhpToTypeScript;
 
 use DateTimeImmutable;
 use InvalidArgumentException;
+use RuntimeException;
 use PHP_IBAN\IBAN;
 use Throwable;
 use ValueError;
@@ -50,6 +51,7 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Exceptions;
 use OCA\CAFEVDB\Service\ConfigService;
+use OCA\CAFEVDB\Service\ClubMemberMandateService;
 use OCA\CAFEVDB\Service\Finance\FinanceService;
 use OCA\CAFEVDB\Service\Finance\SepaTransliterator;
 use OCA\CAFEVDB\Service\FuzzyInputService;
@@ -58,6 +60,8 @@ use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\Database\Factory as StorageFactory;
 use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Exception\UniqueConstraintViolationException;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\LockMode;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Platforms\SQLitePlatform;
 
 /**
  * AJAX endpoints for debit mandates.
@@ -1341,16 +1345,9 @@ Therefore you have to enable the validation checkbox again before you are allowe
         }
 
         // ok, delete it
-        $musician = $debitMandate->getMusician();
-        $project = $debitMandate->getProject();
-        if ($project->getId() == $this->getClubMembersProjectId()) {
-          $participants = $musician->getProjectParticipation();
-        } else {
-          $participants = [ $musician->getProjectParticipantOf($project) ];
-        }
-
         $this->entityManager->beginTransaction();
         try {
+          $participants = $this->lockMandateParticipants($debitMandate);
           foreach ($participants as $participant) {
             $storage = $this->storageFactory->getProjectParticipantsStorage($participant);
             $storage->removeDebitMandate($debitMandate, flush: false);
@@ -1434,19 +1431,13 @@ Therefore you have to enable the validation checkbox again before you are allowe
 
     $originalFileName = $originalFilePath ? basename($originalFilePath) : null;
 
-    /** @var Entities\DatabaseStorageFile $writtenMandate */
-    $writtenMandate = $debitMandate->getWrittenMandate();
-    $writtenMandateFile = $writtenMandate ? $writtenMandate->getFile() : null;
-
     $conflict = null;
     $this->entityManager->beginTransaction();
     try {
 
-      if ($project->getId() == $this->getClubMembersProjectId()) {
-        $participants = $musician->getProjectParticipation();
-      } else {
-        $participants = [ $musician->getProjectParticipantOf($project) ];
-      }
+      $participants = $this->lockMandateParticipants($debitMandate);
+      $writtenMandate = $debitMandate->getWrittenMandate();
+      $writtenMandateFile = $writtenMandate ? $writtenMandate->getFile() : null;
 
       switch ($uploadMode) {
         case EnumFileUploadMode::MOVE:
@@ -1484,6 +1475,7 @@ Therefore you have to enable the validation checkbox again before you are allowe
           $fileContent = null;
           /** @var Entities\EncryptedFile $originalFile */
           if (!empty($writtenMandateFile) && $writtenMandateFile->getId() == $originalFileId) {
+            $this->entityManager->rollback();
             return self::grumble($this->l->t('Link operation requested, but the existing original file is the same as the target destination (%s@%s)', [
               $originalFile->getFileName(), $originalFileId
             ]));
@@ -1582,6 +1574,40 @@ Therefore you have to enable the validation checkbox again before you are allowe
     ];
 
     return new Http\DataResponse([ DTO\UploadFileData::fromArray($file) ]);
+  }
+
+  /**
+   * Read current participants after taking the reconciliation lock.
+   *
+   * @param Entities\SepaDebitMandate $mandate
+   *
+   * @return array<Entities\ProjectParticipant>
+   */
+  private function lockMandateParticipants(Entities\SepaDebitMandate $mandate): array
+  {
+    $connection = $this->entityManager->getConnection();
+    $musicianId = $mandate->getMusician()->getId();
+    ClubMemberMandateService::lockMusician($connection, $musicianId);
+    $this->entityManager->refresh($mandate, LockMode::PESSIMISTIC_WRITE);
+    $document = $mandate->getWrittenMandate();
+    if ($document !== null) {
+      $this->entityManager->refresh($document, LockMode::PESSIMISTIC_WRITE);
+    }
+    if ($mandate->getProject()->getId() !== $this->getClubMembersProjectId()) {
+      return [$mandate->getMusician()->getProjectParticipantOf($mandate->getProject())];
+    }
+    $locking = $connection->getDatabasePlatform() instanceof SQLitePlatform ? '' : ' FOR UPDATE';
+    $projectIds = $connection->fetchFirstColumn(
+      'SELECT project_id FROM ProjectParticipants WHERE musician_id = ? AND deleted IS NULL ORDER BY project_id' . $locking,
+      [$musicianId],
+    );
+    return array_map(
+      fn($projectId) => $this->entityManager->find(Entities\ProjectParticipant::class, [
+        'musician' => $musicianId,
+        'project' => (int)$projectId,
+      ]) ?? throw new RuntimeException('A project participant disappeared during mandate synchronization.'),
+      $projectIds,
+    );
   }
 
   /**

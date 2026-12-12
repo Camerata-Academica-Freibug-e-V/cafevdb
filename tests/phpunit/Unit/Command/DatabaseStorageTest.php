@@ -17,6 +17,7 @@ use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Service\OrphanTreeService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
+use OCA\CAFEVDB\Storage\Database\Factory as StorageFactory;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\DriverManager;
 use OCP\IL10N;
@@ -49,6 +50,8 @@ class DatabaseStorageTest extends TestCase
   private bool $loginSuccessful = true;
   private int $lastLogin = 123;
   private bool $privateKeyPresent = true;
+  private array $mandateReport = ['summary' => [], 'links' => []];
+  private ?bool $mandateRepair = null;
 
   /** {@inheritdoc} */
   protected function setUp(): void
@@ -81,10 +84,16 @@ class DatabaseStorageTest extends TestCase
     });
     $projectService = $this->createStub(ProjectService::class);
     $projectService->method('getProjectPathPrefix')->willReturn('2026/Project');
+    $storageFactory = $this->createStub(StorageFactory::class);
+    $storageFactory->method('reconcileClubMandates')->willReturnCallback(function(bool $repair): array {
+      $this->mandateRepair = $repair;
+      return $this->mandateReport;
+    });
     $container->method('get')->willReturnMap([
       [EntityManager::class, $this->entityManager],
       [ConfigService::class, $config],
       [ProjectService::class, $projectService],
+      [StorageFactory::class, $storageFactory],
     ]);
     $users = $this->createStub(IUserManager::class);
     $user = $this->createStub(IUser::class);
@@ -116,6 +125,11 @@ class DatabaseStorageTest extends TestCase
     yield 'repair with audit' => [['--repair-access' => true, '--audit-access' => true]];
     yield 'repair with encryption audit' => [['--repair-access' => true, '--audit-encryption' => true]];
     yield 'both audits' => [['--audit-access' => true, '--audit-encryption' => true]];
+    yield 'both mandate modes' => [['--audit-club-mandates' => true, '--repair-club-mandates' => true]];
+    yield 'mandate audit with access audit' => [['--audit-club-mandates' => true, '--audit-access' => true]];
+    yield 'mandate repair with access repair' => [['--repair-club-mandates' => true, '--repair-access' => true]];
+    yield 'mandate audit with dry run' => [['--audit-club-mandates' => true, '--dry-run' => true]];
+    yield 'mandate repair with orphan collection' => [['--repair-club-mandates' => true, '--lost+found' => true]];
     yield 'encryption audit with file names' => [['--audit-encryption' => true, '--include-file-names' => true]];
     yield 'encryption audit with field names' => [['--audit-encryption' => true, '--include-field-names' => true]];
     yield 'encryption audit with orphan trees' => [['--audit-encryption' => true, '--find-orphan-trees' => null]];
@@ -152,6 +166,33 @@ class DatabaseStorageTest extends TestCase
   {
     $this->connection->expects(self::never())->method('fetchAllAssociative');
     self::assertSame(DatabaseStorage::INVALID, $this->tester->execute($options));
+  }
+
+  /** @return iterable */
+  public static function mandateModes(): iterable
+  {
+    yield 'audit detects missing link' => [['--audit-club-mandates' => true], ['planned' => 1], false, DatabaseStorage::FAILURE];
+    yield 'dry run never writes' => [['--repair-club-mandates' => true, '--dry-run' => true], ['planned' => 1], false, DatabaseStorage::SUCCESS];
+    yield 'repair applies links' => [['--repair-club-mandates' => true], ['applied' => 1], true, DatabaseStorage::SUCCESS];
+    yield 'repair reports blocked' => [['--repair-club-mandates' => true], ['blocked' => 1], true, DatabaseStorage::FAILURE];
+  }
+
+  /**
+   * @param array $options
+   * @param array $summary
+   * @param bool $repair
+   * @param int $exitCode
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('mandateModes')]
+  public function testMandateModesReportStatusAndHonorDryRun(array $options, array $summary, bool $repair, int $exitCode): void
+  {
+    $this->mandateReport = ['summary' => $summary, 'links' => []];
+    $options['--json'] = true;
+    self::assertSame($exitCode, $this->tester->execute($options, ['capture_stderr_separately' => true]));
+    self::assertSame($repair, $this->mandateRepair);
+    self::assertSame($this->mandateReport, json_decode($this->tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR));
   }
 
   /** @return void */

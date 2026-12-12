@@ -70,6 +70,18 @@ exit status is 0 for no access findings, 1 for inconsistencies, and 2 for
 invalid option combinations.
 Database/query failures are errors, never a clean audit.
 
+Club-member mandate hardcopies are linked into each current project
+participant's database storage, including when a participant is added,
+reactivated or copied to another project. Revoked mandates with retained
+hardcopies are included. To inspect missing links for existing participants,
+run `occ cafevdb:storage:database --audit-club-mandates`. Preview the backfill
+with `--repair-club-mandates --dry-run`, then omit `--dry-run` to apply it.
+Each mode supports `--json`. Reports contain IDs and statuses, not filenames
+or file contents. Broken sources, missing ownership and conflicting destination
+names are reported as blocked and are not overwritten. The repair preserves the
+original mandate reference and file; it does not repair ownership or encryption
+seals. Resolve blocked findings and rerun the command as needed.
+
 Run `occ cafevdb:storage:database --audit-encryption` separately to inspect
 encryption access. Its text output lists issues only; `--json` includes a
 summary and `encryption_diagnostics` for each encrypted-file owner and each
