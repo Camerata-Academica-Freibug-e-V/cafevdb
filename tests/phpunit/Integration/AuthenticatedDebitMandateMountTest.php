@@ -12,10 +12,16 @@ namespace OCA\CAFEVDB\Tests\Integration;
 use DateTimeImmutable;
 use OCA\CAFEVDB\AppInfo\Application;
 use OCA\CAFEVDB\Common\Transliterator;
+use OCA\CAFEVDB\Common\UndoableBusinessContactMigration;
+use OCA\CAFEVDB\Common\UndoableRunQueue;
+use OCA\CAFEVDB\Command\ParticipantFieldContextAudit;
 use OCA\CAFEVDB\Crypto\AsymmetricKeyService;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationStatus;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldMultiplicity;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
+use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Listener\ContactsCardEventListener;
 use OCA\CAFEVDB\Listener\GroupListener;
 use OCA\CAFEVDB\Listener\GroupMembershipListener;
@@ -32,6 +38,7 @@ use OCA\CAFEVDB\Storage\Database\Factory;
 use OCA\CAFEVDB\Storage\Database\MountProvider;
 use OCA\CAFEVDB\Storage\Database\ProjectParticipantsStorage;
 use OCA\CAFEVDB\Storage\UserStorage;
+use OCA\CAFEVDB\Exceptions\UndoableRunQueueException;
 use OCA\CAFEVDB\Tests\MockProvider;
 use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\GroupFoldersService;
 use OCA\GroupFolders\Folder\FolderManager;
@@ -57,6 +64,8 @@ use OCP\IRequest;
 use OCP\IUser;
 use OCP\IUserManager;
 use OCP\IUserSession;
+use OCP\Console\IInput;
+use OCP\Console\IOutput;
 use OCP\L10N\IFactory as IL10NFactory;
 use OCP\Server;
 use PHPUnit\Framework\Attributes\CoversNothing;
@@ -66,6 +75,10 @@ use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use ReflectionProperty;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface as SymfonyEventDispatcher;
+use Symfony\Component\Console\Application as ConsoleApplication;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Tester\CommandTester;
 
 /** @SuppressWarnings(PHPMD.CouplingBetweenObjects) */
 #[CoversNothing]
@@ -310,6 +323,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       }
       self::assertGreaterThan(0, $ids[0]);
       self::assertSame($ids[0], $ids[1]);
+      $this->assertBusinessContactMigrationMoves($user, $participantPaths, $documents, $documentFolder, $documentName, $ids[0]);
 
       $entityManager->beginTransaction();
       $entry = $entityManager->find(Entities\DatabaseStorageFile::class, $linkId);
@@ -380,6 +394,230 @@ class AuthenticatedDebitMandateMountTest extends TestCase
         }
       }
     }
+  }
+
+  /**
+   * @param IUser $user
+   * @param array $paths
+   * @param string $documents
+   * @param string $documentFolder
+   * @param string $documentName
+   * @param int $documentId
+   *
+   * @return void
+   */
+  private function assertBusinessContactMigrationMoves(
+    IUser $user,
+    array $paths,
+    string $documents,
+    string $documentFolder,
+    string $documentName,
+    int $documentId,
+  ): void {
+    [$source, $destination] = $paths;
+    $appContainer = $this->mockProvider->getAppContainer();
+    $root = Server::get(IRootFolder::class)->getUserFolder($user->getUID());
+    $mounts = Server::get(IMountManager::class);
+    [$fieldId, $fieldName] = $this->createLegacyCloudFolderField();
+    $root->get($source . '/' . $fieldName)->newFile('field-data.txt', 'field data');
+    $command = new class(
+      Application::getAppName(),
+      $this->mockProvider->getConfigService()->getAppL10n(),
+      Server::get(IUserManager::class),
+      Server::get(IUserSession::class),
+      $appContainer,
+    ) extends ParticipantFieldContextAudit {
+      /** {@inheritdoc} */
+      protected function authenticate(InputInterface|IInput $input, OutputInterface|IOutput $output): int
+      {
+        $this->entityManager = $this->appContainer->get(EntityManager::class);
+        return 0;
+      }
+    };
+    (new ConsoleApplication)->add($command);
+    $tester = new CommandTester($command);
+    self::assertSame(1, $tester->execute(['--migrate' => true]));
+    self::assertStringContainsString('destination_folder_already_exists', $tester->getDisplay());
+    self::assertSame($documentId, $root->get($source . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
+    self::assertSame($documentId, $root->get($destination . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
+
+    $destinationMountPath = $root->getPath() . '/' . $destination . '/' . $documents . '/';
+    $destinationMount = $mounts->find($destinationMountPath);
+    self::assertSame($destinationMountPath, $destinationMount->getMountPoint());
+    $mounts->removeMount($destinationMountPath);
+    $root->get($destination)->delete();
+    $mounts->addMount($destinationMount);
+
+    $sourceFolder = $root->get($source);
+    self::assertInstanceOf(Folder::class, $sourceFolder);
+    $sourceFolder->newFile('legacy.pdf', 'legacy file');
+    $sourceFolder->newFolder('legacy-cloud')->newFile('note.txt', 'legacy folder');
+    $sourceFolder->newFile('business.txt', 'business data');
+    $sourceFolder->newFile('occupied-parent', 'keep this file');
+    $conflictingMove = new UndoableBusinessContactMigration($source . '/business.txt', $source . '/occupied-parent/target');
+    $conflictingMove->initialize($appContainer);
+    try {
+      $conflictingMove->do();
+      self::fail('A file must not be replaced by a migration directory.');
+    } catch (\RuntimeException $exception) {
+      self::assertStringContainsString('parent is not a folder', $exception->getMessage());
+    }
+    self::assertSame('keep this file', $root->get($source . '/occupied-parent')->getContent());
+    self::assertSame('business data', $root->get($source . '/business.txt')->getContent());
+    $root->get($source . '/occupied-parent')->delete();
+
+    $queue = clone $appContainer->get(UndoableRunQueue::class);
+    $queue->register(new UndoableBusinessContactMigration($source, $destination, true));
+    $queue->register(new UndoableBusinessContactMigration(null, $source));
+    $queue->register(new UndoableBusinessContactMigration($destination . '/legacy.pdf', $source . '/legacy.pdf'));
+    $queue->register(new UndoableBusinessContactMigration($destination . '/legacy-cloud', $source . '/legacy-cloud'));
+    $queue->executeActions();
+    self::assertSame('business data', $root->get($destination . '/business.txt')->getContent());
+    self::assertSame('legacy file', $root->get($source . '/legacy.pdf')->getContent());
+    self::assertSame('legacy folder', $root->get($source . '/legacy-cloud/note.txt')->getContent());
+    foreach ($paths as $path) {
+      self::assertSame($documentId, $root->get($path . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
+    }
+
+    $queue->executeUndo();
+    self::assertSame([], $queue->getUndoExceptions());
+    self::assertSame('business data', $root->get($source . '/business.txt')->getContent());
+    self::assertSame('legacy file', $root->get($source . '/legacy.pdf')->getContent());
+    self::assertSame('legacy folder', $root->get($source . '/legacy-cloud/note.txt')->getContent());
+    self::assertFalse($root->nodeExists($destination . '/business.txt'));
+
+    $queue = clone $appContainer->get(UndoableRunQueue::class);
+    $queue->register(new UndoableBusinessContactMigration($source, $destination, true));
+    $queue->register(static function(): void {
+      throw new \RuntimeException('Injected migration failure');
+    });
+    try {
+      $queue->executeActions();
+      self::fail('A failed migration action must not succeed.');
+    } catch (UndoableRunQueueException $exception) {
+      self::assertStringContainsString('Injected migration failure', $exception->getMessage());
+    }
+    $queue->executeUndo();
+    self::assertSame([], $queue->getUndoExceptions());
+    self::assertSame('business data', $root->get($source . '/business.txt')->getContent());
+    self::assertSame('legacy file', $root->get($source . '/legacy.pdf')->getContent());
+    self::assertSame('legacy folder', $root->get($source . '/legacy-cloud/note.txt')->getContent());
+    self::assertSame('field data', $root->get($source . '/' . $fieldName . '/field-data.txt')->getContent());
+    self::assertFalse($root->nodeExists($destination . '/business.txt'));
+    self::assertSame($documentId, $root->get($source . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
+    self::assertSame($destinationMountPath, $mounts->find($destinationMountPath)->getMountPoint());
+
+    $this->assertMigrationCommandRollback($tester, $source, $destination);
+    self::assertSame(
+      EnumParticipationContext::UNRESTRICTED,
+      $this->entityManager->find(Entities\ProjectParticipantField::class, $fieldId)->getParticipationContext(),
+    );
+    self::assertSame('business data', $root->get($source . '/business.txt')->getContent());
+    self::assertSame('legacy file', $root->get($source . '/legacy.pdf')->getContent());
+    self::assertSame('legacy folder', $root->get($source . '/legacy-cloud/note.txt')->getContent());
+    self::assertFalse($root->nodeExists($destination . '/business.txt'));
+    self::assertSame($documentId, $root->get($source . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
+
+    self::assertSame(0, $tester->execute(['--migrate' => true]), $tester->getDisplay());
+    self::assertSame('business data', $root->get($destination . '/business.txt')->getContent());
+    self::assertSame('field data', $root->get($source . '/' . $fieldName . '/field-data.txt')->getContent());
+    self::assertSame(
+      EnumParticipationContext::PARTICIPANTS,
+      $this->entityManager->find(Entities\ProjectParticipantField::class, $fieldId)->getParticipationContext(),
+    );
+    foreach ($paths as $path) {
+      self::assertSame($documentId, $root->get($path . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
+    }
+    $sourceMountPath = $root->getPath() . '/' . $source . '/' . $documents . '/';
+    $sourceMount = $mounts->find($sourceMountPath);
+    $root->get($source . '/' . $fieldName)->move($root->getPath() . '/' . $destination . '/' . $fieldName);
+    $mounts->removeMount($sourceMountPath);
+    $root->get($source)->delete();
+    $mounts->addMount($sourceMount);
+    $restore = new UndoableBusinessContactMigration($destination, $source, true);
+    $restore->initialize($appContainer);
+    $restore->do();
+
+    $root->get($source . '/legacy.pdf')->delete();
+    $root->get($source . '/legacy-cloud')->delete();
+    $root->get($source . '/business.txt')->delete();
+    $root->newFolder($destination);
+    self::assertSame($documentId, $root->get($destination . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
+  }
+
+  /** @return array{int, string} */
+  private function createLegacyCloudFolderField(): array
+  {
+    $project = $this->entityManager->find(Entities\Project::class, $this->project->getId());
+    $field = (new Entities\ProjectParticipantField())
+      ->setProject($project)
+      ->setName('Legacy migration documents')
+      ->setTooltip('Legacy documents')
+      ->setDataType(EnumParticipantFieldDataType::CLOUD_FOLDER)
+      ->setMultiplicity(EnumParticipantFieldMultiplicity::SIMPLE)
+      ->setParticipationContext(EnumParticipationContext::PARTICIPANTS);
+    $this->entityManager->beginTransaction();
+    $this->entityManager->persist($field);
+    $this->entityManager->flush();
+    $this->entityManager->commit();
+    $fieldId = $field->getId();
+    $fieldName = $this->mockProvider->getAppContainer()->get(ProjectParticipantFieldsService::class)->getFileSystemFieldName($field);
+    $metadata = $this->entityManager->getClassMetadata(Entities\ProjectParticipantField::class);
+    $this->entityManager->getConnection()->executeStatement(
+      'UPDATE ' . $metadata->getTableName() . ' SET ' . $metadata->getColumnName('participationContext')
+      . ' = ? WHERE ' . $metadata->getColumnName('id') . ' = ?',
+      [EnumParticipationContext::UNRESTRICTED->value, $fieldId],
+    );
+    $this->entityManager->clear();
+    return [$fieldId, $fieldName];
+  }
+
+  /**
+   * @param CommandTester $tester
+   * @param string $source
+   * @param string $destination
+   *
+   * @return void
+   */
+  private function assertMigrationCommandRollback(CommandTester $tester, string $source, string $destination): void
+  {
+    $this->entityManager->reopen();
+    $appContainer = $this->mockProvider->getAppContainer();
+    $storage = $appContainer->get(UserStorage::class);
+    $failingStorage = $this->createMock(UserStorage::class);
+    $failNextRead = false;
+    $failingStorage->method('get')->willReturnCallback(
+      static function(?string $path, ?string $type = null, bool $useCache = false, bool $throw = false) use ($storage, &$failNextRead) {
+        if ($failNextRead) {
+          $failNextRead = false;
+          throw new \RuntimeException('Injected post-move failure');
+        }
+        return $storage->get($path, $type, $useCache, $throw);
+      },
+    );
+    $failingStorage->method('getFolder')->willReturnCallback(
+      static fn(string $path, bool $useCache = false) => $storage->getFolder($path, $useCache),
+    );
+    $failingStorage->method('rename')->willReturnCallback(
+      static function(string $old, string $new) use ($storage, $source, $destination, &$failNextRead): void {
+        $storage->rename($old, $new);
+        if (trim($old, '/') === $source && trim($new, '/') === $destination) {
+          $failNextRead = true;
+        }
+      },
+    );
+    $this->mockProvider->registerClassInstance(UserStorage::class, $failingStorage);
+    try {
+      try {
+        $tester->execute(['--migrate' => true]);
+        self::fail('Migration must fail after the injected filesystem error.');
+      } catch (UndoableRunQueueException $exception) {
+        self::assertStringContainsString('Injected post-move failure', $exception->getMessage());
+      }
+    } finally {
+      $this->mockProvider->registerClassInstance(UserStorage::class, $storage);
+    }
+    self::assertFalse($this->entityManager->isTransactionActive());
   }
 
         /**

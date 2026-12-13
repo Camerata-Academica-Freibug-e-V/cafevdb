@@ -40,10 +40,13 @@ machine-readable identifiers. The check includes soft-deleted field data and
 checks existing participant-folder destinations and referenced cloud files.
 Add `--migrate` to move existing associate folders, keep unrestricted cloud-field
 data under the participants path, and narrow unrestricted cloud fields to
-participants. Migration is all-or-nothing: any reported conflict aborts before
-changes are made, and failures during application roll back the filesystem moves
-along with the database transaction. Exit status is nonzero if conflicts are
-found. Treat its output as potentially identifying information.
+participants. Any reported conflict aborts before changes are made. On an
+application failure, the command attempts to roll back both the database
+transaction and filesystem moves, and reports rollback errors. A process crash,
+storage failure, or concurrent changes can prevent a complete rollback. Stop
+concurrent writes, back up both the database and files, and rehearse on a copy
+before migrating production. Exit status is nonzero if conflicts are found.
+Treat its output as potentially identifying information.
 
 Changes to a field's context are rejected if retained data belongs to someone
 outside the target context; a person with both roles belongs to both contexts.

@@ -11,6 +11,7 @@ namespace OCA\CAFEVDB\Command;
 use OCP\IL10N;
 use OCP\IUserManager;
 use OCP\IUserSession;
+use OCP\Files\Folder;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -109,29 +110,45 @@ class ParticipantFieldContextAudit extends Command
     }
 
     $entityManager = $this->appContainer->get(EntityManager::class);
+    if ($entityManager->isTransactionActive()) {
+      throw new \RuntimeException('Cannot migrate business contacts inside an existing transaction.');
+    }
+    $actions = clone $this->appContainer->get(Common\UndoableRunQueue::class);
     $entityManager->beginTransaction();
     try {
       foreach ($migration['folder_moves'] as [$source, $destination]) {
-        $entityManager->registerPreFlushAction(
-          new Common\UndoableFolderRename($source, $destination, true),
-        );
+        $actions->register(new Common\UndoableBusinessContactMigration($source, $destination, true));
       }
       foreach ($migration['folder_creates'] as $folder) {
-        $entityManager->registerPreFlushAction(
-          new Common\UndoableFolderRename('', $folder, true),
-        );
+        $actions->register(new Common\UndoableBusinessContactMigration(null, $folder));
       }
       foreach ($migration['data_moves'] as $move) {
-        $entityManager->registerPreFlushAction($move);
+        $actions->register($move);
       }
+      $actions->executeActions();
       foreach ($migration['fields_to_narrow'] as $field) {
         $field->setParticipationContext(ParticipationContext::PARTICIPANTS);
       }
       $entityManager->flush();
       $entityManager->commit();
     } catch (\Throwable $exception) {
-      if ($entityManager->isTransactionActive()) {
+      if (!$entityManager->isTransactionActive()) {
+        throw new \RuntimeException('Migration failed after the database transaction ended; inspect its state and backups.', 0, $exception);
+      }
+      $rollbackError = null;
+      try {
         $entityManager->rollback();
+      } catch (\Throwable $rollbackException) {
+        $rollbackError = $rollbackException->getMessage();
+      }
+      if ($actions->active()) {
+        $actions->executeUndo();
+        foreach ($actions->getUndoExceptions() as $undoException) {
+          $rollbackError = ($rollbackError === null ? '' : $rollbackError . '; ') . $undoException->getMessage();
+        }
+      }
+      if ($rollbackError !== null) {
+        throw new \RuntimeException('Migration rollback failed: ' . $rollbackError, 0, $exception);
       }
       throw $exception;
     }
@@ -215,6 +232,14 @@ class ParticipantFieldContextAudit extends Command
           continue;
         }
 
+        $parentConflict = $this->nonFolderParent($storage, $businessFolder);
+        if ($parentConflict !== null) {
+          $result['conflicts'][] = [
+            'path' => $parentConflict,
+            'reason' => 'destination_parent_is_not_a_folder',
+          ];
+          continue;
+        }
         $sourceNodeExists = $storage->get($sourceFolder) !== null;
         $sourceExists = $storage->getFolder($sourceFolder) !== null;
         $destinationExists = $storage->get($businessFolder) !== null;
@@ -250,10 +275,9 @@ class ParticipantFieldContextAudit extends Command
               || $field->getMultiplicity() !== FieldMultiplicity::SIMPLE) {
             $path = $sourceFolder . UserStorage::PATH_SEP . $fieldName;
             if ($storage->getFolder($path) !== null) {
-              $result['data_moves'][] = new Common\UndoableFolderRename(
+              $result['data_moves'][] = new Common\UndoableBusinessContactMigration(
                 $businessFolder . UserStorage::PATH_SEP . $fieldName,
                 $path,
-                true,
               );
             } elseif ($this->participantHasFieldData($participant, $field)) {
               $result['conflicts'][] = [
@@ -279,10 +303,9 @@ class ParticipantFieldContextAudit extends Command
               ];
               continue;
             }
-            $result['data_moves'][] = new Common\UndoableFileRename(
+            $result['data_moves'][] = new Common\UndoableBusinessContactMigration(
               $businessFolder . UserStorage::PATH_SEP . $fileName,
               $path,
-              true,
             );
           }
         }
@@ -290,6 +313,30 @@ class ParticipantFieldContextAudit extends Command
     }
 
     return $result;
+  }
+
+  /**
+   * @param UserStorage $storage
+   * @param string $path
+   *
+   * @return ?string
+   */
+  private function nonFolderParent(UserStorage $storage, string $path): ?string
+  {
+    $components = explode(UserStorage::PATH_SEP, trim($path, UserStorage::PATH_SEP));
+    array_pop($components);
+    $parent = '';
+    foreach ($components as $component) {
+      $parent = ltrim($parent . UserStorage::PATH_SEP . $component, UserStorage::PATH_SEP);
+      $node = $storage->get($parent);
+      if ($node === null) {
+        break;
+      }
+      if (!$node instanceof Folder) {
+        return $parent;
+      }
+    }
+    return null;
   }
 
   /**
