@@ -419,6 +419,14 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $appContainer = $this->mockProvider->getAppContainer();
     $root = Server::get(IRootFolder::class)->getUserFolder($user->getUID());
     $mounts = Server::get(IMountManager::class);
+    $userStorage = new UserStorage(
+      Server::get(IUserSession::class),
+      $appContainer,
+      Server::get(IRootFolder::class),
+      Server::get(LoggerInterface::class),
+      $this->mockProvider->getL10N(),
+    );
+    $this->mockProvider->registerClassInstance(UserStorage::class, $userStorage, global: true);
     [$fieldId, $fieldName] = $this->createLegacyCloudFolderField();
     $root->newFolder($source . '/' . $fieldName)->newFile('field-data.txt', 'field data');
     $command = new class(
