@@ -14,14 +14,20 @@ use RuntimeException;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 
+use OCA\CAFEVDB\Common\Transliterator;
+use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities\EncryptedFile;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
+use OCA\CAFEVDB\Service\MusicianService;
 use OCA\CAFEVDB\Service\ParticipantFileAuditService;
 use OCA\CAFEVDB\Service\ParticipantFileRepairService;
+use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
+use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
 use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\Database\Factory as StorageFactory;
 use OCA\CAFEVDB\Storage\Database\ProjectParticipantsStorage;
+use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\EntityGeneratorTrait;
 use OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations\SetupMigrationTrait;
 use OCA\CAFEVDB\Tests\Unit\Service\SetupCalendarBackendTrait;
@@ -33,6 +39,188 @@ class ParticipantFileAuditServiceTest extends TestCase
   use EntityGeneratorTrait;
   use SetupMigrationTrait;
   use SetupCalendarBackendTrait;
+
+  /** @return void */
+  public function testSoftDeletingInUseClubParticipantPreservesDocuments(): void
+  {
+    $this->generateCalendarBackend();
+    $this->applyMigrations('latest');
+    $config = $this->mockProvider->getConfigService();
+    $previousClubProject = $config->getConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, 0);
+    try {
+      $this->generateProjectParticipant(persist: true, now: new DateTimeImmutable('2099-01-01'), delete: false);
+      self::assertTrue($config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $this->project->getId()));
+      $payment = $this->generateCompositePayment(persist: true);
+      $datum = $this->generateReceivable(persist: true);
+      self::assertFalse($this->participant->unused());
+
+      $projectService = new ProjectService(
+        configService: $config,
+        entityManager: $this->entityManager,
+        eventDispatcher: $this->mockProvider->getEventDispatcher(),
+        musicianService: $this->appContainer->get(MusicianService::class),
+        participantFieldsService: $this->appContainer->get(ProjectParticipantFieldsService::class),
+        transliterator: $this->appContainer->get(Transliterator::class),
+        userStorage: $this->appContainer->get(UserStorage::class),
+      );
+      $this->mockProvider->registerClassInstance(ProjectService::class, $projectService, global: true);
+
+      $mandate = (new Entities\SepaDebitMandate)
+        ->setMusician($this->musician)
+        ->setProject($this->project)
+        ->setSepaBankAccount($this->musician->getSepaBankAccounts()->first())
+        ->setMandateReference('SOFT-DELETE')
+        ->setSequence(1)
+        ->setNonRecurring(false)
+        ->setMandateDate('2099-01-01');
+      $mandateFile = new EncryptedFile('mandate.pdf', 'signed mandate', 'application/pdf', $this->musician);
+      $supportFile = new EncryptedFile('support.pdf', 'supporting document', 'application/pdf', $this->musician);
+      $this->entityManager->beginTransaction();
+      $this->entityManager->persist($mandate);
+      $this->entityManager->persist($mandateFile);
+      $this->entityManager->persist($supportFile);
+      $storage = new ProjectParticipantsStorage(['configService' => $config, 'participant' => $this->participant]);
+      $mandateEntry = $storage->addDebitMandate($mandate, $mandateFile, flush: false);
+      self::assertNotNull($mandateEntry);
+      $mandate->setWrittenMandate($mandateEntry);
+      $root = $this->participant->getDatabaseDocuments()->getRoot();
+      $supportFolder = $root->addSubFolder('Supporting');
+      $supportEntry = $supportFolder->addDocument($supportFile);
+      self::assertNotNull($supportEntry);
+      $datum->setSupportingDocument($supportEntry);
+      $this->entityManager->persist($supportFolder);
+      $this->entityManager->persist($supportEntry);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+
+      $projectId = $this->project->getId();
+      $musicianId = $this->musician->getId();
+      $storageId = $this->participant->getDatabaseDocuments()->getId();
+      $rootId = $root->getId();
+      $mandateEntryId = $mandateEntry->getId();
+      $mandateFolderName = $mandateEntry->getParent()->getName();
+      $mandateEntryName = $mandateEntry->getName();
+      $supportEntryId = $supportEntry->getId();
+      $fileIds = [$mandateFile->getId(), $supportFile->getId()];
+      $paymentId = $payment->getId();
+      $audit = new ParticipantFileAuditService($this->entityManager->getConnection(), $projectId);
+      $findingsForFiles = static fn(array $report): array => array_values(array_filter(
+        $report['findings'],
+        static fn(array $finding): bool => in_array($finding['file_id'] ?? null, $fileIds, true),
+      ));
+      self::assertSame([], $findingsForFiles($audit->audit()));
+
+      $projectService->deleteProjectParticipant($this->participant);
+      self::assertNotContains($supportFile, Entities\DatabaseStorageFile::getOrphans());
+      $mandateEntryName = 'retained-mandate.pdf';
+      $this->entityManager->beginTransaction();
+      $mandateEntry->setName($mandateEntryName);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+      $this->entityManager->clear();
+
+      $filterState = $this->entityManager->setFilterEnabled(EntityManager::SOFT_DELETEABLE_FILTER, false);
+      try {
+        $participant = $this->entityManager->find(Entities\ProjectParticipant::class, [
+          'project' => $projectId,
+          'musician' => $musicianId,
+        ]);
+        self::assertNotNull($participant);
+        self::assertNotNull($participant->getDeleted());
+        self::assertSame($storageId, $participant->getDatabaseDocuments()->getId());
+        $root = $participant->getDatabaseDocuments()->getRoot();
+        self::assertSame($rootId, $root->getId());
+        $this->assertDocumentInFolder($root, $mandateFolderName, $mandateEntryName, $mandateEntryId, $fileIds[0], 'signed mandate');
+        $this->assertDocumentInFolder($root, 'Supporting', 'support.pdf', $supportEntryId, $fileIds[1], 'supporting document');
+        self::assertNotNull($this->entityManager->find(Entities\CompositePayment::class, $paymentId));
+        $references = array_values(array_filter(
+          $audit->documentReferences(),
+          static fn(array $reference): bool => (int)$reference['musician_id'] === $musicianId
+            && (int)$reference['project_id'] === $projectId
+            && in_array((int)$reference['entry_id'], [$mandateEntryId, $supportEntryId], true),
+        ));
+        self::assertEqualsCanonicalizing(['debit-mandate', 'participant-field-support'], array_column($references, 'source'));
+        self::assertSame([], $findingsForFiles($audit->audit()));
+      } finally {
+        $this->entityManager->setFilterEnabled(EntityManager::SOFT_DELETEABLE_FILTER, $filterState);
+      }
+    } finally {
+      Entities\DatabaseStorageFile::clearOrphans();
+      $config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $previousClubProject);
+      $this->unapplyMigrations();
+    }
+  }
+
+  /** @return void */
+  public function testRemovingFileEntriesCleansUpOnlyTheLastLink(): void
+  {
+    $this->generateCalendarBackend();
+    $this->applyMigrations('latest');
+    try {
+      $this->generateProjectParticipant(persist: true, now: new DateTimeImmutable('2099-01-01'), delete: false);
+      $root = (new Entities\DatabaseStorageFolder)->setName('');
+      $file = new EncryptedFile('linked.txt', 'shared document', 'text/plain', $this->musician);
+      $first = $root->addDocument($file, 'first.txt');
+      $last = $root->addDocument($file, 'last.txt');
+      self::assertNotNull($first);
+      self::assertNotNull($last);
+      $this->entityManager->beginTransaction();
+      $this->entityManager->persist($root);
+      $this->entityManager->persist($first);
+      $this->entityManager->persist($last);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+      $fileId = $file->getId();
+      $lastId = $last->getId();
+
+      $this->entityManager->beginTransaction();
+      $this->entityManager->remove($first);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+      $this->entityManager->clear();
+      self::assertNotNull($this->entityManager->find(Entities\EncryptedFile::class, $fileId));
+
+      $last = $this->entityManager->find(Entities\DatabaseStorageFile::class, $lastId);
+      self::assertNotNull($last);
+      $this->entityManager->beginTransaction();
+      $this->entityManager->remove($last);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+      $this->entityManager->clear();
+      self::assertNull($this->entityManager->find(Entities\EncryptedFile::class, $fileId));
+    } finally {
+      Entities\DatabaseStorageFile::clearOrphans();
+      $this->unapplyMigrations();
+    }
+  }
+
+  /**
+   * @param Entities\DatabaseStorageFolder $root
+   * @param string $folderName
+   * @param string $fileName
+   * @param int $entryId
+   * @param int $fileId
+   * @param string $contents
+   *
+   * @return void
+   */
+  private function assertDocumentInFolder(
+    Entities\DatabaseStorageFolder $root,
+    string $folderName,
+    string $fileName,
+    int $entryId,
+    int $fileId,
+    string $contents,
+  ): void {
+    $folder = $root->getFolderByName($folderName);
+    self::assertNotNull($folder);
+    $entry = $folder->getFileByName($fileName);
+    self::assertNotNull($entry);
+    self::assertSame($entryId, $entry->getId());
+    self::assertSame($fileId, $entry->getFile()->getId());
+    self::assertGreaterThanOrEqual(1, $entry->getNumberOfLinks());
+    self::assertSame($contents, $entry->getData());
+  }
 
   /** @return void */
   public function testClubMandateLinksForNewAndExistingParticipants(): void
