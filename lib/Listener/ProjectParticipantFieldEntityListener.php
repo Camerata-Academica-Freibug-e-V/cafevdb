@@ -138,12 +138,17 @@ class ProjectParticipantFieldEntityListener
     if ($newContext === ParticipationContext::UNRESTRICTED) {
       return;
     }
-    $state = $this->entityManager->setFilterEnabled(EntityManager::SOFT_DELETEABLE_FILTER, false);
-    try {
-      $data = $this->entityManager->getRepository(Entities\ProjectParticipantFieldDatum::class)->findBy(['field' => $field]);
-      $conflicts = $this->appContainer->get(ParticipantFieldContextAudit::class)->incompatibleData($field, $newContext, $data);
-    } finally {
-      $this->entityManager->setFilterEnabled(EntityManager::SOFT_DELETEABLE_FILTER, $state);
+    if ($field->getId() === null) {
+      $conflicts = $this->appContainer->get(ParticipantFieldContextAudit::class)
+        ->incompatibleData($field, $newContext, $field->getFieldData());
+    } else {
+      $state = $this->entityManager->setFilterEnabled(EntityManager::SOFT_DELETEABLE_FILTER, false);
+      try {
+        $data = $this->entityManager->getRepository(Entities\ProjectParticipantFieldDatum::class)->findBy(['field' => $field]);
+        $conflicts = $this->appContainer->get(ParticipantFieldContextAudit::class)->incompatibleData($field, $newContext, $data);
+      } finally {
+        $this->entityManager->setFilterEnabled(EntityManager::SOFT_DELETEABLE_FILTER, $state);
+      }
     }
     if (!empty($conflicts)) {
       throw new EnduserNotificationException(

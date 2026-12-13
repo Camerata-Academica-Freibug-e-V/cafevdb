@@ -74,6 +74,7 @@ use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 use ReflectionProperty;
+use RuntimeException;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface as SymfonyEventDispatcher;
 use Symfony\Component\Console\Application as ConsoleApplication;
 use Symfony\Component\Console\Input\InputInterface;
@@ -459,7 +460,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     try {
       $conflictingMove->do();
       self::fail('A file must not be replaced by a migration directory.');
-    } catch (\RuntimeException $exception) {
+    } catch (RuntimeException $exception) {
       self::assertStringContainsString('parent is not a folder', $exception->getMessage());
     }
     self::assertSame('keep this file', $root->get($source . '/occupied-parent')->getContent());
@@ -489,7 +490,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $queue = clone $appContainer->get(UndoableRunQueue::class);
     $queue->register(new UndoableBusinessContactMigration($source, $destination, true));
     $queue->register(static function(): void {
-      throw new \RuntimeException('Injected migration failure');
+      throw new RuntimeException('Injected migration failure');
     });
     try {
       $queue->executeActions();
@@ -590,7 +591,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       static function(?string $path, ?string $type = null, bool $useCache = false, bool $throw = false) use ($storage, &$failNextRead) {
         if ($failNextRead) {
           $failNextRead = false;
-          throw new \RuntimeException('Injected post-move failure');
+          throw new RuntimeException('Injected post-move failure');
         }
         return $storage->get($path, $type, $useCache, $throw);
       },
@@ -738,7 +739,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
         try {
           $projectService->assertBusinessContactPathNoSlugCollision($project, $musician, $slug, 'ACME GMH');
           self::fail('Different organization names with the same folder slug must be rejected.');
-        } catch (\RuntimeException $exception) {
+        } catch (RuntimeException $exception) {
           self::assertStringContainsString('Different organizations map to the same folder', $exception->getMessage());
         }
       } elseif ($organization === 'Acme GmbH') {
@@ -782,7 +783,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     try {
       $this->entityManager->flush();
       self::fail('An organization path occupied by a file must be rejected.');
-    } catch (\RuntimeException $exception) {
+    } catch (RuntimeException $exception) {
       self::assertStringContainsString('destination parent is not a folder', $exception->getMessage());
     }
     self::assertSame('do not delete', $userFolder->get($secondBusinessRoot . '/blocked')->getContent());

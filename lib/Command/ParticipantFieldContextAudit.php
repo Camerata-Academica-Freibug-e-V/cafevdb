@@ -8,6 +8,7 @@
 
 namespace OCA\CAFEVDB\Command;
 
+use RuntimeException;
 use OCP\IL10N;
 use OCP\IUserManager;
 use OCP\IUserSession;
@@ -111,7 +112,7 @@ class ParticipantFieldContextAudit extends Command
 
     $entityManager = $this->appContainer->get(EntityManager::class);
     if ($entityManager->isTransactionActive()) {
-      throw new \RuntimeException('Cannot migrate business contacts inside an existing transaction.');
+      throw new RuntimeException('Cannot migrate business contacts inside an existing transaction.');
     }
     $actions = clone $this->appContainer->get(Common\UndoableRunQueue::class);
     $entityManager->beginTransaction();
@@ -133,7 +134,7 @@ class ParticipantFieldContextAudit extends Command
       $entityManager->commit();
     } catch (\Throwable $exception) {
       if (!$entityManager->isTransactionActive()) {
-        throw new \RuntimeException('Migration failed after the database transaction ended; inspect its state and backups.', 0, $exception);
+        throw new RuntimeException('Migration failed after the database transaction ended; inspect its state and backups.', 0, $exception);
       }
       $rollbackError = null;
       try {
@@ -148,7 +149,7 @@ class ParticipantFieldContextAudit extends Command
         }
       }
       if ($rollbackError !== null) {
-        throw new \RuntimeException('Migration rollback failed: ' . $rollbackError, 0, $exception);
+        throw new RuntimeException('Migration rollback failed: ' . $rollbackError, 0, $exception);
       }
       throw $exception;
     }
@@ -224,7 +225,7 @@ class ParticipantFieldContextAudit extends Command
             $slug,
             $musician->getOrganization(),
           );
-        } catch (\RuntimeException $exception) {
+        } catch (RuntimeException $exception) {
           $result['conflicts'][] = [
             'path' => $businessFolder,
             'reason' => $exception->getMessage(),
