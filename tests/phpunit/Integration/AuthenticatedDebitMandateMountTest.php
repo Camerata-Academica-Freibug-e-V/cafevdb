@@ -435,7 +435,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
         return 0;
       }
     };
-    (new ConsoleApplication)->add($command);
+    (new ConsoleApplication)->addCommand($command);
     $tester = new CommandTester($command);
     self::assertSame(1, $tester->execute(['--migrate' => true]));
     self::assertStringContainsString('destination_folder_already_exists', $tester->getDisplay());
