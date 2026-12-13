@@ -220,8 +220,8 @@ class ParticipantFileAuditServiceTest extends TestCase
       $otherStorageId = $otherStorage->getId();
       $connection = $this->entityManager->getConnection();
       self::assertSame(1, (int)$connection->fetchOne(
-        'SELECT COUNT(*) FROM ProjectParticipantFieldsData WHERE project_id = ? AND musician_id = ?',
-        [$projectId, $musicianId],
+        'SELECT COUNT(*) FROM ProjectParticipantFieldsData WHERE project_id = ? AND musician_id = ? AND supporting_document_id = ?',
+        [$projectId, $musicianId, $supportEntry->getId()],
       ));
       self::assertSame(1, (int)$connection->fetchOne('SELECT COUNT(*) FROM DatabaseStorages WHERE id = ?', [$storageId]));
       self::assertSame(4, (int)$connection->fetchOne(
