@@ -33,6 +33,15 @@ is based on Doctrine/ORM.
 Participant-field folders
 -------------------------
 
+To identify recorded data that prevents changing unrestricted cloud-file or
+cloud-folder fields to participants-only, run
+`occ cafevdb:projects:business-contacts:check-field-contexts`. Add `--json` for
+machine-readable identifiers. This read-only check includes soft-deleted data;
+it does not inspect folder paths or perform a migration. Exit status is nonzero
+if conflicts are found. Treat its output as potentially identifying information.
+Changes to a field's context are rejected if retained data belongs to someone
+outside the target context; a person with both roles belongs to both contexts.
+
 Nextcloud rejects an upload that would replace an existing folder. If an
 upload instead takes a still-unused name reserved for a participant-field
 folder, CafeVDB attempts to rename the file in the same directory after the

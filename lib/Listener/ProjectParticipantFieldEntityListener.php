@@ -28,12 +28,16 @@ use OCA\CAFEVDB\Wrapped\Doctrine\ORM\Event as ORMEvent;
 
 use Psr\Log\LoggerInterface as ILogger;
 use Psr\Container\ContainerInterface;
+use OCP\IL10N;
 
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType as DataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldMultiplicity as Multiplicity;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext as ParticipationContext;
+use OCA\CAFEVDB\Exceptions\EnduserNotificationException;
+use OCA\CAFEVDB\Service\ParticipantFieldContextAudit;
 use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 
 /**
@@ -79,6 +83,10 @@ class ProjectParticipantFieldEntityListener
   /** {@inheritdoc} */
   public function preUpdate(Entities\ProjectParticipantField $entity, ORMEvent\PreUpdateEventArgs $event)
   {
+    if ($event->hasChangedField('participationContext')) {
+      $this->validateFieldContextChange($entity, ParticipationContext::get($event->getNewValue('participationContext')));
+    }
+
     // make sure that the field is publicly readable if it has an associated
     // ProjectEvent
     if ($entity->getParticipantAccess() == Types\EnumAccessPermission::NONE && !empty($entity->getProjectEvent())) {
@@ -112,6 +120,33 @@ class ProjectParticipantFieldEntityListener
         $entity,
         Multiplicity::get($event->getOldValue($field)),
         Multiplicity::get($event->getNewValue($field)),
+      );
+    }
+  }
+
+  /**
+   * @param Entities\ProjectParticipantField $field
+   * @param ParticipationContext $newContext
+   *
+   * @return void
+   */
+  private function validateFieldContextChange(Entities\ProjectParticipantField $field, ParticipationContext $newContext):void
+  {
+    if ($newContext === ParticipationContext::UNRESTRICTED) {
+      return;
+    }
+    $state = $this->entityManager->setFilterEnabled(EntityManager::SOFT_DELETEABLE_FILTER, false);
+    try {
+      $data = $this->entityManager->getRepository(Entities\ProjectParticipantFieldDatum::class)->findBy(['field' => $field]);
+      $conflicts = $this->appContainer->get(ParticipantFieldContextAudit::class)->incompatibleData($field, $newContext, $data);
+    } finally {
+      $this->entityManager->setFilterEnabled(EntityManager::SOFT_DELETEABLE_FILTER, $state);
+    }
+    if (!empty($conflicts)) {
+      throw new EnduserNotificationException(
+        $this->appContainer->get(IL10N::class)->t(
+          'The field context cannot be changed because recorded participant data would no longer be accessible.',
+        ),
       );
     }
   }
