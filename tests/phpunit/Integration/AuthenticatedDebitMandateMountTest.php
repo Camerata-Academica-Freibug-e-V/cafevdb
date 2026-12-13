@@ -437,10 +437,12 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     };
     (new ConsoleApplication)->addCommand($command);
     $tester = new CommandTester($command);
-    self::assertSame(1, $tester->execute(['--migrate' => true]));
-    self::assertStringContainsString('destination_folder_already_exists', $tester->getDisplay());
-    self::assertSame($documentId, $root->get($source . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
-    self::assertSame($documentId, $root->get($destination . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
+    $this->assertMigrationPreflightRejectsMissingSlug(
+      $tester,
+      $source,
+      $destination,
+      $root,
+    );
 
     $destinationMountPath = $root->getPath() . '/' . $destination . '/' . $documents . '/';
     $destinationMount = $mounts->find($destinationMountPath);
@@ -571,6 +573,47 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     );
     $this->entityManager->clear();
     return [$fieldId, $fieldName];
+  }
+
+  /**
+   * @param CommandTester $tester
+   * @param string $source
+   * @param string $destination
+   * @param Folder $root
+   *
+   * @return void
+   */
+  private function assertMigrationPreflightRejectsMissingSlug(
+    CommandTester $tester,
+    string $source,
+    string $destination,
+    Folder $root,
+  ): void {
+    $metadata = $this->entityManager->getClassMetadata(Entities\Musician::class);
+    $connection = $this->entityManager->getConnection();
+    $table = $metadata->getTableName();
+    $slugColumn = $metadata->getColumnName('userIdSlug');
+    $idColumn = $metadata->getColumnName('id');
+    $musicianId = $this->musician->getId();
+    $userIdSlug = $this->musician->getUserIdSlug();
+    $connection->executeStatement(
+      'UPDATE ' . $table . ' SET ' . $slugColumn . ' = NULL WHERE ' . $idColumn . ' = ?',
+      [$musicianId],
+    );
+    $this->entityManager->clear();
+    try {
+      self::assertSame(1, $tester->execute(['--migrate' => true, '--json' => true]));
+      self::assertStringContainsString('missing_user_id_slug', $tester->getDisplay());
+      self::assertSame('business data', $root->get($source . '/business.txt')->getContent());
+      self::assertSame('legacy file', $root->get($source . '/legacy.pdf')->getContent());
+      self::assertFalse($root->nodeExists($destination . '/business.txt'));
+    } finally {
+      $connection->executeStatement(
+        'UPDATE ' . $table . ' SET ' . $slugColumn . ' = ? WHERE ' . $idColumn . ' = ?',
+        [$userIdSlug, $musicianId],
+      );
+      $this->entityManager->clear();
+    }
   }
 
   /**
