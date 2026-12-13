@@ -152,6 +152,121 @@ class ParticipantFileAuditServiceTest extends TestCase
   }
 
   /** @return void */
+  public function testHardDeletingUnusedParticipantRemovesStorageAndFieldData(): void
+  {
+    $this->generateCalendarBackend();
+    $this->applyMigrations('latest');
+    try {
+      $this->generateProjectParticipant(persist: true, now: new DateTimeImmutable('2099-01-01'), delete: false);
+      $datum = $this->generateReceivable(persist: true);
+      self::assertTrue($this->participant->unused());
+      self::assertTrue($datum->unused());
+
+      $config = $this->mockProvider->getConfigService();
+      $projectService = new ProjectService(
+        configService: $config,
+        entityManager: $this->entityManager,
+        eventDispatcher: $this->mockProvider->getEventDispatcher(),
+        musicianService: $this->appContainer->get(MusicianService::class),
+        participantFieldsService: $this->appContainer->get(ProjectParticipantFieldsService::class),
+        transliterator: $this->appContainer->get(Transliterator::class),
+        userStorage: $this->appContainer->get(UserStorage::class),
+      );
+      $this->mockProvider->registerClassInstance(ProjectService::class, $projectService, global: true);
+
+      $root = (new Entities\DatabaseStorageFolder)->setName('');
+      $storage = (new Entities\DatabaseStorage)
+        ->setStorageId('project/participant/' . $this->project->getName() . '/' . $this->musician->getUserIdSlug() . '/')
+        ->setRoot($root);
+      $root->setStorage($storage);
+      $this->participant->setDatabaseDocuments($storage);
+      $folder = $root->addSubFolder('Documents');
+      $exclusiveFile = new EncryptedFile('support.pdf', 'support', 'application/pdf', $this->musician);
+      $sharedFile = new EncryptedFile('shared.pdf', 'shared', 'application/pdf', $this->musician);
+      $supportEntry = $folder->addDocument($exclusiveFile);
+      $sharedEntry = $folder->addDocument($sharedFile);
+      $otherRoot = (new Entities\DatabaseStorageFolder)->setName('other');
+      $otherStorage = (new Entities\DatabaseStorage)
+        ->setStorageId('integration/shared-file/' . bin2hex(random_bytes(8)))
+        ->setRoot($otherRoot);
+      $otherRoot->setStorage($otherStorage);
+      $otherEntry = $otherRoot->addDocument($sharedFile);
+      self::assertNotNull($supportEntry);
+      self::assertNotNull($sharedEntry);
+      self::assertNotNull($otherEntry);
+      $datum->setSupportingDocument($supportEntry);
+
+      $this->entityManager->beginTransaction();
+      $this->entityManager->persist($root);
+      $this->entityManager->persist($storage);
+      $this->entityManager->persist($folder);
+      $this->entityManager->persist($exclusiveFile);
+      $this->entityManager->persist($sharedFile);
+      $this->entityManager->persist($supportEntry);
+      $this->entityManager->persist($sharedEntry);
+      $this->entityManager->persist($otherRoot);
+      $this->entityManager->persist($otherStorage);
+      $this->entityManager->persist($otherEntry);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+
+      $projectId = $this->project->getId();
+      $musicianId = $this->musician->getId();
+      $storageId = $storage->getId();
+      $entryIds = [$root->getId(), $folder->getId(), $supportEntry->getId(), $sharedEntry->getId()];
+      $exclusiveFileId = $exclusiveFile->getId();
+      $sharedFileId = $sharedFile->getId();
+      $otherEntryId = $otherEntry->getId();
+      $otherStorageId = $otherStorage->getId();
+      $connection = $this->entityManager->getConnection();
+      self::assertSame(1, (int)$connection->fetchOne(
+        'SELECT COUNT(*) FROM ProjectParticipantFieldsData WHERE project_id = ? AND musician_id = ?',
+        [$projectId, $musicianId],
+      ));
+      self::assertSame(1, (int)$connection->fetchOne('SELECT COUNT(*) FROM DatabaseStorages WHERE id = ?', [$storageId]));
+      self::assertSame(4, (int)$connection->fetchOne(
+        'SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE id IN (?, ?, ?, ?)',
+        $entryIds,
+      ));
+      $this->entityManager->clear();
+
+      $participant = $this->entityManager->find(Entities\ProjectParticipant::class, [
+        'project' => $projectId,
+        'musician' => $musicianId,
+      ]);
+      self::assertNotNull($participant);
+      $projectService->deleteProjectParticipant($participant);
+      $this->entityManager->clear();
+
+      self::assertSame(0, (int)$connection->fetchOne(
+        'SELECT COUNT(*) FROM ProjectParticipants WHERE project_id = ? AND musician_id = ?',
+        [$projectId, $musicianId],
+      ));
+      self::assertSame(0, (int)$connection->fetchOne(
+        'SELECT COUNT(*) FROM ProjectParticipantFieldsData WHERE project_id = ? AND musician_id = ?',
+        [$projectId, $musicianId],
+      ));
+      self::assertSame(0, (int)$connection->fetchOne('SELECT COUNT(*) FROM DatabaseStorages WHERE id = ?', [$storageId]));
+      self::assertSame(0, (int)$connection->fetchOne(
+        'SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE id IN (?, ?, ?, ?)',
+        $entryIds,
+      ));
+      self::assertNull($this->entityManager->find(Entities\EncryptedFile::class, $exclusiveFileId));
+      $otherEntry = $this->entityManager->find(Entities\DatabaseStorageFile::class, $otherEntryId);
+      self::assertNotNull($otherEntry);
+      self::assertSame($sharedFileId, $otherEntry->getFile()->getId());
+      self::assertSame('shared', $otherEntry->getData());
+      self::assertNotNull($this->entityManager->find(Entities\DatabaseStorage::class, $otherStorageId));
+      self::assertNotNull($this->entityManager->find(Entities\EncryptedFile::class, $sharedFileId));
+      self::assertNotNull($this->entityManager->find(Entities\Project::class, $projectId));
+      self::assertNotNull($this->entityManager->find(Entities\Musician::class, $musicianId));
+    } finally {
+      Entities\DatabaseStorageFile::clearOrphans();
+      $this->unapplyMigrations();
+    }
+  }
+
+  /** @return void */
   public function testRemovingFileEntriesCleansUpOnlyTheLastLink(): void
   {
     $this->generateCalendarBackend();
