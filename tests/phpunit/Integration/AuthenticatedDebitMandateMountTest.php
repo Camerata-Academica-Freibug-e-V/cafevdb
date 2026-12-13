@@ -12,6 +12,8 @@ namespace OCA\CAFEVDB\Tests\Integration;
 use DateTimeImmutable;
 use OCA\CAFEVDB\AppInfo\Application;
 use OCA\CAFEVDB\Crypto\AsymmetricKeyService;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationStatus;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Listener\ContactsCardEventListener;
 use OCA\CAFEVDB\Listener\GroupListener;
@@ -19,6 +21,7 @@ use OCA\CAFEVDB\Listener\GroupMembershipListener;
 use OCA\CAFEVDB\Service\AuthorizationService;
 use OCA\CAFEVDB\Service\MountAuthenticationService;
 use OCA\CAFEVDB\Service\ParticipantFileAuditService;
+use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Service\WopiCredentialStore;
 use OCA\CAFEVDB\Service\WopiRequestService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
@@ -72,7 +75,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
   /** @return void */
   #[RunInSeparateProcess]
   #[PreserveGlobalState(false)]
-  public function testAuthenticatedFinanceMountThroughFilesystem(): void
+  public function testAuthenticatedFinanceAndDualRoleMountsThroughFilesystem(): void
   {
     self::enableDeprecations();
     Server::get(IAppManager::class)->loadApp('groupfolders');
@@ -160,13 +163,20 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       $this->applyMigrations('latest');
       $migrationsApplied = true;
       $this->generateProjectParticipant(persist: true, now: new DateTimeImmutable('2099-01-01'), delete: false);
+      $this->generateInstruments(persist: true);
+      $this->participant->setParticipationStatus(EnumParticipationStatus::ASSOCIATED);
+      $this->generateYesNoField(persist: true);
       $entityManager = $this->getEntityManager();
       self::assertSame($uid, $entityManager->getUserId());
+      self::assertTrue($this->participant->hasParticipationContext(EnumParticipationContext::PARTICIPANTS));
+      self::assertTrue($this->participant->hasParticipationContext(EnumParticipationContext::ASSOCIATES));
 
       $config = $this->mockProvider->getConfigService();
       foreach ([
         ConfigConstants::SHARED_FOLDER => $folderName,
         ConfigConstants::PROJECTS_FOLDER => 'Projects',
+        ConfigConstants::PROJECT_PARTICIPANTS_FOLDER => 'participants',
+        ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER => 'BusinessContacts',
         ConfigConstants::FINANCE_FOLDER => 'Finance',
         ConfigConstants::TRANSACTIONS_FOLDER => 'Transactions',
         ConfigConstants::BALANCES_FOLDER => 'Balances',
@@ -194,6 +204,22 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       $mandate->setWrittenMandate($link);
       $entityManager->flush();
       $entityManager->commit();
+      $linkId = $link->getId();
+      $documentFolder = $link->getParent()->getName();
+      $documentName = $link->getName();
+      $projectService = $appContainer->get(ProjectService::class);
+      $projectPath = $folderName . '/Projects/' . $projectService->getProjectPathPrefix($this->project);
+      $participantPaths = [
+        $projectPath . '/participants/' . $this->musician->getUserIdSlug(),
+        $projectPath . '/BusinessContacts/' . $this->musician->getUserIdSlug(),
+      ];
+      foreach ($participantPaths as $relativePath) {
+        $parent = $shared;
+        foreach (explode('/', substr($relativePath, strlen($folderName) + 1)) as $component) {
+          $parent = $parent->nodeExists($component) ? $parent->get($component) : $parent->newFolder($component);
+          self::assertInstanceOf(Folder::class, $parent);
+        }
+      }
       $entityManager->clear();
       $logEntries = $entityManager->getRepository(Entities\LogEntry::class);
       self::assertInstanceOf(\DateTimeInterface::class, $logEntries->modificationTime());
@@ -253,6 +279,57 @@ class AuthenticatedDebitMandateMountTest extends TestCase
         self::fail('The finance mount must reject writes.');
       } catch (NotPermittedException $exception) {
         self::assertSame('signed mandate', $mountedFile->getContent());
+      }
+
+      $documents = $config->getAppL10n()->t('Documents');
+      $participantMountPaths = array_map(
+        static fn(string $path): string => '/' . $uid . '/files/' . $path . '/' . $documents . '/',
+        $participantPaths,
+      );
+      $ids = [];
+      foreach ($participantMountPaths as $participantMountPath) {
+        $participantMount = $mounts->find($participantMountPath);
+        self::assertSame($participantMountPath, $participantMount->getMountPoint());
+        self::assertTrue($participantMount->getOption('readonly', false));
+        $participantFile = $root->getUserFolder($uid)->get(
+          substr($participantMountPath, strlen('/' . $uid . '/files/')) . $documentFolder . '/' . $documentName,
+        );
+        self::assertInstanceOf(File::class, $participantFile);
+        self::assertSame('signed mandate', $participantFile->getContent());
+        try {
+          $participantFile->putContent('changed');
+          self::fail('The participant document mount must reject writes.');
+        } catch (NotPermittedException $exception) {
+          self::assertSame('signed mandate', $participantFile->getContent());
+        }
+        $ids[] = $participantFile->getId();
+      }
+      self::assertGreaterThan(0, $ids[0]);
+      self::assertSame($ids[0], $ids[1]);
+
+      $entityManager->beginTransaction();
+      $entry = $entityManager->find(Entities\DatabaseStorageFile::class, $linkId);
+      self::assertNotNull($entry);
+      $entry->setName('renamed-mandate');
+      $entityManager->flush();
+      $entityManager->commit();
+      Filesystem::tearDown();
+      Filesystem::initMountPoints($user);
+      foreach ($participantPaths as $path) {
+        $folder = $root->getUserFolder($uid)->get($path . '/' . $documents . '/' . $documentFolder);
+        self::assertInstanceOf(Folder::class, $folder);
+        self::assertFalse($folder->nodeExists($documentName));
+        $participantFile = $folder->get('renamed-mandate');
+        self::assertInstanceOf(File::class, $participantFile);
+        self::assertSame('signed mandate', $participantFile->getContent());
+        self::assertSame($ids[0], $participantFile->getId());
+      }
+      $resolved = $root->getUserFolder($uid)->getById($ids[0]);
+      self::assertNotEmpty($resolved);
+      foreach ($resolved as $node) {
+        self::assertInstanceOf(File::class, $node);
+        self::assertSame('renamed-mandate', $node->getName());
+        self::assertSame('signed mandate', $node->getContent());
       }
     } finally {
       try {
