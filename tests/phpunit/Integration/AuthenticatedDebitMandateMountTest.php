@@ -420,7 +420,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $root = Server::get(IRootFolder::class)->getUserFolder($user->getUID());
     $mounts = Server::get(IMountManager::class);
     [$fieldId, $fieldName] = $this->createLegacyCloudFolderField();
-    $root->get($source . '/' . $fieldName)->newFile('field-data.txt', 'field data');
+    $root->newFolder($source . '/' . $fieldName)->newFile('field-data.txt', 'field data');
     $command = new class(
       Application::getAppName(),
       $this->mockProvider->getConfigService()->getAppL10n(),
@@ -554,8 +554,8 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       ->setProject($project)
       ->setName('Legacy migration documents')
       ->setTooltip('Legacy documents')
-      ->setDataType(EnumParticipantFieldDataType::CLOUD_FOLDER)
-      ->setMultiplicity(EnumParticipantFieldMultiplicity::SIMPLE)
+      ->setDataType(EnumParticipantFieldDataType::CLOUD_FILE)
+      ->setMultiplicity(EnumParticipantFieldMultiplicity::MULTIPLE)
       ->setParticipationContext(EnumParticipationContext::PARTICIPANTS);
     $this->entityManager->beginTransaction();
     $this->entityManager->persist($field);
