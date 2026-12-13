@@ -11,6 +11,7 @@ namespace OCA\CAFEVDB\Tests\Integration;
 
 use DateTimeImmutable;
 use OCA\CAFEVDB\AppInfo\Application;
+use OCA\CAFEVDB\Common\Transliterator;
 use OCA\CAFEVDB\Crypto\AsymmetricKeyService;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationStatus;
@@ -20,7 +21,9 @@ use OCA\CAFEVDB\Listener\GroupListener;
 use OCA\CAFEVDB\Listener\GroupMembershipListener;
 use OCA\CAFEVDB\Service\AuthorizationService;
 use OCA\CAFEVDB\Service\MountAuthenticationService;
+use OCA\CAFEVDB\Service\MusicianService;
 use OCA\CAFEVDB\Service\ParticipantFileAuditService;
+use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Service\WopiCredentialStore;
 use OCA\CAFEVDB\Service\WopiRequestService;
@@ -28,6 +31,7 @@ use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\Database\Factory;
 use OCA\CAFEVDB\Storage\Database\MountProvider;
 use OCA\CAFEVDB\Storage\Database\ProjectParticipantsStorage;
+use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\MockProvider;
 use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\GroupFoldersService;
 use OCA\GroupFolders\Folder\FolderManager;
@@ -331,6 +335,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
         self::assertSame('renamed-mandate', $node->getName());
         self::assertSame('signed mandate', $node->getContent());
       }
+      $this->assertOrganizationChanges($user, $projectPath, $documentFolder, $ids[0]);
     } finally {
       try {
         Filesystem::tearDown();
@@ -370,9 +375,131 @@ class AuthenticatedDebitMandateMountTest extends TestCase
             }
           }
         }
-
       }
     }
+  }
+
+        /**
+         * @param IUser $user
+         * @param string $projectPath
+         * @param string $documentFolder
+         * @param int $documentId
+         *
+         * @return void
+         */
+  private function assertOrganizationChanges(IUser $user, string $projectPath, string $documentFolder, int $documentId): void
+  {
+    $appContainer = $this->mockProvider->getAppContainer();
+    $root = Server::get(IRootFolder::class);
+    $userFolder = $root->getUserFolder($user->getUID());
+    $userStorage = new UserStorage(
+      Server::get(IUserSession::class),
+      $appContainer,
+      $root,
+      Server::get(LoggerInterface::class),
+      $this->mockProvider->getL10N(),
+    );
+    $this->mockProvider->registerClassInstance(UserStorage::class, $userStorage, global: true);
+    $projectService = new ProjectService(
+      eventDispatcher: $this->mockProvider->getEventDispatcher(),
+      musicianService: $appContainer->get(MusicianService::class),
+      participantFieldsService: $appContainer->get(ProjectParticipantFieldsService::class),
+      transliterator: $appContainer->get(Transliterator::class),
+      userStorage: $userStorage,
+      configService: $this->mockProvider->getConfigService(),
+      entityManager: $this->entityManager,
+    );
+    $this->mockProvider->registerClassInstance(ProjectService::class, $projectService, global: true);
+
+    $musician = $this->entityManager->find(Entities\Musician::class, $this->musician->getId());
+    self::assertNotNull($musician);
+    $secondProject = (new Entities\Project())->setName('OrganizationChange2099')->setYear(2099);
+    $secondParticipant = (new Entities\ProjectParticipant())
+      ->setProject($secondProject)
+      ->setMusician($musician)
+      ->setParticipationStatus(EnumParticipationStatus::ASSOCIATED);
+    $this->entityManager->persist($secondProject);
+    $this->entityManager->persist($secondParticipant);
+    $this->entityManager->flush();
+    $secondProjectPath = $this->mockProvider->getConfigService()->getConfigValue(ConfigConstants::SHARED_FOLDER)
+      . '/Projects/' . $projectService->getProjectPathPrefix($secondProject);
+    $this->entityManager->clear();
+    $musician = $this->entityManager->find(Entities\Musician::class, $this->musician->getId());
+    self::assertNotNull($musician);
+    $slug = $musician->getUserIdSlug();
+    $participantPath = $projectPath . '/participants/' . $slug;
+    $businessRoot = $projectPath . '/BusinessContacts';
+    $secondBusinessRoot = $secondProjectPath . '/BusinessContacts';
+    $secondFolder = $userStorage->ensureFolderChain(explode('/', $secondBusinessRoot . '/' . $slug));
+    $secondFolder->newFile('second.txt', 'second project');
+    $oldPath = $businessRoot . '/' . $slug;
+    $oldSecondPath = $secondBusinessRoot . '/' . $slug;
+    $participantFolder = $userFolder->get($participantPath);
+    $businessFolder = $userFolder->get($oldPath);
+    self::assertInstanceOf(Folder::class, $participantFolder);
+    self::assertInstanceOf(Folder::class, $businessFolder);
+    $participantFolder->newFile('regular.txt', 'regular file');
+    $businessFolder->newFile('contact.txt', 'contact file');
+
+    $documents = $this->mockProvider->getConfigService()->getAppL10n()->t('Documents');
+    foreach ([
+      ['Acme Gmh', 'acme-gmh'],
+      ['Acme GmbH', 'acme-gmbh'],
+      ['Acme Gmbh', 'acme-gmbh'],
+      [null, null],
+      ['', null],
+    ] as [$organization, $organizationFolder]) {
+      $musician->setOrganization($organization);
+      $this->entityManager->flush();
+      $newPath = $businessRoot . '/' . ($organizationFolder === null ? '' : $organizationFolder . '/') . $slug;
+      $newSecondPath = $secondBusinessRoot . '/' . ($organizationFolder === null ? '' : $organizationFolder . '/') . $slug;
+      Filesystem::tearDown();
+      Filesystem::initMountPoints($user);
+      $userFolder = $root->getUserFolder($user->getUID());
+      if ($oldPath !== $newPath) {
+        self::assertFalse($userFolder->nodeExists($oldPath));
+        self::assertFalse($userFolder->nodeExists($oldSecondPath));
+      }
+      self::assertSame('contact file', $userFolder->get($newPath . '/contact.txt')->getContent());
+      self::assertSame('second project', $userFolder->get($newSecondPath . '/second.txt')->getContent());
+      self::assertSame('regular file', $userFolder->get($participantPath . '/regular.txt')->getContent());
+      foreach ([$participantPath, $newPath] as $path) {
+        $file = $userFolder->get($path . '/' . $documents . '/' . $documentFolder . '/renamed-mandate');
+        self::assertInstanceOf(File::class, $file);
+        self::assertSame('signed mandate', $file->getContent());
+        self::assertSame($documentId, $file->getId());
+      }
+      if ($organization === 'Acme Gmh') {
+        $otherFolder = $userFolder->get($businessRoot . '/acme-gmh');
+        self::assertInstanceOf(Folder::class, $otherFolder);
+        $otherFolder->newFolder('other-contact')->newFile('other.txt', 'other contact');
+      } elseif ($organization === 'Acme GmbH') {
+        self::assertSame(
+          'other contact',
+          $userFolder->get($businessRoot . '/acme-gmh/other-contact/other.txt')->getContent(),
+        );
+      }
+      $oldPath = $newPath;
+      $oldSecondPath = $newSecondPath;
+    }
+
+    $secondBusinessFolder = $userFolder->get($secondBusinessRoot);
+    self::assertInstanceOf(Folder::class, $secondBusinessFolder);
+    $secondBusinessFolder->newFile('blocked', 'do not delete');
+    $musician->setOrganization('Blocked');
+    try {
+      $this->entityManager->flush();
+      self::fail('An organization path occupied by a file must be rejected.');
+    } catch (\RuntimeException $exception) {
+      self::assertStringContainsString('destination parent is not a folder', $exception->getMessage());
+    }
+    self::assertSame('do not delete', $userFolder->get($secondBusinessRoot . '/blocked')->getContent());
+    self::assertSame('contact file', $userFolder->get($oldPath . '/contact.txt')->getContent());
+    self::assertSame('second project', $userFolder->get($oldSecondPath . '/second.txt')->getContent());
+    $this->entityManager->clear();
+    $saved = $this->entityManager->find(Entities\Musician::class, $musician->getId());
+    self::assertNotNull($saved);
+    self::assertSame('', $saved->getOrganization());
   }
 
   /**

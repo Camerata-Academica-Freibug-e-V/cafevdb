@@ -1428,102 +1428,107 @@ class ProjectService
   ):void {
     $softDeleteableState = $this->disableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
 
+    try {
     /** @var Entities\ProjectParticipant $projectParticipant */
-    foreach ($musician->getProjectParticipation() as $projectParticipant) {
-      $project = $projectParticipant->getProject();
-      foreach ([ ParticipationContext::PARTICIPANTS, ParticipationContext::ASSOCIATES ] as $context) {
-        if (!$projectParticipant->hasParticipationContext($context)) {
-          continue;
-        }
-        $oldOrganizationForContext = $context === ParticipationContext::ASSOCIATES ? $oldOrganization : null;
-        $newOrganizationForContext = $context === ParticipationContext::ASSOCIATES ? $newOrganization : null;
-        if ($context === ParticipationContext::ASSOCIATES) {
-          $this->assertBusinessContactPathNoSlugCollision(
+      foreach ($musician->getProjectParticipation() as $projectParticipant) {
+        $project = $projectParticipant->getProject();
+        foreach ([ ParticipationContext::PARTICIPANTS, ParticipationContext::ASSOCIATES ] as $context) {
+          if (!$projectParticipant->hasParticipationContext($context)) {
+            continue;
+          }
+          $oldOrganizationForContext = $context === ParticipationContext::ASSOCIATES ? $oldOrganization : null;
+          $newOrganizationForContext = $context === ParticipationContext::ASSOCIATES ? $newOrganization : null;
+          if ($context === ParticipationContext::ASSOCIATES) {
+            $this->assertBusinessContactPathNoSlugCollision(
             $project,
             $musician,
             $newUserIdSlug,
             $newOrganizationForContext,
-          );
-        }
-        $oldFolderPath = empty($oldUserIdSlug)
+            );
+          }
+          $oldFolderPath = empty($oldUserIdSlug)
           ? null
           : $this->participantFolderPath(
             $project,
             $oldUserIdSlug,
             $context,
             $oldOrganizationForContext,
+            );
+          $newFolderPath = $this->participantFolderPath(
+            $project,
+            $newUserIdSlug,
+            $context,
+            $newOrganizationForContext,
           );
-        $newFolderPath = $this->participantFolderPath(
-          $project,
-          $newUserIdSlug,
-          $context,
-          $newOrganizationForContext,
-        );
 
-        if ($oldFolderPath === $newFolderPath) {
-          continue;
-        }
-        $sourceExists = $oldFolderPath !== null && $this->userStorage->get($oldFolderPath) !== null;
-        if ($sourceExists) {
-          if ($this->userStorage->get($newFolderPath) !== null) {
-            throw new RuntimeException('Cannot move participant folder because the destination already exists: ' . $newFolderPath);
-          }
-        } elseif ($oldFolderPath !== null) {
-          continue;
-        }
-        $this->entityManager->registerPreFlushAction(
-          new Common\UndoableFolderRename($oldFolderPath, $newFolderPath, true /* gracefully */)
-        );
-
-        if (empty($oldUserIdSlug)) {
-          continue;
-        }
-        /** @var Entities\ProjectParticipantFieldDatum $fieldDatum */
-        foreach ($projectParticipant->getParticipantFieldsData() as $fieldDatum) {
-          /** @var Entities\ProjectParticipantField $field */
-          $field = $fieldDatum->getField();
-          if ($field->getDataType() !== FieldDataType::CLOUD_FILE) {
+          if ($oldFolderPath === $newFolderPath) {
             continue;
           }
-          $fieldContext = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+          $sourceExists = $oldFolderPath !== null && $this->userStorage->get($oldFolderPath) !== null;
+          if ($sourceExists) {
+            $destinationParent = $this->userStorage->get(dirname($newFolderPath));
+            if ($destinationParent !== null && !$destinationParent instanceof \OCP\Files\Folder) {
+              throw new RuntimeException('Cannot move participant folder because the destination parent is not a folder: ' . dirname($newFolderPath));
+            }
+            if ($this->userStorage->get($newFolderPath) !== null) {
+              throw new RuntimeException('Cannot move participant folder because the destination already exists: ' . $newFolderPath);
+            }
+          } elseif ($oldFolderPath !== null) {
+            continue;
+          }
+          $this->entityManager->registerPreFlushAction(
+          new Common\UndoableFolderRename($oldFolderPath, $newFolderPath)
+          );
+
+          if (empty($oldUserIdSlug)) {
+            continue;
+          }
+          /** @var Entities\ProjectParticipantFieldDatum $fieldDatum */
+          foreach ($projectParticipant->getParticipantFieldsData() as $fieldDatum) {
+            /** @var Entities\ProjectParticipantField $field */
+            $field = $fieldDatum->getField();
+            if ($field->getDataType() !== FieldDataType::CLOUD_FILE) {
+              continue;
+            }
+            $fieldContext = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
             ? ParticipationContext::ASSOCIATES
             : ParticipationContext::PARTICIPANTS;
-          if ($fieldContext !== $context) {
-            continue;
-          }
-          $extension = pathinfo($fieldDatum->getOptionValue(), PATHINFO_EXTENSION);
-          $fileSystemFieldName = $this->participantFieldsService->getFileSystemFieldName($field);
-          if ($field->getMultiplicity() === FieldMultiplicity::SIMPLE) {
-            $nameBase = $fileSystemFieldName;
-            $subDir = '';
-          } else {
-            $nameBase = $this->participantFieldsService->getFileSystemOptionLabel($fieldDatum->getDataOption());
-            $subDir = $fileSystemFieldName . Constants::PATH_SEP;
-          }
-          $oldFilePath =
+            if ($fieldContext !== $context) {
+              continue;
+            }
+            $extension = pathinfo($fieldDatum->getOptionValue(), PATHINFO_EXTENSION);
+            $fileSystemFieldName = $this->participantFieldsService->getFileSystemFieldName($field);
+            if ($field->getMultiplicity() === FieldMultiplicity::SIMPLE) {
+              $nameBase = $fileSystemFieldName;
+              $subDir = '';
+            } else {
+              $nameBase = $this->participantFieldsService->getFileSystemOptionLabel($fieldDatum->getDataOption());
+              $subDir = $fileSystemFieldName . Constants::PATH_SEP;
+            }
+            $oldFilePath =
             $newFolderPath . Constants::PATH_SEP
             . $subDir
             . $this->participantFilename($nameBase, $oldUserIdSlug)
             . '.' . $extension;
-          $newFilePath =
+            $newFilePath =
             $newFolderPath . Constants::PATH_SEP
             . $subDir
             . $this->participantFilename($nameBase, $newUserIdSlug)
             . '.' . $extension;
-          if ($oldFilePath === $newFilePath) {
-            continue;
-          }
-          $this->entityManager->registerPreFlushAction(
+            if ($oldFilePath === $newFilePath) {
+              continue;
+            }
+            $this->entityManager->registerPreFlushAction(
             new Common\UndoableFileRename($oldFilePath, $newFilePath, true /* gracefully */)
-          );
+            );
+          }
         }
       }
-    }
 
-    if ($oldUserIdSlug !== $newUserIdSlug) {
-      // Adjust the mount-points of the database storage. Undo is not necessary
-      // as it is handled by a roll-back.
-      $this->entityManager->registerPreFlushAction(
+      if ($oldUserIdSlug !== $newUserIdSlug) {
+        // Adjust the mount-points of the database storage. Undo is not necessary
+        // as it is handled by a roll-back.
+        $this->entityManager->registerPreFlushAction(
         new Common\GenericUndoable(function() use ($oldUserIdSlug, $newUserIdSlug) {
           $storages = $this->getDatabaseRepository(Entities\DatabaseStorage::class)->findBy([
             'storageId' => '%' . $oldUserIdSlug . '%'
@@ -1535,9 +1540,11 @@ class ProjectService
             $storage->setStorageId($newStorageId);
           }
         }));
-    }
+      }
 
-    $softDeleteableState && $this->enableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
+    } finally {
+      $softDeleteableState && $this->enableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
+    }
   }
 
   /**
