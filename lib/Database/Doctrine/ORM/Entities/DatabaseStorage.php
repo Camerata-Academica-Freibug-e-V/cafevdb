@@ -56,7 +56,7 @@ class DatabaseStorage implements \ArrayAccess
   /**
    * @var DatabaseStorageFolder The root-node of the directory tree.
    */
-  #[ORM\OneToOne(targetEntity: DatabaseStorageFolder::class, inversedBy: 'storage')]
+  #[ORM\OneToOne(targetEntity: DatabaseStorageFolder::class, inversedBy: 'storage', cascade: ['persist', 'remove'])]
   protected $root;
 
   // phpcs:disable Squiz.Commenting.FunctionComment.Missing
