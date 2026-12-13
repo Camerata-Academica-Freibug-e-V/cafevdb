@@ -42,6 +42,7 @@ use OCP\IUser;
 use OCP\IUserSession;
 
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType as FieldDataType;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext as ParticipationContext;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType as ProjectType;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\Doctrine\Util as DBUtil;
@@ -464,10 +465,15 @@ class MountProvider implements IMountProvider
       /** @var Entities\ProjectParticipant $participant */
       foreach ($project->getParticipants() as $participant) {
         try {
-          $folder = $projectService->getParticipantFolder($project, $participant->getMusician());
           $storage = $this->storageFactory->getProjectParticipantsStorage($participant);
-          $bulkLoadStorageIds[] = $storage->getId();
-          $participantStorages[$folder] = $storage;
+          foreach ([ParticipationContext::PARTICIPANTS, ParticipationContext::ASSOCIATES] as $context) {
+            if (!$participant->hasParticipationContext($context)) {
+              continue;
+            }
+            $folder = $projectService->getParticipantFolder($project, $participant->getMusician(), $context);
+            $participantStorages[$folder] = $storage;
+            $bulkLoadStorageIds[] = $storage->getId();
+          }
         } catch (\Throwable $t) {
           $this->logException($t, 'Caught an exception trying to generate project-participant mounts.');
           throw $t;

@@ -561,6 +561,25 @@ class ProjectParticipant implements \ArrayAccess
   }
 
   /**
+   * @param ParticipationContext $context
+   *
+   * @return bool Whether this person appears in the requested project view.
+   */
+  public function hasParticipationContext(ParticipationContext $context):bool
+  {
+    if ($context === ParticipationContext::UNRESTRICTED) {
+      return true;
+    }
+    $hasAssociatedRole = !$this->getNonInstruments()->isEmpty();
+    $hasMusicianRole = !$this->getRealInstruments()->isEmpty();
+    return match ($context) {
+      ParticipationContext::PARTICIPANTS => $this->participationStatus !== ParticipationStatus::ASSOCIATED || $hasMusicianRole,
+      ParticipationContext::ASSOCIATES => $this->participationStatus === ParticipationStatus::ASSOCIATED || $hasAssociatedRole,
+      default => false,
+    };
+  }
+
+  /**
    * Determine if $this is only an associated member or business contact
    * without double-role as musician.
    *
@@ -568,16 +587,8 @@ class ProjectParticipant implements \ArrayAccess
    */
   public function isOnlyAssociated():bool
   {
-    if ($this->participationStatus == ParticipationStatus::ASSOCIATED) {
-      return true;
-    }
-    // in principle this should just have hacked it, but continue ...
-    if (!$this->getNonInstruments()->isEmpty() && $this->getRealInstruments()->isEmpty()) {
-      // this is in principle a bug: the participation status should have been
-      // set to 'associated' by other parts of the code.
-      return true;
-    }
-    return false;
+    return $this->hasParticipationContext(ParticipationContext::ASSOCIATES)
+      && !$this->hasParticipationContext(ParticipationContext::PARTICIPANTS);
   }
 
   /**
@@ -588,17 +599,8 @@ class ProjectParticipant implements \ArrayAccess
    */
   public function isOnlyMusician():bool
   {
-    if ($this->participationStatus != ParticipationStatus::ASSOCIATED) {
-      return true;
-    }
-    // in principle this should just have hacked it, but continue ...
-    if ($this->getNonInstruments()->isEmpty() && !$this->getRealInstruments()->isEmpty()) {
-      // this is in principle a bug: the participation status should have been
-      // set to something different from 'associated' by other parts of the
-      // code.
-      return true;
-    }
-    return false;
+    return $this->hasParticipationContext(ParticipationContext::PARTICIPANTS)
+      && !$this->hasParticipationContext(ParticipationContext::ASSOCIATES);
   }
 
   /**
@@ -634,10 +636,10 @@ class ProjectParticipant implements \ArrayAccess
     $usage = $this->payments->count() + $this->invoices->count();
     switch ($participationContext) {
       case ParticipationContext::ASSOCIATES:
-        $usage += (int)$this->isOnlyMusician();
+        $usage += (int)$this->hasParticipationContext(ParticipationContext::PARTICIPANTS);
         break;
       case ParticipationContext::PARTICIPANTS:
-        $usage += (int)$this->isOnlyAssociated();
+        $usage += (int)$this->hasParticipationContext(ParticipationContext::ASSOCIATES);
         break;
       case ParticipationContext::UNRESTRICTED:
       default:

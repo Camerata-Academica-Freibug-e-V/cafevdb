@@ -40,6 +40,7 @@ use Symfony\Component\Console\Helper\DescriptorHelper;
 
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Database\EntityManager;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext as ParticipationContext;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Storage\UserStorage;
 
@@ -184,16 +185,29 @@ class ParticipantFolders extends Command
         if ($participant->isDeleted() || $participant->getMusician()->isDeleted()) {
           continue;
         }
-        $folder = $projectService->ensureParticipantFolder($project, $participant->getMusician(), dry: $dry);
-        if ($check) {
-          if (empty($userStorage->get($folder))) {
-            $section4->writeln('<error>' . $this->l->t('Folder "%s" does not exist.', $folder) . '</error>');
-            ++$errorCount;
-          } else {
-            $section3->overwrite($this->l->t('Folder "%s" exists.', $folder), OutputInterface::VERBOSITY_VERBOSE);
+        foreach ([
+          ParticipationContext::PARTICIPANTS,
+          ParticipationContext::ASSOCIATES,
+        ] as $context) {
+          if (!$participant->hasParticipationContext($context)) {
+            continue;
           }
-        } else {
-          $section3->overwrite($this->l->t('Ensured existence of folder "%s".', $folder), OutputInterface::VERBOSITY_VERBOSE);
+          $folder = $projectService->ensureParticipantFolder(
+            $project,
+            $participant->getMusician(),
+            dry: $dry,
+            context: $context,
+          );
+          if ($check) {
+            if (empty($userStorage->get($folder))) {
+              $section4->writeln('<error>' . $this->l->t('Folder "%s" does not exist.', $folder) . '</error>');
+              ++$errorCount;
+            } else {
+              $section3->overwrite($this->l->t('Folder "%s" exists.', $folder), OutputInterface::VERBOSITY_VERBOSE);
+            }
+          } else {
+            $section3->overwrite($this->l->t('Ensured existence of folder "%s".', $folder), OutputInterface::VERBOSITY_VERBOSE);
+          }
         }
         $progress1->advance();
         $progress2->advance();

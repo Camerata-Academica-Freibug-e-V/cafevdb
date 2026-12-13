@@ -77,6 +77,7 @@ import {
   MUSICIANS_ADDRESS_BOOK_KEY,
   OUTBOX_FOLDER,
   POSTBOX_FOLDER,
+  PROJECT_BUSINESS_CONTACTS_FOLDER,
   PROJECT_PARTICIPANTS_FOLDER,
   PROJECT_POSTERS_FOLDER,
   PROJECT_PUBLIC_DOWNLOADS_FOLDER,
@@ -142,6 +143,7 @@ const folderKeys = [
   DOCUMENT_TEMPLATES_FOLDER,
   PROJECTS_FOLDER,
   PROJECT_PARTICIPANTS_FOLDER,
+  PROJECT_BUSINESS_CONTACTS_FOLDER,
   PROJECT_POSTERS_FOLDER,
   PROJECT_PUBLIC_DOWNLOADS_FOLDER,
   FINANCE_FOLDER,
@@ -167,6 +169,8 @@ const folderAffixes = (key: string): Partial<AdminSettingField> => {
       return { prefix: sharedPrefix, suffix: `/${t(appId, 'YEAR')}/${t(appId, 'PROJECT')}/` }
     case PROJECT_PARTICIPANTS_FOLDER:
       return { prefix: projectPath, suffix: `/${t(appId, 'john.doe')}/` }
+    case PROJECT_BUSINESS_CONTACTS_FOLDER:
+      return { prefix: projectPath, suffix: `/organization/${t(appId, 'john.doe')}/` }
     case PROJECT_POSTERS_FOLDER:
     case PROJECT_PUBLIC_DOWNLOADS_FOLDER:
       return { prefix: projectPath }

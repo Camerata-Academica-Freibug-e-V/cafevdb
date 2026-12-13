@@ -14,7 +14,6 @@ use PHPUnit\Framework\TestCase;
 
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType as FieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext as ParticipationContext;
-use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationStatus as ParticipationStatus;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Service\ParticipantFieldContextAudit;
 use OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\Collection;
@@ -27,9 +26,9 @@ class ParticipantFieldContextAuditTest extends TestCase
   public function testReportsAssociateOnlyAndMissingParticipant(): void
   {
     $associate = $this->createStub(Entities\ProjectParticipant::class);
-    $associate->method('getParticipationStatus')->willReturn(ParticipationStatus::ASSOCIATED);
+    $associate->method('hasParticipationContext')->willReturn(false);
     $participant = $this->createStub(Entities\ProjectParticipant::class);
-    $participant->method('getParticipationStatus')->willReturn(ParticipationStatus::REGULAR);
+    $participant->method('hasParticipationContext')->willReturn(true);
     $musician = $this->createStub(Entities\Musician::class);
     $musician->method('getId')->willReturn(13);
 
@@ -55,7 +54,7 @@ class ParticipantFieldContextAuditTest extends TestCase
   public function testChecksOnlyUnrestrictedCloudFields(): void
   {
     $associate = $this->createStub(Entities\ProjectParticipant::class);
-    $associate->method('getParticipationStatus')->willReturn(ParticipationStatus::ASSOCIATED);
+    $associate->method('hasParticipationContext')->willReturn(false);
     $datum = $this->createStub(Entities\ProjectParticipantFieldDatum::class);
     $datum->method('getProjectParticipant')->willReturn($associate);
     $fields = [
@@ -70,15 +69,12 @@ class ParticipantFieldContextAuditTest extends TestCase
   /** @return void */
   public function testChecksBothRolesWhenNarrowingToAssociates(): void
   {
-    $noRoles = $this->createStub(Collection::class);
-    $noRoles->method('isEmpty')->willReturn(true);
-    $hasRole = $this->createStub(Collection::class);
-    $hasRole->method('isEmpty')->willReturn(false);
     $data = [];
-    foreach ([$noRoles, $hasRole] as $roles) {
+    foreach ([false, true] as $isAssociate) {
       $participant = $this->createStub(Entities\ProjectParticipant::class);
-      $participant->method('getParticipationStatus')->willReturn(ParticipationStatus::REGULAR);
-      $participant->method('getNonInstruments')->willReturn($roles);
+      $participant->method('hasParticipationContext')->willReturnCallback(
+        fn(ParticipationContext $context): bool => $context !== ParticipationContext::ASSOCIATES || $isAssociate,
+      );
       $datum = $this->createStub(Entities\ProjectParticipantFieldDatum::class);
       $datum->method('getProjectParticipant')->willReturn($participant);
       $data[] = $datum;

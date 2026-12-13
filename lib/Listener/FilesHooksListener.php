@@ -163,6 +163,7 @@ class FilesHooksListener implements IEventListener
       $projectsFolder = $encryptionService->getConfigValue(ConfigConstants::PROJECTS_FOLDER);
       $supportingDocumentsFolder = $this->getSupportingDocumentsFolderName();
       $projectParticipantsFolder = $encryptionService->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
+      $projectBusinessContactsFolder = $encryptionService->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
       $debugMode = $encryptionService->getUserValue(EnumPersonalSettingsKey::DEBUG_MODE, 0, $userId);
 
       /** @var EntityManager $entityManager */
@@ -216,6 +217,7 @@ class FilesHooksListener implements IEventListener
               // relative paths
               'supportingDocuments' => $supportingDocumentsFolder,
               'projectParticipants' => $projectParticipantsFolder,
+              'projectBusinessContacts' => $projectBusinessContactsFolder,
             ],
           ],
         ],

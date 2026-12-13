@@ -80,6 +80,7 @@ class EncryptionService
     ConfigConstants::SHARE_OWNER_KEY, // needed as calendar principal in the member's app
     ConfigConstants::SHARED_FOLDER, // needed by some listeners in order to bail out early
     ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, // needed by some listeners in order to bail out early
+    ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER,
     ConfigConstants::WIKI_NAME_SPACE_KEY, // cloud-admin setting
     ConfigConstants::CSP_FAILURE_TOKEN_KEY, // for public post route
     ConfigConstants::CONFIG_LOCK_KEY, // better kept open

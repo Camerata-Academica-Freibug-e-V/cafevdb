@@ -43,6 +43,7 @@ use OCA\CAFEVDB\Controller\EnumParticipantFieldPropertyGet;
 use OCA\CAFEVDB\Database\Constants as DBConstants;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType as FieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldMultiplicity as FieldMultiplicity;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext as ParticipationContext;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\Legacy\PME\PHPMyEdit;
 use OCA\CAFEVDB\PageRenderer\CssClasses;
@@ -509,8 +510,16 @@ trait ParticipantFieldsTrait
                   }
 
                   $fieldDataType = $field->getDataType();
+                  $fieldContext = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+                    ? ParticipationContext::ASSOCIATES
+                    : ParticipationContext::PARTICIPANTS;
                   $pathChain = [
-                    'participantFolder' => $this->projectService->ensureParticipantFolder($this->project, $musician, dry: true),
+                    'participantFolder' => $this->projectService->ensureParticipantFolder(
+                      $this->project,
+                      $musician,
+                      dry: true,
+                      context: $fieldContext,
+                    ),
                     'documentsFolders' => $this->getDocumentsFolderName(),
                     'supportingDocumentsFolder' => $this->getSupportingDocumentsFolderName(),
                     'liabilitiesReceivablesFolder' => $field->getDataType() == FieldDataType::RECEIVABLES ? $this->getReceivablesFolderName() : $this->getLiabilitiesFolderName(),
@@ -705,7 +714,14 @@ trait ParticipantFieldsTrait
                     if (empty($musician)) {
                       list('musician' => $musician, ) = $this->musicianFromRow($row, $pme);
                     }
-                    $participantFolder = $this->projectService->ensureParticipantFolder($this->project, $musician);
+                    $fieldContext = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+                      ? ParticipationContext::ASSOCIATES
+                      : ParticipationContext::PARTICIPANTS;
+                    $participantFolder = $this->projectService->ensureParticipantFolder(
+                      $this->project,
+                      $musician,
+                      context: $fieldContext,
+                    );
                     $fileBase = $this->participantFieldsService->getFileSystemFieldName($field);
                     $fileName = $this->projectService->participantFilename($fileBase, $musician);
                     $extension = pathinfo($value, PATHINFO_EXTENSION);

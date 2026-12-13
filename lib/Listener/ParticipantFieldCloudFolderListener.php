@@ -53,6 +53,7 @@ use OCA\CAFEVDB\Service\AuthorizationService;
 use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Service\MusicianService;
 use OCA\CAFEVDB\Service\ParticipantFieldUploadConflictService;
+use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
 
 /**
@@ -75,12 +76,6 @@ class ParticipantFieldCloudFolderListener implements IEventListener
 
   private const NODE_PARTIAL_PATH = 'path';
   private const NODE_BASE_NAME = 'baseName';
-
-  private const PROJECT_YEAR_PART = 0;
-  private const PROJECT_NAME_PART = 1;
-  private const USER_ID_PART = 3;
-  private const FIELD_NAME_PART = 4;
-  private const BASE_NAME_PART = 5;
 
   /** @var IUser */
   private $user;
@@ -177,35 +172,90 @@ class ParticipantFieldCloudFolderListener implements IEventListener
     }
     unset($nodeInfo); // break reference
 
-    $participantsFolder = Constants::PATH_SEP . $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER) . Constants::PATH_SEP;
-    foreach ($nodes as $key => $nodeInfo) {
-      $nodePath = $nodeInfo[self::NODE_PARTIAL_PATH];
-      if (strpos($nodePath, $participantsFolder) === false) {
-        unset($nodes[$key]);
+    // Both role roots are handled here; business-contact paths may include an
+    // organization component between the root and musician slug.
+    $participantsFolder = $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
+    $businessContactsFolder = $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+    foreach ($nodes as $key => &$nodeInfo) {
+      $parts = explode(Constants::PATH_SEP, trim($nodeInfo[self::NODE_PARTIAL_PATH], Constants::PATH_SEP));
+      $folderIndex = null;
+      foreach ($parts as $index => $part) {
+        if ($index === 0) {
+          continue;
+        }
+        if ($part === $participantsFolder || $part === $businessContactsFolder) {
+          $folderIndex = $index;
+          break;
+        }
       }
+      if ($folderIndex === null) {
+        unset($nodes[$key]);
+        continue;
+      }
+      $nodeInfo['pathParts'] = $parts;
+      $nodeInfo['folderIndex'] = $folderIndex;
+      $nodeInfo['folderType'] = $parts[$folderIndex];
     }
+    unset($nodeInfo);
     if (empty($nodes)) {
       return;
     }
 
-    // ok now something remains, get project-name and musician user-id
+    $this->initializeDatabaseAccess();
+    if (!$this->entityManager->connected()) {
+      return;
+    }
+    if ($this->entityManager->isOwnTransactionActive()) {
+      return;
+    }
+
     $criteria = [];
     $flatCriteria = [];
     foreach ($nodes as $key => &$nodeInfo) {
-      $nodePath = trim($nodeInfo[self::NODE_PARTIAL_PATH], Constants::PATH_SEP);
-      $parts = explode(Constants::PATH_SEP, $nodePath);
-      $projectYear = (int)$parts[self::PROJECT_YEAR_PART];
-      if ($projectYear < 1000 || $projectYear > 9999) {
-        // not a valid year, assume non-temporary project
-        array_unshift($parts, ProjectType::PERMANENT);
-        $projectYear = null;
-        $projectType = ProjectType::PERMANENT;
-      } else {
+      $parts = $nodeInfo['pathParts'];
+      $projectParts = array_slice($parts, 0, $nodeInfo['folderIndex']);
+      $firstProjectPart = $projectParts[0] ?? '';
+      if (ctype_digit($firstProjectPart) && (int)$firstProjectPart >= 1000 && (int)$firstProjectPart <= 9999) {
+        $projectYear = (int)$firstProjectPart;
+        $projectName = $projectParts[1] ?? '';
         $projectType = [ ProjectType::TEMPORARY, ProjectType::TEMPLATE ];
+      } elseif (count($projectParts) > 1) {
+        $projectYear = null;
+        $projectName = end($projectParts);
+        $projectType = ProjectType::TEMPLATE;
+      } else {
+        $projectYear = null;
+        $projectName = $firstProjectPart;
+        $projectType = ProjectType::PERMANENT;
       }
-      $baseName = $parts[self::BASE_NAME_PART] ?? null;
-      $userIdSlug = $parts[self::USER_ID_PART];
-      $fieldName = $parts[self::FIELD_NAME_PART] ?? null;
+
+      $relative = array_slice($parts, $nodeInfo['folderIndex'] + 1);
+      if ($nodeInfo['folderType'] === $businessContactsFolder) {
+        $slugWithOrganization = $relative[1] ?? null;
+        $musicianWithOrganization = $slugWithOrganization === null
+          ? null
+          : $this->getMusician([ 'musician.userIdSlug' => $slugWithOrganization ]);
+        if ($musicianWithOrganization !== null
+            && !empty($musicianWithOrganization->getOrganization())
+            && ProjectService::organizationFolderName(
+              $this->transliterate($musicianWithOrganization->getOrganization()),
+            ) === ($relative[0] ?? null)) {
+          $userIdSlug = $slugWithOrganization;
+          $relative = array_slice($relative, 2);
+        } else {
+          $userIdSlug = $relative[0] ?? '';
+          $relative = array_slice($relative, 1);
+        }
+      } else {
+        $userIdSlug = $relative[0] ?? '';
+        $relative = array_slice($relative, 1);
+      }
+      if ($userIdSlug === '') {
+        unset($nodes[$key]);
+        continue;
+      }
+      $fieldName = $relative[0] ?? null;
+      $baseName = $relative[1] ?? null;
       if ($baseName === null && !empty($fieldName) && MusicianService::isSlugifiedFileName($fieldName, $userIdSlug)) {
         $baseName = $fieldName;
         $fieldName = MusicianService::unSlugifyFileName($fieldName, $userIdSlug, keepExtension: false);
@@ -217,19 +267,14 @@ class ParticipantFieldCloudFolderListener implements IEventListener
         'field.name' => $fieldName,
         'project.year' => $projectYear,
         'project.type' => $projectType,
-        'project.name' => $parts[self::PROJECT_NAME_PART],
+        'project.name' => $projectName,
         'musician.userIdSlug' => $userIdSlug,
       ];
       $flatCriteria[$key] = $this->flattenCriterion($criteria[$key]);
     }
     unset($nodeInfo); // break reference
-
-    $this->initializeDatabaseAccess();
-    if (!$this->entityManager->connected()) {
+    if (empty($criteria)) {
       return;
-    }
-    if ($this->entityManager->isOwnTransactionActive()) {
-      return; // perhaps move this more to the top ...
     }
 
     $throw = null;

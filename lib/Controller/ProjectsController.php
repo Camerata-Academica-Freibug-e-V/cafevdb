@@ -418,6 +418,7 @@ class ProjectsController extends Controller
   public const FOLDER_TYPES = [
     ProjectService::FOLDER_TYPE_PROJECT => ConfigConstants::PROJECTS_FOLDER,
     ProjectService::FOLDER_TYPE_PARTICIPANTS => ConfigConstants::PROJECT_PARTICIPANTS_FOLDER,
+    ProjectService::FOLDER_TYPE_BUSINESS_CONTACTS => ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER,
     ProjectService::FOLDER_TYPE_POSTERS => ConfigConstants::PROJECT_POSTERS_FOLDER,
     ProjectService::FOLDER_TYPE_DOWNLOADS => ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER,
     ProjectService::FOLDER_TYPE_BALANCE => ConfigConstants::BALANCES_FOLDER,

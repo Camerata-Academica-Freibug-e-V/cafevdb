@@ -10,7 +10,6 @@ namespace OCA\CAFEVDB\Service;
 
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType as FieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext as ParticipationContext;
-use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationStatus as ParticipationStatus;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantField;
 
 /** Read-only assessment of participant-field context changes. */
@@ -55,13 +54,8 @@ class ParticipantFieldContextAudit
       $reason = null;
       if ($participant === null) {
         $reason = 'missing_participant';
-      } elseif ($context === ParticipationContext::PARTICIPANTS
-          && $participant->getParticipationStatus() === ParticipationStatus::ASSOCIATED) {
-        $reason = 'associate_only';
-      } elseif ($context === ParticipationContext::ASSOCIATES
-          && $participant->getParticipationStatus() !== ParticipationStatus::ASSOCIATED
-          && $participant->getNonInstruments()->isEmpty()) {
-        $reason = 'participant_only';
+      } elseif (!$participant->hasParticipationContext($context)) {
+        $reason = $context === ParticipationContext::PARTICIPANTS ? 'associate_only' : 'participant_only';
       }
       if ($reason !== null) {
         $conflicts[] = [

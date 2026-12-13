@@ -18,11 +18,18 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\ConsoleOutputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
+use OCA\CAFEVDB\Common;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType as FieldDataType;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldMultiplicity as FieldMultiplicity;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext as ParticipationContext;
+use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Service\ParticipantFieldContextAudit as AuditService;
+use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 use OCA\CAFEVDB\Service\ProjectService;
+use OCA\CAFEVDB\Storage\UserStorage;
 
-/** Report cloud-field data incompatible with a participants-only context. */
+/** Audit or migrate business-contact folder and cloud-field context data. */
 class ParticipantFieldContextAudit extends Command
 {
   use AuthenticatedCommandTrait;
@@ -43,7 +50,8 @@ class ParticipantFieldContextAudit extends Command
   protected function configure()
   {
     $this->setName($this->appName . ':projects:business-contacts:check-field-contexts')
-      ->setDescription('Report conflicts when changing unrestricted cloud fields to participants-only.')
+      ->setDescription('Check or migrate project business-contact folders and cloud-field contexts.')
+      ->addOption('migrate', null, InputOption::VALUE_NONE, 'Apply the migration after a clean preflight.')
       ->addOption('json', null, InputOption::VALUE_NONE, 'Output conflict identifiers as JSON.');
   }
 
@@ -61,33 +69,244 @@ class ParticipantFieldContextAudit extends Command
     try {
       $projectService = $this->appContainer->get(ProjectService::class);
       $audit = $this->appContainer->get(AuditService::class);
-      $conflicts = [];
-      foreach ($projectService->fetchAll() as $project) {
-        array_push($conflicts, ...$audit->findConflicts($project->getParticipantFields()));
-      }
+      $projects = $projectService->fetchAll();
+      $conflicts = $this->findFieldConflicts($projects, $audit);
+      $migration = $this->prepareMigration($projects, $projectService);
+      array_push($conflicts, ...$migration['conflicts']);
     } finally {
       $this->enableFilter(EntityManager::SOFT_DELETEABLE_FILTER, $state);
     }
 
     if ($input->getOption('json')) {
       $output->writeln(json_encode([
-        'scope' => 'unrestricted-cloud-field-data-only',
+        'scope' => 'cloud-field-data-and-participant-folder-collisions',
+        'migration_requested' => (bool)$input->getOption('migrate'),
         'conflicts' => $conflicts,
       ], JSON_THROW_ON_ERROR));
     } elseif (empty($conflicts)) {
-      $output->writeln('No field-context conflicts found. Folder paths and other migration prerequisites were not checked.');
+      $output->writeln('Migration preflight found no cloud-field or participant-folder conflicts.');
     } else {
       foreach ($conflicts as $conflict) {
-        $output->writeln(sprintf(
-          'Project %s, field %s, musician %s: %s',
-          $conflict['project_id'] ?? '?',
-          $conflict['field_id'] ?? '?',
-          $conflict['musician_id'] ?? '?',
-          $conflict['reason'],
-        ));
+        if (isset($conflict['path'])) {
+          $output->writeln(sprintf('Folder conflict at %s: %s', $conflict['path'], $conflict['reason']));
+        } else {
+          $output->writeln(sprintf(
+            'Project %s, field %s, musician %s: %s',
+            $conflict['project_id'] ?? '?',
+            $conflict['field_id'] ?? '?',
+            $conflict['musician_id'] ?? '?',
+            $conflict['reason'],
+          ));
+        }
       }
     }
 
-    return empty($conflicts) ? self::SUCCESS : self::FAILURE;
+    if (!empty($conflicts)) {
+      return self::FAILURE;
+    }
+    if (!$input->getOption('migrate')) {
+      return self::SUCCESS;
+    }
+
+    $entityManager = $this->appContainer->get(EntityManager::class);
+    $entityManager->beginTransaction();
+    try {
+      foreach ($migration['folder_moves'] as [$source, $destination]) {
+        $entityManager->registerPreFlushAction(
+          new Common\UndoableFolderRename($source, $destination, true),
+        );
+      }
+      foreach ($migration['folder_creates'] as $folder) {
+        $entityManager->registerPreFlushAction(
+          new Common\UndoableFolderRename('', $folder, true),
+        );
+      }
+      foreach ($migration['data_moves'] as $move) {
+        $entityManager->registerPreFlushAction($move);
+      }
+      foreach ($migration['fields_to_narrow'] as $field) {
+        $field->setParticipationContext(ParticipationContext::PARTICIPANTS);
+      }
+      $entityManager->flush();
+      $entityManager->commit();
+    } catch (\Throwable $exception) {
+      if ($entityManager->isTransactionActive()) {
+        $entityManager->rollback();
+      }
+      throw $exception;
+    }
+    $output->writeln('Business-contact folder and field-context migration completed.');
+    return self::SUCCESS;
+  }
+
+  /**
+   * @param iterable $projects
+   * @param AuditService $audit
+   *
+   * @return array
+   */
+  private function findFieldConflicts(iterable $projects, AuditService $audit):array
+  {
+    $conflicts = [];
+    foreach ($projects as $project) {
+      array_push($conflicts, ...$audit->findConflicts($project->getParticipantFields()));
+    }
+    return $conflicts;
+  }
+
+  /**
+   * Preflight all folder moves and paths for unrestricted cloud-field data.
+   *
+   * @param iterable $projects
+   * @param ProjectService $projectService
+   *
+   * @return array
+   */
+  private function prepareMigration(iterable $projects, ProjectService $projectService):array
+  {
+    /** @var UserStorage $storage */
+    $storage = $this->appContainer->get(UserStorage::class);
+    /** @var ProjectParticipantFieldsService $fieldsService */
+    $fieldsService = $this->appContainer->get(ProjectParticipantFieldsService::class);
+    $result = [
+      'conflicts' => [],
+      'folder_moves' => [],
+      'folder_creates' => [],
+      'data_moves' => [],
+      'fields_to_narrow' => [],
+    ];
+
+    foreach ($projects as $project) {
+      /** @var Entities\ProjectParticipantField $field */
+      foreach ($project->getParticipantFields() as $field) {
+        if ($field->getParticipationContext() === ParticipationContext::UNRESTRICTED
+            && in_array($field->getDataType(), [FieldDataType::CLOUD_FILE, FieldDataType::CLOUD_FOLDER], true)) {
+          $result['fields_to_narrow'][$field->getId()] = $field;
+        }
+      }
+      /** @var Entities\ProjectParticipant $participant */
+      foreach ($project->getParticipants() as $participant) {
+        if (!$participant->hasParticipationContext(ParticipationContext::ASSOCIATES)) {
+          continue;
+        }
+        $musician = $participant->getMusician();
+        $slug = $musician->getUserIdSlug();
+        if (empty($slug)) {
+          $result['conflicts'][] = [
+            'path' => '?',
+            'reason' => 'missing_user_id_slug',
+          ];
+          continue;
+        }
+        $sourceFolder = $projectService->getParticipantFolder($project, $musician, ParticipationContext::PARTICIPANTS);
+        $businessFolder = $projectService->getParticipantFolder($project, $musician, ParticipationContext::ASSOCIATES);
+        try {
+          $projectService->assertBusinessContactPathNoSlugCollision(
+            $project,
+            $musician,
+            $slug,
+            $musician->getOrganization(),
+          );
+        } catch (\RuntimeException $exception) {
+          $result['conflicts'][] = [
+            'path' => $businessFolder,
+            'reason' => $exception->getMessage(),
+          ];
+          continue;
+        }
+
+        $sourceNodeExists = $storage->get($sourceFolder) !== null;
+        $sourceExists = $storage->getFolder($sourceFolder) !== null;
+        $destinationExists = $storage->get($businessFolder) !== null;
+        if ($sourceNodeExists && !$sourceExists) {
+          $result['conflicts'][] = [
+            'path' => $sourceFolder,
+            'reason' => 'participant_path_is_not_a_folder',
+          ];
+          continue;
+        }
+        if ($sourceExists && $destinationExists) {
+          $result['conflicts'][] = [
+            'path' => $businessFolder,
+            'reason' => 'destination_folder_already_exists',
+          ];
+          continue;
+        }
+        if ($sourceExists) {
+          $result['folder_moves'][] = [$sourceFolder, $businessFolder];
+          if ($participant->hasParticipationContext(ParticipationContext::PARTICIPANTS)) {
+            $result['folder_creates'][] = $sourceFolder;
+          }
+        }
+
+        /** @var Entities\ProjectParticipantField $field */
+        foreach ($project->getParticipantFields() as $field) {
+          if ($field->getParticipationContext() !== ParticipationContext::UNRESTRICTED
+              || !in_array($field->getDataType(), [FieldDataType::CLOUD_FILE, FieldDataType::CLOUD_FOLDER], true)) {
+            continue;
+          }
+          $fieldName = $fieldsService->getFileSystemFieldName($field);
+          if ($field->getDataType() === FieldDataType::CLOUD_FOLDER
+              || $field->getMultiplicity() !== FieldMultiplicity::SIMPLE) {
+            $path = $sourceFolder . UserStorage::PATH_SEP . $fieldName;
+            if ($storage->getFolder($path) !== null) {
+              $result['data_moves'][] = new Common\UndoableFolderRename(
+                $businessFolder . UserStorage::PATH_SEP . $fieldName,
+                $path,
+                true,
+              );
+            } elseif ($this->participantHasFieldData($participant, $field)) {
+              $result['conflicts'][] = [
+                'path' => $path,
+                'reason' => 'recorded_field_folder_is_missing',
+              ];
+            }
+            continue;
+          }
+
+          foreach ($field->getFieldData() as $datum) {
+            if ($datum->getProjectParticipant() !== $participant || empty($datum->getOptionValue())) {
+              continue;
+            }
+            $extension = pathinfo($datum->getOptionValue(), PATHINFO_EXTENSION);
+            $baseName = $projectService->participantFilename($fieldName, $musician);
+            $fileName = empty($extension) ? $baseName : $baseName . '.' . $extension;
+            $path = $sourceFolder . UserStorage::PATH_SEP . $fileName;
+            if ($storage->get($path) === null) {
+              $result['conflicts'][] = [
+                'path' => $path,
+                'reason' => 'recorded_field_file_is_missing',
+              ];
+              continue;
+            }
+            $result['data_moves'][] = new Common\UndoableFileRename(
+              $businessFolder . UserStorage::PATH_SEP . $fileName,
+              $path,
+              true,
+            );
+          }
+        }
+      }
+    }
+
+    return $result;
+  }
+
+  /**
+   * @param Entities\ProjectParticipant $participant
+   * @param Entities\ProjectParticipantField $field
+   *
+   * @return bool
+   */
+  private function participantHasFieldData(
+    Entities\ProjectParticipant $participant,
+    Entities\ProjectParticipantField $field,
+  ):bool {
+    foreach ($field->getFieldData() as $datum) {
+      if ($datum->getProjectParticipant() === $participant) {
+        return true;
+      }
+    }
+    return false;
   }
 }

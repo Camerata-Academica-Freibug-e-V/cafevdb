@@ -1053,6 +1053,7 @@ class OrchestraSettingsController extends Controller
       case ConfigConstants::OUTBOX_FOLDER:
       case ConfigConstants::DOCUMENT_TEMPLATES_FOLDER:
       case ConfigConstants::PROJECT_PARTICIPANTS_FOLDER:
+      case ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER:
       case ConfigConstants::PROJECT_POSTERS_FOLDER:
       case ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER:
       case ConfigConstants::FINANCE_FOLDER:
@@ -1104,6 +1105,9 @@ class OrchestraSettingsController extends Controller
         switch ($parameter) {
           case ConfigConstants::PROJECT_PARTICIPANTS_FOLDER:
             $okMessage = $this->l->t('Participants-folder set to "%s".', $real);
+            break;
+          case ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER:
+            $okMessage = $this->l->t('Business-contacts folder set to "%s".', $real);
             break;
           case ConfigConstants::PROJECT_POSTERS_FOLDER:
             $okMessage = $this->l->t('Posters-folder set to "%s".', $real);

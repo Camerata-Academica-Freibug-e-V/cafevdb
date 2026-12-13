@@ -82,26 +82,33 @@ class MusicianEntityListener
   {
     // $this->logInfo('CHGSET ' . print_r($event->getEntityChangeSet(), true));
     $musicianId = $musician->getId();
-    $field = 'userIdSlug';
-    if ($event->hasChangedField($field)) {
-      $oldSlug = $event->getOldValue($field);
-      $newSlug = $event->getNewValue($field);
-
+    $slugChanged = $event->hasChangedField('userIdSlug');
+    $organizationChanged = $event->hasChangedField('organization');
+    if ($slugChanged || $organizationChanged) {
       /** @var ProjectService $projectService */
       $projectService = $this->appContainer->get(ProjectService::class);
-      $projectService->renameParticipantFolders($musician, $oldSlug, $newSlug);
-
-      $this->entityManager->registerPreCommitAction(
-        new GenericUndoable(
-          function() use ($musician, $newSlug) {
-            $rowAccessToken = $musician->getRowAccessToken();
-            if (!empty($rowAccessToken)) {
-              $rowAccessToken->setUserId($newSlug);
-              $this->flush();
-            }
-          },
-        )
+      $projectService->renameParticipantFoldersForIdentity(
+        $musician,
+        $slugChanged ? $event->getOldValue('userIdSlug') : $musician->getUserIdSlug(),
+        $slugChanged ? $event->getNewValue('userIdSlug') : $musician->getUserIdSlug(),
+        $organizationChanged ? $event->getOldValue('organization') : $musician->getOrganization(),
+        $organizationChanged ? $event->getNewValue('organization') : $musician->getOrganization(),
       );
+
+      if ($slugChanged) {
+        $newSlug = $event->getNewValue('userIdSlug');
+        $this->entityManager->registerPreCommitAction(
+          new GenericUndoable(
+            function() use ($musician, $newSlug) {
+              $rowAccessToken = $musician->getRowAccessToken();
+              if (!empty($rowAccessToken)) {
+                $rowAccessToken->setUserId($newSlug);
+                $this->flush();
+              }
+            },
+          )
+        );
+      }
     }
     $field = 'email';
     if ($event->hasChangedField($field)) {

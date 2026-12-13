@@ -33,6 +33,7 @@ class ProjectFoldersResponse extends \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\DT
   public function __construct(
     public string $balancesFolder,
     public string $projectParticipantsFolder,
+    public string $projectBusinessContactsFolder,
     public string $projectPostersFolder,
     public string $projectPublicDownloadsFolder,
     public string $projectsFolder,
@@ -56,6 +57,7 @@ class ProjectFoldersResponse extends \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\DT
     return new self(
       balancesFolder: $balancesFolder,
       projectParticipantsFolder: $projectParticipantsFolder,
+      projectBusinessContactsFolder: $projectBusinessContactsFolder,
       projectPostersFolder: $projectPostersFolder,
       projectPublicDownloadsFolder: $projectPublicDownloadsFolder,
       projectsFolder: $projectsFolder,

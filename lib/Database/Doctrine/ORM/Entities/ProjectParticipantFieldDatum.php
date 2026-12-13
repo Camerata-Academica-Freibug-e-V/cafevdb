@@ -478,10 +478,7 @@ class ProjectParticipantFieldDatum implements \ArrayAccess
       return null;
     }
     $fieldContext = $field->getParticipationContext();
-    $participantContext = $participant->getParticipationContext();
-    if ($fieldContext != ParticipationContext::UNRESTRICTED
-        && $participantContext != ParticipationContext::UNRESTRICTED
-        && $fieldContext != $participantContext) {
+    if (!$participant->hasParticipationContext($fieldContext)) {
       return null;
     }
 

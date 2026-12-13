@@ -563,13 +563,14 @@ class Project implements \ArrayAccess
   public function getParticipants(
     string|ParticipationContext $participationContext = ParticipationContext::UNRESTRICTED,
   ): Collection {
-    switch (ParticipationContext::get($participationContext)) {
+    $participationContext = ParticipationContext::get($participationContext);
+    switch ($participationContext) {
       case ParticipationContext::UNRESTRICTED:
         return $this->participants;
       case ParticipationContext::ASSOCIATES:
       case ParticipationContext::PARTICIPANTS:
         return $this->participants->filter(
-          fn(ProjectParticipant $participant) => $participant->getParticipationContext() == $participationContext,
+          fn(ProjectParticipant $participant) => $participant->hasParticipationContext($participationContext),
         );
       default:
         throw new InvalidArgumentException('Invalid participation context "' . $participationContext . '".');

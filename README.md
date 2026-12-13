@@ -36,9 +36,15 @@ Participant-field folders
 To identify recorded data that prevents changing unrestricted cloud-file or
 cloud-folder fields to participants-only, run
 `occ cafevdb:projects:business-contacts:check-field-contexts`. Add `--json` for
-machine-readable identifiers. This read-only check includes soft-deleted data;
-it does not inspect folder paths or perform a migration. Exit status is nonzero
-if conflicts are found. Treat its output as potentially identifying information.
+machine-readable identifiers. The check includes soft-deleted field data and
+checks existing participant-folder destinations and referenced cloud files.
+Add `--migrate` to move existing associate folders, keep unrestricted cloud-field
+data under the participants path, and narrow unrestricted cloud fields to
+participants. Migration is all-or-nothing: any reported conflict aborts before
+changes are made, and failures during application roll back the filesystem moves
+along with the database transaction. Exit status is nonzero if conflicts are
+found. Treat its output as potentially identifying information.
+
 Changes to a field's context are rejected if retained data belongs to someone
 outside the target context; a person with both roles belongs to both contexts.
 

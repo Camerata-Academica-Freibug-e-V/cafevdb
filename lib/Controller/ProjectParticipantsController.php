@@ -534,12 +534,28 @@ class ProjectParticipantsController extends Controller
             break;
 
           case FieldDataType::CLOUD_FILE:
-            $prefixPath = $this->projectService->ensureParticipantFolder($project, $musician, dry: true);
+            $context = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+              ? ParticipationContext::ASSOCIATES
+              : ParticipationContext::PARTICIPANTS;
+            $prefixPath = $this->projectService->ensureParticipantFolder(
+              $project,
+              $musician,
+              dry: true,
+              context: $context,
+            );
             $filePath = $prefixPath . $subDirPrefix . UserStorage::PATH_SEP . $fieldDatum->getOptionValue();
             break;
 
           case FieldDataType::CLOUD_FOLDER:
-            $prefixPath = $this->projectService->ensureParticipantFolder($project, $musician, dry: true);
+            $context = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+              ? ParticipationContext::ASSOCIATES
+              : ParticipationContext::PARTICIPANTS;
+            $prefixPath = $this->projectService->ensureParticipantFolder(
+              $project,
+              $musician,
+              dry: true,
+              context: $context,
+            );
             $filePath = $prefixPath . $subDirPrefix . UserStorage::PATH_SEP . $fileName;
             break;
 
@@ -628,13 +644,23 @@ class ProjectParticipantsController extends Controller
         $field = $this->getDatabaseRepository(Entities\ProjectParticipantField::class)->find($fieldId);
         $fieldDataType = $field->getDataType();
         $multiplicity = $field->getMultiplicity();
+        $context = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+          ? ParticipationContext::ASSOCIATES
+          : ParticipationContext::PARTICIPANTS;
 
         $folderPath = $filePath = '';
 
         switch ($fieldDataType) {
           case FieldDataType::CLOUD_FOLDER:
           case FieldDataType::CLOUD_FILE:
-            $pathChain = [ $this->projectService->ensureParticipantFolder($project, $musician, dry: true), ];
+            $pathChain = [
+              $this->projectService->ensureParticipantFolder(
+                $project,
+                $musician,
+                dry: true,
+                context: $context,
+              ),
+            ];
             if ($subDir) {
               $pathChain[] = $subDir;
               $subDir .= UserStorage::PATH_SEP;
@@ -683,7 +709,12 @@ class ProjectParticipantsController extends Controller
 
         // ensure the per-participant folder exists, even for data-base
         // uploads as it contains a mount-point in this case.
-        $this->projectService->ensureParticipantFolder($project, $musician, dry: false);
+        $this->projectService->ensureParticipantFolder(
+          $project,
+          $musician,
+          dry: false,
+          context: $context,
+        );
 
         $uploads = [];
         foreach ($files as $file) {

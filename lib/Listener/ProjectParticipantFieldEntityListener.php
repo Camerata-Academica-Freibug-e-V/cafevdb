@@ -63,6 +63,8 @@ class ProjectParticipantFieldEntityListener
   /** {@inheritdoc} */
   public function prePersist(Entities\ProjectParticipantField $entity, ORMEvent\PrePersistEventArgs $event)
   {
+    $this->validateCloudFieldContext($entity, true);
+
     // make sure that the field is publicly readable if it has an associated
     // ProjectEvent
     if ($entity->getParticipantAccess() == Types\EnumAccessPermission::NONE && !empty($entity->getProjectEvent())) {
@@ -83,9 +85,10 @@ class ProjectParticipantFieldEntityListener
   /** {@inheritdoc} */
   public function preUpdate(Entities\ProjectParticipantField $entity, ORMEvent\PreUpdateEventArgs $event)
   {
-    if ($event->hasChangedField('participationContext')) {
-      $this->validateFieldContextChange($entity, ParticipationContext::get($event->getNewValue('participationContext')));
-    }
+    $this->validateCloudFieldContext(
+      $entity,
+      $event->hasChangedField('participationContext') || $event->hasChangedField('dataType'),
+    );
 
     // make sure that the field is publicly readable if it has an associated
     // ProjectEvent
@@ -149,6 +152,29 @@ class ProjectParticipantFieldEntityListener
         ),
       );
     }
+  }
+
+  /**
+   * @param Entities\ProjectParticipantField $field
+   * @param bool $contextChanged
+   *
+   * @return void
+   */
+  private function validateCloudFieldContext(Entities\ProjectParticipantField $field, bool $contextChanged):void
+  {
+    if (!$contextChanged) {
+      return;
+    }
+    if (!in_array($field->getDataType(), [DataType::CLOUD_FILE, DataType::CLOUD_FOLDER], true)) {
+      return;
+    }
+    $context = $field->getParticipationContext();
+    if ($context === ParticipationContext::UNRESTRICTED) {
+      throw new EnduserNotificationException(
+        $this->appContainer->get(IL10N::class)->t('Cloud fields must be restricted to participants or associates.'),
+      );
+    }
+    $this->validateFieldContextChange($field, $context);
   }
 
   /** @return ProjectParticipantFieldsService */

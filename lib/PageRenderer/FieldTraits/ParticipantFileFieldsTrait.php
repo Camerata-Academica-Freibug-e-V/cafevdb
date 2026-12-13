@@ -40,6 +40,7 @@ use OCA\CAFEVDB\Database\Legacy\PME\PHPMyEdit;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldMultiplicity as FieldMultiplicity;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType as FieldDataType;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext as ParticipationContext;
 
 use OCA\CAFEVDB\Common\Util;
 
@@ -90,7 +91,16 @@ trait ParticipantFileFieldsTrait
   protected function cloudFileUploadRowHtml(mixed $optionValue, int $fieldId, ?string $optionKey, ?string $subDir, ?string $fileBase, Entities\Musician $musician):string
   {
     $project = ($project ?? $this->project) ?? null;
-    $participantFolder = $this->projectService->ensureParticipantFolder($project, $musician);
+    /** @var Entities\ProjectParticipantField $field */
+    $field = $this->findEntity(Entities\ProjectParticipantField::class, $fieldId);
+    $context = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+      ? ParticipationContext::ASSOCIATES
+      : ParticipationContext::PARTICIPANTS;
+    $participantFolder = $this->projectService->ensureParticipantFolder(
+      $project,
+      $musician,
+      context: $context,
+    );
     // make sure $subDir exists
     if (!empty($subDir)) {
       $subDirPrefix = UserStorage::PATH_SEP . $subDir;
@@ -336,7 +346,15 @@ trait ParticipantFileFieldsTrait
     if (!empty($subFolder)) {
       $pathChain[] = $subFolder;
     }
-    $participantFolder = $this->projectService->ensureParticipantFolder($project, $musician, dry: true);
+    $context = !empty($field) && $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+      ? ParticipationContext::ASSOCIATES
+      : ParticipationContext::PARTICIPANTS;
+    $participantFolder = $this->projectService->ensureParticipantFolder(
+      $project,
+      $musician,
+      dry: true,
+      context: $context,
+    );
     array_unshift($pathChain, $participantFolder);
 
     $filesAppLink = null;

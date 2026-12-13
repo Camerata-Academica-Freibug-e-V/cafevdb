@@ -89,6 +89,7 @@ class ConfigConstants
   public const SHARED_FOLDER = 'shared' . self::FOLDER_PREFIX;
   public const PROJECTS_FOLDER = 'projects' . self::FOLDER_PREFIX;
   public const PROJECT_PARTICIPANTS_FOLDER = 'projectParticipants' . self::FOLDER_PREFIX;
+  public const PROJECT_BUSINESS_CONTACTS_FOLDER = 'projectBusinessContacts' . self::FOLDER_PREFIX;
   public const PROJECT_POSTERS_FOLDER = 'projectPosters' . self::FOLDER_PREFIX;
   public const PROJECT_PUBLIC_DOWNLOADS_FOLDER = 'projectPublicDownloads' . self::FOLDER_PREFIX;
   public const FINANCE_FOLDER = 'finance' . self::FOLDER_PREFIX;
@@ -105,6 +106,7 @@ class ConfigConstants
     self::SHARED_FOLDER,
     self::PROJECTS_FOLDER,
     self::PROJECT_PARTICIPANTS_FOLDER,
+    self::PROJECT_BUSINESS_CONTACTS_FOLDER,
     self::PROJECT_POSTERS_FOLDER,
     self::PROJECT_PUBLIC_DOWNLOADS_FOLDER,
     self::FINANCE_FOLDER,

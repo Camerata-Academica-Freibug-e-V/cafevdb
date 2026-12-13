@@ -82,6 +82,7 @@ class ProjectService
   const FOLDER_TYPE_PROJECT = 'project';
   const FOLDER_TYPE_PARTICIPANTS = 'participants';
   const FOLDER_TYPE_PARTICIPANTS_TEMPLATE = self::FOLDER_TYPE_PARTICIPANTS . 'template';
+  const FOLDER_TYPE_BUSINESS_CONTACTS = 'businessContacts';
   const FOLDER_TYPE_POSTERS = 'posters';
   const FOLDER_TYPE_DOWNLOADS = 'downloads';
   const FOLDER_TYPE_BALANCE = 'balance';
@@ -92,6 +93,7 @@ class ProjectService
   public const PROJECT_FOLDER_CONFIG_KEYS = [
     ConfigConstants::PROJECTS_FOLDER,
     ConfigConstants::PROJECT_PARTICIPANTS_FOLDER,
+    ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER,
     ConfigConstants::PROJECT_POSTERS_FOLDER,
     ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER,
     ConfigConstants::BALANCES_FOLDER,
@@ -568,6 +570,7 @@ class ProjectService
       switch ($key) {
         case ConfigConstants::PROJECTS_FOLDER:
         case ConfigConstants::PROJECT_PARTICIPANTS_FOLDER:
+        case ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER:
         case ConfigConstants::PROJECT_POSTERS_FOLDER:
         case ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER:
           $projectsFolder = $sharedFolder
@@ -613,6 +616,7 @@ class ProjectService
         $this->appL10n()->t(ConfigConstants::PROJECT_SKELETON_FOLDER),
       ]);
       $participantsFolder = $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
+      $businessContactsFolder = $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
       $postersFolder = $this->getConfigValue(ConfigConstants::PROJECT_POSTERS_FOLDER);
       $downloadsFolder = $this->getConfigValue(ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER);
       $balancesFolder  = $this->getConfigValue(ConfigConstants::BALANCES_FOLDER);
@@ -624,6 +628,7 @@ class ProjectService
         self::FOLDER_TYPE_BALANCE => $balanceSkeleton,
         self::FOLDER_TYPE_PROJECT => $managementSkeleton,
         self::FOLDER_TYPE_PARTICIPANTS => $managementSkeleton . Constants::PATH_SEP . $participantsFolder,
+        self::FOLDER_TYPE_BUSINESS_CONTACTS => $managementSkeleton . Constants::PATH_SEP . $businessContactsFolder,
         self::FOLDER_TYPE_POSTERS => $managementSkeleton . Constants::PATH_SEP . $postersFolder,
         self::FOLDER_TYPE_DOWNLOADS => $managementSkeleton . Constants::PATH_SEP . $downloadsFolder,
       ];
@@ -645,7 +650,7 @@ class ProjectService
    * @param null|string $only If a string create only this folder, can be one
    * of self::FOLDER_TYPE_PROJECT, self::FOLDER_TYPE_BALANCE,
    * self::FOLDER_TYPE_PARTICIPANTS, self::FOLDER_TYPE_POSTERS,
-   * self::FOLDER_TYPE_DOWNLOADS.
+   * self::FOLDER_TYPE_DOWNLOADS, self::FOLDER_TYPE_BUSINESS_CONTACTS.
    *
    * @param bool $dry Just create the name, but do not perform any
    * file-system operations.
@@ -668,6 +673,7 @@ class ProjectService
     $projectsFolder = $this->getConfigValue(ConfigConstants::PROJECTS_FOLDER);
     $financeFolder = $this->getConfigValue(ConfigConstants::FINANCE_FOLDER);
     $participantsFolder = $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
+    $businessContactsFolder = $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
     $postersFolder = $this->getConfigValue(ConfigConstants::PROJECT_POSTERS_FOLDER);
     $downloadsFolder = $this->getConfigValue(ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER);
     $balancesFolder  = $this->getConfigValue(ConfigConstants::BALANCES_FOLDER);
@@ -700,6 +706,12 @@ class ProjectService
         $pathPrefix,
         $participantsFolder,
       ],
+      self::FOLDER_TYPE_BUSINESS_CONTACTS => [
+        $sharedFolder,
+        $projectsFolder,
+        $pathPrefix,
+        $businessContactsFolder,
+      ],
       self::FOLDER_TYPE_POSTERS => [
         $sharedFolder,
         $projectsFolder,
@@ -726,6 +738,10 @@ class ProjectService
           if (!empty($only)
               || $key == self::FOLDER_TYPE_PROJECT
               || $key == self::FOLDER_TYPE_BALANCE) {
+            if ($key === self::FOLDER_TYPE_BUSINESS_CONTACTS) {
+              $returnPaths[$key] = $destinationPath;
+              continue;
+            }
             $skeletonPath = $skeletonPaths[$key];
             $this->userStorage->copyTree($skeletonPath, $destinationPath, $skeletonExclude[$key] ?? null);
           }
@@ -1036,12 +1052,31 @@ class ProjectService
    * @param bool $dry If true then just create the name, do not
    * perform any file-system operations.
    *
+   * @param ParticipationContext $context Folder context.
+   *
    * @return string Folder path.
    */
-  public function ensureParticipantFolder(Entities\Project $project, Entities\Musician $musician, bool $dry = false):string
-  {
-    list(self::FOLDER_TYPE_PARTICIPANTS => $parentPath,) = $this->ensureProjectFolders($project, only: self::FOLDER_TYPE_PARTICIPANTS, dry: $dry);
+  public function ensureParticipantFolder(
+    Entities\Project $project,
+    Entities\Musician $musician,
+    bool $dry = false,
+    ParticipationContext $context = ParticipationContext::PARTICIPANTS,
+  ):string {
+    if ($context === ParticipationContext::UNRESTRICTED) {
+      throw new InvalidArgumentException('A participant folder requires a specific participation context.');
+    }
+    $folderType = $context === ParticipationContext::ASSOCIATES
+      ? self::FOLDER_TYPE_BUSINESS_CONTACTS
+      : self::FOLDER_TYPE_PARTICIPANTS;
+    $parentPath = $this->ensureProjectFolders($project, only: $folderType, dry: $dry)[$folderType];
     $userIdSlug = $this->musicianService->ensureUserIdSlug($musician);
+    if ($context === ParticipationContext::ASSOCIATES && !empty($musician->getOrganization())) {
+      $this->assertBusinessContactPathNoSlugCollision($project, $musician, $userIdSlug, $musician->getOrganization());
+      $organization = self::organizationFolderName($this->transliterate($musician->getOrganization()));
+      $parentPath .= Constants::PATH_SEP . $organization;
+    } elseif ($context === ParticipationContext::ASSOCIATES) {
+      $this->assertBusinessContactPathNoSlugCollision($project, $musician, $userIdSlug, null);
+    }
     $participantFolder = $parentPath . Constants::PATH_SEP . $userIdSlug;
     if (!$dry) {
       $this->userStorage->ensureFolder($participantFolder);
@@ -1061,26 +1096,106 @@ class ProjectService
    *
    * @param Entities\Musician $musician Database entity.
    *
+   * @param ParticipationContext $context Folder context.
+   *
    * @return string
    */
-  public function getParticipantFolder(Entities\Project $project, Entities\Musician $musician):string
-  {
-    $sharedFolder   = $this->getConfigValue(ConfigConstants::SHARED_FOLDER);
-    $projectsFolder = $this->getConfigValue(ConfigConstants::PROJECTS_FOLDER);
-    $participantsFolder = $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
+  public function getParticipantFolder(
+    Entities\Project $project,
+    Entities\Musician $musician,
+    ParticipationContext $context = ParticipationContext::PARTICIPANTS,
+  ):string {
+    if ($context === ParticipationContext::UNRESTRICTED) {
+      throw new InvalidArgumentException('A participant folder requires a specific participation context.');
+    }
     $userIdSlug = $musician->getUserIdSlug();
     if (empty($userIdSlug)) {
-      return null;
+      throw new RuntimeException('Cannot construct a participant folder without a user-id slug.');
     }
 
-    return Constants::PATH_SEP . implode(
-      Constants::PATH_SEP, [
-        $sharedFolder,
-        $projectsFolder,
-        $this->getProjectPathPrefix($project),
-        $participantsFolder,
-        $userIdSlug,
-      ]);
+    return $this->participantFolderPath($project, $userIdSlug, $context, $musician->getOrganization());
+  }
+
+  /**
+   * @param Entities\Project $project
+   * @param string $userIdSlug
+   * @param ParticipationContext $context
+   * @param null|string $organization
+   *
+   * @return string
+   */
+  private function participantFolderPath(
+    Entities\Project $project,
+    string $userIdSlug,
+    ParticipationContext $context,
+    ?string $organization,
+  ):string {
+    $folder = $context === ParticipationContext::ASSOCIATES
+      ? $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts')
+      : $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
+    $components = [
+      $this->getConfigValue(ConfigConstants::SHARED_FOLDER),
+      $this->getConfigValue(ConfigConstants::PROJECTS_FOLDER),
+      $this->getProjectPathPrefix($project),
+      $folder,
+    ];
+    if ($context === ParticipationContext::ASSOCIATES && !empty($organization)) {
+      $components[] = self::organizationFolderName($this->transliterate($organization));
+    }
+    $components[] = $userIdSlug;
+    return Constants::PATH_SEP . implode(Constants::PATH_SEP, $components);
+  }
+
+  /**
+   * @param Entities\Project $project
+   * @param Entities\Musician $musician
+   * @param string $userIdSlug
+   * @param null|string $organization
+   *
+   * @return void
+   */
+  public function assertBusinessContactPathNoSlugCollision(
+    Entities\Project $project,
+    Entities\Musician $musician,
+    string $userIdSlug,
+    ?string $organization,
+  ):void {
+    $component = empty($organization)
+      ? $userIdSlug
+      : self::organizationFolderName($this->transliterate($organization));
+    foreach ($project->getParticipants() as $participant) {
+      $otherMusician = $participant->getMusician();
+      if ($otherMusician === $musician || !$participant->hasParticipationContext(ParticipationContext::ASSOCIATES)) {
+        continue;
+      }
+      if (empty($organization) && !empty($otherMusician->getOrganization())) {
+        $otherOrganization = self::organizationFolderName($this->transliterate($otherMusician->getOrganization()));
+        if ($otherOrganization === $component) {
+          throw new RuntimeException('Business-contact folder conflicts with an organization folder: ' . $component);
+        }
+      } elseif (!empty($organization) && !empty($otherMusician->getOrganization())
+          && $otherMusician->getOrganization() !== $organization
+          && self::organizationFolderName($this->transliterate($otherMusician->getOrganization())) === $component) {
+        throw new RuntimeException('Different organizations map to the same folder: ' . $component);
+      } elseif (!empty($organization) && empty($otherMusician->getOrganization())
+          && $otherMusician->getUserIdSlug() === $component) {
+        throw new RuntimeException('Organization folder conflicts with a business-contact folder: ' . $component);
+      }
+    }
+  }
+
+  /**
+   * @param string $organization
+   *
+   * @return string Stable filesystem-safe organization folder component.
+   */
+  public static function organizationFolderName(string $organization):string
+  {
+    $slug = strtolower(trim((string)preg_replace('/[^a-zA-Z0-9]+/', '-', $organization), '-'));
+    if ($slug === '') {
+      throw new InvalidArgumentException('The organization name cannot be converted to a folder name.');
+    }
+    return $slug;
   }
 
   /**
@@ -1284,91 +1399,143 @@ class ProjectService
    */
   public function renameParticipantFolders(Entities\Musician $musician, string $oldUserIdSlug, string $newUserIdSlug):void
   {
+    $oldOrganization = $musician->getOrganization();
+    $newOrganization = $musician->getOrganization();
+    $this->renameParticipantFoldersForIdentity(
+      $musician,
+      $oldUserIdSlug,
+      $newUserIdSlug,
+      $oldOrganization,
+      $newOrganization,
+    );
+  }
+
+  /**
+   * @param Entities\Musician $musician
+   * @param string $oldUserIdSlug
+   * @param string $newUserIdSlug
+   * @param null|string $oldOrganization
+   * @param null|string $newOrganization
+   *
+   * @return void
+   */
+  public function renameParticipantFoldersForIdentity(
+    Entities\Musician $musician,
+    string $oldUserIdSlug,
+    string $newUserIdSlug,
+    ?string $oldOrganization,
+    ?string $newOrganization,
+  ):void {
     $softDeleteableState = $this->disableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
 
     /** @var Entities\ProjectParticipant $projectParticipant */
     foreach ($musician->getProjectParticipation() as $projectParticipant) {
       $project = $projectParticipant->getProject();
+      foreach ([ ParticipationContext::PARTICIPANTS, ParticipationContext::ASSOCIATES ] as $context) {
+        if (!$projectParticipant->hasParticipationContext($context)) {
+          continue;
+        }
+        $oldOrganizationForContext = $context === ParticipationContext::ASSOCIATES ? $oldOrganization : null;
+        $newOrganizationForContext = $context === ParticipationContext::ASSOCIATES ? $newOrganization : null;
+        if ($context === ParticipationContext::ASSOCIATES) {
+          $this->assertBusinessContactPathNoSlugCollision(
+            $project,
+            $musician,
+            $newUserIdSlug,
+            $newOrganizationForContext,
+          );
+        }
+        $oldFolderPath = empty($oldUserIdSlug)
+          ? null
+          : $this->participantFolderPath(
+            $project,
+            $oldUserIdSlug,
+            $context,
+            $oldOrganizationForContext,
+          );
+        $newFolderPath = $this->participantFolderPath(
+          $project,
+          $newUserIdSlug,
+          $context,
+          $newOrganizationForContext,
+        );
 
-      $participantsFolder = $this->getProjectFolder($project, ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
+        if ($oldFolderPath === $newFolderPath) {
+          continue;
+        }
+        $sourceExists = $oldFolderPath !== null && $this->userStorage->get($oldFolderPath) !== null;
+        if ($sourceExists) {
+          if ($this->userStorage->get($newFolderPath) !== null) {
+            throw new RuntimeException('Cannot move participant folder because the destination already exists: ' . $newFolderPath);
+          }
+        } elseif ($oldFolderPath !== null) {
+          continue;
+        }
+        $this->entityManager->registerPreFlushAction(
+          new Common\UndoableFolderRename($oldFolderPath, $newFolderPath, true /* gracefully */)
+        );
 
-      $newFolderPath = $participantsFolder . Constants::PATH_SEP . $newUserIdSlug;
-
-      if (!empty($oldUserIdSlug)) {
-
-        $oldFolderPath = $participantsFolder . Constants::PATH_SEP . $oldUserIdSlug;
-
-        // apart from the project folder the user-id-slug is also potentially
-        // part of the file-name of several files.
-
+        if (empty($oldUserIdSlug)) {
+          continue;
+        }
         /** @var Entities\ProjectParticipantFieldDatum $fieldDatum */
         foreach ($projectParticipant->getParticipantFieldsData() as $fieldDatum) {
           /** @var Entities\ProjectParticipantField $field */
           $field = $fieldDatum->getField();
-          if ($field->getDataType() != FieldDataType::CLOUD_FILE) {
+          if ($field->getDataType() !== FieldDataType::CLOUD_FILE) {
             continue;
           }
-
-          $project = $field->getProject();
+          $fieldContext = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+            ? ParticipationContext::ASSOCIATES
+            : ParticipationContext::PARTICIPANTS;
+          if ($fieldContext !== $context) {
+            continue;
+          }
           $extension = pathinfo($fieldDatum->getOptionValue(), PATHINFO_EXTENSION);
-
           $fileSystemFieldName = $this->participantFieldsService->getFileSystemFieldName($field);
-
-          // @todo: this should be moved to the ProjectParticipantFieldsService
-          if ($field->getMultiplicity() == FieldMultiplicity::SIMPLE) {
-            // name based on field name
+          if ($field->getMultiplicity() === FieldMultiplicity::SIMPLE) {
             $nameBase = $fileSystemFieldName;
             $subDir = '';
           } else {
-            // name based on option label
             $nameBase = $this->participantFieldsService->getFileSystemOptionLabel($fieldDatum->getDataOption());
             $subDir = $fileSystemFieldName . Constants::PATH_SEP;
           }
           $oldFilePath =
-            $oldFolderPath . Constants::PATH_SEP
+            $newFolderPath . Constants::PATH_SEP
             . $subDir
             . $this->participantFilename($nameBase, $oldUserIdSlug)
             . '.' . $extension;
-
           $newFilePath =
-            $oldFolderPath . Constants::PATH_SEP
+            $newFolderPath . Constants::PATH_SEP
             . $subDir
             . $this->participantFilename($nameBase, $newUserIdSlug)
             . '.' . $extension;
-
-          $this->logInfo('Try rename files ' . $oldFilePath . ' -> ' . $newFilePath);
-
+          if ($oldFilePath === $newFilePath) {
+            continue;
+          }
           $this->entityManager->registerPreFlushAction(
             new Common\UndoableFileRename($oldFilePath, $newFilePath, true /* gracefully */)
           );
         }
-
-      } else {
-        $oldFolderPath = null;
       }
-
-      $this->logInfo('Try rename folders ' . $oldFolderPath . ' -> ' . $newFolderPath);
-
-      // rename the project folder, this is the "easy" part
-      $this->entityManager->registerPreFlushAction(
-        new Common\UndoableFolderRename($oldFolderPath, $newFolderPath, true /* gracefully */)
-      );
     }
 
-    // Adjust the mount-points of the database storage. Undo is not necessary
-    // as it is handled by a roll-back.
-    $this->entityManager->registerPreFlushAction(
-      new Common\GenericUndoable(function() use ($oldUserIdSlug, $newUserIdSlug) {
-        $storages = $this->getDatabaseRepository(Entities\DatabaseStorage::class)->findBy([
-          'storageId' => '%' . $oldUserIdSlug . '%'
-        ]);
-        /** @var Entities\DatabaseStorage $storage */
-        foreach ($storages as $storage) {
-          $oldStorageId = $storage->getStorageId();
-          $newStorageId = str_replace($oldUserIdSlug, $newUserIdSlug, $oldStorageId);
-          $storage->setStorageId($newStorageId);
-        }
-      }));
+    if ($oldUserIdSlug !== $newUserIdSlug) {
+      // Adjust the mount-points of the database storage. Undo is not necessary
+      // as it is handled by a roll-back.
+      $this->entityManager->registerPreFlushAction(
+        new Common\GenericUndoable(function() use ($oldUserIdSlug, $newUserIdSlug) {
+          $storages = $this->getDatabaseRepository(Entities\DatabaseStorage::class)->findBy([
+            'storageId' => '%' . $oldUserIdSlug . '%'
+          ]);
+          /** @var Entities\DatabaseStorage $storage */
+          foreach ($storages as $storage) {
+            $oldStorageId = $storage->getStorageId();
+            $newStorageId = str_replace($oldUserIdSlug, $newUserIdSlug, $oldStorageId);
+            $storage->setStorageId($newStorageId);
+          }
+        }));
+    }
 
     $softDeleteableState && $this->enableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
   }

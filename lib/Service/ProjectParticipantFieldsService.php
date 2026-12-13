@@ -580,7 +580,15 @@ class ProjectParticipantFieldsService
     /** @var ProjectService $projectService */
     $projectService = $this->di(ProjectService::class);
 
-    $participantFolder = $projectService->ensureParticipantFolder($field->getProject(), $musician, dry: $dry);
+    $context = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+      ? ParticipationContext::ASSOCIATES
+      : ParticipationContext::PARTICIPANTS;
+    $participantFolder = $projectService->ensureParticipantFolder(
+      $field->getProject(),
+      $musician,
+      dry: $dry,
+      context: $context,
+    );
 
     switch ($field->getDataType()) {
       case FieldDataType::CLOUD_FOLDER:
@@ -1927,11 +1935,22 @@ class ProjectParticipantFieldsService
     /** @var ProjectService $projectService */
     $projectService = $this->di(ProjectService::class);
     $project = $field->getProject();
+    $context = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+      ? ParticipationContext::ASSOCIATES
+      : ParticipationContext::PARTICIPANTS;
 
     /** @var Entities\ProjectParticipant $participant */
     foreach ($field->getProject()->getParticipants() as $participant) {
+      if (!$participant->hasParticipationContext($context)) {
+        continue;
+      }
       $musician = $participant->getMusician();
-      $participantsFolder = $projectService->ensureParticipantFolder($project, $musician, true);
+      $participantsFolder = $projectService->ensureParticipantFolder(
+        $project,
+        $musician,
+        true,
+        context: $context,
+      );
       switch ($type) {
         case FieldDataType::CLOUD_FOLDER:
           $oldPath = $participantsFolder . UserStorage::PATH_SEP . $oldName;
