@@ -338,6 +338,9 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       $this->assertOrganizationChanges($user, $projectPath, $documentFolder, $ids[0]);
     } finally {
       try {
+        if ($migrationsApplied && $this->entityManager->isTransactionActive()) {
+          $this->entityManager->rollback();
+        }
         Filesystem::tearDown();
         if ($mockProvider !== null) {
           $mockProvider->registerClassInstance(IUserConfig::class, $userConfig, global: true);
@@ -421,6 +424,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $colleague = (new Entities\Musician())
       ->setFirstName('Other')
       ->setSurName('Contact')
+      ->setEmail('other.contact@example.invalid')
       ->setOrganization('Acme Gmh');
     $colleagueParticipant = (new Entities\ProjectParticipant())
       ->setProject($musician->getProjectParticipantOf($this->project->getId())->getProject())
