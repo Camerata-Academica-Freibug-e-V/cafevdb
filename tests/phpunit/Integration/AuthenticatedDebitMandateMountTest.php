@@ -437,12 +437,6 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     };
     (new ConsoleApplication)->addCommand($command);
     $tester = new CommandTester($command);
-    $this->assertMigrationPreflightRejectsMissingSlug(
-      $tester,
-      $source,
-      $destination,
-      $root,
-    );
 
     $destinationMountPath = $root->getPath() . '/' . $destination . '/' . $documents . '/';
     $destinationMount = $mounts->find($destinationMountPath);
@@ -468,6 +462,12 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertSame('keep this file', $root->get($source . '/occupied-parent')->getContent());
     self::assertSame('business data', $root->get($source . '/business.txt')->getContent());
     $root->get($source . '/occupied-parent')->delete();
+    $this->assertMigrationPreflightRejectsMissingSlug(
+      $tester,
+      $source,
+      $destination,
+      $root,
+    );
 
     $queue = clone $appContainer->get(UndoableRunQueue::class);
     $queue->register(new UndoableBusinessContactMigration($source, $destination, true));
