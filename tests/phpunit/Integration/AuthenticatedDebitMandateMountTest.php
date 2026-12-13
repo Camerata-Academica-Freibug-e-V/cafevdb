@@ -472,6 +472,13 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       $this->entityManager->flush();
       $newPath = $businessRoot . '/' . ($organizationFolder === null ? '' : $organizationFolder . '/') . $slug;
       $newSecondPath = $secondBusinessRoot . '/' . ($organizationFolder === null ? '' : $organizationFolder . '/') . $slug;
+      $mounts = Server::get(IMountManager::class);
+      $newMountPath = '/' . $user->getUID() . '/files/' . $newPath . '/' . $documents . '/';
+      self::assertSame($newMountPath, $mounts->find($newMountPath)->getMountPoint());
+      if ($oldPath !== $newPath) {
+        $oldMountPath = '/' . $user->getUID() . '/files/' . $oldPath . '/' . $documents . '/';
+        self::assertNotSame($oldMountPath, $mounts->find($oldMountPath)->getMountPoint());
+      }
       Filesystem::tearDown();
       Filesystem::initMountPoints($user);
       $userFolder = $root->getUserFolder($user->getUID());
@@ -505,6 +512,30 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       $oldPath = $newPath;
       $oldSecondPath = $newSecondPath;
     }
+
+    $this->entityManager->beginTransaction();
+    try {
+      $musician->setOrganization('Temporary');
+      $this->entityManager->flush();
+      $temporaryPath = $businessRoot . '/temporary/' . $slug;
+      self::assertSame('contact file', $userFolder->get($temporaryPath . '/contact.txt')->getContent());
+      self::assertSame(
+        'signed mandate',
+        $userFolder->get($temporaryPath . '/' . $documents . '/' . $documentFolder . '/renamed-mandate')->getContent(),
+      );
+    } finally {
+      $this->entityManager->rollback();
+    }
+    $this->entityManager->clear();
+    $musician = $this->entityManager->find(Entities\Musician::class, $this->musician->getId());
+    self::assertNotNull($musician);
+    self::assertSame('', $musician->getOrganization());
+    self::assertSame('contact file', $userFolder->get($oldPath . '/contact.txt')->getContent());
+    self::assertSame(
+      $documentId,
+      $userFolder->get($oldPath . '/' . $documents . '/' . $documentFolder . '/renamed-mandate')->getId(),
+    );
+    self::assertFalse($userFolder->nodeExists($temporaryPath));
 
     $secondBusinessFolder = $userFolder->get($secondBusinessRoot);
     self::assertInstanceOf(Folder::class, $secondBusinessFolder);

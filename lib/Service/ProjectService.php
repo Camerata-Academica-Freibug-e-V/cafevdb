@@ -1477,7 +1477,9 @@ class ProjectService
             continue;
           }
           $this->entityManager->registerPreFlushAction(
-          new Common\UndoableFolderRename($oldFolderPath, $newFolderPath)
+            $oldFolderPath === null
+              ? new Common\UndoableFolderRename('', $newFolderPath)
+              : new Common\UndoableParticipantFolderRename($oldFolderPath, $newFolderPath, $this->getDocumentsFolderName())
           );
 
           if (empty($oldUserIdSlug)) {
