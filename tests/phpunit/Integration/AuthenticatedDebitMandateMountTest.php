@@ -418,9 +418,22 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       ->setProject($secondProject)
       ->setMusician($musician)
       ->setParticipationStatus(EnumParticipationStatus::ASSOCIATED);
+    $colleague = (new Entities\Musician())
+      ->setFirstName('Other')
+      ->setSurName('Contact')
+      ->setOrganization('Acme Gmh');
+    $colleagueParticipant = (new Entities\ProjectParticipant())
+      ->setProject($musician->getProjectParticipantOf($this->project->getId())->getProject())
+      ->setMusician($colleague)
+      ->setParticipationStatus(EnumParticipationStatus::ASSOCIATED);
+    $this->entityManager->beginTransaction();
     $this->entityManager->persist($secondProject);
     $this->entityManager->persist($secondParticipant);
+    $this->entityManager->persist($colleague);
+    $this->entityManager->persist($colleagueParticipant);
     $this->entityManager->flush();
+    $this->entityManager->commit();
+    $colleagueSlug = $colleague->getUserIdSlug();
     $secondProjectPath = $this->mockProvider->getConfigService()->getConfigValue(ConfigConstants::SHARED_FOLDER)
       . '/Projects/' . $projectService->getProjectPathPrefix($secondProject);
     $this->entityManager->clear();
@@ -432,6 +445,8 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $secondBusinessRoot = $secondProjectPath . '/BusinessContacts';
     $secondFolder = $userStorage->ensureFolderChain(explode('/', $secondBusinessRoot . '/' . $slug));
     $secondFolder->newFile('second.txt', 'second project');
+    $colleagueFolder = $userStorage->ensureFolderChain(explode('/', $businessRoot . '/acme-gmh/' . $colleagueSlug));
+    $colleagueFolder->newFile('other.txt', 'other contact');
     $oldPath = $businessRoot . '/' . $slug;
     $oldSecondPath = $secondBusinessRoot . '/' . $slug;
     $participantFolder = $userFolder->get($participantPath);
@@ -470,13 +485,17 @@ class AuthenticatedDebitMandateMountTest extends TestCase
         self::assertSame($documentId, $file->getId());
       }
       if ($organization === 'Acme Gmh') {
-        $otherFolder = $userFolder->get($businessRoot . '/acme-gmh');
-        self::assertInstanceOf(Folder::class, $otherFolder);
-        $otherFolder->newFolder('other-contact')->newFile('other.txt', 'other contact');
+        $project = $musician->getProjectParticipantOf($this->project->getId())->getProject();
+        try {
+          $projectService->assertBusinessContactPathNoSlugCollision($project, $musician, $slug, 'ACME GMH');
+          self::fail('Different organization names with the same folder slug must be rejected.');
+        } catch (\RuntimeException $exception) {
+          self::assertStringContainsString('Different organizations map to the same folder', $exception->getMessage());
+        }
       } elseif ($organization === 'Acme GmbH') {
         self::assertSame(
           'other contact',
-          $userFolder->get($businessRoot . '/acme-gmh/other-contact/other.txt')->getContent(),
+          $userFolder->get($businessRoot . '/acme-gmh/' . $colleagueSlug . '/other.txt')->getContent(),
         );
       }
       $oldPath = $newPath;
