@@ -571,7 +571,14 @@ class ProjectParticipantFieldsController extends Controller
                   $receivableAmounts[$musicianId] = $receivableDatum->getOptionValue();
                   if (!empty($receivableDatum->getSupportingDocument())) {
                     $projectService = $this->di(ProjectService::class);
-                    $projectService->ensureParticipantFolder($participant->getProject(), $musician);
+                    $context = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+                      ? ParticipationContext::ASSOCIATES
+                      : ParticipationContext::PARTICIPANTS;
+                    $projectService->ensureParticipantFolder(
+                      $participant->getProject(),
+                      $musician,
+                      context: $context,
+                    );
                   }
                 }
               } else {

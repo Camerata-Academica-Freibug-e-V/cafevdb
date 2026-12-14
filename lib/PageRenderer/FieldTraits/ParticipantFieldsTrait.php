@@ -2323,8 +2323,16 @@ GROUP BY " . $fdAlias . ".option_key",
     $optionValueName = $this->pme->cgiDataName(self::participantFieldValueFieldName($fieldId));
     $optionKeyName = $this->pme->cgiDataName(self::participantFieldKeyFieldName($fieldId));
 
+    $fieldContext = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+      ? ParticipationContext::ASSOCIATES
+      : ParticipationContext::PARTICIPANTS;
     $pathChain = [
-      'participantFolder' => $this->projectService->ensureParticipantFolder($this->project, $musician, dry: true),
+      'participantFolder' => $this->projectService->ensureParticipantFolder(
+        $this->project,
+        $musician,
+        dry: true,
+        context: $fieldContext,
+      ),
       'documentsFolders' => $this->getDocumentsFolderName(),
       'supportingDocumentsFolder' => $this->getSupportingDocumentsFolderName(),
       'liabilitiesReceivablesFolder' => $fieldDataType == FieldDataType::RECEIVABLES ? $this->getReceivablesFolderName() : $this->getLiabilitiesFolderName(),
