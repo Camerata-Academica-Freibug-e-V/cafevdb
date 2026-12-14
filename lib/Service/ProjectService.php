@@ -2567,15 +2567,29 @@ Whatever.',
 
       $this->flush();
 
+      $roleContext = $participationContext === ParticipationContext::ASSOCIATES
+        ? ParticipationContext::ASSOCIATES
+        : ParticipationContext::PARTICIPANTS;
       $this->entityManager->registerPreCommitAction(
         new Common\UndoableFolderCreate(
-          fn() => $this->ensureParticipantFolder($project, $musician, dry: true),
+          fn() => $this->ensureParticipantFolder(
+            $project,
+            $musician,
+            dry: true,
+            context: $roleContext,
+          ),
           gracefully: true,
         ));
 
       /** @var Entities\ProjectParticipantField $field */
       foreach ($project->getParticipantFields() as $field) {
         if ($field->getDataType() != FieldDataType::CLOUD_FOLDER) {
+          continue;
+        }
+        $fieldContext = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+          ? ParticipationContext::ASSOCIATES
+          : ParticipationContext::PARTICIPANTS;
+        if (!$participant->hasParticipationContext($fieldContext)) {
           continue;
         }
 
