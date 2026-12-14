@@ -121,19 +121,12 @@ final class CloudFieldContextMoveTest extends TestCase
     if ($occupied) {
       try {
         $service->handleChangeCloudFieldContext($field, $oldContext, $newContext);
-        self::assertCount(1, $guards);
-        if ($repeated) {
-          $this->expectException(RuntimeException::class);
-          $this->expectExceptionMessage('more than once');
-          $guards[0]->do();
-          return;
-        }
-        $guards[0]->do();
         self::fail('An occupied destination must not be overwritten.');
       } catch (RuntimeException $exception) {
         self::assertStringContainsString('destination already exists', $exception->getMessage());
       }
       self::assertSame([], $moves);
+      self::assertSame([], $guards);
       return;
     }
 
@@ -157,6 +150,12 @@ final class CloudFieldContextMoveTest extends TestCase
     self::assertCount(1, $moves);
     self::assertSame($source, (new ReflectionProperty(UndoableBusinessContactMigration::class, 'source'))->getValue($moves[0]));
     self::assertSame($destination, (new ReflectionProperty(UndoableBusinessContactMigration::class, 'destination'))->getValue($moves[0]));
+    self::assertCount(1, $guards);
+    if ($repeated) {
+      $this->expectException(RuntimeException::class);
+      $this->expectExceptionMessage('more than once');
+    }
+    $guards[0]->do();
   }
 
   /** @return array */
