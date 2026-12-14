@@ -62,6 +62,8 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\L10N\L10NFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\Registration::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Controller\DTO\MessagesResponse::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Controller\DTO\ValueResponse::class)]
+#[Attributes\UsesClass(UserStorage::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\AppInfo\AbstractApplication::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class)]
 class OrchestraSettingsControllerTest extends TestCase
@@ -172,10 +174,10 @@ class OrchestraSettingsControllerTest extends TestCase
     $config->setConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
     $oldRoot = $this->createStub(Folder::class);
     $oldRoot->method('getDirectoryListing')->willReturn($hasData ? [$this->createStub(File::class)] : []);
-    $project = $this->createStub(Folder::class);
+    $project = $this->createMock(Folder::class);
     $project->method('getName')->willReturn('Example');
-    $project->method('nodeExists')->with('BusinessContacts')->willReturn(true);
-    $project->method('get')->with('BusinessContacts')->willReturn($oldRoot);
+    $project->expects($this->once())->method('nodeExists')->with('BusinessContacts')->willReturn(true);
+    $project->expects($this->once())->method('get')->with('BusinessContacts')->willReturn($oldRoot);
     $projects = $this->createStub(Folder::class);
     $projects->method('getDirectoryListing')->willReturn([$project]);
     $this->userStorage->method('getFolder')->willReturn($projects);
