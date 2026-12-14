@@ -1473,10 +1473,15 @@ class ProjectService
           $oldOrganizationForContext = $context === ParticipationContext::ASSOCIATES ? $oldOrganization : null;
           $newOrganizationForContext = $context === ParticipationContext::ASSOCIATES ? $newOrganization : null;
           $hasContext = $projectParticipant->hasParticipationContext($context);
-          if ($context === ParticipationContext::ASSOCIATES && !$hasContext) {
-            if (empty($oldUserIdSlug)
-                || ($oldOrganizationForContext !== null && $oldOrganizationForContext !== ''
-                    && !preg_match('/[a-zA-Z0-9]/', $this->transliterate($oldOrganizationForContext)))) {
+          if ($context === ParticipationContext::ASSOCIATES) {
+            if (!$hasContext && empty($oldUserIdSlug)) {
+              continue;
+            }
+            if (!empty($oldUserIdSlug) && $oldOrganizationForContext !== null && $oldOrganizationForContext !== ''
+                && !preg_match('/[a-zA-Z0-9]/', $this->transliterate($oldOrganizationForContext))) {
+              if ($hasContext) {
+                $this->assertBusinessContactOrganizationNoCollision($project, $musician, $newOrganizationForContext);
+              }
               continue;
             }
           }

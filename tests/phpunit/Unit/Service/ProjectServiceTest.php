@@ -80,7 +80,8 @@ class ProjectServiceTest extends TestCase
    * @param bool $retainedFolder
    * @param array $expectedMoves
    * @param bool $associate
-   * @param bool $invalid
+   * @param null|class-string<\Throwable> $expectedException
+   * @param array $peerOrganizations
    *
    * @return void
    */
@@ -93,10 +94,20 @@ class ProjectServiceTest extends TestCase
     bool $retainedFolder,
     array $expectedMoves,
     bool $associate = false,
-    bool $invalid = false,
+    ?string $expectedException = null,
+    array $peerOrganizations = [],
   ): void {
+    $peers = [];
+    foreach ($peerOrganizations as $organization) {
+      $peer = $this->createStub(Entities\Musician::class);
+      $peer->method('getOrganization')->willReturn($organization);
+      $peerParticipant = $this->createStub(Entities\ProjectParticipant::class);
+      $peerParticipant->method('getMusician')->willReturn($peer);
+      $peerParticipant->method('hasParticipationContext')->willReturn(true);
+      $peers[] = $peerParticipant;
+    }
     $project = $this->createStub(Entities\Project::class);
-    $project->method('getParticipants')->willReturn(new ArrayCollection());
+    $project->method('getParticipants')->willReturn(new ArrayCollection($peers));
     $participant = $this->createStub(Entities\ProjectParticipant::class);
     $participant->method('getProject')->willReturn($project);
     $participant->method('hasParticipationContext')
@@ -147,8 +158,8 @@ class ProjectServiceTest extends TestCase
     (new ReflectionProperty(ProjectService::class, 'userStorage'))->setValue($service, $storage);
     (new ReflectionProperty(ProjectService::class, 'entityManager'))->setValue($service, $entityManager);
 
-    if ($invalid) {
-      $this->expectException(InvalidArgumentException::class);
+    if ($expectedException !== null) {
+      $this->expectException($expectedException);
     }
     $service->renameParticipantFoldersForIdentity($musician, $oldSlug, $newSlug, $oldOrganization, $newOrganization);
     self::assertSame($expectedMoves, $moves);
@@ -168,8 +179,21 @@ class ProjectServiceTest extends TestCase
         'old', 'old', 'Acme', 'Other', true,
         [['/Shared/Projects/Project/BusinessContacts/acme/old', '/Shared/Projects/Project/BusinessContacts/other/old']],
       ],
-      'invalid new organization with retained folder' => ['old', 'old', 'Acme', '!!!', true, [], false, true],
-      'invalid old organization for associate' => ['old', 'old', '!!!', 'Acme', false, [], true, true],
+      'invalid new organization with retained folder' => ['old', 'old', 'Acme', '!!!', true, [], false, InvalidArgumentException::class],
+      'correct invalid old organization for associate' => ['old', 'old', '!!!', 'Acme', false, [], true],
+      'clear invalid old organization for associate' => ['old', 'old', '!!!', null, false, [], true],
+      'invalid replacement for associate' => ['old', 'old', '!!!', '???', false, [], true, InvalidArgumentException::class],
+      'colliding replacement for associate' => ['old', 'old', '!!!', 'Acme', false, [], true, RuntimeException::class, ['ACME']],
+      'move regular folder while correcting invalid old organization' => [
+        'old', 'new', '!!!', 'Acme', false,
+        [['/Shared/Projects/Project/Participants/old', '/Shared/Projects/Project/Participants/new']],
+        true,
+      ],
+      'move active associate folder' => [
+        'old', 'old', 'Acme', 'Other', true,
+        [['/Shared/Projects/Project/BusinessContacts/acme/old', '/Shared/Projects/Project/BusinessContacts/other/old']],
+        true,
+      ],
     ];
   }
 
