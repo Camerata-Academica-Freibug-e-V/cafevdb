@@ -508,6 +508,7 @@ class ProjectsController extends Controller
           case ProjectService::FOLDER_TYPE_PROJECT:
           case ProjectService::FOLDER_TYPE_BALANCE:
           case ProjectService::FOLDER_TYPE_PARTICIPANTS:
+          case ProjectService::FOLDER_TYPE_BUSINESS_CONTACTS:
           case ProjectService::FOLDER_TYPE_POSTERS:
           case ProjectService::FOLDER_TYPE_DOWNLOADS:
             $configKey = self::FOLDER_TYPES[$subTopic];

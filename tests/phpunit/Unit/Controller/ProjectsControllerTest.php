@@ -50,6 +50,7 @@ use OCA\CAFEVDB\Service\EventsService;
 use OCA\CAFEVDB\Service\MusicianService;
 use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 use OCA\CAFEVDB\Service\ProjectService;
+use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\MockProvider;
 use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\EnableDeprecationsTrait;
@@ -146,6 +147,15 @@ class ProjectsControllerTest extends TestCase
   private array $linkSharesByPath = [];
 
   private int $shareId = 1;
+
+  /** @return void */
+  public function testBusinessContactsFolderTypeHasConfigMapping(): void
+  {
+    self::assertSame(
+      ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER,
+      ProjectsController::FOLDER_TYPES[ProjectService::FOLDER_TYPE_BUSINESS_CONTACTS],
+    );
+  }
 
   /** {@inheritdoc} */
   public function setup(): void
