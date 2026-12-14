@@ -39,10 +39,10 @@ use OCA\Files_Trashbin\Events\NodeRestoredEvent;
 /** Tests filesystem event handling before participant-field lookup. */
 #[CoversClass(ParticipantFieldCloudFolderListener::class)]
 #[CoversTrait(ParticipantFieldNodeEventsTrait::class)]
+#[UsesClass(ProjectService::class)]
 final class ParticipantFieldCloudFolderListenerTest extends TestCase
 {
   /** @return void */
-  #[UsesClass(ProjectService::class)]
   public function testBusinessContactPathRequiresMatchingOrganization(): void
   {
     $organization = null;
