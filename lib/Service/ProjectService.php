@@ -1196,9 +1196,17 @@ class ProjectService
       }
       $otherOrganization = $otherMusician->getOrganization();
       if ($otherOrganization !== null && $otherOrganization !== ''
-          && $otherOrganization !== $organization
-          && self::organizationFolderName($this->transliterate($otherOrganization)) === $component) {
-        throw new RuntimeException('Different organizations map to the same folder: ' . $component);
+          && $otherOrganization !== $organization) {
+        $transliterated = $this->transliterate($otherOrganization);
+        try {
+          $otherComponent = self::organizationFolderName($transliterated);
+        } catch (InvalidArgumentException $exception) {
+          // An unrepresentable peer has no folder component that could collide.
+          continue;
+        }
+        if ($otherComponent === $component) {
+          throw new RuntimeException('Different organizations map to the same folder: ' . $component);
+        }
       }
     }
   }

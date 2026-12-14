@@ -29,7 +29,9 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use OCP\Files\Folder;
 use InvalidArgumentException;
+use ReflectionClass;
 use ReflectionProperty;
+use RuntimeException;
 
 use OCA\CAFEVDB\Common\GenericUndoable;
 use OCA\CAFEVDB\Common\UndoableFolderRename;
@@ -168,6 +170,53 @@ class ProjectServiceTest extends TestCase
       ],
       'invalid new organization with retained folder' => ['old', 'old', 'Acme', '!!!', true, [], false, true],
       'invalid old organization for associate' => ['old', 'old', '!!!', 'Acme', false, [], true, true],
+    ];
+  }
+
+  /**
+   * @param string $organization
+   * @param array $peerOrganizations
+   * @param null|class-string<\Throwable> $exception
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('organizationCollisionCases')]
+  public function testOrganizationCollisionWithInvalidPeer(
+    string $organization,
+    array $peerOrganizations,
+    ?string $exception,
+  ): void {
+    $participants = [];
+    foreach ($peerOrganizations as $peerOrganization) {
+      $peer = $this->createStub(Entities\Musician::class);
+      $peer->method('getOrganization')->willReturn($peerOrganization);
+      $participant = $this->createStub(Entities\ProjectParticipant::class);
+      $participant->method('getMusician')->willReturn($peer);
+      $participant->method('hasParticipationContext')->willReturn(true);
+      $participants[] = $participant;
+    }
+    $project = $this->createStub(Entities\Project::class);
+    $project->method('getParticipants')->willReturn(new ArrayCollection($participants));
+    $musician = $this->createStub(Entities\Musician::class);
+    $config = $this->createStub(ConfigService::class);
+    $config->method('transliterate')->willReturnCallback(static fn(string $value): string => $value);
+    $service = (new ReflectionClass(ProjectService::class))->newInstanceWithoutConstructor();
+    (new ReflectionProperty(ProjectService::class, 'configService'))->setValue($service, $config);
+
+    if ($exception !== null) {
+      $this->expectException($exception);
+    }
+    $service->assertBusinessContactOrganizationNoCollision($project, $musician, $organization);
+    self::assertNull($exception);
+  }
+
+  /** @return array */
+  public static function organizationCollisionCases(): array
+  {
+    return [
+      'unrepresentable peer' => ['Acme', ['!!!'], null],
+      'collision after unrepresentable peer' => ['Acme GmbH', ['!!!', 'ACME GMBH'], RuntimeException::class],
+      'invalid requested organization' => ['!!!', ['Acme'], InvalidArgumentException::class],
     ];
   }
 }
