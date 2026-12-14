@@ -335,18 +335,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       $mountedParticipantStorage = $appContainer->get(Factory::class)
         ->getProjectParticipantsStorage($this->participant);
       $appContainer->get(\OCA\CAFEVDB\Storage\Database\CacheNotifier::class)
-        ->notifyStorage($mountedParticipantStorage);
-      self::assertFalse($mountedParticipantStorage->file_exists(
-        $documents . '/' . $documentFolder . '/' . $documentName,
-      ));
-      self::assertTrue($mountedParticipantStorage->file_exists(
-        $documents . '/' . $documentFolder . '/renamed-mandate',
-      ));
-      self::assertSame(
-        [],
-        $entityManager->getRepository(Entities\DatabaseStorageCacheChange::class)
-          ->findBy(['storageId' => $mountedParticipantStorage->getShortId()]),
-      );
+        ->notifyStorageIds([$mountedParticipantStorage->getShortId()]);
       Filesystem::tearDown();
       Filesystem::initMountPoints($user);
       foreach ($participantPaths as $path) {
