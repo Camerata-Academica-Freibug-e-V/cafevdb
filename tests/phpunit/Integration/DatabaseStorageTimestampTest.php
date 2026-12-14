@@ -754,6 +754,29 @@ class DatabaseStorageTimestampTest extends TestCase
 
       Filesystem::getMountManager()->removeMount($mountPath);
       $mounted = false;
+      $temporary = $root->addSubFolder('tmp');
+      $this->entityManager->persist($temporary);
+      $this->flushTransaction();
+      $first->setParent($temporary);
+      $this->flushTransaction();
+      $temporary->setName('final');
+      $this->flushTransaction();
+      $storage = $this->createScanStorage($storageId);
+      Filesystem::getMountManager()->addMount(new MountPoint($storage, $mountPath));
+      $mounted = true;
+      $storage->hasUpdated('', $this->now->getTimestamp());
+      self::assertFalse($cache->get('tmp/e.txt'));
+      self::assertFalse($cache->get('e.txt'));
+      self::assertSame($firstId, $cache->get('final/e.txt')->getId());
+      self::assertSame('first', $storage->file_get_contents('final/e.txt'));
+      self::assertCount(
+        0,
+        $this->entityManager->getRepository(Entities\DatabaseStorageCacheChange::class)
+          ->findBy(['storageId' => $storageId]),
+      );
+
+      Filesystem::getMountManager()->removeMount($mountPath);
+      $mounted = false;
       $first->setName('vanished.txt');
       $this->flushTransaction();
       $first->setParent(null);
@@ -765,6 +788,7 @@ class DatabaseStorageTimestampTest extends TestCase
       $mounted = true;
       $storage->hasUpdated('', $this->now->getTimestamp());
       self::assertFalse($cache->get('e.txt'));
+      self::assertFalse($cache->get('final/e.txt'));
       self::assertFalse($cache->get('vanished.txt'));
       self::assertSame($secondId, $cache->get('c.txt')->getId());
       self::assertCount(
