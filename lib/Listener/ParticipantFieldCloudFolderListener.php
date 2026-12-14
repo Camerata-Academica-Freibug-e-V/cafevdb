@@ -173,7 +173,7 @@ class ParticipantFieldCloudFolderListener implements IEventListener
     }
     unset($nodeInfo); // break reference
 
-    // Both role roots are handled here; business-contact paths may include an
+    // Both role roots are handled here; business-contact paths include an
     // organization component between the root and musician slug.
     $participantsFolder = $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
     $businessContactsFolder = $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
@@ -232,21 +232,12 @@ class ParticipantFieldCloudFolderListener implements IEventListener
 
       $relative = array_slice($parts, $nodeInfo['folderIndex'] + 1);
       if ($nodeInfo['folderType'] === $businessContactsFolder) {
-        $slugWithOrganization = $relative[1] ?? null;
-        $musicianWithOrganization = $slugWithOrganization === null
-          ? null
-          : $this->getMusician([ 'musician.userIdSlug' => $slugWithOrganization ]);
-        if ($musicianWithOrganization !== null
-            && !empty($musicianWithOrganization->getOrganization())
-            && ProjectService::organizationFolderName(
-              $this->transliterate($musicianWithOrganization->getOrganization()),
-            ) === ($relative[0] ?? null)) {
-          $userIdSlug = $slugWithOrganization;
-          $relative = array_slice($relative, 2);
-        } else {
-          $userIdSlug = $relative[0] ?? '';
-          $relative = array_slice($relative, 1);
+        $userIdSlug = $this->businessContactSlug($relative);
+        if ($userIdSlug === null) {
+          unset($nodes[$key]);
+          continue;
         }
+        $relative = array_slice($relative, 2);
       } else {
         $userIdSlug = $relative[0] ?? '';
         $relative = array_slice($relative, 1);
@@ -556,6 +547,25 @@ class ParticipantFieldCloudFolderListener implements IEventListener
       ]);
     }
     return $this->musicians[$userIdSlug];
+  }
+
+  /**
+   * @param array $relative Path components after the business-contact root.
+   *
+   * @return null|string
+   */
+  private function businessContactSlug(array $relative):?string
+  {
+    $slug = $relative[1] ?? null;
+    $musician = $slug === null ? null : $this->getMusician([ 'musician.userIdSlug' => $slug ]);
+    if ($musician === null) {
+      return null;
+    }
+    $organization = $musician->getOrganization();
+    $folder = ProjectService::businessContactOrganizationFolderName(
+      $organization === null || $organization === '' ? null : $this->transliterate($organization),
+    );
+    return $folder === ($relative[0] ?? null) ? $slug : null;
   }
 
   /**

@@ -48,6 +48,12 @@ concurrent writes, back up both the database and files, and rehearse on a copy
 before migrating production. Exit status is nonzero if conflicts are found.
 Treat its output as potentially identifying information.
 
+Business contacts are stored below their normalized organization folder. Contacts
+without an organization are stored in the reserved `_NoOrganization` folder.
+Changing an organization moves the contact's folder between these locations.
+The migration command does not relocate organization-less contacts created
+directly under the business-contact root by earlier development versions.
+
 Changes to a field's context are rejected if retained data belongs to someone
 outside the target context; a person with both roles belongs to both contexts.
 The participants and business-contact roots must have different names. Changing

@@ -222,10 +222,9 @@ class ParticipantFieldContextAudit extends Command
         try {
           $sourceFolder = $projectService->getParticipantFolder($project, $musician, ParticipationContext::PARTICIPANTS);
           $businessFolder = $projectService->getParticipantFolder($project, $musician, ParticipationContext::ASSOCIATES);
-          $projectService->assertBusinessContactPathNoSlugCollision(
+          $projectService->assertBusinessContactOrganizationNoCollision(
             $project,
             $musician,
-            $slug,
             $musician->getOrganization(),
           );
         } catch (InvalidArgumentException|RuntimeException $exception) {

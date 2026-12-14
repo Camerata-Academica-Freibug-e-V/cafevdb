@@ -83,6 +83,7 @@ class ProjectService
   const FOLDER_TYPE_PARTICIPANTS = 'participants';
   const FOLDER_TYPE_PARTICIPANTS_TEMPLATE = self::FOLDER_TYPE_PARTICIPANTS . 'template';
   const FOLDER_TYPE_BUSINESS_CONTACTS = 'businessContacts';
+  public const NO_ORGANIZATION_FOLDER = '_NoOrganization';
   const FOLDER_TYPE_POSTERS = 'posters';
   const FOLDER_TYPE_DOWNLOADS = 'downloads';
   const FOLDER_TYPE_BALANCE = 'balance';
@@ -1090,12 +1091,13 @@ class ProjectService
       : self::FOLDER_TYPE_PARTICIPANTS;
     $parentPath = $this->ensureProjectFolders($project, only: $folderType, dry: $dry)[$folderType];
     $userIdSlug = $this->musicianService->ensureUserIdSlug($musician);
-    if ($context === ParticipationContext::ASSOCIATES && !empty($musician->getOrganization())) {
-      $this->assertBusinessContactPathNoSlugCollision($project, $musician, $userIdSlug, $musician->getOrganization());
-      $organization = self::organizationFolderName($this->transliterate($musician->getOrganization()));
+    if ($context === ParticipationContext::ASSOCIATES) {
+      $organization = $musician->getOrganization();
+      $this->assertBusinessContactOrganizationNoCollision($project, $musician, $organization);
+      $organization = self::businessContactOrganizationFolderName(
+        $organization === null || $organization === '' ? null : $this->transliterate($organization),
+      );
       $parentPath .= Constants::PATH_SEP . $organization;
-    } elseif ($context === ParticipationContext::ASSOCIATES) {
-      $this->assertBusinessContactPathNoSlugCollision($project, $musician, $userIdSlug, null);
     }
     $participantFolder = $parentPath . Constants::PATH_SEP . $userIdSlug;
     if (!$dry) {
@@ -1162,8 +1164,10 @@ class ProjectService
       $this->getProjectPathPrefix($project),
       $folder,
     ];
-    if ($context === ParticipationContext::ASSOCIATES && !empty($organization)) {
-      $components[] = self::organizationFolderName($this->transliterate($organization));
+    if ($context === ParticipationContext::ASSOCIATES) {
+      $components[] = self::businessContactOrganizationFolderName(
+        $organization === null || $organization === '' ? null : $this->transliterate($organization),
+      );
     }
     $components[] = $userIdSlug;
     return Constants::PATH_SEP . implode(Constants::PATH_SEP, $components);
@@ -1172,39 +1176,41 @@ class ProjectService
   /**
    * @param Entities\Project $project
    * @param Entities\Musician $musician
-   * @param string $userIdSlug
    * @param null|string $organization
    *
    * @return void
    */
-  public function assertBusinessContactPathNoSlugCollision(
+  public function assertBusinessContactOrganizationNoCollision(
     Entities\Project $project,
     Entities\Musician $musician,
-    string $userIdSlug,
     ?string $organization,
   ):void {
-    $component = empty($organization)
-      ? $userIdSlug
-      : self::organizationFolderName($this->transliterate($organization));
+    if ($organization === null || $organization === '') {
+      return;
+    }
+    $component = self::organizationFolderName($this->transliterate($organization));
     foreach ($project->getParticipants() as $participant) {
       $otherMusician = $participant->getMusician();
       if ($otherMusician === $musician || !$participant->hasParticipationContext(ParticipationContext::ASSOCIATES)) {
         continue;
       }
-      if (empty($organization) && !empty($otherMusician->getOrganization())) {
-        $otherOrganization = self::organizationFolderName($this->transliterate($otherMusician->getOrganization()));
-        if ($otherOrganization === $component) {
-          throw new RuntimeException('Business-contact folder conflicts with an organization folder: ' . $component);
-        }
-      } elseif (!empty($organization) && !empty($otherMusician->getOrganization())
-          && $otherMusician->getOrganization() !== $organization
-          && self::organizationFolderName($this->transliterate($otherMusician->getOrganization())) === $component) {
+      $otherOrganization = $otherMusician->getOrganization();
+      if ($otherOrganization !== null && $otherOrganization !== ''
+          && $otherOrganization !== $organization
+          && self::organizationFolderName($this->transliterate($otherOrganization)) === $component) {
         throw new RuntimeException('Different organizations map to the same folder: ' . $component);
-      } elseif (!empty($organization) && empty($otherMusician->getOrganization())
-          && $otherMusician->getUserIdSlug() === $component) {
-        throw new RuntimeException('Organization folder conflicts with a business-contact folder: ' . $component);
       }
     }
+  }
+
+  /**
+   * @param null|string $organization Transliterated organization name.
+   *
+   * @return string
+   */
+  public static function businessContactOrganizationFolderName(?string $organization):string
+  {
+    return $organization === null ? self::NO_ORGANIZATION_FOLDER : self::organizationFolderName($organization);
   }
 
   /**
@@ -1481,10 +1487,9 @@ class ProjectService
             continue;
           }
           if ($context === ParticipationContext::ASSOCIATES) {
-            $this->assertBusinessContactPathNoSlugCollision(
+            $this->assertBusinessContactOrganizationNoCollision(
               $project,
               $musician,
-              $newUserIdSlug,
               $newOrganizationForContext,
             );
           }

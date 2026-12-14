@@ -24,11 +24,13 @@ use ReflectionProperty;
 
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext;
+use OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Musician;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantField;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\ProjectParticipantFieldDataRepository;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\ProjectParticipantFieldsRepository;
 use OCA\CAFEVDB\Listener\ParticipantFieldCloudFolderListener;
 use OCA\CAFEVDB\Listener\ParticipantFieldNodeEventsTrait;
+use OCA\CAFEVDB\Service\ConfigService;
 use OCA\Files_Trashbin\Events\BeforeNodeRestoredEvent;
 use OCA\Files_Trashbin\Events\NodeRestoredEvent;
 
@@ -37,6 +39,29 @@ use OCA\Files_Trashbin\Events\NodeRestoredEvent;
 #[CoversTrait(ParticipantFieldNodeEventsTrait::class)]
 final class ParticipantFieldCloudFolderListenerTest extends TestCase
 {
+  /** @return void */
+  public function testBusinessContactPathRequiresMatchingOrganization(): void
+  {
+    $musician = (new Musician())->setOrganization(null);
+    $listener = new ParticipantFieldCloudFolderListener($this->createStub(ContainerInterface::class));
+    (new ReflectionProperty($listener, 'musicians'))->setValue($listener, ['alice.smith' => $musician]);
+    $config = $this->createStub(ConfigService::class);
+    $config->method('transliterate')->willReturnCallback(static fn(string $value): string => $value);
+    (new ReflectionProperty($listener, 'configService'))->setValue($listener, $config);
+    $lookup = new ReflectionMethod($listener, 'businessContactSlug');
+
+    self::assertSame('alice.smith', $lookup->invoke($listener, ['_NoOrganization', 'alice.smith', 'Contracts']));
+    self::assertNull($lookup->invoke($listener, ['noorganization', 'alice.smith', 'Contracts']));
+    $musician->setOrganization('');
+    self::assertSame('alice.smith', $lookup->invoke($listener, ['_NoOrganization', 'alice.smith']));
+    $musician->setOrganization('NoOrganization');
+    self::assertSame('alice.smith', $lookup->invoke($listener, ['noorganization', 'alice.smith']));
+    self::assertNull($lookup->invoke($listener, ['_NoOrganization', 'alice.smith']));
+    $musician->setOrganization('0');
+    self::assertSame('alice.smith', $lookup->invoke($listener, ['0', 'alice.smith']));
+    self::assertNull($lookup->invoke($listener, ['alice.smith']));
+  }
+
   /** @return void */
   public function testFieldLookupSeparatesParticipantAndBusinessRoots(): void
   {

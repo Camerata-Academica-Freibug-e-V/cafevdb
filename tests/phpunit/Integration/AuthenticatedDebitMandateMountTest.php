@@ -230,7 +230,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       $projectPath = $folderName . '/Projects/' . $projectService->getProjectPathPrefix($this->project);
       $participantPaths = [
         $projectPath . '/participants/' . $this->musician->getUserIdSlug(),
-        $projectPath . '/BusinessContacts/' . $this->musician->getUserIdSlug(),
+        $projectPath . '/BusinessContacts/_NoOrganization/' . $this->musician->getUserIdSlug(),
       ];
       foreach ($participantPaths as $relativePath) {
         $parent = $shared;
@@ -831,12 +831,12 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $participantPath = $projectPath . '/participants/' . $slug;
     $businessRoot = $projectPath . '/BusinessContacts';
     $secondBusinessRoot = $secondProjectPath . '/BusinessContacts';
-    $secondFolder = $userStorage->ensureFolderChain(explode('/', $secondBusinessRoot . '/' . $slug));
+    $secondFolder = $userStorage->ensureFolderChain(explode('/', $secondBusinessRoot . '/_NoOrganization/' . $slug));
     $secondFolder->newFile('second.txt', 'second project');
     $colleagueFolder = $userStorage->ensureFolderChain(explode('/', $businessRoot . '/acme-gmh/' . $colleagueSlug));
     $colleagueFolder->newFile('other.txt', 'other contact');
-    $oldPath = $businessRoot . '/' . $slug;
-    $oldSecondPath = $secondBusinessRoot . '/' . $slug;
+    $oldPath = $businessRoot . '/_NoOrganization/' . $slug;
+    $oldSecondPath = $secondBusinessRoot . '/_NoOrganization/' . $slug;
     $participantFolder = $userFolder->get($participantPath);
     $businessFolder = $userFolder->get($oldPath);
     self::assertInstanceOf(Folder::class, $participantFolder);
@@ -849,13 +849,17 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       ['Acme Gmh', 'acme-gmh'],
       ['Acme GmbH', 'acme-gmbh'],
       ['Acme Gmbh', 'acme-gmbh'],
-      [null, null],
-      ['', null],
+      ['NoOrganization', 'noorganization'],
+      ['0', '0'],
+      [null, '_NoOrganization'],
+      ['', '_NoOrganization'],
     ] as [$organization, $organizationFolder]) {
       $musician->setOrganization($organization);
       $this->entityManager->flush();
-      $newPath = $businessRoot . '/' . ($organizationFolder === null ? '' : $organizationFolder . '/') . $slug;
-      $newSecondPath = $secondBusinessRoot . '/' . ($organizationFolder === null ? '' : $organizationFolder . '/') . $slug;
+      $newPath = $businessRoot . '/' . $organizationFolder . '/' . $slug;
+      $newSecondPath = $secondBusinessRoot . '/' . $organizationFolder . '/' . $slug;
+      self::assertSame('/' . $newPath, $projectService->getParticipantFolder($this->project, $musician, EnumParticipationContext::ASSOCIATES));
+      self::assertSame('/' . $newPath, $projectService->ensureParticipantFolder($this->project, $musician, dry: true, context: EnumParticipationContext::ASSOCIATES));
       $mounts = Server::get(IMountManager::class);
       $newMountPath = '/' . $user->getUID() . '/files/' . $newPath . '/' . $documents . '/';
       self::assertSame($newMountPath, $mounts->find($newMountPath)->getMountPoint());
@@ -882,7 +886,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       if ($organization === 'Acme Gmh') {
         $project = $musician->getProjectParticipantOf($this->project->getId())->getProject();
         try {
-          $projectService->assertBusinessContactPathNoSlugCollision($project, $musician, $slug, 'ACME GMH');
+          $projectService->assertBusinessContactOrganizationNoCollision($project, $musician, 'ACME GMH');
           self::fail('Different organization names with the same folder slug must be rejected.');
         } catch (RuntimeException $exception) {
           self::assertStringContainsString('Different organizations map to the same folder', $exception->getMessage());
