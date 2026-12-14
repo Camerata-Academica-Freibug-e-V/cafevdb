@@ -183,6 +183,8 @@ trait ParticipantFileFieldsTrait
    *
    * @param null|string $inputValueName
    *
+   * @param null|Entities\ProjectParticipantField $field
+   *
    * @return string HTML fragment.
    */
   protected function dbFileUploadRowHtml(
@@ -195,14 +197,23 @@ trait ParticipantFileFieldsTrait
     ?Entities\Project $project = null,
     bool $overrideFileName = false,
     ?string $inputValueName = null,
+    ?Entities\ProjectParticipantField $field = null,
   ):string {
     $filePathInfo = pathinfo($fileBase);
     $fileDirName = trim($filePathInfo['dirname'] ?? '', '.' . UserStorage::PATH_SEP);
     $fileBase = $filePathInfo['basename'];
     $project = $project ?? ($this->project ?? null);
+    $context = !empty($field) && $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+      ? ParticipationContext::ASSOCIATES
+      : ParticipationContext::PARTICIPANTS;
     $folderPath = (empty($project) || empty($musician))
       ? ($overrideFileName ? UserStorage::PATH_SEP . $fileDirName : '')
-      : $this->projectService->ensureParticipantFolder($project, $musician, dry: true);
+      : $this->projectService->ensureParticipantFolder(
+        $project,
+        $musician,
+        dry: true,
+        context: $context,
+      );
     $subDirPrefix = ($overrideFileName && !empty($fileDirName))
       ? ''
       : UserStorage::PATH_SEP . $this->getDocumentsFolderName();

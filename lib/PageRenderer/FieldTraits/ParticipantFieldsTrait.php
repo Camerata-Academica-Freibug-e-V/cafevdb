@@ -628,7 +628,7 @@ trait ParticipantFieldsTrait
                   list('musician' => $musician, ) = $this->musicianFromRow($row, $pme);
                   return '<div class="file-upload-wrapper" data-option-key="'.$key.'">
   <table class="file-upload">'
-                    . $this->dbFileUploadRowHtml($value, $fieldId, $key, $subDir, $fileBase, $musician).'
+                    . $this->dbFileUploadRowHtml($value, $fieldId, $key, $subDir, $fileBase, $musician, field: $field).'
   </table>
 </div>';
                 };
@@ -1120,7 +1120,7 @@ trait ParticipantFieldsTrait
                   foreach ($field->getSelectableOptions() as $option) {
                     $optionKey = (string)$option->getKey();
                     $fileBase = $option->getLabel();
-                    $html .= $this->dbFileUploadRowHtml($values[$optionKey] ?? null, $fieldId, $optionKey, $subDir, $fileBase, $musician);
+                    $html .= $this->dbFileUploadRowHtml($values[$optionKey] ?? null, $fieldId, $optionKey, $subDir, $fileBase, $musician, field: $field);
                   }
                   $html .= '
   </table>
@@ -1628,7 +1628,7 @@ trait ParticipantFieldsTrait
                 $hasEmptyLabelledValues = $hasEmptyLabelledValues || (!empty($option->getLabel()) && empty($values[$optionKey]));
                 switch ($fieldDataType) {
                   case FieldDataType::DB_FILE:
-                    $rowHtml .= $this->dbFileUploadRowHtml($values[$optionKey], $fieldId, $optionKey, $subDir, fileBase: null, musician: $musician);
+                    $rowHtml .= $this->dbFileUploadRowHtml($values[$optionKey], $fieldId, $optionKey, $subDir, fileBase: null, musician: $musician, field: $field);
                     break;
                   default:
                     $rowHtml .= $this->recurringChangeRowHtml($values[$optionKey], $field, $option, $invoices, $idx++, musician: $musician, uiFlags: $uiFlags);
