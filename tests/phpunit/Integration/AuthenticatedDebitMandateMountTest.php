@@ -332,7 +332,9 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       $entry->setName('renamed-mandate');
       $entityManager->flush();
       $entityManager->commit();
-      $participantStorage->invalidatePendingCacheChangesCheck();
+      $appContainer->get(Factory::class)
+        ->getProjectParticipantsStorage($this->participant)
+        ->invalidatePendingCacheChangesCheck();
       Filesystem::tearDown();
       Filesystem::initMountPoints($user);
       foreach ($participantPaths as $path) {
