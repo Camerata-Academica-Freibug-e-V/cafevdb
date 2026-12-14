@@ -997,10 +997,13 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $oldLostEntry = $lostStorage->fileFromFileName('rollback-regression');
     self::assertInstanceOf(Entities\DatabaseStorageFolder::class, $oldLostEntry);
     $absentId = 'lost+found-test/' . bin2hex(random_bytes(6)) . '/';
-    $emptyStorage = new class (['configService' => $this->mockProvider->getConfigService()], $absentId) extends LostAndFoundStorage {
+    $emptyStorage = new class (['configService' => $this->mockProvider->getConfigService(), 'testId' => $absentId]) extends LostAndFoundStorage {
+      private string $testId;
+
       /** {@inheritdoc} */
-      public function __construct(array $params, private string $testId)
+      public function __construct(array $params)
       {
+        $this->testId = $params['testId'];
         parent::__construct($params);
       }
 
