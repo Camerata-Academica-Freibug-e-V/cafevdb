@@ -193,8 +193,13 @@ class OrchestraSettingsControllerTest extends TestCase
   public static function participantFolderRoots(): array
   {
     return [
-      'participants' => [ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'Participants', '/People/'],
-      'business contacts' => [ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts', '/Contacts/'],
+      'participants' => [ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'Participants', '/People/', 'People'],
+      'business contacts' => [
+        ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER,
+        'BusinessContacts',
+        '/Contacts/',
+        'Contacts',
+      ],
     ];
   }
 
