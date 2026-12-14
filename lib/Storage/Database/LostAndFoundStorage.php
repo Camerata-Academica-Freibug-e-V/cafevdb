@@ -14,10 +14,12 @@ use Throwable;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities\DatabaseStorageDirEntry;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities\DatabaseStorageFile;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities\DatabaseStorageFolder;
+use OCA\CAFEVDB\Events\EntityManagerBoundEvent;
 use OCA\CAFEVDB\Service\LostAndFoundDeletionGuard;
 use OCA\CAFEVDB\Service\LostAndFoundNotificationService;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Platforms\SQLitePlatform;
+use OCP\EventDispatcher\IEventDispatcher;
 
 /** Inspection and conservative deletion of recovered directory trees. */
 class LostAndFoundStorage extends Storage
@@ -30,6 +32,9 @@ class LostAndFoundStorage extends Storage
   {
     parent::__construct($params);
     $this->getRootFolder();
+    $this->di(IEventDispatcher::class)->addListener(EntityManagerBoundEvent::class, function(EntityManagerBoundEvent $event): void {
+      $this->getRootFolder(create: false);
+    });
   }
 
   /** {@inheritdoc} */

@@ -17,8 +17,10 @@ use UnexpectedValueException;
 
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\EntityManager;
+use OCA\CAFEVDB\Events\EntityManagerBoundEvent;
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\LockMode;
+use OCP\EventDispatcher\IEventDispatcher;
 
 /** Read-only finance storage containing links to written debit mandates. */
 class DebitMandatesStorage extends Storage
@@ -30,6 +32,9 @@ class DebitMandatesStorage extends Storage
   {
     parent::__construct($params);
     $this->getRootFolder(create: false);
+    $this->di(IEventDispatcher::class)->addListener(EntityManagerBoundEvent::class, function(EntityManagerBoundEvent $event): void {
+      $this->getRootFolder(create: false);
+    });
   }
 
   /** {@inheritdoc} */

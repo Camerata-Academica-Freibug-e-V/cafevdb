@@ -37,6 +37,7 @@ use OCA\CAFEVDB\Service\WopiCredentialStore;
 use OCA\CAFEVDB\Service\WopiRequestService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\Database\Factory;
+use OCA\CAFEVDB\Storage\Database\LostAndFoundStorage;
 use OCA\CAFEVDB\Storage\Database\MountProvider;
 use OCA\CAFEVDB\Storage\Database\ProjectParticipantsStorage;
 use OCA\CAFEVDB\Storage\UserStorage;
@@ -981,6 +982,42 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $entryPath = $documentFolder . '/renamed-mandate';
     $oldEntry = $storage->fileFromFileName($entryPath);
     self::assertInstanceOf(Entities\DatabaseStorageFile::class, $oldEntry);
+    $factory = $this->mockProvider->getAppContainer()->get(Factory::class);
+    $mandateStorage = $factory->getDebitMandatesStorage();
+    $mandatePath = $slug . '/' . $project->getName() . '/MOUNT-1';
+    $oldMandateEntry = $mandateStorage->fileFromFileName($mandatePath);
+    self::assertInstanceOf(Entities\DatabaseStorageFile::class, $oldMandateEntry);
+    $lostStorage = $factory->getLostAndFoundStorage();
+    $this->entityManager->beginTransaction();
+    $lostRoot = $lostStorage->getCollectionRoot();
+    $lostFolder = $lostRoot->addSubFolder('rollback-regression');
+    $this->entityManager->persist($lostFolder);
+    $this->entityManager->flush();
+    $this->entityManager->commit();
+    $oldLostEntry = $lostStorage->fileFromFileName('rollback-regression');
+    self::assertInstanceOf(Entities\DatabaseStorageFolder::class, $oldLostEntry);
+    $absentId = 'lost+found-test/' . bin2hex(random_bytes(6)) . '/';
+    $emptyStorage = new class (['configService' => $this->mockProvider->getConfigService()], $absentId) extends LostAndFoundStorage {
+      /** {@inheritdoc} */
+      public function __construct(array $params, private string $testId)
+      {
+        parent::__construct($params);
+      }
+
+      /** {@inheritdoc} */
+      public function getShortId(): string
+      {
+        return $this->testId;
+      }
+
+      /** @return ?Entities\DatabaseStorageFolder */
+      public function root(): ?Entities\DatabaseStorageFolder
+      {
+        return $this->rootFolder;
+      }
+    };
+    self::assertNull($emptyStorage->root());
+    self::assertNull($this->entityManager->getRepository(Entities\DatabaseStorage::class)->findOneBy(['storageId' => $absentId]));
     $oldManager = $this->entityManager->getWrappedObject();
     $folder = $userFolder->get($source);
     self::assertInstanceOf(Folder::class, $folder);
@@ -1010,6 +1047,19 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertInstanceOf(Entities\DatabaseStorageFile::class, $newEntry);
     self::assertTrue($this->entityManager->contains($newEntry));
     self::assertSame('signed mandate', $userFolder->get($documentPath)->getContent());
+    $newMandateEntry = $mandateStorage->fileFromFileName($mandatePath);
+    self::assertInstanceOf(Entities\DatabaseStorageFile::class, $newMandateEntry);
+    self::assertNotSame($oldMandateEntry, $newMandateEntry);
+    self::assertTrue($this->entityManager->contains($newMandateEntry));
+    $financePath = explode('/Projects/', $projectPath, 2)[0] . '/Finance/'
+      . $this->mockProvider->getConfigService()->getAppL10n()->t('debit-mandates') . '/' . $mandatePath;
+    self::assertSame('signed mandate', $userFolder->get($financePath)->getContent());
+    $newLostEntry = $lostStorage->fileFromFileName('rollback-regression');
+    self::assertInstanceOf(Entities\DatabaseStorageFolder::class, $newLostEntry);
+    self::assertNotSame($oldLostEntry, $newLostEntry);
+    self::assertTrue($this->entityManager->contains($newLostEntry));
+    self::assertNull($emptyStorage->root());
+    self::assertNull($this->entityManager->getRepository(Entities\DatabaseStorage::class)->findOneBy(['storageId' => $absentId]));
     self::assertSame('preserve context data', $userFolder->get($source . '/context.txt')->getContent());
     self::assertFalse($userFolder->nodeExists($destination));
 
