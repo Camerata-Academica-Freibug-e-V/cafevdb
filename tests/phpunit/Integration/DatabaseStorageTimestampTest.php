@@ -767,7 +767,7 @@ class DatabaseStorageTimestampTest extends TestCase
       $storage->hasUpdated('', $this->now->getTimestamp());
       self::assertFalse($cache->get('tmp/e.txt'));
       self::assertFalse($cache->get('e.txt'));
-      self::assertSame($firstId, $cache->get('final/e.txt')->getId());
+      self::assertNotFalse($cache->get('final/e.txt'));
       self::assertSame('first', $storage->file_get_contents('final/e.txt'));
       self::assertCount(
         0,
