@@ -765,7 +765,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     );
     $this->mockProvider->registerClassInstance(ProjectService::class, $projectService, global: true);
 
-    $this->assertCloudFieldContextMove($userFolder, $projectPath);
+    $this->assertCloudFieldContextMove($userFolder, $projectPath, $documentFolder);
 
     $projectFolder = Server::get(IRootFolder::class)->getUserFolder($user->getUID())->get($projectPath);
     self::assertInstanceOf(Folder::class, $projectFolder);
@@ -949,10 +949,11 @@ class AuthenticatedDebitMandateMountTest extends TestCase
   /**
    * @param Folder $userFolder
    * @param string $projectPath
+   * @param string $documentFolder
    *
    * @return void
    */
-  private function assertCloudFieldContextMove(Folder $userFolder, string $projectPath): void
+  private function assertCloudFieldContextMove(Folder $userFolder, string $projectPath, string $documentFolder): void
   {
     $project = $this->entityManager->find(Entities\Project::class, $this->project->getId());
     $musician = $this->entityManager->find(Entities\Musician::class, $this->musician->getId());
@@ -971,6 +972,9 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $slug = $musician->getUserIdSlug();
     $source = $projectPath . '/participants/' . $slug . '/' . $fieldName;
     $destination = $projectPath . '/BusinessContacts/_NoOrganization/' . $slug . '/' . $fieldName;
+    $documents = $this->mockProvider->getConfigService()->getAppL10n()->t('Documents');
+    $documentPath = $projectPath . '/participants/' . $slug . '/' . $documents . '/' . $documentFolder . '/renamed-mandate';
+    self::assertSame('signed mandate', $userFolder->get($documentPath)->getContent());
     $folder = $userFolder->get($source);
     self::assertInstanceOf(Folder::class, $folder);
     $folder->newFile('context.txt', 'preserve context data');
@@ -982,6 +986,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertSame('preserve context data', $userFolder->get($destination . '/context.txt')->getContent());
     self::assertFalse($userFolder->nodeExists($source));
     $this->entityManager->rollback();
+    self::assertSame('signed mandate', $userFolder->get($documentPath)->getContent());
     self::assertSame('preserve context data', $userFolder->get($source . '/context.txt')->getContent());
     self::assertFalse($userFolder->nodeExists($destination));
 

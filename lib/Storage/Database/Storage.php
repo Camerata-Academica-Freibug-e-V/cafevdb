@@ -108,6 +108,7 @@ abstract class Storage extends AbstractStorage
     $eventDispatcher = $this->di(IEventDispatcher::class);
     $eventDispatcher->addListener(Events\EntityManagerBoundEvent::class, function(Events\EntityManagerBoundEvent $event) {
       $this->clearDatabaseRepository();
+      $this->clearPathCache();
       $this->rootFolder = null;
       $this->storageEntity = null;
       $this->filesRepository = $this->getDatabaseRepository(Entities\EncryptedFile::class);
