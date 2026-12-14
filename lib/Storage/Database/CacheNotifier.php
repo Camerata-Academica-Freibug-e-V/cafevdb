@@ -339,17 +339,20 @@ class CacheNotifier
   {
     $cache = $storage->getCache();
     $updater = $storage->getUpdater();
-    $exists = $storage->file_exists($path);
 
     if ($oldPath !== null) {
-      if ($exists) {
+      if ($cache->inCache($oldPath)) {
         $updater->renameFromStorage($storage, $oldPath, $path);
+      } elseif ($storage->file_exists($path)) {
+        $this->ensureParentIsCached($storage, $path);
+        $updater->update($path);
       } else {
         $updater->remove($oldPath);
       }
       return;
     }
 
+    $exists = $storage->file_exists($path);
     if ($exists) {
       $cached = $cache->inCache($path);
       $this->ensureParentIsCached($storage, $path);
