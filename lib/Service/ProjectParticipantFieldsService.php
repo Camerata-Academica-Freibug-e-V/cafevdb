@@ -55,6 +55,8 @@ use OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections;
 /**
  * General support service, kind of inconsequent glue between
  * Doctrine\ORM and CAFEVDB\PageRenderer.
+ *
+ * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
  */
 class ProjectParticipantFieldsService
 {
@@ -601,6 +603,146 @@ class ProjectParticipantFieldsService
         return $participantFolder . $subDirPrefix;
     }
     return null;
+  }
+
+  /**
+   * Move existing cloud-field data when its participation context selects another root.
+   *
+   * @param Entities\ProjectParticipantField $field
+   * @param ParticipationContext $oldContext
+   * @param ParticipationContext $newContext
+   *
+   * @return void
+   */
+  public function handleChangeCloudFieldContext(
+    Entities\ProjectParticipantField $field,
+    ParticipationContext $oldContext,
+    ParticipationContext $newContext,
+  ):void {
+    $state = $this->disableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
+    try {
+      $project = $field->getProject();
+      $participants = $this->getDatabaseRepository(Entities\ProjectParticipant::class)->findBy(['project' => $project]);
+      $data = $this->getDatabaseRepository(Entities\ProjectParticipantFieldDatum::class)->findBy(['field' => $field]);
+      $participantIds = [];
+      foreach ($participants as $participant) {
+        $participantIds[spl_object_id($participant)] = true;
+      }
+      $dataByParticipant = [];
+      foreach ($data as $datum) {
+        $participant = $datum->getProjectParticipant();
+        if ($participant === null || !isset($participantIds[spl_object_id($participant)])
+            || $datum->getMusician() !== $participant->getMusician()) {
+          throw new RuntimeException('Cannot move cloud field data with an inconsistent participant.');
+        }
+        $dataByParticipant[spl_object_id($participant)][] = $datum;
+      }
+
+      /** @var ProjectService $projectService */
+      $projectService = $this->di(ProjectService::class);
+      /** @var UserStorage $storage */
+      $storage = $this->di(UserStorage::class);
+      $fieldName = $this->getFileSystemFieldName($field);
+      if ($fieldName === null || $fieldName === '') {
+        throw new RuntimeException('Cannot move a cloud field without a filesystem name.');
+      }
+      $isFolder = $field->getDataType() === FieldDataType::CLOUD_FOLDER
+        || $field->getMultiplicity() !== FieldMultiplicity::SIMPLE;
+      $moves = [];
+      foreach ($participants as $participant) {
+        $musician = $participant->getMusician();
+        if ($musician === null) {
+          throw new RuntimeException('Cannot move cloud field data for a participant without a musician.');
+        }
+        $entries = $dataByParticipant[spl_object_id($participant)] ?? [];
+        if (!$isFolder && $entries === []) {
+          continue;
+        }
+        if (empty($musician->getUserIdSlug())) {
+          if ($entries !== []) {
+            throw new RuntimeException('Cannot move cloud field data without a user-id slug.');
+          }
+          continue;
+        }
+        $organization = $musician->getOrganization();
+        if ($oldContext === ParticipationContext::ASSOCIATES
+            && !$participant->hasParticipationContext($oldContext)
+            && $entries === [] && $organization !== null && $organization !== ''
+            && !preg_match('/[a-zA-Z0-9]/', $this->transliterate($organization))) {
+          continue;
+        }
+        $oldFolder = $projectService->getParticipantFolder($project, $musician, $oldContext);
+        $names = $isFolder ? [$fieldName] : [];
+        if (!$isFolder) {
+          foreach ($entries as $datum) {
+            $name = $datum->getOptionValue();
+            if ($name === null || $name === '') {
+              continue;
+            }
+            if ($name !== basename($name) || str_contains($name, '\\')) {
+              throw new RuntimeException('Cannot move cloud field data with an invalid file name.');
+            }
+            $names[$name] = $name;
+          }
+        }
+        foreach ($names as $name) {
+          $source = $oldFolder . UserStorage::PATH_SEP . $name;
+          $node = $storage->get($source);
+          if ($node === null) {
+            if (!$isFolder || $entries !== []) {
+              throw new RuntimeException('Cannot move missing cloud field data: ' . $source);
+            }
+            continue;
+          }
+          if (($isFolder && !$node instanceof CloudFiles\Folder)
+              || (!$isFolder && !$node instanceof CloudFiles\File)) {
+            throw new RuntimeException('Unexpected node type for cloud field data: ' . $source);
+          }
+          if (!$participant->hasParticipationContext($newContext)) {
+            if ($isFolder) {
+              $contents = array_filter(
+                $node->getDirectoryListing(),
+                static fn(CloudFiles\Node $entry): bool => $entry->getName() !== Constants::README_NAME,
+              );
+              if ($contents === []) {
+                continue;
+              }
+            }
+            throw new RuntimeException('Cloud field data belongs to a person outside the new context: ' . $source);
+          }
+          if ($newContext === ParticipationContext::ASSOCIATES) {
+            $projectService->assertBusinessContactOrganizationNoCollision($project, $musician, $organization);
+          }
+          $newFolder = $projectService->getParticipantFolder($project, $musician, $newContext);
+          $destination = $newFolder . UserStorage::PATH_SEP . $name;
+          if ($storage->get($destination) !== null || isset($moves[$destination])) {
+            throw new RuntimeException('Cloud field destination already exists: ' . $destination);
+          }
+          $moves[$destination] = $source;
+        }
+      }
+      if ($moves !== []) {
+        $queue = $this->entityManager->registerPreCommitAction(new Common\GenericUndoable(
+          static function() use ($field, $newContext): void {
+            $context = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+              ? ParticipationContext::ASSOCIATES : ParticipationContext::PARTICIPANTS;
+            if ($context !== $newContext) {
+              throw new RuntimeException('Cannot change a cloud field context more than once in one transaction.');
+            }
+          },
+        ));
+        if ($queue->active()) {
+          throw new RuntimeException('Cannot move cloud field data after pre-commit actions have run.');
+        }
+      }
+      foreach ($moves as $destination => $source) {
+        $this->entityManager->registerPreCommitAction(
+          new Common\UndoableBusinessContactMigration($source, $destination),
+        );
+      }
+    } finally {
+      $this->enableFilter(EntityManager::SOFT_DELETEABLE_FILTER, $state);
+    }
   }
 
   /**

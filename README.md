@@ -56,6 +56,10 @@ directly under the business-contact root by earlier development versions.
 
 Changes to a field's context are rejected if retained data belongs to someone
 outside the target context; a person with both roles belongs to both contexts.
+When a cloud field changes roots, its folders and recorded files are moved
+without overwriting existing destinations and are restored on rollback. Change
+its context separately from its name, type, or multiplicity.
+Make at most one root-changing context edit per transaction.
 The participants and business-contact roots must have different names. Changing
 the business-contact root is blocked while an existing project root contains
 data; the migration command does not move an already migrated root.

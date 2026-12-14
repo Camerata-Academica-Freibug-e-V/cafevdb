@@ -765,6 +765,8 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     );
     $this->mockProvider->registerClassInstance(ProjectService::class, $projectService, global: true);
 
+    $this->assertCloudFieldContextMove($userFolder, $projectPath);
+
     $projectFolder = Server::get(IRootFolder::class)->getUserFolder($user->getUID())->get($projectPath);
     self::assertInstanceOf(Folder::class, $projectFolder);
     $occupiedRoot = $projectFolder->newFile('occupied-business-root', 'do not delete');
@@ -942,6 +944,60 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $saved = $this->entityManager->find(Entities\Musician::class, $musician->getId());
     self::assertNotNull($saved);
     self::assertSame('', $saved->getOrganization());
+  }
+
+  /**
+   * @param Folder $userFolder
+   * @param string $projectPath
+   *
+   * @return void
+   */
+  private function assertCloudFieldContextMove(Folder $userFolder, string $projectPath): void
+  {
+    $project = $this->entityManager->find(Entities\Project::class, $this->project->getId());
+    $musician = $this->entityManager->find(Entities\Musician::class, $this->musician->getId());
+    $field = (new Entities\ProjectParticipantField())
+      ->setProject($project)
+      ->setName('Context move documents')
+      ->setDataType(EnumParticipantFieldDataType::CLOUD_FOLDER)
+      ->setMultiplicity(EnumParticipantFieldMultiplicity::SIMPLE)
+      ->setParticipationContext(EnumParticipationContext::PARTICIPANTS);
+    $this->entityManager->beginTransaction();
+    $this->entityManager->persist($field);
+    $this->entityManager->flush();
+    $this->entityManager->commit();
+    $fieldId = $field->getId();
+    $fieldName = $this->mockProvider->getAppContainer()->get(ProjectParticipantFieldsService::class)->getFileSystemFieldName($field);
+    $slug = $musician->getUserIdSlug();
+    $source = $projectPath . '/participants/' . $slug . '/' . $fieldName;
+    $destination = $projectPath . '/BusinessContacts/_NoOrganization/' . $slug . '/' . $fieldName;
+    $folder = $userFolder->get($source);
+    self::assertInstanceOf(Folder::class, $folder);
+    $folder->newFile('context.txt', 'preserve context data');
+
+    $this->entityManager->beginTransaction();
+    $field->setParticipationContext(EnumParticipationContext::ASSOCIATES);
+    $this->entityManager->flush();
+    $this->entityManager->executePreCommitActions();
+    self::assertSame('preserve context data', $userFolder->get($destination . '/context.txt')->getContent());
+    self::assertFalse($userFolder->nodeExists($source));
+    $this->entityManager->rollback();
+    self::assertSame('preserve context data', $userFolder->get($source . '/context.txt')->getContent());
+    self::assertFalse($userFolder->nodeExists($destination));
+
+    $field = $this->entityManager->find(Entities\ProjectParticipantField::class, $fieldId);
+    $this->entityManager->beginTransaction();
+    $field->setParticipationContext(EnumParticipationContext::ASSOCIATES);
+    $this->entityManager->flush();
+    $this->entityManager->commit();
+    self::assertSame('preserve context data', $userFolder->get($destination . '/context.txt')->getContent());
+
+    $this->entityManager->beginTransaction();
+    $field->setParticipationContext(EnumParticipationContext::PARTICIPANTS);
+    $this->entityManager->flush();
+    $this->entityManager->commit();
+    self::assertSame('preserve context data', $userFolder->get($source . '/context.txt')->getContent());
+    self::assertFalse($userFolder->nodeExists($destination));
   }
 
   /**

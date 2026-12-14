@@ -211,7 +211,7 @@ class ParticipantFieldCloudFolderListener implements IEventListener
     if (!$this->entityManager->connected()) {
       return;
     }
-    if ($this->entityManager->isOwnTransactionActive()) {
+    if ($this->entityManager->isOwnTransactionActive() || Common\UndoableBusinessContactMigration::isMoving()) {
       return;
     }
 

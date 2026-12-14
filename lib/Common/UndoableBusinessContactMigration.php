@@ -17,6 +17,9 @@ use Throwable;
 /** A non-overwriting move, or folder creation, used by the contact migration. */
 class UndoableBusinessContactMigration extends AbstractFileSystemUndoable
 {
+  /** @var int */
+  private static int $moving = 0;
+
   /** @var list<string> */
   private array $createdParents = [];
 
@@ -33,6 +36,12 @@ class UndoableBusinessContactMigration extends AbstractFileSystemUndoable
     private string $destination,
     private bool $participantFolder = false,
   ) {
+  }
+
+  /** @return bool */
+  public static function isMoving(): bool
+  {
+    return self::$moving > 0;
   }
 
   /** {@inheritdoc} */
@@ -153,11 +162,16 @@ class UndoableBusinessContactMigration extends AbstractFileSystemUndoable
    */
   private function move(string $source, string $destination): void
   {
-    if (!$this->participantFolder) {
-      $this->userStorage->rename($source, $destination);
-      return;
+    ++self::$moving;
+    try {
+      if (!$this->participantFolder) {
+        $this->userStorage->rename($source, $destination);
+        return;
+      }
+      $this->withoutParticipantMounts($source, fn() => $this->userStorage->rename($source, $destination));
+    } finally {
+      --self::$moving;
     }
-    $this->withoutParticipantMounts($source, fn() => $this->userStorage->rename($source, $destination));
   }
 
   /**

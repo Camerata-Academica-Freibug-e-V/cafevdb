@@ -90,6 +90,29 @@ class ProjectParticipantFieldEntityListener
       $event->hasChangedField('participationContext') || $event->hasChangedField('dataType'),
     );
 
+    if ($event->hasChangedField('participationContext')) {
+      $oldContext = ParticipationContext::get($event->getOldValue('participationContext'));
+      $newContext = ParticipationContext::get($event->getNewValue('participationContext'));
+      $oldRoot = $oldContext === ParticipationContext::ASSOCIATES
+        ? ParticipationContext::ASSOCIATES : ParticipationContext::PARTICIPANTS;
+      $newRoot = $newContext === ParticipationContext::ASSOCIATES
+        ? ParticipationContext::ASSOCIATES : ParticipationContext::PARTICIPANTS;
+      $cloudTypes = [DataType::CLOUD_FILE, DataType::CLOUD_FOLDER];
+      $oldType = $event->hasChangedField('dataType') ? DataType::get($event->getOldValue('dataType')) : $entity->getDataType();
+      if ($oldRoot !== $newRoot
+          && (in_array($entity->getDataType(), $cloudTypes, true) || in_array($oldType, $cloudTypes, true))) {
+        if ($event->hasChangedField('dataType') || $event->hasChangedField('multiplicity')
+            || $this->getTranslationChangeSet($entity, $event, 'name') !== null) {
+          throw new EnduserNotificationException(
+            $this->appContainer->get(IL10N::class)->t(
+              'Change the cloud field context separately from its name, type, or multiplicity.',
+            ),
+          );
+        }
+        $this->getFieldsService()->handleChangeCloudFieldContext($entity, $oldRoot, $newRoot);
+      }
+    }
+
     // make sure that the field is publicly readable if it has an associated
     // ProjectEvent
     if ($entity->getParticipantAccess() == Types\EnumAccessPermission::NONE && !empty($entity->getProjectEvent())) {
