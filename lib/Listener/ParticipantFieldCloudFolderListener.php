@@ -24,6 +24,7 @@
 
 namespace OCA\CAFEVDB\Listener;
 
+use InvalidArgumentException;
 use Throwable;
 
 use Psr\Container\ContainerInterface;
@@ -567,9 +568,13 @@ class ParticipantFieldCloudFolderListener implements IEventListener
       return null;
     }
     $organization = $musician->getOrganization();
-    $folder = ProjectService::businessContactOrganizationFolderName(
-      $organization === null || $organization === '' ? null : $this->transliterate($organization),
-    );
+    try {
+      $folder = ProjectService::businessContactOrganizationFolderName(
+        $organization === null || $organization === '' ? null : $this->transliterate($organization),
+      );
+    } catch (InvalidArgumentException) {
+      return null;
+    }
     return $folder === ($relative[0] ?? null) ? $slug : null;
   }
 

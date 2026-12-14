@@ -68,6 +68,8 @@ final class ParticipantFieldCloudFolderListenerTest extends TestCase
     self::assertNull($lookup->invoke($listener, ['_NoOrganization', 'alice.smith']));
     $organization = '0';
     self::assertSame('alice.smith', $lookup->invoke($listener, ['0', 'alice.smith']));
+    $organization = '!!!';
+    self::assertNull($lookup->invoke($listener, ['!!!', 'alice.smith']));
     self::assertNull($lookup->invoke($listener, ['alice.smith']));
   }
 
