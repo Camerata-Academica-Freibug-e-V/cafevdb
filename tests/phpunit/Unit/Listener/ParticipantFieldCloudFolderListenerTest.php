@@ -88,6 +88,24 @@ final class ParticipantFieldCloudFolderListenerTest extends TestCase
   }
 
   /** @return void */
+  public function testRoleRootDetectionExcludesProjectNameComponents(): void
+  {
+    $find = new ReflectionMethod(ParticipantFieldCloudFolderListener::class, 'findRoleFolderIndex');
+    self::assertSame(
+      2,
+      $find->invoke(null, ['2026', 'Participants', 'Participants', 'alice', 'Contracts'], 'Participants', 'BusinessContacts', 'Templates'),
+    );
+    self::assertSame(
+      2,
+      $find->invoke(null, ['Templates', 'BusinessContacts', 'BusinessContacts', 'alice', 'Contracts'], 'Participants', 'BusinessContacts', 'Templates'),
+    );
+    self::assertSame(
+      1,
+      $find->invoke(null, ['Participants', 'Participants', 'alice', 'Contracts'], 'Participants', 'BusinessContacts', 'Templates'),
+    );
+  }
+
+  /** @return void */
   public function testFieldLookupSeparatesParticipantAndBusinessRoots(): void
   {
     $participantField = $this->cloudField(EnumParticipationContext::PARTICIPANTS);

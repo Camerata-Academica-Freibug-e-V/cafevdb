@@ -185,16 +185,12 @@ class ParticipantFieldCloudFolderListener implements IEventListener
     );
     foreach ($nodes as $key => &$nodeInfo) {
       $parts = explode(Constants::PATH_SEP, trim($nodeInfo[self::NODE_PARTIAL_PATH], Constants::PATH_SEP));
-      $folderIndex = null;
-      foreach ($parts as $index => $part) {
-        if ($index === 0) {
-          continue;
-        }
-        if ($part === $participantsFolder || $part === $businessContactsFolder) {
-          $folderIndex = $index;
-          break;
-        }
-      }
+      $folderIndex = self::findRoleFolderIndex(
+        $parts,
+        $participantsFolder,
+        $businessContactsFolder,
+        $this->appL10n()->t('templates'),
+      );
       if ($folderIndex === null) {
         unset($nodes[$key]);
         continue;
@@ -586,6 +582,36 @@ class ParticipantFieldCloudFolderListener implements IEventListener
   private static function normalizeConfiguredFolderRoot(?string $root):string
   {
     return trim(UserStorage::normalizePath($root), UserStorage::PATH_SEP);
+  }
+
+  /**
+   * @param array<string> $parts
+   * @param string $participantsFolder
+   * @param string $businessContactsFolder
+   * @param string $templatesFolder
+   *
+   * @return null|int
+   */
+  private static function findRoleFolderIndex(
+    array $parts,
+    string $participantsFolder,
+    string $businessContactsFolder,
+    string $templatesFolder,
+  ):?int {
+    $first = $parts[0] ?? '';
+    if (ctype_digit($first) && (int)$first >= 1000 && (int)$first <= 9999) {
+      $start = 2;
+    } elseif (($parts[0] ?? null) === $templatesFolder) {
+      $start = 2;
+    } else {
+      $start = 1;
+    }
+    for ($index = $start; $index < count($parts); ++$index) {
+      if ($parts[$index] === $participantsFolder || $parts[$index] === $businessContactsFolder) {
+        return $index;
+      }
+    }
+    return null;
   }
 
   /**
