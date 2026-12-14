@@ -46,6 +46,7 @@ use OCA\CAFEVDB\Common\Util;
 use OCA\CAFEVDB\Exceptions;
 use OCA\CAFEVDB\Exceptions\Exception;
 use OCA\CAFEVDB\Constants;
+use OCA\CAFEVDB\Events;
 
 // phpcs:disable PSR1.Methods.CamelCapsMethodName.NotCamelCaps
 

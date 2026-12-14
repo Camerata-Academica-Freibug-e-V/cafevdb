@@ -23,6 +23,7 @@ use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldMultiplicity;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\EntityManager;
+use OCA\CAFEVDB\Events\EntityManagerBoundEvent;
 use OCA\CAFEVDB\Listener\ContactsCardEventListener;
 use OCA\CAFEVDB\Listener\GroupListener;
 use OCA\CAFEVDB\Listener\GroupMembershipListener;
@@ -975,6 +976,12 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $documents = $this->mockProvider->getConfigService()->getAppL10n()->t('Documents');
     $documentPath = $projectPath . '/participants/' . $slug . '/' . $documents . '/' . $documentFolder . '/renamed-mandate';
     self::assertSame('signed mandate', $userFolder->get($documentPath)->getContent());
+    $storage = $this->mockProvider->getAppContainer()->get(Factory::class)
+      ->getProjectParticipantsStorage($musician->getProjectParticipantOf($project->getId()));
+    $entryPath = $documentFolder . '/renamed-mandate';
+    $oldEntry = $storage->fileFromFileName($entryPath);
+    self::assertInstanceOf(Entities\DatabaseStorageFile::class, $oldEntry);
+    $oldManager = $this->entityManager->getWrappedObject();
     $folder = $userFolder->get($source);
     self::assertInstanceOf(Folder::class, $folder);
     $folder->newFile('context.txt', 'preserve context data');
@@ -985,7 +992,23 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $this->entityManager->executePreCommitActions();
     self::assertSame('preserve context data', $userFolder->get($destination . '/context.txt')->getContent());
     self::assertFalse($userFolder->nodeExists($source));
-    $this->entityManager->rollback();
+    $rebound = false;
+    $onRebind = static function(EntityManagerBoundEvent $event) use (&$rebound): void {
+      $rebound = true;
+    };
+    $dispatcher = $this->mockProvider->getEventDispatcher();
+    $dispatcher->addListener(EntityManagerBoundEvent::class, $onRebind);
+    try {
+      $this->entityManager->rollback();
+    } finally {
+      $dispatcher->removeListener(EntityManagerBoundEvent::class, $onRebind);
+    }
+    self::assertTrue($rebound);
+    self::assertNotSame($oldManager, $this->entityManager->getWrappedObject());
+    $newEntry = $storage->fileFromFileName($entryPath);
+    self::assertNotSame($oldEntry, $newEntry);
+    self::assertInstanceOf(Entities\DatabaseStorageFile::class, $newEntry);
+    self::assertTrue($this->entityManager->contains($newEntry));
     self::assertSame('signed mandate', $userFolder->get($documentPath)->getContent());
     self::assertSame('preserve context data', $userFolder->get($source . '/context.txt')->getContent());
     self::assertFalse($userFolder->nodeExists($destination));

@@ -9,6 +9,10 @@
 
 namespace OCA\CAFEVDB\Tests\Integration;
 
+use OCP\EventDispatcher\Event;
+use OCP\EventDispatcher\IEventDispatcher;
+use Symfony\Component\EventDispatcher\EventDispatcher;
+
 use OCA\CAFEVDB\Crypto\AsymmetricKeyService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Settings\OldSettingsKeys;
@@ -20,6 +24,29 @@ class AuthenticatedMountMockProvider extends MockProvider
 {
   private ?AsymmetricKeyService $keyService = null;
   private ?string $groupBase = null;
+
+  /** {@inheritdoc} */
+  public function getEventDispatcher(): IEventDispatcher
+  {
+    if (isset($this->instances[IEventDispatcher::class])) {
+      return $this->instances[IEventDispatcher::class];
+    }
+
+    $calendarDispatcher = parent::getEventDispatcher();
+    $dispatcher = new EventDispatcher();
+    $instance = $this->getMockBuilder(IEventDispatcher::class)->getMock();
+    $instance->method('addListener')->willReturnCallback($dispatcher->addListener(...));
+    $instance->method('removeListener')->willReturnCallback($dispatcher->removeListener(...));
+    $instance->method('hasListeners')->willReturnCallback($dispatcher->hasListeners(...));
+    $instance->method('dispatchTyped')->willReturnCallback(
+      static function(Event $event) use ($dispatcher, $calendarDispatcher): void {
+        $dispatcher->dispatch($event);
+        $calendarDispatcher->dispatchTyped($event);
+      },
+    );
+    $this->instances[IEventDispatcher::class] = $instance;
+    return $instance;
+  }
 
   /**
    * @param string $groupBase
