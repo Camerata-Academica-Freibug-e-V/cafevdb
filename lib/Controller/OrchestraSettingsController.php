@@ -1089,7 +1089,9 @@ class OrchestraSettingsController extends Controller
         $real = trim($value[$parameter]);
         $saved = $value[$parameter.'-saved'];
         $force = filter_var($value[$parameter.'-force'], FILTER_VALIDATE_BOOLEAN, ['flags' => FILTER_NULL_ON_FAILURE]);
-        $actual = $this->getConfigValue($parameter);
+        $actual = $parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER
+          ? $this->getConfigValue($parameter, 'BusinessContacts')
+          : $this->getConfigValue($parameter);
         if (empty($real)) {
           throw new Exceptions\EnduserNotificationException(
             $this->l->t('Folder must not be empty.'),
@@ -1099,6 +1101,17 @@ class OrchestraSettingsController extends Controller
           throw new Exceptions\EnduserNotificationException(
             $this->l->t('Submitted "%s" != "%s" (stored)', [$saved, $actual]),
           );
+        }
+        if ($parameter === ConfigConstants::PROJECT_PARTICIPANTS_FOLDER
+            || $parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER) {
+          $other = $parameter === ConfigConstants::PROJECT_PARTICIPANTS_FOLDER
+            ? $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts')
+            : $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
+          if ($real === $other) {
+            throw new Exceptions\EnduserNotificationException(
+              $this->l->t('The participants and business-contacts folders must have different names.'),
+            );
+          }
         }
         // shortcut for participants and posters folder, which only exist as subdirectory
         $okMessage = null;

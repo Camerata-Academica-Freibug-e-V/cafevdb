@@ -19,7 +19,14 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversTrait;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
+use ReflectionMethod;
+use ReflectionProperty;
 
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext;
+use OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantField;
+use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\ProjectParticipantFieldDataRepository;
+use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\ProjectParticipantFieldsRepository;
 use OCA\CAFEVDB\Listener\ParticipantFieldCloudFolderListener;
 use OCA\CAFEVDB\Listener\ParticipantFieldNodeEventsTrait;
 use OCA\Files_Trashbin\Events\BeforeNodeRestoredEvent;
@@ -30,6 +37,33 @@ use OCA\Files_Trashbin\Events\NodeRestoredEvent;
 #[CoversTrait(ParticipantFieldNodeEventsTrait::class)]
 final class ParticipantFieldCloudFolderListenerTest extends TestCase
 {
+  /** @return void */
+  public function testFieldLookupSeparatesParticipantAndBusinessRoots(): void
+  {
+    $field = $this->createStub(ProjectParticipantField::class);
+    $field->method('getDataType')->willReturn(EnumParticipantFieldDataType::CLOUD_FOLDER);
+    $field->method('getParticipationContext')->willReturn(EnumParticipationContext::PARTICIPANTS);
+    $fields = $this->createStub(ProjectParticipantFieldsRepository::class);
+    $fields->method('findOneBy')->willReturn($field);
+    $data = $this->createStub(ProjectParticipantFieldDataRepository::class);
+    $data->method('findOneBy')->willReturn(null);
+    $listener = new ParticipantFieldCloudFolderListener($this->createStub(ContainerInterface::class));
+    (new ReflectionProperty($listener, 'fieldsRepository'))->setValue($listener, $fields);
+    (new ReflectionProperty($listener, 'fieldDataRepository'))->setValue($listener, $data);
+    $lookup = new ReflectionMethod($listener, 'getField');
+    $criterion = [
+      'field.name' => 'Contracts',
+      'project.year' => null,
+      'project.type' => 'permanent',
+      'project.name' => 'Example',
+      'musician.userIdSlug' => 'person',
+      'context' => EnumParticipationContext::PARTICIPANTS,
+    ];
+    self::assertSame($field, $lookup->invoke($listener, $criterion));
+    $criterion['context'] = EnumParticipationContext::ASSOCIATES;
+    self::assertNull($lookup->invoke($listener, $criterion));
+  }
+
   /**
    * The target of a pre-rename event need not exist yet.
    *

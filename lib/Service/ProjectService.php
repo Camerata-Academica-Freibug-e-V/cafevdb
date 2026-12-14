@@ -734,6 +734,9 @@ class ProjectService
       try {
         $destinationPath = Constants::PATH_SEP . implode(Constants::PATH_SEP, $chain);
         if (!$dry) {
+          if ($key === self::FOLDER_TYPE_BUSINESS_CONTACTS) {
+            $this->assertFolderPathComponents($destinationPath);
+          }
           $this->userStorage->ensureFolderChain($chain);
           if (!empty($only)
               || $key == self::FOLDER_TYPE_PROJECT
@@ -761,6 +764,23 @@ class ProjectService
       }
     }
     return $returnPaths;
+  }
+
+  /**
+   * @param string $path
+   *
+   * @return void
+   */
+  private function assertFolderPathComponents(string $path):void
+  {
+    $prefix = '';
+    foreach (explode(Constants::PATH_SEP, trim($path, Constants::PATH_SEP)) as $component) {
+      $prefix .= Constants::PATH_SEP . $component;
+      $node = $this->userStorage->get($prefix);
+      if ($node !== null && !$node instanceof \OCP\Files\Folder) {
+        throw new RuntimeException('Cannot create a folder because a path component is not a folder: ' . $prefix);
+      }
+    }
   }
 
   /**
@@ -1079,6 +1099,9 @@ class ProjectService
     }
     $participantFolder = $parentPath . Constants::PATH_SEP . $userIdSlug;
     if (!$dry) {
+      if ($context === ParticipationContext::ASSOCIATES) {
+        $this->assertFolderPathComponents($participantFolder);
+      }
       $this->userStorage->ensureFolder($participantFolder);
       $this->getProjectSkeletonPaths();
       $participantSkeleton = $this->skeletonPaths[self::FOLDER_TYPE_PARTICIPANTS_TEMPLATE];
@@ -1433,19 +1456,8 @@ class ProjectService
       foreach ($musician->getProjectParticipation() as $projectParticipant) {
         $project = $projectParticipant->getProject();
         foreach ([ ParticipationContext::PARTICIPANTS, ParticipationContext::ASSOCIATES ] as $context) {
-          if (!$projectParticipant->hasParticipationContext($context)) {
-            continue;
-          }
           $oldOrganizationForContext = $context === ParticipationContext::ASSOCIATES ? $oldOrganization : null;
           $newOrganizationForContext = $context === ParticipationContext::ASSOCIATES ? $newOrganization : null;
-          if ($context === ParticipationContext::ASSOCIATES) {
-            $this->assertBusinessContactPathNoSlugCollision(
-            $project,
-            $musician,
-            $newUserIdSlug,
-            $newOrganizationForContext,
-            );
-          }
           $oldFolderPath = empty($oldUserIdSlug)
           ? null
           : $this->participantFolderPath(
@@ -1465,11 +1477,23 @@ class ProjectService
             continue;
           }
           $sourceExists = $oldFolderPath !== null && $this->userStorage->get($oldFolderPath) !== null;
-          if ($sourceExists) {
+          if (!$sourceExists && !$projectParticipant->hasParticipationContext($context)) {
+            continue;
+          }
+          if ($context === ParticipationContext::ASSOCIATES) {
+            $this->assertBusinessContactPathNoSlugCollision(
+              $project,
+              $musician,
+              $newUserIdSlug,
+              $newOrganizationForContext,
+            );
+          }
+          if ($sourceExists || $oldFolderPath === null) {
             $destinationParent = $this->userStorage->get(dirname($newFolderPath));
             if ($destinationParent !== null && !$destinationParent instanceof \OCP\Files\Folder) {
               throw new RuntimeException('Cannot move participant folder because the destination parent is not a folder: ' . dirname($newFolderPath));
             }
+            $this->assertFolderPathComponents(dirname($newFolderPath));
             if ($this->userStorage->get($newFolderPath) !== null) {
               throw new RuntimeException('Cannot move participant folder because the destination already exists: ' . $newFolderPath);
             }

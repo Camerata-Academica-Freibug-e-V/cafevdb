@@ -1241,6 +1241,9 @@ class ProjectParticipantFieldsService
 
     /** @var Entities\ProjectParticipant $participant */
     foreach ($field->getProject()->getParticipants() as $participant) {
+      if (!$participant->hasParticipationContext($field->getParticipationContext())) {
+        continue;
+      }
       $musician = $participant->getMusician();
 
       $this->entityManager
@@ -1298,6 +1301,9 @@ class ProjectParticipantFieldsService
 
     /** @var Entities\ProjectParticipant $participant */
     foreach ($field->getProject()->getParticipants() as $participant) {
+      if (!$participant->hasParticipationContext($field->getParticipationContext())) {
+        continue;
+      }
       $musician = $participant->getMusician();
 
       $this->entityManager
@@ -1347,6 +1353,9 @@ class ProjectParticipantFieldsService
             // try to create any missing folder
             /** @var Entities\ProjectParticipant $participant */
             foreach ($field->getProject()->getParticipants() as $participant) {
+              if (!$participant->hasParticipationContext($field->getParticipationContext())) {
+                continue;
+              }
               $musician = $participant->getMusician();
 
               $this->entityManager->registerPreCommitAction(
@@ -1368,6 +1377,9 @@ class ProjectParticipantFieldsService
             break;
           case FieldDataType::CLOUD_FILE:
             foreach ($field->getProject()->getParticipants() as $participant) {
+              if (!$participant->hasParticipationContext($field->getParticipationContext())) {
+                continue;
+              }
               $musician = $participant->getMusician();
               $this->entityManager->registerPreCommitAction(
                 new Common\GenericUndoable(function() use ($field, $musician, &$needsFlush) {
@@ -1382,6 +1394,9 @@ class ProjectParticipantFieldsService
             // try to remove essentially empty folders
             /** @var Entities\ProjectParticipant $participant */
             foreach ($field->getProject()->getParticipants() as $participant) {
+              if (!$participant->hasParticipationContext($field->getParticipationContext())) {
+                continue;
+              }
               $musician = $participant->getMusician();
 
               // currently we only remove empty (READMEs are ignored) folders, also in
@@ -1941,20 +1956,22 @@ class ProjectParticipantFieldsService
 
     /** @var Entities\ProjectParticipant $participant */
     foreach ($field->getProject()->getParticipants() as $participant) {
-      if (!$participant->hasParticipationContext($context)) {
+      if ($type === FieldDataType::DB_FILE) {
         continue;
       }
       $musician = $participant->getMusician();
-      $participantsFolder = $projectService->ensureParticipantFolder(
+      $participantsFolder = $projectService->getParticipantFolder(
         $project,
         $musician,
-        true,
         context: $context,
       );
       switch ($type) {
         case FieldDataType::CLOUD_FOLDER:
           $oldPath = $participantsFolder . UserStorage::PATH_SEP . $oldName;
           $newPath = $participantsFolder . UserStorage::PATH_SEP . $newName;
+          if (!$participant->hasParticipationContext($context) && $this->di(UserStorage::class)->get($oldPath) === null) {
+            continue 2;
+          }
           $this->entityManager->registerPreCommitAction(
             new Common\UndoableFolderRename($oldPath, $newPath, gracefully: true, mkdir: $mkdir)
           );

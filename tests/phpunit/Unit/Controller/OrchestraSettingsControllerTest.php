@@ -43,6 +43,7 @@ use OCA\CAFEVDB\Service\FuzzyInputService;
 use OCA\CAFEVDB\Service\PhoneNumberService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Service\L10N\TranslationService;
+use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\MockProvider;
 use OCA\CAFEVDB\Service\WikiRPC;
@@ -112,6 +113,41 @@ class OrchestraSettingsControllerTest extends TestCase
       webPagesRPC: $this->createStub(WebPagesRPC::class),
       wikiRPC: $this->createStub(WikiRPC::class),
     );
+  }
+
+  /**
+   * @param string $parameter
+   * @param string $saved
+   * @param string $new
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('conflictingParticipantFolderNames')]
+  public function testParticipantFolderNamesMustDiffer(string $parameter, string $saved, string $new): void
+  {
+    $config = $this->mockProvider->getConfigService();
+    $config->setConfigValue(ConfigConstants::USER_GROUP_KEY, 'test-group');
+    $config->setConfigValue(ConfigConstants::SHARE_OWNER_KEY, 'test-owner');
+    $config->setConfigValue(ConfigConstants::SHARED_FOLDER, 'shared');
+    $config->setConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'Participants');
+    $config->setConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+
+    $this->expectException(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class);
+    $this->expectExceptionMessage('must have different names');
+    $this->controller->setApp($parameter, [
+      $parameter => $new,
+      $parameter . '-saved' => $saved,
+      $parameter . '-force' => false,
+    ]);
+  }
+
+  /** @return array */
+  public static function conflictingParticipantFolderNames(): array
+  {
+    return [
+      'participants' => [ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'Participants', 'BusinessContacts'],
+      'business contacts' => [ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts', 'Participants'],
+    ];
   }
 
   /**

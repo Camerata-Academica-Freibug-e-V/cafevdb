@@ -10,6 +10,7 @@
 namespace OCA\CAFEVDB\Tests\Integration;
 
 use DateTimeImmutable;
+use Exception;
 use OCA\CAFEVDB\AppInfo\Application;
 use OCA\CAFEVDB\Common\Transliterator;
 use OCA\CAFEVDB\Common\UndoableBusinessContactMigration;
@@ -764,8 +765,41 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     );
     $this->mockProvider->registerClassInstance(ProjectService::class, $projectService, global: true);
 
+    $projectFolder = Server::get(IRootFolder::class)->getUserFolder($user->getUID())->get($projectPath);
+    self::assertInstanceOf(Folder::class, $projectFolder);
+    $occupiedRoot = $projectFolder->newFile('occupied-business-root', 'do not delete');
+    $config = $this->mockProvider->getConfigService();
+    $businessRoot = $config->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+    $config->setConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'occupied-business-root');
+    try {
+      try {
+        $projectService->ensureProjectFolders($this->project, only: ProjectService::FOLDER_TYPE_BUSINESS_CONTACTS);
+        self::fail('A file must not be replaced by a business-contact root.');
+      } catch (Exception $exception) {
+        self::assertStringContainsString('path component is not a folder', $exception->getPrevious()->getMessage());
+      }
+      self::assertSame('do not delete', $occupiedRoot->getContent());
+    } finally {
+      $config->setConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, $businessRoot);
+      $occupiedRoot->delete();
+    }
+
     $musician = $this->entityManager->find(Entities\Musician::class, $this->musician->getId());
     self::assertNotNull($musician);
+    $participantsRoot = $projectFolder->get('participants');
+    self::assertInstanceOf(Folder::class, $participantsRoot);
+    $occupiedSlug = $participantsRoot->newFile('occupied-first-slug', 'keep slug file');
+    try {
+      try {
+        $projectService->renameParticipantFoldersForIdentity($musician, '', 'occupied-first-slug', null, null);
+        self::fail('A first slug must not replace an existing file.');
+      } catch (RuntimeException $exception) {
+        self::assertStringContainsString('destination already exists', $exception->getMessage());
+      }
+      self::assertSame('keep slug file', $occupiedSlug->getContent());
+    } finally {
+      $occupiedSlug->delete();
+    }
     $secondProject = (new Entities\Project())->setName('OrganizationChange2099')->setYear(2099);
     $secondParticipant = (new Entities\ProjectParticipant())
       ->setProject($secondProject)

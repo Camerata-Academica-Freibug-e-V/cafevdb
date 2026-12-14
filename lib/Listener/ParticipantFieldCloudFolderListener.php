@@ -45,6 +45,7 @@ use OCA\CAFEVDB\Common\UndoableFileRename;
 use OCA\CAFEVDB\Constants;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType as FieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldMultiplicity as FieldMultiplicity;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext as ParticipationContext;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType as ProjectType;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories;
@@ -264,6 +265,9 @@ class ParticipantFieldCloudFolderListener implements IEventListener
       $nodeInfo[self::NODE_BASE_NAME] = $baseName;
 
       $criteria[$key] = [
+        'context' => $nodeInfo['folderType'] === $businessContactsFolder
+          ? ParticipationContext::ASSOCIATES
+          : ParticipationContext::PARTICIPANTS,
         'field.name' => $fieldName,
         'project.year' => $projectYear,
         'project.type' => $projectType,
@@ -574,6 +578,7 @@ class ParticipantFieldCloudFolderListener implements IEventListener
     $flatCriterion = self::flattenCriterion($criterion);
     /** @var Entities\ProjectParticipantFieldDatum $fieldDatum */
     if (empty($this->fieldData[$flatCriterion])) {
+      unset($criterion['context']);
       $criterion = array_filter($criterion, fn($x) => $x !== null);
       $this->fieldData[$flatCriterion] = $this->fieldDataRepository->findOneBy($criterion);
     }
@@ -605,7 +610,7 @@ class ParticipantFieldCloudFolderListener implements IEventListener
     if ($criterion['project.year'] !== null) {
       $fieldCriterion['project.year'] = $criterion['project.year'];
     }
-    $flatFieldCriterion = self::flattenCriterion($fieldCriterion);
+    $flatFieldCriterion = self::flattenCriterion($fieldCriterion + ['context' => $criterion['context']]);
     if (!isset($this->fields[$flatFieldCriterion])) { // isset() as the actual value may be null
       $fieldDatum = $this->getFieldDatum($criterion);
       /** @var Entities\ProjectParticipantField $field */
@@ -615,7 +620,9 @@ class ParticipantFieldCloudFolderListener implements IEventListener
         $field = $this->fields[$flatFieldCriterion] = $fieldDatum->getField();
       }
       if (!empty($field)) {
-        if (!self::isCloudFileField($field)) {
+        $fieldContext = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+          ? ParticipationContext::ASSOCIATES : ParticipationContext::PARTICIPANTS;
+        if (!self::isCloudFileField($field) || $fieldContext !== $criterion['context']) {
           $this->fields[$flatFieldCriterion] = null;
         }
       }
