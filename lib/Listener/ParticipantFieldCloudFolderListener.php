@@ -606,7 +606,8 @@ class ParticipantFieldCloudFolderListener implements IEventListener
     } else {
       $start = 1;
     }
-    for ($index = $start; $index < count($parts); ++$index) {
+    $partsCount = count($parts);
+    for ($index = $start; $index < $partsCount; ++$index) {
       if ($parts[$index] === $participantsFolder || $parts[$index] === $businessContactsFolder) {
         return $index;
       }
