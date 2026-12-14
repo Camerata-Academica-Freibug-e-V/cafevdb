@@ -126,7 +126,7 @@ class UndoableTextFileUpdate extends AbstractFileSystemUndoable
     $this->userStorage->ensureFolderChain($prefix);
 
     $content = trim($this->content);
-    $replacableContent = trim($this->replacableContent);
+    $replacableContent = trim($this->replacableContent ?? '');
 
     /** @var FileSystemNode $existingReadMeNode */
     $existingNode = $this->userStorage->get($this->name);
