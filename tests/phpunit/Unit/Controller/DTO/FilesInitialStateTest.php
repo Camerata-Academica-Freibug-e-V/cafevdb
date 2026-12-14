@@ -78,6 +78,7 @@ class FilesInitialStateTest extends TestCase
           'subFolders' => [
             'supportingDocuments' => 'STRING',
             'projectParticipants' => 'STRING',
+            'projectBusinessContacts' => 'STRING',
           ],
         ],
       ],

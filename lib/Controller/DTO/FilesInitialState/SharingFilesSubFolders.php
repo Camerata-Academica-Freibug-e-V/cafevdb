@@ -41,6 +41,7 @@ class SharingFilesSubFolders extends AbstractDTO
   public function __construct(
     public readonly string $supportingDocuments,
     public readonly string $projectParticipants,
+    public readonly string $projectBusinessContacts,
   ) {
   }
 
@@ -61,6 +62,7 @@ class SharingFilesSubFolders extends AbstractDTO
     return new self(
       supportingDocuments: $supportingDocuments,
       projectParticipants: $projectParticipants,
+      projectBusinessContacts: $projectBusinessContacts,
     );
   }
 }
