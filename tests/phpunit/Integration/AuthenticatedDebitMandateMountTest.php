@@ -698,7 +698,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $this->entityManager->reopen();
     $appContainer = $this->mockProvider->getAppContainer();
     $storage = $appContainer->get(UserStorage::class);
-    $failingStorage = $this->createMock(UserStorage::class);
+    $failingStorage = $this->createStub(UserStorage::class);
     $failNextRead = false;
     $failingStorage->method('get')->willReturnCallback(
       static function(?string $path, ?string $type = null, bool $useCache = false, bool $throw = false) use ($storage, &$failNextRead) {

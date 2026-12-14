@@ -34,7 +34,7 @@ class AuthenticatedMountMockProvider extends MockProvider
 
     $calendarDispatcher = parent::getEventDispatcher();
     $dispatcher = new EventDispatcher();
-    $instance = $this->getMockBuilder(IEventDispatcher::class)->getMock();
+    $instance = $this->createStub(IEventDispatcher::class);
     $instance->method('addListener')->willReturnCallback($dispatcher->addListener(...));
     $instance->method('removeListener')->willReturnCallback($dispatcher->removeListener(...));
     $instance->method('hasListeners')->willReturnCallback($dispatcher->hasListeners(...));
