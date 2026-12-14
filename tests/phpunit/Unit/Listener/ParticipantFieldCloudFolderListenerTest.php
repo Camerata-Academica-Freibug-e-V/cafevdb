@@ -17,6 +17,7 @@ use OCP\Files\Node;
 use OCP\IUserSession;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversTrait;
+use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use ReflectionMethod;
@@ -31,6 +32,7 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\ProjectParticipantFieldsRepos
 use OCA\CAFEVDB\Listener\ParticipantFieldCloudFolderListener;
 use OCA\CAFEVDB\Listener\ParticipantFieldNodeEventsTrait;
 use OCA\CAFEVDB\Service\ConfigService;
+use OCA\CAFEVDB\Service\ProjectService;
 use OCA\Files_Trashbin\Events\BeforeNodeRestoredEvent;
 use OCA\Files_Trashbin\Events\NodeRestoredEvent;
 
@@ -40,9 +42,14 @@ use OCA\Files_Trashbin\Events\NodeRestoredEvent;
 final class ParticipantFieldCloudFolderListenerTest extends TestCase
 {
   /** @return void */
+  #[UsesClass(ProjectService::class)]
   public function testBusinessContactPathRequiresMatchingOrganization(): void
   {
-    $musician = (new Musician())->setOrganization(null);
+    $organization = null;
+    $musician = $this->createStub(Musician::class);
+    $musician->method('getOrganization')->willReturnCallback(static function() use (&$organization): ?string {
+      return $organization;
+    });
     $listener = new ParticipantFieldCloudFolderListener($this->createStub(ContainerInterface::class));
     (new ReflectionProperty($listener, 'musicians'))->setValue($listener, ['alice.smith' => $musician]);
     $config = $this->createStub(ConfigService::class);
@@ -52,12 +59,12 @@ final class ParticipantFieldCloudFolderListenerTest extends TestCase
 
     self::assertSame('alice.smith', $lookup->invoke($listener, ['_NoOrganization', 'alice.smith', 'Contracts']));
     self::assertNull($lookup->invoke($listener, ['noorganization', 'alice.smith', 'Contracts']));
-    $musician->setOrganization('');
+    $organization = '';
     self::assertSame('alice.smith', $lookup->invoke($listener, ['_NoOrganization', 'alice.smith']));
-    $musician->setOrganization('NoOrganization');
+    $organization = 'NoOrganization';
     self::assertSame('alice.smith', $lookup->invoke($listener, ['noorganization', 'alice.smith']));
     self::assertNull($lookup->invoke($listener, ['_NoOrganization', 'alice.smith']));
-    $musician->setOrganization('0');
+    $organization = '0';
     self::assertSame('alice.smith', $lookup->invoke($listener, ['0', 'alice.smith']));
     self::assertNull($lookup->invoke($listener, ['alice.smith']));
   }
