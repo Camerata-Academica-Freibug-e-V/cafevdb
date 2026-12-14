@@ -30,6 +30,7 @@ use PHPUnit\Framework\TestCase;
 use OCP\Files\Folder;
 use InvalidArgumentException;
 use ReflectionClass;
+use ReflectionMethod;
 use ReflectionProperty;
 use RuntimeException;
 
@@ -195,6 +196,53 @@ class ProjectServiceTest extends TestCase
         true,
       ],
     ];
+  }
+
+  /** @return void */
+  public function testFolderContextsRemovedByParticipantDeletion(): void
+  {
+    $method = new ReflectionMethod(ProjectService::class, 'folderContextsToRemove');
+    $cases = [
+      'hard-delete dual role' => [
+        EnumParticipationContext::UNRESTRICTED,
+        true,
+        true,
+        false,
+        false,
+        [EnumParticipationContext::PARTICIPANTS, EnumParticipationContext::ASSOCIATES],
+      ],
+      'remove associate but retain participant' => [
+        EnumParticipationContext::ASSOCIATES,
+        true,
+        true,
+        true,
+        false,
+        [EnumParticipationContext::ASSOCIATES],
+      ],
+      'remove participant but retain associate' => [
+        EnumParticipationContext::PARTICIPANTS,
+        true,
+        true,
+        false,
+        true,
+        [EnumParticipationContext::PARTICIPANTS],
+      ],
+      'remove inactive associate context' => [
+        EnumParticipationContext::ASSOCIATES,
+        true,
+        false,
+        true,
+        false,
+        [],
+      ],
+    ];
+    foreach ($cases as $name => [$removed, $oldParticipant, $oldAssociate, $remainingParticipant, $remainingAssociate, $expected]) {
+      self::assertEquals(
+        $expected,
+        $method->invoke(null, $removed, $oldParticipant, $oldAssociate, $remainingParticipant, $remainingAssociate),
+        $name,
+      );
+    }
   }
 
   /**

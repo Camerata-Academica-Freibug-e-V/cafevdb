@@ -3692,6 +3692,45 @@ Whatever.',
   }
 
   /**
+   * Determine which role folders became unused after removing roles.
+   *
+   * @param ParticipationContext $removedContext
+   * @param bool $oldParticipant
+   * @param bool $oldAssociate
+   * @param bool $remainingParticipant
+   * @param bool $remainingAssociate
+   *
+   * @return array<ParticipationContext>
+   */
+  private static function folderContextsToRemove(
+    ParticipationContext $removedContext,
+    bool $oldParticipant,
+    bool $oldAssociate,
+    bool $remainingParticipant,
+    bool $remainingAssociate,
+  ):array {
+    if ($removedContext === ParticipationContext::UNRESTRICTED) {
+      $contexts = [];
+      if ($oldParticipant && !$remainingParticipant) {
+        $contexts[] = ParticipationContext::PARTICIPANTS;
+      }
+      if ($oldAssociate && !$remainingAssociate) {
+        $contexts[] = ParticipationContext::ASSOCIATES;
+      }
+      return $contexts;
+    }
+    if ($removedContext === ParticipationContext::PARTICIPANTS
+        && $oldParticipant && !$remainingParticipant) {
+      return [ ParticipationContext::PARTICIPANTS ];
+    }
+    if ($removedContext === ParticipationContext::ASSOCIATES
+        && $oldAssociate && !$remainingAssociate) {
+      return [ ParticipationContext::ASSOCIATES ];
+    }
+    return [];
+  }
+
+  /**
    * Delete or disable a project participant.
    *
    * @param Entities\ProjectParticipant $participant The victim.
@@ -3715,6 +3754,8 @@ Whatever.',
   ):void {
     $publicName = $participant->getPublicName();
     $thisParticipantsContext = $participant->getParticipationContext();
+    $oldParticipantContext = $participant->hasParticipationContext(ParticipationContext::PARTICIPANTS);
+    $oldAssociateContext = $participant->hasParticipationContext(ParticipationContext::ASSOCIATES);
 
     $this->entityManager->beginTransaction();
     try {
@@ -3737,6 +3778,38 @@ Whatever.',
         $participant->removeProjectInstrument($projectInstrument);
       }
       $this->flush();
+
+      $remainingParticipantContext = $participant->hasParticipationContext(ParticipationContext::PARTICIPANTS);
+      $remainingAssociateContext = $participant->hasParticipationContext(ParticipationContext::ASSOCIATES);
+      $removedContexts = self::folderContextsToRemove(
+        $participationContext,
+        $oldParticipantContext,
+        $oldAssociateContext,
+        $remainingParticipantContext,
+        $remainingAssociateContext,
+      );
+      if (!empty($removedContexts) && ($participationContext !== ParticipationContext::UNRESTRICTED
+          || $participant->unused(ParticipationContext::UNRESTRICTED))) {
+        foreach ($removedContexts as $context) {
+          try {
+            $folderPath = $this->getParticipantFolder(
+              $participant->getProject(),
+              $participant->getMusician(),
+              $context,
+            );
+          } catch (InvalidArgumentException|RuntimeException $exception) {
+            $this->logException($exception);
+            continue;
+          }
+          $this->entityManager->registerPreCommitAction(
+            new Common\UndoableFolderRemove(
+              $folderPath,
+              gracefully: true,
+              recursively: true,
+            )
+          );
+        }
+      }
 
       if ($participationContext == ParticipationContext::UNRESTRICTED
           || $participationContext == $thisParticipantsContext) {
@@ -3765,14 +3838,6 @@ Whatever.',
           }
         }
         $this->remove($participant, flush: true); // this should be hard-delete
-
-        $this->entityManager->registerPreCommitAction(
-          new Common\UndoableFolderRemove(
-            $this->ensureParticipantFolder($participant->getProject(), $participant->getMusician(), dry: true),
-            gracefully: true,
-            recursively: true,
-          )
-        );
       }
       if ($participant->getParticipationContext() == ParticipationContext::ASSOCIATES) {
         // associates and business-partners have no place on the mailing list.
