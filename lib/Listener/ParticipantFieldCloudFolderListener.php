@@ -56,6 +56,7 @@ use OCA\CAFEVDB\Service\MusicianService;
 use OCA\CAFEVDB\Service\ParticipantFieldUploadConflictService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
+use OCA\CAFEVDB\Storage\UserStorage;
 
 /**
  * Listen to changes to the configured participant-field cloud-folder
@@ -175,8 +176,12 @@ class ParticipantFieldCloudFolderListener implements IEventListener
 
     // Both role roots are handled here; business-contact paths include an
     // organization component between the root and musician slug.
-    $participantsFolder = $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
-    $businessContactsFolder = $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+    $participantsFolder = self::normalizeConfiguredFolderRoot(
+      $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER),
+    );
+    $businessContactsFolder = self::normalizeConfiguredFolderRoot(
+      $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts'),
+    );
     foreach ($nodes as $key => &$nodeInfo) {
       $parts = explode(Constants::PATH_SEP, trim($nodeInfo[self::NODE_PARTIAL_PATH], Constants::PATH_SEP));
       $folderIndex = null;
@@ -566,6 +571,16 @@ class ParticipantFieldCloudFolderListener implements IEventListener
       $organization === null || $organization === '' ? null : $this->transliterate($organization),
     );
     return $folder === ($relative[0] ?? null) ? $slug : null;
+  }
+
+  /**
+   * @param null|string $root
+   *
+   * @return string
+   */
+  private static function normalizeConfiguredFolderRoot(?string $root):string
+  {
+    return trim(UserStorage::normalizePath($root), UserStorage::PATH_SEP);
   }
 
   /**

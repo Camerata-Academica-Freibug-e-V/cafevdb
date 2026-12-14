@@ -40,6 +40,7 @@ use OCA\Files_Trashbin\Events\NodeRestoredEvent;
 #[CoversClass(ParticipantFieldCloudFolderListener::class)]
 #[CoversTrait(ParticipantFieldNodeEventsTrait::class)]
 #[UsesClass(ProjectService::class)]
+#[UsesClass(\OCA\CAFEVDB\Storage\UserStorage::class)]
 final class ParticipantFieldCloudFolderListenerTest extends TestCase
 {
   /** @return void */
@@ -67,6 +68,20 @@ final class ParticipantFieldCloudFolderListenerTest extends TestCase
     $organization = '0';
     self::assertSame('alice.smith', $lookup->invoke($listener, ['0', 'alice.smith']));
     self::assertNull($lookup->invoke($listener, ['alice.smith']));
+  }
+
+  /** @return void */
+  public function testConfiguredRootsAreNormalizedLikeStoredFolderComponents(): void
+  {
+    $normalize = new ReflectionMethod(ParticipantFieldCloudFolderListener::class, 'normalizeConfiguredFolderRoot');
+    self::assertSame(
+      'Participants',
+      $normalize->invoke(null, '/Participants/'),
+    );
+    self::assertSame(
+      'BusinessContacts',
+      $normalize->invoke(null, 'BusinessContacts/'),
+    );
   }
 
   /** @return void */

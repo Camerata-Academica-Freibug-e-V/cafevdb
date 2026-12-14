@@ -1088,6 +1088,15 @@ class OrchestraSettingsController extends Controller
           );
         }
         $real = trim($value[$parameter]);
+        if ($parameter === ConfigConstants::PROJECT_PARTICIPANTS_FOLDER
+            || $parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER) {
+          $real = trim(UserStorage::normalizePath($real), UserStorage::PATH_SEP);
+          if ($real === '' || str_contains($real, UserStorage::PATH_SEP) || $real === '..') {
+            throw new Exceptions\EnduserNotificationException(
+              $this->l->t('Folder must be a single folder name.'),
+            );
+          }
+        }
         $saved = $value[$parameter.'-saved'];
         $force = filter_var($value[$parameter.'-force'], FILTER_VALIDATE_BOOLEAN, ['flags' => FILTER_NULL_ON_FAILURE]);
         $actual = $parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER
@@ -1118,7 +1127,10 @@ class OrchestraSettingsController extends Controller
         if ($parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER
             && trim(UserStorage::normalizePath($real), UserStorage::PATH_SEP)
               !== trim(UserStorage::normalizePath($actual), UserStorage::PATH_SEP)) {
-          $this->assertBusinessContactsRootUnused($sharedFolder, $actual);
+          $this->assertBusinessContactsRootUnused(
+            $sharedFolder,
+            trim(UserStorage::normalizePath($actual), UserStorage::PATH_SEP),
+          );
         }
         // shortcut for participants and posters folder, which only exist as subdirectory
         $okMessage = null;

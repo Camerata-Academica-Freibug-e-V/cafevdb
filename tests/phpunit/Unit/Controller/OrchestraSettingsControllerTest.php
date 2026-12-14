@@ -158,6 +158,87 @@ class OrchestraSettingsControllerTest extends TestCase
   }
 
   /**
+   * @param string $parameter
+   * @param string $saved
+   * @param string $new
+   * @param string $expected
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('participantFolderRoots')]
+  public function testParticipantFolderRootIsStoredAsOneCanonicalComponent(
+    string $parameter,
+    string $saved,
+    string $new,
+    string $expected,
+  ): void {
+    $config = $this->mockProvider->getConfigService();
+    $config->setConfigValue(ConfigConstants::USER_GROUP_KEY, 'test-group');
+    $config->setConfigValue(ConfigConstants::SHARE_OWNER_KEY, 'test-owner');
+    $config->setConfigValue(ConfigConstants::SHARED_FOLDER, 'shared');
+    $config->setConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'Participants');
+    $config->setConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+
+    $response = $this->controller->setApp($parameter, [
+      $parameter => $new,
+      $parameter . '-saved' => $saved,
+      $parameter . '-force' => false,
+    ]);
+
+    self::assertSame($expected, $response->getData()->value);
+    self::assertSame($expected, $config->getConfigValue($parameter));
+  }
+
+  /** @return array */
+  public static function participantFolderRoots(): array
+  {
+    return [
+      'participants' => [ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'Participants', '/People/'],
+      'business contacts' => [ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts', '/Contacts/'],
+    ];
+  }
+
+  /**
+   * @param string $parameter
+   * @param string $saved
+   * @param string $new
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('invalidParticipantFolderRoots')]
+  public function testParticipantFolderRootMustBeOneComponent(string $parameter, string $saved, string $new): void
+  {
+    $config = $this->mockProvider->getConfigService();
+    $config->setConfigValue(ConfigConstants::USER_GROUP_KEY, 'test-group');
+    $config->setConfigValue(ConfigConstants::SHARE_OWNER_KEY, 'test-owner');
+    $config->setConfigValue(ConfigConstants::SHARED_FOLDER, 'shared');
+    $config->setConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'Participants');
+    $config->setConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+
+    $this->expectException(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class);
+    $this->expectExceptionMessage('single folder name');
+    $this->controller->setApp($parameter, [
+      $parameter => $new,
+      $parameter . '-saved' => $saved,
+      $parameter . '-force' => false,
+    ]);
+  }
+
+  /** @return array */
+  public static function invalidParticipantFolderRoots(): array
+  {
+    return [
+      'nested participants' => [ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'Participants', 'People/Participants'],
+      'nested business contacts' => [
+        ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER,
+        'BusinessContacts',
+        'People/Contacts',
+      ],
+      'root-only path' => [ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'Participants', '/'],
+    ];
+  }
+
+  /**
    * @param bool $hasData
    *
    * @return void
