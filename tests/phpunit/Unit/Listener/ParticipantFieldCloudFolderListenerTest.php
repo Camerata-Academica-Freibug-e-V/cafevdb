@@ -116,6 +116,35 @@ final class ParticipantFieldCloudFolderListenerTest extends TestCase
     self::assertSame($associateDatum, $datumLookup->invoke($listener, $criterion));
   }
 
+  /** @return void */
+  public function testMissingFieldDatumIsRetriedForRepeatedCreateEvents(): void
+  {
+    $datum = $this->fieldDatum($this->cloudField(EnumParticipationContext::PARTICIPANTS));
+    $lookupCount = 0;
+    $data = $this->createStub(ProjectParticipantFieldDataRepository::class);
+    $data->method('findBy')->willReturnCallback(
+      static function(array $criteria) use (&$lookupCount, $datum): array {
+        ++$lookupCount;
+        return $lookupCount === 1 ? [] : [$datum];
+      },
+    );
+    $listener = new ParticipantFieldCloudFolderListener($this->createStub(ContainerInterface::class));
+    (new ReflectionProperty($listener, 'fieldDataRepository'))->setValue($listener, $data);
+    $datumLookup = new ReflectionMethod($listener, 'getFieldDatum');
+    $criterion = [
+      'field.name' => 'Contracts',
+      'project.year' => null,
+      'project.type' => 'permanent',
+      'project.name' => 'Example',
+      'musician.userIdSlug' => 'person',
+      'context' => EnumParticipationContext::PARTICIPANTS,
+    ];
+
+    self::assertNull($datumLookup->invoke($listener, $criterion));
+    self::assertSame($datum, $datumLookup->invoke($listener, $criterion));
+    self::assertSame(2, $lookupCount);
+  }
+
   /**
    * @param EnumParticipationContext $context
    *

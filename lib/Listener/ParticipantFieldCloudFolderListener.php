@@ -105,7 +105,7 @@ class ParticipantFieldCloudFolderListener implements IEventListener
   private $fields = [];
 
   /**
-   * @var array<string, Entities\ProjectParticipantFieldDatum>
+   * @var array<string, null|Entities\ProjectParticipantFieldDatum>
    * Per request cache for the Before... and ... events
    */
   private $fieldData = [];
@@ -601,7 +601,7 @@ class ParticipantFieldCloudFolderListener implements IEventListener
   private function getFieldDatum(array $criterion):?Entities\ProjectParticipantFieldDatum
   {
     $flatCriterion = self::flattenCriterion($criterion);
-    if (!array_key_exists($flatCriterion, $this->fieldData)) {
+    if (!isset($this->fieldData[$flatCriterion])) {
       $context = $criterion['context'];
       unset($criterion['context']);
       $criterion = array_filter($criterion, fn($x) => $x !== null);
