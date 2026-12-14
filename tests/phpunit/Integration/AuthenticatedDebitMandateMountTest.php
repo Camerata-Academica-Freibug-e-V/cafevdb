@@ -547,7 +547,10 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertFalse($root->nodeExists($destination . '/business.txt'));
     self::assertSame($documentId, $root->get($source . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
 
-    self::assertSame(0, $tester->execute(['--migrate' => true]), $tester->getDisplay());
+    self::assertSame(0, $tester->execute(['--migrate' => true, '--json' => true]), $tester->getDisplay());
+    $migrationReport = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
+    self::assertTrue($migrationReport['migration_requested']);
+    self::assertSame([], $migrationReport['conflicts']);
     self::assertSame('business data', $root->get($destination . '/business.txt')->getContent());
     self::assertSame('field data', $root->get($source . '/' . $fieldName . '/field-data.txt')->getContent());
     self::assertSame('participant data', $root->get($source . '/' . $participantFieldName . '/participant-data.txt')->getContent());

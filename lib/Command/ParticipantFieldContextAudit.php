@@ -154,7 +154,9 @@ class ParticipantFieldContextAudit extends Command
       }
       throw $exception;
     }
-    $output->writeln('Business-contact folder and field-context migration completed.');
+    if (!$input->getOption('json')) {
+      $output->writeln('Business-contact folder and field-context migration completed.');
+    }
     return self::SUCCESS;
   }
 
