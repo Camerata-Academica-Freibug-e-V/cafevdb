@@ -470,7 +470,12 @@ class MountProvider implements IMountProvider
             if (!$participant->hasParticipationContext($context)) {
               continue;
             }
-            $folder = $projectService->getParticipantFolder($project, $participant->getMusician(), $context);
+            try {
+              $folder = $projectService->getParticipantFolder($project, $participant->getMusician(), $context);
+            } catch (\InvalidArgumentException $exception) {
+              $this->logException($exception, 'Unable to generate a project-participant mount.');
+              continue;
+            }
             $participantStorages[$folder] = $storage;
             $bulkLoadStorageIds[] = $storage->getId();
           }

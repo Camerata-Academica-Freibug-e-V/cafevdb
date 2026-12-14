@@ -751,6 +751,27 @@ class DatabaseStorageTimestampTest extends TestCase
         $this->entityManager->getRepository(Entities\DatabaseStorageCacheChange::class)
           ->findBy(['storageId' => $storageId]),
       );
+
+      Filesystem::getMountManager()->removeMount($mountPath);
+      $mounted = false;
+      $first->setName('vanished.txt');
+      $this->flushTransaction();
+      $first->setParent(null);
+      $first->setFile(null);
+      $this->entityManager->remove($first);
+      $this->flushTransaction();
+      $storage = $this->createScanStorage($storageId);
+      Filesystem::getMountManager()->addMount(new MountPoint($storage, $mountPath));
+      $mounted = true;
+      $storage->hasUpdated('', $this->now->getTimestamp());
+      self::assertFalse($cache->get('e.txt'));
+      self::assertFalse($cache->get('vanished.txt'));
+      self::assertSame($secondId, $cache->get('c.txt')->getId());
+      self::assertCount(
+        0,
+        $this->entityManager->getRepository(Entities\DatabaseStorageCacheChange::class)
+          ->findBy(['storageId' => $storageId]),
+      );
     } finally {
       if ($mounted) {
         Filesystem::getMountManager()->removeMount($mountPath);

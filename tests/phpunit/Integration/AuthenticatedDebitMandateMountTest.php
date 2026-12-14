@@ -439,7 +439,9 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     );
     $this->mockProvider->registerClassInstance(UserStorage::class, $userStorage, global: true);
     [$fieldId, $fieldName] = $this->createLegacyCloudFolderField();
+    [, $participantFieldName] = $this->createLegacyCloudFolderField(unrestricted: false);
     $root->newFolder($source . '/' . $fieldName)->newFile('field-data.txt', 'field data');
+    $root->newFolder($source . '/' . $participantFieldName)->newFile('participant-data.txt', 'participant data');
     $command = new class(
       Application::getAppName(),
       $this->mockProvider->getConfigService()->getAppL10n(),
@@ -487,6 +489,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       $destination,
       $root,
     );
+    $this->assertMigrationPreflightRejectsInvalidOrganization($tester, $source, $root);
 
     $queue = clone $appContainer->get(UndoableRunQueue::class);
     $queue->register(new UndoableBusinessContactMigration($source, $destination, true));
@@ -525,6 +528,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertSame('legacy file', $root->get($source . '/legacy.pdf')->getContent());
     self::assertSame('legacy folder', $root->get($source . '/legacy-cloud/note.txt')->getContent());
     self::assertSame('field data', $root->get($source . '/' . $fieldName . '/field-data.txt')->getContent());
+    self::assertSame('participant data', $root->get($source . '/' . $participantFieldName . '/participant-data.txt')->getContent());
     self::assertFalse($root->nodeExists($destination . '/business.txt'));
     self::assertSame($documentId, $root->get($source . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
     self::assertSame($destinationMountPath, $mounts->find($destinationMountPath)->getMountPoint());
@@ -543,6 +547,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertSame(0, $tester->execute(['--migrate' => true]), $tester->getDisplay());
     self::assertSame('business data', $root->get($destination . '/business.txt')->getContent());
     self::assertSame('field data', $root->get($source . '/' . $fieldName . '/field-data.txt')->getContent());
+    self::assertSame('participant data', $root->get($source . '/' . $participantFieldName . '/participant-data.txt')->getContent());
     self::assertSame(
       EnumParticipationContext::PARTICIPANTS,
       $this->entityManager->find(Entities\ProjectParticipantField::class, $fieldId)->getParticipationContext(),
@@ -553,9 +558,12 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $sourceMountPath = $root->getPath() . '/' . $source . '/' . $documents . '/';
     $sourceMount = $mounts->find($sourceMountPath);
     $root->get($source . '/' . $fieldName)->move($root->getPath() . '/' . $destination . '/' . $fieldName);
+    $root->get($source . '/' . $participantFieldName)->move($root->getPath() . '/' . $destination . '/' . $participantFieldName);
     $mounts->removeMount($sourceMountPath);
     $root->get($source)->delete();
     $mounts->addMount($sourceMount);
+    self::assertSame(1, $tester->execute(['--migrate' => true, '--json' => true]));
+    self::assertStringContainsString('participant_field_data_at_business_destination', $tester->getDisplay());
     $restore = new UndoableBusinessContactMigration($destination, $source, true);
     $restore->initialize($appContainer);
     $restore->do();
@@ -567,13 +575,17 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertSame($documentId, $root->get($destination . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
   }
 
-  /** @return array{int, string} */
-  private function createLegacyCloudFolderField(): array
+  /**
+   * @param bool $unrestricted
+   *
+   * @return array{int, string}
+   */
+  private function createLegacyCloudFolderField(bool $unrestricted = true): array
   {
     $project = $this->entityManager->find(Entities\Project::class, $this->project->getId());
     $field = (new Entities\ProjectParticipantField())
       ->setProject($project)
-      ->setName('Legacy migration documents')
+      ->setName($unrestricted ? 'Legacy migration documents' : 'Participant migration documents')
       ->setTooltip('Legacy documents')
       ->setDataType(EnumParticipantFieldDataType::CLOUD_FILE)
       ->setMultiplicity(EnumParticipantFieldMultiplicity::MULTIPLE)
@@ -584,12 +596,14 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $this->entityManager->commit();
     $fieldId = $field->getId();
     $fieldName = $this->mockProvider->getAppContainer()->get(ProjectParticipantFieldsService::class)->getFileSystemFieldName($field);
-    $metadata = $this->entityManager->getClassMetadata(Entities\ProjectParticipantField::class);
-    $this->entityManager->getConnection()->executeStatement(
-      'UPDATE ' . $metadata->getTableName() . ' SET ' . $metadata->getColumnName('participationContext')
-      . ' = ? WHERE ' . $metadata->getColumnName('id') . ' = ?',
-      [EnumParticipationContext::UNRESTRICTED->value, $fieldId],
-    );
+    if ($unrestricted) {
+      $metadata = $this->entityManager->getClassMetadata(Entities\ProjectParticipantField::class);
+      $this->entityManager->getConnection()->executeStatement(
+        'UPDATE ' . $metadata->getTableName() . ' SET ' . $metadata->getColumnName('participationContext')
+        . ' = ? WHERE ' . $metadata->getColumnName('id') . ' = ?',
+        [EnumParticipationContext::UNRESTRICTED->value, $fieldId],
+      );
+    }
     $this->entityManager->clear();
     return [$fieldId, $fieldName];
   }
@@ -630,6 +644,41 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       $connection->executeStatement(
         'UPDATE ' . $table . ' SET ' . $slugColumn . ' = ? WHERE ' . $idColumn . ' = ?',
         [$userIdSlug, $musicianId],
+      );
+      $this->entityManager->clear();
+    }
+  }
+
+  /**
+   * @param CommandTester $tester
+   * @param string $source
+   * @param Folder $root
+   *
+   * @return void
+   */
+  private function assertMigrationPreflightRejectsInvalidOrganization(CommandTester $tester, string $source, Folder $root): void
+  {
+    $metadata = $this->entityManager->getClassMetadata(Entities\Musician::class);
+    $connection = $this->entityManager->getConnection();
+    $table = $metadata->getTableName();
+    $organizationColumn = $metadata->getColumnName('organization');
+    $idColumn = $metadata->getColumnName('id');
+    $musicianId = $this->musician->getId();
+    $organization = $this->musician->getOrganization();
+    $connection->executeStatement(
+      'UPDATE ' . $table . ' SET ' . $organizationColumn . ' = ? WHERE ' . $idColumn . ' = ?',
+      ['!!!', $musicianId],
+    );
+    $this->entityManager->clear();
+    try {
+      self::assertSame(1, $tester->execute(['--migrate' => true, '--json' => true]));
+      $result = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
+      self::assertStringContainsString('organization name cannot be converted', json_encode($result, JSON_THROW_ON_ERROR));
+      self::assertSame('business data', $root->get($source . '/business.txt')->getContent());
+    } finally {
+      $connection->executeStatement(
+        'UPDATE ' . $table . ' SET ' . $organizationColumn . ' = ? WHERE ' . $idColumn . ' = ?',
+        [$organization, $musicianId],
       );
       $this->entityManager->clear();
     }

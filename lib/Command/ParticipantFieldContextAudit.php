@@ -8,6 +8,7 @@
 
 namespace OCA\CAFEVDB\Command;
 
+use InvalidArgumentException;
 use RuntimeException;
 use OCP\IL10N;
 use OCP\IUserManager;
@@ -173,7 +174,7 @@ class ParticipantFieldContextAudit extends Command
   }
 
   /**
-   * Preflight all folder moves and paths for unrestricted cloud-field data.
+   * Preflight folder moves and paths for participant-side cloud-field data.
    *
    * @param iterable $projects
    * @param ProjectService $projectService
@@ -216,18 +217,20 @@ class ParticipantFieldContextAudit extends Command
           ];
           continue;
         }
-        $sourceFolder = $projectService->getParticipantFolder($project, $musician, ParticipationContext::PARTICIPANTS);
-        $businessFolder = $projectService->getParticipantFolder($project, $musician, ParticipationContext::ASSOCIATES);
+        $sourceFolder = null;
+        $businessFolder = null;
         try {
+          $sourceFolder = $projectService->getParticipantFolder($project, $musician, ParticipationContext::PARTICIPANTS);
+          $businessFolder = $projectService->getParticipantFolder($project, $musician, ParticipationContext::ASSOCIATES);
           $projectService->assertBusinessContactPathNoSlugCollision(
             $project,
             $musician,
             $slug,
             $musician->getOrganization(),
           );
-        } catch (RuntimeException $exception) {
+        } catch (InvalidArgumentException|RuntimeException $exception) {
           $result['conflicts'][] = [
-            'path' => $businessFolder,
+            'path' => $businessFolder ?? $sourceFolder ?? '?',
             'reason' => $exception->getMessage(),
           ];
           continue;
@@ -265,9 +268,10 @@ class ParticipantFieldContextAudit extends Command
           }
         }
 
+        $dataMoveCount = count($result['data_moves']);
         /** @var Entities\ProjectParticipantField $field */
         foreach ($project->getParticipantFields() as $field) {
-          if ($field->getParticipationContext() !== ParticipationContext::UNRESTRICTED
+          if (!in_array($field->getParticipationContext(), [ParticipationContext::UNRESTRICTED, ParticipationContext::PARTICIPANTS], true)
               || !in_array($field->getDataType(), [FieldDataType::CLOUD_FILE, FieldDataType::CLOUD_FOLDER], true)) {
             continue;
           }
@@ -275,9 +279,17 @@ class ParticipantFieldContextAudit extends Command
           if ($field->getDataType() === FieldDataType::CLOUD_FOLDER
               || $field->getMultiplicity() !== FieldMultiplicity::SIMPLE) {
             $path = $sourceFolder . UserStorage::PATH_SEP . $fieldName;
+            $businessPath = $businessFolder . UserStorage::PATH_SEP . $fieldName;
+            if (!$sourceExists && $destinationExists && $storage->get($businessPath) !== null) {
+              $result['conflicts'][] = [
+                'path' => $businessPath,
+                'reason' => 'participant_field_data_at_business_destination',
+              ];
+              continue;
+            }
             if ($storage->getFolder($path) !== null) {
               $result['data_moves'][] = new Common\UndoableBusinessContactMigration(
-                $businessFolder . UserStorage::PATH_SEP . $fieldName,
+                $businessPath,
                 $path,
               );
             } elseif ($this->participantHasFieldData($participant, $field)) {
@@ -309,6 +321,10 @@ class ParticipantFieldContextAudit extends Command
               $path,
             );
           }
+        }
+        if ($sourceExists && !$participant->hasParticipationContext(ParticipationContext::PARTICIPANTS)
+            && count($result['data_moves']) > $dataMoveCount) {
+          $result['folder_creates'][] = $sourceFolder;
         }
       }
     }

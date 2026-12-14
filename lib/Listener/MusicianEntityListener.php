@@ -24,6 +24,7 @@
 
 namespace OCA\CAFEVDB\Listener;
 
+use RuntimeException;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface as ILogger;
 
@@ -84,12 +85,15 @@ class MusicianEntityListener
     $musicianId = $musician->getId();
     $slugChanged = $event->hasChangedField('userIdSlug');
     $organizationChanged = $event->hasChangedField('organization');
-    if ($slugChanged || $organizationChanged) {
+    if ($slugChanged || ($organizationChanged && !empty($musician->getUserIdSlug()))) {
+      if (empty($musician->getUserIdSlug())) {
+        throw new RuntimeException('A user ID slug cannot be removed while updating participant folders.');
+      }
       /** @var ProjectService $projectService */
       $projectService = $this->appContainer->get(ProjectService::class);
       $projectService->renameParticipantFoldersForIdentity(
         $musician,
-        $slugChanged ? $event->getOldValue('userIdSlug') : $musician->getUserIdSlug(),
+        $slugChanged ? ($event->getOldValue('userIdSlug') ?? '') : $musician->getUserIdSlug(),
         $slugChanged ? $event->getNewValue('userIdSlug') : $musician->getUserIdSlug(),
         $organizationChanged ? $event->getOldValue('organization') : $musician->getOrganization(),
         $organizationChanged ? $event->getNewValue('organization') : $musician->getOrganization(),
