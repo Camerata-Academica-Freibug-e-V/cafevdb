@@ -27,12 +27,28 @@ namespace OCA\CAFEVDB\Tests\Unit\Service;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use OCP\Files\Folder;
+use InvalidArgumentException;
+use ReflectionProperty;
 
-use OCA\CAFEVDB\Tests\MockProvider;
+use OCA\CAFEVDB\Common\GenericUndoable;
+use OCA\CAFEVDB\Common\UndoableFolderRename;
+use OCA\CAFEVDB\Common\UndoableParticipantFolderRename;
+use OCA\CAFEVDB\Common\UndoableRunQueue;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext;
+use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
+use OCA\CAFEVDB\Database\EntityManager;
+use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Service\ProjectService;
+use OCA\CAFEVDB\Settings\ConfigConstants;
+use OCA\CAFEVDB\Storage\UserStorage;
+use OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\ArrayCollection;
 
 /** Test aspects of the config-service .*/
 #[Attributes\CoversClass(ProjectService::class)]
+#[Attributes\UsesClass(GenericUndoable::class)]
+#[Attributes\UsesClass(UndoableFolderRename::class)]
+#[Attributes\UsesClass(UndoableParticipantFolderRename::class)]
 class ProjectServiceTest extends TestCase
 {
   /** @return void */
@@ -52,5 +68,106 @@ class ProjectServiceTest extends TestCase
     $text = ProjectService::replaceProjectNames(self::NEW_NAME, self::TEXT_WITH_PROJECT_NAMES);
     $this->assertStringNotContainsString('Test2026', $text);
     $this->assertStringContainsString(self::NEW_NAME, $text);
+  }
+
+  /**
+   * @param string $oldSlug
+   * @param string $newSlug
+   * @param null|string $oldOrganization
+   * @param null|string $newOrganization
+   * @param bool $retainedFolder
+   * @param array $expectedMoves
+   * @param bool $associate
+   * @param bool $invalid
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('participantOnlyIdentityChanges')]
+  public function testParticipantOnlyIdentityChanges(
+    string $oldSlug,
+    string $newSlug,
+    ?string $oldOrganization,
+    ?string $newOrganization,
+    bool $retainedFolder,
+    array $expectedMoves,
+    bool $associate = false,
+    bool $invalid = false,
+  ): void {
+    $project = $this->createStub(Entities\Project::class);
+    $project->method('getParticipants')->willReturn(new ArrayCollection());
+    $participant = $this->createStub(Entities\ProjectParticipant::class);
+    $participant->method('getProject')->willReturn($project);
+    $participant->method('hasParticipationContext')
+      ->willReturnCallback(static fn(EnumParticipationContext $context): bool => $associate || $context === EnumParticipationContext::PARTICIPANTS);
+    $participant->method('getParticipantFieldsData')->willReturn(new ArrayCollection());
+    $musician = $this->createStub(Entities\Musician::class);
+    $musician->method('getProjectParticipation')->willReturn(new ArrayCollection([$participant]));
+
+    $config = $this->createStub(ConfigService::class);
+    $config->method('getConfigValue')->willReturnCallback(static fn(string $key, mixed $default = null): mixed => match ($key) {
+      ConfigConstants::SHARED_FOLDER => 'Shared',
+      ConfigConstants::PROJECTS_FOLDER => 'Projects',
+      ConfigConstants::PROJECT_PARTICIPANTS_FOLDER => 'Participants',
+      ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER => 'BusinessContacts',
+      default => $default,
+    });
+    $config->method('transliterate')->willReturnCallback(static fn(string $value): string => $value);
+    $storage = $this->createStub(UserStorage::class);
+    $folder = $this->createStub(Folder::class);
+    $storage->method('get')->willReturnCallback(
+      static fn(?string $path): ?Folder => match ($path) {
+        '/Shared/Projects/Project/Participants/' . $oldSlug => $folder,
+        '/Shared/Projects/Project/BusinessContacts/acme/' . $oldSlug => $retainedFolder ? $folder : null,
+        default => null,
+      },
+    );
+    $moves = [];
+    $entityManager = $this->createStub(EntityManager::class);
+    $entityManager->method('setFilterEnabled')->willReturn(false);
+    $entityManager->method('registerPreFlushAction')->willReturnCallback(
+      function($action) use (&$moves): UndoableRunQueue {
+        if ($action instanceof UndoableParticipantFolderRename) {
+          $moves[] = [
+            (new ReflectionProperty(UndoableFolderRename::class, 'oldName'))->getValue($action),
+            (new ReflectionProperty(UndoableFolderRename::class, 'newName'))->getValue($action),
+          ];
+        }
+        return $this->createStub(UndoableRunQueue::class);
+      },
+    );
+    $service = $this->getMockBuilder(ProjectService::class)
+      ->disableOriginalConstructor()
+      ->onlyMethods(['getProjectPathPrefix', 'getDocumentsFolderName'])
+      ->getMock();
+    $service->expects($this->atLeastOnce())->method('getProjectPathPrefix')->willReturn('Project');
+    $service->method('getDocumentsFolderName')->willReturn('Documents');
+    (new ReflectionProperty(ProjectService::class, 'configService'))->setValue($service, $config);
+    (new ReflectionProperty(ProjectService::class, 'userStorage'))->setValue($service, $storage);
+    (new ReflectionProperty(ProjectService::class, 'entityManager'))->setValue($service, $entityManager);
+
+    if ($invalid) {
+      $this->expectException(InvalidArgumentException::class);
+    }
+    $service->renameParticipantFoldersForIdentity($musician, $oldSlug, $newSlug, $oldOrganization, $newOrganization);
+    self::assertSame($expectedMoves, $moves);
+  }
+
+  /** @return array */
+  public static function participantOnlyIdentityChanges(): array
+  {
+    return [
+      'invalid old organization on slug change' => [
+        'old', 'new', '!!!', '!!!', false,
+        [['/Shared/Projects/Project/Participants/old', '/Shared/Projects/Project/Participants/new']],
+      ],
+      'correct invalid old organization' => ['old', 'old', '!!!', 'Acme', false, []],
+      'invalid new organization without retained folder' => ['old', 'old', 'Acme', '!!!', false, []],
+      'move retained associate folder' => [
+        'old', 'old', 'Acme', 'Other', true,
+        [['/Shared/Projects/Project/BusinessContacts/acme/old', '/Shared/Projects/Project/BusinessContacts/other/old']],
+      ],
+      'invalid new organization with retained folder' => ['old', 'old', 'Acme', '!!!', true, [], false, true],
+      'invalid old organization for associate' => ['old', 'old', '!!!', 'Acme', false, [], true, true],
+    ];
   }
 }

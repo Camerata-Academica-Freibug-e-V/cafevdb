@@ -1464,6 +1464,14 @@ class ProjectService
         foreach ([ ParticipationContext::PARTICIPANTS, ParticipationContext::ASSOCIATES ] as $context) {
           $oldOrganizationForContext = $context === ParticipationContext::ASSOCIATES ? $oldOrganization : null;
           $newOrganizationForContext = $context === ParticipationContext::ASSOCIATES ? $newOrganization : null;
+          $hasContext = $projectParticipant->hasParticipationContext($context);
+          if ($context === ParticipationContext::ASSOCIATES && !$hasContext) {
+            if (empty($oldUserIdSlug)
+                || ($oldOrganizationForContext !== null && $oldOrganizationForContext !== ''
+                    && !preg_match('/[a-zA-Z0-9]/', $this->transliterate($oldOrganizationForContext)))) {
+              continue;
+            }
+          }
           $oldFolderPath = empty($oldUserIdSlug)
           ? null
           : $this->participantFolderPath(
@@ -1472,6 +1480,13 @@ class ProjectService
             $context,
             $oldOrganizationForContext,
             );
+          $sourceExists = null;
+          if (!$hasContext) {
+            $sourceExists = $oldFolderPath !== null && $this->userStorage->get($oldFolderPath) !== null;
+            if (!$sourceExists) {
+              continue;
+            }
+          }
           $newFolderPath = $this->participantFolderPath(
             $project,
             $newUserIdSlug,
@@ -1482,10 +1497,7 @@ class ProjectService
           if ($oldFolderPath === $newFolderPath) {
             continue;
           }
-          $sourceExists = $oldFolderPath !== null && $this->userStorage->get($oldFolderPath) !== null;
-          if (!$sourceExists && !$projectParticipant->hasParticipationContext($context)) {
-            continue;
-          }
+          $sourceExists ??= $oldFolderPath !== null && $this->userStorage->get($oldFolderPath) !== null;
           if ($context === ParticipationContext::ASSOCIATES) {
             $this->assertBusinessContactOrganizationNoCollision(
               $project,
