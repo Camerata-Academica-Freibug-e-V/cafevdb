@@ -324,7 +324,6 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       }
       self::assertGreaterThan(0, $ids[0]);
       self::assertSame($ids[0], $ids[1]);
-      $this->assertBusinessContactMigrationMoves($user, $participantPaths, $documents, $documentFolder, $documentName, $ids[0]);
 
       $entityManager->beginTransaction();
       $entry = $entityManager->find(Entities\DatabaseStorageFile::class, $linkId);
@@ -354,6 +353,14 @@ class AuthenticatedDebitMandateMountTest extends TestCase
         self::assertSame('renamed-mandate', $node->getName());
         self::assertSame('signed mandate', $node->getContent());
       }
+      $this->assertBusinessContactMigrationMoves(
+        $user,
+        $participantPaths,
+        $documents,
+        $documentFolder,
+        'renamed-mandate',
+        $ids[0],
+      );
       $this->assertOrganizationChanges($user, $projectPath, $documentFolder, $ids[0]);
     } finally {
       try {
