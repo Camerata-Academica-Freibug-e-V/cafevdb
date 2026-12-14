@@ -601,11 +601,20 @@ class ParticipantFieldCloudFolderListener implements IEventListener
   private function getFieldDatum(array $criterion):?Entities\ProjectParticipantFieldDatum
   {
     $flatCriterion = self::flattenCriterion($criterion);
-    /** @var Entities\ProjectParticipantFieldDatum $fieldDatum */
-    if (empty($this->fieldData[$flatCriterion])) {
+    if (!array_key_exists($flatCriterion, $this->fieldData)) {
+      $context = $criterion['context'];
       unset($criterion['context']);
       $criterion = array_filter($criterion, fn($x) => $x !== null);
-      $this->fieldData[$flatCriterion] = $this->fieldDataRepository->findOneBy($criterion);
+      $this->fieldData[$flatCriterion] = null;
+      foreach ($this->fieldDataRepository->findBy($criterion) as $fieldDatum) {
+        $field = $fieldDatum->getField();
+        $fieldContext = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
+          ? ParticipationContext::ASSOCIATES : ParticipationContext::PARTICIPANTS;
+        if (self::isCloudFileField($field) && $fieldContext === $context) {
+          $this->fieldData[$flatCriterion] = $fieldDatum;
+          break;
+        }
+      }
     }
     return $this->fieldData[$flatCriterion];
   }
@@ -640,16 +649,18 @@ class ParticipantFieldCloudFolderListener implements IEventListener
       $fieldDatum = $this->getFieldDatum($criterion);
       /** @var Entities\ProjectParticipantField $field */
       if (empty($fieldDatum)) {
-        $field = $this->fields[$flatFieldCriterion] = $this->fieldsRepository->findOneBy($fieldCriterion);
+        $field = null;
+        foreach ($this->fieldsRepository->findBy($fieldCriterion) as $candidate) {
+          $fieldContext = $candidate->getParticipationContext() === ParticipationContext::ASSOCIATES
+            ? ParticipationContext::ASSOCIATES : ParticipationContext::PARTICIPANTS;
+          if (self::isCloudFileField($candidate) && $fieldContext === $criterion['context']) {
+            $field = $candidate;
+            break;
+          }
+        }
+        $this->fields[$flatFieldCriterion] = $field;
       } else {
         $field = $this->fields[$flatFieldCriterion] = $fieldDatum->getField();
-      }
-      if (!empty($field)) {
-        $fieldContext = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
-          ? ParticipationContext::ASSOCIATES : ParticipationContext::PARTICIPANTS;
-        if (!self::isCloudFileField($field) || $fieldContext !== $criterion['context']) {
-          $this->fields[$flatFieldCriterion] = null;
-        }
       }
     }
     return $this->fields[$flatFieldCriterion];

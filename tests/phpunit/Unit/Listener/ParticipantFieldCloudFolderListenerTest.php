@@ -26,6 +26,7 @@ use ReflectionProperty;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Musician;
+use OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantFieldDatum;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantField;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\ProjectParticipantFieldDataRepository;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\ProjectParticipantFieldsRepository;
@@ -87,17 +88,19 @@ final class ParticipantFieldCloudFolderListenerTest extends TestCase
   /** @return void */
   public function testFieldLookupSeparatesParticipantAndBusinessRoots(): void
   {
-    $field = $this->createStub(ProjectParticipantField::class);
-    $field->method('getDataType')->willReturn(EnumParticipantFieldDataType::CLOUD_FOLDER);
-    $field->method('getParticipationContext')->willReturn(EnumParticipationContext::PARTICIPANTS);
+    $participantField = $this->cloudField(EnumParticipationContext::PARTICIPANTS);
+    $associateField = $this->cloudField(EnumParticipationContext::ASSOCIATES);
     $fields = $this->createStub(ProjectParticipantFieldsRepository::class);
-    $fields->method('findOneBy')->willReturn($field);
+    $fields->method('findBy')->willReturn([$participantField, $associateField]);
     $data = $this->createStub(ProjectParticipantFieldDataRepository::class);
-    $data->method('findOneBy')->willReturn(null);
+    $participantDatum = $this->fieldDatum($participantField);
+    $associateDatum = $this->fieldDatum($associateField);
+    $data->method('findBy')->willReturn([$participantDatum, $associateDatum]);
     $listener = new ParticipantFieldCloudFolderListener($this->createStub(ContainerInterface::class));
     (new ReflectionProperty($listener, 'fieldsRepository'))->setValue($listener, $fields);
     (new ReflectionProperty($listener, 'fieldDataRepository'))->setValue($listener, $data);
     $lookup = new ReflectionMethod($listener, 'getField');
+    $datumLookup = new ReflectionMethod($listener, 'getFieldDatum');
     $criterion = [
       'field.name' => 'Contracts',
       'project.year' => null,
@@ -106,9 +109,36 @@ final class ParticipantFieldCloudFolderListenerTest extends TestCase
       'musician.userIdSlug' => 'person',
       'context' => EnumParticipationContext::PARTICIPANTS,
     ];
-    self::assertSame($field, $lookup->invoke($listener, $criterion));
+    self::assertSame($participantField, $lookup->invoke($listener, $criterion));
+    self::assertSame($participantDatum, $datumLookup->invoke($listener, $criterion));
     $criterion['context'] = EnumParticipationContext::ASSOCIATES;
-    self::assertNull($lookup->invoke($listener, $criterion));
+    self::assertSame($associateField, $lookup->invoke($listener, $criterion));
+    self::assertSame($associateDatum, $datumLookup->invoke($listener, $criterion));
+  }
+
+  /**
+   * @param EnumParticipationContext $context
+   *
+   * @return ProjectParticipantField
+   */
+  private function cloudField(EnumParticipationContext $context): ProjectParticipantField
+  {
+    $field = $this->createStub(ProjectParticipantField::class);
+    $field->method('getDataType')->willReturn(EnumParticipantFieldDataType::CLOUD_FOLDER);
+    $field->method('getParticipationContext')->willReturn($context);
+    return $field;
+  }
+
+  /**
+   * @param ProjectParticipantField $field
+   *
+   * @return ProjectParticipantFieldDatum
+   */
+  private function fieldDatum(ProjectParticipantField $field): ProjectParticipantFieldDatum
+  {
+    $datum = $this->createStub(ProjectParticipantFieldDatum::class);
+    $datum->method('getField')->willReturn($field);
+    return $datum;
   }
 
   /**
