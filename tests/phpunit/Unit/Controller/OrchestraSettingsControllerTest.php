@@ -31,6 +31,8 @@ use RuntimeException;
 
 use OCP\IDateTimeFormatter;
 use OCP\IRequest;
+use OCP\Files\File;
+use OCP\Files\Folder;
 
 use OCA\CAFEVDB\Controller;
 use OCA\CAFEVDB\Exceptions;
@@ -77,6 +79,8 @@ class OrchestraSettingsControllerTest extends TestCase
 
   private Controller\OrchestraSettingsController $controller;
 
+  private UserStorage $userStorage;
+
   private array $postData = [];
 
   /** {@inheritdoc} */
@@ -109,7 +113,7 @@ class OrchestraSettingsControllerTest extends TestCase
       phoneNumberService: $this->createStub(PhoneNumberService::class),
       projectService: $this->createStub(ProjectService::class),
       translationService: $this->createStub(TranslationService::class),
-      userStorage: $this->createStub(UserStorage::class),
+      userStorage: $this->userStorage = $this->createStub(UserStorage::class),
       webPagesRPC: $this->createStub(WebPagesRPC::class),
       wikiRPC: $this->createStub(WikiRPC::class),
     );
@@ -147,7 +151,51 @@ class OrchestraSettingsControllerTest extends TestCase
     return [
       'participants' => [ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'Participants', 'BusinessContacts'],
       'business contacts' => [ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts', 'Participants'],
+      'normalized path' => [ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts', 'Participants/'],
     ];
+  }
+
+  /**
+   * @param bool $hasData
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('businessRootContents')]
+  public function testChangingBusinessRootChecksExistingProjectFolders(bool $hasData): void
+  {
+    $config = $this->mockProvider->getConfigService();
+    $config->setConfigValue(ConfigConstants::USER_GROUP_KEY, 'test-group');
+    $config->setConfigValue(ConfigConstants::SHARE_OWNER_KEY, 'test-owner');
+    $config->setConfigValue(ConfigConstants::SHARED_FOLDER, 'shared');
+    $config->setConfigValue(ConfigConstants::PROJECTS_FOLDER, 'Projects');
+    $config->setConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'Participants');
+    $config->setConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+    $oldRoot = $this->createStub(Folder::class);
+    $oldRoot->method('getDirectoryListing')->willReturn($hasData ? [$this->createStub(File::class)] : []);
+    $project = $this->createStub(Folder::class);
+    $project->method('getName')->willReturn('Example');
+    $project->method('nodeExists')->with('BusinessContacts')->willReturn(true);
+    $project->method('get')->with('BusinessContacts')->willReturn($oldRoot);
+    $projects = $this->createStub(Folder::class);
+    $projects->method('getDirectoryListing')->willReturn([$project]);
+    $this->userStorage->method('getFolder')->willReturn($projects);
+    if ($hasData) {
+      $this->expectException(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class);
+      $this->expectExceptionMessage('old folder contains data');
+    }
+    $parameter = ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER;
+    $response = $this->controller->setApp($parameter, [
+      $parameter => 'Contacts',
+      $parameter . '-saved' => 'BusinessContacts',
+      $parameter . '-force' => false,
+    ]);
+    self::assertSame(200, $response->getStatus());
+  }
+
+  /** @return array */
+  public static function businessRootContents(): array
+  {
+    return ['empty' => [false], 'populated' => [true]];
   }
 
   /**

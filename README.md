@@ -50,6 +50,9 @@ Treat its output as potentially identifying information.
 
 Changes to a field's context are rejected if retained data belongs to someone
 outside the target context; a person with both roles belongs to both contexts.
+The participants and business-contact roots must have different names. Changing
+the business-contact root is blocked while an existing project root contains
+data; the migration command does not move an already migrated root.
 
 Nextcloud rejects an upload that would replace an existing folder. If an
 upload instead takes a still-unused name reserved for a participant-field

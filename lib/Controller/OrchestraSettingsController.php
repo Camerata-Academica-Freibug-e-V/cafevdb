@@ -37,6 +37,7 @@ use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute as CoreAttributes;
 use OCP\AppFramework\Http\DataResponse;
+use OCP\Files\Folder;
 use Psr\Container\ContainerInterface;
 use OCP\IRequest;
 
@@ -1107,11 +1108,17 @@ class OrchestraSettingsController extends Controller
           $other = $parameter === ConfigConstants::PROJECT_PARTICIPANTS_FOLDER
             ? $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts')
             : $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
-          if ($real === $other) {
+          if (trim(UserStorage::normalizePath($real), UserStorage::PATH_SEP)
+              === trim(UserStorage::normalizePath($other), UserStorage::PATH_SEP)) {
             throw new Exceptions\EnduserNotificationException(
               $this->l->t('The participants and business-contacts folders must have different names.'),
             );
           }
+        }
+        if ($parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER
+            && trim(UserStorage::normalizePath($real), UserStorage::PATH_SEP)
+              !== trim(UserStorage::normalizePath($actual), UserStorage::PATH_SEP)) {
+          $this->assertBusinessContactsRootUnused($sharedFolder, $actual);
         }
         // shortcut for participants and posters folder, which only exist as subdirectory
         $okMessage = null;
@@ -2240,6 +2247,57 @@ class OrchestraSettingsController extends Controller
 
           return new Http\DataDownloadResponse($fileData, $fileName, $mimeType);
         }
+    }
+  }
+
+  /**
+   * @param string $sharedFolder
+   * @param string $oldName
+   *
+   * @return void
+   */
+  private function assertBusinessContactsRootUnused(string $sharedFolder, string $oldName): void
+  {
+    $projectsFolder = $this->getConfigValue(ConfigConstants::PROJECTS_FOLDER);
+    if (empty($projectsFolder)) {
+      return;
+    }
+    $projects = $this->userStorage->getFolder($sharedFolder . $projectsFolder);
+    if ($projects === null) {
+      return;
+    }
+    foreach ($projects->getDirectoryListing() as $entry) {
+      if (!$entry instanceof Folder) {
+        continue;
+      }
+      $this->assertBusinessContactsProjectRootUnused($entry, $oldName);
+      $name = $entry->getName();
+      if ((strlen($name) === 4 && ctype_digit($name)) || $name === $this->l->t('templates')) {
+        foreach ($entry->getDirectoryListing() as $project) {
+          if ($project instanceof Folder) {
+            $this->assertBusinessContactsProjectRootUnused($project, $oldName);
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * @param Folder $project
+   * @param string $oldName
+   *
+   * @return void
+   */
+  private function assertBusinessContactsProjectRootUnused(Folder $project, string $oldName): void
+  {
+    if (!$project->nodeExists($oldName)) {
+      return;
+    }
+    $root = $project->get($oldName);
+    if (!$root instanceof Folder || count($root->getDirectoryListing()) > 0) {
+      throw new Exceptions\EnduserNotificationException(
+        $this->l->t('The business-contacts folder cannot be changed while the old folder contains data.'),
+      );
     }
   }
 
