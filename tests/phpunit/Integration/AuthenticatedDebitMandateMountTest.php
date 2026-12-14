@@ -353,6 +353,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
         self::assertSame('renamed-mandate', $node->getName());
         self::assertSame('signed mandate', $node->getContent());
       }
+      $this->assertOrganizationChanges($user, $projectPath, $documentFolder, $ids[0]);
       $this->assertBusinessContactMigrationMoves(
         $user,
         $participantPaths,
@@ -361,7 +362,6 @@ class AuthenticatedDebitMandateMountTest extends TestCase
         'renamed-mandate',
         $ids[0],
       );
-      $this->assertOrganizationChanges($user, $projectPath, $documentFolder, $ids[0]);
     } finally {
       try {
         if ($migrationsApplied && $this->entityManager->isTransactionActive()) {
