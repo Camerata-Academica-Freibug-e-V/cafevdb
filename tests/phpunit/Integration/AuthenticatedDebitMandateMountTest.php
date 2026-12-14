@@ -332,9 +332,10 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       $entry->setName('renamed-mandate');
       $entityManager->flush();
       $entityManager->commit();
-      $appContainer->get(Factory::class)
-        ->getProjectParticipantsStorage($this->participant)
-        ->invalidatePendingCacheChangesCheck();
+      $mountedParticipantStorage = $appContainer->get(Factory::class)
+        ->getProjectParticipantsStorage($this->participant);
+      $appContainer->get(\OCA\CAFEVDB\Storage\Database\CacheNotifier::class)
+        ->notifyStorage($mountedParticipantStorage);
       Filesystem::tearDown();
       Filesystem::initMountPoints($user);
       foreach ($participantPaths as $path) {
