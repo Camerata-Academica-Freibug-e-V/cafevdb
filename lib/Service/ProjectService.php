@@ -581,7 +581,10 @@ class ProjectService
             $paths[$key] = $projectsFolder;
             break;
           }
-          $paths[$key] = $projectsFolder . Constants::PATH_SEP . $this->getConfigValue($key);
+          $folderName = $key === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER
+            ? $this->getConfigValue($key, 'BusinessContacts')
+            : $this->getConfigValue($key);
+          $paths[$key] = $projectsFolder . Constants::PATH_SEP . $folderName;
           break;
         case ConfigConstants::BALANCES_FOLDER:
           $paths[$key] = $sharedFolder

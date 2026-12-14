@@ -40,6 +40,7 @@ use OCA\CAFEVDB\Common\UndoableParticipantFolderRename;
 use OCA\CAFEVDB\Common\UndoableRunQueue;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
+use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\ProjectsRepository;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Service\ProjectService;
@@ -196,6 +197,35 @@ class ProjectServiceTest extends TestCase
         true,
       ],
     ];
+  }
+
+  /** @return void */
+  public function testBusinessContactProjectFolderUsesUnsetFallback(): void
+  {
+    $project = $this->createStub(Entities\Project::class);
+    $repository = $this->createStub(ProjectsRepository::class);
+    $repository->method('ensureProject')->willReturn($project);
+    $config = $this->createStub(ConfigService::class);
+    $config->method('getConfigValue')->willReturnCallback(
+      static fn(string $key, mixed $default = null): mixed => match ($key) {
+        ConfigConstants::SHARED_FOLDER => 'Shared',
+        ConfigConstants::PROJECTS_FOLDER => 'Projects',
+        ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER => $default,
+        default => $default,
+      },
+    );
+    $service = $this->getMockBuilder(ProjectService::class)
+      ->disableOriginalConstructor()
+      ->onlyMethods(['getProjectPathPrefix'])
+      ->getMock();
+    $service->method('getProjectPathPrefix')->willReturn('Project');
+    (new ReflectionProperty(ProjectService::class, 'configService'))->setValue($service, $config);
+    (new ReflectionProperty(ProjectService::class, 'repository'))->setValue($service, $repository);
+
+    self::assertSame(
+      '/Shared/Projects/Project/BusinessContacts',
+      $service->getProjectFolder($project, ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER),
+    );
   }
 
   /** @return void */
