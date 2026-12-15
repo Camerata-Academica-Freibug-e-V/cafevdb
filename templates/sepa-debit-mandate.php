@@ -130,37 +130,44 @@ $u = static fn(string $arg): int => print $arg;
              title="<?= $l->t('owner of the bank account, probably same as musician'); ?>"
              data-autocomplete="<?php p(json_encode([$musicianSepaName])); ?>"
              autocomplete="name"
-             placeholder="<?= $l->t('owner of bank account'); ?>"/><br/>
+             placeholder="<?= $l->t('owner of bank account'); ?>"
+      />
+      <br/>
       <div class="bank-account-identifier">
         <input class="bankAccount bankAccountBLZ" type="text"
                id="bankAccountBLZ"
                name="bankAccountBLZ"
                value="<?= $bankAccountBLZ; ?>"
                title="<?= $l->t('Optional BLZ of the musician\'s bank account'); ?>"
-               placeholder="<?= $l->t('BLZ of bank account'); ?>"/>
+               placeholder="<?= $l->t('BLZ of bank account'); ?>"
+        />
         <input class="bankAccount bankAccountIBAN" type="text"
                id="bankAccountIBAN"
                name="bankAccountIBAN"
                required
                value="<?= $bankAccountIBAN; ?>"
                title="<?= $l->t('IBAN or number of the bank account. If this is a account number, then please first enter the BLZ'); ?>"
-               placeholder="<?= $l->t('IBAN or no. of bank account'); ?>"/>
+               placeholder="<?= $l->t('IBAN or no. of bank account'); ?>"
+        />
         <input class="bankAccount bankAccountBIC" type="text"
                id="bankAccountBIC"
                name="bankAccountBIC"
                value="<?= $bankAccountBIC; ?>"
                title="<?= $l->t('Optionally the BIC of the account; will be computed automatically if left blank.'); ?>"
-               placeholder="<?= $l->t('BIC of bank account'); ?>"/>
+               placeholder="<?= $l->t('BIC of bank account'); ?>"
+        />
       </div>
       <label class="sepa-validation-toggle"
              for="sepa-validation-toggle"
-             title="<?= $toolTips['sepa-bank-data-form:instant-validation']; ?>">
+             title="<?= $toolTips['sepa-bank-data-form:instant-validation']; ?>"
+      >
         <?= $l->t('Instant IBAN Validation:'); ?>
         <input type="checkbox"
                checked="checked"
                class="sepa-validation-toggle"
                name="sepa-validation-toggle"
-               id="sepa-validation-toggle"/>
+               id="sepa-validation-toggle"
+        />
         <div class="sepa-validation-toggle"></div>
       </label>
       <div class="statusmessage suggestions"></div>
@@ -202,16 +209,17 @@ $u = static fn(string $arg): int => print $arg;
 
           <?php if (count($projectOptions) > 0) { ?>
           <span class="debit-mandate-binding hidden-have-data hidden-if-locked">
-            <input id="sepa-debit-mandate-<?= Binding::ONLY_FOR_PROJECT->value ?>
+            <input id="sepa-debit-mandate-<?= Binding::ONLY_FOR_PROJECT->value ?>"
                    class="<?= Binding::ONLY_FOR_PROJECT->value ?> bankAccount projectMandate checkbox"
                    type="radio"
                    name="mandateBinding"
-                   value="<?= Binding::ONLY_FOR_PROJECT->value ?>
+                   value="<?= Binding::ONLY_FOR_PROJECT->value ?>"
                    <?php ($mandateBinding == Binding::ONLY_FOR_PROJECT) && $u('checked') ?>
             />
-            <label for="sepa-debit-mandate-<?= Binding::ONLY_FOR_PROJECT->value ?>
+            <label for="sepa-debit-mandate-<?= Binding::ONLY_FOR_PROJECT->value ?>"
                    title="<?= $toolTips['sepa-bank-data-form:debit-mandate:' . Binding::ONLY_FOR_PROJECT->value]; ?>"
-                   class="tooltip-right">
+		   class="tooltip-right"
+            >
               <?php p($bindingText[Binding::ONLY_FOR_PROJECT->value][0]); ?>
             </label>
             <?php if (count($projectOptions) > 1) { ?>
@@ -263,7 +271,8 @@ $u = static fn(string $arg): int => print $arg;
             />
             <label for="sepa-debit-mandate-<?= Binding::FOR_ALL_RECEIVABLES->value ?>"
                    title="<?= $toolTips['sepa-bank-data-form:debit-mandate:' . Binding::FOR_ALL_RECEIVABLES->value]; ?>"
-                   class="tooltip-right">
+		   class="tooltip-right"
+            >
               <?php p($bindingText[Binding::FOR_ALL_RECEIVABLES->value][0]); ?>
             </label>
           </span>
@@ -291,7 +300,8 @@ $u = static fn(string $arg): int => print $arg;
                    required="required"
                    value="<?= $dateTimeFormatter->formatDate($mandateDate, 'medium'); ?>"
                    title="<?= $l->t('Date of mandate grant'); ?>"
-                   placeholder="<?= $l->t('mandate date'); ?>"/>
+                   placeholder="<?= $l->t('mandate date'); ?>"
+            />
           </label>
           <label class="lastUsedDate" for="lastUsedDate"><?= $l->t("Date of last usage:"); ?>
             <input class="lastUsedDate locked"
@@ -301,11 +311,15 @@ $u = static fn(string $arg): int => print $arg;
                    name="mandateLastUsedDate"
                    value="<?= (empty($mandateLastUsedDate) ?  '' : $dateTimeFormatter->formatDate($mandateLastUsedDate, 'medium')); ?>"
                    title="<?= $l->t('Date of last usage of debit-mandate'); ?>"
-                   placeholder="<?= $l->t('last used date'); ?>"/>
+                   placeholder="<?= $l->t('last used date'); ?>"
+            />
           </label>
           <div class="written-mandate-upload block">
             <div class="operations inline-block">
-              <input type="button" title="<?= $toolTips['sepa-bank-data-form:debit-mandate:download:form']; ?>" class="operation download-mandate-form"/>
+              <input type="button"
+                     title="<?= $toolTips['sepa-bank-data-form:debit-mandate:download:form']; ?>"
+                     class="operation download-mandate-form"
+              />
               <input type="button"
                      title="<?= $toolTips['sepa-bank-data-form:debit-mandate:upload:from-client']; ?>"
                      class="operation upload-button upload-from-client"
@@ -338,7 +352,8 @@ $u = static fn(string $arg): int => print $arg;
             />
             <label for="<?= CssClasses::UPLOAD_WRITTEN_MANDATE_LATER ?>"
                    title="<?= $toolTips['sepa-bank-data-form:debit-mandate:upload:later']; ?>"
-                   class="tooltip-right inline-block <?= CssClasses::HIDDEN ?>-<?= CssClasses::HAVE_WRITTEN_MANDATE ?>">
+                   class="tooltip-right inline-block <?= CssClasses::HIDDEN ?>-<?= CssClasses::HAVE_WRITTEN_MANDATE ?>"
+            >
               <?= $l->t('upload later'); ?>
             </label>
           </div>
