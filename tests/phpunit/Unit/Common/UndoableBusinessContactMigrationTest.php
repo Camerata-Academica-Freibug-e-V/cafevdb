@@ -30,7 +30,6 @@ use OCA\CAFEVDB\Tests\MockProvider;
 #[Attributes\CoversClass(UndoableBusinessContactMigration::class)]
 #[Attributes\UsesClass(AbstractFileSystemUndoable::class)]
 #[Attributes\UsesClass(AbstractUndoable::class)]
-#[Attributes\UsesClass(MockProvider::class)]
 #[Attributes\UsesClass(Registration::class)]
 final class UndoableBusinessContactMigrationTest extends TestCase
 {
@@ -50,7 +49,9 @@ final class UndoableBusinessContactMigrationTest extends TestCase
     $mount->method('getMountType')->willReturn(MountProvider::MOUNT_TYPE);
     $mount->method('getMountPoint')->willReturn('/user/files/created/target/Documents/');
     $mountManager = $this->createMock(IMountManager::class);
-    $mountManager->method('findIn')->willReturn([$mount]);
+    $mountManager->expects($this->once())
+      ->method('findIn')
+      ->willReturn([$mount]);
     $mountManager->expects($this->once())
       ->method('removeMount')
       ->with('/user/files/created/target/Documents/');
@@ -61,7 +62,7 @@ final class UndoableBusinessContactMigrationTest extends TestCase
         self::assertTrue($verifiedWhileMountSuspended);
       });
 
-    $storage = $this->createMock(UserStorage::class);
+    $storage = $this->createStub(UserStorage::class);
     $storage->method('getFolder')->with($path)->willReturn($folder);
     $storage->method('get')->willReturnCallback(
       static function (
