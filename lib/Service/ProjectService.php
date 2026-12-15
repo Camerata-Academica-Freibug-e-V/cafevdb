@@ -3796,8 +3796,24 @@ Whatever.',
       }
       $this->flush();
 
-      $remainingParticipantContext = $participant->hasParticipationContext(ParticipationContext::PARTICIPANTS);
-      $remainingAssociateContext = $participant->hasParticipationContext(ParticipationContext::ASSOCIATES);
+      if ($participationContext == ParticipationContext::UNRESTRICTED
+          || $participationContext == $thisParticipantsContext) {
+        if (!$participant->isDeleted()) {
+          $this->remove($participant, flush: true); // this should be soft-delete
+        }
+      } else {
+        $this->logInfo('Not removing, participant still in use in context "' . $participant->getParticipationContext()->value . '".');
+        if ($participationContext == ParticipationContext::PARTICIPANTS) {
+          // adjust the participation context to 'associated'
+          $participant->setParticipationStatus(ParticipationStatus::ASSOCIATED);
+        }
+      }
+
+      $hardDelete = $participant->unused($participationContext);
+      $remainingParticipantContext = !$hardDelete
+        && $participant->hasParticipationContext(ParticipationContext::PARTICIPANTS);
+      $remainingAssociateContext = !$hardDelete
+        && $participant->hasParticipationContext(ParticipationContext::ASSOCIATES);
       $removedContexts = self::folderContextsToRemove(
         $participationContext,
         $oldParticipantContext,
@@ -3805,8 +3821,7 @@ Whatever.',
         $remainingParticipantContext,
         $remainingAssociateContext,
       );
-      if (!empty($removedContexts) && ($participationContext !== ParticipationContext::UNRESTRICTED
-          || $participant->unused(ParticipationContext::UNRESTRICTED))) {
+      if (!empty($removedContexts) && ($participationContext !== ParticipationContext::UNRESTRICTED || $hardDelete)) {
         foreach ($removedContexts as $context) {
           try {
             $folderPath = $this->getParticipantFolder(
@@ -3828,19 +3843,7 @@ Whatever.',
         }
       }
 
-      if ($participationContext == ParticipationContext::UNRESTRICTED
-          || $participationContext == $thisParticipantsContext) {
-        if (!$participant->isDeleted()) {
-          $this->remove($participant, flush: true); // this should be soft-delete
-        }
-      } else {
-        $this->logInfo('Not removing, participant still in use in context "' . $participant->getParticipationContext()->value . '".');
-        if ($participationContext == ParticipationContext::PARTICIPANTS) {
-          // adjust the participation context to 'associated'
-          $participant->setParticipationStatus(ParticipationStatus::ASSOCIATED);
-        }
-      }
-      if ($participant->unused($participationContext)) {
+      if ($hardDelete) {
         $this->logInfo('Project participant ' . $participant->getPublicName() . ' is unused, issuing hard-delete');
 
         // For now rather cascade manually. Could also use ORM, of course ...

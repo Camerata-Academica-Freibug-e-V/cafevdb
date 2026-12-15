@@ -39,6 +39,7 @@ use OCA\CAFEVDB\Common\UndoableFolderRename;
 use OCA\CAFEVDB\Common\UndoableParticipantFolderRename;
 use OCA\CAFEVDB\Common\UndoableRunQueue;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationStatus;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\ProjectsRepository;
 use OCA\CAFEVDB\Database\EntityManager;
@@ -273,6 +274,109 @@ class ProjectServiceTest extends TestCase
         $name,
       );
     }
+  }
+
+  /** @return void */
+  public function testParticipantFolderCleanupUsesContextAfterStatusTransition(): void
+  {
+    [$service, $participant] = $this->participantDeletionFixture(
+      hasAssociateRole: true,
+      hardDelete: false,
+    );
+
+    $service->deleteProjectParticipant($participant, EnumParticipationContext::PARTICIPANTS);
+
+    self::assertSame(EnumParticipationContext::ASSOCIATES, $participant->getParticipationContext());
+  }
+
+  /** @return void */
+  public function testParticipantFolderCleanupAccountsForHardDelete(): void
+  {
+    [$service, $participant] = $this->participantDeletionFixture(
+      hasAssociateRole: false,
+      hardDelete: true,
+    );
+
+    $service->deleteProjectParticipant($participant, EnumParticipationContext::PARTICIPANTS);
+  }
+
+  /**
+   * @param bool $hasAssociateRole
+   * @param bool $hardDelete
+   *
+   * @return array{ProjectService, Entities\ProjectParticipant}
+   */
+  private function participantDeletionFixture(bool $hasAssociateRole, bool $hardDelete): array
+  {
+    $status = EnumParticipationStatus::REGULAR;
+    $hasParticipantRole = true;
+    $project = $this->createStub(Entities\Project::class);
+    $musician = $this->createStub(Entities\Musician::class);
+    $participant = $this->createMock(Entities\ProjectParticipant::class);
+    $instrument = $this->createStub(Entities\Instrument::class);
+    $instrument->method('getName')->willReturn('Violin');
+    $projectInstrument = $this->createStub(Entities\ProjectInstrument::class);
+    $projectInstrument->method('getInstrument')->willReturn($instrument);
+    $participant->method('getPublicName')->willReturn('Test Musician');
+    $participant->method('getProject')->willReturn($project);
+    $participant->method('getMusician')->willReturn($musician);
+    $participant->method('getRealInstruments')->willReturn(new ArrayCollection([$projectInstrument]));
+    $participant->method('getNonInstruments')->willReturn(new ArrayCollection());
+    $participant->method('getParticipantFieldsData')->willReturn(new ArrayCollection());
+    $participant->method('isDeleted')->willReturn(false);
+    $participant->method('removeProjectInstrument')->willReturnCallback(
+      static function () use (&$hasParticipantRole, $participant): Entities\ProjectParticipant {
+        $hasParticipantRole = false;
+        return $participant;
+      },
+    );
+    $participant->method('setParticipationStatus')->willReturnCallback(
+      static function (EnumParticipationStatus $newStatus) use (&$status, $participant): Entities\ProjectParticipant {
+        $status = $newStatus;
+        return $participant;
+      },
+    );
+    $participant->method('hasParticipationContext')->willReturnCallback(
+      static function (EnumParticipationContext $context) use (&$status, &$hasParticipantRole, &$hasAssociateRole): bool {
+        return match ($context) {
+          EnumParticipationContext::PARTICIPANTS => $status !== EnumParticipationStatus::ASSOCIATED || $hasParticipantRole,
+          EnumParticipationContext::ASSOCIATES => $status === EnumParticipationStatus::ASSOCIATED || $hasAssociateRole,
+          default => true,
+        };
+      },
+    );
+    $participant->method('getParticipationContext')->willReturnCallback(
+      static function () use (&$status, &$hasParticipantRole, &$hasAssociateRole): EnumParticipationContext {
+        $hasParticipant = $status !== EnumParticipationStatus::ASSOCIATED || $hasParticipantRole;
+        $hasAssociate = $status === EnumParticipationStatus::ASSOCIATED || $hasAssociateRole;
+        if ($hasParticipant && $hasAssociate) {
+          return EnumParticipationContext::UNRESTRICTED;
+        }
+        return $hasParticipant
+          ? EnumParticipationContext::PARTICIPANTS
+          : EnumParticipationContext::ASSOCIATES;
+      },
+    );
+    $entityManager = $this->createMock(EntityManager::class);
+    $entityManager->expects(self::once())
+      ->method('registerPreCommitAction')
+      ->with(self::isInstanceOf(\OCA\CAFEVDB\Common\UndoableFolderRemove::class))
+      ->willReturn($this->createStub(UndoableRunQueue::class));
+    $entityManager->method('registerPostCommitAction')
+      ->willReturn($this->createStub(UndoableRunQueue::class));
+    $service = $this->getMockBuilder(ProjectService::class)
+      ->disableOriginalConstructor()
+      ->onlyMethods(['getParticipantFolder', 'logInfo', 'logException'])
+      ->getMock();
+    $service->expects(self::once())
+      ->method('getParticipantFolder')
+      ->with($project, $musician, EnumParticipationContext::PARTICIPANTS)
+      ->willReturn('/project/participants/test-musician');
+    (new ReflectionProperty(ProjectService::class, 'entityManager'))->setValue($service, $entityManager);
+
+    $participant->method('unused')->willReturn($hardDelete);
+
+    return [$service, $participant];
   }
 
   /**
