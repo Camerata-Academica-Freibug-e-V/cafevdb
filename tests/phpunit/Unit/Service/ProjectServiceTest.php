@@ -28,6 +28,7 @@ use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use OCP\Files\Folder;
+use OCP\IL10N;
 use InvalidArgumentException;
 use ReflectionClass;
 use ReflectionMethod;
@@ -43,9 +44,11 @@ use OCA\CAFEVDB\Common\UndoableRunQueue;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationStatus;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType as ProjectType;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\ProjectsRepository;
 use OCA\CAFEVDB\Database\EntityManager;
+use OCA\CAFEVDB\Exceptions\EnduserNotificationException;
 use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
@@ -78,6 +81,72 @@ class ProjectServiceTest extends TestCase
     $text = ProjectService::replaceProjectNames(self::NEW_NAME, self::TEXT_WITH_PROJECT_NAMES);
     $this->assertStringNotContainsString('Test2026', $text);
     $this->assertStringContainsString(self::NEW_NAME, $text);
+  }
+
+  /**
+   * @param string $name
+   * @param ProjectType $type
+   * @param bool $reserved
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('projectNameCases')]
+  public function testReservedPermanentProjectNames(string $name, ProjectType $type, bool $reserved): void
+  {
+    $l10n = $this->createStub(IL10N::class);
+    $l10n->method('t')->willReturnCallback(static fn($text, $parameters = []): string => match ($text) {
+      'template' => 'Vorlage',
+      'templates' => 'Vorlagen',
+      default => vsprintf($text, $parameters),
+    });
+    $config = $this->createStub(ConfigService::class);
+    $config->method('getAppL10n')->willReturn($l10n);
+    $service = (new ReflectionClass(ProjectService::class))->newInstanceWithoutConstructor();
+    (new ReflectionProperty(ProjectService::class, 'configService'))->setValue($service, $config);
+    (new ReflectionProperty(ProjectService::class, 'l'))->setValue($service, $l10n);
+
+    if ($reserved) {
+      $this->expectException(EnduserNotificationException::class);
+      $this->expectExceptionMessage('reserved for templates');
+    }
+    $service->assertAllowedProjectName($name, $type);
+    self::assertFalse($reserved);
+  }
+
+  /** @return array */
+  public static function projectNameCases(): array
+  {
+    return [
+      'singular' => ['template', ProjectType::PERMANENT, true],
+      'uppercase plural' => ['TEMPLATES', ProjectType::PERMANENT, true],
+      'normalized plural' => [' templates ', ProjectType::PERMANENT, true],
+      'localized singular' => ['vorlage', ProjectType::PERMANENT, true],
+      'localized plural' => ['VORLAGEN', ProjectType::PERMANENT, true],
+      'ordinary permanent project' => ['TemplatesOffice', ProjectType::PERMANENT, false],
+      'temporary project' => ['Template', ProjectType::TEMPORARY, false],
+      'template project' => ['Templates', ProjectType::TEMPLATE, false],
+    ];
+  }
+
+  /** @return void */
+  public function testReservedNameUsesOrchestraLocale(): void
+  {
+    $userL10n = $this->createStub(IL10N::class);
+    $userL10n->method('t')->willReturnCallback(static fn($text, $parameters = []): string => vsprintf($text, $parameters));
+    $appL10n = $this->createStub(IL10N::class);
+    $appL10n->method('t')->willReturnCallback(static fn($text): string => match ($text) {
+      'template' => 'Vorlage',
+      'templates' => 'Vorlagen',
+      default => $text,
+    });
+    $config = $this->createStub(ConfigService::class);
+    $config->method('getAppL10n')->willReturn($appL10n);
+    $service = (new ReflectionClass(ProjectService::class))->newInstanceWithoutConstructor();
+    (new ReflectionProperty(ProjectService::class, 'configService'))->setValue($service, $config);
+    (new ReflectionProperty(ProjectService::class, 'l'))->setValue($service, $userL10n);
+
+    $this->expectException(EnduserNotificationException::class);
+    $service->assertAllowedProjectName('Vorlagen', ProjectType::PERMANENT);
   }
 
   /**

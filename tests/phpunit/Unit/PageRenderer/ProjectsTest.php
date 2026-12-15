@@ -35,10 +35,12 @@ use PHPUnit\Framework\MockObject\MockObject;
 use OCP\IRequest;
 
 use OCA\CAFEVDB\Common\Transliterator;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories;
 use OCA\CAFEVDB\Database\Legacy\PME\PHPMyEdit;
 use OCA\CAFEVDB\Events;
+use OCA\CAFEVDB\Exceptions\EnduserNotificationException;
 use OCA\CAFEVDB\Listener;
 use OCA\CAFEVDB\PageRenderer;
 use OCA\CAFEVDB\PageRenderer\PersistentCGIKeys;
@@ -405,6 +407,20 @@ class ProjectsTest extends TestCase
   // phpcs:disable Generic.Files.LineLength.TooLong
   private const DO_ADD_PROJECT_FORM_DATA = 'projectName=&recordsPerPage=40&template=projects&table=Projects&templateRenderer=template%3Aprojects&projectId=&PME_sys_mtable=Projects&PME_sys_mkey%5Bid%5D=int&PME_sys_qf4=2025&PME_sys_qf4_comp=%3E%3D&PME_sys_qf6_comp=%3D&PME_sys_qf19_comp=%3D&PME_sys_qf4=2025&PME_sys_qf4_comp=%3E%3D&PME_sys_cur_tab=&PME_sys_qfn=%26PME_sys_qf4%3D2025%26PME_sys_qf4_comp%3D%253E%253D&PME_sys_rec=&PME_sys_fm=0&PME_sys_np=40&PME_sys_fl=0&PME_sys_op_name=add&PME_data_id=&PME_data_year=2099&PME_data_name=Test2099&PME_data_deleted=&PME_data_type=temporary&PME_data_ProjectInstrumentationNumbers%3Ainstrument_id%5B%5D=15&PME_data_ProjectInstrumentationNumbers%3Ainstrument_id%5B%5D=14&PME_data_ProjectInstrumentationNumbers%3Ainstrument_id%5B%5D=16&PME_data_ProjectInstrumentationNumbers%3Ainstrument_id%5B%5D=6&instrumentVoiceRequest%5B43%5D=&instrumentVoiceRequest%5B15%5D=&instrumentVoiceRequest%5B14%5D=&instrumentVoiceRequest%5B16%5D=&instrumentVoiceRequest%5B6%5D=&instrumentVoiceRequest%5B3%5D=&instrumentVoiceRequest%5B20%5D=&instrumentVoiceRequest%5B7%5D=&instrumentVoiceRequest%5B1%5D=&instrumentVoiceRequest%5B5%5D=&instrumentVoiceRequest%5B30%5D=&instrumentVoiceRequest%5B2%5D=&instrumentVoiceRequest%5B21%5D=&instrumentVoiceRequest%5B17%5D=&instrumentVoiceRequest%5B12%5D=&instrumentVoiceRequest%5B9%5D=&instrumentVoiceRequest%5B22%5D=&instrumentVoiceRequest%5B13%5D=&instrumentVoiceRequest%5B23%5D=&instrumentVoiceRequest%5B4%5D=&instrumentVoiceRequest%5B8%5D=&instrumentVoiceRequest%5B35%5D=&instrumentVoiceRequest%5B31%5D=&instrumentVoiceRequest%5B29%5D=&instrumentVoiceRequest%5B11%5D=&instrumentVoiceRequest%5B32%5D=&instrumentVoiceRequest%5B33%5D=&instrumentVoiceRequest%5B34%5D=&instrumentVoiceRequest%5B18%5D=&instrumentVoiceRequest%5B26%5D=&instrumentVoiceRequest%5B27%5D=&instrumentVoiceRequest%5B39%5D=&instrumentVoiceRequest%5B40%5D=&instrumentVoiceRequest%5B28%5D=&instrumentVoiceRequest%5B24%5D=&instrumentVoiceRequest%5B37%5D=&instrumentVoiceRequest%5B10%5D=&instrumentVoiceRequest%5B19%5D=&instrumentVoiceRequest%5B25%5D=&instrumentVoiceRequest%5B38%5D=&instrumentVoiceRequest%5B36%5D=&instrumentVoiceRequest%5B46%5D=&instrumentVoiceRequest%5B47%5D=&PME_data_ProjectInstrumentationNumbers%3Aquantity=0&PME_data_registration_start_date=&PME_data_mailing_list_id%5B%5D=create&PME_data_updated=&PME_sys_reloadOuterForm=&ambientContainerSelector=%23cafevdb-page-body&dialogHolderCSSId=pme-table-dialog&templateRenderer=template%3Aprojects&initialViewOperation=false&initialName=PME_sys_operation&initialValue=Neues+Projekt&reloadName=PME_sys_applyadd&reloadValue=Anwenden&modalDialog=true&modified=true&PME_sys_applyadd=Anwenden';
   // phpcs:enable Generic.Files.LineLength.TooLong
+
+  /** @return void */
+  #[Attributes\Depends('testApplyMigrations')]
+  public function testReservedPermanentProjectCannotBePersisted(): void
+  {
+    $project = new Entities\Project()
+      ->setName('templates')
+      ->setYear(2026)
+      ->setType(EnumProjectTemporalType::PERMANENT);
+
+    $this->expectException(EnduserNotificationException::class);
+    $this->expectExceptionMessage('templates');
+    $this->entityManager->persist($project);
+  }
 
   /** @return void */
   #[Attributes\Depends('testApplyMigrations')]

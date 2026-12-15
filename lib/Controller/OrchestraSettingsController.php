@@ -688,6 +688,7 @@ class OrchestraSettingsController extends Controller
           return self::response('');
         }
         $newName = $this->projectService->sanitizeName($realValue);
+        $this->projectService->assertAllowedProjectName($newName, Types\EnumProjectTemporalType::PERMANENT);
         if ($newName !== $realValue) {
           $data['messages'][] = $this->l->t(
             'Sanitized project name from "%s" to "%s".', [ $value, $newName ]);
@@ -769,6 +770,8 @@ class OrchestraSettingsController extends Controller
               $this->setConfigValue($projectParameter, $project['name']);
               $this->setConfigValue($projectParameter.'Id', $project['id']);
             }
+          } catch (Exceptions\EnduserNotificationException $t) {
+            throw $t;
           } catch (Throwable $t) {
             throw new Exceptions\EnduserNotificationException(
               message: $this->l->t('Unable to create project with name "%s".', $projectName),
@@ -862,6 +865,8 @@ class OrchestraSettingsController extends Controller
             'project' => $newName,
             'projectId' => $projectId,
           ];
+        } catch (Exceptions\EnduserNotificationException $t) {
+          throw $t;
         } catch (Throwable $t) {
           throw new Exceptions\EnduserNotificationException(
             message: $this->l->t(

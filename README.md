@@ -30,6 +30,9 @@ Features include
 The orchestra data-base is held separate from the cloud database and
 is based on Doctrine/ORM.
 
+Permanent project names cannot be `template` or `templates`, or their
+localized equivalents; these names are reserved for template folders.
+
 Participant-field folders
 -------------------------
 

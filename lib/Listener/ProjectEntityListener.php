@@ -38,6 +38,7 @@ use OCA\CAFEVDB\Common\GenericUndoable;
 
 use OCA\CAFEVDB\Service\EventsService;
 use OCA\CAFEVDB\Service\CalDavService;
+use OCA\CAFEVDB\Service\ProjectService;
 
 use OCA\CAFEVDB\Common\Util;
 
@@ -68,6 +69,30 @@ class ProjectEntityListener
   ) {
   }
   // phpcs:enable
+
+  /** {@inheritdoc} */
+  public function prePersist(Entities\Project $project, ORMEvent\PrePersistEventArgs $eventArgs)
+  {
+    $this->validateProjectName($project);
+  }
+
+  /** {@inheritdoc} */
+  public function preUpdate(Entities\Project $project, ORMEvent\PreUpdateEventArgs $eventArgs)
+  {
+    if ($eventArgs->hasChangedField('name') || $eventArgs->hasChangedField('type')) {
+      $this->validateProjectName($project);
+    }
+  }
+
+  /**
+   * @param Entities\Project $project The project being saved.
+   *
+   * @return void
+   */
+  private function validateProjectName(Entities\Project $project):void
+  {
+    $this->appContainer->get(ProjectService::class)->assertAllowedProjectName($project->getName(), $project->getType());
+  }
 
   /**
    * {@inheritdoc}

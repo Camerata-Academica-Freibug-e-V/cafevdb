@@ -3075,6 +3075,8 @@ Whatever.',
    */
   public function createProject(string $name, ?int $year = null, mixed $type = ProjectType::TEMPORARY):?Entities\Project
   {
+    $this->assertAllowedProjectName($name, ProjectType::get($type));
+
     /** @var Entities\Project $project */
     $project = null;
 
@@ -3433,6 +3435,8 @@ Whatever.',
     }
     $newYear = $newYear ?: $project->getYear();
 
+    $this->assertAllowedProjectName($newName, $project->getType());
+
     if ($oldName == $newName && $oldYear == $newYear) {
       return $project; // nothing to do
     }
@@ -3667,6 +3671,33 @@ Whatever.',
       $projectName .= $projectYear;
     }
     return $projectName;
+  }
+
+  /**
+   * @param string $name Project name.
+   * @param ProjectType $type Project type.
+   *
+   * @return void
+   */
+  public function assertAllowedProjectName(string $name, ProjectType $type):void
+  {
+    if ($type !== ProjectType::PERMANENT) {
+      return;
+    }
+
+    $reserved = ['template', 'templates'];
+    foreach ([$this->l, $this->appL10n()] as $l10n) {
+      $reserved[] = $l10n->t('template');
+      $reserved[] = $l10n->t('templates');
+    }
+    $normalizedName = mb_strtolower($this->sanitizeName($name));
+    foreach ($reserved as $reservedName) {
+      if ($normalizedName === mb_strtolower($this->sanitizeName($reservedName))) {
+        throw new Exceptions\EnduserNotificationException(
+          $this->l->t('The project name "%s" is reserved for templates. Please choose another name.', [$name]),
+        );
+      }
+    }
   }
 
   /**

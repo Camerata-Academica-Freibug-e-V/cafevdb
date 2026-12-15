@@ -192,6 +192,11 @@ class ProjectsController extends Controller
             );
         }
 
+        $this->di(ProjectService::class)->assertAllowedProjectName(
+          $projectName,
+          ProjectType::get($projectValues['type']),
+        );
+
         $repository = $this->getDatabaseRepository(Entities\Project::class);
         $projects = $repository->shortDescription();
         foreach ($projects['projects'] as $id => $nameYear) {
