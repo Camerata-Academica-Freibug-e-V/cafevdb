@@ -14,8 +14,8 @@ use ReflectionProperty;
 use RuntimeException;
 
 use OCP\Files\Folder;
-use OCP\Files\Mount\IMount;
 use OCP\Files\Mount\IMountManager;
+use OCP\Files\Mount\IMountPoint;
 use OCP\Files\Node;
 
 use OCA\CAFEVDB\Common\AbstractFileSystemUndoable;
@@ -46,7 +46,7 @@ final class UndoableBusinessContactMigrationTest extends TestCase
     $folder->expects($this->once())->method('delete');
     $verifiedWhileMountSuspended = false;
 
-    $mount = $this->createStub(IMount::class);
+    $mount = $this->createStub(IMountPoint::class);
     $mount->method('getMountType')->willReturn(MountProvider::MOUNT_TYPE);
     $mount->method('getMountPoint')->willReturn('/user/files/created/target/Documents/');
     $mountManager = $this->createMock(IMountManager::class);
