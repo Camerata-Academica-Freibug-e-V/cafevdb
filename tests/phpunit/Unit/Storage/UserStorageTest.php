@@ -316,6 +316,28 @@ class UserStorageTest extends TestCase
     ];
   }
 
+  /**
+   * @param string $conflict
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('deferredFolderConflictPaths')]
+  public function testEnsureFolderChainPreservesConflictingFiles(string $conflict): void
+  {
+    $file = $this->userStorage->putContent($conflict, 'preserved');
+
+    try {
+      $this->userStorage->ensureFolderChain(
+        ['project', 'participants', 'person', 'cloud-field'],
+        preserveFiles: true,
+      );
+      self::fail('A conflicting file must prevent folder creation.');
+    } catch (AlreadyExistsException) {
+      self::assertSame($file, $this->userStorage->get($conflict));
+      self::assertSame('preserved', $this->userStorage->getContent($conflict));
+    }
+  }
+
   /** @return void */
   public function testDeferredFolderCreationCreatesAndReusesFolders(): void
   {

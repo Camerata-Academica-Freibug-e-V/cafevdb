@@ -663,7 +663,7 @@ class ProjectParticipantsController extends Controller
               $pathChain[] = $subDir;
               $subDir .= UserStorage::PATH_SEP;
             }
-            $userStorage->ensureFolderChain($pathChain);
+            $userStorage->ensureFolderChain($pathChain, preserveFiles: true);
             $folderPath = implode(UserStorage::PATH_SEP, $pathChain);
             if ($fieldDataType === FieldDataType::CLOUD_FILE) {
               $pathChain[] = $this->projectService->participantFilename($uploadData['fileBase'], $musician);
