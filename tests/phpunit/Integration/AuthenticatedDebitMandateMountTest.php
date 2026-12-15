@@ -670,6 +670,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $this->entityManager->beginTransaction();
     $associateField = $this->entityManager->find(Entities\ProjectParticipantField::class, $associateFieldId);
     self::assertInstanceOf(Entities\ProjectParticipantField::class, $associateField);
+    $associateField->setDataType(EnumParticipantFieldDataType::TEXT);
     $this->entityManager->remove($associateField);
     $this->entityManager->flush();
     $this->entityManager->commit();
