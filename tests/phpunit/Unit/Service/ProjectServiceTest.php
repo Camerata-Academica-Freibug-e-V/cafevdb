@@ -281,16 +281,20 @@ class ProjectServiceTest extends TestCase
   }
 
   /** @return void */
-  public function testParticipantFolderCleanupUsesContextAfterStatusTransition(): void
+  public function testRemovingParticipantRolePreservesRetainedFolder(): void
   {
+    $datum = $this->createStub(Entities\ProjectParticipantFieldDatum::class);
+    $data = new ArrayCollection([$datum]);
     [$service, $participant] = $this->participantDeletionFixture(
       hasAssociateRole: true,
       hardDelete: false,
+      data: $data,
     );
 
     $service->deleteProjectParticipant($participant, EnumParticipationContext::PARTICIPANTS);
 
     self::assertSame(EnumParticipationContext::ASSOCIATES, $participant->getParticipationContext());
+    self::assertSame([$datum], $participant->getParticipantFieldsData()->toArray());
   }
 
   /** @return void */
@@ -307,10 +311,11 @@ class ProjectServiceTest extends TestCase
   /**
    * @param bool $hasAssociateRole
    * @param bool $hardDelete
+   * @param null|ArrayCollection $data
    *
    * @return array{ProjectService, Entities\ProjectParticipant}
    */
-  private function participantDeletionFixture(bool $hasAssociateRole, bool $hardDelete): array
+  private function participantDeletionFixture(bool $hasAssociateRole, bool $hardDelete, ?ArrayCollection $data = null): array
   {
     $status = EnumParticipationStatus::REGULAR;
     $hasParticipantRole = true;
@@ -326,7 +331,7 @@ class ProjectServiceTest extends TestCase
     $participant->method('getMusician')->willReturn($musician);
     $participant->method('getRealInstruments')->willReturn(new ArrayCollection([$projectInstrument]));
     $participant->method('getNonInstruments')->willReturn(new ArrayCollection());
-    $participant->method('getParticipantFieldsData')->willReturn(new ArrayCollection());
+    $participant->method('getParticipantFieldsData')->willReturn($data ?? new ArrayCollection());
     $participant->method('isDeleted')->willReturn(false);
     $participant->expects(self::once())->method('removeProjectInstrument')->willReturnCallback(
       static function () use (&$hasParticipantRole, $participant): Entities\ProjectParticipant {
@@ -364,7 +369,7 @@ class ProjectServiceTest extends TestCase
     );
     $participant->expects(self::once())->method('unused')->willReturn($hardDelete);
     $entityManager = $this->createMock(EntityManager::class);
-    $entityManager->expects(self::once())
+    $entityManager->expects($hardDelete ? self::once() : self::never())
       ->method('registerPreCommitAction')
       ->with(self::isInstanceOf(\OCA\CAFEVDB\Common\UndoableFolderRemove::class))
       ->willReturn($this->createStub(UndoableRunQueue::class));
@@ -374,7 +379,7 @@ class ProjectServiceTest extends TestCase
       ->disableOriginalConstructor()
       ->onlyMethods(['getParticipantFolder', 'logInfo', 'logException'])
       ->getMock();
-    $service->expects(self::once())
+    $service->expects($hardDelete ? self::once() : self::never())
       ->method('getParticipantFolder')
       ->with($project, $musician, EnumParticipationContext::PARTICIPANTS)
       ->willReturn('/project/participants/test-musician');

@@ -3821,7 +3821,7 @@ Whatever.',
         $remainingParticipantContext,
         $remainingAssociateContext,
       );
-      if (!empty($removedContexts) && ($participationContext !== ParticipationContext::UNRESTRICTED || $hardDelete)) {
+      if ($hardDelete && !empty($removedContexts)) {
         foreach ($removedContexts as $context) {
           try {
             $folderPath = $this->getParticipantFolder(

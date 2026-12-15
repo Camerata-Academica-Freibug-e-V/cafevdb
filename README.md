@@ -51,6 +51,8 @@ Treat its output as potentially identifying information.
 Business contacts are stored below their normalized organization folder. Contacts
 without an organization are stored in the reserved `_NoOrganization` folder.
 Changing an organization moves the contact's folder between these locations.
+Removing one role from a retained project contact leaves that role's folder in
+place so its files remain available if the role is restored.
 The migration command does not relocate organization-less contacts created
 directly under the business-contact root by earlier development versions.
 
