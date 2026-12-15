@@ -801,15 +801,10 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $appContainer = $this->mockProvider->getAppContainer();
     $storage = $appContainer->get(UserStorage::class);
     $failingStorage = $this->createStub(UserStorage::class);
-    $failNextRead = false;
     $failureInjected = false;
     $renameCount = 0;
     $failingStorage->method('get')->willReturnCallback(
-      static function(?string $path, ?string $type = null, bool $useCache = false, bool $throw = false) use ($storage, &$failNextRead) {
-        if ($failNextRead) {
-          $failNextRead = false;
-          throw new RuntimeException('Injected post-move failure');
-        }
+      static function(?string $path, ?string $type = null, bool $useCache = false, bool $throw = false) use ($storage) {
         return $storage->get($path, $type, $useCache, $throw);
       },
     );
@@ -817,12 +812,12 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       static fn(string $path, bool $useCache = false) => $storage->getFolder($path, $useCache),
     );
     $failingStorage->method('rename')->willReturnCallback(
-      static function(string $old, string $new) use ($storage, &$failNextRead, &$failureInjected, &$renameCount): void {
+      static function(string $old, string $new) use ($storage, &$failureInjected, &$renameCount): void {
         ++$renameCount;
         $storage->rename($old, $new);
         if (!$failureInjected) {
-          $failNextRead = true;
           $failureInjected = true;
+          throw new RuntimeException('Injected post-rename listener failure');
         }
       },
     );
@@ -837,7 +832,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
           $tester->getDisplay(),
         ));
       } catch (UndoableRunQueueException $exception) {
-        self::assertStringContainsString('Injected post-move failure', $exception->getMessage());
+        self::assertStringContainsString('Injected post-rename listener failure', $exception->getMessage());
       }
     } finally {
       $this->mockProvider->registerClassInstance(UserStorage::class, $storage, global: true);

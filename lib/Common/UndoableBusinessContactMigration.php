@@ -167,14 +167,101 @@ class UndoableBusinessContactMigration extends AbstractFileSystemUndoable
   {
     ++self::$moving;
     try {
-      if (!$this->participantFolder) {
-        $this->userStorage->rename($source, $destination);
-        return;
+      try {
+        $this->rename($source, $destination);
+      } catch (Throwable $exception) {
+        $this->restoreAfterFailedRename($source, $destination, $exception);
+        throw $exception;
       }
-      $this->withoutParticipantMounts($source, fn() => $this->userStorage->rename($source, $destination));
     } finally {
       --self::$moving;
     }
+  }
+
+  /**
+   * @param string $source
+   * @param string $destination
+   *
+   * @return void
+   */
+  private function rename(string $source, string $destination): void
+  {
+    if (!$this->participantFolder) {
+      $this->userStorage->rename($source, $destination);
+      return;
+    }
+    $this->withoutParticipantMounts($source, fn() => $this->userStorage->rename($source, $destination));
+  }
+
+  /**
+   * Restore a move which may have completed before a listener failed.
+   *
+   * @param string $source
+   * @param string $destination
+   * @param Throwable $moveException
+   *
+   * @return void
+   */
+  private function restoreAfterFailedRename(string $source, string $destination, Throwable $moveException): void
+  {
+    if (!$this->participantFolder) {
+      $this->restoreFailedRenamePaths($source, $destination, $moveException);
+      return;
+    }
+    $this->withoutParticipantMounts($source, fn() => $this->withoutParticipantMounts(
+      $destination,
+      fn() => $this->restoreFailedRenamePaths($source, $destination, $moveException),
+    ));
+  }
+
+  /**
+   * @param string $source
+   * @param string $destination
+   * @param Throwable $moveException
+   *
+   * @return void
+   */
+  private function restoreFailedRenamePaths(string $source, string $destination, Throwable $moveException): void
+  {
+    try {
+      $sourceExists = $this->userStorage->get($source, useCache: false) !== null;
+      $destinationExists = $this->userStorage->get($destination, useCache: false) !== null;
+    } catch (Throwable $inspectionException) {
+      throw new RuntimeException(
+        'Migration rename failed and path state could not be checked: ' . $inspectionException->getMessage(),
+        0,
+        $moveException,
+      );
+    }
+    if ($sourceExists && !$destinationExists) {
+      return;
+    }
+    $rollbackException = null;
+    if (!$sourceExists && $destinationExists) {
+      try {
+        $this->userStorage->rename($destination, $source);
+      } catch (Throwable $exception) {
+        $rollbackException = $exception;
+      }
+      try {
+        $sourceExists = $this->userStorage->get($source, useCache: false) !== null;
+        $destinationExists = $this->userStorage->get($destination, useCache: false) !== null;
+      } catch (Throwable $inspectionException) {
+        throw new RuntimeException(
+          'Migration rename rollback could not be verified: ' . $inspectionException->getMessage(),
+          0,
+          $moveException,
+        );
+      }
+      if ($sourceExists && !$destinationExists) {
+        return;
+      }
+    }
+    $message = 'Migration rename failed and rollback left inconsistent paths: ' . $source . ' -> ' . $destination;
+    if ($rollbackException !== null) {
+      $message .= ' (' . $rollbackException->getMessage() . ')';
+    }
+    throw new RuntimeException($message, 0, $moveException);
   }
 
   /**

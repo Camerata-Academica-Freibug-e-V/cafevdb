@@ -102,4 +102,50 @@ final class UndoableBusinessContactMigrationTest extends TestCase
       self::assertSame('Migration folder remains after cleanup: ' . $path, $exception->getMessage());
     }
   }
+
+  /** @return void */
+  public function testDoRestoresSourceWhenRenameListenerThrowsAfterMove(): void
+  {
+    $provider = MockProvider::create($this);
+    $sourceNode = $this->createStub(Folder::class);
+    $paths = ['source' => true];
+    $storage = $this->createMock(UserStorage::class);
+    $storage->expects($this->any())
+      ->method('get')
+      ->willReturnCallback(
+        static function (
+          ?string $lookupPath,
+          ?string $type = null,
+          bool $useCache = false,
+          bool $throw = false,
+        ) use (&$paths, $sourceNode): ?Node {
+          return isset($paths[$lookupPath]) ? $sourceNode : null;
+        },
+      );
+    $storage->expects($this->exactly(2))
+      ->method('rename')
+      ->willReturnCallback(
+        static function(string $oldPath, string $newPath) use (&$paths): void {
+          self::assertTrue(isset($paths[$oldPath]));
+          self::assertFalse(isset($paths[$newPath]));
+          unset($paths[$oldPath]);
+          $paths[$newPath] = true;
+          if ($oldPath === 'source') {
+            throw new RuntimeException('Post-rename listener failed.');
+          }
+        },
+      );
+    $provider->registerClassInstance(UserStorage::class, $storage, global: true);
+
+    $action = new UndoableBusinessContactMigration('source', 'target');
+    $action->initialize($provider->getAppContainer());
+
+    try {
+      $action->do();
+      self::fail('A listener failure after a rename must fail the migration action.');
+    } catch (RuntimeException $exception) {
+      self::assertSame('Post-rename listener failed.', $exception->getMessage());
+    }
+    self::assertSame(['source' => true], $paths);
+  }
 }
