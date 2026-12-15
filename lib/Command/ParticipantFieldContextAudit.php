@@ -258,7 +258,15 @@ class ParticipantFieldContextAudit extends Command
         }
         $sourceNodeExists = $storage->get($sourceFolder) !== null;
         $sourceExists = $storage->getFolder($sourceFolder) !== null;
-        $destinationExists = $storage->get($businessFolder) !== null;
+        $destinationNode = $storage->get($businessFolder);
+        if ($destinationNode !== null && !$destinationNode instanceof Folder) {
+          $result['conflicts'][] = [
+            'path' => $businessFolder,
+            'reason' => 'destination_path_is_not_a_folder',
+          ];
+          continue;
+        }
+        $destinationExists = $destinationNode instanceof Folder;
         if ($sourceNodeExists && !$sourceExists) {
           $result['conflicts'][] = [
             'path' => $sourceFolder,

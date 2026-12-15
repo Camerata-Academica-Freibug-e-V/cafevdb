@@ -511,6 +511,21 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertSame($destinationMountPath, $destinationMount->getMountPoint());
     $mounts->removeMount($destinationMountPath);
     $root->get($destination)->delete();
+
+    $sourceMountPath = $root->getPath() . '/' . $source . '/' . $documents . '/';
+    $sourceMount = $mounts->find($sourceMountPath);
+    $mounts->removeMount($sourceMountPath);
+    $sourceBackup = $source . '-preflight-backup';
+    $root->get($source)->move($root->getPath() . '/' . $sourceBackup);
+    $destinationParent = $root->get(dirname($destination));
+    self::assertInstanceOf(Folder::class, $destinationParent);
+    $destinationParent->newFile(basename($destination), 'blocked destination');
+    self::assertSame(1, $tester->execute(['--migrate' => true, '--json' => true]));
+    $preflight = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
+    self::assertContains('destination_path_is_not_a_folder', array_column($preflight['conflicts'], 'reason'));
+    $root->get($destination)->delete();
+    $root->get($sourceBackup)->move($root->getPath() . '/' . $source);
+    $mounts->addMount($sourceMount);
     $mounts->addMount($destinationMount);
 
     $sourceFolder = $root->get($source);
