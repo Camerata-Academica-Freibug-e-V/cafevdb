@@ -35,6 +35,8 @@ use OCA\CAFEVDB\Wrapped\Doctrine\ORM\EntityRepository;
 #[Attributes\CoversClass(ProjectParticipantFieldsService::class)]
 #[Attributes\UsesClass(GenericUndoable::class)]
 #[Attributes\UsesClass(UndoableBusinessContactMigration::class)]
+#[Attributes\UsesClass(UndoableFolderRemove::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Common\UndoableFileSystemNodeRemove::class)]
 final class CloudFieldContextMoveTest extends TestCase
 {
   /**
@@ -198,6 +200,7 @@ final class CloudFieldContextMoveTest extends TestCase
       ->disableOriginalConstructor()
       ->onlyMethods(['di'])
       ->getMock();
+    $service->expects($this->never())->method('di');
     (new ReflectionProperty(ProjectParticipantFieldsService::class, 'entityManager'))->setValue($service, $manager);
 
     $service->handleRemoveField($field);
