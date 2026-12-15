@@ -452,7 +452,10 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       ->setDataType(EnumParticipantFieldDataType::CLOUD_FILE)
       ->setMultiplicity(EnumParticipantFieldMultiplicity::SIMPLE)
       ->setParticipationContext(EnumParticipationContext::UNRESTRICTED);
-    $simpleParticipant = $this->entityManager->find(Entities\ProjectParticipant::class, $this->participant->getId());
+    $simpleParticipant = $this->entityManager->find(Entities\ProjectParticipant::class, [
+      'project' => $this->project->getId(),
+      'musician' => $this->musician->getId(),
+    ]);
     $simpleDatum = (new Entities\ProjectParticipantFieldDatum())
       ->setField($simpleField)
       ->setProjectParticipant($simpleParticipant)
@@ -493,7 +496,10 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertSame(1, $tester->execute(['--migrate' => true, '--json' => true]));
     $preflight = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
     self::assertContains('recorded_field_file_is_missing', array_column($preflight['conflicts'], 'reason'));
-    $simpleParticipant = $this->entityManager->find(Entities\ProjectParticipant::class, $this->participant->getId());
+    $simpleParticipant = $this->entityManager->find(Entities\ProjectParticipant::class, [
+      'project' => $this->project->getId(),
+      'musician' => $this->musician->getId(),
+    ]);
     $simpleParticipant->setParticipationStatus(EnumParticipationStatus::ASSOCIATED);
     $this->entityManager->flush();
     $this->entityManager->clear();
