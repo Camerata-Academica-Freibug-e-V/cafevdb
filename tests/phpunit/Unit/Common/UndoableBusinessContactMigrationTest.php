@@ -118,7 +118,10 @@ final class UndoableBusinessContactMigrationTest extends TestCase
           ?string $type = null,
           bool $useCache = false,
           bool $throw = false,
-        ) use (&$paths, $sourceNode): ?Node {
+        ) use (
+          &$paths,
+          $sourceNode,
+        ): ?Node {
           return isset($paths[$lookupPath]) ? $sourceNode : null;
         },
       );
