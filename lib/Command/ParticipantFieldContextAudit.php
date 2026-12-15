@@ -283,6 +283,38 @@ class ParticipantFieldContextAudit extends Command
           ];
           continue;
         }
+        if ($sourceExists && $participant->hasParticipationContext(ParticipationContext::PARTICIPANTS)) {
+          $participantFieldNames = [];
+          $associateFieldNames = [];
+          /** @var Entities\ProjectParticipantField $field */
+          foreach ($project->getParticipantFields() as $field) {
+            $dataType = $field->getDataType();
+            if ($dataType !== FieldDataType::CLOUD_FOLDER
+                && ($dataType !== FieldDataType::CLOUD_FILE
+                  || $field->getMultiplicity() === FieldMultiplicity::SIMPLE)) {
+              continue;
+            }
+            $fieldName = $fieldsService->getFileSystemFieldName($field);
+            if ($fieldName === null || $fieldName === '') {
+              continue;
+            }
+            if ($field->getParticipationContext() === ParticipationContext::ASSOCIATES) {
+              $associateFieldNames[$fieldName] = true;
+            } elseif (in_array(
+              $field->getParticipationContext(),
+              [ParticipationContext::UNRESTRICTED, ParticipationContext::PARTICIPANTS],
+              true,
+            )) {
+              $participantFieldNames[$fieldName] = true;
+            }
+          }
+          foreach (array_keys(array_intersect_key($participantFieldNames, $associateFieldNames)) as $fieldName) {
+            $result['conflicts'][] = [
+              'path' => $sourceFolder . UserStorage::PATH_SEP . $fieldName,
+              'reason' => 'participant_and_associate_fields_share_cloud_path',
+            ];
+          }
+        }
         if ($sourceExists) {
           $result['folder_moves'][] = [$sourceFolder, $businessFolder];
           if ($participant->hasParticipationContext(ParticipationContext::PARTICIPANTS)) {

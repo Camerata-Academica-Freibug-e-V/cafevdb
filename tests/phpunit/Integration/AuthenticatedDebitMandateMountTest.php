@@ -641,6 +641,39 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertFalse($root->nodeExists($destination . '/business.txt'));
     self::assertSame($documentId, $root->get($source . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
 
+    $associateField = (new Entities\ProjectParticipantField())
+      ->setProject($this->entityManager->find(Entities\Project::class, $this->project->getId()))
+      ->setName('ScanData')
+      ->setTooltip('Associate documents')
+      ->setDataType(EnumParticipantFieldDataType::CLOUD_FOLDER)
+      ->setMultiplicity(EnumParticipantFieldMultiplicity::SIMPLE)
+      ->setParticipationContext(EnumParticipationContext::ASSOCIATES);
+    $this->entityManager->beginTransaction();
+    $this->entityManager->persist($associateField);
+    $this->entityManager->flush();
+    $this->entityManager->commit();
+    $associateFieldId = $associateField->getId();
+    $this->entityManager->clear();
+
+    self::assertSame(1, $tester->execute(['--migrate' => true, '--json' => true]));
+    $preflight = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
+    self::assertContains(
+      'participant_and_associate_fields_share_cloud_path',
+      array_column($preflight['conflicts'], 'reason'),
+    );
+    self::assertSame(
+      'shared field data',
+      $root->get($source . '/' . $duplicateFieldName . '/shared-field-data.txt')->getContent(),
+    );
+
+    $this->entityManager->beginTransaction();
+    $associateField = $this->entityManager->find(Entities\ProjectParticipantField::class, $associateFieldId);
+    self::assertInstanceOf(Entities\ProjectParticipantField::class, $associateField);
+    $this->entityManager->remove($associateField);
+    $this->entityManager->flush();
+    $this->entityManager->commit();
+    $this->entityManager->clear();
+
     self::assertSame(0, $tester->execute(['--migrate' => true, '--json' => true]), $tester->getDisplay());
     $migrationReport = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
     self::assertTrue($migrationReport['migration_requested']);
