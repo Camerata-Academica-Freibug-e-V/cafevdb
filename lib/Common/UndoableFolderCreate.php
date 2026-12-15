@@ -61,11 +61,14 @@ class UndoableFolderCreate extends AbstractFileSystemUndoable
    * @param bool $gracefully Do not throw if folder already exists.
    *
    * @param string $ignoredFiles
+   *
+   * @param bool $preserveFiles Reject conflicting files, including ancestors.
    */
   public function __construct(
     protected string|Closure $name,
     protected bool $gracefully = false,
     protected string $ignoredFiles = '/^[0-9]*-?README(.*)$/i',
+    protected bool $preserveFiles = false,
   ) {
     $this->reset();
   }
@@ -97,7 +100,7 @@ class UndoableFolderCreate extends AbstractFileSystemUndoable
       throw new Exception('Cannot create the root-node.');
     }
     $prefix = array_slice($components, 0, count($components)-1);
-    $this->userStorage->ensureFolderChain($prefix);
+    $this->userStorage->ensureFolderChain($prefix, $this->preserveFiles);
 
     /** @var FileSystemNode $existing */
     $existing = $this->userStorage->get($this->name);
@@ -119,7 +122,7 @@ class UndoableFolderCreate extends AbstractFileSystemUndoable
         // empty or "gracefully", just reuse
         $this->reusedExisting = true;
       } else {
-        if (!$this->gracefully) {
+        if (!$this->gracefully || $this->preserveFiles) {
           throw new FileAlreadyExistsException($this->l->t('The folder or file "%s" exists already.', $this->name));
         }
         $this->renamedName = $this->renamedName($this->name);
@@ -130,7 +133,7 @@ class UndoableFolderCreate extends AbstractFileSystemUndoable
 
     if (empty($existing)) {
       // just create the folder
-      $this->userStorage->ensureFolder($this->name);
+      $this->userStorage->ensureFolder($this->name, $this->preserveFiles);
     }
   }
 

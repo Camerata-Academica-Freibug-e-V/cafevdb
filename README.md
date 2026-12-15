@@ -68,6 +68,8 @@ Make at most one root-changing context edit per transaction.
 The participants and business-contact roots must have different names. Changing
 the business-contact root is blocked while an existing project root contains
 data; the migration command does not move an already migrated root.
+Deferred role and cloud-field folder creation checks every existing path
+component and rejects file conflicts without deleting the conflicting files.
 
 Nextcloud rejects an upload that would replace an existing folder. If an
 upload instead takes a still-unused name reserved for a participant-field

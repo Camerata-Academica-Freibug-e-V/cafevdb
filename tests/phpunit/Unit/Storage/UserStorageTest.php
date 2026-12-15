@@ -26,6 +26,7 @@ namespace OCA\CAFEVDB\Tests\Unit\Storage;
 
 use Exception;
 use InvalidArgumentException;
+use ReflectionProperty;
 use RuntimeException;
 use Throwable;
 
@@ -35,11 +36,15 @@ use PHPUnit\Framework\TestCase;
 
 use OCP\Files\File;
 use OCP\Files\FileInfo;
+use OCP\Files\AlreadyExistsException;
 use OCP\Files\Folder;
 use OCP\Files\IRootFolder;
 use OCP\Files\Node;
 use OCP\Files\NotFoundException as FileNotFoundException;
+use OCP\IL10N;
 
+use OCA\CAFEVDB\Common\UndoableFolderCreate;
+use OCA\CAFEVDB\Common\AbstractUndoable;
 use OCA\CAFEVDB\Constants;
 use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\MockProvider;
@@ -51,6 +56,9 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\L10N\L10NFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\Registration::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\AppInfo\AbstractApplication::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Common\AbstractFileSystemUndoable::class)]
+#[Attributes\UsesClass(AbstractUndoable::class)]
+#[Attributes\UsesClass(UndoableFolderCreate::class)]
 class UserStorageTest extends TestCase
 {
   use \OCA\CAFEVDB\Tests\Unit\Database\Doctrine\EnableDeprecationsTrait;
@@ -272,6 +280,56 @@ class UserStorageTest extends TestCase
     } catch (Throwable $t) {
       $this->assertInstanceOf(FileNotFoundException::class, $t);
     }
+  }
+
+  /**
+   * @param string $conflict
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('deferredFolderConflictPaths')]
+  public function testDeferredFolderCreationPreservesConflictingFiles(string $conflict): void
+  {
+    $target = 'project/participants/person/cloud-field';
+    $file = $this->userStorage->putContent($conflict, 'preserved');
+    $action = new UndoableFolderCreate(fn() => $target, gracefully: true, preserveFiles: true);
+    (new ReflectionProperty($action, 'userStorage'))->setValue($action, $this->userStorage);
+    (new ReflectionProperty($action, 'l'))->setValue($action, $this->createStub(IL10N::class));
+
+    try {
+      $action->do();
+      self::fail('A conflicting file must prevent folder creation.');
+    } catch (AlreadyExistsException) {
+      self::assertSame($file, $this->userStorage->get($conflict));
+      self::assertSame('preserved', $this->userStorage->getContent($conflict));
+    }
+  }
+
+  /** @return array */
+  public static function deferredFolderConflictPaths(): array
+  {
+    return [
+      'project ancestor' => ['project'],
+      'role ancestor' => ['project/participants'],
+      'person ancestor' => ['project/participants/person'],
+      'cloud field destination' => ['project/participants/person/cloud-field'],
+    ];
+  }
+
+  /** @return void */
+  public function testDeferredFolderCreationCreatesAndReusesFolders(): void
+  {
+    $target = 'project/participants/person/cloud-field';
+    $action = new UndoableFolderCreate(fn() => $target, gracefully: true, preserveFiles: true);
+    (new ReflectionProperty($action, 'userStorage'))->setValue($action, $this->userStorage);
+    (new ReflectionProperty($action, 'l'))->setValue($action, $this->createStub(IL10N::class));
+
+    $action->do();
+    $folder = $this->userStorage->getFolder($target);
+    self::assertInstanceOf(Folder::class, $folder);
+    $action->reset();
+    $action->do();
+    self::assertSame($folder, $this->userStorage->getFolder($target));
   }
 
   /** @return void */

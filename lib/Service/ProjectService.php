@@ -2615,6 +2615,7 @@ Whatever.',
             context: $roleContext,
           ),
           gracefully: true,
+          preserveFiles: true,
         ));
 
       /** @var Entities\ProjectParticipantField $field */
@@ -2635,6 +2636,7 @@ Whatever.',
           new Common\UndoableFolderCreate(
             fn() => $this->participantFieldsService->doGetFieldFolderPath($field, $musician),
             gracefully: true,
+            preserveFiles: true,
           )
         )->register(
           new Common\UndoableTextFileUpdate(

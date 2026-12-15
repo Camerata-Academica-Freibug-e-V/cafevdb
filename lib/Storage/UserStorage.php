@@ -39,6 +39,7 @@ use OCP\Files\FileInfo;
 use OCP\Files\Folder;
 use OCP\Files\IRootFolder;
 use OCP\Files\Node;
+use OCP\Files\AlreadyExistsException as FileAlreadyExistsException;
 use OCP\Files\NotFoundException as FileNotFoundException;
 use OCP\IL10N;
 use OCP\IURLGenerator;
@@ -624,22 +625,28 @@ class UserStorage
   /**
    * Make sure the given directory exists. If the given path existis
    * and is not a directory, it will be moved out of the way or
-   * deleted.
+   * deleted unless $preserveFiles is set.
    *
    * @param string $path The path the check and possibly create. The
    * path is relative to the user storage base directory and may
    * contain multiple components.
    *
+   * @param bool $preserveFiles Reject an existing file instead of replacing it.
+   *
    * @return Folder The folder object pointing to the given
    * path.
    *
    * @throws FileNotFoundException If something goes wrong.
+   * @throws FileAlreadyExistsException If $preserveFiles and a file exists at the path.
    */
-  public function ensureFolder(string $path): Folder
+  public function ensureFolder(string $path, bool $preserveFiles = false): Folder
   {
     try {
       $node = $this->userFolder->get($path);
       if ($node->getType() != FileInfo::TYPE_FOLDER) {
+        if ($preserveFiles) {
+          throw new FileAlreadyExistsException($this->l->t('Cannot create folder "%s": a file already exists.', [$path]));
+        }
         $node->delete();
         unset($this->nodeCache[$path]);
         throw new FileNotFoundException($this->l->t("Deleted non-directory %s", [$path]));
@@ -661,17 +668,32 @@ class UserStorage
    *
    * @param array $chain Path components.
    *
+   * @param bool $preserveFiles Reject existing files instead of replacing them.
+   *
    * @return Folder The folder object pointing to the
    * resulting path.
    *
    * @throws Exceptionn If something goes wrong.
+   * @throws FileAlreadyExistsException If $preserveFiles and a file exists in the chain.
    */
-  public function ensureFolderChain(array $chain): Folder
+  public function ensureFolderChain(array $chain, bool $preserveFiles = false): Folder
   {
     $path = '';
+    $paths = [];
     foreach ($chain as $component) {
       $path .= self::PATH_SEP.$component;
-      $node = $this->ensureFolder($path);
+      $paths[] = $path;
+    }
+    if ($preserveFiles) {
+      foreach ($paths as $path) {
+        $node = $this->get($path);
+        if ($node !== null && $node->getType() !== FileInfo::TYPE_FOLDER) {
+          throw new FileAlreadyExistsException($this->l->t('Cannot create folder "%s": a file already exists.', [$path]));
+        }
+      }
+    }
+    foreach ($paths as $path) {
+      $node = $this->ensureFolder($path, $preserveFiles);
     }
     return $node;
   }
