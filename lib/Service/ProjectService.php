@@ -3751,6 +3751,7 @@ Whatever.',
    * @param bool $oldAssociate
    * @param bool $remainingParticipant
    * @param bool $remainingAssociate
+   * @param bool $hardDelete
    *
    * @return array<ParticipationContext>
    */
@@ -3760,7 +3761,11 @@ Whatever.',
     bool $oldAssociate,
     bool $remainingParticipant,
     bool $remainingAssociate,
+    bool $hardDelete = false,
   ):array {
+    if ($hardDelete) {
+      return [ ParticipationContext::PARTICIPANTS, ParticipationContext::ASSOCIATES ];
+    }
     if ($removedContext === ParticipationContext::UNRESTRICTED) {
       $contexts = [];
       if ($oldParticipant && !$remainingParticipant) {
@@ -3855,6 +3860,7 @@ Whatever.',
         $oldAssociateContext,
         $remainingParticipantContext,
         $remainingAssociateContext,
+        $hardDelete,
       );
       if ($hardDelete && !empty($removedContexts)) {
         foreach ($removedContexts as $context) {

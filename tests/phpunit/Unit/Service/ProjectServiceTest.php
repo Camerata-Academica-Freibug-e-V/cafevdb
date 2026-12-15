@@ -320,6 +320,16 @@ class ProjectServiceTest extends TestCase
         true,
         false,
         false,
+        true,
+        [EnumParticipationContext::PARTICIPANTS, EnumParticipationContext::ASSOCIATES],
+      ],
+      'hard-delete after associate role was previously removed' => [
+        EnumParticipationContext::PARTICIPANTS,
+        true,
+        false,
+        false,
+        false,
+        true,
         [EnumParticipationContext::PARTICIPANTS, EnumParticipationContext::ASSOCIATES],
       ],
       'remove associate but retain participant' => [
@@ -327,6 +337,7 @@ class ProjectServiceTest extends TestCase
         true,
         true,
         true,
+        false,
         false,
         [EnumParticipationContext::ASSOCIATES],
       ],
@@ -336,6 +347,7 @@ class ProjectServiceTest extends TestCase
         true,
         false,
         true,
+        false,
         [EnumParticipationContext::PARTICIPANTS],
       ],
       'remove inactive associate context' => [
@@ -344,13 +356,30 @@ class ProjectServiceTest extends TestCase
         false,
         true,
         false,
+        false,
         [],
       ],
     ];
-    foreach ($cases as $name => [$removed, $oldParticipant, $oldAssociate, $remainingParticipant, $remainingAssociate, $expected]) {
+    foreach ($cases as $name => [
+      $removed,
+      $oldParticipant,
+      $oldAssociate,
+      $remainingParticipant,
+      $remainingAssociate,
+      $hardDelete,
+      $expected,
+    ]) {
       self::assertEquals(
         $expected,
-        $method->invoke(null, $removed, $oldParticipant, $oldAssociate, $remainingParticipant, $remainingAssociate),
+        $method->invoke(
+          null,
+          $removed,
+          $oldParticipant,
+          $oldAssociate,
+          $remainingParticipant,
+          $remainingAssociate,
+          $hardDelete,
+        ),
         $name,
       );
     }
@@ -445,7 +474,7 @@ class ProjectServiceTest extends TestCase
     );
     $participant->expects(self::once())->method('unused')->willReturn($hardDelete);
     $entityManager = $this->createMock(EntityManager::class);
-    $entityManager->expects($hardDelete ? self::once() : self::never())
+    $entityManager->expects($hardDelete ? self::exactly(2) : self::never())
       ->method('registerPreCommitAction')
       ->with(self::isInstanceOf(\OCA\CAFEVDB\Common\UndoableFolderRemove::class))
       ->willReturn($this->createStub(UndoableRunQueue::class));
@@ -455,10 +484,24 @@ class ProjectServiceTest extends TestCase
       ->disableOriginalConstructor()
       ->onlyMethods(['getParticipantFolder', 'logInfo', 'logException'])
       ->getMock();
-    $service->expects($hardDelete ? self::once() : self::never())
+    $folderContexts = [
+      EnumParticipationContext::PARTICIPANTS,
+      EnumParticipationContext::ASSOCIATES,
+    ];
+    $folderContextIndex = 0;
+    $service->expects($hardDelete ? self::exactly(2) : self::never())
       ->method('getParticipantFolder')
-      ->with($project, $musician, EnumParticipationContext::PARTICIPANTS)
-      ->willReturn('/project/participants/test-musician');
+      ->with(
+        $project,
+        $musician,
+        self::callback(static function(EnumParticipationContext $context) use (&$folderContextIndex, $folderContexts): bool {
+          return $context === ($folderContexts[$folderContextIndex++] ?? null);
+        }),
+      )
+      ->willReturnCallback(
+        static fn(Entities\Project $project, Entities\Musician $musician, EnumParticipationContext $context): string
+          => '/project/' . $context->value . '/test-musician',
+      );
     (new ReflectionProperty(ProjectService::class, 'entityManager'))->setValue($service, $entityManager);
 
     return [$service, $participant];
