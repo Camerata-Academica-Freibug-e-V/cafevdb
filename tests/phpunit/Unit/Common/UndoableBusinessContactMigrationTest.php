@@ -30,6 +30,7 @@ use OCA\CAFEVDB\Tests\MockProvider;
 #[Attributes\CoversClass(UndoableBusinessContactMigration::class)]
 #[Attributes\UsesClass(AbstractFileSystemUndoable::class)]
 #[Attributes\UsesClass(AbstractUndoable::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\AppInfo\AbstractApplication::class)]
 #[Attributes\UsesClass(Registration::class)]
 final class UndoableBusinessContactMigrationTest extends TestCase
 {
