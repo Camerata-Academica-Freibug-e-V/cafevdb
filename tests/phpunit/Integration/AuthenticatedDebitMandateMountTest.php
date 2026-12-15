@@ -451,7 +451,21 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       ->setTooltip('Legacy file')
       ->setDataType(EnumParticipantFieldDataType::CLOUD_FILE)
       ->setMultiplicity(EnumParticipantFieldMultiplicity::SIMPLE)
-      ->setParticipationContext(EnumParticipationContext::UNRESTRICTED);
+      ->setParticipationContext(EnumParticipationContext::PARTICIPANTS);
+    $this->entityManager->beginTransaction();
+    $this->entityManager->persist($simpleField);
+    $this->entityManager->flush();
+    $this->entityManager->commit();
+    $simpleFieldId = $simpleField->getId();
+    $fieldMetadata = $this->entityManager->getClassMetadata(Entities\ProjectParticipantField::class);
+    $this->entityManager->getConnection()->executeStatement(
+      'UPDATE ' . $fieldMetadata->getTableName() . ' SET '
+      . $fieldMetadata->getColumnName('participationContext') . ' = ? WHERE '
+      . $fieldMetadata->getColumnName('id') . ' = ?',
+      [EnumParticipationContext::UNRESTRICTED->value, $simpleFieldId],
+    );
+    $this->entityManager->clear();
+    $simpleField = $this->entityManager->find(Entities\ProjectParticipantField::class, $simpleFieldId);
     $simpleParticipant = $this->entityManager->find(Entities\ProjectParticipant::class, [
       'project' => $this->project->getId(),
       'musician' => $this->musician->getId(),
@@ -465,7 +479,6 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       ->setProjectParticipant($simpleParticipant)
       ->setOptionValue('pdf');
     $this->entityManager->beginTransaction();
-    $this->entityManager->persist($simpleField);
     $this->entityManager->persist($simpleDatum);
     $this->entityManager->flush();
     $this->entityManager->commit();
@@ -507,7 +520,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $simpleParticipant->setParticipationStatus(EnumParticipationStatus::ASSOCIATED);
     $this->entityManager->flush();
     $this->entityManager->clear();
-    $simpleField = $this->entityManager->find(Entities\ProjectParticipantField::class, $simpleField->getId());
+    $simpleField = $this->entityManager->find(Entities\ProjectParticipantField::class, $simpleFieldId);
     $projectService = $appContainer->get(ProjectService::class);
     $fieldsService = $appContainer->get(ProjectParticipantFieldsService::class);
     $simpleFileName = $projectService->participantFilename(
