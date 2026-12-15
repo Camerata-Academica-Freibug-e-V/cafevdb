@@ -456,8 +456,12 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       'project' => $this->project->getId(),
       'musician' => $this->musician->getId(),
     ]);
-    $simpleDatum = (new Entities\ProjectParticipantFieldDatum())
+    $simpleOption = (new Entities\ProjectParticipantFieldDataOption())
       ->setField($simpleField)
+      ->setKey(\OCA\CAFEVDB\Common\Uuid::create())
+      ->setLabel('Simple legacy migration file');
+    $simpleDatum = (new Entities\ProjectParticipantFieldDatum())
+      ->setDataOption($simpleOption)
       ->setProjectParticipant($simpleParticipant)
       ->setOptionValue('pdf');
     $this->entityManager->beginTransaction();

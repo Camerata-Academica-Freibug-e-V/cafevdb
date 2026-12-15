@@ -362,7 +362,7 @@ class ParticipantFieldContextAudit extends Command
     $fields = [];
     foreach ($project->getParticipantFields() as $field) {
       if ($field->getParticipationContext() !== ParticipationContext::UNRESTRICTED
-          || $field->getDataType() !== FieldDataType::CLOUD_FILE
+          || !in_array($field->getDataType(), [FieldDataType::CLOUD_FILE, FieldDataType::CLOUD_FOLDER], true)
           || !$this->participantHasFieldData($participant, $field)) {
         continue;
       }
@@ -389,7 +389,8 @@ class ParticipantFieldContextAudit extends Command
     $conflicts = [];
     foreach ($fields as $field) {
       $fieldName = $fieldsService->getFileSystemFieldName($field);
-      if ($field->getMultiplicity() !== FieldMultiplicity::SIMPLE) {
+      if ($field->getDataType() === FieldDataType::CLOUD_FOLDER
+          || $field->getMultiplicity() !== FieldMultiplicity::SIMPLE) {
         $path = $participantFolder . UserStorage::PATH_SEP . $fieldName;
         if ($storage->getFolder($path) === null) {
           $conflicts[] = [
