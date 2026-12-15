@@ -596,7 +596,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertSame($documentId, $root->get($source . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
     self::assertSame($destinationMountPath, $mounts->find($destinationMountPath)->getMountPoint());
 
-    $this->assertMigrationCommandRollback($tester, $source, $destination);
+    $this->assertMigrationCommandRollback($tester);
     self::assertSame(
       EnumParticipationContext::UNRESTRICTED,
       $this->entityManager->find(Entities\ProjectParticipantField::class, $fieldId)->getParticipationContext(),
@@ -753,18 +753,17 @@ class AuthenticatedDebitMandateMountTest extends TestCase
 
   /**
    * @param CommandTester $tester
-   * @param string $source
-   * @param string $destination
    *
    * @return void
    */
-  private function assertMigrationCommandRollback(CommandTester $tester, string $source, string $destination): void
+  private function assertMigrationCommandRollback(CommandTester $tester): void
   {
     $this->entityManager->reopen();
     $appContainer = $this->mockProvider->getAppContainer();
     $storage = $appContainer->get(UserStorage::class);
     $failingStorage = $this->createStub(UserStorage::class);
     $failNextRead = false;
+    $failureInjected = false;
     $failingStorage->method('get')->willReturnCallback(
       static function(?string $path, ?string $type = null, bool $useCache = false, bool $throw = false) use ($storage, &$failNextRead) {
         if ($failNextRead) {
@@ -778,10 +777,11 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       static fn(string $path, bool $useCache = false) => $storage->getFolder($path, $useCache),
     );
     $failingStorage->method('rename')->willReturnCallback(
-      static function(string $old, string $new) use ($storage, $source, $destination, &$failNextRead): void {
+      static function(string $old, string $new) use ($storage, &$failNextRead, &$failureInjected): void {
         $storage->rename($old, $new);
-        if (trim($old, '/') === $source && trim($new, '/') === $destination) {
+        if (!$failureInjected) {
           $failNextRead = true;
+          $failureInjected = true;
         }
       },
     );
