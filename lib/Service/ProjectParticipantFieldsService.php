@@ -2105,6 +2105,14 @@ class ProjectParticipantFieldsService
         continue;
       }
       $musician = $participant->getMusician();
+      $hasContext = $participant->hasParticipationContext($context);
+      if (!$hasContext && $context === ParticipationContext::ASSOCIATES) {
+        $organization = $musician->getOrganization();
+        if ($organization !== null && $organization !== ''
+            && !preg_match('/[a-zA-Z0-9]/', $this->transliterate($organization))) {
+          continue;
+        }
+      }
       $participantsFolder = $projectService->getParticipantFolder(
         $project,
         $musician,
@@ -2114,7 +2122,7 @@ class ProjectParticipantFieldsService
         case FieldDataType::CLOUD_FOLDER:
           $oldPath = $participantsFolder . UserStorage::PATH_SEP . $oldName;
           $newPath = $participantsFolder . UserStorage::PATH_SEP . $newName;
-          if (!$participant->hasParticipationContext($context) && $this->di(UserStorage::class)->get($oldPath) === null) {
+          if (!$hasContext && $this->di(UserStorage::class)->get($oldPath) === null) {
             continue 2;
           }
           $this->entityManager->registerPreCommitAction(

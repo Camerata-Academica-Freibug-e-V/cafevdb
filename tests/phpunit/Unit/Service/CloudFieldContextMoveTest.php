@@ -25,6 +25,7 @@ use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldMultiplicity as
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext as Context;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\EntityManager;
+use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Storage\UserStorage;
@@ -207,6 +208,40 @@ final class CloudFieldContextMoveTest extends TestCase
 
     self::assertCount(1, $actions);
     self::assertInstanceOf(UndoableFolderRemove::class, $actions[0]);
+  }
+
+  /** @return void */
+  public function testRenameSkipsUnrelatedParticipantWithUnrepresentableOrganization(): void
+  {
+    $musician = $this->createStub(Entities\Musician::class);
+    $musician->method('getOrganization')->willReturn('!!!');
+    $participant = $this->createMock(Entities\ProjectParticipant::class);
+    $participant->expects($this->once())
+      ->method('hasParticipationContext')
+      ->with(Context::ASSOCIATES)
+      ->willReturn(false);
+    $participant->method('getMusician')->willReturn($musician);
+    $project = $this->createStub(Entities\Project::class);
+    $project->method('getParticipants')->willReturn(new ArrayCollection([$participant]));
+    $field = $this->createStub(Entities\ProjectParticipantField::class);
+    $field->method('getProject')->willReturn($project);
+    $field->method('getDataType')->willReturn(DataType::CLOUD_FOLDER);
+    $field->method('getParticipationContext')->willReturn(Context::ASSOCIATES);
+    $projectService = $this->createMock(ProjectService::class);
+    $projectService->expects($this->never())->method('getParticipantFolder');
+    $config = $this->createStub(ConfigService::class);
+    $config->method('transliterate')->willReturnCallback(static fn(string $value): string => $value);
+    $manager = $this->createStub(EntityManager::class);
+    $manager->method('setFilterEnabled')->willReturn(false);
+    $service = $this->getMockBuilder(ProjectParticipantFieldsService::class)
+      ->disableOriginalConstructor()
+      ->onlyMethods(['di'])
+      ->getMock();
+    $service->method('di')->willReturn($projectService);
+    (new ReflectionProperty(ProjectParticipantFieldsService::class, 'configService'))->setValue($service, $config);
+    (new ReflectionProperty(ProjectParticipantFieldsService::class, 'entityManager'))->setValue($service, $manager);
+
+    $service->handleRenameField($field, 'Old field', 'New field');
   }
 
   /** @return array */
