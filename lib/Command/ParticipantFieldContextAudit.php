@@ -13,6 +13,7 @@ use RuntimeException;
 use OCP\IL10N;
 use OCP\IUserManager;
 use OCP\IUserSession;
+use OCP\Files\File;
 use OCP\Files\Folder;
 use Psr\Container\ContainerInterface;
 use Symfony\Component\Console\Command\Command;
@@ -318,10 +319,13 @@ class ParticipantFieldContextAudit extends Command
             }
             $fileName = $datum->getOptionValue();
             $path = $sourceFolder . UserStorage::PATH_SEP . $fileName;
-            if ($storage->get($path) === null) {
+            $node = $storage->get($path);
+            if (!$node instanceof File) {
               $result['conflicts'][] = [
                 'path' => $path,
-                'reason' => 'recorded_field_file_is_missing',
+                'reason' => $node === null
+                  ? 'recorded_field_file_is_missing'
+                  : 'recorded_field_path_is_not_a_file',
               ];
               continue;
             }
@@ -405,10 +409,13 @@ class ParticipantFieldContextAudit extends Command
         }
         $fileName = $datum->getOptionValue();
         $path = $participantFolder . UserStorage::PATH_SEP . $fileName;
-        if ($storage->get($path) === null) {
+        $node = $storage->get($path);
+        if (!$node instanceof File) {
           $conflicts[] = [
             'path' => $path,
-            'reason' => 'recorded_field_file_is_missing',
+            'reason' => $node === null
+              ? 'recorded_field_file_is_missing'
+              : 'recorded_field_path_is_not_a_file',
           ];
         }
       }

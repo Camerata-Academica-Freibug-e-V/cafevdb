@@ -513,9 +513,17 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $root->get($destination)->delete();
     $mounts->addMount($destinationMount);
 
+    $sourceFolder = $root->get($source);
+    self::assertInstanceOf(Folder::class, $sourceFolder);
     $simpleParticipant->setParticipationStatus(EnumParticipationStatus::REGULAR);
     $this->entityManager->flush();
     $this->entityManager->clear();
+    $sourceFolder->newFolder($simpleFileName);
+    self::assertSame(1, $tester->execute(['--migrate' => true, '--json' => true]));
+    $preflight = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
+    self::assertContains('recorded_field_path_is_not_a_file', array_column($preflight['conflicts'], 'reason'));
+    $root->get($source . '/' . $simpleFileName)->delete();
+
     self::assertSame(1, $tester->execute(['--migrate' => true, '--json' => true]));
     $preflight = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
     self::assertContains('recorded_field_file_is_missing', array_column($preflight['conflicts'], 'reason'));
@@ -527,8 +535,12 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $this->entityManager->flush();
     $this->entityManager->clear();
 
-    $sourceFolder = $root->get($source);
-    self::assertInstanceOf(Folder::class, $sourceFolder);
+    $sourceFolder->newFolder($simpleFileName);
+    self::assertSame(1, $tester->execute(['--migrate' => true, '--json' => true]));
+    $preflight = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
+    self::assertContains('recorded_field_path_is_not_a_file', array_column($preflight['conflicts'], 'reason'));
+    $root->get($source . '/' . $simpleFileName)->delete();
+
     $sourceFolder->newFile($simpleFileName, 'regular participant file');
     $sourceFolder->newFile('legacy.pdf', 'legacy file');
     $sourceFolder->newFolder('legacy-cloud')->newFile('note.txt', 'legacy folder');
