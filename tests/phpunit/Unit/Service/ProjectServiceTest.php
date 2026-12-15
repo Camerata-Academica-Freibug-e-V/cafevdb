@@ -36,6 +36,8 @@ use RuntimeException;
 
 use OCA\CAFEVDB\Common\GenericUndoable;
 use OCA\CAFEVDB\Common\UndoableFolderRename;
+use OCA\CAFEVDB\Common\UndoableFolderRemove;
+use OCA\CAFEVDB\Common\UndoableFileSystemNodeRemove;
 use OCA\CAFEVDB\Common\UndoableParticipantFolderRename;
 use OCA\CAFEVDB\Common\UndoableRunQueue;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext;
@@ -53,6 +55,8 @@ use OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\ArrayCollection;
 #[Attributes\CoversClass(ProjectService::class)]
 #[Attributes\UsesClass(GenericUndoable::class)]
 #[Attributes\UsesClass(UndoableFolderRename::class)]
+#[Attributes\UsesClass(UndoableFolderRemove::class)]
+#[Attributes\UsesClass(UndoableFileSystemNodeRemove::class)]
 #[Attributes\UsesClass(UndoableParticipantFolderRename::class)]
 class ProjectServiceTest extends TestCase
 {
@@ -324,13 +328,14 @@ class ProjectServiceTest extends TestCase
     $participant->method('getNonInstruments')->willReturn(new ArrayCollection());
     $participant->method('getParticipantFieldsData')->willReturn(new ArrayCollection());
     $participant->method('isDeleted')->willReturn(false);
-    $participant->method('removeProjectInstrument')->willReturnCallback(
+    $participant->expects(self::once())->method('removeProjectInstrument')->willReturnCallback(
       static function () use (&$hasParticipantRole, $participant): Entities\ProjectParticipant {
         $hasParticipantRole = false;
         return $participant;
       },
     );
-    $participant->method('setParticipationStatus')->willReturnCallback(
+    $participant->expects($hasAssociateRole ? self::once() : self::never())
+      ->method('setParticipationStatus')->willReturnCallback(
       static function (EnumParticipationStatus $newStatus) use (&$status, $participant): Entities\ProjectParticipant {
         $status = $newStatus;
         return $participant;
@@ -357,6 +362,7 @@ class ProjectServiceTest extends TestCase
           : EnumParticipationContext::ASSOCIATES;
       },
     );
+    $participant->expects(self::once())->method('unused')->willReturn($hardDelete);
     $entityManager = $this->createMock(EntityManager::class);
     $entityManager->expects(self::once())
       ->method('registerPreCommitAction')
@@ -373,8 +379,6 @@ class ProjectServiceTest extends TestCase
       ->with($project, $musician, EnumParticipationContext::PARTICIPANTS)
       ->willReturn('/project/participants/test-musician');
     (new ReflectionProperty(ProjectService::class, 'entityManager'))->setValue($service, $entityManager);
-
-    $participant->method('unused')->willReturn($hardDelete);
 
     return [$service, $participant];
   }
