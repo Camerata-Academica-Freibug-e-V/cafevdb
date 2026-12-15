@@ -785,7 +785,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
         }
       },
     );
-    $this->mockProvider->registerClassInstance(UserStorage::class, $failingStorage);
+    $this->mockProvider->registerClassInstance(UserStorage::class, $failingStorage, global: true);
     try {
       try {
         $tester->execute(['--migrate' => true]);
@@ -794,7 +794,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
         self::assertStringContainsString('Injected post-move failure', $exception->getMessage());
       }
     } finally {
-      $this->mockProvider->registerClassInstance(UserStorage::class, $storage);
+      $this->mockProvider->registerClassInstance(UserStorage::class, $storage, global: true);
     }
     self::assertFalse($this->entityManager->isTransactionActive());
   }
