@@ -316,9 +316,7 @@ class ParticipantFieldContextAudit extends Command
             if ($datum->getProjectParticipant() !== $participant || empty($datum->getOptionValue())) {
               continue;
             }
-            $extension = pathinfo($datum->getOptionValue(), PATHINFO_EXTENSION);
-            $baseName = $projectService->participantFilename($fieldName, $musician);
-            $fileName = empty($extension) ? $baseName : $baseName . '.' . $extension;
+            $fileName = $datum->getOptionValue();
             $path = $sourceFolder . UserStorage::PATH_SEP . $fileName;
             if ($storage->get($path) === null) {
               $result['conflicts'][] = [
@@ -405,9 +403,7 @@ class ParticipantFieldContextAudit extends Command
         if ($datum->getProjectParticipant() !== $participant || empty($datum->getOptionValue())) {
           continue;
         }
-        $extension = pathinfo($datum->getOptionValue(), PATHINFO_EXTENSION);
-        $baseName = $projectService->participantFilename($fieldName, $musician);
-        $fileName = empty($extension) ? $baseName : $baseName . '.' . $extension;
+        $fileName = $datum->getOptionValue();
         $path = $participantFolder . UserStorage::PATH_SEP . $fileName;
         if ($storage->get($path) === null) {
           $conflicts[] = [

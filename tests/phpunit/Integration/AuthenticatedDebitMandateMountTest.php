@@ -466,6 +466,12 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     );
     $this->entityManager->clear();
     $simpleField = $this->entityManager->find(Entities\ProjectParticipantField::class, $simpleFieldId);
+    $projectService = $appContainer->get(ProjectService::class);
+    $fieldsService = $appContainer->get(ProjectParticipantFieldsService::class);
+    $simpleFileName = $projectService->participantFilename(
+      $fieldsService->getFileSystemFieldName($simpleField),
+      $this->musician,
+    ) . '.0';
     $simpleParticipant = $this->entityManager->find(Entities\ProjectParticipant::class, [
       'project' => $this->project->getId(),
       'musician' => $this->musician->getId(),
@@ -477,7 +483,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $simpleDatum = (new Entities\ProjectParticipantFieldDatum())
       ->setDataOption($simpleOption)
       ->setProjectParticipant($simpleParticipant)
-      ->setOptionValue('document.pdf');
+      ->setOptionValue($simpleFileName);
     $this->entityManager->beginTransaction();
     $this->entityManager->persist($simpleDatum);
     $this->entityManager->flush();
@@ -520,13 +526,6 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $simpleParticipant->setParticipationStatus(EnumParticipationStatus::ASSOCIATED);
     $this->entityManager->flush();
     $this->entityManager->clear();
-    $simpleField = $this->entityManager->find(Entities\ProjectParticipantField::class, $simpleFieldId);
-    $projectService = $appContainer->get(ProjectService::class);
-    $fieldsService = $appContainer->get(ProjectParticipantFieldsService::class);
-    $simpleFileName = $projectService->participantFilename(
-      $fieldsService->getFileSystemFieldName($simpleField),
-      $this->musician,
-    ) . '.pdf';
 
     $sourceFolder = $root->get($source);
     self::assertInstanceOf(Folder::class, $sourceFolder);
