@@ -63,7 +63,7 @@ final class UndoableBusinessContactMigrationTest extends TestCase
       });
 
     $storage = $this->createStub(UserStorage::class);
-    $storage->method('getFolder')->with($path)->willReturn($folder);
+    $storage->method('getFolder')->willReturn($folder);
     $storage->method('get')->willReturnCallback(
       static function (
         ?string $lookupPath,
