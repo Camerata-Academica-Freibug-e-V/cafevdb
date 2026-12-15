@@ -109,9 +109,9 @@ final class UndoableBusinessContactMigrationTest extends TestCase
     $provider = MockProvider::create($this);
     $sourceNode = $this->createStub(Folder::class);
     $paths = ['source' => true];
-    $storage = $this->createMock(UserStorage::class);
-    $storage->expects($this->any())
-      ->method('get')
+    $renameCalls = 0;
+    $storage = $this->createStub(UserStorage::class);
+    $storage->method('get')
       ->willReturnCallback(
         static function (
           ?string $lookupPath,
@@ -125,10 +125,13 @@ final class UndoableBusinessContactMigrationTest extends TestCase
           return isset($paths[$lookupPath]) ? $sourceNode : null;
         },
       );
-    $storage->expects($this->exactly(2))
-      ->method('rename')
+    $storage->method('rename')
       ->willReturnCallback(
-        static function(string $oldPath, string $newPath) use (&$paths): void {
+        static function(string $oldPath, string $newPath) use (
+          &$paths,
+          &$renameCalls,
+        ): void {
+          ++$renameCalls;
           self::assertTrue(isset($paths[$oldPath]));
           self::assertFalse(isset($paths[$newPath]));
           unset($paths[$oldPath]);
@@ -149,6 +152,7 @@ final class UndoableBusinessContactMigrationTest extends TestCase
     } catch (RuntimeException $exception) {
       self::assertSame('Post-rename listener failed.', $exception->getMessage());
     }
+    self::assertSame(2, $renameCalls);
     self::assertSame(['source' => true], $paths);
   }
 }
