@@ -534,9 +534,7 @@ class ProjectParticipantsController extends Controller
             break;
 
           case FieldDataType::CLOUD_FILE:
-            $context = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
-              ? ParticipationContext::ASSOCIATES
-              : ParticipationContext::PARTICIPANTS;
+            $context = $this->projectService->fieldFolderContext($field, $project, $musician);
             $prefixPath = $this->projectService->ensureParticipantFolder(
               $project,
               $musician,

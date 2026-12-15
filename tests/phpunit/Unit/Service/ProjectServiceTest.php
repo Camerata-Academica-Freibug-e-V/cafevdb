@@ -40,6 +40,7 @@ use OCA\CAFEVDB\Common\UndoableFolderRemove;
 use OCA\CAFEVDB\Common\UndoableFileSystemNodeRemove;
 use OCA\CAFEVDB\Common\UndoableParticipantFolderRename;
 use OCA\CAFEVDB\Common\UndoableRunQueue;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationStatus;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
@@ -230,6 +231,81 @@ class ProjectServiceTest extends TestCase
     self::assertSame(
       '/Shared/Projects/Project/BusinessContacts',
       $service->getProjectFolder($project, ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER),
+    );
+  }
+
+  /**
+   * @param EnumParticipantFieldDataType $type
+   * @param EnumParticipationContext $fieldContext
+   * @param bool $participantRole
+   * @param EnumParticipationContext $expected
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('fieldFolderContextCases')]
+  public function testFieldFolderContext(
+    EnumParticipantFieldDataType $type,
+    EnumParticipationContext $fieldContext,
+    bool $participantRole,
+    EnumParticipationContext $expected,
+  ): void {
+    $field = $this->createStub(Entities\ProjectParticipantField::class);
+    $field->method('getDataType')->willReturn($type);
+    $field->method('getParticipationContext')->willReturn($fieldContext);
+    $participant = $this->createStub(Entities\ProjectParticipant::class);
+    $participant->method('hasParticipationContext')->willReturn($participantRole);
+    $musician = $this->createStub(Entities\Musician::class);
+    $musician->method('getId')->willReturn(22);
+    $project = $this->createStub(Entities\Project::class);
+    $project->method('getId')->willReturn(11);
+    $looksUpParticipant = $fieldContext === EnumParticipationContext::UNRESTRICTED
+      && in_array($type, [
+        EnumParticipantFieldDataType::DB_FILE,
+        EnumParticipantFieldDataType::RECEIVABLES,
+        EnumParticipantFieldDataType::LIABILITIES,
+      ], true);
+    $entityManager = $this->createMock(EntityManager::class);
+    $entityManager->expects($looksUpParticipant ? self::once() : self::never())
+      ->method('find')
+      ->with(Entities\ProjectParticipant::class, ['project' => 11, 'musician' => 22])
+      ->willReturn($participant);
+    $service = (new ReflectionClass(ProjectService::class))->newInstanceWithoutConstructor();
+    (new ReflectionProperty(ProjectService::class, 'entityManager'))->setValue($service, $entityManager);
+
+    self::assertSame($expected, $service->fieldFolderContext($field, $project, $musician));
+  }
+
+  /** @return array */
+  public static function fieldFolderContextCases(): array
+  {
+    return [
+      'associate unrestricted DB file' => [EnumParticipantFieldDataType::DB_FILE, EnumParticipationContext::UNRESTRICTED, false, EnumParticipationContext::ASSOCIATES],
+      'participant unrestricted DB file' => [EnumParticipantFieldDataType::DB_FILE, EnumParticipationContext::UNRESTRICTED, true, EnumParticipationContext::PARTICIPANTS],
+      'associate unrestricted receivable' => [EnumParticipantFieldDataType::RECEIVABLES, EnumParticipationContext::UNRESTRICTED, false, EnumParticipationContext::ASSOCIATES],
+      'associate unrestricted liability' => [EnumParticipantFieldDataType::LIABILITIES, EnumParticipationContext::UNRESTRICTED, false, EnumParticipationContext::ASSOCIATES],
+      'retained unrestricted cloud file' => [EnumParticipantFieldDataType::CLOUD_FILE, EnumParticipationContext::UNRESTRICTED, false, EnumParticipationContext::PARTICIPANTS],
+      'retained unrestricted cloud folder' => [EnumParticipantFieldDataType::CLOUD_FOLDER, EnumParticipationContext::UNRESTRICTED, false, EnumParticipationContext::PARTICIPANTS],
+      'restricted participant field' => [EnumParticipantFieldDataType::DB_FILE, EnumParticipationContext::PARTICIPANTS, false, EnumParticipationContext::PARTICIPANTS],
+      'restricted associate field' => [EnumParticipantFieldDataType::DB_FILE, EnumParticipationContext::ASSOCIATES, true, EnumParticipationContext::ASSOCIATES],
+    ];
+  }
+
+  /** @return void */
+  public function testUnrestrictedDatabaseFieldRequiresProjectParticipation(): void
+  {
+    $field = $this->createStub(Entities\ProjectParticipantField::class);
+    $field->method('getDataType')->willReturn(EnumParticipantFieldDataType::DB_FILE);
+    $field->method('getParticipationContext')->willReturn(EnumParticipationContext::UNRESTRICTED);
+    $entityManager = $this->createStub(EntityManager::class);
+    $entityManager->method('find')->willReturn(null);
+    $service = (new ReflectionClass(ProjectService::class))->newInstanceWithoutConstructor();
+    (new ReflectionProperty(ProjectService::class, 'entityManager'))->setValue($service, $entityManager);
+
+    $this->expectException(RuntimeException::class);
+    $service->fieldFolderContext(
+      $field,
+      $this->createStub(Entities\Project::class),
+      $this->createStub(Entities\Musician::class),
     );
   }
 

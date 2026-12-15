@@ -714,9 +714,7 @@ trait ParticipantFieldsTrait
                     if (empty($musician)) {
                       list('musician' => $musician, ) = $this->musicianFromRow($row, $pme);
                     }
-                    $fieldContext = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
-                      ? ParticipationContext::ASSOCIATES
-                      : ParticipationContext::PARTICIPANTS;
+                    $fieldContext = $this->projectService->fieldFolderContext($field, $this->project, $musician);
                     $participantFolder = $this->projectService->ensureParticipantFolder(
                       $this->project,
                       $musician,
@@ -2323,9 +2321,7 @@ GROUP BY " . $fdAlias . ".option_key",
     $optionValueName = $this->pme->cgiDataName(self::participantFieldValueFieldName($fieldId));
     $optionKeyName = $this->pme->cgiDataName(self::participantFieldKeyFieldName($fieldId));
 
-    $fieldContext = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
-      ? ParticipationContext::ASSOCIATES
-      : ParticipationContext::PARTICIPANTS;
+    $fieldContext = $this->projectService->fieldFolderContext($field, $this->project, $musician);
     $pathChain = [
       'participantFolder' => $this->projectService->ensureParticipantFolder(
         $this->project,

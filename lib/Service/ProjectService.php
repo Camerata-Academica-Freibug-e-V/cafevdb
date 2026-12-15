@@ -1145,6 +1145,39 @@ class ProjectService
   }
 
   /**
+   * Select the role root for a field's file-system links.
+   *
+   * @param Entities\ProjectParticipantField $field
+   * @param Entities\Project $project
+   * @param Entities\Musician $musician
+   *
+   * @return ParticipationContext
+   */
+  public function fieldFolderContext(
+    Entities\ProjectParticipantField $field,
+    Entities\Project $project,
+    Entities\Musician $musician,
+  ):ParticipationContext {
+    $context = $field->getParticipationContext();
+    if ($context !== ParticipationContext::UNRESTRICTED) {
+      return $context;
+    }
+    if (!in_array($field->getDataType(), [FieldDataType::DB_FILE, FieldDataType::RECEIVABLES, FieldDataType::LIABILITIES], true)) {
+      return ParticipationContext::PARTICIPANTS;
+    }
+    $participant = $this->entityManager->find(Entities\ProjectParticipant::class, [
+      'project' => $project->getId(),
+      'musician' => $musician->getId(),
+    ]);
+    if ($participant === null) {
+      throw new RuntimeException('Cannot resolve a field folder without project participation.');
+    }
+    return $participant->hasParticipationContext(ParticipationContext::PARTICIPANTS)
+      ? ParticipationContext::PARTICIPANTS
+      : ParticipationContext::ASSOCIATES;
+  }
+
+  /**
    * @param Entities\Project $project
    * @param string $userIdSlug
    * @param ParticipationContext $context

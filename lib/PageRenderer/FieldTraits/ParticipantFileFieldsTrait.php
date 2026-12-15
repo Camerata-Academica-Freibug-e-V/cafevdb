@@ -203,16 +203,15 @@ trait ParticipantFileFieldsTrait
     $fileDirName = trim($filePathInfo['dirname'] ?? '', '.' . UserStorage::PATH_SEP);
     $fileBase = $filePathInfo['basename'];
     $project = $project ?? ($this->project ?? null);
-    $context = !empty($field) && $field->getParticipationContext() === ParticipationContext::ASSOCIATES
-      ? ParticipationContext::ASSOCIATES
-      : ParticipationContext::PARTICIPANTS;
     $folderPath = (empty($project) || empty($musician))
       ? ($overrideFileName ? UserStorage::PATH_SEP . $fileDirName : '')
       : $this->projectService->ensureParticipantFolder(
         $project,
         $musician,
         dry: true,
-        context: $context,
+        context: $field === null
+          ? ParticipationContext::PARTICIPANTS
+          : $this->projectService->fieldFolderContext($field, $project, $musician),
       );
     $subDirPrefix = ($overrideFileName && !empty($fileDirName))
       ? ''
@@ -357,9 +356,9 @@ trait ParticipantFileFieldsTrait
     if (!empty($subFolder)) {
       $pathChain[] = $subFolder;
     }
-    $context = !empty($field) && $field->getParticipationContext() === ParticipationContext::ASSOCIATES
-      ? ParticipationContext::ASSOCIATES
-      : ParticipationContext::PARTICIPANTS;
+    $context = $field === null
+      ? ParticipationContext::PARTICIPANTS
+      : $this->projectService->fieldFolderContext($field, $project, $musician);
     $participantFolder = $this->projectService->ensureParticipantFolder(
       $project,
       $musician,
