@@ -95,9 +95,16 @@ final class ParticipantFieldCloudFolderListenerTest extends TestCase
       2,
       $find->invoke(null, ['2026', 'Participants', 'Participants', 'alice', 'Contracts'], 'Participants', 'BusinessContacts', 'Templates'),
     );
+    self::assertNull(
+      $find->invoke(null, ['2026', 'Project', 'Nested', 'Participants', 'alice', 'Contracts'], 'Participants', 'BusinessContacts', 'Templates'),
+    );
     self::assertSame(
       2,
       $find->invoke(null, ['Templates', 'BusinessContacts', 'BusinessContacts', 'alice', 'Contracts'], 'Participants', 'BusinessContacts', 'Templates'),
+    );
+    self::assertSame(
+      3,
+      $find->invoke(null, ['Templates', 'Example', 'Nested', 'Participants', 'alice', 'Contracts'], 'Participants', 'BusinessContacts', 'Templates'),
     );
     self::assertSame(
       1,

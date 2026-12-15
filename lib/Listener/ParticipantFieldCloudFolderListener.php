@@ -600,7 +600,10 @@ class ParticipantFieldCloudFolderListener implements IEventListener
   ):?int {
     $first = $parts[0] ?? '';
     if (ctype_digit($first) && (int)$first >= 1000 && (int)$first <= 9999) {
-      $start = 2;
+      $roleFolder = $parts[2] ?? null;
+      return $roleFolder === $participantsFolder || $roleFolder === $businessContactsFolder
+        ? 2
+        : null;
     } elseif (($parts[0] ?? null) === $templatesFolder) {
       $start = 2;
     } else {
