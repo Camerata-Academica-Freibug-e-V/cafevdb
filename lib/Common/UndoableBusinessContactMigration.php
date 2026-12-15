@@ -151,6 +151,9 @@ class UndoableBusinessContactMigration extends AbstractFileSystemUndoable
         throw new RuntimeException('Cannot remove migration folder: ' . $path);
       }
       $folder->delete();
+      if ($this->userStorage->get($path, useCache: false) !== null) {
+        throw new RuntimeException('Migration folder remains after cleanup: ' . $path);
+      }
     });
   }
 
