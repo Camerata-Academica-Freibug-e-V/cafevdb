@@ -196,6 +196,7 @@ final class CloudFieldContextMoveTest extends TestCase
     );
     $service = $this->getMockBuilder(ProjectParticipantFieldsService::class)
       ->disableOriginalConstructor()
+      ->onlyMethods(['di'])
       ->getMock();
     (new ReflectionProperty(ProjectParticipantFieldsService::class, 'entityManager'))->setValue($service, $manager);
 
