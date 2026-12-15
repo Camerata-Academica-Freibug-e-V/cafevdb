@@ -660,6 +660,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertContains(
       'participant_and_associate_fields_share_cloud_path',
       array_column($preflight['conflicts'], 'reason'),
+      json_encode($preflight['conflicts'], JSON_PRETTY_PRINT),
     );
     self::assertSame(
       'shared field data',

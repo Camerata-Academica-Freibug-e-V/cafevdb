@@ -276,13 +276,6 @@ class ParticipantFieldContextAudit extends Command
           ];
           continue;
         }
-        if ($sourceExists && $destinationExists) {
-          $result['conflicts'][] = [
-            'path' => $businessFolder,
-            'reason' => 'destination_folder_already_exists',
-          ];
-          continue;
-        }
         if ($sourceExists && $participant->hasParticipationContext(ParticipationContext::PARTICIPANTS)) {
           $participantFieldNames = [];
           $associateFieldNames = [];
@@ -314,6 +307,13 @@ class ParticipantFieldContextAudit extends Command
               'reason' => 'participant_and_associate_fields_share_cloud_path',
             ];
           }
+        }
+        if ($sourceExists && $destinationExists) {
+          $result['conflicts'][] = [
+            'path' => $businessFolder,
+            'reason' => 'destination_folder_already_exists',
+          ];
+          continue;
         }
         if ($sourceExists) {
           $result['folder_moves'][] = [$sourceFolder, $businessFolder];
