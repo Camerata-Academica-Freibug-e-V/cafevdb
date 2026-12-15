@@ -764,6 +764,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $failingStorage = $this->createStub(UserStorage::class);
     $failNextRead = false;
     $failureInjected = false;
+    $renameCount = 0;
     $failingStorage->method('get')->willReturnCallback(
       static function(?string $path, ?string $type = null, bool $useCache = false, bool $throw = false) use ($storage, &$failNextRead) {
         if ($failNextRead) {
@@ -777,7 +778,8 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       static fn(string $path, bool $useCache = false) => $storage->getFolder($path, $useCache),
     );
     $failingStorage->method('rename')->willReturnCallback(
-      static function(string $old, string $new) use ($storage, &$failNextRead, &$failureInjected): void {
+      static function(string $old, string $new) use ($storage, &$failNextRead, &$failureInjected, &$renameCount): void {
+        ++$renameCount;
         $storage->rename($old, $new);
         if (!$failureInjected) {
           $failNextRead = true;
@@ -786,10 +788,15 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       },
     );
     $this->mockProvider->registerClassInstance(UserStorage::class, $failingStorage, global: true);
+    self::assertSame($failingStorage, $appContainer->get(UserStorage::class));
     try {
       try {
         $tester->execute(['--migrate' => true]);
-        self::fail('Migration must fail after the injected filesystem error.');
+        self::fail(sprintf(
+          'Migration must fail after the injected filesystem error (rename calls: %d; output: %s).',
+          $renameCount,
+          $tester->getDisplay(),
+        ));
       } catch (UndoableRunQueueException $exception) {
         self::assertStringContainsString('Injected post-move failure', $exception->getMessage());
       }
