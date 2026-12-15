@@ -208,6 +208,16 @@ class ParticipantFieldContextAudit extends Command
       /** @var Entities\ProjectParticipant $participant */
       foreach ($project->getParticipants() as $participant) {
         if (!$participant->hasParticipationContext(ParticipationContext::ASSOCIATES)) {
+          array_push(
+            $result['conflicts'],
+            ...$this->findMissingRegularParticipantCloudData(
+              $project,
+              $participant,
+              $projectService,
+              $fieldsService,
+              $storage,
+            ),
+          );
           continue;
         }
         $musician = $participant->getMusician();
@@ -331,6 +341,82 @@ class ParticipantFieldContextAudit extends Command
     }
 
     return $result;
+  }
+
+  /**
+   * @param Entities\Project $project
+   * @param Entities\ProjectParticipant $participant
+   * @param ProjectService $projectService
+   * @param ProjectParticipantFieldsService $fieldsService
+   * @param UserStorage $storage
+   *
+   * @return array
+   */
+  private function findMissingRegularParticipantCloudData(
+    Entities\Project $project,
+    Entities\ProjectParticipant $participant,
+    ProjectService $projectService,
+    ProjectParticipantFieldsService $fieldsService,
+    UserStorage $storage,
+  ): array {
+    $fields = [];
+    foreach ($project->getParticipantFields() as $field) {
+      if ($field->getParticipationContext() !== ParticipationContext::UNRESTRICTED
+          || $field->getDataType() !== FieldDataType::CLOUD_FILE
+          || !$this->participantHasFieldData($participant, $field)) {
+        continue;
+      }
+      $fields[] = $field;
+    }
+    if ($fields === []) {
+      return [];
+    }
+
+    $musician = $participant->getMusician();
+    try {
+      $participantFolder = $projectService->getParticipantFolder(
+        $project,
+        $musician,
+        ParticipationContext::PARTICIPANTS,
+      );
+    } catch (InvalidArgumentException|RuntimeException $exception) {
+      return [[
+        'path' => '?',
+        'reason' => $exception->getMessage(),
+      ]];
+    }
+
+    $conflicts = [];
+    foreach ($fields as $field) {
+      $fieldName = $fieldsService->getFileSystemFieldName($field);
+      if ($field->getMultiplicity() !== FieldMultiplicity::SIMPLE) {
+        $path = $participantFolder . UserStorage::PATH_SEP . $fieldName;
+        if ($storage->getFolder($path) === null) {
+          $conflicts[] = [
+            'path' => $path,
+            'reason' => 'recorded_field_folder_is_missing',
+          ];
+        }
+        continue;
+      }
+
+      foreach ($field->getFieldData() as $datum) {
+        if ($datum->getProjectParticipant() !== $participant || empty($datum->getOptionValue())) {
+          continue;
+        }
+        $extension = pathinfo($datum->getOptionValue(), PATHINFO_EXTENSION);
+        $baseName = $projectService->participantFilename($fieldName, $musician);
+        $fileName = empty($extension) ? $baseName : $baseName . '.' . $extension;
+        $path = $participantFolder . UserStorage::PATH_SEP . $fileName;
+        if ($storage->get($path) === null) {
+          $conflicts[] = [
+            'path' => $path,
+            'reason' => 'recorded_field_file_is_missing',
+          ];
+        }
+      }
+    }
+    return $conflicts;
   }
 
   /**

@@ -445,6 +445,24 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     [, $participantFieldName] = $this->createLegacyCloudFolderField(unrestricted: false);
     $root->newFolder($source . '/' . $fieldName)->newFile('field-data.txt', 'field data');
     $root->newFolder($source . '/' . $participantFieldName)->newFile('participant-data.txt', 'participant data');
+    $simpleField = (new Entities\ProjectParticipantField())
+      ->setProject($this->entityManager->find(Entities\Project::class, $this->project->getId()))
+      ->setName('Simple legacy migration file')
+      ->setTooltip('Legacy file')
+      ->setDataType(EnumParticipantFieldDataType::CLOUD_FILE)
+      ->setMultiplicity(EnumParticipantFieldMultiplicity::SIMPLE)
+      ->setParticipationContext(EnumParticipationContext::UNRESTRICTED);
+    $simpleParticipant = $this->entityManager->find(Entities\ProjectParticipant::class, $this->participant->getId());
+    $simpleDatum = (new Entities\ProjectParticipantFieldDatum())
+      ->setField($simpleField)
+      ->setProjectParticipant($simpleParticipant)
+      ->setOptionValue('pdf');
+    $this->entityManager->beginTransaction();
+    $this->entityManager->persist($simpleField);
+    $this->entityManager->persist($simpleDatum);
+    $this->entityManager->flush();
+    $this->entityManager->commit();
+
     $command = new class(
       Application::getAppName(),
       $this->mockProvider->getConfigService()->getAppL10n(),
@@ -469,8 +487,27 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $root->get($destination)->delete();
     $mounts->addMount($destinationMount);
 
+    $simpleParticipant->setParticipationStatus(EnumParticipationStatus::REGULAR);
+    $this->entityManager->flush();
+    $this->entityManager->clear();
+    self::assertSame(1, $tester->execute(['--migrate' => true, '--json' => true]));
+    $preflight = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
+    self::assertContains('recorded_field_file_is_missing', array_column($preflight['conflicts'], 'reason'));
+    $simpleParticipant = $this->entityManager->find(Entities\ProjectParticipant::class, $this->participant->getId());
+    $simpleParticipant->setParticipationStatus(EnumParticipationStatus::ASSOCIATED);
+    $this->entityManager->flush();
+    $this->entityManager->clear();
+    $simpleField = $this->entityManager->find(Entities\ProjectParticipantField::class, $simpleField->getId());
+    $projectService = $appContainer->get(ProjectService::class);
+    $fieldsService = $appContainer->get(ProjectParticipantFieldsService::class);
+    $simpleFileName = $projectService->participantFilename(
+      $fieldsService->getFileSystemFieldName($simpleField),
+      $this->musician,
+    ) . '.pdf';
+
     $sourceFolder = $root->get($source);
     self::assertInstanceOf(Folder::class, $sourceFolder);
+    $sourceFolder->newFile($simpleFileName, 'regular participant file');
     $sourceFolder->newFile('legacy.pdf', 'legacy file');
     $sourceFolder->newFolder('legacy-cloud')->newFile('note.txt', 'legacy folder');
     $sourceFolder->newFile('business.txt', 'business data');
@@ -551,6 +588,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $migrationReport = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
     self::assertTrue($migrationReport['migration_requested']);
     self::assertSame([], $migrationReport['conflicts']);
+    self::assertSame('regular participant file', $root->get($destination . '/' . $simpleFileName)->getContent());
     self::assertSame('business data', $root->get($destination . '/business.txt')->getContent());
     self::assertSame('field data', $root->get($source . '/' . $fieldName . '/field-data.txt')->getContent());
     self::assertSame('participant data', $root->get($source . '/' . $participantFieldName . '/participant-data.txt')->getContent());
