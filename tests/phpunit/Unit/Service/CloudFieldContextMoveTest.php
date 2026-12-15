@@ -15,6 +15,7 @@ use RuntimeException;
 
 use OCP\Files\File;
 use OCP\Files\Folder;
+use Psr\Log\LoggerInterface;
 
 use OCA\CAFEVDB\Common\UndoableBusinessContactMigration;
 use OCA\CAFEVDB\Common\GenericUndoable;
@@ -37,6 +38,7 @@ use OCA\CAFEVDB\Wrapped\Doctrine\ORM\EntityRepository;
 #[Attributes\UsesClass(GenericUndoable::class)]
 #[Attributes\UsesClass(UndoableBusinessContactMigration::class)]
 #[Attributes\UsesClass(UndoableFolderRemove::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Common\UndoableFolderRename::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\UndoableFileSystemNodeRemove::class)]
 final class CloudFieldContextMoveTest extends TestCase
 {
@@ -214,6 +216,7 @@ final class CloudFieldContextMoveTest extends TestCase
   public function testRenameSkipsUnrelatedParticipantWithUnrepresentableOrganization(): void
   {
     $musician = $this->createStub(Entities\Musician::class);
+    $musician->method('getUserIdSlug')->willReturn('person');
     $musician->method('getOrganization')->willReturn('!!!');
     $participant = $this->createMock(Entities\ProjectParticipant::class);
     $participant->expects($this->once())
@@ -237,11 +240,75 @@ final class CloudFieldContextMoveTest extends TestCase
       ->disableOriginalConstructor()
       ->onlyMethods(['di'])
       ->getMock();
-    $service->method('di')->willReturn($projectService);
+    $service->expects($this->once())->method('di')->willReturn($projectService);
     (new ReflectionProperty(ProjectParticipantFieldsService::class, 'configService'))->setValue($service, $config);
     (new ReflectionProperty(ProjectParticipantFieldsService::class, 'entityManager'))->setValue($service, $manager);
 
     $service->handleRenameField($field, 'Old field', 'New field');
+  }
+
+  /**
+   * @param DataType $type
+   * @param Multiplicity $multiplicity
+   * @param int $actionCount
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('renameFieldTypes')]
+  public function testRenameSkipsParticipantsWithoutSlug(DataType $type, Multiplicity $multiplicity, int $actionCount): void
+  {
+    $participants = [];
+    foreach ([null, '', 'person'] as $slug) {
+      $musician = $this->createStub(Entities\Musician::class);
+      $musician->method('getUserIdSlug')->willReturn($slug);
+      $participant = $this->createStub(Entities\ProjectParticipant::class);
+      $participant->method('getMusician')->willReturn($musician);
+      $participant->method('hasParticipationContext')->willReturn(true);
+      $participants[] = $participant;
+    }
+
+    $project = $this->createStub(Entities\Project::class);
+    $project->method('getParticipants')->willReturn(new ArrayCollection($participants));
+    $field = $this->createStub(Entities\ProjectParticipantField::class);
+    $field->method('getProject')->willReturn($project);
+    $field->method('getDataType')->willReturn($type);
+    $field->method('getMultiplicity')->willReturn($multiplicity);
+    $field->method('getParticipationContext')->willReturn(Context::PARTICIPANTS);
+    if ($type === DataType::CLOUD_FILE && $multiplicity === Multiplicity::SIMPLE) {
+      $field->method('getSelectableOptions')->willReturn(new ArrayCollection());
+    }
+    $projectService = $this->createMock(ProjectService::class);
+    $projectService->expects($this->once())->method('getParticipantFolder')->willReturn('/participants/person');
+    $logger = $this->createMock(LoggerInterface::class);
+    $logger->expects($this->exactly(2))->method('warning')
+      ->with('Skipping cloud-field rename for a participant without a user-id slug.', self::callback(
+        static fn(array $context): bool => array_keys($context) === ['musicianId', 'projectId', 'fieldId'],
+      ));
+    $config = $this->createStub(ConfigService::class);
+    $config->method('logger')->willReturn($logger);
+    $manager = $this->createMock(EntityManager::class);
+    $manager->method('setFilterEnabled')->willReturn(false);
+    $manager->expects($this->exactly($actionCount))->method('registerPreCommitAction')
+      ->willReturn($this->createStub(UndoableRunQueue::class));
+    $service = $this->getMockBuilder(ProjectParticipantFieldsService::class)
+      ->disableOriginalConstructor()
+      ->onlyMethods(['di'])
+      ->getMock();
+    $service->expects($this->once())->method('di')->willReturn($projectService);
+    (new ReflectionProperty(ProjectParticipantFieldsService::class, 'configService'))->setValue($service, $config);
+    (new ReflectionProperty(ProjectParticipantFieldsService::class, 'entityManager'))->setValue($service, $manager);
+
+    $service->handleRenameField($field, 'Old field', 'New field');
+  }
+
+  /** @return array */
+  public static function renameFieldTypes(): array
+  {
+    return [
+      'cloud folder' => [DataType::CLOUD_FOLDER, Multiplicity::SIMPLE, 1],
+      'multiple cloud files' => [DataType::CLOUD_FILE, Multiplicity::MULTIPLE, 1],
+      'simple cloud file' => [DataType::CLOUD_FILE, Multiplicity::SIMPLE, 0],
+    ];
   }
 
   /** @return array */

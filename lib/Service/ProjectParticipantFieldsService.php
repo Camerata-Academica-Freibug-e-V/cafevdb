@@ -2105,6 +2105,17 @@ class ProjectParticipantFieldsService
         continue;
       }
       $musician = $participant->getMusician();
+      if (empty($musician->getUserIdSlug())) {
+        $this->logger()->warning(
+          'Skipping cloud-field rename for a participant without a user-id slug.',
+          [
+            'musicianId' => $musician->getId(),
+            'projectId' => $project->getId(),
+            'fieldId' => $field->getId(),
+          ],
+        );
+        continue;
+      }
       $hasContext = $participant->hasParticipationContext($context);
       if (!$hasContext && $context === ParticipationContext::ASSOCIATES) {
         $organization = $musician->getOrganization();
