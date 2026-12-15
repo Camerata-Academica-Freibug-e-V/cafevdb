@@ -127,7 +127,10 @@ final class UndoableBusinessContactMigrationTest extends TestCase
       );
     $storage->method('rename')
       ->willReturnCallback(
-        static function(string $oldPath, string $newPath) use (
+        static function(
+          string $oldPath,
+          string $newPath,
+        ) use (
           &$paths,
           &$renameCalls,
         ): void {
