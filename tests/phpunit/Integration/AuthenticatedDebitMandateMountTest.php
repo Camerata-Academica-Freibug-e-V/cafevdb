@@ -442,8 +442,12 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     );
     $this->mockProvider->registerClassInstance(UserStorage::class, $userStorage, global: true);
     [$fieldId, $fieldName] = $this->createLegacyCloudFolderField();
+    [, $duplicateFieldName] = $this->createLegacyCloudFolderField(name: 'Scan Data');
+    [, $duplicateNormalizedFieldName] = $this->createLegacyCloudFolderField(name: 'ScanData');
+    self::assertSame($duplicateFieldName, $duplicateNormalizedFieldName);
     [, $participantFieldName] = $this->createLegacyCloudFolderField(unrestricted: false);
     $root->newFolder($source . '/' . $fieldName)->newFile('field-data.txt', 'field data');
+    $root->newFolder($source . '/' . $duplicateFieldName)->newFile('shared-field-data.txt', 'shared field data');
     $root->newFolder($source . '/' . $participantFieldName)->newFile('participant-data.txt', 'participant data');
     $simpleField = (new Entities\ProjectParticipantField())
       ->setProject($this->entityManager->find(Entities\Project::class, $this->project->getId()))
@@ -617,6 +621,10 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertSame('legacy file', $root->get($source . '/legacy.pdf')->getContent());
     self::assertSame('legacy folder', $root->get($source . '/legacy-cloud/note.txt')->getContent());
     self::assertSame('field data', $root->get($source . '/' . $fieldName . '/field-data.txt')->getContent());
+    self::assertSame(
+      'shared field data',
+      $root->get($source . '/' . $duplicateFieldName . '/shared-field-data.txt')->getContent(),
+    );
     self::assertSame('participant data', $root->get($source . '/' . $participantFieldName . '/participant-data.txt')->getContent());
     self::assertFalse($root->nodeExists($destination . '/business.txt'));
     self::assertSame($documentId, $root->get($source . '/' . $documents . '/' . $documentFolder . '/' . $documentName)->getId());
@@ -640,6 +648,10 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertSame('regular participant file', $root->get($source . '/' . $simpleFileName)->getContent());
     self::assertSame('business data', $root->get($destination . '/business.txt')->getContent());
     self::assertSame('field data', $root->get($source . '/' . $fieldName . '/field-data.txt')->getContent());
+    self::assertSame(
+      'shared field data',
+      $root->get($source . '/' . $duplicateFieldName . '/shared-field-data.txt')->getContent(),
+    );
     self::assertSame('participant data', $root->get($source . '/' . $participantFieldName . '/participant-data.txt')->getContent());
     self::assertSame(
       EnumParticipationContext::PARTICIPANTS,
@@ -670,15 +682,16 @@ class AuthenticatedDebitMandateMountTest extends TestCase
 
   /**
    * @param bool $unrestricted
+   * @param ?string $name
    *
    * @return array{int, string}
    */
-  private function createLegacyCloudFolderField(bool $unrestricted = true): array
+  private function createLegacyCloudFolderField(bool $unrestricted = true, ?string $name = null): array
   {
     $project = $this->entityManager->find(Entities\Project::class, $this->project->getId());
     $field = (new Entities\ProjectParticipantField())
       ->setProject($project)
-      ->setName($unrestricted ? 'Legacy migration documents' : 'Participant migration documents')
+      ->setName($name ?? ($unrestricted ? 'Legacy migration documents' : 'Participant migration documents'))
       ->setTooltip('Legacy documents')
       ->setDataType(EnumParticipantFieldDataType::CLOUD_FILE)
       ->setMultiplicity(EnumParticipantFieldMultiplicity::MULTIPLE)

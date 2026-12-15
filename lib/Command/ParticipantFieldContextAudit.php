@@ -197,6 +197,8 @@ class ParticipantFieldContextAudit extends Command
       'data_moves' => [],
       'fields_to_narrow' => [],
     ];
+    $plannedDataMoves = [];
+    $conflictedDataMoveSources = [];
 
     foreach ($projects as $project) {
       /** @var Entities\ProjectParticipantField $field */
@@ -308,7 +310,10 @@ class ParticipantFieldContextAudit extends Command
               continue;
             }
             if ($storage->getFolder($path) !== null) {
-              $result['data_moves'][] = new Common\UndoableBusinessContactMigration(
+              $this->planDataMove(
+                $result,
+                $plannedDataMoves,
+                $conflictedDataMoveSources,
                 $businessPath,
                 $path,
               );
@@ -337,7 +342,10 @@ class ParticipantFieldContextAudit extends Command
               ];
               continue;
             }
-            $result['data_moves'][] = new Common\UndoableBusinessContactMigration(
+            $this->planDataMove(
+              $result,
+              $plannedDataMoves,
+              $conflictedDataMoveSources,
               $businessFolder . UserStorage::PATH_SEP . $fileName,
               $path,
             );
@@ -453,6 +461,42 @@ class ParticipantFieldContextAudit extends Command
       }
     }
     return null;
+  }
+
+  /**
+   * Plan a field-data move once per physical source path.
+   *
+   * @param array $result
+   * @param array $plannedDataMoves
+   * @param array $conflictedDataMoveSources
+   * @param string $source
+   * @param string $destination
+   *
+   * @return void
+   */
+  private function planDataMove(
+    array &$result,
+    array &$plannedDataMoves,
+    array &$conflictedDataMoveSources,
+    string $source,
+    string $destination,
+  ): void {
+    if (array_key_exists($source, $plannedDataMoves)) {
+      if ($plannedDataMoves[$source] !== $destination && !isset($conflictedDataMoveSources[$source])) {
+        $result['conflicts'][] = [
+          'path' => $source,
+          'reason' => 'field_data_path_has_multiple_destinations',
+        ];
+        $conflictedDataMoveSources[$source] = true;
+      }
+      return;
+    }
+
+    $plannedDataMoves[$source] = $destination;
+    $result['data_moves'][] = new Common\UndoableBusinessContactMigration(
+      $source,
+      $destination,
+    );
   }
 
   /**
