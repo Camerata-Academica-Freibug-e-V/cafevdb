@@ -645,8 +645,8 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       ->setProject($this->entityManager->find(Entities\Project::class, $this->project->getId()))
       ->setName('ScanData')
       ->setTooltip('Associate documents')
-      ->setDataType(EnumParticipantFieldDataType::CLOUD_FOLDER)
-      ->setMultiplicity(EnumParticipantFieldMultiplicity::SIMPLE)
+      ->setDataType(EnumParticipantFieldDataType::CLOUD_FILE)
+      ->setMultiplicity(EnumParticipantFieldMultiplicity::MULTIPLE)
       ->setParticipationContext(EnumParticipationContext::ASSOCIATES);
     $this->entityManager->beginTransaction();
     $this->entityManager->persist($associateField);
