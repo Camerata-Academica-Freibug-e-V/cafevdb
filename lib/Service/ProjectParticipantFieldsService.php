@@ -2024,6 +2024,9 @@ class ProjectParticipantFieldsService
 
     /** @var Entities\ProjectParticipant $participant */
     foreach ($field->getProject()->getParticipants() as $participant) {
+      if (!$participant->hasParticipationContext($field->getParticipationContext())) {
+        continue;
+      }
       $musician = $participant->getMusician();
 
       // currently we only remove empty (READMEs are ignored) folders, also in

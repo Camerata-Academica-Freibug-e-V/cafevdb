@@ -18,6 +18,7 @@ use OCP\Files\Folder;
 
 use OCA\CAFEVDB\Common\UndoableBusinessContactMigration;
 use OCA\CAFEVDB\Common\GenericUndoable;
+use OCA\CAFEVDB\Common\UndoableFolderRemove;
 use OCA\CAFEVDB\Common\UndoableRunQueue;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType as DataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldMultiplicity as Multiplicity;
@@ -27,6 +28,7 @@ use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Storage\UserStorage;
+use OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\ArrayCollection;
 use OCA\CAFEVDB\Wrapped\Doctrine\ORM\EntityRepository;
 
 /** Test planning cloud field context moves. */
@@ -156,6 +158,51 @@ final class CloudFieldContextMoveTest extends TestCase
       $this->expectExceptionMessage('more than once');
     }
     $guards[0]->do();
+  }
+
+  /** @return void */
+  public function testRemoveCloudFolderFieldSkipsUnrelatedParticipants(): void
+  {
+    $unrelated = $this->createMock(Entities\ProjectParticipant::class);
+    $unrelated->expects($this->once())
+      ->method('hasParticipationContext')
+      ->with(Context::ASSOCIATES)
+      ->willReturn(false);
+    $unrelated->expects($this->never())->method('getMusician');
+
+    $participant = $this->createMock(Entities\ProjectParticipant::class);
+    $participant->expects($this->once())
+      ->method('hasParticipationContext')
+      ->with(Context::ASSOCIATES)
+      ->willReturn(true);
+    $participant->expects($this->once())
+      ->method('getMusician')
+      ->willReturn($this->createStub(Entities\Musician::class));
+
+    $project = $this->createStub(Entities\Project::class);
+    $project->method('getParticipants')->willReturn(new ArrayCollection([$unrelated, $participant]));
+    $field = $this->createStub(Entities\ProjectParticipantField::class);
+    $field->method('getProject')->willReturn($project);
+    $field->method('getDataType')->willReturn(DataType::CLOUD_FOLDER);
+    $field->method('getParticipationContext')->willReturn(Context::ASSOCIATES);
+
+    $actions = [];
+    $manager = $this->createStub(EntityManager::class);
+    $manager->method('registerPreCommitAction')->willReturnCallback(
+      function($action) use (&$actions): UndoableRunQueue {
+        $actions[] = $action;
+        return $this->createStub(UndoableRunQueue::class);
+      },
+    );
+    $service = $this->getMockBuilder(ProjectParticipantFieldsService::class)
+      ->disableOriginalConstructor()
+      ->getMock();
+    (new ReflectionProperty(ProjectParticipantFieldsService::class, 'entityManager'))->setValue($service, $manager);
+
+    $service->handleRemoveField($field);
+
+    self::assertCount(1, $actions);
+    self::assertInstanceOf(UndoableFolderRemove::class, $actions[0]);
   }
 
   /** @return array */
