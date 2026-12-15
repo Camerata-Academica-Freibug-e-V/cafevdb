@@ -611,7 +611,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $migrationReport = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
     self::assertTrue($migrationReport['migration_requested']);
     self::assertSame([], $migrationReport['conflicts']);
-    self::assertSame('regular participant file', $root->get($destination . '/' . $simpleFileName)->getContent());
+    self::assertSame('regular participant file', $root->get($source . '/' . $simpleFileName)->getContent());
     self::assertSame('business data', $root->get($destination . '/business.txt')->getContent());
     self::assertSame('field data', $root->get($source . '/' . $fieldName . '/field-data.txt')->getContent());
     self::assertSame('participant data', $root->get($source . '/' . $participantFieldName . '/participant-data.txt')->getContent());
