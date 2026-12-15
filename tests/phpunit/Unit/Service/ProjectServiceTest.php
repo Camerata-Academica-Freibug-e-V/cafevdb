@@ -62,6 +62,7 @@ use OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\ArrayCollection;
 #[Attributes\UsesClass(UndoableFolderRemove::class)]
 #[Attributes\UsesClass(UndoableFileSystemNodeRemove::class)]
 #[Attributes\UsesClass(UndoableParticipantFolderRename::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class)]
 class ProjectServiceTest extends TestCase
 {
   /** @return void */
