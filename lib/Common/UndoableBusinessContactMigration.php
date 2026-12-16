@@ -74,18 +74,20 @@ class UndoableBusinessContactMigration extends AbstractFileSystemUndoable
   /** {@inheritdoc} */
   public function undo(): void
   {
-    if (!$this->done) {
+    if (!$this->done && $this->createdParents === []) {
       return;
     }
-    if ($this->source === null) {
-      $this->removeFolder($this->destination);
-    } else {
-      if ($this->userStorage->get($this->source) !== null) {
-        throw new RuntimeException('Cannot restore occupied migration source: ' . $this->source);
+    if ($this->done) {
+      if ($this->source === null) {
+        $this->removeFolder($this->destination);
+      } else {
+        if ($this->userStorage->get($this->source) !== null) {
+          throw new RuntimeException('Cannot restore occupied migration source: ' . $this->source);
+        }
+        $this->move($this->destination, $this->source);
       }
-      $this->move($this->destination, $this->source);
+      $this->done = false;
     }
-    $this->done = false;
     $this->removeCreatedParents();
   }
 
@@ -139,10 +141,11 @@ class UndoableBusinessContactMigration extends AbstractFileSystemUndoable
   /** @return void */
   private function removeCreatedParents(): void
   {
-    foreach (array_reverse($this->createdParents) as $path) {
+    while ($this->createdParents !== []) {
+      $path = $this->createdParents[count($this->createdParents) - 1];
       $this->removeFolder($path);
+      array_pop($this->createdParents);
     }
-    $this->createdParents = [];
   }
 
   /**

@@ -173,6 +173,70 @@ final class UndoableBusinessContactMigrationTest extends TestCase
   }
 
   /** @return void */
+  public function testUndoRetriesParentCleanupAfterPartialFailure(): void
+  {
+    $provider = MockProvider::create($this);
+    $paths = ['created' => true, 'created/deep' => true];
+    $createdDeleteCalls = 0;
+    $createdFolder = $this->createMock(Folder::class);
+    $createdFolder->method('getDirectoryListing')->willReturn([]);
+    $createdFolder->expects(self::exactly(2))
+      ->method('delete')
+      ->willReturnCallback(static function() use (&$createdDeleteCalls, &$paths): void {
+        ++$createdDeleteCalls;
+        if ($createdDeleteCalls === 1) {
+          throw new RuntimeException('Parent cleanup failed.');
+        }
+        unset($paths['created']);
+      });
+    $deepFolder = $this->createMock(Folder::class);
+    $deepFolder->method('getDirectoryListing')->willReturn([]);
+    $deepFolder->expects(self::once())
+      ->method('delete')
+      ->willReturnCallback(static function() use (&$paths): void {
+        unset($paths['created/deep']);
+      });
+    $folders = ['created' => $createdFolder, 'created/deep' => $deepFolder];
+    $storage = $this->createStub(UserStorage::class);
+    $storage->method('getFolder')->willReturnCallback(
+      static function(string $path) use (&$paths, $folders): ?Folder {
+        return isset($paths[$path]) ? $folders[$path] : null;
+      },
+    );
+    $storage->method('get')->willReturnCallback(
+      static function (
+        ?string $path,
+        ?string $type = null,
+        bool $useCache = false,
+        bool $throw = false,
+      ) use (
+        &$paths,
+        $folders,
+      ): ?Node {
+        return $path !== null && isset($paths[$path]) ? $folders[$path] : null;
+      },
+    );
+    $provider->registerClassInstance(UserStorage::class, $storage, global: true);
+
+    $action = new UndoableBusinessContactMigration('source', 'created/deep/target');
+    (new ReflectionProperty($action, 'createdParents'))->setValue($action, ['created', 'created/deep']);
+    $action->initialize($provider->getAppContainer());
+
+    try {
+      $action->undo();
+      self::fail('Undo must report the first parent cleanup failure.');
+    } catch (RuntimeException $exception) {
+      self::assertSame('Parent cleanup failed.', $exception->getMessage());
+    }
+    self::assertSame(['created' => true], $paths);
+
+    $action->undo();
+
+    self::assertSame(2, $createdDeleteCalls);
+    self::assertSame([], $paths);
+  }
+
+  /** @return void */
   public function testDoRestoresSourceWhenRenameListenerThrowsAfterMove(): void
   {
     $provider = MockProvider::create($this);
