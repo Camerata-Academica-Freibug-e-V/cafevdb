@@ -27,6 +27,7 @@ namespace OCA\CAFEVDB\Tests\Unit\Controller;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use ReflectionProperty;
 use RuntimeException;
 
 use OCP\IDateTimeFormatter;
@@ -376,7 +377,7 @@ class OrchestraSettingsControllerTest extends TestCase
 
     $englishL10n = $this->createStub(IL10N::class);
     $englishL10n->method('t')->willReturnCallback(static fn(string $text): string => $text);
-    (new \ReflectionProperty($this->controller, 'l'))->setValue($this->controller, $englishL10n);
+    (new ReflectionProperty($this->controller, 'l'))->setValue($this->controller, $englishL10n);
 
     $appL10n = $this->createMock(AppL10N::class);
     $appL10n->expects($this->once())->method('t')->with('templates')->willReturn('Vorlagen');
