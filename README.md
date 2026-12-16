@@ -70,7 +70,8 @@ When a cloud field changes roots, its folders and recorded files are moved
 without overwriting existing destinations and are restored on rollback. Change
 its context separately from its name, type, or multiplicity.
 Make at most one root-changing context edit per transaction.
-The participants and business-contact roots must have different names. Changing
+The business-contact root must be separate from the participants, public-download,
+and posters roots; public-download and posters paths may not be inside it. Changing
 the business-contact root is blocked while an existing project root contains
 data; the migration command does not move an already migrated root.
 Deferred role and cloud-field folder creation checks every existing path

@@ -161,6 +161,80 @@ class OrchestraSettingsControllerTest extends TestCase
    * @param string $parameter
    * @param string $saved
    * @param string $new
+   * @param string $downloads
+   * @param string $posters
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('conflictingBusinessFolderNames')]
+  public function testBusinessContactRootDoesNotOverlapPublicOrPosterFolders(
+    string $parameter,
+    string $saved,
+    string $new,
+    string $downloads = 'Downloads',
+    string $posters = 'Posters',
+  ): void {
+    $config = $this->mockProvider->getConfigService();
+    $config->setConfigValue(ConfigConstants::USER_GROUP_KEY, 'test-group');
+    $config->setConfigValue(ConfigConstants::SHARE_OWNER_KEY, 'test-owner');
+    $config->setConfigValue(ConfigConstants::SHARED_FOLDER, 'shared');
+    $config->setConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'Participants');
+    $config->setConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+    $config->setConfigValue(ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER, $downloads);
+    $config->setConfigValue(ConfigConstants::PROJECT_POSTERS_FOLDER, $posters);
+
+    try {
+      $this->controller->setApp($parameter, [
+        $parameter => $new,
+        $parameter . '-saved' => $saved,
+        $parameter . '-force' => false,
+      ]);
+      self::fail('Overlapping business-contact paths must be rejected.');
+    } catch (Exceptions\EnduserNotificationException $exception) {
+      self::assertStringContainsString('must not overlap', $exception->getMessage());
+    }
+    self::assertSame($saved, $config->getConfigValue($parameter));
+  }
+
+  /** @return array */
+  public static function conflictingBusinessFolderNames(): array
+  {
+    return [
+      'contacts matching downloads' => [ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts', '/Downloads/'],
+      'contacts matching posters' => [ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts', 'Posters'],
+      'downloads matching contacts' => [ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER, 'Downloads', '/BusinessContacts/'],
+      'posters matching contacts' => [ConfigConstants::PROJECT_POSTERS_FOLDER, 'Posters', 'BusinessContacts'],
+      'downloads inside contacts' => [ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER, 'Downloads', 'BusinessContacts/Public'],
+      'posters inside contacts' => [ConfigConstants::PROJECT_POSTERS_FOLDER, 'Posters', 'BusinessContacts/Posters'],
+      'contacts contain downloads' => [ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts', 'Archive', 'Archive/Public'],
+    ];
+  }
+
+  /** @return void */
+  public function testBusinessContactRootAllowsDistinctFolderWithCommonPrefix(): void
+  {
+    $config = $this->mockProvider->getConfigService();
+    $config->setConfigValue(ConfigConstants::USER_GROUP_KEY, 'test-group');
+    $config->setConfigValue(ConfigConstants::SHARE_OWNER_KEY, 'test-owner');
+    $config->setConfigValue(ConfigConstants::SHARED_FOLDER, 'shared');
+    $config->setConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+    $config->setConfigValue(ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER, 'Downloads');
+    $config->setConfigValue(ConfigConstants::PROJECT_POSTERS_FOLDER, 'Posters');
+    $parameter = ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER;
+
+    $this->controller->setApp($parameter, [
+      $parameter => 'BusinessContactsArchive/Public',
+      $parameter . '-saved' => 'Downloads',
+      $parameter . '-force' => false,
+    ]);
+
+    self::assertSame('BusinessContactsArchive/Public', $config->getConfigValue($parameter));
+  }
+
+  /**
+   * @param string $parameter
+   * @param string $saved
+   * @param string $new
    * @param string $expected
    *
    * @return void

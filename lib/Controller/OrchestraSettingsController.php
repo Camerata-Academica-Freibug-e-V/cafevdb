@@ -1129,6 +1129,29 @@ class OrchestraSettingsController extends Controller
             );
           }
         }
+        $otherProjectRoots = [
+          ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER,
+          ConfigConstants::PROJECT_POSTERS_FOLDER,
+        ];
+        if ($parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER || in_array($parameter, $otherProjectRoots, true)) {
+          $businessRoot = $parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER
+            ? $real : $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+          $businessRoot = trim(UserStorage::normalizePath($businessRoot), UserStorage::PATH_SEP);
+          foreach ($otherProjectRoots as $otherRootKey) {
+            if ($parameter !== ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER && $parameter !== $otherRootKey) {
+              continue;
+            }
+            $otherRoot = $parameter === $otherRootKey ? $real : $this->getConfigValue($otherRootKey);
+            $otherRoot = trim(UserStorage::normalizePath($otherRoot), UserStorage::PATH_SEP);
+            if ($businessRoot !== '' && $otherRoot !== '' && ($businessRoot === $otherRoot
+                || str_starts_with($otherRoot, $businessRoot . UserStorage::PATH_SEP)
+                || str_starts_with($businessRoot, $otherRoot . UserStorage::PATH_SEP))) {
+              throw new Exceptions\EnduserNotificationException(
+                $this->l->t('The business-contacts folder must not overlap the public-downloads or posters folder.'),
+              );
+            }
+          }
+        }
         if ($parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER
             && trim(UserStorage::normalizePath($real), UserStorage::PATH_SEP)
               !== trim(UserStorage::normalizePath($actual), UserStorage::PATH_SEP)) {
