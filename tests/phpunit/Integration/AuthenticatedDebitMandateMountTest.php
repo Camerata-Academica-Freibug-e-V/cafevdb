@@ -861,6 +861,8 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       ->setProjectParticipant($simpleDatum->getProjectParticipant())
       ->setOptionValue($fileName);
     $this->entityManager->beginTransaction();
+    $this->entityManager->persist($associateField);
+    $this->entityManager->persist($associateOption);
     $this->entityManager->persist($associateDatum);
     $this->entityManager->flush();
     $this->entityManager->commit();
