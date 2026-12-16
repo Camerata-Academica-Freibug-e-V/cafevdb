@@ -25,8 +25,10 @@
 namespace OCA\CAFEVDB\Tests\Unit\Storage;
 
 use Exception;
+use DateTimeImmutable;
 use InvalidArgumentException;
 use LogicException;
+use ReflectionMethod;
 use ReflectionProperty;
 use RuntimeException;
 use Throwable;
@@ -47,7 +49,10 @@ use OCP\IL10N;
 use Psr\Container\ContainerInterface;
 
 use OCA\CAFEVDB\Common\UndoableFolderCreate;
+use OCA\CAFEVDB\Common\UndoableFolderRename;
+use OCA\CAFEVDB\Common\UndoableParticipantFolderRename;
 use OCA\CAFEVDB\Common\AbstractUndoable;
+use OCA\CAFEVDB\Common\TimeFactory;
 use OCA\CAFEVDB\Constants;
 use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
@@ -64,6 +69,8 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\AbstractFileSystemUndoable::class)]
 #[Attributes\UsesClass(AbstractUndoable::class)]
 #[Attributes\UsesClass(UndoableFolderCreate::class)]
+#[Attributes\UsesClass(UndoableFolderRename::class)]
+#[Attributes\UsesClass(UndoableParticipantFolderRename::class)]
 class UserStorageTest extends TestCase
 {
   use \OCA\CAFEVDB\Tests\Unit\Database\Doctrine\EnableDeprecationsTrait;
@@ -318,6 +325,53 @@ class UserStorageTest extends TestCase
       'role ancestor' => ['project/participants'],
       'person ancestor' => ['project/participants/person'],
       'cloud field destination' => ['project/participants/person/cloud-field'],
+    ];
+  }
+
+  /**
+   * @param bool $hasSource
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('deferredIdentityMoveCases')]
+  public function testDeferredIdentityMovePreservesNewConflicts(bool $hasSource): void
+  {
+    $conflict = $hasSource ? 'project/new-organization' : 'project/new-person';
+    $destination = $hasSource ? $conflict . '/person' : $conflict;
+    if ($hasSource) {
+      $this->userStorage->ensureFolderChain(['project', 'old-person']);
+    }
+    $file = $this->userStorage->putContent($conflict, 'preserved');
+    $action = $hasSource
+      ? new UndoableParticipantFolderRename('project/old-person', $destination, 'Documents')
+      : new UndoableFolderRename('', $destination, preserveFiles: true);
+    $clock = $this->createStub(TimeFactory::class);
+    $clock->method('now')->willReturn(new DateTimeImmutable());
+    (new ReflectionProperty($action, 'userStorage'))->setValue($action, $this->userStorage);
+    (new ReflectionProperty($action, 'timeFactory'))->setValue($action, $clock);
+    if ($hasSource) {
+      $method = new ReflectionMethod(UndoableFolderRename::class, 'do');
+    }
+
+    try {
+      if ($hasSource) {
+        $method->invoke($action);
+      } else {
+        $action->do();
+      }
+      self::fail('A conflicting file must prevent folder creation.');
+    } catch (AlreadyExistsException) {
+      self::assertSame($file, $this->userStorage->get($conflict));
+      self::assertSame('preserved', $this->userStorage->getContent($conflict));
+    }
+  }
+
+  /** @return array */
+  public static function deferredIdentityMoveCases(): array
+  {
+    return [
+      'destination parent during rename' => [true],
+      'destination when assigning first slug' => [false],
     ];
   }
 

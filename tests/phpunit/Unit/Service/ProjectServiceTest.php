@@ -28,6 +28,7 @@ use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use OCP\Files\Folder;
+use OCP\Files\AlreadyExistsException;
 use OCP\IL10N;
 use InvalidArgumentException;
 use ReflectionClass;
@@ -50,6 +51,7 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\ProjectsRepository;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Exceptions\EnduserNotificationException;
 use OCA\CAFEVDB\Service\ConfigService;
+use OCA\CAFEVDB\Service\MusicianService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\UserStorage;
@@ -323,6 +325,74 @@ class ProjectServiceTest extends TestCase
       '/Shared/Projects/Project/BusinessPartners',
       $service->getProjectFolder($project, ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER),
     );
+  }
+
+  /** @return void */
+  public function testBusinessContactRootCreationPreservesNewConflicts(): void
+  {
+    $project = $this->createStub(Entities\Project::class);
+    $repository = $this->createStub(ProjectsRepository::class);
+    $repository->method('ensureProject')->willReturn($project);
+    $l10n = $this->createStub(IL10N::class);
+    $l10n->method('t')->willReturnArgument(0);
+    $config = $this->createStub(ConfigService::class);
+    $config->method('getConfigValue')->willReturnCallback(static fn(string $key, mixed $default = null): mixed => match ($key) {
+      ConfigConstants::SHARED_FOLDER => 'Shared',
+      ConfigConstants::PROJECTS_FOLDER => 'Projects',
+      default => $default,
+    });
+    $config->method('getProjectBusinessContactsFolder')->willReturn('BusinessContacts');
+    $config->method('getAppL10n')->willReturn($l10n);
+    $storage = $this->createMock(UserStorage::class);
+    $storage->method('get')->willReturn(null);
+    $storage->expects(self::once())->method('ensureFolderChain')
+      ->with(['Shared', 'Projects', 'Project', 'BusinessContacts'], true)
+      ->willThrowException(new AlreadyExistsException('A file appeared after preflight.'));
+    $service = $this->getMockBuilder(ProjectService::class)
+      ->disableOriginalConstructor()
+      ->onlyMethods(['getProjectPathPrefix', 'getProjectSkeletonPaths', 'getSupportingDocumentsFolderName'])
+      ->getMock();
+    $service->method('getProjectPathPrefix')->willReturn('Project');
+    $service->method('getProjectSkeletonPaths')->willReturn([]);
+    $service->method('getSupportingDocumentsFolderName')->willReturn('Documents');
+    (new ReflectionProperty(ProjectService::class, 'configService'))->setValue($service, $config);
+    (new ReflectionProperty(ProjectService::class, 'repository'))->setValue($service, $repository);
+    (new ReflectionProperty(ProjectService::class, 'userStorage'))->setValue($service, $storage);
+    (new ReflectionProperty(ProjectService::class, 'l'))->setValue($service, $l10n);
+
+    try {
+      $service->ensureProjectFolders($project, only: ProjectService::FOLDER_TYPE_BUSINESS_CONTACTS);
+      self::fail('A conflicting file must prevent folder creation.');
+    } catch (\Exception $exception) {
+      self::assertInstanceOf(AlreadyExistsException::class, $exception->getPrevious());
+    }
+  }
+
+  /** @return void */
+  public function testBusinessContactFolderCreationPreservesNewConflicts(): void
+  {
+    $project = $this->createStub(Entities\Project::class);
+    $musician = $this->createStub(Entities\Musician::class);
+    $musician->method('getOrganization')->willReturn(null);
+    $musicians = $this->createStub(MusicianService::class);
+    $musicians->method('ensureUserIdSlug')->willReturn('person');
+    $storage = $this->createMock(UserStorage::class);
+    $storage->method('get')->willReturn(null);
+    $storage->expects(self::once())->method('ensureFolder')
+      ->with('/Project/BusinessContacts/_NoOrganization/person', true)
+      ->willThrowException(new AlreadyExistsException('A file appeared after preflight.'));
+    $service = $this->getMockBuilder(ProjectService::class)
+      ->disableOriginalConstructor()
+      ->onlyMethods(['ensureProjectFolders', 'assertBusinessContactOrganizationNoCollision'])
+      ->getMock();
+    $service->method('ensureProjectFolders')->willReturn([
+      ProjectService::FOLDER_TYPE_BUSINESS_CONTACTS => '/Project/BusinessContacts',
+    ]);
+    (new ReflectionProperty(ProjectService::class, 'musicianService'))->setValue($service, $musicians);
+    (new ReflectionProperty(ProjectService::class, 'userStorage'))->setValue($service, $storage);
+
+    $this->expectException(AlreadyExistsException::class);
+    $service->ensureParticipantFolder($project, $musician, context: EnumParticipationContext::ASSOCIATES);
   }
 
   /**

@@ -66,12 +66,15 @@ class UndoableFolderRename extends AbstractFileSystemUndoable
    * as $oldName does not exist.
    *
    * @param bool $mkdir Create non-existing directories.
+   *
+   * @param bool $preserveFiles Reject files at folder creation paths.
    */
   public function __construct(
     protected string|Closure $oldName,
     protected string|Closure $newName,
     protected bool $gracefully = false,
     protected bool $mkdir = true,
+    protected bool $preserveFiles = false,
   ) {
   }
 
@@ -119,7 +122,7 @@ class UndoableFolderRename extends AbstractFileSystemUndoable
           throw new Exception('Cannot rename to the root-node.');
         }
         $toPrefix = array_slice($toComponents, 0, count($toComponents) - 1);
-        $this->userStorage->ensureFolderChain($toPrefix);
+        $this->userStorage->ensureFolderChain($toPrefix, $this->preserveFiles);
       }
       try {
         $this->logInfo('RENAME');
@@ -134,7 +137,7 @@ class UndoableFolderRename extends AbstractFileSystemUndoable
       }
     } elseif ($this->mkdir) {
       // otherwise just create the new folder.
-      $this->userStorage->ensureFolder($this->newName);
+      $this->userStorage->ensureFolder($this->newName, $this->preserveFiles);
       $this->undoAction = self::UNDO_DELETE;
     }
 

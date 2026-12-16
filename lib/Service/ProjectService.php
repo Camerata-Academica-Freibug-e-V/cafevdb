@@ -741,7 +741,10 @@ class ProjectService
           if ($key === self::FOLDER_TYPE_BUSINESS_CONTACTS) {
             $this->assertFolderPathComponents($destinationPath);
           }
-          $this->userStorage->ensureFolderChain($chain);
+          $this->userStorage->ensureFolderChain(
+            $chain,
+            preserveFiles: $key === self::FOLDER_TYPE_BUSINESS_CONTACTS,
+          );
           if (!empty($only)
               || $key == self::FOLDER_TYPE_PROJECT
               || $key == self::FOLDER_TYPE_BALANCE) {
@@ -1107,7 +1110,10 @@ class ProjectService
       if ($context === ParticipationContext::ASSOCIATES) {
         $this->assertFolderPathComponents($participantFolder);
       }
-      $this->userStorage->ensureFolder($participantFolder);
+      $this->userStorage->ensureFolder(
+        $participantFolder,
+        preserveFiles: $context === ParticipationContext::ASSOCIATES,
+      );
       $this->getProjectSkeletonPaths();
       $participantSkeleton = $this->skeletonPaths[self::FOLDER_TYPE_PARTICIPANTS_TEMPLATE];
       $exclude = '/' . preg_quote($this->getDocumentsFolderName()) . '/';
@@ -1568,7 +1574,7 @@ class ProjectService
           }
           $this->entityManager->registerPreFlushAction(
             $oldFolderPath === null
-              ? new Common\UndoableFolderRename('', $newFolderPath)
+              ? new Common\UndoableFolderRename('', $newFolderPath, preserveFiles: true)
               : new Common\UndoableParticipantFolderRename($oldFolderPath, $newFolderPath, $this->getDocumentsFolderName())
           );
 

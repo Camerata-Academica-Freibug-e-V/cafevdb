@@ -22,7 +22,7 @@ class UndoableParticipantFolderRename extends UndoableFolderRename
    */
   public function __construct(string $oldName, string $newName, private string $documentsFolder)
   {
-    parent::__construct($oldName, $newName);
+    parent::__construct($oldName, $newName, preserveFiles: true);
   }
 
   /** {@inheritdoc} */
