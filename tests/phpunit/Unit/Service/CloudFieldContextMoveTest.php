@@ -10,6 +10,7 @@ namespace OCA\CAFEVDB\Tests\Unit\Service;
 
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\TestCase;
+use Closure;
 use ReflectionProperty;
 use RuntimeException;
 
@@ -163,6 +164,102 @@ final class CloudFieldContextMoveTest extends TestCase
       $this->expectExceptionMessage('more than once');
     }
     $guards[0]->do();
+  }
+
+  /**
+   * @param bool $initiallyExists
+   * @param bool $lateFile
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('skippedFolderCases')]
+  public function testSkippedFolderIsLockedAndRechecked(bool $initiallyExists, bool $lateFile): void
+  {
+    $project = $this->createStub(Entities\Project::class);
+    $musician = $this->createStub(Entities\Musician::class);
+    $musician->method('getUserIdSlug')->willReturn('person');
+    $participant = $this->createStub(Entities\ProjectParticipant::class);
+    $participant->method('getMusician')->willReturn($musician);
+    $participant->method('hasParticipationContext')->willReturn(false);
+    $field = $this->createStub(Entities\ProjectParticipantField::class);
+    $field->method('getProject')->willReturn($project);
+    $field->method('getDataType')->willReturn(DataType::CLOUD_FOLDER);
+    $field->method('getMultiplicity')->willReturn(Multiplicity::SIMPLE);
+    $field->method('getParticipationContext')->willReturn(Context::ASSOCIATES);
+    $participants = $this->createStub(EntityRepository::class);
+    $participants->method('findBy')->willReturn([$participant]);
+    $data = $this->createStub(EntityRepository::class);
+    $data->method('findBy')->willReturn([]);
+    $projectService = $this->createStub(ProjectService::class);
+    $projectService->method('getParticipantFolder')->willReturn('/participants/person');
+    $file = $this->createStub(File::class);
+    $file->method('getName')->willReturn('report.pdf');
+    $locked = false;
+    $folder = $this->createStub(Folder::class);
+    $folder->method('getDirectoryListing')->willReturnCallback(
+      static function() use (&$locked, $lateFile, $file): array {
+        return $locked && $lateFile ? [$file] : [];
+      },
+    );
+    $storage = $this->createMock(UserStorage::class);
+    $storage->method('get')->willReturnCallback(
+      static function(string $path) use (&$locked, $initiallyExists, $folder): ?Folder {
+        return $initiallyExists || $locked ? $folder : null;
+      },
+    );
+    $storage->expects(self::once())->method('lockPathExclusive')
+      ->with('/participants/person/Field')
+      ->willReturnCallback(static function() use (&$locked): Closure {
+        $locked = true;
+        return static function() use (&$locked): void {
+          $locked = false;
+        };
+      });
+    $guard = null;
+    $manager = $this->createStub(EntityManager::class);
+    $manager->method('setFilterEnabled')->willReturn(false);
+    $manager->method('registerPreCommitAction')->willReturnCallback(
+      function($action) use (&$guard): UndoableRunQueue {
+        $guard = $action;
+        return $this->createStub(UndoableRunQueue::class);
+      },
+    );
+    $manager->method('holdTransactionLock')->willReturnCallback(
+      static function(string $path, Closure $acquire): void {
+        $acquire();
+      },
+    );
+    $service = $this->getMockBuilder(ProjectParticipantFieldsService::class)
+      ->disableOriginalConstructor()
+      ->onlyMethods(['getDatabaseRepository', 'di', 'getFileSystemFieldName'])
+      ->getMock();
+    $service->expects(self::exactly(2))->method('getDatabaseRepository')->willReturnCallback(
+      static fn(string $class) => $class === Entities\ProjectParticipant::class ? $participants : $data,
+    );
+    $service->method('di')->willReturnCallback(
+      static fn(string $class) => $class === ProjectService::class ? $projectService : $storage,
+    );
+    $service->method('getFileSystemFieldName')->willReturn('Field');
+    (new ReflectionProperty(ProjectParticipantFieldsService::class, 'entityManager'))->setValue($service, $manager);
+
+    $service->handleChangeCloudFieldContext($field, Context::PARTICIPANTS, Context::ASSOCIATES);
+    self::assertInstanceOf(GenericUndoable::class, $guard);
+    if ($lateFile) {
+      $this->expectException(RuntimeException::class);
+      $this->expectExceptionMessage('outside the new context');
+    }
+    $guard->do();
+    self::assertTrue($locked);
+  }
+
+  /** @return array */
+  public static function skippedFolderCases(): array
+  {
+    return [
+      'empty folder stays empty' => [true, false],
+      'file added to empty folder' => [true, true],
+      'folder and file created after planning' => [false, true],
+    ];
   }
 
   /** @return void */

@@ -65,7 +65,7 @@ directly under the business-contact root by earlier development versions.
 
 For cloud fields, context changes are rejected if retained data belongs to
 someone outside the target context; a person with both roles belongs to both
-contexts.
+contexts. Changing cloud-folder contexts requires Nextcloud file locking.
 When a cloud field changes roots, its folders and recorded files are moved
 without overwriting existing destinations and are restored on rollback. Change
 its context separately from its name, type, or multiplicity.

@@ -649,6 +649,7 @@ class ProjectParticipantFieldsService
       $isFolder = $field->getDataType() === FieldDataType::CLOUD_FOLDER
         || $field->getMultiplicity() !== FieldMultiplicity::SIMPLE;
       $moves = [];
+      $guardedFolders = [];
       foreach ($participants as $participant) {
         $musician = $participant->getMusician();
         if ($musician === null) {
@@ -687,6 +688,9 @@ class ProjectParticipantFieldsService
         }
         foreach ($names as $name) {
           $source = $oldFolder . UserStorage::PATH_SEP . $name;
+          if ($isFolder && !$participant->hasParticipationContext($newContext)) {
+            $guardedFolders[$source] = true;
+          }
           $node = $storage->get($source);
           if ($node === null) {
             if (!$isFolder || $entries !== []) {
@@ -721,13 +725,30 @@ class ProjectParticipantFieldsService
           $moves[$destination] = $source;
         }
       }
-      if ($moves !== []) {
+      if ($moves !== [] || $guardedFolders !== []) {
         $queue = $this->entityManager->registerPreCommitAction(new Common\GenericUndoable(
-          static function() use ($field, $newContext): void {
+          function() use ($field, $newContext, $guardedFolders, $storage): void {
             $context = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
               ? ParticipationContext::ASSOCIATES : ParticipationContext::PARTICIPANTS;
             if ($context !== $newContext) {
               throw new RuntimeException('Cannot change a cloud field context more than once in one transaction.');
+            }
+            foreach (array_keys($guardedFolders) as $path) {
+              $this->entityManager->holdTransactionLock($path, static fn() => $storage->lockPathExclusive($path));
+              $folder = $storage->get($path);
+              if ($folder === null) {
+                continue;
+              }
+              if (!$folder instanceof CloudFiles\Folder) {
+                throw new RuntimeException('Unexpected node type for cloud field data: ' . $path);
+              }
+              $contents = array_filter(
+                $folder->getDirectoryListing(),
+                static fn(CloudFiles\Node $entry): bool => $entry->getName() !== Constants::README_NAME,
+              );
+              if ($contents !== []) {
+                throw new RuntimeException('Cloud field data belongs to a person outside the new context: ' . $path);
+              }
             }
           },
         ));

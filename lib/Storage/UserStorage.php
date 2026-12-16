@@ -24,6 +24,7 @@
 
 namespace OCA\CAFEVDB\Storage;
 
+use Closure;
 use Deprecated;
 use InvalidArgumentException;
 use OCA\CAFEVDB\Wrapped\ZipStream\ZipStream;
@@ -31,6 +32,7 @@ use RuntimeException;
 use Throwable;
 
 use OC\Files\Storage\Wrapper\Wrapper as WrapperStorage;
+use OC\Files\View;
 use OC\Lock\NoopLockingProvider;
 
 use OCA\Files_Trashbin\Trash\ITrashItem;
@@ -40,6 +42,7 @@ use OCP\Files\FileInfo;
 use OCP\Files\Folder;
 use OCP\Files\IRootFolder;
 use OCP\Files\Node;
+use OCP\Files\Storage\ILockingStorage;
 use OCP\Files\AlreadyExistsException as FileAlreadyExistsException;
 use OCP\Files\NotFoundException as FileNotFoundException;
 use OCP\IL10N;
@@ -47,6 +50,7 @@ use OCP\IURLGenerator;
 use OCP\IUser;
 use OCP\IUserSession;
 use OCP\Lock\ILockingProvider;
+use OCP\Server;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface as ILogger;
 
@@ -173,6 +177,32 @@ class UserStorage
   public static function normalizePath(?string $path): string
   {
     return \OC\Files\Filesystem::normalizePath($path ?? '');
+  }
+
+  /**
+   * Lock a user-relative path, including a path which does not yet exist.
+   *
+   * @param string $path
+   *
+   * @return Closure Releases the lock.
+   */
+  public function lockPathExclusive(string $path): Closure
+  {
+    $locking = Server::get(ILockingProvider::class);
+    if ($locking instanceof NoopLockingProvider || $this->userFolder === null) {
+      throw new RuntimeException('File locking must be enabled for cloud field context changes.');
+    }
+    $view = new View($this->userFolder->getPath());
+    [$storage] = $view->resolvePath($path);
+    if ($storage === null || !$storage->instanceOfStorage(ILockingStorage::class)
+        || !$view->lockFile($path, ILockingProvider::LOCK_EXCLUSIVE)) {
+      throw new RuntimeException('Cannot lock cloud field path: ' . $path);
+    }
+    return static function() use ($view, $path): void {
+      if (!$view->unlockFile($path, ILockingProvider::LOCK_EXCLUSIVE)) {
+        throw new RuntimeException('Cannot unlock cloud field path: ' . $path);
+      }
+    };
   }
 
   /**

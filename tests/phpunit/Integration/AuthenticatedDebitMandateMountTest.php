@@ -70,6 +70,7 @@ use OCP\IUserSession;
 use OCP\Console\IInput;
 use OCP\Console\IOutput;
 use OCP\L10N\IFactory as IL10NFactory;
+use OCP\Lock\LockedException;
 use OCP\Server;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
@@ -241,6 +242,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
           self::assertInstanceOf(Folder::class, $parent);
         }
       }
+      $this->assertCloudFieldPathLocks($userFolder, $participantPaths[0], $entityManager, $appContainer->get(UserStorage::class));
       $entityManager->clear();
       $logEntries = $entityManager->getRepository(Entities\LogEntry::class);
       self::assertInstanceOf(\DateTimeInterface::class, $logEntries->modificationTime());
@@ -412,6 +414,51 @@ class AuthenticatedDebitMandateMountTest extends TestCase
         }
       }
     }
+  }
+
+  /**
+   * @param Folder $root
+   * @param string $participantPath
+   * @param EntityManager $entityManager
+   * @param UserStorage $storage
+   *
+   * @return void
+   */
+  private function assertCloudFieldPathLocks(
+    Folder $root,
+    string $participantPath,
+    EntityManager $entityManager,
+    UserStorage $storage,
+  ): void {
+    $participant = $root->get($participantPath);
+    self::assertInstanceOf(Folder::class, $participant);
+    $folder = $participant->newFolder('LockRegression');
+    $path = $participantPath . '/LockRegression';
+    $entityManager->beginTransaction();
+    $entityManager->beginTransaction();
+    $entityManager->holdTransactionLock($path, static fn() => $storage->lockPathExclusive($path));
+    $entityManager->commit();
+    try {
+      $folder->newFile('blocked.txt', 'blocked');
+      self::fail('A locked field folder must reject concurrent files.');
+    } catch (LockedException $exception) {
+      self::assertFalse($folder->nodeExists('blocked.txt'));
+    }
+    $entityManager->commit();
+    $folder->newFile('after-commit.txt', 'allowed')->delete();
+    $folder->delete();
+
+    $missingPath = $participantPath . '/MissingLockRegression';
+    $entityManager->beginTransaction();
+    $entityManager->holdTransactionLock($missingPath, static fn() => $storage->lockPathExclusive($missingPath));
+    try {
+      $participant->newFolder('MissingLockRegression');
+      self::fail('A locked missing field folder must not be created.');
+    } catch (LockedException $exception) {
+      self::assertFalse($participant->nodeExists('MissingLockRegression'));
+    }
+    $entityManager->commit();
+    $participant->newFolder('MissingLockRegression')->delete();
   }
 
   /**

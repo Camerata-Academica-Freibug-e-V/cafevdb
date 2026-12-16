@@ -192,6 +192,9 @@ class EntityManager extends AbstractEntityManager
   /** @var UndoableRunQueue */
   protected $postCommitActions;
 
+  /** @var array<string, Closure> */
+  private array $transactionLocks = [];
+
   /** @var IEventDispatcher */
   protected $eventDispatcher;
 
@@ -1005,6 +1008,38 @@ class EntityManager extends AbstractEntityManager
   }
 
   /**
+   * Hold a lock until the outermost transaction commits or rolls back.
+   *
+   * @param string $key Lock identity.
+   * @param Closure $acquire Returns a closure which releases the lock.
+   *
+   * @return void
+   */
+  public function holdTransactionLock(string $key, Closure $acquire):void
+  {
+    if (!$this->isOwnTransactionActive()
+        || $this->getOwnTransactionNestingLevel() !== $this->getTransactionNestingLevel()) {
+      throw new RuntimeException('Cannot hold a lock outside a managed database transaction.');
+    }
+    if (!isset($this->transactionLocks[$key])) {
+      $this->transactionLocks[$key] = $acquire();
+    }
+  }
+
+  /** @return void */
+  private function releaseTransactionLocks():void
+  {
+    foreach (array_reverse($this->transactionLocks, true) as $key => $release) {
+      try {
+        $release();
+        unset($this->transactionLocks[$key]);
+      } catch (Throwable $exception) {
+        $this->logException($exception, 'Unable to release transaction lock ' . $key);
+      }
+    }
+  }
+
+  /**
    * Explicitly execute the registered post-commit actions. These cannot be undone.
    *
    * @return bool The execution status of the post-commit run-queue. \false on
@@ -1121,6 +1156,7 @@ class EntityManager extends AbstractEntityManager
     parent::commit();
     --$this->transactionNestingLevel;
     if (!$this->isTransactionActive()) {
+      $this->releaseTransactionLocks();
       // execute non-undoable actions after the final commit succeeded.
       $this->executePostCommitActions();
       $this->storageChanges->commit();
@@ -1148,12 +1184,18 @@ class EntityManager extends AbstractEntityManager
       $this->storageChanges->discard();
     }
 
-    // the post-commit actions cannot be undone
-    if ($this->preCommitActions[$level]->active()) {
-      $this->preCommitActions[$level]->executeUndo();
-    }
-    if ($this->preFlushActions->active()) {
-      $this->preFlushActions->executeUndo();
+    try {
+      // the post-commit actions cannot be undone
+      if ($this->preCommitActions[$level]->active()) {
+        $this->preCommitActions[$level]->executeUndo();
+      }
+      if ($this->preFlushActions->active()) {
+        $this->preFlushActions->executeUndo();
+      }
+    } finally {
+      if (!$this->isTransactionActive()) {
+        $this->releaseTransactionLocks();
+      }
     }
 
     if (!$this->isTransactionActive() && $this->reopenAfterRollback) {

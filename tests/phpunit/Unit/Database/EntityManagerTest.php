@@ -125,4 +125,50 @@ class EntityManagerTest extends TestCase
   {
     $this->assertInstanceOf(EntityManagerInterface::class, $this->entityManager->getWrappedObject());
   }
+
+  /**
+   * @param bool $commitInner
+   * @param bool $commitOuter
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('transactionLockCases')]
+  public function testTransactionLockSurvivesNestedTransactions(bool $commitInner, bool $commitOuter): void
+  {
+    $acquired = 0;
+    $released = 0;
+    $acquire = static function() use (&$acquired, &$released): \Closure {
+      ++$acquired;
+      return static function() use (&$released): void {
+        ++$released;
+      };
+    };
+    $this->entityManager->beginTransaction();
+    $this->entityManager->beginTransaction();
+    $this->entityManager->holdTransactionLock('folder', $acquire);
+    $this->entityManager->holdTransactionLock('folder', $acquire);
+    self::assertSame(1, $acquired);
+    if ($commitInner) {
+      $this->entityManager->commit();
+    } else {
+      $this->entityManager->rollback();
+    }
+    self::assertSame(0, $released);
+    if ($commitOuter) {
+      $this->entityManager->commit();
+    } else {
+      $this->entityManager->rollback();
+    }
+    self::assertSame(1, $released);
+  }
+
+  /** @return array */
+  public static function transactionLockCases(): array
+  {
+    return [
+      'nested commit and outer commit' => [true, true],
+      'nested commit and outer rollback' => [true, false],
+      'nested rollback and outer rollback' => [false, false],
+    ];
+  }
 }
