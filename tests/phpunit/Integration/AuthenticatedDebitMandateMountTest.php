@@ -50,6 +50,7 @@ use OC\Files\Filesystem;
 use OC\Files\Mount\MountPoint;
 use OC\Files\View;
 use OC\Lock\DBLockingProvider;
+use OC\Lock\MemcacheLockingProvider;
 use OC\EventDispatcher\EventDispatcher;
 use OC\EventDispatcher\ServiceEventListener;
 use OCP\App\IAppManager;
@@ -440,12 +441,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $source = $participant->newFile('source-lock-test.txt', 'source');
     $sourcePath = $participantPath . '/source-lock-test.txt';
     $path = $participantPath . '/LockRegression';
-    self::assertInstanceOf(DBLockingProvider::class, Server::get(ILockingProvider::class));
-    $competingProvider = new DBLockingProvider(
-      Server::get(IDBConnection::class),
-      Server::get(ITimeFactory::class),
-      cacheSharedLocks: false,
-    );
+    $competingProvider = $this->newCompetingLockProvider();
     $competingView = new View($root->getPath());
     (new ReflectionProperty(View::class, 'lockingProvider'))->setValue($competingView, $competingProvider);
     $entityManager->beginTransaction();
@@ -481,12 +477,32 @@ class AuthenticatedDebitMandateMountTest extends TestCase
   }
 
   /**
-   * @param DBLockingProvider $provider
+   * @return ILockingProvider
+   */
+  private function newCompetingLockProvider(): ILockingProvider
+  {
+    $provider = Server::get(ILockingProvider::class);
+    if ($provider instanceof MemcacheLockingProvider) {
+      $cache = (new ReflectionProperty(MemcacheLockingProvider::class, 'memcache'))->getValue($provider);
+      return new MemcacheLockingProvider($cache, Server::get(ITimeFactory::class));
+    }
+    if ($provider instanceof DBLockingProvider) {
+      return new DBLockingProvider(
+        Server::get(IDBConnection::class),
+        Server::get(ITimeFactory::class),
+        cacheSharedLocks: false,
+      );
+    }
+    throw new RuntimeException('The integration test requires a shared Nextcloud locking provider.');
+  }
+
+  /**
+   * @param ILockingProvider $provider
    * @param callable $operation
    *
    * @return void
    */
-  private function assertConcurrentOperationBlocked(DBLockingProvider $provider, callable $operation): void
+  private function assertConcurrentOperationBlocked(ILockingProvider $provider, callable $operation): void
   {
     try {
       $operation();
