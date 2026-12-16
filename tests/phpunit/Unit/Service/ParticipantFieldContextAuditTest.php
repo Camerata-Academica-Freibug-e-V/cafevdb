@@ -206,6 +206,47 @@ class ParticipantFieldContextAuditTest extends TestCase
     );
   }
 
+  /** @return void */
+  public function testMigrationPreflightDoesNotPlanChildrenCoveredByFolderMove(): void
+  {
+    $participant = $this->createStub(Entities\ProjectParticipant::class);
+    $datum = $this->createStub(Entities\ProjectParticipantFieldDatum::class);
+    $datum->method('getProjectParticipant')->willReturn($participant);
+    $datum->method('getOptionValue')->willReturn('recorded.txt');
+    $data = $this->createStub(Collection::class);
+    $data->method('getIterator')->willReturn(new ArrayIterator([$datum]));
+    $field = $this->createStub(Entities\ProjectParticipantField::class);
+    $field->method('getFieldData')->willReturn($data);
+
+    $file = $this->createStub(File::class);
+    $storage = $this->createStub(UserStorage::class);
+    $storage->method('get')->willReturn($file);
+
+    $audit = new ParticipantFieldContextAudit;
+    $check = new ReflectionMethod($audit, 'checkRecordedCloudFileChildren');
+    $result = [
+      'conflicts' => [],
+      'data_moves' => [],
+    ];
+    $plannedDataMoves = [];
+    $conflictedDataMoveSources = [];
+    $args = [
+      &$result,
+      &$plannedDataMoves,
+      &$conflictedDataMoveSources,
+      $participant,
+      $field,
+      $storage,
+      '/Participants/person/Contracts',
+      '/BusinessContacts/NoOrg/person/Contracts',
+      false,
+    ];
+    $check->invokeArgs($audit, $args);
+
+    self::assertSame([], $result['conflicts']);
+    self::assertSame([], $result['data_moves']);
+  }
+
   /**
    * @param FieldDataType $type
    * @param ParticipationContext $context

@@ -360,8 +360,9 @@ class ParticipantFieldContextAudit extends Command
                   $storage,
                   $path,
                   $businessPath,
+                  !$sourceExists,
                 );
-              } else {
+              } elseif (!$sourceExists) {
                 $this->planDataMove(
                   $result,
                   $plannedDataMoves,
@@ -395,13 +396,15 @@ class ParticipantFieldContextAudit extends Command
               ];
               continue;
             }
-            $this->planDataMove(
-              $result,
-              $plannedDataMoves,
-              $conflictedDataMoveSources,
-              $path,
-              $businessFolder . UserStorage::PATH_SEP . $fileName,
-            );
+            if (!$sourceExists) {
+              $this->planDataMove(
+                $result,
+                $plannedDataMoves,
+                $conflictedDataMoveSources,
+                $path,
+                $businessFolder . UserStorage::PATH_SEP . $fileName,
+              );
+            }
           }
         }
         if ($sourceExists && !$participant->hasParticipationContext(ParticipationContext::PARTICIPANTS)
@@ -518,6 +521,7 @@ class ParticipantFieldContextAudit extends Command
    * @param UserStorage $storage
    * @param string $sourceFolder
    * @param string $destinationFolder
+   * @param bool $planMoves
    *
    * @return void
    */
@@ -530,6 +534,7 @@ class ParticipantFieldContextAudit extends Command
     UserStorage $storage,
     string $sourceFolder,
     string $destinationFolder,
+    bool $planMoves = true,
   ): void {
     foreach ($field->getFieldData() as $datum) {
       $fileName = $datum->getOptionValue();
@@ -547,13 +552,15 @@ class ParticipantFieldContextAudit extends Command
         ];
         continue;
       }
-      $this->planDataMove(
-        $result,
-        $plannedDataMoves,
-        $conflictedDataMoveSources,
-        $source,
-        $destinationFolder . UserStorage::PATH_SEP . $fileName,
-      );
+      if ($planMoves) {
+        $this->planDataMove(
+          $result,
+          $plannedDataMoves,
+          $conflictedDataMoveSources,
+          $source,
+          $destinationFolder . UserStorage::PATH_SEP . $fileName,
+        );
+      }
     }
   }
 
