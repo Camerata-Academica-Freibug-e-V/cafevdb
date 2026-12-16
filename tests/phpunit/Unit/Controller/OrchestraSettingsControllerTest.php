@@ -33,6 +33,7 @@ use OCP\IDateTimeFormatter;
 use OCP\IRequest;
 use OCP\Files\File;
 use OCP\Files\Folder;
+use OCP\IL10N;
 use OCP\Lock\ILockingProvider;
 
 use OCA\CAFEVDB\Controller;
@@ -43,6 +44,7 @@ use OCA\CAFEVDB\Service\ConfigCheckService;
 use OCA\CAFEVDB\Service\EmailAddressService;
 use OCA\CAFEVDB\Service\Finance\FinanceService;
 use OCA\CAFEVDB\Service\FuzzyInputService;
+use OCA\CAFEVDB\Service\L10N\AppL10N;
 use OCA\CAFEVDB\Service\PhoneNumberService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Service\L10N\TranslationService;
@@ -60,7 +62,7 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EncryptionServiceBound::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ConfigService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\EncryptionService::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Service\L10N\L10NFactory::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\L10N\AppL10N::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\Registration::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Controller\DTO\MessagesResponse::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Controller\DTO\ValueResponse::class)]
@@ -360,6 +362,46 @@ class OrchestraSettingsControllerTest extends TestCase
   public static function businessRootContents(): array
   {
     return ['empty' => [false], 'populated' => [true]];
+  }
+
+  /** @return void */
+  public function testChangingBusinessRootChecksAppLocalizedTemplateFolders(): void
+  {
+    $config = $this->mockProvider->getConfigService();
+    $config->setConfigValue(ConfigConstants::USER_GROUP_KEY, 'test-group');
+    $config->setConfigValue(ConfigConstants::SHARE_OWNER_KEY, 'test-owner');
+    $config->setConfigValue(ConfigConstants::SHARED_FOLDER, 'shared');
+    $config->setConfigValue(ConfigConstants::PROJECTS_FOLDER, 'Projects');
+    $config->setConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+
+    $englishL10n = $this->createStub(IL10N::class);
+    $englishL10n->method('t')->willReturnCallback(static fn(string $text): string => $text);
+    (new \ReflectionProperty($this->controller, 'l'))->setValue($this->controller, $englishL10n);
+
+    $appL10n = $this->createMock(AppL10N::class);
+    $appL10n->expects($this->once())->method('t')->with('templates')->willReturn('Vorlagen');
+    $this->mockProvider->registerClassInstance(AppL10N::class, $appL10n);
+
+    $oldRoot = $this->createStub(Folder::class);
+    $oldRoot->method('getDirectoryListing')->willReturn([$this->createStub(File::class)]);
+    $templateProject = $this->createMock(Folder::class);
+    $templateProject->expects($this->once())->method('nodeExists')->with('BusinessContacts')->willReturn(true);
+    $templateProject->expects($this->once())->method('get')->with('BusinessContacts')->willReturn($oldRoot);
+    $templateDirectory = $this->createStub(Folder::class);
+    $templateDirectory->method('getName')->willReturn('Vorlagen');
+    $templateDirectory->method('getDirectoryListing')->willReturn([$templateProject]);
+    $projects = $this->createStub(Folder::class);
+    $projects->method('getDirectoryListing')->willReturn([$templateDirectory]);
+    $this->userStorage->method('getFolder')->willReturn($projects);
+
+    $parameter = ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER;
+    $this->expectException(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class);
+    $this->expectExceptionMessage('old folder contains data');
+    $this->controller->setApp($parameter, [
+      $parameter => 'Contacts',
+      $parameter . '-saved' => 'BusinessContacts',
+      $parameter . '-force' => false,
+    ]);
   }
 
   /**

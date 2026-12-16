@@ -2320,13 +2320,14 @@ class OrchestraSettingsController extends Controller
     if ($projects === null) {
       return;
     }
+    $templateDirectoryName = $this->configService->getAppL10n()->t('templates');
     foreach ($projects->getDirectoryListing() as $entry) {
       if (!$entry instanceof Folder) {
         continue;
       }
       $this->assertBusinessContactsProjectRootUnused($entry, $oldName);
       $name = $entry->getName();
-      if ((strlen($name) === 4 && ctype_digit($name)) || $name === $this->l->t('templates')) {
+      if ((strlen($name) === 4 && ctype_digit($name)) || $name === $templateDirectoryName) {
         foreach ($entry->getDirectoryListing() as $project) {
           if ($project instanceof Folder) {
             $this->assertBusinessContactsProjectRootUnused($project, $oldName);
