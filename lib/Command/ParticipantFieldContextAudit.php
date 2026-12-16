@@ -404,6 +404,15 @@ class ParticipantFieldContextAudit extends Command
                 $path,
                 $businessFolder . UserStorage::PATH_SEP . $fileName,
               );
+            } elseif ($field->getParticipationContext() === ParticipationContext::UNRESTRICTED
+                || $field->getParticipationContext() === ParticipationContext::PARTICIPANTS) {
+              $this->planDataMove(
+                $result,
+                $plannedDataMoves,
+                $conflictedDataMoveSources,
+                $businessFolder . UserStorage::PATH_SEP . $fileName,
+                $path,
+              );
             }
           }
         }
