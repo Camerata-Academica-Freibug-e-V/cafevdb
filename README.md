@@ -41,6 +41,8 @@ cloud-folder fields to participants-only, run
 `occ cafevdb:projects:business-contacts:check-field-contexts`. Add `--json` for
 machine-readable identifiers. The check includes soft-deleted field data and
 checks existing participant-folder destinations and referenced cloud files.
+It rejects participant-side and associate-side cloud fields sharing a physical
+path, including simple cloud-file records with the same stored basename.
 Add `--migrate` to move existing associate folders, keep unrestricted cloud-field
 data under the participants path, and narrow unrestricted cloud fields to
 participants. Any reported conflict aborts before changes are made. On an

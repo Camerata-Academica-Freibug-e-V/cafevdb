@@ -276,29 +276,37 @@ class ParticipantFieldContextAudit extends Command
           ];
           continue;
         }
-        if ($sourceExists && $participant->hasParticipationContext(ParticipationContext::PARTICIPANTS)) {
+        if ($sourceExists) {
           $participantFieldNames = [];
           $associateFieldNames = [];
           /** @var Entities\ProjectParticipantField $field */
           foreach ($project->getParticipantFields() as $field) {
             $dataType = $field->getDataType();
-            if ($dataType !== FieldDataType::CLOUD_FOLDER
-                && ($dataType !== FieldDataType::CLOUD_FILE
-                  || $field->getMultiplicity() === FieldMultiplicity::SIMPLE)) {
+            if (!in_array($dataType, [FieldDataType::CLOUD_FOLDER, FieldDataType::CLOUD_FILE], true)) {
               continue;
             }
-            $fieldName = $fieldsService->getFileSystemFieldName($field);
-            if ($fieldName === null || $fieldName === '') {
-              continue;
+            $fieldNames = [];
+            if ($dataType === FieldDataType::CLOUD_FILE && $field->getMultiplicity() === FieldMultiplicity::SIMPLE) {
+              foreach ($field->getFieldData() as $datum) {
+                $fileName = $datum->getOptionValue();
+                if ($datum->getProjectParticipant() === $participant && $fileName !== null && $fileName !== '') {
+                  $fieldNames[$fileName] = true;
+                }
+              }
+            } else {
+              $fieldName = $fieldsService->getFileSystemFieldName($field);
+              if ($fieldName !== null && $fieldName !== '') {
+                $fieldNames[$fieldName] = true;
+              }
             }
             if ($field->getParticipationContext() === ParticipationContext::ASSOCIATES) {
-              $associateFieldNames[$fieldName] = true;
+              $associateFieldNames += $fieldNames;
             } elseif (in_array(
               $field->getParticipationContext(),
               [ParticipationContext::UNRESTRICTED, ParticipationContext::PARTICIPANTS],
               true,
             )) {
-              $participantFieldNames[$fieldName] = true;
+              $participantFieldNames += $fieldNames;
             }
           }
           foreach (array_keys(array_intersect_key($participantFieldNames, $associateFieldNames)) as $fieldName) {

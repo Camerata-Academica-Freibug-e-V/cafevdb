@@ -583,6 +583,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       $root,
     );
     $this->assertMigrationPreflightRejectsInvalidOrganization($tester, $source, $root);
+    $this->assertMigrationPreflightRejectsSharedSimpleFile($tester, $root, $source, $destination, $simpleFieldId);
 
     $queue = clone $appContainer->get(UndoableRunQueue::class);
     $queue->register(new UndoableBusinessContactMigration($source, $destination, true));
@@ -822,6 +823,77 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       );
       $this->entityManager->clear();
     }
+  }
+
+  /**
+   * @param CommandTester $tester
+   * @param Folder $root
+   * @param string $source
+   * @param string $destination
+   * @param int $simpleFieldId
+   *
+   * @return void
+   */
+  private function assertMigrationPreflightRejectsSharedSimpleFile(
+    CommandTester $tester,
+    Folder $root,
+    string $source,
+    string $destination,
+    int $simpleFieldId,
+  ): void {
+    $simpleField = $this->entityManager->find(Entities\ProjectParticipantField::class, $simpleFieldId);
+    $simpleDatum = $simpleField->getFieldData()->first();
+    self::assertInstanceOf(Entities\ProjectParticipantFieldDatum::class, $simpleDatum);
+    $fileName = $simpleDatum->getOptionValue();
+    $associateField = (new Entities\ProjectParticipantField())
+      ->setProject($simpleField->getProject())
+      ->setName('Associate simple migration file')
+      ->setTooltip('Associate file with a shared legacy basename')
+      ->setDataType(EnumParticipantFieldDataType::CLOUD_FILE)
+      ->setMultiplicity(EnumParticipantFieldMultiplicity::SIMPLE)
+      ->setParticipationContext(EnumParticipationContext::ASSOCIATES);
+    $associateOption = (new Entities\ProjectParticipantFieldDataOption())
+      ->setField($associateField)
+      ->setKey(\OCA\CAFEVDB\Common\Uuid::create())
+      ->setLabel('Associate simple migration file');
+    $associateDatum = (new Entities\ProjectParticipantFieldDatum())
+      ->setDataOption($associateOption)
+      ->setProjectParticipant($simpleDatum->getProjectParticipant())
+      ->setOptionValue($fileName);
+    $this->entityManager->beginTransaction();
+    $this->entityManager->persist($associateDatum);
+    $this->entityManager->flush();
+    $this->entityManager->commit();
+    $associateFieldId = $associateField->getId();
+    $this->entityManager->clear();
+
+    foreach ([false, true] as $migrate) {
+      self::assertSame(1, $tester->execute(['--migrate' => $migrate, '--json' => true]));
+      $preflight = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
+      self::assertContains([
+        'path' => '/' . trim($source, '/') . '/' . $fileName,
+        'reason' => 'participant_and_associate_fields_share_cloud_path',
+      ], $preflight['conflicts']);
+      self::assertSame('regular participant file', $root->get($source . '/' . $fileName)->getContent());
+      self::assertSame('business data', $root->get($source . '/business.txt')->getContent());
+      self::assertFalse($root->nodeExists($destination . '/business.txt'));
+      self::assertSame(
+        EnumParticipationContext::UNRESTRICTED,
+        $this->entityManager->find(Entities\ProjectParticipantField::class, $simpleFieldId)->getParticipationContext(),
+      );
+    }
+
+    $associateField = $this->entityManager->find(Entities\ProjectParticipantField::class, $associateFieldId);
+    $associateDatum = $associateField->getFieldData()->first();
+    self::assertInstanceOf(Entities\ProjectParticipantFieldDatum::class, $associateDatum);
+    $associateDatum->setOptionValue('business.txt');
+    $this->entityManager->beginTransaction();
+    $this->entityManager->flush();
+    $this->entityManager->commit();
+    $this->entityManager->clear();
+    self::assertSame(0, $tester->execute(['--json' => true]), $tester->getDisplay());
+    $preflight = json_decode($tester->getDisplay(), true, flags: JSON_THROW_ON_ERROR);
+    self::assertSame([], $preflight['conflicts']);
   }
 
   /**
