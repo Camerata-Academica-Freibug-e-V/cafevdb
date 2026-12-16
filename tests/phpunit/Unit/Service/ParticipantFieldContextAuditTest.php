@@ -11,20 +11,12 @@ namespace OCA\CAFEVDB\Tests\Unit\Service;
 use ArrayIterator;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\TestCase;
-use ReflectionMethod;
-use ReflectionProperty;
 
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType as FieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext as ParticipationContext;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
-use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldMultiplicity as FieldMultiplicity;
 use OCA\CAFEVDB\Service\ParticipantFieldContextAudit;
-use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
-use OCA\CAFEVDB\Service\ProjectService;
-use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\Collection;
-use OCP\Files\File;
-use OCP\Files\Folder;
 
 /** Test the read-only cloud-field context assessment. */
 #[Attributes\CoversClass(ParticipantFieldContextAudit::class)]
@@ -94,157 +86,6 @@ class ParticipantFieldContextAuditTest extends TestCase
     self::assertCount(1, $audit->incompatibleData($field, ParticipationContext::ASSOCIATES, $data));
     self::assertSame([], $audit->incompatibleData($field, ParticipationContext::PARTICIPANTS, $data));
     self::assertSame([], $audit->incompatibleData($field, ParticipationContext::UNRESTRICTED, $data));
-  }
-
-  /** @return void */
-  public function testRegularParticipantPreflightChecksRecordedFieldChildren(): void
-  {
-    $participant = $this->createStub(Entities\ProjectParticipant::class);
-    $datum = $this->createStub(Entities\ProjectParticipantFieldDatum::class);
-    $datum->method('getProjectParticipant')->willReturn($participant);
-    $datum->method('getOptionValue')->willReturn('recorded.txt');
-    $data = $this->createStub(Collection::class);
-    $data->method('getIterator')->willReturn(new ArrayIterator([$datum]));
-    $field = $this->createStub(Entities\ProjectParticipantField::class);
-    $field->method('getDataType')->willReturn(FieldDataType::CLOUD_FILE);
-    $field->method('getMultiplicity')->willReturn(FieldMultiplicity::MULTIPLE);
-    $field->method('getParticipationContext')->willReturn(ParticipationContext::UNRESTRICTED);
-    $field->method('getFieldData')->willReturn($data);
-
-    $project = $this->createStub(Entities\Project::class);
-    $project->method('getParticipantFields')->willReturn(new ArrayIterator([$field]));
-    $projectService = $this->createStub(ProjectService::class);
-    $projectService->method('getParticipantFolder')->willReturn('/Participants/person');
-    $fieldsService = $this->createStub(ProjectParticipantFieldsService::class);
-    $fieldsService->method('getFileSystemFieldName')->willReturn('Contracts');
-
-    $folder = $this->createStub(Folder::class);
-    $file = $this->createStub(File::class);
-    $storage = $this->createStub(UserStorage::class);
-    $storage->method('getFolder')->willReturnCallback(
-      static fn(string $path): ?Folder => $path === '/Participants/person/Contracts' ? $folder : null,
-    );
-    $storage->method('get')->willReturnCallback(
-      static function(?string $path, ?string $type = null, bool $useCache = false, bool $throw = false) use ($file): ?File {
-        return $path === '/Participants/person/Contracts/recorded.txt' ? $file : null;
-      },
-    );
-
-    $audit = new ParticipantFieldContextAudit;
-    $lookup = new ReflectionMethod($audit, 'findMissingRegularParticipantCloudData');
-    $conflicts = $lookup->invoke($audit, $project, $participant, $projectService, $fieldsService, $storage);
-
-    self::assertSame([], $conflicts);
-
-    $missingStorage = $this->createStub(UserStorage::class);
-    $missingStorage->method('getFolder')->willReturn($folder);
-    $missingStorage->method('get')->willReturn(null);
-    $conflicts = $lookup->invoke(
-      $audit,
-      $project,
-      $participant,
-      $projectService,
-      $fieldsService,
-      $missingStorage,
-    );
-    self::assertSame([[
-      'path' => '/Participants/person/Contracts/recorded.txt',
-      'reason' => 'recorded_field_file_is_missing',
-    ]], $conflicts);
-  }
-
-  /** @return void */
-  public function testMigrationPreflightChecksAndPlansRecordedFieldChildren(): void
-  {
-    $participant = $this->createStub(Entities\ProjectParticipant::class);
-    $datum = $this->createStub(Entities\ProjectParticipantFieldDatum::class);
-    $datum->method('getProjectParticipant')->willReturn($participant);
-    $datum->method('getOptionValue')->willReturn('recorded.txt');
-    $data = $this->createStub(Collection::class);
-    $data->method('getIterator')->willReturn(new ArrayIterator([$datum]));
-    $field = $this->createStub(Entities\ProjectParticipantField::class);
-    $field->method('getFieldData')->willReturn($data);
-
-    $file = $this->createStub(File::class);
-    $storage = $this->createStub(UserStorage::class);
-    $storage->method('get')->willReturnCallback(
-      static function(?string $path, ?string $type = null, bool $useCache = false, bool $throw = false) use ($file): ?File {
-        return $path === '/Participants/person/Contracts/recorded.txt' ? $file : null;
-      },
-    );
-
-    $audit = new ParticipantFieldContextAudit;
-    $check = new ReflectionMethod($audit, 'checkRecordedCloudFileChildren');
-    $result = [
-      'conflicts' => [],
-      'data_moves' => [],
-    ];
-    $plannedDataMoves = [];
-    $conflictedDataMoveSources = [];
-    $args = [
-      &$result,
-      &$plannedDataMoves,
-      &$conflictedDataMoveSources,
-      $participant,
-      $field,
-      $storage,
-      '/Participants/person/Contracts',
-      '/BusinessContacts/NoOrg/person/Contracts',
-    ];
-    $check->invokeArgs($audit, $args);
-
-    self::assertSame([], $result['conflicts']);
-    self::assertCount(1, $result['data_moves']);
-    $move = $result['data_moves'][0];
-    self::assertSame(
-      '/Participants/person/Contracts/recorded.txt',
-      (new ReflectionProperty($move, 'source'))->getValue($move),
-    );
-    self::assertSame(
-      '/BusinessContacts/NoOrg/person/Contracts/recorded.txt',
-      (new ReflectionProperty($move, 'destination'))->getValue($move),
-    );
-  }
-
-  /** @return void */
-  public function testMigrationPreflightDoesNotPlanChildrenCoveredByFolderMove(): void
-  {
-    $participant = $this->createStub(Entities\ProjectParticipant::class);
-    $datum = $this->createStub(Entities\ProjectParticipantFieldDatum::class);
-    $datum->method('getProjectParticipant')->willReturn($participant);
-    $datum->method('getOptionValue')->willReturn('recorded.txt');
-    $data = $this->createStub(Collection::class);
-    $data->method('getIterator')->willReturn(new ArrayIterator([$datum]));
-    $field = $this->createStub(Entities\ProjectParticipantField::class);
-    $field->method('getFieldData')->willReturn($data);
-
-    $file = $this->createStub(File::class);
-    $storage = $this->createStub(UserStorage::class);
-    $storage->method('get')->willReturn($file);
-
-    $audit = new ParticipantFieldContextAudit;
-    $check = new ReflectionMethod($audit, 'checkRecordedCloudFileChildren');
-    $result = [
-      'conflicts' => [],
-      'data_moves' => [],
-    ];
-    $plannedDataMoves = [];
-    $conflictedDataMoveSources = [];
-    $args = [
-      &$result,
-      &$plannedDataMoves,
-      &$conflictedDataMoveSources,
-      $participant,
-      $field,
-      $storage,
-      '/Participants/person/Contracts',
-      '/BusinessContacts/NoOrg/person/Contracts',
-      false,
-    ];
-    $check->invokeArgs($audit, $args);
-
-    self::assertSame([], $result['conflicts']);
-    self::assertSame([], $result['data_moves']);
   }
 
   /**

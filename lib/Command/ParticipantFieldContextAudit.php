@@ -362,6 +362,16 @@ class ParticipantFieldContextAudit extends Command
                   $businessPath,
                   !$sourceExists,
                 );
+                if ($sourceExists
+                    && in_array($field->getParticipationContext(), [ParticipationContext::UNRESTRICTED, ParticipationContext::PARTICIPANTS], true)) {
+                  $this->planDataMove(
+                    $result,
+                    $plannedDataMoves,
+                    $conflictedDataMoveSources,
+                    $businessPath,
+                    $path,
+                  );
+                }
               } elseif (!$sourceExists) {
                 $this->planDataMove(
                   $result,
@@ -369,6 +379,18 @@ class ParticipantFieldContextAudit extends Command
                   $conflictedDataMoveSources,
                   $path,
                   $businessPath,
+                );
+              } elseif (in_array(
+                $field->getParticipationContext(),
+                [ParticipationContext::UNRESTRICTED, ParticipationContext::PARTICIPANTS],
+                true,
+              )) {
+                $this->planDataMove(
+                  $result,
+                  $plannedDataMoves,
+                  $conflictedDataMoveSources,
+                  $businessPath,
+                  $path,
                 );
               }
             } elseif ($this->participantHasFieldData($participant, $field)) {
