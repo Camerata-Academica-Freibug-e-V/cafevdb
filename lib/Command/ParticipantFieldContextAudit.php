@@ -337,7 +337,7 @@ class ParticipantFieldContextAudit extends Command
           }
           $result['conflicts'][] = [
             'path' => $businessFolder,
-            'reason' => 'dual_role_destination_unverified',
+            'reason' => 'participant_field_data_at_business_destination',
           ];
           continue;
         }
