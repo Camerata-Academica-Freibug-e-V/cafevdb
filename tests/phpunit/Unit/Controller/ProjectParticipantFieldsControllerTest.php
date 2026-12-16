@@ -98,6 +98,7 @@ use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\FileData::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\Sluggable\AssociationSlugHandler::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\DatabaseStorageFileEntityListener::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Events\EntityManagerClosedEvent::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankAccount::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DatabaseStorageTimestampListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\StorageChangeCollector::class)]
@@ -384,16 +385,41 @@ class ProjectParticipantFieldsControllerTest extends TestCase
     $this->assertEquals(0, $data->skipped);
     $this->assertEquals([$this->musician->getPublicName(firstNameFirst: true)], array_values($data->musicians));
     $this->assertEquals(1, count($data->receivables));
+  }
 
+  /** @return void */
+  public function testOptionRegenerateReturnsStatisticsIfFolderSetupFails(): void
+  {
     $datum = $this->field->getFieldData()->first();
     self::assertInstanceOf(Entities\ProjectParticipantFieldDatum::class, $datum);
     $receivable = $datum->getDataOption();
     self::assertNotNull($receivable);
+    $participant = $datum->getProjectParticipant();
+    self::assertNotNull($participant);
     $supportingDocument = (new Entities\DatabaseStorageFile())
       ->setName('support.pdf')
       ->setFile(new Entities\EncryptedFile('support.pdf', 'supporting document', 'application/pdf', $this->musician));
     $datum->setSupportingDocument($supportingDocument);
     $this->entityManager->flush();
+
+    $generator = $this->createMock(ReceivablesGenerator::class);
+    $generator->expects($this->once())
+      ->method('updateReceivable')
+      ->with($receivable, $participant, ReceivablesGenerator::UPDATE_STRATEGY_REPLACE)
+      ->willReturn([
+        'added' => 0,
+        'removed' => 0,
+        'changed' => 0,
+        'skipped' => 0,
+        'notices' => [],
+        'receivables' => [(string)$receivable->getKey() => $receivable->getLabel()],
+      ]);
+    $generatorFactory = $this->createMock(\OCA\CAFEVDB\Service\Finance\ReceivablesGeneratorFactory::class);
+    $generatorFactory->expects($this->once())->method('getGenerator')->willReturn($generator);
+    $this->mockProvider->registerClassInstance(
+      \OCA\CAFEVDB\Service\Finance\ReceivablesGeneratorFactory::class,
+      $generatorFactory,
+    );
 
     $projectService = $this->createMock(\OCA\CAFEVDB\Service\ProjectService::class);
     $projectService->expects($this->once())
@@ -404,16 +430,15 @@ class ProjectParticipantFieldsControllerTest extends TestCase
       ->willThrowException(new RuntimeException('Business-contact path is occupied by a file'));
     $this->mockProvider->registerClassInstance(\OCA\CAFEVDB\Service\ProjectService::class, $projectService);
 
-    $regenerationData = [
-      'fieldId' => self::$fieldId,
-      'updateStrategy' => ReceivablesGenerator::UPDATE_STRATEGY_REPLACE,
-      'musicianId' => self::$musicianId,
-      'key' => (string)$receivable->getKey(),
-    ];
     $response = $this->controller->serviceSwitch(
       Controller\EnumParticipantFieldRequestTopic::OPTION->value,
       Controller\EnumParticipantFieldRequestSubTopic::REGENERATE->value,
-      data: $regenerationData,
+      data: [
+        'fieldId' => self::$fieldId,
+        'updateStrategy' => ReceivablesGenerator::UPDATE_STRATEGY_REPLACE,
+        'musicianId' => self::$musicianId,
+        'key' => (string)$receivable->getKey(),
+      ],
     );
     self::assertInstanceOf(Http\JSONResponse::class, $response);
     self::assertSame(Http::STATUS_OK, $response->getStatus());
@@ -449,6 +474,7 @@ class ProjectParticipantFieldsControllerTest extends TestCase
    */
   #[Attributes\Depends('testGeneratorBogusSubtopic')]
   #[Attributes\Depends('testOptionRegenerate')]
+  #[Attributes\Depends('testOptionRegenerateReturnsStatisticsIfFolderSetupFails')]
   #[Attributes\Depends('testPropertyGetDefaultDeposit')]
   #[Attributes\Depends('testPropertyGetDefaultValue')]
   #[Attributes\Depends('testRoutesAreDefined')]
