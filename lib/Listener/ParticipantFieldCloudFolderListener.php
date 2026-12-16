@@ -248,6 +248,10 @@ class ParticipantFieldCloudFolderListener implements IEventListener
         unset($nodes[$key]);
         continue;
       }
+      if (!self::isDirectCloudFieldChildPath($relative)) {
+        unset($nodes[$key]);
+        continue;
+      }
       $fieldName = $relative[0] ?? null;
       $baseName = $relative[1] ?? null;
       if ($baseName === null && !empty($fieldName) && MusicianService::isSlugifiedFileName($fieldName, $userIdSlug)) {
@@ -572,6 +576,16 @@ class ParticipantFieldCloudFolderListener implements IEventListener
       return null;
     }
     return $folder === ($relative[0] ?? null) ? $slug : null;
+  }
+
+  /**
+   * @param array $relative
+   *
+   * @return bool
+   */
+  private static function isDirectCloudFieldChildPath(array $relative):bool
+  {
+    return count($relative) <= 2;
   }
 
   /**

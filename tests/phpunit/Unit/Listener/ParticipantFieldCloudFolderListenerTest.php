@@ -113,6 +113,20 @@ final class ParticipantFieldCloudFolderListenerTest extends TestCase
   }
 
   /** @return void */
+  public function testNestedCloudFolderDescendantsAreIgnored(): void
+  {
+    $direct = new ReflectionMethod(
+      ParticipantFieldCloudFolderListener::class,
+      'isDirectCloudFieldChildPath',
+    );
+
+    self::assertTrue($direct->invoke(null, ['Contracts']));
+    self::assertTrue($direct->invoke(null, ['Contracts', 'child.txt']));
+    self::assertTrue($direct->invoke(null, ['Contracts', 'child-folder']));
+    self::assertFalse($direct->invoke(null, ['Contracts', 'child-folder', 'nested.txt']));
+  }
+
+  /** @return void */
   public function testFieldLookupSeparatesParticipantAndBusinessRoots(): void
   {
     $participantField = $this->cloudField(EnumParticipationContext::PARTICIPANTS);
