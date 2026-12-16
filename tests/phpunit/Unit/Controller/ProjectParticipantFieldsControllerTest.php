@@ -95,6 +95,9 @@ use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantFieldDatum::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\DatabaseStorageFile::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\EncryptedFile::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\FileData::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\Sluggable\AssociationSlugHandler::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Listener\DatabaseStorageFileEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankAccount::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DatabaseStorageTimestampListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\StorageChangeCollector::class)]
@@ -401,11 +404,16 @@ class ProjectParticipantFieldsControllerTest extends TestCase
       ->willThrowException(new RuntimeException('Business-contact path is occupied by a file'));
     $this->mockProvider->registerClassInstance(\OCA\CAFEVDB\Service\ProjectService::class, $projectService);
 
-    $data['key'] = (string)$receivable->getKey();
+    $regenerationData = [
+      'fieldId' => self::$fieldId,
+      'updateStrategy' => ReceivablesGenerator::UPDATE_STRATEGY_REPLACE,
+      'musicianId' => self::$musicianId,
+      'key' => (string)$receivable->getKey(),
+    ];
     $response = $this->controller->serviceSwitch(
       Controller\EnumParticipantFieldRequestTopic::OPTION->value,
       Controller\EnumParticipantFieldRequestSubTopic::REGENERATE->value,
-      data: $data,
+      data: $regenerationData,
     );
     self::assertInstanceOf(Http\JSONResponse::class, $response);
     self::assertSame(Http::STATUS_OK, $response->getStatus());
