@@ -25,6 +25,7 @@
 namespace OCA\CAFEVDB\Command;
 
 use Psr\Container\ContainerInterface;
+use Throwable;
 use OCP\Files\Node;
 use OCP\IAppConfig;
 use OCP\IGroupManager;
@@ -174,11 +175,16 @@ class ProjectFolders extends Command
     /** @var UserStorage $userStorage */
     $userStorage = $this->appContainer->get(UserStorage::class);
     $skeletonFolders = $projectService->getProjectSkeletonPaths();
-    foreach ($skeletonFolders as $folderType => $skeletonFolder) {
-      $userStorage->ensureFolder(
-        $skeletonFolder,
-        preserveFiles: $folderType === ProjectService::FOLDER_TYPE_BUSINESS_CONTACTS,
-      );
+    try {
+      foreach ($skeletonFolders as $folderType => $skeletonFolder) {
+        $userStorage->ensureFolder(
+          $skeletonFolder,
+          preserveFiles: $folderType === ProjectService::FOLDER_TYPE_BUSINESS_CONTACTS,
+        );
+      }
+    } catch (Throwable $exception) {
+      $output->writeln('<error>' . $this->l->t('Project folder setup failed: %s', $exception->getMessage()) . '</error>');
+      return 1;
     }
 
     /** @var Repositories\ProjectsRepository $projectsRepository */
@@ -204,9 +210,20 @@ class ProjectFolders extends Command
     }
     $output->writeln(print_r($groupMembers, true) . ' ' . $group . ' ' . $shareOwner);
 
+    $failed = false;
     foreach ($projects as $project) {
-      $folders = $projectService->ensureProjectFolders($project, $folder, $dry);
-      $output->writeln('PROJECT ' . $project->getName() . ': ' . implode(', ', $folders));
+      try {
+        $folders = $projectService->ensureProjectFolders($project, $folder, $dry);
+        $output->writeln('PROJECT ' . $project->getName() . ': ' . implode(', ', $folders));
+      } catch (Throwable $exception) {
+        $failed = true;
+        $output->writeln('<error>' . $this->l->t(
+          'Project folder setup failed for "%s": %s',
+          $project->getName(),
+          $exception->getMessage(),
+        ) . '</error>');
+        continue;
+      }
 
       // ensure the music sheet downloads are owned by the correct owner
       if (!$dry && !empty($groupMembers) && !empty($shareOwner)) {
@@ -237,6 +254,6 @@ class ProjectFolders extends Command
       }
     }
 
-    return 0;
+    return $failed ? 1 : 0;
   }
 }

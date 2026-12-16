@@ -82,7 +82,10 @@ class ProjectFoldersTest extends TestCase
     $tester = new CommandTester($command);
     $tester->setInputs(['operator', 'password']);
 
-    $this->expectException(AlreadyExistsException::class);
-    $tester->execute(['--all' => true]);
+    self::assertSame(1, $tester->execute(['--all' => true]));
+    self::assertStringContainsString(
+      'A file occupies the business-contact skeleton path.',
+      $tester->getDisplay(),
+    );
   }
 }
