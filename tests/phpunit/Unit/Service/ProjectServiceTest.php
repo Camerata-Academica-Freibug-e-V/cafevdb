@@ -37,6 +37,7 @@ use ReflectionProperty;
 use RuntimeException;
 
 use OCA\CAFEVDB\Common\GenericUndoable;
+use OCA\CAFEVDB\Common\Transliterator;
 use OCA\CAFEVDB\Common\UndoableFolderRename;
 use OCA\CAFEVDB\Common\UndoableFolderRemove;
 use OCA\CAFEVDB\Common\UndoableFileSystemNodeRemove;
@@ -393,6 +394,42 @@ class ProjectServiceTest extends TestCase
 
     $this->expectException(AlreadyExistsException::class);
     $service->ensureParticipantFolder($project, $musician, context: EnumParticipationContext::ASSOCIATES);
+  }
+
+  /** @return void */
+  public function testInvalidLegacyAssociateOrganizationUsesNoOrganizationFolder(): void
+  {
+    $project = $this->createStub(Entities\Project::class);
+    $musician = $this->createStub(Entities\Musician::class);
+    $musician->method('getOrganization')->willReturn('!!!');
+    $musicians = $this->createStub(MusicianService::class);
+    $musicians->method('ensureUserIdSlug')->willReturn('person');
+    $storage = $this->createMock(UserStorage::class);
+    $storage->expects(self::once())->method('ensureFolder')
+      ->with('/Project/BusinessContacts/_NoOrganization/person', true);
+    $transliterator = $this->createStub(Transliterator::class);
+    $transliterator->method('transliterate')->willReturn('!!!');
+    $service = $this->getMockBuilder(ProjectService::class)
+      ->disableOriginalConstructor()
+      ->onlyMethods(['ensureProjectFolders', 'assertBusinessContactOrganizationNoCollision'])
+      ->getMock();
+    $service->expects(self::once())->method('ensureProjectFolders')->willReturn([
+      ProjectService::FOLDER_TYPE_BUSINESS_CONTACTS => '/Project/BusinessContacts',
+    ]);
+    (new ReflectionProperty(ProjectService::class, 'musicianService'))->setValue($service, $musicians);
+    (new ReflectionProperty(ProjectService::class, 'userStorage'))->setValue($service, $storage);
+    (new ReflectionProperty(ProjectService::class, 'transliterator'))->setValue($service, $transliterator);
+    (new ReflectionProperty(ProjectService::class, 'skeletonPaths'))->setValue($service, [
+      ProjectService::FOLDER_TYPE_PARTICIPANTS_TEMPLATE => '/Templates/Participants',
+    ]);
+    $storage->method('copyTree');
+
+    $folder = $service->ensureParticipantFolder(
+      $project,
+      $musician,
+      context: EnumParticipationContext::ASSOCIATES,
+    );
+    self::assertSame('/Project/BusinessContacts/_NoOrganization/person', $folder);
   }
 
   /**

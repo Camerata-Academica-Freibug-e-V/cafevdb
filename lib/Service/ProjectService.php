@@ -1099,10 +1099,14 @@ class ProjectService
     $userIdSlug = $this->musicianService->ensureUserIdSlug($musician);
     if ($context === ParticipationContext::ASSOCIATES) {
       $organization = $musician->getOrganization();
-      $this->assertBusinessContactOrganizationNoCollision($project, $musician, $organization);
-      $organization = self::businessContactOrganizationFolderName(
-        $organization === null || $organization === '' ? null : $this->transliterate($organization),
-      );
+      try {
+        $this->assertBusinessContactOrganizationNoCollision($project, $musician, $organization);
+        $organization = self::businessContactOrganizationFolderName(
+          $organization === null || $organization === '' ? null : $this->transliterate($organization),
+        );
+      } catch (InvalidArgumentException) {
+        $organization = self::NO_ORGANIZATION_FOLDER;
+      }
       $parentPath .= Constants::PATH_SEP . $organization;
     }
     $participantFolder = $parentPath . Constants::PATH_SEP . $userIdSlug;
