@@ -352,7 +352,7 @@ class ProjectServiceTest extends TestCase
       ->disableOriginalConstructor()
       ->onlyMethods(['getProjectPathPrefix', 'getProjectSkeletonPaths', 'getSupportingDocumentsFolderName'])
       ->getMock();
-    $service->method('getProjectPathPrefix')->willReturn('Project');
+    $service->expects(self::once())->method('getProjectPathPrefix')->willReturn('Project');
     $service->method('getProjectSkeletonPaths')->willReturn([]);
     $service->method('getSupportingDocumentsFolderName')->willReturn('Documents');
     (new ReflectionProperty(ProjectService::class, 'configService'))->setValue($service, $config);
@@ -385,7 +385,7 @@ class ProjectServiceTest extends TestCase
       ->disableOriginalConstructor()
       ->onlyMethods(['ensureProjectFolders', 'assertBusinessContactOrganizationNoCollision'])
       ->getMock();
-    $service->method('ensureProjectFolders')->willReturn([
+    $service->expects(self::once())->method('ensureProjectFolders')->willReturn([
       ProjectService::FOLDER_TYPE_BUSINESS_CONTACTS => '/Project/BusinessContacts',
     ]);
     (new ReflectionProperty(ProjectService::class, 'musicianService'))->setValue($service, $musicians);

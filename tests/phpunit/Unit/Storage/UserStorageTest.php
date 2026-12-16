@@ -55,7 +55,6 @@ use OCA\CAFEVDB\Common\UndoableCloudFileRename;
 use OCA\CAFEVDB\Common\UndoableFileRename;
 use OCA\CAFEVDB\Common\AbstractUndoable;
 use OCA\CAFEVDB\Common\TimeFactory;
-use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Constants;
 use OCA\CAFEVDB\Service\ConfigService;
@@ -77,8 +76,6 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(UndoableParticipantFolderRename::class)]
 #[Attributes\UsesClass(UndoableCloudFileRename::class)]
 #[Attributes\UsesClass(UndoableFileRename::class)]
-#[Attributes\UsesClass(EnumParticipantFieldDataType::class)]
-#[Attributes\UsesClass(Entities\ProjectParticipantField::class)]
 #[Attributes\UsesClass(Entities\ProjectParticipantFieldDatum::class)]
 class UserStorageTest extends TestCase
 {
@@ -384,56 +381,78 @@ class UserStorageTest extends TestCase
     ];
   }
 
-  /** @return void */
-  public function testCloudFileRenameUpdatesDatumAndUndoRestoresIt(): void
+  /**
+   * @param string $recordedName
+   * @param string $expectedName
+   *
+   * @return void
+   */
+  #[Attributes\DataProvider('cloudFileRecordedNames')]
+  public function testCloudFileRenameUpdatesDatumAndUndoRestoresIt(string $recordedName, string $expectedName): void
   {
-    $this->userStorage->ensureFolderChain(['project', 'participants', 'old-person']);
-    $this->userStorage->putContent('project/participants/old-person/old-name.pdf', 'attachment');
-    $field = (new Entities\ProjectParticipantField())
-      ->setDataType(EnumParticipantFieldDataType::CLOUD_FILE);
-    $datum = (new Entities\ProjectParticipantFieldDatum())
-      ->setField($field)
-      ->setOptionValue('old-name.pdf');
+    $oldPath = 'project/participants/person/old-name.pdf';
+    $newPath = 'project/participants/person/new-name.pdf';
+    $file = $this->createStub(File::class);
+    $folder = $this->createStub(Folder::class);
+    $folder->method('getDirectoryListing')->willReturn([$file]);
+    $filePath = $oldPath;
+    $storage = $this->createMock(UserStorage::class);
+    $storage->method('ensureFolderChain')->willReturn($folder);
+    $storage->method('getFolder')->willReturn($folder);
+    $storage->method('get')->willReturnCallback(
+      static function(string $path) use (&$filePath, $file): ?File {
+        return $path === $filePath ? $file : null;
+      },
+    );
+    $storage->expects(self::exactly(2))->method('rename')->willReturnCallback(
+      static function(string $from, string $to) use (&$filePath): void {
+        self::assertSame($filePath, $from);
+        $filePath = $to;
+      },
+    );
+    $datum = (new Entities\ProjectParticipantFieldDatum())->setOptionValue($recordedName);
     $action = new UndoableCloudFileRename(
-      'project/participants/old-person/old-name.pdf',
-      'project/participants/new-person/new-name.pdf',
+      $oldPath,
+      $newPath,
       $datum,
       gracefully: true,
     );
-    $action->initialize($this->mockProvider->getAppContainer());
+    (new ReflectionProperty($action, 'userStorage'))->setValue($action, $storage);
 
     $action->do();
 
-    self::assertSame('new-name.pdf', $datum->getOptionValue());
-    self::assertSame(
-      'attachment',
-      $this->userStorage->getContent('project/participants/new-person/new-name.pdf'),
-    );
+    self::assertSame($expectedName, $datum->getOptionValue());
+    self::assertSame($newPath, $filePath);
 
     $action->undo();
 
-    self::assertSame('old-name.pdf', $datum->getOptionValue());
-    self::assertSame(
-      'attachment',
-      $this->userStorage->getContent('project/participants/old-person/old-name.pdf'),
-    );
+    self::assertSame($recordedName, $datum->getOptionValue());
+    self::assertSame($oldPath, $filePath);
+  }
+
+  /** @return array */
+  public static function cloudFileRecordedNames(): array
+  {
+    return [
+      'renamed attachment' => ['old-name.pdf', 'new-name.pdf'],
+      'different recorded attachment' => ['other.pdf', 'other.pdf'],
+    ];
   }
 
   /** @return void */
   public function testMissingCloudFileRenameDoesNotUpdateDatum(): void
   {
-    $field = (new Entities\ProjectParticipantField())
-      ->setDataType(EnumParticipantFieldDataType::CLOUD_FILE);
-    $datum = (new Entities\ProjectParticipantFieldDatum())
-      ->setField($field)
-      ->setOptionValue('old-name.pdf');
+    $datum = (new Entities\ProjectParticipantFieldDatum())->setOptionValue('old-name.pdf');
+    $storage = $this->createStub(UserStorage::class);
+    $storage->method('ensureFolderChain')->willReturn($this->createStub(Folder::class));
+    $storage->method('get')->willReturn(null);
     $action = new UndoableCloudFileRename(
       'project/participants/old-person/old-name.pdf',
       'project/participants/new-person/new-name.pdf',
       $datum,
       gracefully: true,
     );
-    $action->initialize($this->mockProvider->getAppContainer());
+    (new ReflectionProperty($action, 'userStorage'))->setValue($action, $storage);
 
     $action->do();
 

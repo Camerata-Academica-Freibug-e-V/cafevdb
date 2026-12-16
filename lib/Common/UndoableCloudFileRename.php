@@ -44,8 +44,10 @@ class UndoableCloudFileRename extends UndoableFileRename
     }
 
     $this->oldOptionValue = $this->fieldDatum->getOptionValue();
-    $this->fieldDatum->setOptionValue(basename($this->newName));
-    $this->datumUpdated = true;
+    if ($this->oldOptionValue === basename($this->oldName)) {
+      $this->fieldDatum->setOptionValue(basename($this->newName));
+      $this->datumUpdated = true;
+    }
   }
 
   /** {@inheritdoc} */

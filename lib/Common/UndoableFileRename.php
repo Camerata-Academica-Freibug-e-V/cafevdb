@@ -24,6 +24,7 @@
 
 namespace OCA\CAFEVDB\Common;
 
+use Closure;
 use Exception;
 use InvalidArgumentException;
 
