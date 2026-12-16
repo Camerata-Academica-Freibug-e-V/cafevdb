@@ -11,6 +11,7 @@ namespace OCA\CAFEVDB\Tests\Unit\Service;
 use ArrayIterator;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
 
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType as FieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext as ParticipationContext;
@@ -22,6 +23,21 @@ use OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\Collection;
 #[Attributes\CoversClass(ParticipantFieldContextAudit::class)]
 class ParticipantFieldContextAuditTest extends TestCase
 {
+  /** @return void */
+  public function testRejectsUnrepresentableCloudFieldNames(): void
+  {
+    $audit = new ParticipantFieldContextAudit;
+    $check = new ReflectionMethod($audit, 'isRepresentableCloudFieldName');
+
+    self::assertFalse($check->invoke($audit, null));
+    self::assertFalse($check->invoke($audit, ''));
+    self::assertFalse($check->invoke($audit, '.'));
+    self::assertFalse($check->invoke($audit, '..'));
+    self::assertFalse($check->invoke($audit, 'nested/name'));
+    self::assertFalse($check->invoke($audit, 'nested\\name'));
+    self::assertTrue($check->invoke($audit, 'Contracts'));
+  }
+
   /** @return void */
   public function testReportsAssociateOnlyAndMissingParticipant(): void
   {

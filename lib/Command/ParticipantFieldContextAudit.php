@@ -295,7 +295,7 @@ class ParticipantFieldContextAudit extends Command
               }
             } else {
               $fieldName = $fieldsService->getFileSystemFieldName($field);
-              if ($fieldName !== null && $fieldName !== '') {
+              if ($this->isRepresentableCloudFieldName($fieldName)) {
                 $fieldNames[$fieldName] = true;
               }
             }
@@ -356,6 +356,13 @@ class ParticipantFieldContextAudit extends Command
             continue;
           }
           $fieldName = $fieldsService->getFileSystemFieldName($field);
+          if (!$this->isRepresentableCloudFieldName($fieldName)) {
+            $result['conflicts'][] = [
+              'path' => $sourceFolder,
+              'reason' => 'unrepresentable_cloud_field_name',
+            ];
+            continue;
+          }
           if ($field->getDataType() === FieldDataType::CLOUD_FOLDER
               || $field->getMultiplicity() !== FieldMultiplicity::SIMPLE) {
             $path = $sourceFolder . UserStorage::PATH_SEP . $fieldName;
@@ -512,6 +519,13 @@ class ParticipantFieldContextAudit extends Command
     $conflicts = [];
     foreach ($fields as $field) {
       $fieldName = $fieldsService->getFileSystemFieldName($field);
+      if (!$this->isRepresentableCloudFieldName($fieldName)) {
+        $conflicts[] = [
+          'path' => $participantFolder,
+          'reason' => 'unrepresentable_cloud_field_name',
+        ];
+        continue;
+      }
       if ($field->getDataType() === FieldDataType::CLOUD_FOLDER
           || $field->getMultiplicity() !== FieldMultiplicity::SIMPLE) {
         $path = $participantFolder . UserStorage::PATH_SEP . $fieldName;
@@ -674,6 +688,21 @@ class ParticipantFieldContextAudit extends Command
   }
 
   /**
+   * @param ?string $name
+   *
+   * @return bool
+   */
+  private function isRepresentableCloudFieldName(?string $name): bool
+  {
+    return $name !== null
+      && $name !== ''
+      && $name !== '.'
+      && $name !== '..'
+      && basename($name) === $name
+      && !str_contains($name, '\\');
+  }
+
+  /**
    * @param Entities\Project $project
    * @param Entities\ProjectParticipant $participant
    * @param ProjectParticipantFieldsService $fieldsService
@@ -695,7 +724,7 @@ class ParticipantFieldContextAudit extends Command
         continue;
       }
       $fieldName = $fieldsService->getFileSystemFieldName($field);
-      if ($fieldName === null || $fieldName === '') {
+      if (!$this->isRepresentableCloudFieldName($fieldName)) {
         continue;
       }
       if ($field->getDataType() === FieldDataType::CLOUD_FOLDER
