@@ -228,6 +228,13 @@ class UserStorage
     string $path,
     callable $operation,
   ): mixed {
+    // The shortest contact path is shared/projects/project/root/user-id-slug.
+    $normalizedPath = trim(self::normalizePath($path), self::PATH_SEP);
+    $components = $normalizedPath === '' ? [] : explode(self::PATH_SEP, $normalizedPath);
+    if (count($components) < 5) {
+      return $operation();
+    }
+
     /** @var ConfigService $config */
     $config = $container->get(ConfigService::class);
     $sharedFolder = trim(
@@ -242,11 +249,6 @@ class UserStorage
       return $operation();
     }
     $projectsPath = array_merge(explode(self::PATH_SEP, $sharedFolder), explode(self::PATH_SEP, $projectsFolder));
-    $components = explode(
-      self::PATH_SEP,
-      trim(self::normalizePath($path), self::PATH_SEP),
-    );
-
     if (array_slice($components, 0, count($projectsPath)) !== $projectsPath) {
       return $operation();
     }

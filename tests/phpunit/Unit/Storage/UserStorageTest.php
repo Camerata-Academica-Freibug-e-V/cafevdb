@@ -370,10 +370,10 @@ class UserStorageTest extends TestCase
       default => null,
     });
     $locking = $this->createMock(ILockingProvider::class);
-    $locking->expects($this->once())
+    $locking->expects($this->exactly(2))
       ->method('acquireLock')
       ->with('cafevdb:business-contact-folder-root', ILockingProvider::LOCK_EXCLUSIVE);
-    $locking->expects($this->once())
+    $locking->expects($this->exactly(2))
       ->method('releaseLock')
       ->with('cafevdb:business-contact-folder-root', ILockingProvider::LOCK_EXCLUSIVE);
     $container = $this->createStub(ContainerInterface::class);
@@ -385,21 +385,26 @@ class UserStorageTest extends TestCase
       },
     );
 
-    $executed = false;
-    UserStorage::synchronizeBusinessContactFolderCreation(
-      $container,
+    $executed = 0;
+    foreach ([
+      '/Shared/Projects/Example/BusinessContacts/acme/alice',
       '/Shared/Projects/2026/Example/BusinessContacts/acme/alice',
-      static function() use ($container, &$executed): void {
-        UserStorage::synchronizedBusinessContactFolderOperation(
-          $container,
-          static function() use (&$executed): void {
-            $executed = true;
-          },
-        );
-      },
-    );
+    ] as $path) {
+      UserStorage::synchronizeBusinessContactFolderCreation(
+        $container,
+        $path,
+        static function() use ($container, &$executed): void {
+          UserStorage::synchronizedBusinessContactFolderOperation(
+            $container,
+            static function() use (&$executed): void {
+              ++$executed;
+            },
+          );
+        },
+      );
+    }
 
-    self::assertTrue($executed);
+    self::assertSame(2, $executed);
   }
 
   /** @return void */
@@ -428,6 +433,24 @@ class UserStorageTest extends TestCase
       $container,
       'Shared/Projects/2026/Example/Participants/alice',
       static fn(): string => 'created',
+    );
+  }
+
+  /** @return void */
+  public function testShallowFolderCreationDoesNotResolveExtraServices(): void
+  {
+    $container = $this->createStub(ContainerInterface::class);
+    $container->method('get')->willReturnCallback(
+      static fn(string $id): object => throw new LogicException('Unexpected service ' . $id),
+    );
+
+    self::assertSame(
+      'created',
+      UserStorage::synchronizeBusinessContactFolderCreation(
+        $container,
+        'some/short/path',
+        static fn(): string => 'created',
+      ),
     );
   }
 
