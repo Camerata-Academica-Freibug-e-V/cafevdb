@@ -16,7 +16,7 @@
   },
   "require": {
     "beberlei/doctrineextensions": "^1.2.0",
-    "bytestream/horde-imap-client": "*",
+    "bytestream/horde-imap-client": "^2.34.8",
     "cmixin/business-day": "^1.21",
     "firehed/dbal-logger": "^2.0.0",
     "doctrine/annotations": "*",
