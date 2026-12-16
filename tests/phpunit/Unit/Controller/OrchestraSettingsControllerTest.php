@@ -33,6 +33,7 @@ use OCP\IDateTimeFormatter;
 use OCP\IRequest;
 use OCP\Files\File;
 use OCP\Files\Folder;
+use OCP\Lock\ILockingProvider;
 
 use OCA\CAFEVDB\Controller;
 use OCA\CAFEVDB\Exceptions;
@@ -101,6 +102,7 @@ class OrchestraSettingsControllerTest extends TestCase
     );
 
     $appContainer = $this->mockProvider->getAppContainer();
+    $this->mockProvider->registerClassInstance(ILockingProvider::class, $this->createStub(ILockingProvider::class));
 
     $this->controller = new Controller\OrchestraSettingsController(
       appName: $this->mockProvider->appName,

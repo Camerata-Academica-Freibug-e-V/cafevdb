@@ -641,21 +641,27 @@ class UserStorage
    */
   public function ensureFolder(string $path, bool $preserveFiles = false): Folder
   {
-    try {
-      $node = $this->userFolder->get($path);
-      if ($node->getType() != FileInfo::TYPE_FOLDER) {
-        if ($preserveFiles) {
-          throw new FileAlreadyExistsException($this->l->t('Cannot create folder "%s": a file already exists.', [$path]));
+    return \OCA\CAFEVDB\Common\BusinessContactFolderLock::synchronizePathCreation(
+      $this->appContainer,
+      $path,
+      function() use ($path, $preserveFiles): Folder {
+        try {
+          $node = $this->userFolder->get($path);
+          if ($node->getType() != FileInfo::TYPE_FOLDER) {
+            if ($preserveFiles) {
+              throw new FileAlreadyExistsException($this->l->t('Cannot create folder "%s": a file already exists.', [$path]));
+            }
+            $node->delete();
+            unset($this->nodeCache[$path]);
+            throw new FileNotFoundException($this->l->t("Deleted non-directory %s", [$path]));
+          }
+        } catch (FileNotFoundException $e) {
+          $node = $this->userFolder->newFolder($path);
         }
-        $node->delete();
-        unset($this->nodeCache[$path]);
-        throw new FileNotFoundException($this->l->t("Deleted non-directory %s", [$path]));
-      }
-    } catch (FileNotFoundException $e) {
-      $node = $this->userFolder->newFolder($path);
-    }
-    $this->nodeCache[$path] = $node;
-    return $node;
+        $this->nodeCache[$path] = $node;
+        return $node;
+      },
+    );
   }
 
   /**
@@ -678,24 +684,31 @@ class UserStorage
    */
   public function ensureFolderChain(array $chain, bool $preserveFiles = false): Folder
   {
-    $path = '';
-    $paths = [];
-    foreach ($chain as $component) {
-      $path .= self::PATH_SEP.$component;
-      $paths[] = $path;
-    }
-    if ($preserveFiles) {
-      foreach ($paths as $path) {
-        $node = $this->get($path);
-        if ($node !== null && $node->getType() !== FileInfo::TYPE_FOLDER) {
-          throw new FileAlreadyExistsException($this->l->t('Cannot create folder "%s": a file already exists.', [$path]));
+    $path = implode(self::PATH_SEP, $chain);
+    return \OCA\CAFEVDB\Common\BusinessContactFolderLock::synchronizePathCreation(
+      $this->appContainer,
+      $path,
+      function() use ($chain, $preserveFiles): Folder {
+        $path = '';
+        $paths = [];
+        foreach ($chain as $component) {
+          $path .= self::PATH_SEP.$component;
+          $paths[] = $path;
         }
-      }
-    }
-    foreach ($paths as $path) {
-      $node = $this->ensureFolder($path, $preserveFiles);
-    }
-    return $node;
+        if ($preserveFiles) {
+          foreach ($paths as $path) {
+            $node = $this->get($path);
+            if ($node !== null && $node->getType() !== FileInfo::TYPE_FOLDER) {
+              throw new FileAlreadyExistsException($this->l->t('Cannot create folder "%s": a file already exists.', [$path]));
+            }
+          }
+        }
+        foreach ($paths as $path) {
+          $node = $this->ensureFolder($path, $preserveFiles);
+        }
+        return $node;
+      },
+    );
   }
 
   /**

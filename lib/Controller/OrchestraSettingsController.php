@@ -45,6 +45,7 @@ use OCA\CAFEVDB\Service\Finance\BankAccountValidator;
 
 use OCA\CAFEVDB\AddressBook\AddressBookProvider;
 use OCA\CAFEVDB\Attributes;
+use OCA\CAFEVDB\Common;
 use OCA\CAFEVDB\Common\NumberFormatter;
 use OCA\CAFEVDB\Common\Util;
 use OCA\CAFEVDB\Wrapped\Carbon\Carbon as DateTime;
@@ -1152,14 +1153,6 @@ class OrchestraSettingsController extends Controller
             }
           }
         }
-        if ($parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER
-            && trim(UserStorage::normalizePath($real), UserStorage::PATH_SEP)
-              !== trim(UserStorage::normalizePath($actual), UserStorage::PATH_SEP)) {
-          $this->assertBusinessContactsRootUnused(
-            $sharedFolder,
-            trim(UserStorage::normalizePath($actual), UserStorage::PATH_SEP),
-          );
-        }
         // shortcut for participants and posters folder, which only exist as subdirectory
         $okMessage = null;
         switch ($parameter) {
@@ -1192,6 +1185,28 @@ class OrchestraSettingsController extends Controller
             break;
         }
         if ($okMessage !== null) {
+          if ($parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER) {
+            return Common\BusinessContactFolderLock::synchronized(
+              $this->appContainer,
+              function() use ($parameter, $saved, $real, $okMessage, $sharedFolder): Http\Response {
+                $current = $this->getConfigValue($parameter, 'BusinessContacts');
+                if ($current != $saved) {
+                  throw new Exceptions\EnduserNotificationException(
+                    $this->l->t('Submitted "%s" != "%s" (stored)', [$saved, $current]),
+                  );
+                }
+                if (trim(UserStorage::normalizePath($real), UserStorage::PATH_SEP)
+                    !== trim(UserStorage::normalizePath($current), UserStorage::PATH_SEP)) {
+                  $this->assertBusinessContactsRootUnused(
+                    $sharedFolder,
+                    trim(UserStorage::normalizePath($current), UserStorage::PATH_SEP),
+                  );
+                }
+                $this->setConfigValue($parameter, $real);
+                return (new DTO\ValueResponse(value: $real, messages: [$okMessage]))->response();
+              },
+            );
+          }
           $this->setConfigValue($parameter, $real);
           return (new DTO\ValueResponse(value: $real, messages: [$okMessage]))->response();
         }
