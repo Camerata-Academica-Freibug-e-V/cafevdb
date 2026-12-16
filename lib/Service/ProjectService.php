@@ -1251,6 +1251,30 @@ class ProjectService
         }
       }
     }
+    if (isset($this->userStorage) && isset($this->configService)) {
+      $businessRoot = Constants::PATH_SEP . implode(Constants::PATH_SEP, [
+        trim($this->getConfigValue(ConfigConstants::SHARED_FOLDER), Constants::PATH_SEP),
+        trim($this->getConfigValue(ConfigConstants::PROJECTS_FOLDER), Constants::PATH_SEP),
+        trim($this->getProjectPathPrefix($project), Constants::PATH_SEP),
+        trim($this->configService->getProjectBusinessContactsFolder(), Constants::PATH_SEP),
+      ]);
+      $root = $this->userStorage->getFolder($businessRoot);
+      if ($root !== null) {
+        $currentSlug = $musician->getUserIdSlug();
+        foreach ($root->getDirectoryListing() as $organizationNode) {
+          if (!$organizationNode instanceof \OCP\Files\Folder
+              || $organizationNode->getName() !== $component) {
+            continue;
+          }
+          foreach ($organizationNode->getDirectoryListing() as $retainedNode) {
+            if ($retainedNode instanceof \OCP\Files\Folder
+                && $retainedNode->getName() !== $currentSlug) {
+              throw new RuntimeException('Different organizations map to the same retained folder: ' . $component);
+            }
+          }
+        }
+      }
+    }
   }
 
   /**

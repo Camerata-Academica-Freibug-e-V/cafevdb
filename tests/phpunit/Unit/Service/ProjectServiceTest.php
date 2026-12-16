@@ -714,4 +714,58 @@ class ProjectServiceTest extends TestCase
       'invalid requested organization' => ['!!!', ['Acme'], InvalidArgumentException::class],
     ];
   }
+
+  /** @return void */
+  public function testOrganizationCollisionIncludesRetainedBusinessContactFolders(): void
+  {
+    $project = $this->createStub(Entities\Project::class);
+    $project->method('getYear')->willReturn(2099);
+    $project->method('getName')->willReturn('CollisionProject');
+    $project->method('getType')->willReturn(ProjectType::TEMPORARY);
+    $project->method('offsetGet')->willReturnCallback(
+      static fn(string $offset): mixed => match ($offset) {
+        'type' => ProjectType::TEMPORARY,
+        'year' => 2099,
+        'name' => 'CollisionProject',
+        default => null,
+      },
+    );
+    $project->method('getParticipants')->willReturn(new ArrayCollection());
+    $musician = $this->createStub(Entities\Musician::class);
+    $musician->method('getUserIdSlug')->willReturn('person');
+
+    $peer = $this->createStub(Folder::class);
+    $peer->method('getName')->willReturn('other-person');
+    $organization = $this->createStub(Folder::class);
+    $organization->method('getName')->willReturn('acme-gmbh');
+    $organization->method('getDirectoryListing')->willReturn([$peer]);
+    $root = $this->createStub(Folder::class);
+    $root->method('getDirectoryListing')->willReturn([$organization]);
+
+    $storage = $this->createStub(UserStorage::class);
+    $storage->method('getFolder')->willReturnCallback(
+      static fn(string $path): ?Folder => $path === '/Shared/Projects/2099/CollisionProject/BusinessContacts'
+        ? $root
+        : null,
+    );
+
+    $config = $this->createStub(ConfigService::class);
+    $config->method('getProjectBusinessContactsFolder')->willReturn('BusinessContacts');
+    $config->method('getConfigValue')->willReturnCallback(
+      static fn(string $key): mixed => match ($key) {
+        ConfigConstants::SHARED_FOLDER => 'Shared',
+        ConfigConstants::PROJECTS_FOLDER => 'Projects',
+        default => null,
+      },
+    );
+    $config->method('transliterate')->willReturnCallback(static fn(string $value): string => $value);
+
+    $service = (new ReflectionClass(ProjectService::class))->newInstanceWithoutConstructor();
+    (new ReflectionProperty(ProjectService::class, 'configService'))->setValue($service, $config);
+    (new ReflectionProperty(ProjectService::class, 'userStorage'))->setValue($service, $storage);
+
+    $this->expectException(RuntimeException::class);
+    $this->expectExceptionMessage('Different organizations map to the same retained folder');
+    $service->assertBusinessContactOrganizationNoCollision($project, $musician, 'Acme GmbH');
+  }
 }
