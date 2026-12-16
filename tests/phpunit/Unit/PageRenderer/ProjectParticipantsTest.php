@@ -27,12 +27,15 @@ namespace OCA\CAFEVDB\Tests\Unit\PageRenderer;
 use DateTimeImmutable;
 use DOMDocument;
 use Exception;
+use ReflectionMethod;
+use ReflectionProperty;
 use Throwable;
 
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
 
+use OCP\Files\AlreadyExistsException;
 use OCP\IRequest;
 
 use OCA\CAFEVDB\Common\TimeFactory;
@@ -367,6 +370,26 @@ class ProjectParticipantsTest extends TestCase
   {
     $this->assertNotNull($this->renderer->shortTitle());
     $this->assertNotEmpty($this->renderer->navigationItems());
+  }
+
+  /** @return void */
+  #[Attributes\Depends('testApplyMigrations')]
+  public function testCloudFolderRenderingPreservesOccupiedFile(): void
+  {
+    $folderPath = 'project/BusinessContacts/acme/person/Field';
+    $userStorage = $this->createMock(UserStorage::class);
+    $userStorage->expects($this->once())
+      ->method('ensureFolder')
+      ->with($folderPath, true)
+      ->willThrowException(new AlreadyExistsException('A file already occupies the path.'));
+    (new ReflectionProperty(PageRenderer\ProjectParticipants::class, 'userStorage'))
+      ->setValue($this->renderer, $userStorage);
+
+    $method = new ReflectionMethod($this->renderer, 'ensureCloudFolderForRendering');
+    $message = $method->invoke($this->renderer, $folderPath);
+
+    self::assertIsString($message);
+    self::assertStringContainsString('occupied by a file', $message);
   }
 
   /** {@inheritdoc} */
@@ -950,6 +973,7 @@ class ProjectParticipantsTest extends TestCase
   #[Attributes\Depends('testRenderApplyUpdateToggleCheckBoxesAgain')]
   #[Attributes\Depends('testRenderDelete')]
   #[Attributes\Depends('testRenderList')]
+  #[Attributes\Depends('testCloudFolderRenderingPreservesOccupiedFile')]
   #[Attributes\Depends('testRenderUpdate')]
   #[Attributes\Depends('testRenderView')]
   public function testUnapplyMigrations(): void
