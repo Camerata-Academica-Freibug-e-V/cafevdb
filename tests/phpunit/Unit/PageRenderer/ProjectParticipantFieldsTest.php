@@ -31,6 +31,7 @@ use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
 
+use OCP\Files\AlreadyExistsException;
 use OCP\IRequest;
 
 use OCA\CAFEVDB\Common\TimeFactory;
@@ -43,6 +44,7 @@ use OCA\CAFEVDB\Service\MusicianService;
 use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Service\ToolTipsService;
+use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\MockProvider;
 use OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations\SetupMigrationTrait;
 use OCA\RotDrop\Tests\DeprecationException;
@@ -118,6 +120,7 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\ProjectEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ClubMemberMandateService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Storage\Database\Factory::class)]
+#[Attributes\UsesClass(UserStorage::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\ProjectParticipantEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\ProjectParticipantFieldEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version19700101000001::class)]
@@ -310,6 +313,26 @@ class ProjectParticipantFieldsTest extends TestCase
     $domDoc->loadHTML($html, LIBXML_PEDANTIC);
   }
 
+  /** @return void */
+  #[Attributes\Depends('testApplyMigrations')]
+  public function testCloudFolderRenderingPreservesOccupiedFile(): void
+  {
+    $folderPath = 'project/BusinessContacts/acme/person/Field';
+    $userStorage = $this->createMock(UserStorage::class);
+    $userStorage->expects($this->once())
+      ->method('ensureFolder')
+      ->with($folderPath, true)
+      ->willThrowException(new AlreadyExistsException('A file already occupies the path.'));
+    (new \ReflectionProperty(PageRenderer\ProjectParticipantFields::class, 'userStorage'))
+      ->setValue($this->renderer, $userStorage);
+
+    $method = new \ReflectionMethod($this->renderer, 'ensureCloudFolderForRendering');
+    $message = $method->invoke($this->renderer, $folderPath);
+
+    self::assertIsString($message);
+    self::assertStringContainsString('occupied by a file', $message);
+  }
+
   /**
    * This is quas a tearDownAfterClass() but we need some mocked / stubbed
    * classes for the entity-manager.
@@ -318,6 +341,7 @@ class ProjectParticipantFieldsTest extends TestCase
    */
   #[Attributes\Depends('testApplyMigrations')]
   #[Attributes\Depends('testRenderList')]
+  #[Attributes\Depends('testCloudFolderRenderingPreservesOccupiedFile')]
   public function testUnapplyMigrations(): void
   {
     $this->unapplyMigrations();

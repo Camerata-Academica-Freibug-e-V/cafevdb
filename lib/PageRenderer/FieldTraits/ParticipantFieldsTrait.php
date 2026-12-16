@@ -28,6 +28,7 @@ use Throwable;
 use Exception;
 use RuntimeException;
 
+use OCP\Files\AlreadyExistsException as FileAlreadyExistsException;
 use OCP\Files\NotFoundException;
 
 // use function OCA\CAFEVDB\Common\Functions\dump;
@@ -767,7 +768,10 @@ trait ParticipantFieldsTrait
 
                   // this path is not timing critical, so we make sure
                   // here that the cloud-folder exists:
-                  $this->userStorage->ensureFolder($folderPath);
+                  $conflict = $this->ensureCloudFolderForRendering($folderPath);
+                  if ($conflict !== null) {
+                    return $conflict;
+                  }
 
                   // synchronize the folder contents s.t. entries can also safely be deleted.
                   $dirty = $this->participantFieldsService->populateCloudFolderField($field, $musician, fieldDatum: $fieldDatum, flush: true);
@@ -802,7 +806,10 @@ trait ParticipantFieldsTrait
                   if ($op == 'view') {
                     // this path is not timing critical, so we make sure
                     // here that the cloud-folder exists:
-                    $this->userStorage->ensureFolder($folderPath);
+                    $conflict = $this->ensureCloudFolderForRendering($folderPath);
+                    if ($conflict !== null) {
+                      return $conflict;
+                    }
 
                     // synchronize the folder contents s.t. entries can also safely be deleted.
                     $dirty = $this->participantFieldsService->populateCloudFolderField($field, $musician, fieldDatum: $fieldDatum, flush: true);
@@ -2783,5 +2790,29 @@ GROUP BY " . $fdAlias . ".option_key",
       ->setSupportingDocument($supportingDocument);
 
     return $fieldDatum;
+  }
+
+  /**
+   * Create a missing cloud-folder field path without replacing an existing file.
+   *
+   * @param string $folderPath
+   *
+   * @return null|string Conflict message, or null if the path is a folder.
+   */
+  private function ensureCloudFolderForRendering(string $folderPath):?string
+  {
+    try {
+      $this->userStorage->ensureFolder($folderPath, preserveFiles: true);
+      return null;
+    } catch (FileAlreadyExistsException $exception) {
+      $this->logException($exception);
+      return '<span class="error tooltip-auto" title="' . htmlspecialchars($folderPath, ENT_QUOTES, 'UTF-8') . '">'
+        . htmlspecialchars(
+          $this->l->t('The cloud-folder path "%s" is occupied by a file.', [$folderPath]),
+          ENT_QUOTES,
+          'UTF-8',
+        )
+        . '</span>';
+    }
   }
 }
