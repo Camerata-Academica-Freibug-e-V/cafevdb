@@ -69,11 +69,20 @@ class ProjectFoldersTest extends TestCase
       [ProjectService::class, $projects],
       [UserStorage::class, $storage],
     ]);
+    $l = $this->createStub(IL10N::class);
+    $l->method('t')->willReturnCallback(
+      static function(string $message, ...$parameters): string {
+        if ($parameters === []) {
+          return $message;
+        }
+        return vsprintf($message, $parameters);
+      },
+    );
     $command = new ProjectFolders(
       $this->createStub(IAppConfig::class),
       $container,
       $this->createStub(IGroupManager::class),
-      $this->createStub(IL10N::class),
+      $l,
       $users,
       $session,
       'cafevdb',
