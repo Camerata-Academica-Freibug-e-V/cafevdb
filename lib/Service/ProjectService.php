@@ -582,7 +582,7 @@ class ProjectService
             break;
           }
           $folderName = $key === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER
-            ? $this->getConfigValue($key, 'BusinessContacts')
+            ? $this->configService->getProjectBusinessContactsFolder()
             : $this->getConfigValue($key);
           $paths[$key] = $projectsFolder . Constants::PATH_SEP . $folderName;
           break;
@@ -620,7 +620,7 @@ class ProjectService
         $this->appL10n()->t(ConfigConstants::PROJECT_SKELETON_FOLDER),
       ]);
       $participantsFolder = $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
-      $businessContactsFolder = $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+      $businessContactsFolder = $this->configService->getProjectBusinessContactsFolder();
       $postersFolder = $this->getConfigValue(ConfigConstants::PROJECT_POSTERS_FOLDER);
       $downloadsFolder = $this->getConfigValue(ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER);
       $balancesFolder  = $this->getConfigValue(ConfigConstants::BALANCES_FOLDER);
@@ -677,7 +677,7 @@ class ProjectService
     $projectsFolder = $this->getConfigValue(ConfigConstants::PROJECTS_FOLDER);
     $financeFolder = $this->getConfigValue(ConfigConstants::FINANCE_FOLDER);
     $participantsFolder = $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
-    $businessContactsFolder = $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+    $businessContactsFolder = $this->configService->getProjectBusinessContactsFolder();
     $postersFolder = $this->getConfigValue(ConfigConstants::PROJECT_POSTERS_FOLDER);
     $downloadsFolder = $this->getConfigValue(ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER);
     $balancesFolder  = $this->getConfigValue(ConfigConstants::BALANCES_FOLDER);
@@ -1192,7 +1192,7 @@ class ProjectService
     ?string $organization,
   ):string {
     $folder = $context === ParticipationContext::ASSOCIATES
-      ? $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts')
+      ? $this->configService->getProjectBusinessContactsFolder()
       : $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
     $components = [
       $this->getConfigValue(ConfigConstants::SHARED_FOLDER),

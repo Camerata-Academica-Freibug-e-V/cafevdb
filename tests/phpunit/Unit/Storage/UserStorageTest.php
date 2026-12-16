@@ -366,9 +366,9 @@ class UserStorageTest extends TestCase
     $config->method('getConfigValue')->willReturnCallback(static fn(string $key, mixed $default = null): mixed => match ($key) {
       ConfigConstants::SHARED_FOLDER => 'Shared',
       ConfigConstants::PROJECTS_FOLDER => 'Projects',
-      ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER => $default,
       default => null,
     });
+    $config->method('getProjectBusinessContactsFolder')->willReturn('BusinessContacts');
     $locking = $this->createMock(ILockingProvider::class);
     $locking->expects($this->exactly(2))
       ->method('acquireLock')
@@ -414,9 +414,9 @@ class UserStorageTest extends TestCase
     $config->method('getConfigValue')->willReturnCallback(static fn(string $key, mixed $default = null): mixed => match ($key) {
       ConfigConstants::SHARED_FOLDER => 'Shared',
       ConfigConstants::PROJECTS_FOLDER => 'Projects',
-      ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER => $default,
       default => null,
     });
+    $config->method('getProjectBusinessContactsFolder')->willReturn('BusinessContacts');
     $locking = $this->createMock(ILockingProvider::class);
     $locking->expects($this->never())->method('acquireLock');
     $locking->expects($this->never())->method('releaseLock');

@@ -221,6 +221,7 @@ class ProjectServiceTest extends TestCase
       ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER => 'BusinessContacts',
       default => $default,
     });
+    $config->method('getProjectBusinessContactsFolder')->willReturn('BusinessContacts');
     $config->method('transliterate')->willReturnCallback(static fn(string $value): string => $value);
     $storage = $this->createStub(UserStorage::class);
     $folder = $this->createStub(Folder::class);
@@ -305,10 +306,11 @@ class ProjectServiceTest extends TestCase
       static fn(string $key, mixed $default = null): mixed => match ($key) {
         ConfigConstants::SHARED_FOLDER => 'Shared',
         ConfigConstants::PROJECTS_FOLDER => 'Projects',
-        ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER => $default,
+        ConfigConstants::PROJECT_PARTICIPANTS_FOLDER => 'BusinessContacts',
         default => $default,
       },
     );
+    $config->method('getProjectBusinessContactsFolder')->willReturn('BusinessPartners');
     $service = $this->getMockBuilder(ProjectService::class)
       ->disableOriginalConstructor()
       ->onlyMethods(['getProjectPathPrefix'])
@@ -318,7 +320,7 @@ class ProjectServiceTest extends TestCase
     (new ReflectionProperty(ProjectService::class, 'repository'))->setValue($service, $repository);
 
     self::assertSame(
-      '/Shared/Projects/Project/BusinessContacts',
+      '/Shared/Projects/Project/BusinessPartners',
       $service->getProjectFolder($project, ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER),
     );
   }

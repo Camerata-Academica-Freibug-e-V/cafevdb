@@ -271,7 +271,7 @@ class OrchestraSettingsInitialState
         ConfigConstants::DOCUMENT_TEMPLATES_FOLDER => $documentTemplatesFolder,
         ConfigConstants::PROJECTS_FOLDER => $this->getConfigValue(ConfigConstants::PROJECTS_FOLDER, ''),
         ConfigConstants::PROJECT_PARTICIPANTS_FOLDER => $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, ''),
-        ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER => $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts'),
+        ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER => $this->configService->getProjectBusinessContactsFolder(),
         ConfigConstants::PROJECT_POSTERS_FOLDER => $this->getConfigValue(ConfigConstants::PROJECT_POSTERS_FOLDER, ''),
         ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER => $this->getConfigValue(ConfigConstants::PROJECT_PUBLIC_DOWNLOADS_FOLDER, ''),
         ConfigConstants::FINANCE_FOLDER => $this->getConfigValue(ConfigConstants::FINANCE_FOLDER, ''),

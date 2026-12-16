@@ -986,7 +986,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     self::assertInstanceOf(Folder::class, $projectFolder);
     $occupiedRoot = $projectFolder->newFile('occupied-business-root', 'do not delete');
     $config = $this->mockProvider->getConfigService();
-    $businessRoot = $config->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+    $businessRoot = $config->getProjectBusinessContactsFolder();
     $config->setConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'occupied-business-root');
     try {
       try {

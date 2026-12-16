@@ -574,6 +574,23 @@ class ConfigService
   }
 
   /**
+   * Return the configured business-contact root or a default distinct from
+   * the participants root.
+   *
+   * @return string
+   */
+  public function getProjectBusinessContactsFolder():string
+  {
+    $folder = $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER);
+    if (is_string($folder)) {
+      return $folder;
+    }
+    return $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER) === 'BusinessContacts'
+      ? 'BusinessPartners'
+      : 'BusinessContacts';
+  }
+
+  /**
    * @param string $key
    *
    * @param mixed $value

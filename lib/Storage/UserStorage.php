@@ -255,10 +255,7 @@ class UserStorage
 
     $projectPath = array_slice($components, count($projectsPath));
     $businessContactsRoot = trim(
-      self::normalizePath((string)$config->getConfigValue(
-        ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER,
-        'BusinessContacts',
-      )),
+      self::normalizePath($config->getProjectBusinessContactsFolder()),
       self::PATH_SEP,
     );
     if (!in_array($businessContactsRoot, [$projectPath[1] ?? null, $projectPath[2] ?? null], true)) {

@@ -28,6 +28,7 @@ use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
+use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Tests\MockProvider;
 use OCA\CAFEVDB\Service\ConfigService;
 
@@ -66,5 +67,25 @@ class ConfigServiceTest extends TestCase
   public function testGetAppLocale(): void
   {
     $this->assertEquals('de_DE.UTF-8', $this->configService->getAppLocale());
+  }
+
+  /** @return void */
+  public function testProjectBusinessContactsFolderUsesDistinctFallback(): void
+  {
+    $this->configService->setConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'BusinessContacts');
+
+    self::assertSame('BusinessPartners', $this->configService->getProjectBusinessContactsFolder());
+
+    $this->configService->setConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'Participants');
+    self::assertSame('BusinessContacts', $this->configService->getProjectBusinessContactsFolder());
+  }
+
+  /** @return void */
+  public function testProjectBusinessContactsFolderPreservesConfiguredValue(): void
+  {
+    $this->configService->setConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, 'BusinessContacts');
+    $this->configService->setConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'ExternalPartners');
+
+    self::assertSame('ExternalPartners', $this->configService->getProjectBusinessContactsFolder());
   }
 }

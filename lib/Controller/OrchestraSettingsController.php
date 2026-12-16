@@ -1105,7 +1105,7 @@ class OrchestraSettingsController extends Controller
         $saved = $value[$parameter.'-saved'];
         $force = filter_var($value[$parameter.'-force'], FILTER_VALIDATE_BOOLEAN, ['flags' => FILTER_NULL_ON_FAILURE]);
         $actual = $parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER
-          ? $this->getConfigValue($parameter, 'BusinessContacts')
+          ? $this->configService->getProjectBusinessContactsFolder()
           : $this->getConfigValue($parameter);
         if (empty($real)) {
           throw new Exceptions\EnduserNotificationException(
@@ -1120,7 +1120,7 @@ class OrchestraSettingsController extends Controller
         if ($parameter === ConfigConstants::PROJECT_PARTICIPANTS_FOLDER
             || $parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER) {
           $other = $parameter === ConfigConstants::PROJECT_PARTICIPANTS_FOLDER
-            ? $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts')
+            ? $this->configService->getProjectBusinessContactsFolder()
             : $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER);
           if (trim(UserStorage::normalizePath($real), UserStorage::PATH_SEP)
               === trim(UserStorage::normalizePath($other), UserStorage::PATH_SEP)) {
@@ -1135,7 +1135,7 @@ class OrchestraSettingsController extends Controller
         ];
         if ($parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER || in_array($parameter, $otherProjectRoots, true)) {
           $businessRoot = $parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER
-            ? $real : $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts');
+            ? $real : $this->configService->getProjectBusinessContactsFolder();
           $businessRoot = trim(UserStorage::normalizePath($businessRoot), UserStorage::PATH_SEP);
           foreach ($otherProjectRoots as $otherRootKey) {
             if ($parameter !== ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER && $parameter !== $otherRootKey) {
@@ -1188,7 +1188,7 @@ class OrchestraSettingsController extends Controller
             return UserStorage::synchronizedBusinessContactFolderOperation(
               $this->appContainer,
               function() use ($parameter, $saved, $real, $okMessage, $sharedFolder): Http\Response {
-                $current = $this->getConfigValue($parameter, 'BusinessContacts');
+                $current = $this->configService->getProjectBusinessContactsFolder();
                 if ($current != $saved) {
                   throw new Exceptions\EnduserNotificationException(
                     $this->l->t('Submitted "%s" != "%s" (stored)', [$saved, $current]),

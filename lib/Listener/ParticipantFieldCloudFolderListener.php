@@ -181,7 +181,7 @@ class ParticipantFieldCloudFolderListener implements IEventListener
       $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER),
     );
     $businessContactsFolder = self::normalizeConfiguredFolderRoot(
-      $this->getConfigValue(ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER, 'BusinessContacts'),
+      $this->configService->getProjectBusinessContactsFolder(),
     );
     foreach ($nodes as $key => &$nodeInfo) {
       $parts = explode(Constants::PATH_SEP, trim($nodeInfo[self::NODE_PARTIAL_PATH], Constants::PATH_SEP));
