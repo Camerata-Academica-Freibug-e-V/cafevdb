@@ -435,7 +435,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     EntityManager $entityManager,
     UserStorage $storage,
   ): void {
-    self::assertSame($root->getPath(), $storage->getRoot()?->getPath(), 'The lock and competing view must use the same user root.');
+    self::assertSame($root->getPath(), $storage->get('')?->getPath(), 'The lock and competing view must use the same user root.');
     $participant = $root->get($participantPath);
     self::assertInstanceOf(Folder::class, $participant);
     $folder = $participant->newFolder('LockRegression');
@@ -445,9 +445,15 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $competingProvider = $this->newCompetingLockProvider();
     $competingView = new View($root->getPath());
     (new ReflectionProperty(View::class, 'lockingProvider'))->setValue($competingView, $competingProvider);
+    self::assertTrue($competingView->is_dir($path));
+    self::assertTrue($competingView->file_exists($sourcePath));
     $entityManager->beginTransaction();
     $entityManager->beginTransaction();
     $entityManager->holdTransactionLock($path, static fn() => $storage->lockPathExclusive($path));
+    $this->assertConcurrentOperationBlocked(
+      $competingProvider,
+      static fn() => $competingView->lockFile($path, ILockingProvider::LOCK_SHARED),
+    );
     $entityManager->commit();
     $this->assertConcurrentOperationBlocked(
       $competingProvider,
