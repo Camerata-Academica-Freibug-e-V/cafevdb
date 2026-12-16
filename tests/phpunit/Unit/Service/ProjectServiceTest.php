@@ -294,7 +294,7 @@ class ProjectServiceTest extends TestCase
       ->disableOriginalConstructor()
       ->onlyMethods(['getProjectPathPrefix'])
       ->getMock();
-    $service->method('getProjectPathPrefix')->willReturn('Project');
+    $service->expects(self::once())->method('getProjectPathPrefix')->willReturn('Project');
     (new ReflectionProperty(ProjectService::class, 'configService'))->setValue($service, $config);
     (new ReflectionProperty(ProjectService::class, 'repository'))->setValue($service, $repository);
 

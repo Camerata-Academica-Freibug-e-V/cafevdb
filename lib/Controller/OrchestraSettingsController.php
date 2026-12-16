@@ -45,7 +45,6 @@ use OCA\CAFEVDB\Service\Finance\BankAccountValidator;
 
 use OCA\CAFEVDB\AddressBook\AddressBookProvider;
 use OCA\CAFEVDB\Attributes;
-use OCA\CAFEVDB\Common;
 use OCA\CAFEVDB\Common\NumberFormatter;
 use OCA\CAFEVDB\Common\Util;
 use OCA\CAFEVDB\Wrapped\Carbon\Carbon as DateTime;
@@ -1186,7 +1185,7 @@ class OrchestraSettingsController extends Controller
         }
         if ($okMessage !== null) {
           if ($parameter === ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER) {
-            return Common\BusinessContactFolderLock::synchronized(
+            return UserStorage::synchronizedBusinessContactFolderOperation(
               $this->appContainer,
               function() use ($parameter, $saved, $real, $okMessage, $sharedFolder): Http\Response {
                 $current = $this->getConfigValue($parameter, 'BusinessContacts');

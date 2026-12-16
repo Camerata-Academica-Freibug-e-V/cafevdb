@@ -31,6 +31,7 @@ use RuntimeException;
 use Throwable;
 
 use OC\Files\Storage\Wrapper\Wrapper as WrapperStorage;
+use OC\Lock\NoopLockingProvider;
 
 use OCA\Files_Trashbin\Trash\ITrashItem;
 use OCA\Files_Trashbin\Trash\ITrashManager;
@@ -45,6 +46,7 @@ use OCP\IL10N;
 use OCP\IURLGenerator;
 use OCP\IUser;
 use OCP\IUserSession;
+use OCP\Lock\ILockingProvider;
 use Psr\Container\ContainerInterface;
 use Psr\Log\LoggerInterface as ILogger;
 
@@ -52,6 +54,8 @@ use OCA\CAFEVDB\Common\Util;
 use OCA\CAFEVDB\Constants;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Exceptions\Exception;
+use OCA\CAFEVDB\Service\ConfigService;
+use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\Database\Storage as DatabaseStorage;
 
 /**
@@ -63,6 +67,9 @@ class UserStorage
   use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\UserRootFolderTrait;
 
   const PATH_SEP = Constants::PATH_SEP;
+
+  /** @var array<int, int> Reentrant depth per locking-provider instance. */
+  private static array $businessContactFolderLockDepth = [];
 
   /** @var IUser */
   protected ?IUser $user;
@@ -166,6 +173,97 @@ class UserStorage
   public static function normalizePath(?string $path): string
   {
     return \OC\Files\Filesystem::normalizePath($path ?? '');
+  }
+
+  /**
+   * Serialize an operation with business-contact folder creation.
+   *
+   * @param ContainerInterface $container
+   * @param callable $operation
+   *
+   * @return mixed
+   */
+  public static function synchronizedBusinessContactFolderOperation(
+    ContainerInterface $container,
+    callable $operation,
+  ): mixed {
+    /** @var ILockingProvider $locking */
+    $locking = $container->get(ILockingProvider::class);
+    if ($locking instanceof NoopLockingProvider) {
+      throw new RuntimeException('File locking must be enabled for business-contact folder operations.');
+    }
+
+    $providerId = spl_object_id($locking);
+    if (isset(self::$businessContactFolderLockDepth[$providerId])) {
+      ++self::$businessContactFolderLockDepth[$providerId];
+      try {
+        return $operation();
+      } finally {
+        --self::$businessContactFolderLockDepth[$providerId];
+      }
+    }
+
+    $lock = 'cafevdb:business-contact-folder-root';
+    $locking->acquireLock($lock, ILockingProvider::LOCK_EXCLUSIVE);
+    self::$businessContactFolderLockDepth[$providerId] = 1;
+    try {
+      return $operation();
+    } finally {
+      unset(self::$businessContactFolderLockDepth[$providerId]);
+      $locking->releaseLock($lock, ILockingProvider::LOCK_EXCLUSIVE);
+    }
+  }
+
+  /**
+   * Serialize folder creation only when its path is below a project business-contact root.
+   *
+   * @param ContainerInterface $container
+   * @param string $path User-storage-relative path.
+   * @param callable $operation
+   *
+   * @return mixed
+   */
+  public static function synchronizeBusinessContactFolderCreation(
+    ContainerInterface $container,
+    string $path,
+    callable $operation,
+  ): mixed {
+    /** @var ConfigService $config */
+    $config = $container->get(ConfigService::class);
+    $sharedFolder = trim(
+      self::normalizePath((string)$config->getConfigValue(ConfigConstants::SHARED_FOLDER)),
+      self::PATH_SEP,
+    );
+    $projectsFolder = trim(
+      self::normalizePath((string)$config->getConfigValue(ConfigConstants::PROJECTS_FOLDER)),
+      self::PATH_SEP,
+    );
+    if ($sharedFolder === '' || $projectsFolder === '') {
+      return $operation();
+    }
+    $projectsPath = array_merge(explode(self::PATH_SEP, $sharedFolder), explode(self::PATH_SEP, $projectsFolder));
+    $components = explode(
+      self::PATH_SEP,
+      trim(self::normalizePath($path), self::PATH_SEP),
+    );
+
+    if (array_slice($components, 0, count($projectsPath)) !== $projectsPath) {
+      return $operation();
+    }
+
+    $projectPath = array_slice($components, count($projectsPath));
+    $businessContactsRoot = trim(
+      self::normalizePath((string)$config->getConfigValue(
+        ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER,
+        'BusinessContacts',
+      )),
+      self::PATH_SEP,
+    );
+    if (!in_array($businessContactsRoot, [$projectPath[1] ?? null, $projectPath[2] ?? null], true)) {
+      return $operation();
+    }
+
+    return self::synchronizedBusinessContactFolderOperation($container, $operation);
   }
 
   /**
@@ -641,7 +739,7 @@ class UserStorage
    */
   public function ensureFolder(string $path, bool $preserveFiles = false): Folder
   {
-    return \OCA\CAFEVDB\Common\BusinessContactFolderLock::synchronizePathCreation(
+    return self::synchronizeBusinessContactFolderCreation(
       $this->appContainer,
       $path,
       function() use ($path, $preserveFiles): Folder {
@@ -685,7 +783,7 @@ class UserStorage
   public function ensureFolderChain(array $chain, bool $preserveFiles = false): Folder
   {
     $path = implode(self::PATH_SEP, $chain);
-    return \OCA\CAFEVDB\Common\BusinessContactFolderLock::synchronizePathCreation(
+    return self::synchronizeBusinessContactFolderCreation(
       $this->appContainer,
       $path,
       function() use ($chain, $preserveFiles): Folder {

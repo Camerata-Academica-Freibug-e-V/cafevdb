@@ -149,6 +149,7 @@ class ProjectsControllerTest extends TestCase
   private int $shareId = 1;
 
   /** @return void */
+  #[Attributes\AllowMockObjectsWithoutExpectations]
   public function testBusinessContactsFolderTypeHasConfigMapping(): void
   {
     self::assertSame(

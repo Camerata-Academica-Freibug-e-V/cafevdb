@@ -26,6 +26,7 @@ namespace OCA\CAFEVDB\Tests\Unit\Storage;
 
 use Exception;
 use InvalidArgumentException;
+use LogicException;
 use ReflectionProperty;
 use RuntimeException;
 use Throwable;
@@ -34,6 +35,7 @@ use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
+use OCP\Lock\ILockingProvider;
 use OCP\Files\File;
 use OCP\Files\FileInfo;
 use OCP\Files\AlreadyExistsException;
@@ -42,10 +44,13 @@ use OCP\Files\IRootFolder;
 use OCP\Files\Node;
 use OCP\Files\NotFoundException as FileNotFoundException;
 use OCP\IL10N;
+use Psr\Container\ContainerInterface;
 
 use OCA\CAFEVDB\Common\UndoableFolderCreate;
 use OCA\CAFEVDB\Common\AbstractUndoable;
 use OCA\CAFEVDB\Constants;
+use OCA\CAFEVDB\Service\ConfigService;
+use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\MockProvider;
 use OCA\RotDrop\Tests\DeprecationException;
@@ -352,6 +357,78 @@ class UserStorageTest extends TestCase
     $action->reset();
     $action->do();
     self::assertSame($folder, $this->userStorage->getFolder($target));
+  }
+
+  /** @return void */
+  public function testBusinessContactFolderCreationSharesTheExclusiveRootLock(): void
+  {
+    $config = $this->createStub(ConfigService::class);
+    $config->method('getConfigValue')->willReturnCallback(static fn(string $key, mixed $default = null): mixed => match ($key) {
+      ConfigConstants::SHARED_FOLDER => 'Shared',
+      ConfigConstants::PROJECTS_FOLDER => 'Projects',
+      ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER => $default,
+      default => null,
+    });
+    $locking = $this->createMock(ILockingProvider::class);
+    $locking->expects($this->once())
+      ->method('acquireLock')
+      ->with('cafevdb:business-contact-folder-root', ILockingProvider::LOCK_EXCLUSIVE);
+    $locking->expects($this->once())
+      ->method('releaseLock')
+      ->with('cafevdb:business-contact-folder-root', ILockingProvider::LOCK_EXCLUSIVE);
+    $container = $this->createStub(ContainerInterface::class);
+    $container->method('get')->willReturnCallback(
+      static fn(string $id): object => match ($id) {
+        ConfigService::class => $config,
+        ILockingProvider::class => $locking,
+        default => throw new LogicException('Unexpected service ' . $id),
+      },
+    );
+
+    $executed = false;
+    UserStorage::synchronizeBusinessContactFolderCreation(
+      $container,
+      '/Shared/Projects/2026/Example/BusinessContacts/acme/alice',
+      static function() use ($container, &$executed): void {
+        UserStorage::synchronizedBusinessContactFolderOperation(
+          $container,
+          static function() use (&$executed): void {
+            $executed = true;
+          },
+        );
+      },
+    );
+
+    self::assertTrue($executed);
+  }
+
+  /** @return void */
+  public function testUnrelatedFolderCreationDoesNotAcquireContactRootLock(): void
+  {
+    $config = $this->createStub(ConfigService::class);
+    $config->method('getConfigValue')->willReturnCallback(static fn(string $key, mixed $default = null): mixed => match ($key) {
+      ConfigConstants::SHARED_FOLDER => 'Shared',
+      ConfigConstants::PROJECTS_FOLDER => 'Projects',
+      ConfigConstants::PROJECT_BUSINESS_CONTACTS_FOLDER => $default,
+      default => null,
+    });
+    $locking = $this->createMock(ILockingProvider::class);
+    $locking->expects($this->never())->method('acquireLock');
+    $locking->expects($this->never())->method('releaseLock');
+    $container = $this->createStub(ContainerInterface::class);
+    $container->method('get')->willReturnCallback(
+      static fn(string $id): object => match ($id) {
+        ConfigService::class => $config,
+        ILockingProvider::class => $locking,
+        default => throw new LogicException('Unexpected service ' . $id),
+      },
+    );
+
+    UserStorage::synchronizeBusinessContactFolderCreation(
+      $container,
+      'Shared/Projects/2026/Example/Participants/alice',
+      static fn(): string => 'created',
+    );
   }
 
   /** @return void */
