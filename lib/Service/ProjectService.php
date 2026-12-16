@@ -1617,7 +1617,7 @@ class ProjectService
               continue;
             }
             $this->entityManager->registerPreFlushAction(
-            new Common\UndoableFileRename($oldFilePath, $newFilePath, true /* gracefully */)
+            new Common\UndoableCloudFileRename($oldFilePath, $newFilePath, $fieldDatum, gracefully: true)
             );
           }
         }

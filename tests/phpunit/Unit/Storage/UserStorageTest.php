@@ -51,8 +51,12 @@ use Psr\Container\ContainerInterface;
 use OCA\CAFEVDB\Common\UndoableFolderCreate;
 use OCA\CAFEVDB\Common\UndoableFolderRename;
 use OCA\CAFEVDB\Common\UndoableParticipantFolderRename;
+use OCA\CAFEVDB\Common\UndoableCloudFileRename;
+use OCA\CAFEVDB\Common\UndoableFileRename;
 use OCA\CAFEVDB\Common\AbstractUndoable;
 use OCA\CAFEVDB\Common\TimeFactory;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType;
+use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Constants;
 use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
@@ -71,6 +75,11 @@ use OCA\RotDrop\Tests\DeprecationException;
 #[Attributes\UsesClass(UndoableFolderCreate::class)]
 #[Attributes\UsesClass(UndoableFolderRename::class)]
 #[Attributes\UsesClass(UndoableParticipantFolderRename::class)]
+#[Attributes\UsesClass(UndoableCloudFileRename::class)]
+#[Attributes\UsesClass(UndoableFileRename::class)]
+#[Attributes\UsesClass(EnumParticipantFieldDataType::class)]
+#[Attributes\UsesClass(Entities\ProjectParticipantField::class)]
+#[Attributes\UsesClass(Entities\ProjectParticipantFieldDatum::class)]
 class UserStorageTest extends TestCase
 {
   use \OCA\CAFEVDB\Tests\Unit\Database\Doctrine\EnableDeprecationsTrait;
@@ -373,6 +382,62 @@ class UserStorageTest extends TestCase
       'destination parent during rename' => [true],
       'destination when assigning first slug' => [false],
     ];
+  }
+
+  /** @return void */
+  public function testCloudFileRenameUpdatesDatumAndUndoRestoresIt(): void
+  {
+    $this->userStorage->ensureFolderChain(['project', 'participants', 'old-person']);
+    $this->userStorage->putContent('project/participants/old-person/old-name.pdf', 'attachment');
+    $field = (new Entities\ProjectParticipantField())
+      ->setDataType(EnumParticipantFieldDataType::CLOUD_FILE);
+    $datum = (new Entities\ProjectParticipantFieldDatum())
+      ->setField($field)
+      ->setOptionValue('old-name.pdf');
+    $action = new UndoableCloudFileRename(
+      'project/participants/old-person/old-name.pdf',
+      'project/participants/new-person/new-name.pdf',
+      $datum,
+      gracefully: true,
+    );
+    $action->initialize($this->mockProvider->getAppContainer());
+
+    $action->do();
+
+    self::assertSame('new-name.pdf', $datum->getOptionValue());
+    self::assertSame(
+      'attachment',
+      $this->userStorage->getContent('project/participants/new-person/new-name.pdf'),
+    );
+
+    $action->undo();
+
+    self::assertSame('old-name.pdf', $datum->getOptionValue());
+    self::assertSame(
+      'attachment',
+      $this->userStorage->getContent('project/participants/old-person/old-name.pdf'),
+    );
+  }
+
+  /** @return void */
+  public function testMissingCloudFileRenameDoesNotUpdateDatum(): void
+  {
+    $field = (new Entities\ProjectParticipantField())
+      ->setDataType(EnumParticipantFieldDataType::CLOUD_FILE);
+    $datum = (new Entities\ProjectParticipantFieldDatum())
+      ->setField($field)
+      ->setOptionValue('old-name.pdf');
+    $action = new UndoableCloudFileRename(
+      'project/participants/old-person/old-name.pdf',
+      'project/participants/new-person/new-name.pdf',
+      $datum,
+      gracefully: true,
+    );
+    $action->initialize($this->mockProvider->getAppContainer());
+
+    $action->do();
+
+    self::assertSame('old-name.pdf', $datum->getOptionValue());
   }
 
   /**
