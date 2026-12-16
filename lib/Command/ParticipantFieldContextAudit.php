@@ -323,6 +323,24 @@ class ParticipantFieldContextAudit extends Command
           ];
           continue;
         }
+        if (!$sourceExists && !$sourceNodeExists && $destinationExists
+            && $participant->hasParticipationContext(ParticipationContext::PARTICIPANTS)
+            && $participant->hasParticipationContext(ParticipationContext::ASSOCIATES)) {
+          if ($this->isVerifiedCompletedDualRoleMigration(
+            $project,
+            $participant,
+            $fieldsService,
+            $storage,
+            $businessFolder,
+          )) {
+            continue;
+          }
+          $result['conflicts'][] = [
+            'path' => $businessFolder,
+            'reason' => 'dual_role_destination_unverified',
+          ];
+          continue;
+        }
         if ($sourceExists) {
           $result['folder_moves'][] = [$sourceFolder, $businessFolder];
           if ($participant->hasParticipationContext(ParticipationContext::PARTICIPANTS)) {
@@ -653,6 +671,68 @@ class ParticipantFieldContextAudit extends Command
       $source,
       $destination,
     );
+  }
+
+  /**
+   * @param Entities\Project $project
+   * @param Entities\ProjectParticipant $participant
+   * @param ProjectParticipantFieldsService $fieldsService
+   * @param UserStorage $storage
+   * @param string $businessFolder
+   *
+   * @return bool
+   */
+  private function isVerifiedCompletedDualRoleMigration(
+    Entities\Project $project,
+    Entities\ProjectParticipant $participant,
+    ProjectParticipantFieldsService $fieldsService,
+    UserStorage $storage,
+    string $businessFolder,
+  ): bool {
+    $verified = false;
+    foreach ($project->getParticipantFields() as $field) {
+      if (!in_array($field->getDataType(), [FieldDataType::CLOUD_FILE, FieldDataType::CLOUD_FOLDER], true)) {
+        continue;
+      }
+      $fieldName = $fieldsService->getFileSystemFieldName($field);
+      if ($fieldName === null || $fieldName === '') {
+        continue;
+      }
+      if ($field->getDataType() === FieldDataType::CLOUD_FOLDER
+          || $field->getMultiplicity() !== FieldMultiplicity::SIMPLE) {
+        $path = $businessFolder . UserStorage::PATH_SEP . $fieldName;
+        $hasParticipantData = false;
+        foreach ($field->getFieldData() as $datum) {
+          if ($datum->getProjectParticipant() === $participant) {
+            $hasParticipantData = true;
+            break;
+          }
+        }
+        if (!$hasParticipantData) {
+          continue;
+        }
+        if ($storage->getFolder($path) === null) {
+          return false;
+        }
+        $verified = true;
+        continue;
+      }
+      foreach ($field->getFieldData() as $datum) {
+        if ($datum->getProjectParticipant() !== $participant) {
+          continue;
+        }
+        $fileName = $datum->getOptionValue();
+        if ($fileName === null || $fileName === '') {
+          continue;
+        }
+        $path = $businessFolder . UserStorage::PATH_SEP . $fileName;
+        if (!$storage->get($path) instanceof File) {
+          return false;
+        }
+        $verified = true;
+      }
+    }
+    return $verified;
   }
 
   /**
