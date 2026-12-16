@@ -178,6 +178,8 @@ final class UndoableBusinessContactMigrationTest extends TestCase
     $provider = MockProvider::create($this);
     $paths = ['created' => true, 'created/deep' => true];
     $createdDeleteCalls = 0;
+    $root = $this->createStub(Folder::class);
+    $root->method('getPath')->willReturn('/user/files');
     $createdFolder = $this->createMock(Folder::class);
     $createdFolder->method('getDirectoryListing')->willReturn([]);
     $createdFolder->expects(self::exactly(2))
@@ -210,13 +212,20 @@ final class UndoableBusinessContactMigrationTest extends TestCase
         bool $useCache = false,
         bool $throw = false,
       ) use (
+        $root,
         &$paths,
         $folders,
       ): ?Node {
-        return $path !== null && isset($paths[$path]) ? $folders[$path] : null;
+        if ($path === null) {
+          return $root;
+        }
+        return isset($paths[$path]) ? $folders[$path] : null;
       },
     );
+    $mountManager = $this->createStub(IMountManager::class);
+    $mountManager->method('findIn')->willReturn([]);
     $provider->registerClassInstance(UserStorage::class, $storage, global: true);
+    $provider->registerClassInstance(IMountManager::class, $mountManager, global: true);
 
     $action = new UndoableBusinessContactMigration('source', 'created/deep/target');
     (new ReflectionProperty($action, 'createdParents'))->setValue($action, ['created', 'created/deep']);
