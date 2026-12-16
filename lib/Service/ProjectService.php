@@ -527,7 +527,7 @@ class ProjectService
       case ProjectType::PERMANENT:
         return [ $project['name'], ];
       case ProjectType::TEMPLATE:
-        return [ $this->l->t('templates'), $project['name'] ];
+        return [ $this->appL10n()->t('templates'), $project['name'] ];
     }
     return null;
   }

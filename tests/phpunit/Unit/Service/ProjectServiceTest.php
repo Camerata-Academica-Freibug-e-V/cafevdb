@@ -150,6 +150,25 @@ class ProjectServiceTest extends TestCase
     $service->assertAllowedProjectName('Vorlagen', ProjectType::PERMANENT);
   }
 
+  /** @return void */
+  public function testTemplateProjectPathUsesOrchestraLocale(): void
+  {
+    $userL10n = $this->createStub(IL10N::class);
+    $userL10n->method('t')->willReturn('templates');
+    $appL10n = $this->createMock(IL10N::class);
+    $appL10n->expects($this->once())->method('t')->with('templates')->willReturn('Vorlagen');
+    $config = $this->createStub(ConfigService::class);
+    $config->method('getAppL10n')->willReturn($appL10n);
+    $service = (new ReflectionClass(ProjectService::class))->newInstanceWithoutConstructor();
+    (new ReflectionProperty(ProjectService::class, 'configService'))->setValue($service, $config);
+    (new ReflectionProperty(ProjectService::class, 'l'))->setValue($service, $userL10n);
+
+    self::assertSame(
+      ['Vorlagen', 'Sample'],
+      $service->getProjectPathComponents(['type' => ProjectType::TEMPLATE, 'name' => 'Sample']),
+    );
+  }
+
   /**
    * @param string $oldSlug
    * @param string $newSlug
