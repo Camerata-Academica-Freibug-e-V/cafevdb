@@ -1267,8 +1267,21 @@ class ProjectService
             continue;
           }
           foreach ($organizationNode->getDirectoryListing() as $retainedNode) {
-            if ($retainedNode instanceof \OCP\Files\Folder
-                && $retainedNode->getName() !== $currentSlug) {
+            if (!$retainedNode instanceof \OCP\Files\Folder
+                || $retainedNode->getName() === $currentSlug) {
+              continue;
+            }
+            $retainedSlug = $retainedNode->getName();
+            $hasActiveAssociate = false;
+            foreach ($project->getParticipants() as $participant) {
+              $peerMusician = $participant->getMusician();
+              if ($peerMusician->getUserIdSlug() === $retainedSlug
+                  && $participant->hasParticipationContext(ParticipationContext::ASSOCIATES)) {
+                $hasActiveAssociate = true;
+                break;
+              }
+            }
+            if (!$hasActiveAssociate) {
               throw new RuntimeException('Different organizations map to the same retained folder: ' . $component);
             }
           }
