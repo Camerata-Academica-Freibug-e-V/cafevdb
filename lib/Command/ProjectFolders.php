@@ -174,8 +174,11 @@ class ProjectFolders extends Command
     /** @var UserStorage $userStorage */
     $userStorage = $this->appContainer->get(UserStorage::class);
     $skeletonFolders = $projectService->getProjectSkeletonPaths();
-    foreach ($skeletonFolders as $skeletonFolder) {
-      $userStorage->ensureFolder($skeletonFolder);
+    foreach ($skeletonFolders as $folderType => $skeletonFolder) {
+      $userStorage->ensureFolder(
+        $skeletonFolder,
+        preserveFiles: $folderType === ProjectService::FOLDER_TYPE_BUSINESS_CONTACTS,
+      );
     }
 
     /** @var Repositories\ProjectsRepository $projectsRepository */
