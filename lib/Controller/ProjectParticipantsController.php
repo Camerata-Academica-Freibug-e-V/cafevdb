@@ -642,9 +642,7 @@ class ProjectParticipantsController extends Controller
         $field = $this->getDatabaseRepository(Entities\ProjectParticipantField::class)->find($fieldId);
         $fieldDataType = $field->getDataType();
         $multiplicity = $field->getMultiplicity();
-        $context = $field->getParticipationContext() === ParticipationContext::ASSOCIATES
-          ? ParticipationContext::ASSOCIATES
-          : ParticipationContext::PARTICIPANTS;
+        $context = $this->projectService->fieldFolderContext($field, $project, $musician);
 
         $folderPath = $filePath = '';
 
