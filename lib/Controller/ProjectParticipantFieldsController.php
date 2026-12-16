@@ -570,13 +570,20 @@ class ProjectParticipantFieldsController extends Controller
                   $receivableDatum = $fieldData->first();
                   $receivableAmounts[$musicianId] = $receivableDatum->getOptionValue();
                   if (!empty($receivableDatum->getSupportingDocument())) {
-                    $projectService = $this->di(ProjectService::class);
-                    $context = $projectService->fieldFolderContext($field, $participant->getProject(), $musician);
-                    $projectService->ensureParticipantFolder(
-                      $participant->getProject(),
-                      $musician,
-                      context: $context,
-                    );
+                    try {
+                      $projectService = $this->di(ProjectService::class);
+                      $context = $projectService->fieldFolderContext($field, $participant->getProject(), $musician);
+                      $projectService->ensureParticipantFolder(
+                        $participant->getProject(),
+                        $musician,
+                        context: $context,
+                      );
+                    } catch (Throwable $folderSetupException) {
+                      $this->logException($folderSetupException);
+                      $messages[] = $this->l->t(
+                        'Warning: Receivables were updated, but the supporting-document folder could not be prepared. See the application log for details.',
+                      );
+                    }
                   }
                 }
               } else {

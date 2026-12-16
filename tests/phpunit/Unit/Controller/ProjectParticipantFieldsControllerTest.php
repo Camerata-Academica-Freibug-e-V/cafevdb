@@ -25,6 +25,7 @@
 namespace OCA\CAFEVDB\Tests\Unit\Controller;
 
 use DateTimeImmutable;
+use RuntimeException;
 use Throwable;
 
 use PHPUnit\Framework\Attributes;
@@ -92,6 +93,8 @@ use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantField::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantFieldDataOption::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantFieldDatum::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\DatabaseStorageFile::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\EncryptedFile::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankAccount::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DatabaseStorageTimestampListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\StorageChangeCollector::class)]
@@ -378,6 +381,40 @@ class ProjectParticipantFieldsControllerTest extends TestCase
     $this->assertEquals(0, $data->skipped);
     $this->assertEquals([$this->musician->getPublicName(firstNameFirst: true)], array_values($data->musicians));
     $this->assertEquals(1, count($data->receivables));
+
+    $datum = $this->field->getFieldData()->first();
+    self::assertInstanceOf(Entities\ProjectParticipantFieldDatum::class, $datum);
+    $receivable = $datum->getDataOption();
+    self::assertNotNull($receivable);
+    $supportingDocument = (new Entities\DatabaseStorageFile())
+      ->setName('support.pdf')
+      ->setFile(new Entities\EncryptedFile('support.pdf', 'supporting document', 'application/pdf', $this->musician));
+    $datum->setSupportingDocument($supportingDocument);
+    $this->entityManager->flush();
+
+    $projectService = $this->createMock(\OCA\CAFEVDB\Service\ProjectService::class);
+    $projectService->expects($this->once())
+      ->method('fieldFolderContext')
+      ->willReturn(\OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationContext::ASSOCIATES);
+    $projectService->expects($this->once())
+      ->method('ensureParticipantFolder')
+      ->willThrowException(new RuntimeException('Business-contact path is occupied by a file'));
+    $this->mockProvider->registerClassInstance(\OCA\CAFEVDB\Service\ProjectService::class, $projectService);
+
+    $data['key'] = (string)$receivable->getKey();
+    $response = $this->controller->serviceSwitch(
+      Controller\EnumParticipantFieldRequestTopic::OPTION->value,
+      Controller\EnumParticipantFieldRequestSubTopic::REGENERATE->value,
+      data: $data,
+    );
+    self::assertInstanceOf(Http\JSONResponse::class, $response);
+    self::assertSame(Http::STATUS_OK, $response->getStatus());
+    $data = $response->getData();
+    self::assertInstanceOf(DTO\ReceivablesStatistics::class, $data);
+    self::assertStringContainsString(
+      'supporting-document folder could not be prepared',
+      implode(' ', $data->messages),
+    );
   }
 
   /** @return void */
