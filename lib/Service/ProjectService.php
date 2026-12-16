@@ -1272,16 +1272,16 @@ class ProjectService
               continue;
             }
             $retainedSlug = $retainedNode->getName();
-            $hasActiveAssociate = false;
+            $isRetainedRegularOnly = false;
             foreach ($project->getParticipants() as $participant) {
               $peerMusician = $participant->getMusician();
               if ($peerMusician->getUserIdSlug() === $retainedSlug
-                  && $participant->hasParticipationContext(ParticipationContext::ASSOCIATES)) {
-                $hasActiveAssociate = true;
+                  && !$participant->hasParticipationContext(ParticipationContext::ASSOCIATES)) {
+                $isRetainedRegularOnly = true;
                 break;
               }
             }
-            if (!$hasActiveAssociate) {
+            if ($isRetainedRegularOnly) {
               throw new RuntimeException('Different organizations map to the same retained folder: ' . $component);
             }
           }

@@ -730,9 +730,14 @@ class ProjectServiceTest extends TestCase
         default => null,
       },
     );
-    $project->method('getParticipants')->willReturn(new ArrayCollection());
     $musician = $this->createStub(Entities\Musician::class);
     $musician->method('getUserIdSlug')->willReturn('person');
+    $peerMusician = $this->createStub(Entities\Musician::class);
+    $peerMusician->method('getUserIdSlug')->willReturn('other-person');
+    $peerParticipant = $this->createStub(Entities\ProjectParticipant::class);
+    $peerParticipant->method('getMusician')->willReturn($peerMusician);
+    $peerParticipant->method('hasParticipationContext')->willReturn(false);
+    $project->method('getParticipants')->willReturn(new ArrayCollection([$peerParticipant]));
 
     $peer = $this->createStub(Folder::class);
     $peer->method('getName')->willReturn('other-person');
