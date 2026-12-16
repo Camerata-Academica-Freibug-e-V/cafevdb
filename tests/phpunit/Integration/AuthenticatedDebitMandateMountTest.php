@@ -367,24 +367,27 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       );
     } finally {
       try {
-        if ($migrationsApplied && $this->entityManager->isTransactionActive()) {
-          $this->entityManager->rollback();
+        try {
+          if ($migrationsApplied && $this->entityManager->isTransactionActive()) {
+            $this->entityManager->rollback();
+          }
+        } finally {
+          Filesystem::tearDown();
+          if ($mockProvider !== null) {
+            $mockProvider->registerClassInstance(IUserConfig::class, $userConfig, global: true);
+          }
+          if ($folderId !== null) {
+            $folderManager->removeFolder($folderId);
+          }
+          if ($user instanceof IUser) {
+            $user->delete();
+          }
+          if ($group instanceof IGroup) {
+            $group->delete();
+          }
+          $session->logout();
+          Entities\DatabaseStorageFile::clearOrphans();
         }
-        Filesystem::tearDown();
-        if ($mockProvider !== null) {
-          $mockProvider->registerClassInstance(IUserConfig::class, $userConfig, global: true);
-        }
-        if ($folderId !== null) {
-          $folderManager->removeFolder($folderId);
-        }
-        if ($user instanceof IUser) {
-          $user->delete();
-        }
-        if ($group instanceof IGroup) {
-          $group->delete();
-        }
-        $session->logout();
-        Entities\DatabaseStorageFile::clearOrphans();
       } finally {
         try {
           if ($providerRegistry !== null) {
