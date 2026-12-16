@@ -48,9 +48,12 @@ use OCA\GroupFolders\Folder\FolderManager;
 use OCA\GroupFolders\Mount\FolderStorageManager;
 use OC\Files\Filesystem;
 use OC\Files\Mount\MountPoint;
+use OC\Files\View;
+use OC\Lock\DBLockingProvider;
 use OC\EventDispatcher\EventDispatcher;
 use OC\EventDispatcher\ServiceEventListener;
 use OCP\App\IAppManager;
+use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\Authentication\LoginCredentials\IStore as ICredentialsStore;
 use OCP\Config\IUserConfig;
 use OCP\EventDispatcher\IEventDispatcher;
@@ -71,6 +74,7 @@ use OCP\Console\IInput;
 use OCP\Console\IOutput;
 use OCP\L10N\IFactory as IL10NFactory;
 use OCP\Lock\LockedException;
+use OCP\Lock\ILockingProvider;
 use OCP\Server;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
@@ -433,32 +437,65 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $participant = $root->get($participantPath);
     self::assertInstanceOf(Folder::class, $participant);
     $folder = $participant->newFolder('LockRegression');
+    $source = $participant->newFile('source-lock-test.txt', 'source');
+    $sourcePath = $participantPath . '/source-lock-test.txt';
     $path = $participantPath . '/LockRegression';
+    self::assertInstanceOf(DBLockingProvider::class, Server::get(ILockingProvider::class));
+    $competingProvider = new DBLockingProvider(
+      Server::get(IDBConnection::class),
+      Server::get(ITimeFactory::class),
+      cacheSharedLocks: false,
+    );
+    $competingView = new View($root->getPath());
+    (new ReflectionProperty(View::class, 'lockingProvider'))->setValue($competingView, $competingProvider);
     $entityManager->beginTransaction();
     $entityManager->beginTransaction();
     $entityManager->holdTransactionLock($path, static fn() => $storage->lockPathExclusive($path));
     $entityManager->commit();
-    try {
-      $folder->newFile('blocked.txt', 'blocked');
-      self::fail('A locked field folder must reject concurrent files.');
-    } catch (LockedException $exception) {
-      self::assertFalse($folder->nodeExists('blocked.txt'));
-    }
+    $this->assertConcurrentOperationBlocked(
+      $competingProvider,
+      static fn() => $competingView->file_put_contents($path . '/blocked.txt', 'blocked'),
+    );
+    $this->assertConcurrentOperationBlocked(
+      $competingProvider,
+      static fn() => $competingView->rename($sourcePath, $path . '/moved.txt'),
+    );
+    $this->assertConcurrentOperationBlocked(
+      $competingProvider,
+      static fn() => $competingView->copy($sourcePath, $path . '/copied.txt'),
+    );
+    self::assertTrue($participant->nodeExists('source-lock-test.txt'));
+    self::assertSame([], $folder->getDirectoryListing());
     $entityManager->commit();
     $folder->newFile('after-commit.txt', 'allowed')->delete();
     $folder->delete();
+    $source->delete();
 
     $missingPath = $participantPath . '/MissingLockRegression';
     $entityManager->beginTransaction();
     $entityManager->holdTransactionLock($missingPath, static fn() => $storage->lockPathExclusive($missingPath));
-    try {
-      $participant->newFolder('MissingLockRegression');
-      self::fail('A locked missing field folder must not be created.');
-    } catch (LockedException $exception) {
-      self::assertFalse($participant->nodeExists('MissingLockRegression'));
-    }
+    $this->assertConcurrentOperationBlocked($competingProvider, static fn() => $competingView->mkdir($missingPath));
+    self::assertFalse($participant->nodeExists('MissingLockRegression'));
     $entityManager->commit();
     $participant->newFolder('MissingLockRegression')->delete();
+  }
+
+  /**
+   * @param DBLockingProvider $provider
+   * @param callable $operation
+   *
+   * @return void
+   */
+  private function assertConcurrentOperationBlocked(DBLockingProvider $provider, callable $operation): void
+  {
+    try {
+      $operation();
+      self::fail('A concurrent operation must not modify a locked field folder.');
+    } catch (LockedException $exception) {
+      self::assertNotSame('', $exception->getMessage());
+    } finally {
+      $provider->releaseAll();
+    }
   }
 
   /**

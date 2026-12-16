@@ -225,8 +225,9 @@ final class CloudFieldContextMoveTest extends TestCase
       },
     );
     $manager->method('holdTransactionLock')->willReturnCallback(
-      static function(string $path, Closure $acquire): void {
+      static function(string $path, Closure $acquire, Closure $check): void {
         $acquire();
+        $check();
       },
     );
     $service = $this->getMockBuilder(ProjectParticipantFieldsService::class)

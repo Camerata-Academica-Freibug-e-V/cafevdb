@@ -192,17 +192,60 @@ class UserStorage
     if ($locking instanceof NoopLockingProvider || $this->userFolder === null) {
       throw new RuntimeException('File locking must be enabled for cloud field context changes.');
     }
-    $view = new View($this->userFolder->getPath());
-    [$storage] = $view->resolvePath($path);
-    if ($storage === null || !$storage->instanceOfStorage(ILockingStorage::class)
-        || !$view->lockFile($path, ILockingProvider::LOCK_EXCLUSIVE)) {
-      throw new RuntimeException('Cannot lock cloud field path: ' . $path);
+    $parts = explode(self::PATH_SEP, trim(self::normalizePath($path), self::PATH_SEP));
+    if ($parts === ['']) {
+      throw new RuntimeException('Cannot lock an empty cloud field path.');
     }
-    return static function() use ($view, $path): void {
-      if (!$view->unlockFile($path, ILockingProvider::LOCK_EXCLUSIVE)) {
-        throw new RuntimeException('Cannot unlock cloud field path: ' . $path);
+    $absolutePath = $this->userFolder->getPath();
+    $locks = [];
+    try {
+      foreach ($parts as $index => $part) {
+        $absolutePath .= self::PATH_SEP . $part;
+        $view = new View($absolutePath);
+        [$storage] = $view->resolvePath('/');
+        if ($storage === null || !$storage->instanceOfStorage(ILockingStorage::class)
+            || !$view->lockFile('/', ILockingProvider::LOCK_SHARED)) {
+          throw new RuntimeException('Cannot lock cloud field path: ' . $absolutePath);
+        }
+        $locks[] = [$view, ILockingProvider::LOCK_SHARED];
+        if ($index === count($parts) - 1) {
+          if (!$view->changeLock('/', ILockingProvider::LOCK_EXCLUSIVE)) {
+            throw new RuntimeException('Cannot lock cloud field path: ' . $absolutePath);
+          }
+          $locks[array_key_last($locks)][1] = ILockingProvider::LOCK_EXCLUSIVE;
+        }
       }
-    };
+    } catch (Throwable $exception) {
+      try {
+        self::releasePathLocks($locks);
+      } catch (Throwable $releaseException) {
+        throw new RuntimeException('Cannot release partially acquired cloud field locks: ' . $releaseException->getMessage(), 0, $exception);
+      }
+      throw $exception;
+    }
+    return static fn() => self::releasePathLocks($locks);
+  }
+
+  /**
+   * @param array $locks
+   *
+   * @return void
+   */
+  private static function releasePathLocks(array $locks):void
+  {
+    $failure = null;
+    foreach (array_reverse($locks) as [$view, $type]) {
+      try {
+        if (!$view->unlockFile('/', $type)) {
+          throw new RuntimeException('Cannot unlock cloud field path: ' . $view->getAbsolutePath('/'));
+        }
+      } catch (Throwable $exception) {
+        $failure ??= $exception;
+      }
+    }
+    if ($failure !== null) {
+      throw $failure;
+    }
   }
 
   /**

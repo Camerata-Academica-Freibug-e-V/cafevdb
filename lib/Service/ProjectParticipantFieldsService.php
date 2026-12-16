@@ -734,21 +734,11 @@ class ProjectParticipantFieldsService
               throw new RuntimeException('Cannot change a cloud field context more than once in one transaction.');
             }
             foreach (array_keys($guardedFolders) as $path) {
-              $this->entityManager->holdTransactionLock($path, static fn() => $storage->lockPathExclusive($path));
-              $folder = $storage->get($path);
-              if ($folder === null) {
-                continue;
-              }
-              if (!$folder instanceof CloudFiles\Folder) {
-                throw new RuntimeException('Unexpected node type for cloud field data: ' . $path);
-              }
-              $contents = array_filter(
-                $folder->getDirectoryListing(),
-                static fn(CloudFiles\Node $entry): bool => $entry->getName() !== Constants::README_NAME,
+              $this->entityManager->holdTransactionLock(
+                $path,
+                static fn() => $storage->lockPathExclusive($path),
+                static fn() => self::assertSkippedCloudFieldFolderEmpty($storage, $path),
               );
-              if ($contents !== []) {
-                throw new RuntimeException('Cloud field data belongs to a person outside the new context: ' . $path);
-              }
             }
           },
         ));
@@ -763,6 +753,30 @@ class ProjectParticipantFieldsService
       }
     } finally {
       $this->enableFilter(EntityManager::SOFT_DELETEABLE_FILTER, $state);
+    }
+  }
+
+  /**
+   * @param UserStorage $storage
+   * @param string $path
+   *
+   * @return void
+   */
+  private static function assertSkippedCloudFieldFolderEmpty(UserStorage $storage, string $path):void
+  {
+    $folder = $storage->get($path);
+    if ($folder === null) {
+      return;
+    }
+    if (!$folder instanceof CloudFiles\Folder) {
+      throw new RuntimeException('Unexpected node type for cloud field data: ' . $path);
+    }
+    $contents = array_filter(
+      $folder->getDirectoryListing(),
+      static fn(CloudFiles\Node $entry): bool => $entry->getName() !== Constants::README_NAME,
+    );
+    if ($contents !== []) {
+      throw new RuntimeException('Cloud field data belongs to a person outside the new context: ' . $path);
     }
   }
 

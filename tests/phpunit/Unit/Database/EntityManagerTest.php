@@ -25,6 +25,7 @@
 namespace OCA\CAFEVDB\Tests\Unit\Database;
 
 use ReflectionMethod;
+use RuntimeException;
 
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes;
@@ -63,6 +64,7 @@ use OCA\CAFEVDB\Wrapped\Doctrine\ORM\EntityManagerInterface;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\RepositoryFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EncryptionServiceBound::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EntityManagerBoundEvent::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Events\EntityManagerClosedEvent::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ConfigService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\EncryptionService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\L10N\BiDirectionalL10N::class)]
@@ -160,6 +162,40 @@ class EntityManagerTest extends TestCase
       $this->entityManager->rollback();
     }
     self::assertSame(1, $released);
+  }
+
+  /** @return void */
+  public function testTransactionLockRechecksBeforeOutermostCommit(): void
+  {
+    $clean = true;
+    $released = false;
+    $this->entityManager->beginTransaction();
+    $this->entityManager->beginTransaction();
+    $this->entityManager->holdTransactionLock(
+      'folder',
+      static function() use (&$released): \Closure {
+        return static function() use (&$released): void {
+          $released = true;
+        };
+      },
+      static function() use (&$clean): void {
+        if (!$clean) {
+          throw new RuntimeException('Folder changed');
+        }
+      },
+    );
+    $this->entityManager->commit();
+    $clean = false;
+    try {
+      $this->entityManager->commit();
+      self::fail('A late change must prevent the outer transaction from committing.');
+    } catch (RuntimeException $exception) {
+      self::assertSame('Folder changed', $exception->getMessage());
+      self::assertFalse($released);
+    } finally {
+      $this->entityManager->rollback();
+    }
+    self::assertTrue($released);
   }
 
   /** @return array */

@@ -195,6 +195,9 @@ class EntityManager extends AbstractEntityManager
   /** @var array<string, Closure> */
   private array $transactionLocks = [];
 
+  /** @var array<int, array<string, Closure>> */
+  private array $transactionLockChecks = [];
+
   /** @var IEventDispatcher */
   protected $eventDispatcher;
 
@@ -1012,10 +1015,11 @@ class EntityManager extends AbstractEntityManager
    *
    * @param string $key Lock identity.
    * @param Closure $acquire Returns a closure which releases the lock.
+   * @param ?Closure $check Recheck protected state immediately before each commit.
    *
    * @return void
    */
-  public function holdTransactionLock(string $key, Closure $acquire):void
+  public function holdTransactionLock(string $key, Closure $acquire, ?Closure $check = null):void
   {
     if (!$this->isOwnTransactionActive()
         || $this->getOwnTransactionNestingLevel() !== $this->getTransactionNestingLevel()) {
@@ -1023,6 +1027,10 @@ class EntityManager extends AbstractEntityManager
     }
     if (!isset($this->transactionLocks[$key])) {
       $this->transactionLocks[$key] = $acquire();
+    }
+    if ($check !== null) {
+      $this->transactionLockChecks[$this->transactionNestingLevel][$key] = $check;
+      $check();
     }
   }
 
@@ -1037,6 +1045,7 @@ class EntityManager extends AbstractEntityManager
         $this->logException($exception, 'Unable to release transaction lock ' . $key);
       }
     }
+    $this->transactionLockChecks = [];
   }
 
   /**
@@ -1153,8 +1162,18 @@ class EntityManager extends AbstractEntityManager
     $this->executePreFlushActions();
     // execute all pre-commit action of the current level
     $this->executePreCommitActions();
+    foreach ($this->transactionLockChecks as $checks) {
+      foreach ($checks as $check) {
+        $check();
+      }
+    }
     parent::commit();
-    --$this->transactionNestingLevel;
+    $level = $this->transactionNestingLevel--;
+    if ($this->transactionNestingLevel > 0 && isset($this->transactionLockChecks[$level])) {
+      $this->transactionLockChecks[$this->transactionNestingLevel] ??= [];
+      $this->transactionLockChecks[$this->transactionNestingLevel] += $this->transactionLockChecks[$level];
+      unset($this->transactionLockChecks[$level]);
+    }
     if (!$this->isTransactionActive()) {
       $this->releaseTransactionLocks();
       // execute non-undoable actions after the final commit succeeded.
@@ -1180,6 +1199,7 @@ class EntityManager extends AbstractEntityManager
     // @todo we probably have to check if there is something to roll-back.
     parent::rollback();
     $level = --$this->transactionNestingLevel;
+    unset($this->transactionLockChecks[$level + 1]);
     if (!$this->isTransactionActive()) {
       $this->storageChanges->discard();
     }
