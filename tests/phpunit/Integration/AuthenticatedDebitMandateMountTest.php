@@ -435,6 +435,7 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     EntityManager $entityManager,
     UserStorage $storage,
   ): void {
+    self::assertSame($root->getPath(), $storage->getRoot()?->getPath(), 'The lock and competing view must use the same user root.');
     $participant = $root->get($participantPath);
     self::assertInstanceOf(Folder::class, $participant);
     $folder = $participant->newFolder('LockRegression');
@@ -448,6 +449,10 @@ class AuthenticatedDebitMandateMountTest extends TestCase
     $entityManager->beginTransaction();
     $entityManager->holdTransactionLock($path, static fn() => $storage->lockPathExclusive($path));
     $entityManager->commit();
+    $this->assertConcurrentOperationBlocked(
+      $competingProvider,
+      static fn() => $competingView->lockFile($path, ILockingProvider::LOCK_SHARED),
+    );
     $this->assertConcurrentOperationBlocked(
       $competingProvider,
       static fn() => $competingView->file_put_contents($path . '/blocked.txt', 'blocked'),
@@ -505,8 +510,8 @@ class AuthenticatedDebitMandateMountTest extends TestCase
   private function assertConcurrentOperationBlocked(ILockingProvider $provider, callable $operation): void
   {
     try {
-      $operation();
-      self::fail('A concurrent operation must not modify a locked field folder.');
+      $result = $operation();
+      self::fail('A concurrent operation must not modify a locked field folder; result: ' . var_export($result, true));
     } catch (LockedException $exception) {
       self::assertNotSame('', $exception->getMessage());
     } finally {
