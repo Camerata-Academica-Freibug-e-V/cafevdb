@@ -126,7 +126,14 @@ class UndoableBusinessContactMigration extends AbstractFileSystemUndoable
     if (!$parent instanceof Folder) {
       throw new RuntimeException('Migration parent is not a folder: ' . $parentPath);
     }
-    $parent->newFolder(basename($path));
+    try {
+      $parent->newFolder(basename($path));
+    } catch (Throwable $exception) {
+      if ($this->userStorage->get($path) instanceof Folder) {
+        $this->createdParents[] = $path;
+      }
+      throw $exception;
+    }
   }
 
   /** @return void */

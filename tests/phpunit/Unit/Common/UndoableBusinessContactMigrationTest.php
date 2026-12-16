@@ -35,6 +35,75 @@ use OCA\CAFEVDB\Tests\MockProvider;
 final class UndoableBusinessContactMigrationTest extends TestCase
 {
   /** @return void */
+  public function testDoRemovesFolderCreatedBeforePostCreateFailure(): void
+  {
+    $provider = MockProvider::create($this);
+    $folderExists = false;
+    $root = $this->createMock(Folder::class);
+    $root->method('getPath')->willReturn('/user/files');
+    $root->expects($this->once())
+      ->method('newFolder')
+      ->with('created')
+      ->willReturnCallback(static function() use (&$folderExists): Folder {
+        $folderExists = true;
+        throw new RuntimeException('Post-create listener failed.');
+      });
+
+    $created = $this->createMock(Folder::class);
+    $created->method('getDirectoryListing')->willReturn([]);
+    $created->expects($this->once())
+      ->method('delete')
+      ->willReturnCallback(static function() use (&$folderExists): void {
+        $folderExists = false;
+      });
+    $mountManager = $this->createMock(IMountManager::class);
+    $mountManager->expects($this->once())->method('findIn')->with('/user/files/created/')->willReturn([]);
+
+    $storage = $this->createStub(UserStorage::class);
+    $storage->method('getFolder')->willReturnCallback(
+      static function(string $path) use (
+        &$folderExists,
+        $created,
+      ): ?Folder {
+        return $path === 'created' && $folderExists ? $created : null;
+      },
+    );
+    $storage->method('get')->willReturnCallback(
+      static function (
+        ?string $path,
+        ?string $type = null,
+        bool $useCache = false,
+        bool $throw = false,
+      ) use (
+        $root,
+        $created,
+        &$folderExists,
+      ): ?Node {
+        if ($path === null) {
+          return $root;
+        }
+        if ($path === 'created' && $folderExists) {
+          return $created;
+        }
+        return null;
+      },
+    );
+    $provider->registerClassInstance(UserStorage::class, $storage, global: true);
+    $provider->registerClassInstance(IMountManager::class, $mountManager, global: true);
+
+    $action = new UndoableBusinessContactMigration('source', 'created/target');
+    $action->initialize($provider->getAppContainer());
+
+    try {
+      $action->do();
+      self::fail('A post-create listener failure must fail the migration action.');
+    } catch (RuntimeException $exception) {
+      self::assertSame('Post-create listener failed.', $exception->getMessage());
+    }
+    self::assertFalse($folderExists);
+  }
+
+  /** @return void */
   public function testUndoReportsFolderThatRemainsAfterDelete(): void
   {
     $provider = MockProvider::create($this);
