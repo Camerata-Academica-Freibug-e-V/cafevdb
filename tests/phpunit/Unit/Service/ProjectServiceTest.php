@@ -409,6 +409,8 @@ class ProjectServiceTest extends TestCase
       ->with('/Project/BusinessContacts/_NoOrganization/person', true);
     $transliterator = $this->createStub(Transliterator::class);
     $transliterator->method('transliterate')->willReturn('!!!');
+    $config = $this->createStub(ConfigService::class);
+    $config->method('getProjectBusinessContactsFolder')->willReturn('BusinessContacts');
     $service = $this->getMockBuilder(ProjectService::class)
       ->disableOriginalConstructor()
       ->onlyMethods(['ensureProjectFolders', 'assertBusinessContactOrganizationNoCollision'])
@@ -419,6 +421,7 @@ class ProjectServiceTest extends TestCase
     (new ReflectionProperty(ProjectService::class, 'musicianService'))->setValue($service, $musicians);
     (new ReflectionProperty(ProjectService::class, 'userStorage'))->setValue($service, $storage);
     (new ReflectionProperty(ProjectService::class, 'transliterator'))->setValue($service, $transliterator);
+    (new ReflectionProperty(ProjectService::class, 'configService'))->setValue($service, $config);
     (new ReflectionProperty(ProjectService::class, 'skeletonPaths'))->setValue($service, [
       ProjectService::FOLDER_TYPE_PARTICIPANTS_TEMPLATE => '/Templates/Participants',
     ]);
