@@ -26,6 +26,8 @@ namespace OCA\CAFEVDB\Tests\Unit\PageRenderer;
 
 use DateTimeImmutable;
 use DOMDocument;
+use ReflectionMethod;
+use ReflectionProperty;
 
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes;
@@ -323,10 +325,10 @@ class ProjectParticipantFieldsTest extends TestCase
       ->method('ensureFolder')
       ->with($folderPath, true)
       ->willThrowException(new AlreadyExistsException('A file already occupies the path.'));
-    (new \ReflectionProperty(PageRenderer\ProjectParticipantFields::class, 'userStorage'))
+    (new ReflectionProperty(PageRenderer\ProjectParticipantFields::class, 'userStorage'))
       ->setValue($this->renderer, $userStorage);
 
-    $method = new \ReflectionMethod($this->renderer, 'ensureCloudFolderForRendering');
+    $method = new ReflectionMethod($this->renderer, 'ensureCloudFolderForRendering');
     $message = $method->invoke($this->renderer, $folderPath);
 
     self::assertIsString($message);
