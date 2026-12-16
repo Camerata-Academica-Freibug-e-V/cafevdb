@@ -350,13 +350,26 @@ class ParticipantFieldContextAudit extends Command
               continue;
             }
             if ($storage->getFolder($path) !== null) {
-              $this->planDataMove(
-                $result,
-                $plannedDataMoves,
-                $conflictedDataMoveSources,
-                $businessPath,
-                $path,
-              );
+              if ($field->getDataType() === FieldDataType::CLOUD_FILE) {
+                $this->checkRecordedCloudFileChildren(
+                  $result,
+                  $plannedDataMoves,
+                  $conflictedDataMoveSources,
+                  $participant,
+                  $field,
+                  $storage,
+                  $path,
+                  $businessPath,
+                );
+              } else {
+                $this->planDataMove(
+                  $result,
+                  $plannedDataMoves,
+                  $conflictedDataMoveSources,
+                  $path,
+                  $businessPath,
+                );
+              }
             } elseif ($this->participantHasFieldData($participant, $field)) {
               $result['conflicts'][] = [
                 'path' => $path,
@@ -367,10 +380,10 @@ class ParticipantFieldContextAudit extends Command
           }
 
           foreach ($field->getFieldData() as $datum) {
-            if ($datum->getProjectParticipant() !== $participant || empty($datum->getOptionValue())) {
+            $fileName = $datum->getOptionValue();
+            if ($datum->getProjectParticipant() !== $participant || $fileName === null || $fileName === '') {
               continue;
             }
-            $fileName = $datum->getOptionValue();
             $path = $sourceFolder . UserStorage::PATH_SEP . $fileName;
             $node = $storage->get($path);
             if (!$node instanceof File) {
@@ -386,8 +399,8 @@ class ParticipantFieldContextAudit extends Command
               $result,
               $plannedDataMoves,
               $conflictedDataMoveSources,
-              $businessFolder . UserStorage::PATH_SEP . $fileName,
               $path,
+              $businessFolder . UserStorage::PATH_SEP . $fileName,
             );
           }
         }
@@ -455,15 +468,32 @@ class ParticipantFieldContextAudit extends Command
             'path' => $path,
             'reason' => 'recorded_field_folder_is_missing',
           ];
+        } elseif ($field->getDataType() === FieldDataType::CLOUD_FILE) {
+          foreach ($field->getFieldData() as $datum) {
+            $fileName = $datum->getOptionValue();
+            if ($datum->getProjectParticipant() !== $participant || $fileName === null || $fileName === '') {
+              continue;
+            }
+            $childPath = $path . UserStorage::PATH_SEP . $fileName;
+            $node = $storage->get($childPath);
+            if (!$node instanceof File) {
+              $conflicts[] = [
+                'path' => $childPath,
+                'reason' => $node === null
+                  ? 'recorded_field_file_is_missing'
+                  : 'recorded_field_path_is_not_a_file',
+              ];
+            }
+          }
         }
         continue;
       }
 
       foreach ($field->getFieldData() as $datum) {
-        if ($datum->getProjectParticipant() !== $participant || empty($datum->getOptionValue())) {
+        $fileName = $datum->getOptionValue();
+        if ($datum->getProjectParticipant() !== $participant || $fileName === null || $fileName === '') {
           continue;
         }
-        $fileName = $datum->getOptionValue();
         $path = $participantFolder . UserStorage::PATH_SEP . $fileName;
         $node = $storage->get($path);
         if (!$node instanceof File) {
@@ -477,6 +507,54 @@ class ParticipantFieldContextAudit extends Command
       }
     }
     return $conflicts;
+  }
+
+  /**
+   * @param array $result
+   * @param array $plannedDataMoves
+   * @param array $conflictedDataMoveSources
+   * @param Entities\ProjectParticipant $participant
+   * @param Entities\ProjectParticipantField $field
+   * @param UserStorage $storage
+   * @param string $sourceFolder
+   * @param string $destinationFolder
+   *
+   * @return void
+   */
+  private function checkRecordedCloudFileChildren(
+    array &$result,
+    array &$plannedDataMoves,
+    array &$conflictedDataMoveSources,
+    Entities\ProjectParticipant $participant,
+    Entities\ProjectParticipantField $field,
+    UserStorage $storage,
+    string $sourceFolder,
+    string $destinationFolder,
+  ): void {
+    foreach ($field->getFieldData() as $datum) {
+      $fileName = $datum->getOptionValue();
+      if ($datum->getProjectParticipant() !== $participant || $fileName === null || $fileName === '') {
+        continue;
+      }
+      $source = $sourceFolder . UserStorage::PATH_SEP . $fileName;
+      $node = $storage->get($source);
+      if (!$node instanceof File) {
+        $result['conflicts'][] = [
+          'path' => $source,
+          'reason' => $node === null
+            ? 'recorded_field_file_is_missing'
+            : 'recorded_field_path_is_not_a_file',
+        ];
+        continue;
+      }
+      $this->planDataMove(
+        $result,
+        $plannedDataMoves,
+        $conflictedDataMoveSources,
+        $source,
+        $destinationFolder . UserStorage::PATH_SEP . $fileName,
+      );
+    }
   }
 
   /**
