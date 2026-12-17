@@ -768,6 +768,7 @@ class DatabaseStorageTimestampTest extends TestCase
       self::assertFalse($cache->get('tmp/e.txt'));
       self::assertFalse($cache->get('e.txt'));
       self::assertNotFalse($cache->get('final/e.txt'));
+      self::assertSame($firstId, $cache->get('final/e.txt')->getId());
       self::assertSame('first', $storage->file_get_contents('final/e.txt'));
       self::assertCount(
         0,
@@ -790,6 +791,7 @@ class DatabaseStorageTimestampTest extends TestCase
       self::assertFalse($cache->get('e.txt'));
       self::assertFalse($cache->get('final/e.txt'));
       self::assertFalse($cache->get('vanished.txt'));
+      self::assertFalse($cache->get('final/vanished.txt'));
       self::assertSame($secondId, $cache->get('c.txt')->getId());
       self::assertCount(
         0,
