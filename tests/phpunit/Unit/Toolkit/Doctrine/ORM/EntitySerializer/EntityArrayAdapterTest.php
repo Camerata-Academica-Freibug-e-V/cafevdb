@@ -508,7 +508,7 @@ class EntityArrayAdapterTest extends TestCase
                 "entityClassName": "SepaBankTransfer",
                 "flatIdentifier": "' . self::FAKED_ENTITY_ID . '"
             },
-            "subject": "TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ümläüteßWeitereÜmläüteß",
+            "subject": "TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ÜmläüteßWeitereÜmläüteß",
             "supportingDocument": null,
             "updated": null
         }
@@ -679,7 +679,7 @@ class EntityArrayAdapterTest extends TestCase
                     "entityClassName": "SepaBankTransfer",
                     "flatIdentifier": "' . self::FAKED_ENTITY_ID . '"
                 },
-                "subject": "TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ümläüteßWeitereÜmläüteß",
+                "subject": "TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ÜmläüteßWeitereÜmläüteß",
                 "supportingDocument": null,
                 "updated": null
             }
@@ -1478,7 +1478,7 @@ class EntityArrayAdapterTest extends TestCase
                 "submitDate": null,
                 "updated": null
             },
-            "subject": "TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ümläüteßWeitereÜmläüteß",
+            "subject": "TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ÜmläüteßWeitereÜmläüteß",
             "supportingDocument": null,
             "updated": null
         }
@@ -1528,7 +1528,7 @@ class EntityArrayAdapterTest extends TestCase
                     "entityClassName": "SepaBankTransfer",
                     "flatIdentifier": "' . self::FAKED_ENTITY_ID . '"
                 },
-                "subject": "TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ümläüteßWeitereÜmläüteß",
+                "subject": "TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ÜmläüteßWeitereÜmläüteß",
                 "supportingDocument": null,
                 "updated": null
             }

@@ -158,7 +158,7 @@ class CompositePaymentTest extends TestCase
   {
     $compositePayment = $this->generateCompositePayment();
     $this->assertEquals(
-      'TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ümläüteßWeitereÜmläüteß',
+      'TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ÜmläüteßWeitereÜmläüteß',
       $compositePayment->getSubject(),
     );
   }
@@ -175,7 +175,7 @@ class CompositePaymentTest extends TestCase
       ->updateSubject()
       ;
     $this->assertEquals(
-      'TestProject99-5 / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ümläüteßWeitereÜmläüteß',
+      'TestProject99-5 / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ÜmläüteßWeitereÜmläüteß',
       $compositePayment->getSubject(),
     );
   }
@@ -185,7 +185,7 @@ class CompositePaymentTest extends TestCase
   {
     $compositePayment = $this->generateCompositePayment(fn(string $x) => $this->sepaTransliterator->translit($x));
     $this->assertEquals(
-      'TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 uemlaeuetessWeitereUemlaeuetess',
+      'TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 UemlaeuetessWeitereUemlaeuetess',
       $compositePayment->getSubject(),
     );
   }
@@ -204,7 +204,7 @@ class CompositePaymentTest extends TestCase
       )
       ;
     $this->assertEquals(
-      'TestProject99-5 / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 uemlaeuetessWeitereUemlaeuetess',
+      'TestProject99-5 / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 UemlaeuetessWeitereUemlaeuetess',
       $compositePayment->getSubject(),
     );
   }
