@@ -446,9 +446,18 @@ class ParticipantFileAuditServiceTest extends TestCase
       }
       $conflictingFile = new EncryptedFile('conflict', 'conflicting file', 'application/octet-stream', $this->musician);
       $this->entityManager->persist($conflictingFile);
+      $targetRoot = (new Entities\DatabaseStorageFolder)->setName('');
+      $storageId = 'project/participant/' . $targetProject->getName() . '/' . $this->musician->getUserIdSlug() . '/';
+      $targetStorage = (new Entities\DatabaseStorage)->setStorageId($storageId)->setRoot($targetRoot);
+      $targetRoot->setStorage($targetStorage);
+      $target->setDatabaseDocuments($targetStorage);
+      $targetFolder = $targetRoot->addSubFolder($this->mockProvider->getL10N()->t('DebitMandates'));
+      $conflictingEntry = $targetFolder->addDocument($conflictingFile, $sources[1]->getName());
+      $this->entityManager->persist($targetRoot);
+      $this->entityManager->persist($targetStorage);
+      $this->entityManager->persist($targetFolder);
+      $this->entityManager->persist($conflictingEntry);
       $this->entityManager->flush();
-      $targetStorage = new ProjectParticipantsStorage(['configService' => $config, 'participant' => $target]);
-      $targetStorage->linkClubMandate($conflictingFile, $sources[1]->getName(), null);
       $this->entityManager->commit();
 
       $connection = $this->entityManager->getConnection();
