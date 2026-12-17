@@ -25,7 +25,7 @@
 namespace OCA\CAFEVDB\Tests\Unit\Service;
 
 use ReflectionMethod;
-use Doctrine\Common\Collections\ArrayCollection;
+use OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\ArrayCollection;
 use OCP\Files\Folder;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes;
