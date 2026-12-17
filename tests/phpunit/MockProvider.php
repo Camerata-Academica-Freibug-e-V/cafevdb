@@ -77,6 +77,7 @@ use OCA\CAFEVDB\Service\Registration;
 use OCA\CAFEVDB\Service\ToolTipsService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Settings\OldSettingsKeys;
+use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\AnyToPdf;
 
 /** Provide a couple of important services, partially using mocked classes. */
 class MockProvider extends AbstractMockProvider
@@ -187,6 +188,20 @@ class MockProvider extends AbstractMockProvider
         $this->getConfigService(),
         $this->getEntityManager(),
       ));
+  }
+
+  /** @return AnyToPdf */
+  public function getAnyToPdf(): AnyToPdf
+  {
+    if ($this->instances[AnyToPdf::class] ?? null) {
+      return $this->instances[AnyToPdf::class];
+    }
+
+    $instance = $this->createStub(AnyToPdf::class);
+    $instance->method('convertData')->willThrowException(
+      new RuntimeException('Unexpected PDF conversion in a test using the default mock provider.'),
+    );
+    return $this->instances[AnyToPdf::class] = $instance;
   }
 
   /**
@@ -539,6 +554,7 @@ class MockProvider extends AbstractMockProvider
     return array_merge(
       parent::getMockedServices(),
       [
+        AnyToPdf::class => fn(self $self) => $self->getAnyToPdf(),
         BankAccountValidator::class => fn(self $self) => $self->getBankAccountValidator(),
         ClubMemberMandateService::class => fn(self $self) => $self->getClubMemberMandateService(),
         ConfigService::class => fn(self $self) => $self->getConfigService(),
