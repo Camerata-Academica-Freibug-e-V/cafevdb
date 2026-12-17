@@ -30,7 +30,7 @@
     "ramsey/uuid": "^4",
     "ramsey/uuid-doctrine": "^2.0",
     "rotdrop/bav": "dev-master@dev",
-    "rotdrop/nextcloud-app-toolkit": "dev-main",
+    "rotdrop/nextcloud-app-toolkit": "^1.1.0",
     "rotdrop/php-index": "dev-master@dev",
     "symfony/cache": "^6",
     "symfony/string": "*"

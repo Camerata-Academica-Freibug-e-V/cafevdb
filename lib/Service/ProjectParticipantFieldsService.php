@@ -509,12 +509,8 @@ class ProjectParticipantFieldsService
    */
   public function normalizeFileSystemName(string $name): string
   {
-    $normalized = Util::normalizeSpaces($name);
-    $words = preg_split('/\s+/u', $normalized, -1, PREG_SPLIT_NO_EMPTY);
-    $normalized = implode('', array_map(
-      fn(string $word) => mb_strtoupper(mb_substr($word, 0, 1)) . mb_substr($word, 1),
-      $words,
-    ));
+    $normalized = Util::normalizeSpaces($name, stripLinebreaks: true);
+    $normalized = Util::dashesToCamelCase($normalized, capitalizeFirstCharacter: true, dashes: ' ');
 
     $normalized = $normalized === '' ? '' : $this->systemSanitizeFilename($normalized);
 
