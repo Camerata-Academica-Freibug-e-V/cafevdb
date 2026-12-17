@@ -11,20 +11,28 @@ namespace OCA\CAFEVDB\Tests\Integration;
 
 use DateTimeImmutable;
 use OCA\CAFEVDB\AppInfo\Application;
+use OCA\CAFEVDB\Common\TimeFactory;
+use OCA\CAFEVDB\Common\Transliterator;
 use OCA\CAFEVDB\Crypto\AsymmetricKeyService;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Listener\ContactsCardEventListener;
 use OCA\CAFEVDB\Listener\GroupListener;
 use OCA\CAFEVDB\Listener\GroupMembershipListener;
+use OCA\CAFEVDB\Listener\ProjectEntityListener;
 use OCA\CAFEVDB\Service\AuthorizationService;
+use OCA\CAFEVDB\Service\EventsService;
 use OCA\CAFEVDB\Service\MountAuthenticationService;
+use OCA\CAFEVDB\Service\MusicianService;
 use OCA\CAFEVDB\Service\ParticipantFileAuditService;
+use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
+use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Service\WopiCredentialStore;
 use OCA\CAFEVDB\Service\WopiRequestService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\Database\Factory;
 use OCA\CAFEVDB\Storage\Database\MountProvider;
 use OCA\CAFEVDB\Storage\Database\ProjectParticipantsStorage;
+use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\MockProvider;
 use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\GroupFoldersService;
 use OCA\GroupFolders\Folder\FolderManager;
@@ -44,6 +52,7 @@ use OCP\Files\IRootFolder;
 use OCP\Files\Mount\IMountManager;
 use OCP\Files\NotPermittedException;
 use OCP\IDBConnection;
+use OCP\IDateTimeFormatter;
 use OCP\IGroup;
 use OCP\IGroupManager;
 use OCP\IRequest;
@@ -159,6 +168,31 @@ class AuthenticatedDebitMandateMountTest extends TestCase
       $this->generateCalendarBackend();
       $this->applyMigrations('latest');
       $migrationsApplied = true;
+      $projectService = new ProjectService(
+        eventDispatcher: $mockProvider->getEventDispatcher(),
+        musicianService: $appContainer->get(MusicianService::class),
+        participantFieldsService: $appContainer->get(ProjectParticipantFieldsService::class),
+        transliterator: $appContainer->get(Transliterator::class),
+        userStorage: $appContainer->get(UserStorage::class),
+        configService: $mockProvider->getConfigService(),
+        entityManager: $this->entityManager,
+      );
+      $eventsService = new EventsService(
+        userSession: $session,
+        configService: $mockProvider->getConfigService(),
+        entityManager: $this->entityManager,
+        calDavService: $this->calDavService,
+        dateTimeFormatter: Server::get(IDateTimeFormatter::class),
+        projectService: $projectService,
+        timeFactory: $appContainer->get(TimeFactory::class),
+        vCalendarService: $this->vCalendarService,
+      );
+      $mockProvider->registerClassInstance(EventsService::class, $eventsService, global: true);
+      $mockProvider->registerClassInstance(
+        ProjectEntityListener::class,
+        new ProjectEntityListener($mockProvider->getLoggerInterface(), $appContainer, $this->entityManager),
+        global: true,
+      );
       $this->generateProjectParticipant(persist: true, now: new DateTimeImmutable('2099-01-01'), delete: false);
       $entityManager = $this->getEntityManager();
       self::assertSame($uid, $entityManager->getUserId());
