@@ -111,18 +111,19 @@ class ParticipantFieldNameAudit
   {
     $dataTypes = '"cloud-file", "cloud-folder", "db-file"';
     $fields = $connection->fetchAllAssociative(
-      'SELECT f.id AS field_id, NULL AS opt_key, p.name AS project, f.name AS field, f.name AS name
+      'SELECT f.id AS field_id, NULL AS opt_key, p.name AS project, f.name AS field, f.name AS name,
+         f.data_type IN (' . $dataTypes . ') AS is_file
        FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f
        INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       WHERE f.data_type IN (' . $dataTypes . ')
        ORDER BY f.id'
     );
     $options = $connection->fetchAllAssociative(
-      'SELECT o.field_id AS field_id, HEX(o.`key`) AS opt_key, p.name AS project, f.name AS field, o.label AS name
+      'SELECT o.field_id AS field_id, HEX(o.`key`) AS opt_key, p.name AS project, f.name AS field, o.label AS name,
+         (f.data_type IN (' . $dataTypes . ') AND f.multiplicity <> "simple") AS is_file
        FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE . ' o
        INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f ON f.id = o.field_id
        INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       WHERE f.data_type IN (' . $dataTypes . ') AND f.multiplicity <> "simple" AND o.label IS NOT NULL
+       WHERE o.label IS NOT NULL
        ORDER BY o.field_id, o.`key`'
     );
 
@@ -132,8 +133,14 @@ class ParticipantFieldNameAudit
     $groups = [];
     foreach (['field' => $fields, 'option' => $options] as $type => $rows) {
       foreach ($rows as $row) {
+        // Other names are not changed, but still take part in the collision check.
+        $new = $row['name'];
+        // An empty option label is valid, the file-name falls back to the key.
+        $normalizable = (bool)$row['is_file'] && !($type === 'option' && $row['name'] === '');
         try {
-          $new = $normalize($row['name']);
+          if ($normalizable) {
+            $new = $normalize($row['name']);
+          }
         } catch (Throwable $t) {
           $problems[] = sprintf(
             'project "%s", field "%s": the %s "%s" is not a valid file-name: %s',

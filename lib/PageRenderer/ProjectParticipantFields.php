@@ -2150,6 +2150,8 @@ __EOT__;
       FieldDataType::CLOUD_FILE,
       '", "',
       FieldDataType::CLOUD_FOLDER,
+      '", "',
+      FieldDataType::DB_FILE,
       '"), ',
       $ifTrue,
       ', ',
