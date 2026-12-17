@@ -165,9 +165,21 @@ class ProjectParticipantFieldsServiceTest extends TestCase
   }
 
   /** @return void */
+  public function testNormalizeFileSystemName(): void
+  {
+    $this->assertSame('myFieldName', $this->service->normalizeFileSystemName('my  field   name'));
+    $this->assertSame('AB', $this->service->normalizeFileSystemName(' A  B '));
+    $this->assertSame('already', $this->service->normalizeFileSystemName('already'));
+
+    $this->expectException(\OCA\CAFEVDB\Exceptions\EnduserNotificationException::class);
+    $this->service->normalizeFileSystemName('   ');
+  }
+
+  /** @return void */
   #[Attributes\Depends('testSetup')]
   #[Attributes\Depends('testCreateField')]
   #[Attributes\Depends('testIsSupportedType')]
+  #[Attributes\Depends('testNormalizeFileSystemName')]
   public function testUnapplyMigrations(): void
   {
     $this->unapplyMigrations();
@@ -303,16 +315,5 @@ class ProjectParticipantFieldsServiceTest extends TestCase
       }
     }
     $this->assertEqualsCanonicalizing(self::TYPE_MULTIPLICITY_SUPPORT_MATRIX, $supported);
-  }
-
-  /** @return void */
-  public function testNormalizeFileSystemName(): void
-  {
-    $this->assertSame('myFieldName', $this->service->normalizeFileSystemName('my  field   name'));
-    $this->assertSame('AB', $this->service->normalizeFileSystemName(' A  B '));
-    $this->assertSame('already', $this->service->normalizeFileSystemName('already'));
-
-    $this->expectException(\OCA\CAFEVDB\Exceptions\EnduserNotificationException::class);
-    $this->service->normalizeFileSystemName('   ');
   }
 }
