@@ -247,7 +247,8 @@ class AuthenticatedDebitMandateMountTest extends TestCase
           self::assertInstanceOf(Folder::class, $parent);
         }
       }
-      $this->assertCloudFieldPathLocks($userFolder, $participantPaths[0], $entityManager, $appContainer->get(UserStorage::class));
+      $userStorage = new UserStorage($session, $appContainer, $root, $logger, $mockProvider->getL10N());
+      $this->assertCloudFieldPathLocks($userFolder, $participantPaths[0], $entityManager, $userStorage);
       $entityManager->clear();
       $logEntries = $entityManager->getRepository(Entities\LogEntry::class);
       self::assertInstanceOf(\DateTimeInterface::class, $logEntries->modificationTime());
