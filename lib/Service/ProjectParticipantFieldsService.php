@@ -2046,11 +2046,11 @@ class ProjectParticipantFieldsService
               $resolve = $this->renameResolver(
                 array_map(
                   fn(string $name) => $participantsFolder . UserStorage::PATH_SEP
-                    . $projectService->participantFilename($name, $musician) . '.' . $extension,
+                    . $projectService->participantFilename($name, $musician, ignoreExtension: true) . '.' . $extension,
                   $this->fileSystemNameCandidates($oldName),
                 ),
                 $participantsFolder . UserStorage::PATH_SEP
-                  . $projectService->participantFilename($newName, $musician) . '.' . $extension,
+                  . $projectService->participantFilename($newName, $musician, ignoreExtension: true) . '.' . $extension,
                 fn(string $path) => $this->di(UserStorage::class)->get($path),
               );
               $this->entityManager->registerPreCommitAction(
@@ -2199,9 +2199,9 @@ class ProjectParticipantFieldsService
     foreach ($option->getFieldData() as $fieldDatum) {
       $musician = $fieldDatum->getMusician();
       $extension = pathinfo($fieldDatum->getOptionValue(), PATHINFO_EXTENSION);
-      $newBaseName = $projectService->participantFilename($newLabel, $musician) . '.' . $extension;
+      $newBaseName = $projectService->participantFilename($newLabel, $musician, ignoreExtension: true) . '.' . $extension;
       $oldBaseNames = array_map(
-        fn(string $label) => $projectService->participantFilename($label, $musician) . '.' . $extension,
+        fn(string $label) => $projectService->participantFilename($label, $musician, ignoreExtension: true) . '.' . $extension,
         $this->fileSystemNameCandidates($oldLabel),
       );
 

@@ -26,6 +26,7 @@ namespace OCA\CAFEVDB\Tests\Unit\Service;
 
 use ReflectionMethod;
 use OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\ArrayCollection;
+use OCP\Files\File;
 use OCP\Files\Folder;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes;
@@ -124,8 +125,9 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\L10N\BiDirectionalL10N::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\L10N\L10NFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\MailingListsService::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Service\MusicianService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ProjectService::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Common\UndoableFileRename::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\MusicianService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\Registration::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\VCalendarService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Storage\UserStorage::class)]
@@ -253,6 +255,9 @@ class ProjectParticipantFieldsServiceTest extends TestCase
   #[Attributes\Depends('testRenameCloudFolderFieldMovesExistingFolder')]
   #[Attributes\Depends('testRenameCloudFolderFieldMovesLegacyFolder')]
   #[Attributes\Depends('testRenameCloudFolderFieldReportsExistingTarget')]
+  #[Attributes\Depends('testRenameSimpleCloudFileFieldMovesExistingFile')]
+  #[Attributes\Depends('testRenameSimpleCloudFileFieldIgnoresDotsInName')]
+  #[Attributes\Depends('testRenameSimpleCloudFileFieldMovesLegacyFile')]
   public function testUnapplyMigrations(): void
   {
     $this->unapplyMigrations();
@@ -430,6 +435,107 @@ class ProjectParticipantFieldsServiceTest extends TestCase
     }
 
     return $performed;
+  }
+
+  /**
+   * Run handleRenameField() for a simple cloud-file field with a single
+   * participant and an uploaded PDF against a storage double which only knows
+   * the given existing files.
+   *
+   * @param string $oldName
+   *
+   * @param string $newName
+   *
+   * @param array<int, string> $existingFiles
+   *
+   * @return array<int, array{0: string, 1: string}> The performed renames.
+   */
+  private function renameSimpleCloudFileField(string $oldName, string $newName, array $existingFiles): array
+  {
+    $participantFolder = '/projects/Test2099/participants/john-doe';
+
+    $renames = [];
+    $storage = $this->createStub(Storage\UserStorage::class);
+    $storage->method('get')->willReturnCallback(
+      fn(string $path) => in_array($path, $existingFiles, true) ? $this->createStub(File::class) : null,
+    );
+    $storage->method('getFolder')->willReturn($this->createStub(Folder::class));
+    $storage->method('rename')->willReturnCallback(
+      function(string $from, string $to) use (&$renames) {
+        $renames[] = [ $from, $to ];
+      },
+    );
+    $this->mockProvider->registerClassInstance(Storage\UserStorage::class, $storage, global: true);
+
+    $projectService = $this->createStub(Service\ProjectService::class);
+    $projectService->method('ensureParticipantFolder')->willReturn($participantFolder);
+    $projectService->method('participantFilename')->willReturnCallback(
+      fn(string $base, $musician, bool $ignoreExtension = false) =>
+        Service\MusicianService::slugifyFileName($base, 'john-doe', $ignoreExtension),
+    );
+    $this->mockProvider->registerClassInstance(Service\ProjectService::class, $projectService, global: true);
+
+    $option = $this->createStub(Entities\ProjectParticipantFieldDataOption::class);
+    $datum = $this->createStub(Entities\ProjectParticipantFieldDatum::class);
+    $datum->method('getOptionValue')->willReturn('upload.pdf');
+    $participant = $this->createStub(Entities\ProjectParticipant::class);
+    $participant->method('getMusician')->willReturn($this->createStub(Entities\Musician::class));
+    $participant->method('getParticipantFieldsDatum')->willReturn($datum);
+    $project = $this->createStub(Entities\Project::class);
+    $project->method('getParticipants')->willReturn(new ArrayCollection([ $participant ]));
+    $field = $this->createStub(Entities\ProjectParticipantField::class);
+    $field->method('getDataType')->willReturn(FieldDataType::CLOUD_FILE);
+    $field->method('getMultiplicity')->willReturn(FieldMultiplicity::SIMPLE);
+    $field->method('getProject')->willReturn($project);
+    $field->method('getSelectableOptions')->willReturn(new ArrayCollection([ $option ]));
+
+    $this->entityManager->beginTransaction();
+    try {
+      $this->service->handleRenameField($field, $oldName, $newName);
+      $this->entityManager->executePreCommitActions();
+      $performed = $renames;
+    } finally {
+      $this->entityManager->rollback();
+    }
+
+    return $performed;
+  }
+
+  /** @return void */
+  public function testRenameSimpleCloudFileFieldMovesExistingFile(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    $renames = $this->renameSimpleCloudFileField(
+      'Passport', 'Visa', [ $base . 'Passport-john-doe.pdf' ],
+    );
+    $this->assertSame([ [ $base . 'Passport-john-doe.pdf', $base . 'Visa-john-doe.pdf' ] ], $renames);
+  }
+
+  /**
+   * Uploaded files are named with dots replaced instead of treating the
+   * last part of the field-name as extension, the rename must do the same.
+   *
+   * @return void
+   */
+  public function testRenameSimpleCloudFileFieldIgnoresDotsInName(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    $renames = $this->renameSimpleCloudFileField(
+      'Passport.v2', 'Visa', [ $base . 'Passport-v2-john-doe.pdf' ],
+    );
+    $this->assertSame([ [ $base . 'Passport-v2-john-doe.pdf', $base . 'Visa-john-doe.pdf' ] ], $renames);
+  }
+
+  /**
+   * @return void
+   */
+  public function testRenameSimpleCloudFileFieldMovesLegacyFile(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    $renames = $this->renameSimpleCloudFileField(
+      'my passport', 'Visa', [ $base . 'MyPassport-john-doe.pdf' ],
+    );
+    $this->assertSame([ [ $base . 'MyPassport-john-doe.pdf', $base . 'Visa-john-doe.pdf' ] ], $renames);
   }
 
   /** @return void */
