@@ -61,10 +61,10 @@ class Version20261217150000Test extends TestCase
   public function testFileSystemNamesAreRenamedAndCollisionsAbort(): void
   {
     $fields = [
-      ['field_id' => '1', 'opt_key' => null, 'project' => 'Spring', 'field' => 'My Field', 'name' => 'My Field'],
+      ['field_id' => '1', 'opt_key' => null, 'project' => 'Spring', 'field' => 'My Field', 'name' => 'My Field', 'is_file' => '1'],
     ];
     $options = [
-      ['field_id' => '1', 'opt_key' => 'AB12', 'project' => 'Spring', 'field' => 'My Field', 'name' => 'Score A'],
+      ['field_id' => '1', 'opt_key' => 'AB12', 'project' => 'Spring', 'field' => 'My Field', 'name' => 'Score A', 'is_file' => '1'],
     ];
     $connection = $this->createStub(Connection::class);
     $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls($fields, $options, [], []);
@@ -77,7 +77,7 @@ class Version20261217150000Test extends TestCase
     self::assertSame(['MyField', 1], $migration->getSql()[0]->getParameters());
     self::assertSame(['ScoreA', 1, 'AB12'], $migration->getSql()[1]->getParameters());
 
-    $fields[] = ['field_id' => '2', 'opt_key' => null, 'project' => 'Spring', 'field' => 'MyField', 'name' => 'MyField'];
+    $fields[] = ['field_id' => '2', 'opt_key' => null, 'project' => 'Spring', 'field' => 'MyField', 'name' => 'MyField', 'is_file' => '0'];
     $connection = $this->createStub(Connection::class);
     $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls($fields, [], [], []);
     $migration = $this->migration($connection);
