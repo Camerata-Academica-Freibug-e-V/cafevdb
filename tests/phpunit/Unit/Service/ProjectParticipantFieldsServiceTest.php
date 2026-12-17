@@ -55,6 +55,7 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\TimeFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\Transliterator::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\UndoableRunQueue::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Exceptions\UndoableRunQueueException::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\Util::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\Uuid::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class)]
@@ -462,8 +463,15 @@ class ProjectParticipantFieldsServiceTest extends TestCase
   public function testRenameCloudFolderFieldReportsExistingTarget(): void
   {
     $base = '/projects/Test2099/participants/john-doe/';
-    $this->expectException(\OCA\CAFEVDB\Exceptions\EnduserNotificationException::class);
-    $this->renameCloudFolderField('OldName', 'NewName', [ $base . 'OldName', $base . 'NewName' ]);
+    try {
+      $this->renameCloudFolderField('OldName', 'NewName', [ $base . 'OldName', $base . 'NewName' ]);
+      $this->fail('Renaming onto an existing folder should have failed.');
+    } catch (\OCA\CAFEVDB\Exceptions\UndoableRunQueueException $e) {
+      $this->assertInstanceOf(
+        \OCA\CAFEVDB\Exceptions\EnduserNotificationException::class,
+        $e->getPrevious(),
+      );
+    }
   }
 
   /** @return void */
