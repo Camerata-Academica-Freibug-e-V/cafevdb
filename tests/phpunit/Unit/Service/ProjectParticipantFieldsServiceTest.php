@@ -25,6 +25,8 @@
 namespace OCA\CAFEVDB\Tests\Unit\Service;
 
 use ReflectionMethod;
+use Doctrine\Common\Collections\ArrayCollection;
+use OCP\Files\Folder;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -245,6 +247,8 @@ class ProjectParticipantFieldsServiceTest extends TestCase
   #[Attributes\Depends('testNormalizeFileSystemName')]
   #[Attributes\Depends('testLegacyFileSystemName')]
   #[Attributes\Depends('testAbsenceFieldNamesAreUnique')]
+  #[Attributes\Depends('testRenameCloudFolderFieldMovesExistingFolder')]
+  #[Attributes\Depends('testRenameCloudFolderFieldMovesLegacyFolder')]
   public function testUnapplyMigrations(): void
   {
     $this->unapplyMigrations();
@@ -369,6 +373,80 @@ class ProjectParticipantFieldsServiceTest extends TestCase
       'text' => true,
     ],
   ];
+
+  /**
+   * Run handleRenameField() for a cloud-folder field with a single
+   * participant against a storage double which only knows the given existing
+   * folders.
+   *
+   * @param string $oldName
+   *
+   * @param string $newName
+   *
+   * @param array<int, string> $existingFolders
+   *
+   * @return array<int, array{0: string, 1: string}> The performed renames.
+   */
+  private function renameCloudFolderField(string $oldName, string $newName, array $existingFolders): array
+  {
+    $participantFolder = '/projects/Test2099/participants/john-doe';
+
+    $renames = [];
+    $storage = $this->createMock(Storage\UserStorage::class);
+    $storage->method('getFolder')->willReturnCallback(
+      fn(string $path) => in_array($path, $existingFolders, true) ? $this->createStub(Folder::class) : null,
+    );
+    $storage->method('rename')->willReturnCallback(
+      function(string $from, string $to) use (&$renames) {
+        $renames[] = [ $from, $to ];
+      },
+    );
+    $this->mockProvider->registerClassInstance(Storage\UserStorage::class, $storage, global: true);
+
+    $projectService = $this->createStub(Service\ProjectService::class);
+    $projectService->method('ensureParticipantFolder')->willReturn($participantFolder);
+    $this->mockProvider->registerClassInstance(Service\ProjectService::class, $projectService, global: true);
+
+    $participant = $this->createStub(Entities\ProjectParticipant::class);
+    $participant->method('getMusician')->willReturn($this->createStub(Entities\Musician::class));
+    $project = $this->createStub(Entities\Project::class);
+    $project->method('getParticipants')->willReturn(new ArrayCollection([ $participant ]));
+    $field = $this->createStub(Entities\ProjectParticipantField::class);
+    $field->method('getDataType')->willReturn(FieldDataType::CLOUD_FOLDER);
+    $field->method('getProject')->willReturn($project);
+
+    $this->entityManager->beginTransaction();
+    try {
+      $this->service->handleRenameField($field, $oldName, $newName);
+      $this->entityManager->executePreCommitActions();
+    } finally {
+      $this->entityManager->rollback();
+    }
+
+    return $renames;
+  }
+
+  /** @return void */
+  public function testRenameCloudFolderFieldMovesExistingFolder(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    $renames = $this->renameCloudFolderField('OldName', 'NewName', [ $base . 'OldName' ]);
+    $this->assertSame([ [ $base . 'OldName', $base . 'NewName' ] ], $renames);
+  }
+
+  /**
+   * Folders were historically created from a sanitized version of the field
+   * name, so the stored name may differ from the name of the folder on
+   * disk. A rename must still move that folder.
+   *
+   * @return void
+   */
+  public function testRenameCloudFolderFieldMovesLegacyFolder(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    $renames = $this->renameCloudFolderField('my field', 'NewName', [ $base . 'MyField' ]);
+    $this->assertSame([ [ $base . 'MyField', $base . 'NewName' ] ], $renames);
+  }
 
   /** @return void */
   public function testIsSupportedType(): void
