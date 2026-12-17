@@ -494,7 +494,7 @@ class ProjectParticipantFieldsService
 
   /**
    * Turn user input into a name suitable as file-system entry. White space
-   * is removed by camel-casing the words, everything else is left to the
+   * is removed by upper camel-casing (PascalCase) the words, everything else is left to the
    * Nextcloud file-name sanitizer. This is meant to be applied to user input
    * before it is stored, such that the database-level uniqueness
    * constraints operate on the names which are actually used in the
@@ -512,9 +512,8 @@ class ProjectParticipantFieldsService
     $normalized = Util::normalizeSpaces($name);
     $words = preg_split('/\s+/u', $normalized, -1, PREG_SPLIT_NO_EMPTY);
     $normalized = implode('', array_map(
-      fn(string $word, int $index) => $index == 0 ? $word : mb_strtoupper(mb_substr($word, 0, 1)) . mb_substr($word, 1),
+      fn(string $word) => mb_strtoupper(mb_substr($word, 0, 1)) . mb_substr($word, 1),
       $words,
-      array_keys($words),
     ));
 
     $normalized = $normalized === '' ? '' : $this->systemSanitizeFilename($normalized);
