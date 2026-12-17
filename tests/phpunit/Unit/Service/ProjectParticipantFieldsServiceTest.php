@@ -419,11 +419,13 @@ class ProjectParticipantFieldsServiceTest extends TestCase
     try {
       $this->service->handleRenameField($field, $oldName, $newName);
       $this->entityManager->executePreCommitActions();
+      // the rollback below undoes the renames, so take the snapshot now
+      $performed = $renames;
     } finally {
       $this->entityManager->rollback();
     }
 
-    return $renames;
+    return $performed;
   }
 
   /** @return void */
