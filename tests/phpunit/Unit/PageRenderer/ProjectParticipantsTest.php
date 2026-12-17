@@ -927,7 +927,7 @@ class ProjectParticipantsTest extends TestCase
     $this->entityManager->commit();
     // no need to roll back in the test ...
     $this->generateInstruments(persist: true);
-    $this->generateReceivable(persist: true, generatorClass: DoNothingReceivablesGenerator::class);
+    $this->generateReceivable(persist: true, generatorClass: DoNothingReceivablesGenerator::class, name: 'Forderungen soft deleted');
 
     $this->participant->setDeleted($this->now);
     $this->entityManager->beginTransaction();

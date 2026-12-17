@@ -9,7 +9,6 @@
 
 namespace OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations;
 
-use ReflectionProperty;
 use RuntimeException;
 
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -90,12 +89,13 @@ class Version20261217150000Test extends TestCase
    */
   private function migration(Connection $connection): Version20261217150000
   {
+    $entityManager = $this->createStub(EntityManager::class);
+    $entityManager->method('getConnection')->willReturn($connection);
     $migration = new Version20261217150000(
-      $this->createStub(EntityManager::class),
+      $entityManager,
       $this->createStub(ContainerInterface::class),
       $this->createStub(IL10N::class),
     );
-    (new ReflectionProperty($migration, 'connection'))->setValue($migration, $connection);
     return $migration;
   }
 }

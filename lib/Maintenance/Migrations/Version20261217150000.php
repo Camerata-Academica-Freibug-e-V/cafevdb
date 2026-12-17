@@ -32,7 +32,7 @@ final class Version20261217150000 extends AbstractStructuralMigration
   /** {@inheritdoc} */
   public function up(Schema $schema): void
   {
-    $conflicts = ParticipantFieldNameAudit::describeConflicts($this->connection);
+    $conflicts = ParticipantFieldNameAudit::describeConflicts($this->entityManager->getConnection());
     if (!empty($conflicts)) {
       throw new RuntimeException(
         'Duplicate participant field names or option labels must be renamed before this migration can run. '
