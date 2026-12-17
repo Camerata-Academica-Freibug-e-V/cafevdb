@@ -251,6 +251,7 @@ class ProjectParticipantFieldsServiceTest extends TestCase
   #[Attributes\Depends('testAbsenceFieldNamesAreUnique')]
   #[Attributes\Depends('testRenameCloudFolderFieldMovesExistingFolder')]
   #[Attributes\Depends('testRenameCloudFolderFieldMovesLegacyFolder')]
+  #[Attributes\Depends('testRenameCloudFolderFieldReportsExistingTarget')]
   public function testUnapplyMigrations(): void
   {
     $this->unapplyMigrations();
@@ -450,6 +451,19 @@ class ProjectParticipantFieldsServiceTest extends TestCase
     $base = '/projects/Test2099/participants/john-doe/';
     $renames = $this->renameCloudFolderField('my field', 'NewName', [ $base . 'MyField' ]);
     $this->assertSame([ [ $base . 'MyField', $base . 'NewName' ] ], $renames);
+  }
+
+  /**
+   * An existing target must be reported instead of silently skipping or
+   * overwriting.
+   *
+   * @return void
+   */
+  public function testRenameCloudFolderFieldReportsExistingTarget(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    $this->expectException(\OCA\CAFEVDB\Exceptions\EnduserNotificationException::class);
+    $this->renameCloudFolderField('OldName', 'NewName', [ $base . 'OldName', $base . 'NewName' ]);
   }
 
   /** @return void */
