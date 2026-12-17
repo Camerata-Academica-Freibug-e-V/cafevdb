@@ -174,6 +174,8 @@ use OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations\SetupMigrationTrait;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261129220000::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261201014543::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261202140000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261217150000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\WopiCredentialsViewService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\EmailTemplateDefaultsService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\CalDavService::class)]
@@ -925,7 +927,7 @@ class ProjectParticipantsTest extends TestCase
     $this->entityManager->commit();
     // no need to roll back in the test ...
     $this->generateInstruments(persist: true);
-    $this->generateReceivable(persist: true, generatorClass: DoNothingReceivablesGenerator::class);
+    $this->generateReceivable(persist: true, generatorClass: DoNothingReceivablesGenerator::class, name: 'Forderungen soft deleted');
 
     $this->participant->setDeleted($this->now);
     $this->entityManager->beginTransaction();

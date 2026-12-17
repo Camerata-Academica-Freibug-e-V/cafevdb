@@ -157,8 +157,8 @@ class AqBankingBulkTransactionExporterTest extends TestCase
     $data = $this->exporter->fileData($transfer);
     $expectedData = 'localBic;localIban;localName;remoteBic;remoteIban;remoteName;executionDate;value/value;value/currency;'
       . "purpose[0];purpose[1];purpose[2];purpose[3]\n"
-      . 'MARKDEFFXXX;DE07123412341234123412;"Örchester e.V.";BYLADEM1001;DE02120300000000202051;"Inhaber:in, Konto";'
-      . '2099/01/01;12.23;EUR;"TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ümläüteßWeitereÜmläüteß";;;';
+      . 'MARKDEFFXXX;DE07123412341234123412;"Oerchester e.V.";BYLADEM1001;DE02120300000000202051;"Inhaber:in, Konto";'
+      . '2099/01/01;12.23;EUR;"TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 UemlaeuetessWeitereUemlaeuetess";;;';
     $this->assertEquals($expectedData, $data);
   }
 

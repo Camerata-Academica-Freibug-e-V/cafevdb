@@ -123,11 +123,11 @@ class AqBankingBulkTransactionExporter implements IBulkTransactionExporter
       $transactionTable[] = [
         'localBic' => $this->bic,
         'localIBan' => $this->iban,
-        'localName' => $this->owner,
+        'localName' => $this->sepaTransliterator->translit($this->owner),
 
         'remoteBic' => $compositePayment->getSepaBankAccount()->getBic(),
         'remoteIban' => $compositePayment->getSepaBankAccount()->getIban(),
-        'remoteName' => $compositePayment->getSepaBankAccount()->getBankAccountOwner(),
+        'remoteName' => $this->sepaTransliterator->translit($compositePayment->getSepaBankAccount()->getBankAccountOwner()),
 
         'date' => $transaction->getDueDate()->format(self::DUE_DATE_FORMAT),
         'value/value' => $compositePayment->getAmount()->abs()->toDecimal(2),
@@ -197,12 +197,12 @@ class AqBankingBulkTransactionExporter implements IBulkTransactionExporter
         'date' => $transaction->getDueDate()->format(self::DUE_DATE_FORMAT),
         'value/value' => $compositePayment->getAmount()->abs()->toDecimal(2),
         'value/currency' => self::CURRENCY,
-        'localName' => $this->owner,
-        'remoteName' => $compositePayment->getSepaBankAccount()->getBankAccountOwner(),
+        'localName' => $this->sepaTransliterator->translit($this->owner),
+        'remoteName' => $this->sepaTransliterator->translit($compositePayment->getSepaBankAccount()->getBankAccountOwner()),
         'creditorSchemeId' => $this->ci,
         'mandateId' => $compositePayment->getSepaDebitMandate()->getMandateReference(),
         'mandateDate/dateString' => $compositePayment->getSepaDebitMandate()->getMandateDate()->format(self::MANDATE_DATE_FORMAT),
-        'mandateDebitorName' => $compositePayment->getSepaDebitMandate()->getMusician()->getPublicName(),
+        'mandateDebitorName' => $this->sepaTransliterator->translit($compositePayment->getSepaDebitMandate()->getMusician()->getPublicName()),
         'sequence' => self::NON_RECURRING[$compositePayment->getSepaDebitMandate()->getNonRecurring()],
         'purpose[0]' => $purpose[0],
         'purpose[1]' => $purpose[1],
@@ -254,10 +254,11 @@ class AqBankingBulkTransactionExporter implements IBulkTransactionExporter
    */
   private function generatePurpose(Entities\CompositePayment $payment): array
   {
-    $subject = $payment->getSubject();
+    // the exported data must be pure SEPA character set, no umlauts
+    $subject = $this->sepaTransliterator->translit($payment->getSubject());
     if (strlen($subject) > FinanceService::SEPA_PURPOSE_LENGTH) {
       $autoSubject = $payment->generateSubject(transliterate: fn(string $x) => $this->sepaTransliterator->translit($x));
-      if ($autoSubject == $this->sepaTransliterator->translit($subject)) {
+      if ($autoSubject == $subject) {
         $subject = $payment->generateSubject(
           maxLength: FinanceService::SEPA_PURPOSE_LENGTH,
           transliterate: fn(string $x) => $this->sepaTransliterator->translit($x),

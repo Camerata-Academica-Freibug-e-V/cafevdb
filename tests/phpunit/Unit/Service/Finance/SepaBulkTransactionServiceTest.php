@@ -161,7 +161,7 @@ class SepaBulkTransactionServiceTest extends TestCase
       $this->participant,
       [$receivableOption],
     );
-    $expected = 'TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 uemlaeuetessWeitereUemlaeuetess';
+    $expected = 'TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 UemlaeuetessWeitereUemlaeuetess';
     $this->assertEquals($expected, $compositePayment->getSubject());
   }
 
@@ -175,7 +175,7 @@ class SepaBulkTransactionServiceTest extends TestCase
 
     $this->sepaBulkTransactionsService->updateBulkTransaction($transfer);
     $this->assertSame(
-      'TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 uemlaeuetessWeitereUemlaeuetess',
+      'TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 UemlaeuetessWeitereUemlaeuetess',
       $payment->getSubject(),
     );
 

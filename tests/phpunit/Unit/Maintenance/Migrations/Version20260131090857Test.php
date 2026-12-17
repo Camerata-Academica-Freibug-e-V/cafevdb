@@ -59,6 +59,8 @@ use OCA\CAFEVDB\Tests\MockProvider;
 #[Attributes\UsesClass(MigrationsNamespace\Version20261129220000::class)]
 #[Attributes\UsesClass(MigrationsNamespace\Version20261201014543::class)]
 #[Attributes\UsesClass(MigrationsNamespace\Version20261202140000::class)]
+#[Attributes\UsesClass(MigrationsNamespace\Version20261217150000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\WopiCredentialsViewService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\AppInfo\Application::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\AbstractUndoable::class)]

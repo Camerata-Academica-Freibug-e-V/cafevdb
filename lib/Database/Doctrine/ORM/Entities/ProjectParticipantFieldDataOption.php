@@ -46,6 +46,7 @@ use OCA\CAFEVDB\Wrapped\Ramsey\Uuid\UuidInterface;
  */
 #[ORM\Table(name: DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE)]
 #[ORM\Index(columns: ['key'])]
+#[ORM\UniqueConstraint(columns: ['field_id', 'label'])]
 #[ORM\Entity]
 #[ORM\HasLifecycleCallbacks]
 #[Gedmo\TranslationEntity(class: 'TableFieldTranslation', idToString: ['key' => 'BIN2UUID(%s)'])]
@@ -75,7 +76,7 @@ class ProjectParticipantFieldDataOption implements \ArrayAccess
   private UuidInterface $key;
 
   #[Gedmo\Translatable(untranslated: 'untranslatedLabel')]
-  #[ORM\Column(type: 'string', length: 128, nullable: true)]
+  #[ORM\Column(type: 'string', length: 128, nullable: true, options: ['collation' => 'utf8mb4_bin'])]
   private ?string $label = null;
 
   /**
@@ -586,7 +587,8 @@ class ProjectParticipantFieldDataOption implements \ArrayAccess
    */
   public function filterTranslatableFields(array $fields): array
   {
-    if (($this->field instanceof ProjectParticipantField) && $this->isFileSystemContext()) {
+    if (($this->field instanceof ProjectParticipantField)
+        && ($this->isFileSystemContext() || $this->field->getDataType() == FieldDataType::DB_FILE)) {
       // Field name is used as file-system name, so keep it "constant", do not translate
       return array_filter($fields, fn($field) => $field !== 'label');
     }

@@ -24,11 +24,13 @@
 
 namespace OCA\CAFEVDB\Tests\Unit\Service;
 
+use ReflectionMethod;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
 
 use OCA\CAFEVDB\Service;
+use OCA\CAFEVDB\Storage;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType as FieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldMultiplicity as FieldMultiplicity;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
@@ -36,12 +38,22 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 /** Test aspects of the ProjectParticipantFieldsService class. */
 #[Attributes\CoversClass(Service\ProjectParticipantFieldsService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\AppInfo\Application::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Common\AbstractUndoable::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Common\GenericUndoable::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Project::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\Sluggable\HashHandler::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\Sluggable\InvoiceNumberHandler::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\Sluggable\LoginNameSlugHandler::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Events\EntityManagerClosedEvent::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Listener\ProjectEntityListener::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Listener\ProjectParticipantFieldEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\ConsoleLogger::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\TimeFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\Transliterator::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\UndoableRunQueue::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\Util::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\Uuid::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Crypto\HaliteCryptoFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Crypto\HaliteSymmetricStreamCryptor::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Crypto\SealCryptor::class)]
@@ -95,6 +107,8 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261129220000::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261201014543::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261202140000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261217150000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\WopiCredentialsViewService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\CalDavService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ConfigService::class)]
@@ -109,6 +123,8 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ProjectService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\Registration::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\VCalendarService::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Storage\UserStorage::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\UserRootFolderTrait::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\AbstractDecimalRationalType::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\ArrayType::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType::class)]
@@ -127,6 +143,7 @@ class ProjectParticipantFieldsServiceTest extends TestCase
 {
   use \OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations\SetupMigrationTrait;
   use \OCA\CAFEVDB\Tests\Unit\Service\SetupCalendarBackendTrait;
+  use \OCA\CAFEVDB\Tests\Unit\Storage\RootFolderStubTrait;
 
   private Service\ProjectParticipantFieldsService $service;
 
@@ -150,6 +167,10 @@ class ProjectParticipantFieldsServiceTest extends TestCase
 
     $this->entityManager = $this->entityManager ?? $mockProvider->getEntityManager();
 
+    // persisting a project instantiates the events service which needs a user storage
+    $this->getUserStorage();
+    $mockProvider->registerClassInstance(Storage\UserStorage::class, $this->userStorage, global: true);
+
     $this->service = new Service\ProjectParticipantFieldsService(
       configService: $configService,
       entityManager: $this->entityManager,
@@ -162,9 +183,68 @@ class ProjectParticipantFieldsServiceTest extends TestCase
   }
 
   /** @return void */
+  public function testNormalizeFileSystemName(): void
+  {
+    $this->assertSame('MyFieldName', $this->service->normalizeFileSystemName('my  field   name'));
+    $this->assertSame('AB', $this->service->normalizeFileSystemName(' A  B '));
+    $this->assertSame('Already', $this->service->normalizeFileSystemName('already'));
+    $this->assertSame('FooBar', $this->service->normalizeFileSystemName("foo\rbar"));
+    $this->assertSame('FooBar', $this->service->normalizeFileSystemName("foo\x0b\x0cbar"));
+
+    $this->expectException(\OCA\CAFEVDB\Exceptions\EnduserNotificationException::class);
+    $this->service->normalizeFileSystemName('   ');
+  }
+
+  /** @return void */
+  public function testLegacyFileSystemName(): void
+  {
+    $this->assertSame('MyField', $this->service->legacyFileSystemName(' My   Field '));
+    $this->assertSame('a-b_c', $this->service->legacyFileSystemName('a / b.c'));
+  }
+
+  /** @return void */
+  public function testAbsenceFieldNamesAreUnique(): void
+  {
+    $this->entityManager->beginTransaction();
+    $project = (new Entities\Project)->setName('AbsenceNames')->setYear(2099);
+    $this->entityManager->persist($project);
+    $this->entityManager->flush();
+
+    $first = $this->service->createField('Absence', FieldMultiplicity::SIMPLE, FieldDataType::TEXT)
+      ->setProject($project)
+      ->setName('2099-01-01, 10:00');
+    $this->entityManager->persist($first);
+    $this->entityManager->flush();
+
+    $uniqueName = new ReflectionMethod($this->service, 'uniqueAbsenceFieldName');
+    $newField = (new Entities\ProjectParticipantField)->setName('Prototype');
+
+    $this->assertSame('2099-01-01, 10:00 (2)', $uniqueName->invoke($this->service, $project, $newField, '2099-01-01, 10:00'));
+    $this->assertSame('2099-01-02', $uniqueName->invoke($this->service, $project, $newField, '2099-01-02'));
+    // the first field keeps the plain name
+    $this->assertSame('2099-01-01, 10:00', $uniqueName->invoke($this->service, $project, $first, '2099-01-01, 10:00'));
+
+    // an already assigned suffixed name is stable as long as it is free
+    $newField->setName('2099-01-01, 10:00 (3)');
+    $this->assertSame('2099-01-01, 10:00 (3)', $uniqueName->invoke($this->service, $project, $newField, '2099-01-01, 10:00'));
+    // but not if it is taken
+    $third = $this->service->createField('Absence 3', FieldMultiplicity::SIMPLE, FieldDataType::TEXT)
+      ->setProject($project)
+      ->setName('2099-01-01, 10:00 (3)');
+    $this->entityManager->persist($third);
+    $this->entityManager->flush();
+    $this->assertSame('2099-01-01, 10:00 (2)', $uniqueName->invoke($this->service, $project, $newField, '2099-01-01, 10:00'));
+
+    $this->entityManager->rollback();
+  }
+
+  /** @return void */
   #[Attributes\Depends('testSetup')]
   #[Attributes\Depends('testCreateField')]
   #[Attributes\Depends('testIsSupportedType')]
+  #[Attributes\Depends('testNormalizeFileSystemName')]
+  #[Attributes\Depends('testLegacyFileSystemName')]
+  #[Attributes\Depends('testAbsenceFieldNamesAreUnique')]
   public function testUnapplyMigrations(): void
   {
     $this->unapplyMigrations();

@@ -493,26 +493,57 @@ class ProjectParticipantFieldsService
   }
 
   /**
-   * @param null|string $name Name to sanitize.
+   * Turn user input into a name suitable as file-system entry. White space
+   * is removed by upper camel-casing (PascalCase) the words, everything else is left to the
+   * Nextcloud file-name sanitizer. This is meant to be applied to user input
+   * before it is stored, such that the database-level uniqueness
+   * constraints operate on the names which are actually used in the
+   * file-system.
    *
-   * @return null|string Sanitized file-name, no dots, no slashes, no
-   * spaces. null if the argument was null.
+   * @param string $name User input.
+   *
+   * @return string The normalized name.
+   *
+   * @throws Exceptions\EnduserNotificationException If nothing is left of
+   * the name after normalization.
    */
-  private function sanitizeFileName(?string $name):?string
+  public function normalizeFileSystemName(string $name): string
   {
-    if (empty($name)) {
-      return null;
+    $normalized = Util::normalizeSpaces($name, stripLinebreaks: true);
+    // the camel-caser only splits at blanks, so also turn CR, VT, FF etc. into blanks
+    $normalized = trim(preg_replace('/\s+/u', ' ', $normalized));
+    $normalized = Util::dashesToCamelCase($normalized, capitalizeFirstCharacter: true, dashes: ' ');
+
+    $normalized = $normalized === '' ? '' : $this->systemSanitizeFilename($normalized);
+
+    if ($normalized === '') {
+      throw new Exceptions\EnduserNotificationException(
+        $this->l->t('"%s" is not an acceptable file-name, please choose a different name.', $name));
     }
-    $name = Util::normalizeSpaces($name);
-    $name = preg_replace([ '|\s*/\s*|', '/[.]/', '/\s*/' ], [ '-', '_', '' ], $name);
 
-    $name = $this->systemSanitizeFilename($name);
-
-    return $name;
+    return $normalized;
   }
 
   /**
-   * Sanitize the field name s.t. it is suitable as a file-system entry.
+   * The file-name derived by the former on-the-fly name-sanitizer. Existing
+   * folders carry such names. This is only needed to detect fields where the
+   * stored name differs from the name of the already existing folder.
+   *
+   * @param string $name
+   *
+   * @return string
+   */
+  public function legacyFileSystemName(string $name): string
+  {
+    $name = Util::normalizeSpaces($name);
+    $name = preg_replace([ '|\s*/\s*|', '/[.]/', '/\s*/' ], [ '-', '_', '' ], $name);
+
+    return $this->systemSanitizeFilename($name);
+  }
+
+  /**
+   * Return the field name as file-system entry. Names are normalized on
+   * input, see normalizeFileSystemName().
    *
    * @param Entities\ProjectParticipantField $field
    *
@@ -522,11 +553,12 @@ class ProjectParticipantFieldsService
   {
     assert($field->isFileSystemContext());
 
-    return $this->sanitizeFileName($field->getName());
+    return empty($field->getName()) ? null : $field->getName();
   }
 
   /**
-   * Sanitize the option label s.t. it is suitable as a file-system entry.
+   * Return the option label as file-system entry. Labels are normalized on
+   * input, see normalizeFileSystemName().
    *
    * @param Entities\ProjectParticipantFieldDataOption $option
    *
@@ -536,7 +568,7 @@ class ProjectParticipantFieldsService
   {
     assert($option->isFileSystemContext());
 
-    return self::sanitizeFileName($option->getLabel());
+    return empty($option->getLabel()) ? null : $option->getLabel();
   }
 
   /**
@@ -955,6 +987,56 @@ class ProjectParticipantFieldsService
   }
 
   /**
+   * Make the name of an absence field unique among the fields of the
+   * project, including soft-deleted and not yet flushed fields. The plain
+   * $baseName is used if possible, otherwise " (2)", " (3)", ... is
+   * appended. An already assigned name of that form is kept if it is still
+   * free, such that repeated syncs do not rename the field.
+   *
+   * The soft-deleteable filter has to be disabled by the caller.
+   *
+   * @param Entities\Project $project
+   *
+   * @param Entities\ProjectParticipantField $absenceField
+   *
+   * @param string $baseName
+   *
+   * @return string
+   */
+  private function uniqueAbsenceFieldName(
+    Entities\Project $project,
+    Entities\ProjectParticipantField $absenceField,
+    string $baseName,
+  ):string {
+    $fields = $this->getDatabaseRepository(Entities\ProjectParticipantField::class)
+      ->findBy([ 'project' => $project ]);
+    foreach ($this->entityManager->getUnitOfWork()->getScheduledEntityInsertions() as $entity) {
+      if ($entity instanceof Entities\ProjectParticipantField && $entity->getProject() === $project) {
+        $fields[] = $entity;
+      }
+    }
+
+    $taken = [];
+    foreach ($fields as $field) {
+      if ($field !== $absenceField) {
+        $taken[rtrim((string)$field->getName(), ' ')] = true;
+      }
+    }
+
+    $currentName = (string)$absenceField->getName();
+    if (preg_match('/^' . preg_quote($baseName, '/') . '( \(([2-9]|[1-9][0-9]+)\))?$/u', $currentName)
+        && empty($taken[rtrim($currentName, ' ')])) {
+      return $currentName;
+    }
+
+    $name = $baseName;
+    for ($i = 2; !empty($taken[rtrim($name, ' ')]); ++$i) {
+      $name = $baseName . ' (' . $i . ')';
+    }
+    return $name;
+  }
+
+  /**
    * Generate an "absence" field for the given project event if such a field
    * does not yet exist. Otherwise make sure its title is updated, and
    * soft-delete it if the given project event is also soft-deleted.
@@ -1055,7 +1137,7 @@ class ProjectParticipantFieldsService
       . (!empty($description) ? '<br/>' . $description : '');
     $dateString = $eventsService->briefEventDate($eventData);
 
-    $absenceField->setName($dateString)
+    $absenceField->setName($this->uniqueAbsenceFieldName($project, $absenceField, $dateString))
       ->setTooltip($description)
       ->setDisplayOrder(-$eventData['start']->getTimestamp())
       ->setParticipantAccess(AccessPermission::READ);

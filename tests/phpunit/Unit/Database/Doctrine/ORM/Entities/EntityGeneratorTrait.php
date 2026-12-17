@@ -397,11 +397,14 @@ trait EntityGeneratorTrait
    * @param string $generatorClass Receivables generator, defaults to
    * ManuallyGeneratedReceivablesGenerator::class.
    *
+   * @param string $name Field name, must be unique per project.
+   *
    * @return Entities\ProjectParticipantFieldDatum
    */
   protected function generateReceivable(
     bool $persist = false,
     string $generatorClass = ManuallyGeneratedReceivablesGenerator::class,
+    string $name = 'Forderungen',
   ): Entities\ProjectParticipantFieldDatum {
     if (!empty($this->entities[Entities\ProjectParticipantFieldDatum::class])) {
       return $this->entities[Entities\ProjectParticipantFieldDatum::class];
@@ -416,7 +419,7 @@ trait EntityGeneratorTrait
         Types\EnumParticipantFieldMultiplicity::RECURRING,
       )
       ->setDueDate('2099-01-01')
-      ->setName('Forderungen');
+      ->setName($name);
     $generator = new Entities\ProjectParticipantFieldDataOption()
       ->setField($field)
       ->setKey(Entities\ProjectParticipantFieldDataOption::GENERATOR_KEY)

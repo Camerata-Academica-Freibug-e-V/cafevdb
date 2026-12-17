@@ -1,0 +1,156 @@
+<?php
+/**
+ * Orchestra member, musician and project management application.
+ *
+ * @author Copilot <223556219+Copilot@users.noreply.github.com>
+ * @copyright 2026 Claus-Justus Heine
+ * @license AGPL-3.0-or-later
+ */
+
+namespace OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations;
+
+use RuntimeException;
+
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\UsesClass;
+use PHPUnit\Framework\TestCase;
+use Psr\Container\ContainerInterface;
+use OCP\IL10N;
+
+use OCA\CAFEVDB\Common\ConsoleLogger;
+use OCA\CAFEVDB\Database\Doctrine\DeprecationLogger;
+use OCA\CAFEVDB\Database\Doctrine\Migrations\AbstractMigration;
+use OCA\CAFEVDB\Database\EntityManager;
+use OCA\CAFEVDB\Maintenance\Migrations\Version20261217150000;
+use OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit;
+use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Schema\Schema;
+
+/** Test the unique-index migration and its duplicate-name pre-check. */
+#[CoversClass(Version20261217150000::class)]
+#[CoversClass(ParticipantFieldNameAudit::class)]
+#[UsesClass(AbstractMigration::class)]
+#[UsesClass(ConsoleLogger::class)]
+#[UsesClass(DeprecationLogger::class)]
+class Version20261217150000Test extends TestCase
+{
+  /** @return void */
+  public function testDuplicatesAbortMigrationAndAreListed(): void
+  {
+    $connection = $this->createStub(Connection::class);
+    $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls(
+      [],
+      [],
+      [['project' => 'Spring', 'name' => 'Score', 'ids' => '1, 2', 'deleted' => 'no, yes']],
+      [['project' => 'Spring', 'field' => 'Score', 'label' => 'Piano', 'keys' => 'a, b', 'deleted' => 'no, no']],
+    );
+    $migration = $this->migration($connection);
+
+    try {
+      $migration->up(new Schema());
+      self::fail('Duplicate names must abort the migration.');
+    } catch (RuntimeException $exception) {
+      self::assertStringContainsString('field name "Score"', $exception->getMessage());
+      self::assertStringContainsString('option label "Piano"', $exception->getMessage());
+    }
+    self::assertSame([], $migration->getSql());
+  }
+
+  /** @return void */
+  public function testFileSystemNamesAreRenamedAndCollisionsAbort(): void
+  {
+    $fields = [
+      ['field_id' => '1', 'opt_key' => null, 'project' => 'Spring', 'field' => 'My Field', 'name' => 'My Field', 'is_file' => '1'],
+    ];
+    $options = [
+      ['field_id' => '1', 'opt_key' => 'AB12', 'project' => 'Spring', 'field' => 'My Field', 'name' => 'Score A', 'is_file' => '1'],
+    ];
+    $connection = $this->createStub(Connection::class);
+    $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls($fields, $options, [], []);
+    $migration = $this->migration($connection);
+    $migration->up(new Schema());
+
+    $sql = array_map(fn($query) => $query->getStatement(), $migration->getSql());
+    self::assertCount(6, $sql);
+    self::assertStringContainsString('UPDATE', $sql[0]);
+    self::assertSame(['MyField', 1], $migration->getSql()[0]->getParameters());
+    self::assertSame(['ScoreA', 1, 'AB12'], $migration->getSql()[1]->getParameters());
+
+    $fields[] = ['field_id' => '2', 'opt_key' => null, 'project' => 'Spring', 'field' => 'MyField', 'name' => 'MyField', 'is_file' => '0'];
+    $connection = $this->createStub(Connection::class);
+    $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls($fields, [], [], []);
+    $migration = $this->migration($connection);
+    $this->expectException(RuntimeException::class);
+    $this->expectExceptionMessage('all map to the file-system name "MyField"');
+    $migration->up(new Schema());
+  }
+
+  /** @return void */
+  public function testNamesDifferingFromLegacyFolderNamesAbort(): void
+  {
+    $fields = [
+      ['field_id' => '1', 'opt_key' => null, 'project' => 'Spring', 'field' => 'my field', 'name' => 'my field', 'is_file' => '1'],
+    ];
+    $connection = $this->createStub(Connection::class);
+    $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls($fields, [], [], []);
+    $migration = $this->migration($connection);
+    $this->expectException(RuntimeException::class);
+    $this->expectExceptionMessage('existing folders are named "myfield"');
+    $migration->up(new Schema());
+  }
+
+  /** @return void */
+  public function testCollationIsChangedBeforeIndicesAreCreated(): void
+  {
+    $connection = $this->createStub(Connection::class);
+    $connection->method('fetchAllAssociative')->willReturn([]);
+    $migration = $this->migration($connection);
+    $migration->up(new Schema());
+
+    $sql = array_map(fn($query) => $query->getStatement(), $migration->getSql());
+    self::assertCount(4, $sql);
+    self::assertStringContainsString('utf8mb4_bin', $sql[0]);
+    self::assertStringContainsString('utf8mb4_bin', $sql[1]);
+    self::assertStringContainsString('CREATE UNIQUE INDEX', $sql[2]);
+    self::assertStringContainsString('CREATE UNIQUE INDEX', $sql[3]);
+  }
+
+  /** @return void */
+  public function testDownRestoresCollation(): void
+  {
+    $migration = $this->migration($this->createStub(Connection::class));
+    $migration->down(new Schema());
+
+    $sql = array_map(fn($query) => $query->getStatement(), $migration->getSql());
+    self::assertCount(4, $sql);
+    self::assertStringContainsString('DROP INDEX', $sql[0]);
+    self::assertStringNotContainsString('utf8mb4_bin', $sql[2] . $sql[3]);
+  }
+
+  /**
+   * @param Connection $connection
+   *
+   * @return Version20261217150000
+   */
+  private function migration(Connection $connection): Version20261217150000
+  {
+    $entityManager = $this->createStub(EntityManager::class);
+    $entityManager->method('getConnection')->willReturn($connection);
+    $service = $this->createStub(ProjectParticipantFieldsService::class);
+    $service->method('normalizeFileSystemName')->willReturnCallback(
+      fn(string $name) => str_replace(' ', '', ucwords($name)),
+    );
+    $service->method('legacyFileSystemName')->willReturnCallback(
+      fn(string $name) => str_replace(' ', '', $name),
+    );
+    $container = $this->createStub(ContainerInterface::class);
+    $container->method('get')->willReturn($service);
+    $migration = new Version20261217150000(
+      $entityManager,
+      $container,
+      $this->createStub(IL10N::class),
+    );
+    return $migration;
+  }
+}

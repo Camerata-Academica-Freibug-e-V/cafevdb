@@ -1190,6 +1190,21 @@ __EOT__;
 
     $newMultiplicity = FieldMultiplicity::get($newValues['multiplicity']);
 
+    $fileSystemTypes = [ FieldDataType::CLOUD_FILE, FieldDataType::CLOUD_FOLDER, FieldDataType::DB_FILE ];
+    $isFileSystemField = in_array(FieldDataType::get($newValues['data_type']), $fileSystemTypes, true);
+    if ($isFileSystemField) {
+      // names of file-system related fields are used as file names, so
+      // normalize and validate them before they hit the database.
+      $normalized = $this->participantFieldsService->normalizeFileSystemName($newValues['name']);
+      if ($normalized !== $newValues['name']) {
+        $newValues['name'] = $normalized;
+        Util::unsetValue($changed, 'name');
+        if ($normalized !== ($oldValues['name'] ?? null)) {
+          $changed[] = 'name';
+        }
+      }
+    }
+
     /*-**********************************************************************
      *
      * Add the data from NewTab to Tab
@@ -1411,6 +1426,16 @@ __EOT__;
       } else {
         // remove dummy data
         unset($allowed[-1]);
+      }
+    }
+
+    if ($isFileSystemField && $newMultiplicity != FieldMultiplicity::SIMPLE) {
+      foreach ($allowed as $key => $allowedValue) {
+        $label = $allowedValue['label'] ?? null;
+        if ($label === null || $label === '' || ($allowedValue['key'] ?? null) === Uuid::NIL) {
+          continue;
+        }
+        $allowed[$key]['label'] = $this->participantFieldsService->normalizeFileSystemName($label);
       }
     }
 
@@ -2125,6 +2150,8 @@ __EOT__;
       FieldDataType::CLOUD_FILE,
       '", "',
       FieldDataType::CLOUD_FOLDER,
+      '", "',
+      FieldDataType::DB_FILE,
       '"), ',
       $ifTrue,
       ', ',
