@@ -42,6 +42,7 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\UndoableRunQueue::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\Util::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\Uuid::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Exceptions\EnduserNotificationException::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Crypto\HaliteCryptoFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Crypto\HaliteSymmetricStreamCryptor::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Crypto\SealCryptor::class)]
@@ -302,5 +303,17 @@ class ProjectParticipantFieldsServiceTest extends TestCase
       }
     }
     $this->assertEqualsCanonicalizing(self::TYPE_MULTIPLICITY_SUPPORT_MATRIX, $supported);
+  }
+
+  /** @return void */
+  public function testNormalizeFileSystemName(): void
+  {
+    $this->assertSame('myFieldName', $this->service->normalizeFileSystemName('my  field   name'));
+    $this->assertSame('AB', $this->service->normalizeFileSystemName(' A  B '));
+    $this->assertSame('a-b_c', $this->service->normalizeFileSystemName('a / b.c'));
+    $this->assertSame('already', $this->service->normalizeFileSystemName('already'));
+
+    $this->expectException(\OCA\CAFEVDB\Exceptions\EnduserNotificationException::class);
+    $this->service->normalizeFileSystemName('   ');
   }
 }
