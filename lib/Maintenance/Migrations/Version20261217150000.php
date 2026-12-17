@@ -17,6 +17,7 @@ use RuntimeException;
 
 use OCA\CAFEVDB\Database\Doctrine\Migrations\AbstractStructuralMigration;
 use OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit;
+use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Schema\Schema;
 
@@ -32,13 +33,36 @@ final class Version20261217150000 extends AbstractStructuralMigration
   /** {@inheritdoc} */
   public function up(Schema $schema): void
   {
-    $conflicts = ParticipantFieldNameAudit::describeConflicts($this->entityManager->getConnection());
+    $connection = $this->entityManager->getConnection();
+    $changes = ParticipantFieldNameAudit::findFileSystemNameChanges(
+      $connection,
+      fn(string $name) => $this->appContainer->get(ProjectParticipantFieldsService::class)
+        ->normalizeFileSystemName($name),
+    );
+    $conflicts = array_merge(ParticipantFieldNameAudit::describeConflicts($connection), $changes['problems']);
     if (!empty($conflicts)) {
       throw new RuntimeException(
         'Duplicate participant field names or option labels must be renamed before this migration can run. '
         . 'Run "occ cafevdb:projects:field-names" for the list of conflicts. Conflicts: '
         . "\n  " . implode("\n  ", $conflicts)
       );
+    }
+
+    // Replace the names of file-system related fields and options by their
+    // file-system name, the legacy name-sanitizer is gone.
+    foreach ($changes['renames'] as $rename) {
+      if ($rename['type'] === 'field') {
+        $this->addSql(
+          'UPDATE ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' SET name = ? WHERE id = ?',
+          [ $rename['new'], $rename['field_id'] ],
+        );
+      } else {
+        $this->addSql(
+          'UPDATE ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE
+          . ' SET label = ? WHERE field_id = ? AND `key` = UNHEX(?)',
+          [ $rename['new'], $rename['field_id'], $rename['key'] ],
+        );
+      }
     }
 
     // Match the case-sensitive file-system, see Version20261201014543.

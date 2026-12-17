@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace OCA\CAFEVDB\Maintenance;
 
+use Closure;
+use Throwable;
+
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
 
@@ -86,5 +89,91 @@ class ParticipantFieldNameAudit
       );
     }
     return $messages;
+  }
+
+  /**
+   * Compute the file-system names of file-system related fields (cloud
+   * files and folders, database files) and their options, and diagnose names
+   * which cannot be turned into a valid file-name or which would collide
+   * after the normalization. Soft-deleted entries are included.
+   *
+   * @param Connection $connection
+   *
+   * @param Closure $normalize Receives a name and returns the normalized
+   * file-system name, throwing if this is not possible.
+   *
+   * @return array{
+   *   renames: array<int, array{type: string, field_id: int, key: ?string, project: string, field: string, old: string, new: string}>,
+   *   problems: string[]
+   * }
+   */
+  public static function findFileSystemNameChanges(Connection $connection, Closure $normalize): array
+  {
+    $dataTypes = '"cloud-file", "cloud-folder", "db-file"';
+    $fields = $connection->fetchAllAssociative(
+      'SELECT f.id AS field_id, NULL AS opt_key, p.name AS project, f.name AS field, f.name AS name
+       FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f
+       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
+       WHERE f.data_type IN (' . $dataTypes . ')
+       ORDER BY f.id'
+    );
+    $options = $connection->fetchAllAssociative(
+      'SELECT o.field_id AS field_id, HEX(o.`key`) AS opt_key, p.name AS project, f.name AS field, o.label AS name
+       FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE . ' o
+       INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f ON f.id = o.field_id
+       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
+       WHERE f.data_type IN (' . $dataTypes . ') AND f.multiplicity <> "simple" AND o.label IS NOT NULL
+       ORDER BY o.field_id, o.`key`'
+    );
+
+    $renames = [];
+    $problems = [];
+    // The unique indices use a PAD SPACE collation, hence trailing blanks do not count.
+    $groups = [];
+    foreach (['field' => $fields, 'option' => $options] as $type => $rows) {
+      foreach ($rows as $row) {
+        try {
+          $new = $normalize($row['name']);
+        } catch (Throwable $t) {
+          $problems[] = sprintf(
+            'project "%s", field "%s": the %s "%s" is not a valid file-name: %s',
+            $row['project'], $row['field'], $type === 'field' ? 'field name' : 'option label', $row['name'], $t->getMessage(),
+          );
+          continue;
+        }
+        $entry = [
+          'type' => $type,
+          'field_id' => (int)$row['field_id'],
+          'key' => $row['opt_key'],
+          'project' => $row['project'],
+          'field' => $row['field'],
+          'old' => $row['name'],
+          'new' => $new,
+        ];
+        $scope = $type === 'field' ? 'p:' . $row['project'] : 'f:' . $row['field_id'];
+        $groups[$type . $scope][rtrim($new, ' ')][] = $entry;
+      }
+    }
+
+    foreach ($groups as $names) {
+      foreach ($names as $entries) {
+        $changed = array_filter($entries, fn(array $entry) => $entry['old'] !== $entry['new']);
+        if (count($entries) > 1 && !empty($changed)) {
+          $first = $entries[0];
+          $problems[] = sprintf(
+            'project "%s"%s: the names %s all map to the file-system name "%s"',
+            $first['project'],
+            $first['type'] === 'option' ? sprintf(', field "%s"', $first['field']) : '',
+            implode(', ', array_map(fn(array $entry) => '"' . $entry['old'] . '"', $entries)),
+            $first['new'],
+          );
+        }
+        foreach ($changed as $entry) {
+          $renames[] = $entry;
+        }
+      }
+    }
+
+    return [ 'renames' => $renames, 'problems' => $problems ];
   }
 }

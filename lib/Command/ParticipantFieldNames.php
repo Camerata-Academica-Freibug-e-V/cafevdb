@@ -24,6 +24,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
 use OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit;
+use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 
 /**
  * Report project participant fields with duplicate names and field options
@@ -53,7 +54,7 @@ class ParticipantFieldNames extends Command
     $this
       ->setName($this->appName . ':projects:field-names')
       ->setDescription(
-        'Audit participant field names and field option labels for duplicates. '
+        'Audit participant field names and field option labels for duplicates and invalid file-system names. '
         . 'Duplicates (case-sensitive) must be renamed before the unique indices can be created. '
         . 'Soft-deleted entries are included, as they take part in the unique indices.'
       );
@@ -72,8 +73,31 @@ class ParticipantFieldNames extends Command
     $fields = ParticipantFieldNameAudit::findDuplicateFields($connection);
     $options = ParticipantFieldNameAudit::findDuplicateOptions($connection);
 
-    if (empty($fields) && empty($options)) {
-      $output->writeln('<info>' . $this->l->t('No duplicate field names or option labels found.') . '</info>');
+    $participantFieldsService = $this->appContainer->get(ProjectParticipantFieldsService::class);
+    $changes = ParticipantFieldNameAudit::findFileSystemNameChanges(
+      $connection,
+      fn(string $name) => $participantFieldsService->normalizeFileSystemName($name),
+    );
+
+    if (!empty($changes['renames'])) {
+      $output->writeln('<comment>' . $this->l->t('The migration will rename these file-system related names:') . '</comment>');
+      (new Table($output))
+        ->setHeaders(['Type', 'Project', 'Field', 'Old name', 'New name'])
+        ->setRows(array_map(
+          fn($row) => [ $row['type'], $row['project'], $row['field'], $row['old'], $row['new'] ],
+          $changes['renames'],
+        ))
+        ->render();
+    }
+    if (!empty($changes['problems'])) {
+      $output->writeln('<error>' . $this->l->t('Invalid or colliding file-system names:') . '</error>');
+      foreach ($changes['problems'] as $problem) {
+        $output->writeln('  ' . $problem);
+      }
+    }
+
+    if (empty($fields) && empty($options) && empty($changes['problems'])) {
+      $output->writeln('<info>' . $this->l->t('No duplicate or invalid field names or option labels found.') . '</info>');
       return 0;
     }
 

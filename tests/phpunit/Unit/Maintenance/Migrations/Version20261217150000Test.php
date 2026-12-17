@@ -23,6 +23,7 @@ use OCA\CAFEVDB\Database\Doctrine\Migrations\AbstractMigration;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Maintenance\Migrations\Version20261217150000;
 use OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit;
+use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Schema\Schema;
 
@@ -39,6 +40,8 @@ class Version20261217150000Test extends TestCase
   {
     $connection = $this->createStub(Connection::class);
     $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls(
+      [],
+      [],
       [['project' => 'Spring', 'name' => 'Score', 'ids' => '1, 2', 'deleted' => 'no, yes']],
       [['project' => 'Spring', 'field' => 'Score', 'label' => 'Piano', 'keys' => 'a, b', 'deleted' => 'no, no']],
     );
@@ -52,6 +55,35 @@ class Version20261217150000Test extends TestCase
       self::assertStringContainsString('option label "Piano"', $exception->getMessage());
     }
     self::assertSame([], $migration->getSql());
+  }
+
+  /** @return void */
+  public function testFileSystemNamesAreRenamedAndCollisionsAbort(): void
+  {
+    $fields = [
+      ['field_id' => '1', 'opt_key' => null, 'project' => 'Spring', 'field' => 'My Field', 'name' => 'My Field'],
+    ];
+    $options = [
+      ['field_id' => '1', 'opt_key' => 'AB12', 'project' => 'Spring', 'field' => 'My Field', 'name' => 'Score A'],
+    ];
+    $connection = $this->createStub(Connection::class);
+    $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls($fields, $options, [], []);
+    $migration = $this->migration($connection);
+    $migration->up(new Schema());
+
+    $sql = array_map(fn($query) => $query->getStatement(), $migration->getSql());
+    self::assertCount(6, $sql);
+    self::assertStringContainsString('UPDATE', $sql[0]);
+    self::assertSame(['MyField', 1], $migration->getSql()[0]->getParameters());
+    self::assertSame(['ScoreA', 1, 'AB12'], $migration->getSql()[1]->getParameters());
+
+    $fields[] = ['field_id' => '2', 'opt_key' => null, 'project' => 'Spring', 'field' => 'MyField', 'name' => 'MyField'];
+    $connection = $this->createStub(Connection::class);
+    $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls($fields, [], [], []);
+    $migration = $this->migration($connection);
+    $this->expectException(RuntimeException::class);
+    $this->expectExceptionMessage('all map to the file-system name "MyField"');
+    $migration->up(new Schema());
   }
 
   /** @return void */
@@ -91,9 +123,15 @@ class Version20261217150000Test extends TestCase
   {
     $entityManager = $this->createStub(EntityManager::class);
     $entityManager->method('getConnection')->willReturn($connection);
+    $service = $this->createStub(ProjectParticipantFieldsService::class);
+    $service->method('normalizeFileSystemName')->willReturnCallback(
+      fn(string $name) => str_replace(' ', '', ucwords($name)),
+    );
+    $container = $this->createStub(ContainerInterface::class);
+    $container->method('get')->willReturn($service);
     $migration = new Version20261217150000(
       $entityManager,
-      $this->createStub(ContainerInterface::class),
+      $container,
       $this->createStub(IL10N::class),
     );
     return $migration;

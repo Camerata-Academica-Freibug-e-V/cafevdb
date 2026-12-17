@@ -528,26 +528,8 @@ class ProjectParticipantFieldsService
   }
 
   /**
-   * @param null|string $name Name to sanitize.
-   *
-   * @return null|string Sanitized file-name, no dots, no slashes, no
-   * spaces. null if the argument was null.
-   */
-  private function sanitizeFileName(?string $name):?string
-  {
-    if (empty($name)) {
-      return null;
-    }
-    $name = Util::normalizeSpaces($name);
-    $name = preg_replace([ '|\s*/\s*|', '/[.]/', '/\s*/' ], [ '-', '_', '' ], $name);
-
-    $name = $this->systemSanitizeFilename($name);
-
-    return $name;
-  }
-
-  /**
-   * Sanitize the field name s.t. it is suitable as a file-system entry.
+   * Return the field name as file-system entry. Names are normalized on
+   * input, see normalizeFileSystemName().
    *
    * @param Entities\ProjectParticipantField $field
    *
@@ -557,11 +539,12 @@ class ProjectParticipantFieldsService
   {
     assert($field->isFileSystemContext());
 
-    return $this->sanitizeFileName($field->getName());
+    return empty($field->getName()) ? null : $field->getName();
   }
 
   /**
-   * Sanitize the option label s.t. it is suitable as a file-system entry.
+   * Return the option label as file-system entry. Labels are normalized on
+   * input, see normalizeFileSystemName().
    *
    * @param Entities\ProjectParticipantFieldDataOption $option
    *
@@ -571,7 +554,7 @@ class ProjectParticipantFieldsService
   {
     assert($option->isFileSystemContext());
 
-    return self::sanitizeFileName($option->getLabel());
+    return empty($option->getLabel()) ? null : $option->getLabel();
   }
 
   /**
