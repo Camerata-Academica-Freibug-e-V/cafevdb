@@ -506,9 +506,9 @@ class ProjectParticipantFieldsServiceTest extends TestCase
   {
     $base = '/projects/Test2099/participants/john-doe/';
     $renames = $this->renameSimpleCloudFileField(
-      'Passport', 'Visa', [ $base . 'Passport-john-doe.pdf' ],
+      'Passport', 'Visa', [ $base . 'Passport-JohnDoe.pdf' ],
     );
-    $this->assertSame([ [ $base . 'Passport-john-doe.pdf', $base . 'Visa-john-doe.pdf' ] ], $renames);
+    $this->assertSame([ [ $base . 'Passport-JohnDoe.pdf', $base . 'Visa-JohnDoe.pdf' ] ], $renames);
   }
 
   /**
@@ -521,9 +521,9 @@ class ProjectParticipantFieldsServiceTest extends TestCase
   {
     $base = '/projects/Test2099/participants/john-doe/';
     $renames = $this->renameSimpleCloudFileField(
-      'Passport.v2', 'Visa', [ $base . 'Passport-v2-john-doe.pdf' ],
+      'Passport.v2', 'Visa', [ $base . 'Passport-v2-JohnDoe.pdf' ],
     );
-    $this->assertSame([ [ $base . 'Passport-v2-john-doe.pdf', $base . 'Visa-john-doe.pdf' ] ], $renames);
+    $this->assertSame([ [ $base . 'Passport-v2-JohnDoe.pdf', $base . 'Visa-JohnDoe.pdf' ] ], $renames);
   }
 
   /**
@@ -533,9 +533,9 @@ class ProjectParticipantFieldsServiceTest extends TestCase
   {
     $base = '/projects/Test2099/participants/john-doe/';
     $renames = $this->renameSimpleCloudFileField(
-      'my passport', 'Visa', [ $base . 'MyPassport-john-doe.pdf' ],
+      'my passport', 'Visa', [ $base . 'MyPassport-JohnDoe.pdf' ],
     );
-    $this->assertSame([ [ $base . 'MyPassport-john-doe.pdf', $base . 'Visa-john-doe.pdf' ] ], $renames);
+    $this->assertSame([ [ $base . 'MyPassport-JohnDoe.pdf', $base . 'Visa-JohnDoe.pdf' ] ], $renames);
   }
 
   /** @return void */
