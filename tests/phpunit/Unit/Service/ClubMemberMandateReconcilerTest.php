@@ -14,6 +14,7 @@ use RuntimeException;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\TestCase;
 
+use OCA\RotDrop\Tests\DatabaseProvider;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Service\ClubMemberMandateService;
@@ -22,12 +23,14 @@ use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Storage\Database\DatabaseStorageNodeNameTrait;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\DriverManager;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Platforms\Exception\NotSupported;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Platforms\MySQLPlatform;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Query\QueryBuilder;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Result;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Tools\DsnParser;
 use OCP\IL10N;
 
-/** Exercise real metadata classification and transactional repair against SQLite. */
+/** Exercise metadata classification and transactional repair against MariaDB. */
 #[Attributes\CoversClass(ClubMemberMandateReconciler::class)]
 #[Attributes\CoversClass(ClubMemberMandateService::class)]
 #[Attributes\UsesTrait(DatabaseStorageNodeNameTrait::class)]
@@ -40,16 +43,34 @@ class ClubMemberMandateReconcilerTest extends TestCase
   /** {@inheritdoc} */
   protected function setUp(): void
   {
-    $this->connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    $databaseProvider = \OCP\Server::get(DatabaseProvider::class);
+    if (!$databaseProvider->getDatabaseConfig()) {
+      $databaseProvider->startServer();
+    }
+    $config = $databaseProvider->getDatabaseConfig();
+    if ($config === null) {
+      throw new RuntimeException('The test database server did not start.');
+    }
+    $params = [
+      'driver' => 'pdo_mysql',
+      'dbname' => $config->databaseName,
+      'host' => $config->databaseServer,
+      'user' => $config->databaseUser,
+      'password' => $config->databasePassword,
+    ];
+    if (str_contains($params['host'], '://')) {
+      $params = array_merge($params, (new DsnParser())->parse($params['host']));
+    }
+    $this->connection = DriverManager::getConnection($params);
     foreach ([
-      'CREATE TABLE Musicians (id INTEGER PRIMARY KEY, deleted TEXT, user_id_slug TEXT)',
-      'CREATE TABLE Projects (id INTEGER PRIMARY KEY, deleted TEXT, name TEXT)',
-      'CREATE TABLE ProjectParticipants (musician_id INTEGER, project_id INTEGER, deleted TEXT, database_documents_id INTEGER)',
-      'CREATE TABLE DatabaseStorages (id INTEGER PRIMARY KEY, root_id INTEGER, storage_id TEXT)',
-      'CREATE TABLE DatabaseStorageDirEntries (id INTEGER PRIMARY KEY, parent_id INTEGER, name TEXT, type TEXT, file_id INTEGER, UNIQUE(parent_id, name))',
-      'CREATE TABLE Files (id INTEGER PRIMARY KEY, type TEXT)',
-      'CREATE TABLE EncryptedFileOwners (encrypted_file_id INTEGER, musician_id INTEGER)',
-      'CREATE TABLE SepaDebitMandates (sequence INTEGER, musician_id INTEGER, project_id INTEGER, written_mandate_id INTEGER, deleted TEXT)',
+      'CREATE TEMPORARY TABLE Musicians (id INTEGER PRIMARY KEY, deleted TEXT, user_id_slug TEXT)',
+      'CREATE TEMPORARY TABLE Projects (id INTEGER PRIMARY KEY, deleted TEXT, name TEXT)',
+      'CREATE TEMPORARY TABLE ProjectParticipants (musician_id INTEGER, project_id INTEGER, deleted TEXT, database_documents_id INTEGER)',
+      'CREATE TEMPORARY TABLE DatabaseStorages (id INTEGER PRIMARY KEY AUTO_INCREMENT, root_id INTEGER, storage_id TEXT)',
+      'CREATE TEMPORARY TABLE DatabaseStorageDirEntries (id INTEGER PRIMARY KEY AUTO_INCREMENT, parent_id INTEGER, name VARCHAR(256), type TEXT, file_id INTEGER, UNIQUE(parent_id, name))',
+      'CREATE TEMPORARY TABLE Files (id INTEGER PRIMARY KEY, type TEXT)',
+      'CREATE TEMPORARY TABLE EncryptedFileOwners (encrypted_file_id INTEGER, musician_id INTEGER)',
+      'CREATE TEMPORARY TABLE SepaDebitMandates (sequence INTEGER, musician_id INTEGER, project_id INTEGER, written_mandate_id INTEGER, deleted TEXT)',
       "INSERT INTO Musicians VALUES (10, NULL, 'musician')",
       "INSERT INTO Projects VALUES (20, NULL, 'club'), (30, NULL, 'project')",
       'INSERT INTO ProjectParticipants VALUES (10, 20, NULL, 1), (10, 30, NULL, 2)',
@@ -230,6 +251,36 @@ class ClubMemberMandateReconcilerTest extends TestCase
       },
     );
     ClubMemberMandateService::lockMusician($connection, 10);
+  }
+
+  /** @return void */
+  public function testRepairRejectsAPlatformWithoutForUpdate(): void
+  {
+    $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    $connection->executeStatement(
+      'CREATE TABLE SepaDebitMandates (musician_id INTEGER, project_id INTEGER, written_mandate_id INTEGER)',
+    );
+    $service = new ClubMemberMandateReconciler($connection, 20, 'DebitMandates', $this->createLink(...));
+    try {
+      $service->reconcile(true);
+      self::fail('A repair must not run without the requested locks.');
+    } catch (NotSupported $exception) {
+      self::assertStringContainsString('FOR UPDATE', $exception->getMessage());
+    }
+    self::assertFalse($connection->isTransactionActive());
+  }
+
+  /** @return void */
+  public function testMusicianLockRejectsAPlatformWithoutForUpdate(): void
+  {
+    $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    $connection->beginTransaction();
+    try {
+      $this->expectException(NotSupported::class);
+      ClubMemberMandateService::lockMusician($connection, 10);
+    } finally {
+      $connection->rollBack();
+    }
   }
 
   /** @return iterable */

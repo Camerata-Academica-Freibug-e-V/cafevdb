@@ -18,7 +18,6 @@ use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\Database\DatabaseStorageNodeNameTrait;
 use OCA\CAFEVDB\Storage\Database\ProjectParticipantsStorage;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
-use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Platforms\SQLitePlatform;
 use OCP\IL10N;
 
 /** Audit and repair participant links to club mandates. */
@@ -55,15 +54,13 @@ class ClubMemberMandateService
     if (!$connection->isTransactionActive()) {
       throw new RuntimeException('Mandate synchronization requires an active transaction.');
     }
-    if (!($connection->getDatabasePlatform() instanceof SQLitePlatform)) {
-      $connection->createQueryBuilder()
-        ->select('id')
-        ->from('Musicians')
-        ->where('id = :musicianId')
-        ->setParameter('musicianId', $musicianId)
-        ->forUpdate()
-        ->fetchOne();
-    }
+    $connection->createQueryBuilder()
+      ->select('id')
+      ->from('Musicians')
+      ->where('id = :musicianId')
+      ->setParameter('musicianId', $musicianId)
+      ->forUpdate()
+      ->fetchOne();
   }
 
   /**

@@ -28,7 +28,8 @@ Features include
 - export of bulk-transactions in form suitable for input to AqBanking-CLI
 
 The orchestra data-base is held separate from the cloud database and
-is based on Doctrine/ORM.
+is based on Doctrine/ORM. It requires MySQL or MariaDB; Nextcloud's
+own database can use a different supported engine.
 
 Participant-field folders
 -------------------------

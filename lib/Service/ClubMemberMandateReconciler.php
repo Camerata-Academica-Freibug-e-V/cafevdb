@@ -13,7 +13,6 @@ use Closure;
 use RuntimeException;
 
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
-use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Platforms\SQLitePlatform;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Query\QueryBuilder;
 
 /** Reconcile club mandate links without changing ownership or canonical references. */
@@ -67,7 +66,7 @@ class ClubMemberMandateReconciler
           ClubMemberMandateService::lockMusician($this->connection, (int)$id);
         }
       }
-      $locking = $repair && !($this->connection->getDatabasePlatform() instanceof SQLitePlatform);
+      $locking = $repair;
       $candidates = $this->candidates($musicianId, $projectId, $locking);
       $destinations = [];
       foreach ($candidates as $candidate) {
