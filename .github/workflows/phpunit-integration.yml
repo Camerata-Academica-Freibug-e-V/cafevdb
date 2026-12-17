@@ -18,6 +18,10 @@ env:
 jobs:
   integration:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lazy-objects: ['true', 'false']
     env:
       MARIADB_MAJOR: '12'
     steps:
@@ -108,5 +112,6 @@ jobs:
       - name: Run PHPUnit integration suite
         working-directory: server/apps/${{ env.APP_NAME }}
         run: |
+          php ../../occ config:system:set enable_lazy_objects --value=${{ matrix.lazy-objects }} --type=boolean
           sh dev-scripts/lib/scripts/install-vendor-bin.sh "$PWD/dev-scripts/lib" "$PWD/build/vendor-bin" phpunit bin/phpunit --no-interaction --no-progress
           build/vendor-bin/phpunit/vendor/bin/phpunit -c phpunit.integration.xml

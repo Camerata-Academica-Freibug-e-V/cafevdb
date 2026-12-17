@@ -14,31 +14,63 @@ use RuntimeException;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\TestCase;
 
+use OCA\RotDrop\Tests\DatabaseProvider;
+use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
+use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Service\ClubMemberMandateService;
+use OCA\CAFEVDB\Service\ClubMemberMandateReconciler;
+use OCA\CAFEVDB\Service\ConfigService;
+use OCA\CAFEVDB\Storage\Database\DatabaseStorageNodeNameTrait;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\DriverManager;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Platforms\Exception\NotSupported;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Platforms\MySQLPlatform;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Query\QueryBuilder;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Result;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Tools\DsnParser;
+use OCP\IL10N;
 
-/** Exercise real metadata classification and transactional repair against SQLite. */
+/** Exercise metadata classification and transactional repair against MariaDB. */
+#[Attributes\CoversClass(ClubMemberMandateReconciler::class)]
 #[Attributes\CoversClass(ClubMemberMandateService::class)]
-class ClubMemberMandateServiceTest extends TestCase
+#[Attributes\UsesTrait(DatabaseStorageNodeNameTrait::class)]
+class ClubMemberMandateReconcilerTest extends TestCase
 {
   private Connection $connection;
-  private ClubMemberMandateService $service;
+  private ClubMemberMandateReconciler $service;
   private int $writes = 0;
 
   /** {@inheritdoc} */
   protected function setUp(): void
   {
-    $this->connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    $databaseProvider = \OCP\Server::get(DatabaseProvider::class);
+    if (!$databaseProvider->getDatabaseConfig()) {
+      $databaseProvider->startServer();
+    }
+    $config = $databaseProvider->getDatabaseConfig();
+    if ($config === null) {
+      throw new RuntimeException('The test database server did not start.');
+    }
+    $params = [
+      'driver' => 'pdo_mysql',
+      'dbname' => $config->databaseName,
+      'host' => $config->databaseServer,
+      'user' => $config->databaseUser,
+      'password' => $config->databasePassword,
+    ];
+    if (str_contains($params['host'], '://')) {
+      $params = array_merge($params, (new DsnParser())->parse($params['host']));
+    }
+    $this->connection = DriverManager::getConnection($params);
     foreach ([
-      'CREATE TABLE Musicians (id INTEGER PRIMARY KEY, deleted TEXT, user_id_slug TEXT)',
-      'CREATE TABLE Projects (id INTEGER PRIMARY KEY, deleted TEXT, name TEXT)',
-      'CREATE TABLE ProjectParticipants (musician_id INTEGER, project_id INTEGER, deleted TEXT, database_documents_id INTEGER)',
-      'CREATE TABLE DatabaseStorages (id INTEGER PRIMARY KEY, root_id INTEGER, storage_id TEXT)',
-      'CREATE TABLE DatabaseStorageDirEntries (id INTEGER PRIMARY KEY, parent_id INTEGER, name TEXT, type TEXT, file_id INTEGER, UNIQUE(parent_id, name))',
-      'CREATE TABLE Files (id INTEGER PRIMARY KEY, type TEXT)',
-      'CREATE TABLE EncryptedFileOwners (encrypted_file_id INTEGER, musician_id INTEGER)',
-      'CREATE TABLE SepaDebitMandates (sequence INTEGER, musician_id INTEGER, project_id INTEGER, written_mandate_id INTEGER, deleted TEXT)',
+      'CREATE TEMPORARY TABLE Musicians (id INTEGER PRIMARY KEY, deleted TEXT, user_id_slug TEXT)',
+      'CREATE TEMPORARY TABLE Projects (id INTEGER PRIMARY KEY, deleted TEXT, name TEXT)',
+      'CREATE TEMPORARY TABLE ProjectParticipants (musician_id INTEGER, project_id INTEGER, deleted TEXT, database_documents_id INTEGER)',
+      'CREATE TEMPORARY TABLE DatabaseStorages (id INTEGER PRIMARY KEY AUTO_INCREMENT, root_id INTEGER, storage_id TEXT)',
+      'CREATE TEMPORARY TABLE DatabaseStorageDirEntries (id INTEGER PRIMARY KEY AUTO_INCREMENT, parent_id INTEGER, name VARCHAR(256), type TEXT, file_id INTEGER, UNIQUE(parent_id, name))',
+      'CREATE TEMPORARY TABLE Files (id INTEGER PRIMARY KEY, type TEXT)',
+      'CREATE TEMPORARY TABLE EncryptedFileOwners (encrypted_file_id INTEGER, musician_id INTEGER)',
+      'CREATE TEMPORARY TABLE SepaDebitMandates (sequence INTEGER, musician_id INTEGER, project_id INTEGER, written_mandate_id INTEGER, deleted TEXT)',
       "INSERT INTO Musicians VALUES (10, NULL, 'musician')",
       "INSERT INTO Projects VALUES (20, NULL, 'club'), (30, NULL, 'project')",
       'INSERT INTO ProjectParticipants VALUES (10, 20, NULL, 1), (10, 30, NULL, 2)',
@@ -53,7 +85,7 @@ class ClubMemberMandateServiceTest extends TestCase
     ] as $sql) {
       $this->connection->executeStatement($sql);
     }
-    $this->service = new ClubMemberMandateService($this->connection, 20, 'DebitMandates', $this->createLink(...));
+    $this->service = new ClubMemberMandateReconciler($this->connection, 20, 'DebitMandates', $this->createLink(...));
   }
 
   /** {@inheritdoc} */
@@ -74,6 +106,68 @@ class ClubMemberMandateServiceTest extends TestCase
     self::assertSame(0, $this->writes);
     self::assertSame($before, $this->snapshot());
     self::assertStringNotContainsString('mandate.pdf', json_encode($report, JSON_THROW_ON_ERROR));
+  }
+
+  /** @return void */
+  public function testServiceUsesConfiguredProjectAndLocalizedStorageNameAtCallTime(): void
+  {
+    $this->connection->executeStatement(
+      "INSERT INTO DatabaseStorageDirEntries VALUES (201, 200, 'localized-mandates', 'folder', NULL),
+       (202, 201, 'mandate.pdf', 'file', 1)",
+    );
+    $config = $this->createStub(ConfigService::class);
+    $clubProjectId = 20;
+    $config->method('getConfigValue')->willReturnCallback(static function() use (&$clubProjectId): int {
+      return $clubProjectId;
+    });
+    $l10n = $this->createStub(IL10N::class);
+    $l10n->method('t')->willReturn('localized-mandates');
+    $config->method('getAppL10n')->willReturn($l10n);
+    $entityManager = $this->createStub(EntityManager::class);
+    $entityManager->method('getConnection')->willReturn($this->connection);
+    $service = new ClubMemberMandateService($config, $entityManager);
+
+    self::assertSame(['planned' => 1, 'unchanged' => 1], $service->reconcileClubMandates()['summary']);
+    $this->connection->executeStatement("UPDATE DatabaseStorageDirEntries SET name = 'localized-mandates' WHERE id = 101");
+    self::assertSame(['unchanged' => 2], $service->reconcileClubMandates()['summary']);
+    $clubProjectId = 0;
+    self::assertSame(['summary' => [], 'links' => []], $service->reconcileClubMandates());
+  }
+
+  /** @return void */
+  public function testServiceRollsBackBlockedAutomaticReconciliation(): void
+  {
+    $this->connection->executeStatement(
+      "INSERT INTO DatabaseStorageDirEntries VALUES (201, 200, 'DebitMandates', 'file', 1)",
+    );
+    $config = $this->createStub(ConfigService::class);
+    $config->method('getConfigValue')->willReturn(20);
+    $l10n = $this->createStub(IL10N::class);
+    $l10n->method('t')->willReturn('DebitMandates');
+    $config->method('getAppL10n')->willReturn($l10n);
+    $entityManager = $this->createMock(EntityManager::class);
+    $entityManager->method('getConnection')->willReturn($this->connection);
+    $entityManager->expects(self::once())->method('beginTransaction')->willReturnCallback($this->connection->beginTransaction(...));
+    $entityManager->expects(self::once())->method('rollback')->willReturnCallback($this->connection->rollBack(...));
+    $entityManager->expects(self::never())->method('commit');
+    $entityManager->expects(self::never())->method('flush');
+    $musician = $this->createStub(Entities\Musician::class);
+    $musician->method('getId')->willReturn(10);
+    $project = $this->createStub(Entities\Project::class);
+    $project->method('getId')->willReturn(30);
+    $participant = $this->createStub(Entities\ProjectParticipant::class);
+    $participant->method('getMusician')->willReturn($musician);
+    $participant->method('getProject')->willReturn($project);
+    $service = new ClubMemberMandateService($config, $entityManager);
+    $before = $this->snapshot();
+    try {
+      $service->reconcileClubMandates(true, $participant);
+      self::fail('Blocked automatic reconciliation must fail.');
+    } catch (RuntimeException $exception) {
+      self::assertStringContainsString('Club mandate links could not be synchronized:', $exception->getMessage());
+    }
+    self::assertFalse($this->connection->isTransactionActive());
+    self::assertSame($before, $this->snapshot());
   }
 
   /** @return void */
@@ -125,6 +219,68 @@ class ClubMemberMandateServiceTest extends TestCase
     $this->connection->executeStatement("INSERT INTO SepaDebitMandates VALUES (2, 10, 20, 103, '2000-01-01')");
     self::assertSame(['applied' => 2], $this->service->reconcile(true, 10, 30)['summary']);
     self::assertSame(2, $this->writes);
+  }
+
+  /** @return void */
+  public function testRepairAcceptsQuotedFileNames(): void
+  {
+    $name = "musician's mandate.pdf";
+    $this->connection->update('DatabaseStorageDirEntries', ['name' => $name], ['id' => 102]);
+    self::assertSame(['applied' => 1], $this->service->reconcile(true, 10, 30)['summary']);
+    self::assertSame(['unchanged' => 1], $this->service->reconcile(true, 10, 30)['summary']);
+    self::assertSame(2, (int)$this->connection->fetchOne(
+      'SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE name = ? AND file_id = 1',
+      [$name],
+    ));
+  }
+
+  /** @return void */
+  public function testMusicianLockUsesSelectForUpdateOnMysql(): void
+  {
+    $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturn(true);
+    $connection->method('getDatabasePlatform')->willReturn(new MySQLPlatform());
+    $connection->method('createQueryBuilder')->willReturnCallback(static fn(): QueryBuilder => new QueryBuilder($connection));
+    $result = $this->createStub(Result::class);
+    $result->method('fetchOne')->willReturn(10);
+    $connection->expects(self::once())->method('executeQuery')->willReturnCallback(
+      static function(string $sql, array $parameters) use ($result): Result {
+        self::assertStringEndsWith(' FOR UPDATE', $sql);
+        self::assertSame(['musicianId' => 10], $parameters);
+        return $result;
+      },
+    );
+    ClubMemberMandateService::lockMusician($connection, 10);
+  }
+
+  /** @return void */
+  public function testRepairRejectsAPlatformWithoutForUpdate(): void
+  {
+    $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    $connection->executeStatement(
+      'CREATE TABLE SepaDebitMandates (musician_id INTEGER, project_id INTEGER, written_mandate_id INTEGER)',
+    );
+    $service = new ClubMemberMandateReconciler($connection, 20, 'DebitMandates', $this->createLink(...));
+    try {
+      $service->reconcile(true);
+      self::fail('A repair must not run without the requested locks.');
+    } catch (NotSupported $exception) {
+      self::assertStringContainsString('FOR UPDATE', $exception->getMessage());
+    }
+    self::assertFalse($connection->isTransactionActive());
+  }
+
+  /** @return void */
+  public function testMusicianLockRejectsAPlatformWithoutForUpdate(): void
+  {
+    $connection = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
+    $connection->beginTransaction();
+    try {
+      $this->expectException(NotSupported::class);
+      ClubMemberMandateService::lockMusician($connection, 10);
+    } finally {
+      $connection->rollBack();
+    }
   }
 
   /** @return iterable */
@@ -204,7 +360,7 @@ class ClubMemberMandateServiceTest extends TestCase
   /** @return void */
   public function testWriterFailureRollsBackAllLinks(): void
   {
-    $service = new ClubMemberMandateService($this->connection, 20, 'DebitMandates', function(array $candidate): int {
+    $service = new ClubMemberMandateReconciler($this->connection, 20, 'DebitMandates', function(array $candidate): int {
       $this->createLink($candidate);
       throw new RuntimeException('simulated ORM failure');
     });

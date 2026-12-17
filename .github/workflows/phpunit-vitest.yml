@@ -18,6 +18,10 @@ env:
 jobs:
   phpunit:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lazy-objects: ['true', 'false']
     env:
       MARIADB_MAJOR: '12'
     steps:
@@ -106,9 +110,12 @@ jobs:
 
       - name: Run PHPUnit unit suite
         working-directory: server/apps/${{ env.APP_NAME }}
-        run: make phpunit PHPCOVERAGE='-d xdebug.mode=coverage' PHPUNIT_ARGS='--display-all-issues'
+        run: |
+          php ../../occ config:system:set enable_lazy_objects --value=${{ matrix.lazy-objects }} --type=boolean
+          make phpunit PHPCOVERAGE='-d xdebug.mode=coverage' PHPUNIT_ARGS='--display-all-issues'
 
       - name: Upload PHPUnit coverage report
+        if: matrix.lazy-objects == 'true'
         uses: actions/upload-artifact@v7
         with:
           name: phpunit-coverage

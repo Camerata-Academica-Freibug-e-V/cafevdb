@@ -18,6 +18,7 @@ use OCA\CAFEVDB\Common\Transliterator;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities\EncryptedFile;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
+use OCA\CAFEVDB\Service\ClubMemberMandateService;
 use OCA\CAFEVDB\Service\MusicianService;
 use OCA\CAFEVDB\Service\ParticipantFileAuditService;
 use OCA\CAFEVDB\Service\ParticipantFileRepairService;
@@ -25,7 +26,6 @@ use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
 use OCA\CAFEVDB\Settings\ConfigConstants;
-use OCA\CAFEVDB\Storage\Database\Factory as StorageFactory;
 use OCA\CAFEVDB\Storage\Database\ProjectParticipantsStorage;
 use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\EntityGeneratorTrait;
@@ -343,6 +343,8 @@ class ParticipantFileAuditServiceTest extends TestCase
     $this->generateCalendarBackend();
     $this->applyMigrations('latest');
     $config = $this->mockProvider->getConfigService();
+    $mandateService = $this->mockProvider->getClubMemberMandateService();
+    self::assertSame($mandateService, $this->mockProvider->getAppContainer()->get(ClubMemberMandateService::class));
     $previousClubProject = $config->getConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, 0);
     try {
       $this->generateProjectParticipant(persist: true, now: new DateTimeImmutable('2099-01-01'), delete: false);
@@ -382,16 +384,115 @@ class ParticipantFileAuditServiceTest extends TestCase
       $this->entityManager->flush();
       $this->entityManager->commit();
 
-      $factory = new StorageFactory($config);
-      $report = $factory->reconcileClubMandates();
+      self::assertSame(2, (int)$this->entityManager->getConnection()->fetchOne(
+        'SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE file_id = ?',
+        [$file->getId()],
+      ));
+      $report = $mandateService->reconcileClubMandates();
       self::assertSame(['unchanged' => 2, 'planned' => 1], $report['summary']);
-      self::assertSame(['unchanged' => 2, 'applied' => 1], $factory->reconcileClubMandates(true)['summary']);
-      self::assertSame(['unchanged' => 3], $factory->reconcileClubMandates(true)['summary']);
+      self::assertSame(['unchanged' => 2, 'applied' => 1], $mandateService->reconcileClubMandates(true)['summary']);
+      self::assertSame(['unchanged' => 3], $mandateService->reconcileClubMandates(true)['summary']);
       self::assertSame($source->getId(), $mandate->getWrittenMandate()->getId());
       self::assertSame(3, (int)$this->entityManager->getConnection()->fetchOne(
         'SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE file_id = ?',
         [$file->getId()],
       ));
+    } finally {
+      $config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $previousClubProject);
+      $this->unapplyMigrations();
+    }
+  }
+
+  /** @return void */
+  public function testBlockedClubMandateReconciliationRollsBackEarlierLink(): void
+  {
+    $this->generateCalendarBackend();
+    $this->applyMigrations('latest');
+    $config = $this->mockProvider->getConfigService();
+    $mandateService = $this->mockProvider->getClubMemberMandateService();
+    $previousClubProject = $config->getConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, 0);
+    try {
+      $this->generateProjectParticipant(persist: true, now: new DateTimeImmutable('2099-01-01'), delete: false);
+      self::assertTrue($config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $this->project->getId()));
+      $targetProject = (new Entities\Project)->setId(2147483002)->setName('MandateRollback2099')->setYear(2099);
+      $target = new Entities\ProjectParticipant(musician: $this->musician, project: $targetProject);
+      $this->entityManager->beginTransaction();
+      $this->entityManager->persist($targetProject);
+      $this->entityManager->persist($target);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+
+      $this->entityManager->beginTransaction();
+      $sourceStorage = new ProjectParticipantsStorage(['configService' => $config, 'participant' => $this->participant]);
+      $files = [];
+      $sources = [];
+      foreach ([1, 2] as $sequence) {
+        $mandate = (new Entities\SepaDebitMandate)
+          ->setMusician($this->musician)
+          ->setProject($this->project)
+          ->setSepaBankAccount($this->musician->getSepaBankAccounts()->first())
+          ->setMandateReference('ROLLBACK-' . $sequence)
+          ->setSequence($sequence)
+          ->setNonRecurring(false)
+          ->setMandateDate('2099-01-01');
+        $file = new EncryptedFile('mandate' . $sequence, 'signed mandate', 'application/octet-stream', $this->musician);
+        $this->entityManager->persist($file);
+        $this->entityManager->persist($mandate);
+        $source = $sourceStorage->addDebitMandate($mandate, $file, flush: false);
+        self::assertNotNull($source);
+        $mandate->setWrittenMandate($source);
+        $files[] = $file;
+        $sources[] = $source;
+      }
+      $conflictingFile = new EncryptedFile('conflict', 'conflicting file', 'application/octet-stream', $this->musician);
+      $this->entityManager->persist($conflictingFile);
+      $this->entityManager->flush();
+      $musicianId = $this->musician->getId();
+      $targetProjectId = $targetProject->getId();
+      $sourceName = $sources[1]->getName();
+      $conflictingFileId = $conflictingFile->getId();
+      $this->entityManager->clear();
+      $target = $this->entityManager->find(Entities\ProjectParticipant::class, [
+        'musician' => $musicianId,
+        'project' => $targetProjectId,
+      ]);
+      self::assertNotNull($target);
+      $conflictingFile = $this->entityManager->find(EncryptedFile::class, $conflictingFileId);
+      self::assertNotNull($conflictingFile);
+      $targetRoot = (new Entities\DatabaseStorageFolder)->setName('');
+      $storageId = 'project/participant/' . $targetProject->getName() . '/' . $this->musician->getUserIdSlug() . '/';
+      $targetStorage = (new Entities\DatabaseStorage)->setStorageId($storageId)->setRoot($targetRoot);
+      $targetRoot->setStorage($targetStorage);
+      $target->setDatabaseDocuments($targetStorage);
+      $targetFolder = $targetRoot->addSubFolder($this->mockProvider->getL10N()->t('DebitMandates'));
+      $conflictingEntry = $targetFolder->addDocument($conflictingFile, $sourceName);
+      $this->entityManager->persist($targetRoot);
+      $this->entityManager->persist($targetStorage);
+      $this->entityManager->persist($targetFolder);
+      $this->entityManager->persist($conflictingEntry);
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+
+      $connection = $this->entityManager->getConnection();
+      $fileId = $files[0]->getId();
+      self::assertSame($targetStorage->getId(), (int)$connection->fetchOne(
+        'SELECT database_documents_id FROM ProjectParticipants WHERE musician_id = ? AND project_id = ?',
+        [$musicianId, $targetProjectId],
+      ));
+      self::assertSame(1, (int)$connection->fetchOne('SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE file_id = ?', [$fileId]));
+      $preview = $mandateService->reconcileClubMandates(false, $target);
+      self::assertSame(['planned' => 1, 'blocked' => 1], $preview['summary'], json_encode($preview, JSON_THROW_ON_ERROR));
+      try {
+        $mandateService->reconcileClubMandates(true, $target);
+        self::fail('Blocked automatic reconciliation must fail.');
+      } catch (RuntimeException $exception) {
+        $prefix = 'Club mandate links could not be synchronized: ';
+        self::assertStringStartsWith($prefix, $exception->getMessage());
+        $report = json_decode(substr($exception->getMessage(), strlen($prefix)), true, flags: JSON_THROW_ON_ERROR);
+        self::assertSame(['applied' => 1, 'blocked' => 1], $report['summary'], json_encode($report, JSON_THROW_ON_ERROR));
+      }
+      self::assertSame(1, (int)$connection->fetchOne('SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE file_id = ?', [$fileId]));
+      self::assertFalse($connection->isTransactionActive());
     } finally {
       $config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $previousClubProject);
       $this->unapplyMigrations();

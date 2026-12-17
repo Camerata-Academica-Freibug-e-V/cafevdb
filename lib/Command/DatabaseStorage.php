@@ -43,12 +43,14 @@ use Symfony\Component\Console\Formatter\OutputFormatter;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType;
 use OCA\CAFEVDB\Crypto\AsymmetricKeyStorageInterface;
+use OCA\CAFEVDB\Service\ClubMemberMandateService;
 use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Service\OrphanTreeService;
 use OCA\CAFEVDB\Service\ParticipantFileAuditService;
 use OCA\CAFEVDB\Service\ParticipantFileRepairService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
+use OCA\CAFEVDB\Storage\Database\DatabaseStorageNodeNameTrait;
 use OCA\CAFEVDB\Storage\Database\Factory as StorageFactory;
 use OCA\CAFEVDB\Storage\Database\LostAndFoundStorage;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Platforms\SQLitePlatform;
@@ -57,6 +59,7 @@ use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Platforms\SQLitePlatform;
 class DatabaseStorage extends Command
 {
   use AuthenticatedCommandTrait;
+  use DatabaseStorageNodeNameTrait;
 
   /** {@inheritdoc} */
   public function __construct(
@@ -68,6 +71,12 @@ class DatabaseStorage extends Command
     protected ContainerInterface $appContainer,
   ) {
     parent::__construct();
+  }
+
+  /** @return IL10N */
+  protected function getAppL10n(): IL10N
+  {
+    return $this->appContainer->get(ConfigService::class)->getAppL10n();
   }
 
   /** {@inheritdoc} */
@@ -283,7 +292,7 @@ class DatabaseStorage extends Command
       return self::FAILURE;
     }
     $repair = $input->getOption('repair-club-mandates');
-    $report = $this->appContainer->get(StorageFactory::class)->reconcileClubMandates(
+    $report = $this->appContainer->get(ClubMemberMandateService::class)->reconcileClubMandates(
       $repair && !$input->getOption('dry-run'),
     );
     if ($input->getOption('json')) {
@@ -466,7 +475,7 @@ class DatabaseStorage extends Command
         return match ($finding['source']) {
           'invoice' => [$l10n->t('Invoices')],
           'donation-receipt' => [$l10n->t('DonationReceipts')],
-          'debit-mandate' => [$l10n->t('DebitMandates')],
+          'debit-mandate' => [$this->getDebitMandatesFolderName()],
           'composite-payment' => [$l10n->t('SupportingDocuments'), $l10n->t('BankTransactions')],
           default => throw new RuntimeException('Unsupported participant document source.'),
         };

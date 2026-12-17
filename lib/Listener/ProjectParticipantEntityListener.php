@@ -47,7 +47,6 @@ use OCA\CAFEVDB\Service\ClubMemberMandateService;
 use OCA\CAFEVDB\Service\ContactsService;
 use OCA\CAFEVDB\Service\EncryptionService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
-use OCA\CAFEVDB\Storage\Database\Factory as StorageFactory;
 
 /**
  * Entity listener for project participation.
@@ -235,7 +234,7 @@ class ProjectParticipantEntityListener
   {
     $this->entityManager->registerPreCommitAction(function() use ($entity): void {
       if (!$entity->isDeleted() && !$entity->getProject()->isDeleted() && !$entity->getMusician()->isDeleted()) {
-        $this->appContainer->get(StorageFactory::class)->reconcileClubMandates(true, $entity);
+        $this->appContainer->get(ClubMemberMandateService::class)->reconcileClubMandates(true, $entity);
       }
     });
   }
