@@ -56,7 +56,13 @@ class ClubMemberMandateService
       throw new RuntimeException('Mandate synchronization requires an active transaction.');
     }
     if (!($connection->getDatabasePlatform() instanceof SQLitePlatform)) {
-      $connection->fetchOne('SELECT id FROM Musicians WHERE id = ? FOR UPDATE', [$musicianId]);
+      $connection->createQueryBuilder()
+        ->select('id')
+        ->from('Musicians')
+        ->where('id = :musicianId')
+        ->setParameter('musicianId', $musicianId)
+        ->forUpdate()
+        ->fetchOne();
     }
   }
 

@@ -22,6 +22,9 @@ use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Storage\Database\DatabaseStorageNodeNameTrait;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\DriverManager;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Platforms\MySQLPlatform;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Query\QueryBuilder;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Result;
 use OCP\IL10N;
 
 /** Exercise real metadata classification and transactional repair against SQLite. */
@@ -195,6 +198,38 @@ class ClubMemberMandateReconcilerTest extends TestCase
     $this->connection->executeStatement("INSERT INTO SepaDebitMandates VALUES (2, 10, 20, 103, '2000-01-01')");
     self::assertSame(['applied' => 2], $this->service->reconcile(true, 10, 30)['summary']);
     self::assertSame(2, $this->writes);
+  }
+
+  /** @return void */
+  public function testRepairAcceptsQuotedFileNames(): void
+  {
+    $name = "musician's mandate.pdf";
+    $this->connection->update('DatabaseStorageDirEntries', ['name' => $name], ['id' => 102]);
+    self::assertSame(['applied' => 1], $this->service->reconcile(true, 10, 30)['summary']);
+    self::assertSame(['unchanged' => 1], $this->service->reconcile(true, 10, 30)['summary']);
+    self::assertSame(2, (int)$this->connection->fetchOne(
+      'SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE name = ? AND file_id = 1',
+      [$name],
+    ));
+  }
+
+  /** @return void */
+  public function testMusicianLockUsesSelectForUpdateOnMysql(): void
+  {
+    $connection = $this->createMock(Connection::class);
+    $connection->method('isTransactionActive')->willReturn(true);
+    $connection->method('getDatabasePlatform')->willReturn(new MySQLPlatform());
+    $connection->method('createQueryBuilder')->willReturnCallback(static fn(): QueryBuilder => new QueryBuilder($connection));
+    $result = $this->createStub(Result::class);
+    $result->method('fetchOne')->willReturn(10);
+    $connection->expects(self::once())->method('executeQuery')->willReturnCallback(
+      static function(string $sql, array $parameters) use ($result): Result {
+        self::assertStringEndsWith(' FOR UPDATE', $sql);
+        self::assertSame(['musicianId' => 10], $parameters);
+        return $result;
+      },
+    );
+    ClubMemberMandateService::lockMusician($connection, 10);
   }
 
   /** @return iterable */

@@ -14,6 +14,7 @@ use RuntimeException;
 
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Platforms\SQLitePlatform;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Query\QueryBuilder;
 
 /** Reconcile club mandate links without changing ownership or canonical references. */
 class ClubMemberMandateReconciler
@@ -51,16 +52,22 @@ class ClubMemberMandateReconciler
         return ['summary' => [], 'links' => []];
       }
       if ($repair) {
-        $musicians = $this->connection->fetchFirstColumn(
-          'SELECT DISTINCT musician_id FROM SepaDebitMandates WHERE project_id = ? AND written_mandate_id IS NOT NULL'
-          . ($musicianId === null ? '' : ' AND musician_id = ?') . ' ORDER BY musician_id',
-          $musicianId === null ? [$this->clubProjectId] : [$this->clubProjectId, $musicianId],
-        );
+        $query = $this->connection->createQueryBuilder()
+          ->select('DISTINCT musician_id')
+          ->from('SepaDebitMandates')
+          ->where('project_id = :clubProjectId')
+          ->andWhere('written_mandate_id IS NOT NULL')
+          ->setParameter('clubProjectId', $this->clubProjectId)
+          ->orderBy('musician_id');
+        if ($musicianId !== null) {
+          $query->andWhere('musician_id = :musicianId')->setParameter('musicianId', $musicianId);
+        }
+        $musicians = $query->fetchFirstColumn();
         foreach ($musicians as $id) {
           ClubMemberMandateService::lockMusician($this->connection, (int)$id);
         }
       }
-      $locking = $repair && !($this->connection->getDatabasePlatform() instanceof SQLitePlatform) ? ' FOR UPDATE' : '';
+      $locking = $repair && !($this->connection->getDatabasePlatform() instanceof SQLitePlatform);
       $candidates = $this->candidates($musicianId, $projectId, $locking);
       $destinations = [];
       foreach ($candidates as $candidate) {
@@ -70,13 +77,15 @@ class ClubMemberMandateReconciler
       $links = [];
       foreach ($candidates as $candidate) {
         $key = $candidate['musician_id'] . ':' . $candidate['project_id'] . ':' . $candidate['name'];
-        $destination = $this->connection->fetchAssociative(
-          'SELECT participant.database_documents_id AS storage_id, storage.root_id
-           FROM ProjectParticipants participant
-           LEFT JOIN DatabaseStorages storage ON storage.id = participant.database_documents_id
-           WHERE participant.musician_id = ? AND participant.project_id = ?' . $locking,
-          [$candidate['musician_id'], $candidate['project_id']],
-        );
+        $query = $this->connection->createQueryBuilder()
+          ->select('participant.database_documents_id AS storage_id', 'storage.root_id')
+          ->from('ProjectParticipants', 'participant')
+          ->leftJoin('participant', 'DatabaseStorages', 'storage', 'storage.id = participant.database_documents_id')
+          ->where('participant.musician_id = :musicianId')
+          ->andWhere('participant.project_id = :projectId')
+          ->setParameter('musicianId', $candidate['musician_id'])
+          ->setParameter('projectId', $candidate['project_id']);
+        $destination = $this->lockQuery($query, $locking)->fetchAssociative();
         if ($destination === false) {
           throw new RuntimeException('The project participant disappeared during mandate reconciliation.');
         }
@@ -111,50 +120,61 @@ class ClubMemberMandateReconciler
   /**
    * @param null|int $musicianId
    * @param null|int $projectId
-   * @param string $locking
+   * @param bool $locking
    *
    * @return array
    */
-  private function candidates(?int $musicianId, ?int $projectId, string $locking): array
+  private function candidates(?int $musicianId, ?int $projectId, bool $locking): array
   {
-    $parameters = [$this->clubProjectId];
-    $where = '';
-    foreach (['mandate.musician_id' => $musicianId, 'target.project_id' => $projectId] as $column => $value) {
-      if ($value !== null) {
-        $where .= ' AND ' . $column . ' = ?';
-        $parameters[] = $value;
-      }
+    $query = $this->connection->createQueryBuilder()
+      ->select(
+        'mandate.sequence',
+        'mandate.musician_id',
+        'mandate.written_mandate_id AS entry_id',
+        'target.project_id',
+        'target.database_documents_id AS storage_id',
+        'target_storage.root_id',
+        'musician.user_id_slug',
+        'project.name AS project_name',
+        'source_storage.root_id AS source_root_id',
+        'entry.name',
+        'entry.file_id',
+        'entry.type AS entry_type',
+        'file.type AS file_type',
+      )
+      ->from('SepaDebitMandates', 'mandate')
+      ->innerJoin('mandate', 'Musicians', 'musician', 'musician.id = mandate.musician_id AND musician.deleted IS NULL')
+      ->innerJoin('mandate', 'Projects', 'source_project', 'source_project.id = mandate.project_id AND source_project.deleted IS NULL')
+      ->leftJoin('mandate', 'ProjectParticipants', 'source', 'source.project_id = mandate.project_id'
+        . ' AND source.musician_id = mandate.musician_id AND source.deleted IS NULL')
+      ->leftJoin('source', 'DatabaseStorages', 'source_storage', 'source_storage.id = source.database_documents_id')
+      ->innerJoin('mandate', 'ProjectParticipants', 'target', 'target.musician_id = mandate.musician_id AND target.deleted IS NULL')
+      ->innerJoin('target', 'Projects', 'project', 'project.id = target.project_id AND project.deleted IS NULL')
+      ->leftJoin('target', 'DatabaseStorages', 'target_storage', 'target_storage.id = target.database_documents_id')
+      ->leftJoin('mandate', 'DatabaseStorageDirEntries', 'entry', 'entry.id = mandate.written_mandate_id')
+      ->leftJoin('entry', 'Files', 'file', 'file.id = entry.file_id')
+      ->where('mandate.project_id = :clubProjectId')
+      ->andWhere('mandate.written_mandate_id IS NOT NULL')
+      ->setParameter('clubProjectId', $this->clubProjectId)
+      ->orderBy('mandate.musician_id')
+      ->addOrderBy('target.project_id')
+      ->addOrderBy('mandate.sequence');
+    if ($musicianId !== null) {
+      $query->andWhere('mandate.musician_id = :musicianId')->setParameter('musicianId', $musicianId);
     }
-    return $this->connection->fetchAllAssociative(
-      'SELECT mandate.sequence, mandate.musician_id, mandate.written_mandate_id AS entry_id,
-              target.project_id, target.database_documents_id AS storage_id, target_storage.root_id,
-              musician.user_id_slug, project.name AS project_name,
-              source_storage.root_id AS source_root_id, entry.name, entry.file_id, entry.type AS entry_type,
-              file.type AS file_type
-       FROM SepaDebitMandates mandate
-       JOIN Musicians musician ON musician.id = mandate.musician_id AND musician.deleted IS NULL
-       JOIN Projects source_project ON source_project.id = mandate.project_id AND source_project.deleted IS NULL
-       LEFT JOIN ProjectParticipants source ON source.project_id = mandate.project_id
-         AND source.musician_id = mandate.musician_id AND source.deleted IS NULL
-       LEFT JOIN DatabaseStorages source_storage ON source_storage.id = source.database_documents_id
-       JOIN ProjectParticipants target ON target.musician_id = mandate.musician_id AND target.deleted IS NULL
-       JOIN Projects project ON project.id = target.project_id AND project.deleted IS NULL
-       LEFT JOIN DatabaseStorages target_storage ON target_storage.id = target.database_documents_id
-       LEFT JOIN DatabaseStorageDirEntries entry ON entry.id = mandate.written_mandate_id
-       LEFT JOIN Files file ON file.id = entry.file_id
-       WHERE mandate.project_id = ? AND mandate.written_mandate_id IS NOT NULL' . $where . '
-       ORDER BY mandate.musician_id, target.project_id, mandate.sequence' . $locking,
-      $parameters,
-    );
+    if ($projectId !== null) {
+      $query->andWhere('target.project_id = :projectId')->setParameter('projectId', $projectId);
+    }
+    return $this->lockQuery($query, $locking)->fetchAllAssociative();
   }
 
   /**
    * @param array $candidate
-   * @param string $locking
+   * @param bool $locking
    *
    * @return null|string
    */
-  private function checkSource(array $candidate, string $locking): ?string
+  private function checkSource(array $candidate, bool $locking): ?string
   {
     if ($candidate['entry_type'] !== 'file' || $candidate['file_type'] !== 'encrypted'
         || !$this->validName($candidate['name']) || !$this->validName($this->folderName)) {
@@ -171,19 +191,25 @@ class ClubMemberMandateReconciler
         return 'broken-source-tree';
       }
       $visited[$entryId] = true;
-      $entry = $this->connection->fetchAssociative(
-        'SELECT parent_id, type FROM DatabaseStorageDirEntries WHERE id = ?' . $locking,
-        [$entryId],
-      );
+      $query = $this->connection->createQueryBuilder()
+        ->select('parent_id', 'type')
+        ->from('DatabaseStorageDirEntries')
+        ->where('id = :entryId')
+        ->setParameter('entryId', $entryId);
+      $entry = $this->lockQuery($query, $locking)->fetchAssociative();
       if (!$entry || $entry['parent_id'] === null || ($entryId !== (int)$candidate['entry_id'] && $entry['type'] !== 'folder')) {
         return 'broken-source-tree';
       }
       $entryId = (int)$entry['parent_id'];
     }
-    if (!$this->connection->fetchOne(
-      'SELECT 1 FROM EncryptedFileOwners WHERE encrypted_file_id = ? AND musician_id = ?' . $locking,
-      [$candidate['file_id'], $candidate['musician_id']],
-    )) {
+    $query = $this->connection->createQueryBuilder()
+      ->select('1')
+      ->from('EncryptedFileOwners')
+      ->where('encrypted_file_id = :fileId')
+      ->andWhere('musician_id = :musicianId')
+      ->setParameter('fileId', $candidate['file_id'])
+      ->setParameter('musicianId', $candidate['musician_id']);
+    if (!$this->lockQuery($query, $locking)->fetchOne()) {
       return 'missing-file-ownership';
     }
     return null;
@@ -191,18 +217,21 @@ class ClubMemberMandateReconciler
 
   /**
    * @param array $candidate
-   * @param string $locking
+   * @param bool $locking
    *
    * @return array
    */
-  private function checkDestination(array $candidate, string $locking): array
+  private function checkDestination(array $candidate, bool $locking): array
   {
     if ($candidate['storage_id'] === null) {
       if (!$this->validName($candidate['project_name']) || !$this->validName($candidate['user_id_slug'])) {
         return ['status' => 'blocked', 'reason' => 'invalid-target-storage-id'];
       }
       $storageId = 'project/participant/' . $candidate['project_name'] . '/' . $candidate['user_id_slug'] . '/';
-      if ($this->connection->fetchOne('SELECT id FROM DatabaseStorages WHERE storage_id = ?' . $locking, [$storageId])) {
+      $query = $this->connection->createQueryBuilder()
+        ->select('id')->from('DatabaseStorages')
+        ->where('storage_id = :storageId')->setParameter('storageId', $storageId);
+      if ($this->lockQuery($query, $locking)->fetchOne()) {
         return ['status' => 'blocked', 'reason' => 'unattached-target-storage'];
       }
       return ['status' => 'planned', 'reason' => 'missing-participant-storage'];
@@ -212,10 +241,14 @@ class ClubMemberMandateReconciler
     }
     $parentId = (int)$candidate['root_id'];
     foreach ([[$this->folderName, 'folder'], [$candidate['name'], 'file']] as [$name, $type]) {
-      $entries = $this->connection->fetchAllAssociative(
-        'SELECT id, type, file_id FROM DatabaseStorageDirEntries WHERE parent_id = ? AND name = ?' . $locking,
-        [$parentId, $name],
-      );
+      $query = $this->connection->createQueryBuilder()
+        ->select('id', 'type', 'file_id')
+        ->from('DatabaseStorageDirEntries')
+        ->where('parent_id = :parentId')
+        ->andWhere('name = :name')
+        ->setParameter('parentId', $parentId)
+        ->setParameter('name', $name);
+      $entries = $this->lockQuery($query, $locking)->fetchAllAssociative();
       if ($entries === []) {
         return ['status' => 'planned', 'reason' => 'missing-participant-link'];
       }
@@ -230,22 +263,35 @@ class ClubMemberMandateReconciler
 
   /**
    * @param int $rootId
-   * @param string $locking
+   * @param bool $locking
    *
    * @return bool
    */
-  private function validRoot(int $rootId, string $locking): bool
+  private function validRoot(int $rootId, bool $locking): bool
   {
-    $root = $this->connection->fetchAssociative(
-      'SELECT type, parent_id FROM DatabaseStorageDirEntries WHERE id = ?' . $locking,
-      [$rootId],
-    );
-    $participants = $this->connection->fetchAllAssociative(
-      'SELECT participant.musician_id FROM ProjectParticipants participant
-       JOIN DatabaseStorages storage ON storage.id = participant.database_documents_id WHERE storage.root_id = ?' . $locking,
-      [$rootId],
-    );
+    $query = $this->connection->createQueryBuilder()
+      ->select('type', 'parent_id')->from('DatabaseStorageDirEntries')
+      ->where('id = :rootId')->setParameter('rootId', $rootId);
+    $root = $this->lockQuery($query, $locking)->fetchAssociative();
+    $query = $this->connection->createQueryBuilder()
+      ->select('participant.musician_id')
+      ->from('ProjectParticipants', 'participant')
+      ->innerJoin('participant', 'DatabaseStorages', 'storage', 'storage.id = participant.database_documents_id')
+      ->where('storage.root_id = :rootId')
+      ->setParameter('rootId', $rootId);
+    $participants = $this->lockQuery($query, $locking)->fetchAllAssociative();
     return $root && $root['type'] === 'folder' && $root['parent_id'] === null && count($participants) === 1;
+  }
+
+  /**
+   * @param QueryBuilder $query
+   * @param bool $locking
+   *
+   * @return QueryBuilder
+   */
+  private function lockQuery(QueryBuilder $query, bool $locking): QueryBuilder
+  {
+    return $locking ? $query->forUpdate() : $query;
   }
 
   /**
