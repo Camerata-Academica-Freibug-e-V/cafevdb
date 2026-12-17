@@ -24,6 +24,7 @@
 
 namespace OCA\CAFEVDB\Tests\Unit\Service;
 
+use ReflectionMethod;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -196,7 +197,7 @@ class ProjectParticipantFieldsServiceTest extends TestCase
     $this->entityManager->persist($first);
     $this->entityManager->flush();
 
-    $uniqueName = new \ReflectionMethod($this->service, 'uniqueAbsenceFieldName');
+    $uniqueName = new ReflectionMethod($this->service, 'uniqueAbsenceFieldName');
     $newField = (new Entities\ProjectParticipantField)->setName('Prototype');
 
     $this->assertSame('2099-01-01, 10:00 (2)', $uniqueName->invoke($this->service, $project, $newField, '2099-01-01, 10:00'));
