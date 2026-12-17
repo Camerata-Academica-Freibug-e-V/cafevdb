@@ -394,7 +394,7 @@ class ProjectParticipantFieldsServiceTest extends TestCase
     $participantFolder = '/projects/Test2099/participants/john-doe';
 
     $renames = [];
-    $storage = $this->createMock(Storage\UserStorage::class);
+    $storage = $this->createStub(Storage\UserStorage::class);
     $storage->method('getFolder')->willReturnCallback(
       fn(string $path) => in_array($path, $existingFolders, true) ? $this->createStub(Folder::class) : null,
     );
