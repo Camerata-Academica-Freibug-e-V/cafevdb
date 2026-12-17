@@ -54,7 +54,7 @@ class ParticipantFieldNames extends Command
       ->setName($this->appName . ':projects:field-names')
       ->setDescription(
         'Audit participant field names and field option labels for duplicates. '
-        . 'Duplicates must be renamed before the unique indices can be created. '
+        . 'Duplicates (case-sensitive) must be renamed before the unique indices can be created. '
         . 'Soft-deleted entries are included, as they take part in the unique indices.'
       );
   }

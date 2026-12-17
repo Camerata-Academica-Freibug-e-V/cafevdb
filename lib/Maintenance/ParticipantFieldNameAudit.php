@@ -20,7 +20,8 @@ use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
  * Find participant fields with duplicate names inside the same project and
  * field data options with duplicate labels inside the same field. Soft-deleted
  * rows are included as they take part in the unique indices, too. Names are
- * compared with the collation of the database columns, as the indices do.
+ * compared case-sensitively (utf8mb4_bin), as the file-system does and as the
+ * columns are compared after the migration which creates the unique indices.
  */
 class ParticipantFieldNameAudit
 {
@@ -37,7 +38,7 @@ class ParticipantFieldNameAudit
          GROUP_CONCAT(IF(f.deleted IS NULL, "no", "yes") ORDER BY f.id SEPARATOR ", ") AS deleted
        FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f
        INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       GROUP BY f.project_id, f.name
+       GROUP BY f.project_id, f.name COLLATE utf8mb4_bin
        HAVING COUNT(*) > 1
        ORDER BY p.name, f.name'
     );
@@ -58,7 +59,7 @@ class ParticipantFieldNameAudit
        INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f ON f.id = o.field_id
        INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
        WHERE o.label IS NOT NULL
-       GROUP BY o.field_id, o.label
+       GROUP BY o.field_id, o.label COLLATE utf8mb4_bin
        HAVING COUNT(*) > 1
        ORDER BY p.name, f.name, o.label'
     );

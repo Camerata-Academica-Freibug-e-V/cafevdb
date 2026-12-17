@@ -76,7 +76,7 @@ class ProjectParticipantFieldDataOption implements \ArrayAccess
   private UuidInterface $key;
 
   #[Gedmo\Translatable(untranslated: 'untranslatedLabel')]
-  #[ORM\Column(type: 'string', length: 128, nullable: true)]
+  #[ORM\Column(type: 'string', length: 128, nullable: true, options: ['collation' => 'utf8mb4_bin'])]
   private ?string $label = null;
 
   /**

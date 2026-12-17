@@ -73,7 +73,7 @@ class ProjectParticipantField implements \ArrayAccess
   private Project $project;
 
   #[Gedmo\Translatable(untranslated: 'untranslatedName')]
-  #[ORM\Column(type: 'string', length: 128, nullable: false)]
+  #[ORM\Column(type: 'string', length: 128, nullable: false, options: ['collation' => 'utf8mb4_bin'])]
   private string $name;
 
   /**

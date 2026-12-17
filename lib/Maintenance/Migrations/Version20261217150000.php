@@ -26,7 +26,7 @@ final class Version20261217150000 extends AbstractStructuralMigration
   /** {@inheritdoc} */
   public function getDescription(): string
   {
-    return $this->l->t('Add unique indices for participant field names and option labels.');
+    return $this->l->t('Make participant field names and option labels case-sensitive and unique.');
   }
 
   /** {@inheritdoc} */
@@ -41,6 +41,15 @@ final class Version20261217150000 extends AbstractStructuralMigration
       );
     }
 
+    // Match the case-sensitive file-system, see Version20261201014543.
+    $this->addSql(
+      'ALTER TABLE ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE
+      . ' MODIFY name VARCHAR(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL',
+    );
+    $this->addSql(
+      'ALTER TABLE ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE
+      . ' MODIFY label VARCHAR(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL',
+    );
     $this->addSql(
       'CREATE UNIQUE INDEX UNIQ_F6F5D9C6166D1F9C5E237E06 ON '
       . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' (project_id, name)',
@@ -59,6 +68,14 @@ final class Version20261217150000 extends AbstractStructuralMigration
     );
     $this->addSql(
       'DROP INDEX UNIQ_FA443FE443707B0EA750E8 ON ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE,
+    );
+    $this->addSql(
+      'ALTER TABLE ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE
+      . ' MODIFY name VARCHAR(128) NOT NULL',
+    );
+    $this->addSql(
+      'ALTER TABLE ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE
+      . ' MODIFY label VARCHAR(128) DEFAULT NULL',
     );
   }
 }
