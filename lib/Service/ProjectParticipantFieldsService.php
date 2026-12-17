@@ -510,6 +510,8 @@ class ProjectParticipantFieldsService
   public function normalizeFileSystemName(string $name): string
   {
     $normalized = Util::normalizeSpaces($name, stripLinebreaks: true);
+    // the camel-caser only splits at blanks, so also turn CR, VT, FF etc. into blanks
+    $normalized = trim(preg_replace('/\s+/u', ' ', $normalized));
     $normalized = Util::dashesToCamelCase($normalized, capitalizeFirstCharacter: true, dashes: ' ');
 
     $normalized = $normalized === '' ? '' : $this->systemSanitizeFilename($normalized);
