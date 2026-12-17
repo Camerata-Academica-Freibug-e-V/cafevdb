@@ -24,6 +24,7 @@
 
 namespace OCA\CAFEVDB\Service;
 
+use Closure;
 use Exception;
 use InvalidArgumentException;
 use RuntimeException;
@@ -55,6 +56,8 @@ use OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections;
 /**
  * General support service, kind of inconsequent glue between
  * Doctrine\ORM and CAFEVDB\PageRenderer.
+ *
+ * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
  */
 class ProjectParticipantFieldsService
 {
@@ -2151,11 +2154,11 @@ class ProjectParticipantFieldsService
    *
    * @param callable $exists
    *
-   * @return callable
+   * @return Closure
    *
    * @see resolveRename()
    */
-  private function renameResolver(array $oldPaths, string $newPath, callable $exists):callable
+  private function renameResolver(array $oldPaths, string $newPath, callable $exists):Closure
   {
     $resolved = null;
     return function() use (&$resolved, $oldPaths, $newPath, $exists):array {
