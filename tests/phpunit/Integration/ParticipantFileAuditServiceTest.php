@@ -454,6 +454,8 @@ class ParticipantFileAuditServiceTest extends TestCase
       $connection = $this->entityManager->getConnection();
       $fileId = $files[0]->getId();
       self::assertSame(1, (int)$connection->fetchOne('SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE file_id = ?', [$fileId]));
+      $preview = $mandateService->reconcileClubMandates(false, $target);
+      self::assertSame(['planned' => 1, 'blocked' => 1], $preview['summary'], json_encode($preview, JSON_THROW_ON_ERROR));
       try {
         $mandateService->reconcileClubMandates(true, $target);
         self::fail('Blocked automatic reconciliation must fail.');
@@ -461,7 +463,7 @@ class ParticipantFileAuditServiceTest extends TestCase
         $prefix = 'Club mandate links could not be synchronized: ';
         self::assertStringStartsWith($prefix, $exception->getMessage());
         $report = json_decode(substr($exception->getMessage(), strlen($prefix)), true, flags: JSON_THROW_ON_ERROR);
-        self::assertSame(['applied' => 1, 'blocked' => 1], $report['summary']);
+        self::assertSame(['applied' => 1, 'blocked' => 1], $report['summary'], json_encode($report, JSON_THROW_ON_ERROR));
       }
       self::assertSame(1, (int)$connection->fetchOne('SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE file_id = ?', [$fileId]));
       self::assertFalse($connection->isTransactionActive());
