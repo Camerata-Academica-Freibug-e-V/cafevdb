@@ -51,6 +51,7 @@ use OCA\CAFEVDB\Wrapped\Ramsey\Uuid\UuidInterface;
  */
 #[ORM\Table(name: DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE)]
 #[ORM\Index(fields: ['id', 'project'])]
+#[ORM\UniqueConstraint(columns: ['project_id', 'name'])]
 #[ORM\Entity(repositoryClass: \OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\ProjectParticipantFieldsRepository::class)]
 #[ORM\HasLifecycleCallbacks]
 #[Gedmo\TranslationEntity(class: 'TableFieldTranslation')]

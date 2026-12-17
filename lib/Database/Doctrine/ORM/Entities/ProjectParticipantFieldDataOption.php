@@ -46,6 +46,7 @@ use OCA\CAFEVDB\Wrapped\Ramsey\Uuid\UuidInterface;
  */
 #[ORM\Table(name: DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE)]
 #[ORM\Index(columns: ['key'])]
+#[ORM\UniqueConstraint(columns: ['field_id', 'label'])]
 #[ORM\Entity]
 #[ORM\HasLifecycleCallbacks]
 #[Gedmo\TranslationEntity(class: 'TableFieldTranslation', idToString: ['key' => 'BIN2UUID(%s)'])]
