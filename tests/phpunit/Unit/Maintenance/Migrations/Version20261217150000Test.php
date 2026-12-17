@@ -87,6 +87,20 @@ class Version20261217150000Test extends TestCase
   }
 
   /** @return void */
+  public function testNamesDifferingFromLegacyFolderNamesAbort(): void
+  {
+    $fields = [
+      ['field_id' => '1', 'opt_key' => null, 'project' => 'Spring', 'field' => 'my field', 'name' => 'my field', 'is_file' => '1'],
+    ];
+    $connection = $this->createStub(Connection::class);
+    $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls($fields, [], [], []);
+    $migration = $this->migration($connection);
+    $this->expectException(RuntimeException::class);
+    $this->expectExceptionMessage('existing folders are named "myfield"');
+    $migration->up(new Schema());
+  }
+
+  /** @return void */
   public function testCollationIsChangedBeforeIndicesAreCreated(): void
   {
     $connection = $this->createStub(Connection::class);
@@ -126,6 +140,9 @@ class Version20261217150000Test extends TestCase
     $service = $this->createStub(ProjectParticipantFieldsService::class);
     $service->method('normalizeFileSystemName')->willReturnCallback(
       fn(string $name) => str_replace(' ', '', ucwords($name)),
+    );
+    $service->method('legacyFileSystemName')->willReturnCallback(
+      fn(string $name) => str_replace(' ', '', $name),
     );
     $container = $this->createStub(ContainerInterface::class);
     $container->method('get')->willReturn($service);

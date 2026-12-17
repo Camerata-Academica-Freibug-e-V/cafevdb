@@ -77,6 +77,7 @@ class ParticipantFieldNames extends Command
     $changes = ParticipantFieldNameAudit::findFileSystemNameChanges(
       $connection,
       fn(string $name) => $participantFieldsService->normalizeFileSystemName($name),
+      fn(string $name) => $participantFieldsService->legacyFileSystemName($name),
     );
 
     if (!empty($changes['renames'])) {

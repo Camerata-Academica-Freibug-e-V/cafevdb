@@ -34,10 +34,11 @@ final class Version20261217150000 extends AbstractStructuralMigration
   public function up(Schema $schema): void
   {
     $connection = $this->entityManager->getConnection();
+    $fieldsService = $this->appContainer->get(ProjectParticipantFieldsService::class);
     $changes = ParticipantFieldNameAudit::findFileSystemNameChanges(
       $connection,
-      fn(string $name) => $this->appContainer->get(ProjectParticipantFieldsService::class)
-        ->normalizeFileSystemName($name),
+      fn(string $name) => $fieldsService->normalizeFileSystemName($name),
+      fn(string $name) => $fieldsService->legacyFileSystemName($name),
     );
     $conflicts = array_merge(ParticipantFieldNameAudit::describeConflicts($connection), $changes['problems']);
     if (!empty($conflicts)) {

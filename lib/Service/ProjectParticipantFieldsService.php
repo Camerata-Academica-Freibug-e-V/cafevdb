@@ -528,6 +528,23 @@ class ProjectParticipantFieldsService
   }
 
   /**
+   * The file-name derived by the former on-the-fly name-sanitizer. Existing
+   * folders carry such names. This is only needed to detect fields where the
+   * stored name differs from the name of the already existing folder.
+   *
+   * @param string $name
+   *
+   * @return string
+   */
+  public function legacyFileSystemName(string $name): string
+  {
+    $name = Util::normalizeSpaces($name);
+    $name = preg_replace([ '|\s*/\s*|', '/[.]/', '/\s*/' ], [ '-', '_', '' ], $name);
+
+    return $this->systemSanitizeFilename($name);
+  }
+
+  /**
    * Return the field name as file-system entry. Names are normalized on
    * input, see normalizeFileSystemName().
    *
@@ -973,6 +990,56 @@ class ProjectParticipantFieldsService
   }
 
   /**
+   * Make the name of an absence field unique among the fields of the
+   * project, including soft-deleted and not yet flushed fields. The plain
+   * $baseName is used if possible, otherwise " (2)", " (3)", ... is
+   * appended. An already assigned name of that form is kept if it is still
+   * free, such that repeated syncs do not rename the field.
+   *
+   * The soft-deleteable filter has to be disabled by the caller.
+   *
+   * @param Entities\Project $project
+   *
+   * @param Entities\ProjectParticipantField $absenceField
+   *
+   * @param string $baseName
+   *
+   * @return string
+   */
+  private function uniqueAbsenceFieldName(
+    Entities\Project $project,
+    Entities\ProjectParticipantField $absenceField,
+    string $baseName,
+  ):string {
+    $fields = $this->getDatabaseRepository(Entities\ProjectParticipantField::class)
+      ->findBy([ 'project' => $project ]);
+    foreach ($this->entityManager->getUnitOfWork()->getScheduledEntityInsertions() as $entity) {
+      if ($entity instanceof Entities\ProjectParticipantField && $entity->getProject() === $project) {
+        $fields[] = $entity;
+      }
+    }
+
+    $taken = [];
+    foreach ($fields as $field) {
+      if ($field !== $absenceField) {
+        $taken[rtrim((string)$field->getName(), ' ')] = true;
+      }
+    }
+
+    $currentName = (string)$absenceField->getName();
+    if (preg_match('/^' . preg_quote($baseName, '/') . '( \(([2-9]|[1-9][0-9]+)\))?$/u', $currentName)
+        && empty($taken[rtrim($currentName, ' ')])) {
+      return $currentName;
+    }
+
+    $name = $baseName;
+    for ($i = 2; !empty($taken[rtrim($name, ' ')]); ++$i) {
+      $name = $baseName . ' (' . $i . ')';
+    }
+    return $name;
+  }
+
+  /**
    * Generate an "absence" field for the given project event if such a field
    * does not yet exist. Otherwise make sure its title is updated, and
    * soft-delete it if the given project event is also soft-deleted.
@@ -1073,7 +1140,7 @@ class ProjectParticipantFieldsService
       . (!empty($description) ? '<br/>' . $description : '');
     $dateString = $eventsService->briefEventDate($eventData);
 
-    $absenceField->setName($dateString)
+    $absenceField->setName($this->uniqueAbsenceFieldName($project, $absenceField, $dateString))
       ->setTooltip($description)
       ->setDisplayOrder(-$eventData['start']->getTimestamp())
       ->setParticipantAccess(AccessPermission::READ);

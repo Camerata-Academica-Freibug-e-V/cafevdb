@@ -176,10 +176,55 @@ class ProjectParticipantFieldsServiceTest extends TestCase
   }
 
   /** @return void */
+  public function testLegacyFileSystemName(): void
+  {
+    $this->assertSame('MyField', $this->service->legacyFileSystemName(' My   Field '));
+    $this->assertSame('a-b_c', $this->service->legacyFileSystemName('a / b.c'));
+  }
+
+  /** @return void */
+  public function testAbsenceFieldNamesAreUnique(): void
+  {
+    $this->entityManager->beginTransaction();
+    $project = (new Entities\Project)->setName('AbsenceNames')->setYear(2099);
+    $this->entityManager->persist($project);
+    $this->entityManager->flush();
+
+    $first = $this->service->createField('Absence', FieldMultiplicity::SIMPLE, FieldDataType::TEXT)
+      ->setProject($project)
+      ->setName('2099-01-01, 10:00');
+    $this->entityManager->persist($first);
+    $this->entityManager->flush();
+
+    $uniqueName = new \ReflectionMethod($this->service, 'uniqueAbsenceFieldName');
+    $newField = (new Entities\ProjectParticipantField)->setName('Prototype');
+
+    $this->assertSame('2099-01-01, 10:00 (2)', $uniqueName->invoke($this->service, $project, $newField, '2099-01-01, 10:00'));
+    $this->assertSame('2099-01-02', $uniqueName->invoke($this->service, $project, $newField, '2099-01-02'));
+    // the first field keeps the plain name
+    $this->assertSame('2099-01-01, 10:00', $uniqueName->invoke($this->service, $project, $first, '2099-01-01, 10:00'));
+
+    // an already assigned suffixed name is stable as long as it is free
+    $newField->setName('2099-01-01, 10:00 (3)');
+    $this->assertSame('2099-01-01, 10:00 (3)', $uniqueName->invoke($this->service, $project, $newField, '2099-01-01, 10:00'));
+    // but not if it is taken
+    $third = $this->service->createField('Absence 3', FieldMultiplicity::SIMPLE, FieldDataType::TEXT)
+      ->setProject($project)
+      ->setName('2099-01-01, 10:00 (3)');
+    $this->entityManager->persist($third);
+    $this->entityManager->flush();
+    $this->assertSame('2099-01-01, 10:00 (2)', $uniqueName->invoke($this->service, $project, $newField, '2099-01-01, 10:00'));
+
+    $this->entityManager->rollback();
+  }
+
+  /** @return void */
   #[Attributes\Depends('testSetup')]
   #[Attributes\Depends('testCreateField')]
   #[Attributes\Depends('testIsSupportedType')]
   #[Attributes\Depends('testNormalizeFileSystemName')]
+  #[Attributes\Depends('testLegacyFileSystemName')]
+  #[Attributes\Depends('testAbsenceFieldNamesAreUnique')]
   public function testUnapplyMigrations(): void
   {
     $this->unapplyMigrations();

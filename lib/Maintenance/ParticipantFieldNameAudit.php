@@ -102,12 +102,18 @@ class ParticipantFieldNameAudit
    * @param Closure $normalize Receives a name and returns the normalized
    * file-system name, throwing if this is not possible.
    *
+   * @param Closure $legacy Receives a name and returns the file-system name
+   * the legacy name-sanitizer has derived from it, i.e. the name of
+   * already existing folders. A name is reported as problem if this differs
+   * from the normalized name, as the existing folders would not be found
+   * anymore. The operating user has to rename such fields manually.
+   *
    * @return array{
    *   renames: array<int, array{type: string, field_id: int, key: ?string, project: string, field: string, old: string, new: string}>,
    *   problems: string[]
    * }
    */
-  public static function findFileSystemNameChanges(Connection $connection, Closure $normalize): array
+  public static function findFileSystemNameChanges(Connection $connection, Closure $normalize, Closure $legacy): array
   {
     $dataTypes = '"cloud-file", "cloud-folder", "db-file"';
     $fields = $connection->fetchAllAssociative(
@@ -140,6 +146,14 @@ class ParticipantFieldNameAudit
         try {
           if ($normalizable) {
             $new = $normalize($row['name']);
+            $legacyName = $legacy($row['name']);
+            if ($legacyName !== $new) {
+              $problems[] = sprintf(
+                'project "%s", field "%s": the %s "%s" would be renamed to "%s", but existing folders are named "%s". '
+                . 'Please rename it manually to a name which does not contain white-space, slashes, dots or other special characters.',
+                $row['project'], $row['field'], $type === 'field' ? 'field name' : 'option label', $row['name'], $new, $legacyName,
+              );
+            }
           }
         } catch (Throwable $t) {
           $problems[] = sprintf(

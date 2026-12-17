@@ -1704,7 +1704,7 @@ class EventsService
     } catch (Throwable $t) {
       $this->entityManager->pushTransactionException($t);
       $this->entityManager->rollback();
-      // $this->logException($t, 'Do not throw in event handlers.');
+      $this->logException($t, 'Registering the calendar event for projects failed, the transaction has been rolled back.');
     }
 
     $registered = array_unique($registered);
