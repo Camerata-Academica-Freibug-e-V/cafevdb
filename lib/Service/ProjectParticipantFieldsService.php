@@ -24,7 +24,6 @@
 
 namespace OCA\CAFEVDB\Service;
 
-use Closure;
 use Exception;
 use InvalidArgumentException;
 use RuntimeException;
@@ -2152,11 +2151,11 @@ class ProjectParticipantFieldsService
    *
    * @param callable $exists
    *
-   * @return Closure
+   * @return callable
    *
    * @see resolveRename()
    */
-  private function renameResolver(array $oldPaths, string $newPath, callable $exists):Closure
+  private function renameResolver(array $oldPaths, string $newPath, callable $exists):callable
   {
     $resolved = null;
     return function() use (&$resolved, $oldPaths, $newPath, $exists):array {
