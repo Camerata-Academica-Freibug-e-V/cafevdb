@@ -13,7 +13,10 @@ declare(strict_types=1);
 
 namespace OCA\CAFEVDB\Maintenance\Migrations;
 
+use RuntimeException;
+
 use OCA\CAFEVDB\Database\Doctrine\Migrations\AbstractStructuralMigration;
+use OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit;
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Schema\Schema;
 
@@ -29,6 +32,15 @@ final class Version20261217150000 extends AbstractStructuralMigration
   /** {@inheritdoc} */
   public function up(Schema $schema): void
   {
+    $conflicts = ParticipantFieldNameAudit::describeConflicts($this->connection);
+    if (!empty($conflicts)) {
+      throw new RuntimeException(
+        'Duplicate participant field names or option labels must be renamed before this migration can run. '
+        . 'Run "occ cafevdb:projects:field-names" for the list of conflicts. Conflicts: '
+        . "\n  " . implode("\n  ", $conflicts)
+      );
+    }
+
     $this->addSql(
       'CREATE UNIQUE INDEX UNIQ_F6F5D9C6166D1F9C5E237E06 ON '
       . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' (project_id, name)',

@@ -1,0 +1,89 @@
+<?php
+/**
+ * Orchestra member, musician and project management application.
+ *
+ * CAFEVDB -- Camerata Academica Freiburg e.V. DataBase.
+ *
+ * @author Copilot <223556219+Copilot@users.noreply.github.com>
+ * @copyright 2026 Claus-Justus Heine
+ * @license AGPL-3.0-or-later
+ */
+
+declare(strict_types=1);
+
+namespace OCA\CAFEVDB\Maintenance;
+
+use OCA\CAFEVDB\PageRenderer\DatabaseTables;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
+
+/**
+ * Find participant fields with duplicate names inside the same project and
+ * field data options with duplicate labels inside the same field. Soft-deleted
+ * rows are included as they take part in the unique indices, too. Names are
+ * compared with the collation of the database columns, as the indices do.
+ */
+class ParticipantFieldNameAudit
+{
+  /**
+   * @param Connection $connection
+   *
+   * @return array<int, array{project: string, name: string, ids: string, deleted: string}>
+   */
+  public static function findDuplicateFields(Connection $connection): array
+  {
+    return $connection->fetchAllAssociative(
+      'SELECT p.name AS project, f.name AS name,
+         GROUP_CONCAT(f.id ORDER BY f.id SEPARATOR ", ") AS ids,
+         GROUP_CONCAT(IF(f.deleted IS NULL, "no", "yes") ORDER BY f.id SEPARATOR ", ") AS deleted
+       FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f
+       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
+       GROUP BY f.project_id, f.name
+       HAVING COUNT(*) > 1
+       ORDER BY p.name, f.name'
+    );
+  }
+
+  /**
+   * @param Connection $connection
+   *
+   * @return array<int, array{project: string, field: string, label: string, keys: string, deleted: string}>
+   */
+  public static function findDuplicateOptions(Connection $connection): array
+  {
+    return $connection->fetchAllAssociative(
+      'SELECT p.name AS project, f.name AS field, o.label AS label,
+         GROUP_CONCAT(BIN2UUID(o.`key`) ORDER BY o.`key` SEPARATOR ", ") AS `keys`,
+         GROUP_CONCAT(IF(o.deleted IS NULL, "no", "yes") ORDER BY o.`key` SEPARATOR ", ") AS deleted
+       FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE . ' o
+       INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f ON f.id = o.field_id
+       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
+       WHERE o.label IS NOT NULL
+       GROUP BY o.field_id, o.label
+       HAVING COUNT(*) > 1
+       ORDER BY p.name, f.name, o.label'
+    );
+  }
+
+  /**
+   * @param Connection $connection
+   *
+   * @return string[] Human readable descriptions of all conflicts, empty if there are none.
+   */
+  public static function describeConflicts(Connection $connection): array
+  {
+    $messages = [];
+    foreach (self::findDuplicateFields($connection) as $row) {
+      $messages[] = sprintf(
+        'project "%s": field name "%s" is used by the fields with ids %s (soft-deleted: %s)',
+        $row['project'], $row['name'], $row['ids'], $row['deleted'],
+      );
+    }
+    foreach (self::findDuplicateOptions($connection) as $row) {
+      $messages[] = sprintf(
+        'project "%s", field "%s": option label "%s" is used by the options with keys %s (soft-deleted: %s)',
+        $row['project'], $row['field'], $row['label'], $row['keys'], $row['deleted'],
+      );
+    }
+    return $messages;
+  }
+}
