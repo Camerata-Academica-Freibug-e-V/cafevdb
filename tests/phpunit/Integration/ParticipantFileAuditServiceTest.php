@@ -446,13 +446,26 @@ class ParticipantFileAuditServiceTest extends TestCase
       }
       $conflictingFile = new EncryptedFile('conflict', 'conflicting file', 'application/octet-stream', $this->musician);
       $this->entityManager->persist($conflictingFile);
+      $this->entityManager->flush();
+      $musicianId = $this->musician->getId();
+      $targetProjectId = $targetProject->getId();
+      $sourceName = $sources[1]->getName();
+      $conflictingFileId = $conflictingFile->getId();
+      $this->entityManager->clear();
+      $target = $this->entityManager->find(Entities\ProjectParticipant::class, [
+        'musician' => $musicianId,
+        'project' => $targetProjectId,
+      ]);
+      self::assertNotNull($target);
+      $conflictingFile = $this->entityManager->find(EncryptedFile::class, $conflictingFileId);
+      self::assertNotNull($conflictingFile);
       $targetRoot = (new Entities\DatabaseStorageFolder)->setName('');
       $storageId = 'project/participant/' . $targetProject->getName() . '/' . $this->musician->getUserIdSlug() . '/';
       $targetStorage = (new Entities\DatabaseStorage)->setStorageId($storageId)->setRoot($targetRoot);
       $targetRoot->setStorage($targetStorage);
       $target->setDatabaseDocuments($targetStorage);
       $targetFolder = $targetRoot->addSubFolder($this->mockProvider->getL10N()->t('DebitMandates'));
-      $conflictingEntry = $targetFolder->addDocument($conflictingFile, $sources[1]->getName());
+      $conflictingEntry = $targetFolder->addDocument($conflictingFile, $sourceName);
       $this->entityManager->persist($targetRoot);
       $this->entityManager->persist($targetStorage);
       $this->entityManager->persist($targetFolder);
@@ -462,6 +475,10 @@ class ParticipantFileAuditServiceTest extends TestCase
 
       $connection = $this->entityManager->getConnection();
       $fileId = $files[0]->getId();
+      self::assertSame($targetStorage->getId(), (int)$connection->fetchOne(
+        'SELECT database_documents_id FROM ProjectParticipants WHERE musician_id = ? AND project_id = ?',
+        [$musicianId, $targetProjectId],
+      ));
       self::assertSame(1, (int)$connection->fetchOne('SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE file_id = ?', [$fileId]));
       $preview = $mandateService->reconcileClubMandates(false, $target);
       self::assertSame(['planned' => 1, 'blocked' => 1], $preview['summary'], json_encode($preview, JSON_THROW_ON_ERROR));
