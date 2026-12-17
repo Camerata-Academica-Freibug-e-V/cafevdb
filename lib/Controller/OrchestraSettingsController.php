@@ -1099,6 +1099,23 @@ class OrchestraSettingsController extends Controller
             $this->l->t('Submitted "%s" != "%s" (stored)', [$saved, $actual]),
           );
         }
+        foreach (ConfigConstants::SIBLING_FOLDER_GROUPS as $siblings) {
+          if (!in_array($parameter, $siblings, true)) {
+            continue;
+          }
+          foreach ($siblings as $sibling) {
+            if ($sibling === $parameter) {
+              continue;
+            }
+            if (mb_strtolower($real) === mb_strtolower(trim((string)$this->getConfigValue($sibling)))) {
+              throw new Exceptions\EnduserNotificationException(
+                $this->l->t(
+                  'Folder name "%1$s" collides with the name of "%2$s", both live in the same parent folder.',
+                  [ $real, $sibling ]),
+              );
+            }
+          }
+        }
         // shortcut for participants and posters folder, which only exist as subdirectory
         $okMessage = null;
         switch ($parameter) {
