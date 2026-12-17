@@ -70,6 +70,7 @@ use OCA\CAFEVDB\Database\Doctrine;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\RepositoryFactory;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Service\AuthorizationService;
+use OCA\CAFEVDB\Service\ClubMemberMandateService;
 use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Service\EncryptionService;
 use OCA\CAFEVDB\Service\Registration;
@@ -176,6 +177,16 @@ class MockProvider extends AbstractMockProvider
     $this->instances[$className] = $instance;
 
     return $instance;
+  }
+
+  /** @return ClubMemberMandateService */
+  public function getClubMemberMandateService(): ClubMemberMandateService
+  {
+    return $this->instances[ClubMemberMandateService::class]
+      ?? ($this->instances[ClubMemberMandateService::class] = new ClubMemberMandateService(
+        $this->getConfigService(),
+        $this->getEntityManager(),
+      ));
   }
 
   /**
@@ -529,6 +540,7 @@ class MockProvider extends AbstractMockProvider
       parent::getMockedServices(),
       [
         BankAccountValidator::class => fn(self $self) => $self->getBankAccountValidator(),
+        ClubMemberMandateService::class => fn(self $self) => $self->getClubMemberMandateService(),
         ConfigService::class => fn(self $self) => $self->getConfigService(),
         Connection::class => fn(self $self) => $self->getEntityManager()->getConnection(),
         EncryptionService::class => fn(self $self) => $self->getEncryptionService(),

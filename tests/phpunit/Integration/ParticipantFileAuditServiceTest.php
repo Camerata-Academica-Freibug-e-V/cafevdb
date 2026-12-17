@@ -18,6 +18,7 @@ use OCA\CAFEVDB\Common\Transliterator;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities\EncryptedFile;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
+use OCA\CAFEVDB\Service\ClubMemberMandateService;
 use OCA\CAFEVDB\Service\MusicianService;
 use OCA\CAFEVDB\Service\ParticipantFileAuditService;
 use OCA\CAFEVDB\Service\ParticipantFileRepairService;
@@ -25,7 +26,6 @@ use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
 use OCA\CAFEVDB\Settings\ConfigConstants;
-use OCA\CAFEVDB\Storage\Database\Factory as StorageFactory;
 use OCA\CAFEVDB\Storage\Database\ProjectParticipantsStorage;
 use OCA\CAFEVDB\Storage\UserStorage;
 use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\EntityGeneratorTrait;
@@ -343,6 +343,8 @@ class ParticipantFileAuditServiceTest extends TestCase
     $this->generateCalendarBackend();
     $this->applyMigrations('latest');
     $config = $this->mockProvider->getConfigService();
+    $mandateService = $this->mockProvider->getClubMemberMandateService();
+    self::assertSame($mandateService, $this->mockProvider->getAppContainer()->get(ClubMemberMandateService::class));
     $previousClubProject = $config->getConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, 0);
     try {
       $this->generateProjectParticipant(persist: true, now: new DateTimeImmutable('2099-01-01'), delete: false);
@@ -382,11 +384,14 @@ class ParticipantFileAuditServiceTest extends TestCase
       $this->entityManager->flush();
       $this->entityManager->commit();
 
-      $factory = new StorageFactory($config);
-      $report = $factory->reconcileClubMandates();
+      self::assertSame(2, (int)$this->entityManager->getConnection()->fetchOne(
+        'SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE file_id = ?',
+        [$file->getId()],
+      ));
+      $report = $mandateService->reconcileClubMandates();
       self::assertSame(['unchanged' => 2, 'planned' => 1], $report['summary']);
-      self::assertSame(['unchanged' => 2, 'applied' => 1], $factory->reconcileClubMandates(true)['summary']);
-      self::assertSame(['unchanged' => 3], $factory->reconcileClubMandates(true)['summary']);
+      self::assertSame(['unchanged' => 2, 'applied' => 1], $mandateService->reconcileClubMandates(true)['summary']);
+      self::assertSame(['unchanged' => 3], $mandateService->reconcileClubMandates(true)['summary']);
       self::assertSame($source->getId(), $mandate->getWrittenMandate()->getId());
       self::assertSame(3, (int)$this->entityManager->getConnection()->fetchOne(
         'SELECT COUNT(*) FROM DatabaseStorageDirEntries WHERE file_id = ?',

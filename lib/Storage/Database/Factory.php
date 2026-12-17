@@ -24,11 +24,6 @@
 
 namespace OCA\CAFEVDB\Storage\Database;
 
-use RuntimeException;
-use Throwable;
-
-use OCA\CAFEVDB\Database\EntityManager;
-use OCA\CAFEVDB\Service\ClubMemberMandateService;
 use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 
@@ -88,56 +83,6 @@ class Factory
   public function getLostAndFoundStorage():LostAndFoundStorage
   {
     return $this->di(LostAndFoundStorage::class);
-  }
-
-  /**
-   * Audit or repair club mandate links, optionally for a newly added participant.
-   *
-   * @param bool $repair
-   * @param null|Entities\ProjectParticipant $participant Blocked automatic links abort participant creation.
-   *
-   * @return array
-   */
-  public function reconcileClubMandates(bool $repair = false, ?Entities\ProjectParticipant $participant = null): array
-  {
-    $entityManager = $this->di(EntityManager::class);
-    $service = new ClubMemberMandateService(
-      $entityManager->getConnection(),
-      $this->getClubMembersProjectId(),
-      $this->appL10n()->t('DebitMandates'),
-      function(array $candidate) use ($entityManager): int {
-        $target = $entityManager->find(Entities\ProjectParticipant::class, [
-          'musician' => (int)$candidate['musician_id'],
-          'project' => (int)$candidate['project_id'],
-        ]);
-        $file = $entityManager->find(Entities\EncryptedFile::class, (int)$candidate['file_id']);
-        if ($target === null || $file === null) {
-          throw new RuntimeException('The participant or mandate file disappeared during reconciliation.');
-        }
-        $storage = new ProjectParticipantsStorage([
-          'configService' => $this->configService,
-          'participant' => $target,
-        ]);
-        $entry = $storage->linkClubMandate($file, $candidate['name'], $candidate['root_id']);
-        return $entry->getId();
-      },
-    );
-    if (!$repair) {
-      return $service->reconcile(false, $participant?->getMusician()->getId(), $participant?->getProject()->getId());
-    }
-    $entityManager->beginTransaction();
-    try {
-      $report = $service->reconcile(true, $participant?->getMusician()->getId(), $participant?->getProject()->getId());
-      if ($participant !== null && !empty($report['summary']['blocked'])) {
-        throw new RuntimeException('Club mandate links could not be synchronized: ' . json_encode($report, JSON_THROW_ON_ERROR));
-      }
-      $entityManager->flush();
-      $entityManager->commit();
-      return $report;
-    } catch (Throwable $exception) {
-      $entityManager->rollback();
-      throw $exception;
-    }
   }
 
   /**

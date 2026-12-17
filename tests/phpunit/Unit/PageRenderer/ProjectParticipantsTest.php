@@ -71,6 +71,8 @@ use OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations\SetupMigrationTrait;
 #[Attributes\CoversClass(\OCA\CAFEVDB\Legacy\PhpMyEdit\PhpMyEdit::class)]
 #[Attributes\CoversClass(\OCA\CAFEVDB\Legacy\PhpMyEdit\PhpMyEditTimer::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ClubMemberMandateService::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\ClubMemberMandateReconciler::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Storage\Database\DatabaseStorageNodeNameTrait::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Storage\Database\Factory::class)]
 #[Attributes\CoversClass(\OCA\CAFEVDB\Listener\ProjectParticipantEntityListener::class)]
 #[Attributes\CoversClass(\OCA\CAFEVDB\Listener\ProjectParticipantFieldEntityListener::class)]

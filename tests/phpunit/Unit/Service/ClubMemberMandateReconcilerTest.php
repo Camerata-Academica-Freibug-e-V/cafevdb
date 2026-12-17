@@ -14,16 +14,24 @@ use RuntimeException;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\TestCase;
 
+use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
+use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Service\ClubMemberMandateService;
+use OCA\CAFEVDB\Service\ClubMemberMandateReconciler;
+use OCA\CAFEVDB\Service\ConfigService;
+use OCA\CAFEVDB\Storage\Database\DatabaseStorageNodeNameTrait;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\DriverManager;
+use OCP\IL10N;
 
 /** Exercise real metadata classification and transactional repair against SQLite. */
+#[Attributes\CoversClass(ClubMemberMandateReconciler::class)]
 #[Attributes\CoversClass(ClubMemberMandateService::class)]
-class ClubMemberMandateServiceTest extends TestCase
+#[Attributes\UsesTrait(DatabaseStorageNodeNameTrait::class)]
+class ClubMemberMandateReconcilerTest extends TestCase
 {
   private Connection $connection;
-  private ClubMemberMandateService $service;
+  private ClubMemberMandateReconciler $service;
   private int $writes = 0;
 
   /** {@inheritdoc} */
@@ -53,7 +61,7 @@ class ClubMemberMandateServiceTest extends TestCase
     ] as $sql) {
       $this->connection->executeStatement($sql);
     }
-    $this->service = new ClubMemberMandateService($this->connection, 20, 'DebitMandates', $this->createLink(...));
+    $this->service = new ClubMemberMandateReconciler($this->connection, 20, 'DebitMandates', $this->createLink(...));
   }
 
   /** {@inheritdoc} */
@@ -74,6 +82,68 @@ class ClubMemberMandateServiceTest extends TestCase
     self::assertSame(0, $this->writes);
     self::assertSame($before, $this->snapshot());
     self::assertStringNotContainsString('mandate.pdf', json_encode($report, JSON_THROW_ON_ERROR));
+  }
+
+  /** @return void */
+  public function testServiceUsesConfiguredProjectAndLocalizedStorageNameAtCallTime(): void
+  {
+    $this->connection->executeStatement(
+      "INSERT INTO DatabaseStorageDirEntries VALUES (201, 200, 'localized-mandates', 'folder', NULL),
+       (202, 201, 'mandate.pdf', 'file', 1)",
+    );
+    $config = $this->createStub(ConfigService::class);
+    $clubProjectId = 20;
+    $config->method('getConfigValue')->willReturnCallback(static function() use (&$clubProjectId): int {
+      return $clubProjectId;
+    });
+    $l10n = $this->createStub(IL10N::class);
+    $l10n->method('t')->willReturn('localized-mandates');
+    $config->method('getAppL10n')->willReturn($l10n);
+    $entityManager = $this->createStub(EntityManager::class);
+    $entityManager->method('getConnection')->willReturn($this->connection);
+    $service = new ClubMemberMandateService($config, $entityManager);
+
+    self::assertSame(['planned' => 1, 'unchanged' => 1], $service->reconcileClubMandates()['summary']);
+    $this->connection->executeStatement("UPDATE DatabaseStorageDirEntries SET name = 'localized-mandates' WHERE id = 101");
+    self::assertSame(['unchanged' => 2], $service->reconcileClubMandates()['summary']);
+    $clubProjectId = 0;
+    self::assertSame(['summary' => [], 'links' => []], $service->reconcileClubMandates());
+  }
+
+  /** @return void */
+  public function testServiceRollsBackBlockedAutomaticReconciliation(): void
+  {
+    $this->connection->executeStatement(
+      "INSERT INTO DatabaseStorageDirEntries VALUES (201, 200, 'DebitMandates', 'file', 1)",
+    );
+    $config = $this->createStub(ConfigService::class);
+    $config->method('getConfigValue')->willReturn(20);
+    $l10n = $this->createStub(IL10N::class);
+    $l10n->method('t')->willReturn('DebitMandates');
+    $config->method('getAppL10n')->willReturn($l10n);
+    $entityManager = $this->createMock(EntityManager::class);
+    $entityManager->method('getConnection')->willReturn($this->connection);
+    $entityManager->expects(self::once())->method('beginTransaction')->willReturnCallback($this->connection->beginTransaction(...));
+    $entityManager->expects(self::once())->method('rollback')->willReturnCallback($this->connection->rollBack(...));
+    $entityManager->expects(self::never())->method('commit');
+    $entityManager->expects(self::never())->method('flush');
+    $musician = $this->createStub(Entities\Musician::class);
+    $musician->method('getId')->willReturn(10);
+    $project = $this->createStub(Entities\Project::class);
+    $project->method('getId')->willReturn(30);
+    $participant = $this->createStub(Entities\ProjectParticipant::class);
+    $participant->method('getMusician')->willReturn($musician);
+    $participant->method('getProject')->willReturn($project);
+    $service = new ClubMemberMandateService($config, $entityManager);
+    $before = $this->snapshot();
+    try {
+      $service->reconcileClubMandates(true, $participant);
+      self::fail('Blocked automatic reconciliation must fail.');
+    } catch (RuntimeException $exception) {
+      self::assertStringContainsString('Club mandate links could not be synchronized:', $exception->getMessage());
+    }
+    self::assertFalse($this->connection->isTransactionActive());
+    self::assertSame($before, $this->snapshot());
   }
 
   /** @return void */
@@ -204,7 +274,7 @@ class ClubMemberMandateServiceTest extends TestCase
   /** @return void */
   public function testWriterFailureRollsBackAllLinks(): void
   {
-    $service = new ClubMemberMandateService($this->connection, 20, 'DebitMandates', function(array $candidate): int {
+    $service = new ClubMemberMandateReconciler($this->connection, 20, 'DebitMandates', function(array $candidate): int {
       $this->createLink($candidate);
       throw new RuntimeException('simulated ORM failure');
     });

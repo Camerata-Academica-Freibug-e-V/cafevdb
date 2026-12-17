@@ -13,11 +13,11 @@ use RuntimeException;
 
 use OCA\CAFEVDB\Command\DatabaseStorage;
 use OCA\CAFEVDB\Database\EntityManager;
+use OCA\CAFEVDB\Service\ClubMemberMandateService;
 use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Service\OrphanTreeService;
 use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
-use OCA\CAFEVDB\Storage\Database\Factory as StorageFactory;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\DriverManager;
 use OCP\IL10N;
@@ -40,6 +40,7 @@ use Symfony\Component\Console\Tester\CommandTester;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\ConsoleLogger::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\DeprecationLogger::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Command\AuthenticatedCommandTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Storage\Database\DatabaseStorageNodeNameTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Traits\EntityManagerTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\AuthenticatedCommandTrait::class)]
 class DatabaseStorageTest extends TestCase
@@ -85,8 +86,8 @@ class DatabaseStorageTest extends TestCase
     });
     $projectService = $this->createStub(ProjectService::class);
     $projectService->method('getProjectPathPrefix')->willReturn('2026/Project');
-    $storageFactory = $this->createStub(StorageFactory::class);
-    $storageFactory->method('reconcileClubMandates')->willReturnCallback(function(bool $repair): array {
+    $mandateService = $this->createStub(ClubMemberMandateService::class);
+    $mandateService->method('reconcileClubMandates')->willReturnCallback(function(bool $repair): array {
       $this->mandateRepair = $repair;
       return $this->mandateReport;
     });
@@ -94,7 +95,7 @@ class DatabaseStorageTest extends TestCase
       [EntityManager::class, $this->entityManager],
       [ConfigService::class, $config],
       [ProjectService::class, $projectService],
-      [StorageFactory::class, $storageFactory],
+      [ClubMemberMandateService::class, $mandateService],
     ]);
     $users = $this->createStub(IUserManager::class);
     $user = $this->createStub(IUser::class);
