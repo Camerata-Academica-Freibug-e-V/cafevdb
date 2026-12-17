@@ -28,7 +28,8 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
  *
  * The recorded paths are reconciled against the current database state:
  * existing paths are (re-)scanned, vanished paths are removed and renames
- * keep the file-id of the cache entry. Nextcloud's updater takes care of
+ * keep the file-id of the cache entry. Deferred child destinations follow
+ * subsequent ancestor moves. Nextcloud's updater takes care of
  * propagating etag, mtime and size to the ancestors.
  *
  * @see StorageChangeCollector
@@ -218,6 +219,7 @@ class CacheNotifier
         }
         $operations[] = [$path, $oldPath, $changeIds];
       }
+      $operations = $this->resolveDeferredSubtreeMoves($operations);
       $operations = $this->orderOperations($operations, $shortId);
       foreach ($operations as [$path, $oldPath, $changeIds]) {
         try {
@@ -263,6 +265,30 @@ class CacheNotifier
       }
       unset($this->processing[$shortId]);
     }
+  }
+
+  /**
+   * Resolve earlier destinations through later ancestor moves before checking
+   * them against the committed filesystem state.
+   *
+   * @param array<int, array{0:string, 1:?string, 2:array<int, int>}> $operations
+   *
+   * @return array<int, array{0:string, 1:?string, 2:array<int, int>}>
+   */
+  private function resolveDeferredSubtreeMoves(array $operations): array
+  {
+    foreach ($operations as $index => [$path, $oldPath]) {
+      if ($oldPath === null || $oldPath === '') {
+        continue;
+      }
+      for ($earlier = 0; $earlier < $index; ++$earlier) {
+        $destination = $operations[$earlier][0];
+        if (str_starts_with($destination, $oldPath . '/')) {
+          $operations[$earlier][0] = $path . substr($destination, strlen($oldPath));
+        }
+      }
+    }
+    return $operations;
   }
 
   /**
