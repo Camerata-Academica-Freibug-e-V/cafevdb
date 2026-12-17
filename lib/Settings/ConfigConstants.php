@@ -118,6 +118,32 @@ class ConfigConstants
     self::PROJECT_MANAGEMENT_SKELETON_FOLDER,
   ];
 
+  /**
+   * Groups of configurable folder names which live inside the same parent
+   * folder and thus must be pairwise distinct.
+   */
+  public const SIBLING_FOLDER_GROUPS = [
+    // inside the shared folder
+    'shared' => [
+      self::PROJECTS_FOLDER,
+      self::FINANCE_FOLDER,
+      self::DOCUMENT_TEMPLATES_FOLDER,
+      self::POSTBOX_FOLDER,
+      self::OUTBOX_FOLDER,
+    ],
+    // inside the finance folder
+    'finance' => [
+      self::BALANCES_FOLDER,
+      self::TRANSACTIONS_FOLDER,
+    ],
+    // inside the dedicated per-project folder
+    'project' => [
+      self::PROJECT_PARTICIPANTS_FOLDER,
+      self::PROJECT_POSTERS_FOLDER,
+      self::PROJECT_PUBLIC_DOWNLOADS_FOLDER,
+    ],
+  ];
+
   public const CMS_PREFIX = 'redaxo';
 
   public const CMS_CATEGORIES = [
