@@ -514,7 +514,7 @@ class ProjectParticipantField implements \ArrayAccess
    */
   public function getUntranslatedName()
   {
-    if ($this->isFileSystemContext()) {
+    if ($this->isFileSystemContext() || $this->dataType == FieldDataType::DB_FILE) {
       return $this->name;
     }
     return $this->untranslatedName;
@@ -825,7 +825,7 @@ class ProjectParticipantField implements \ArrayAccess
    */
   public function filterTranslatableFields(array $fields):array
   {
-    if ($this->isFileSystemContext()) {
+    if ($this->isFileSystemContext() || $this->dataType == FieldDataType::DB_FILE) {
       return array_filter($fields, fn($field) => $field !== 'name');
     }
     return $fields;

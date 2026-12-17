@@ -586,7 +586,8 @@ class ProjectParticipantFieldDataOption implements \ArrayAccess
    */
   public function filterTranslatableFields(array $fields): array
   {
-    if (($this->field instanceof ProjectParticipantField) && $this->isFileSystemContext()) {
+    if (($this->field instanceof ProjectParticipantField)
+        && ($this->isFileSystemContext() || $this->field->getDataType() == FieldDataType::DB_FILE)) {
       // Field name is used as file-system name, so keep it "constant", do not translate
       return array_filter($fields, fn($field) => $field !== 'label');
     }
