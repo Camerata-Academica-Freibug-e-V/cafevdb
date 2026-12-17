@@ -493,10 +493,9 @@ class ProjectParticipantFieldsService
   }
 
   /**
-   * Turn user input into a name suitable as file-system entry and verify
-   * that it is acceptable to the Nextcloud file-name validator. White space
-   * is removed by camel-casing the words, slashes and dots are replaced by
-   * "-" and "_", respectively. This is meant to be applied to user input
+   * Turn user input into a name suitable as file-system entry. White space
+   * is removed by camel-casing the words, everything else is left to the
+   * Nextcloud file-name sanitizer. This is meant to be applied to user input
    * before it is stored, such that the database-level uniqueness
    * constraints operate on the names which are actually used in the
    * file-system.
@@ -505,13 +504,12 @@ class ProjectParticipantFieldsService
    *
    * @return string The normalized name.
    *
-   * @throws Exceptions\EnduserNotificationException If the name is empty or
-   * not an acceptable file-name even after normalization.
+   * @throws Exceptions\EnduserNotificationException If nothing is left of
+   * the name after normalization.
    */
   public function normalizeFileSystemName(string $name): string
   {
     $normalized = Util::normalizeSpaces($name);
-    $normalized = preg_replace([ '|\s*/\s*|', '/[.]/' ], [ '-', '_' ], $normalized);
     $words = preg_split('/\s+/u', $normalized, -1, PREG_SPLIT_NO_EMPTY);
     $normalized = implode('', array_map(
       fn(string $word, int $index) => $index == 0 ? $word : mb_strtoupper(mb_substr($word, 0, 1)) . mb_substr($word, 1),
@@ -519,7 +517,9 @@ class ProjectParticipantFieldsService
       array_keys($words),
     ));
 
-    if ($normalized === '' || $this->systemSanitizeFilename($normalized) !== $normalized) {
+    $normalized = $normalized === '' ? '' : $this->systemSanitizeFilename($normalized);
+
+    if ($normalized === '') {
       throw new Exceptions\EnduserNotificationException(
         $this->l->t('"%s" is not an acceptable file-name, please choose a different name.', $name));
     }

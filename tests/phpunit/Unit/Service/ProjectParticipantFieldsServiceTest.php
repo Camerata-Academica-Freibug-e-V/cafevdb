@@ -310,7 +310,6 @@ class ProjectParticipantFieldsServiceTest extends TestCase
   {
     $this->assertSame('myFieldName', $this->service->normalizeFileSystemName('my  field   name'));
     $this->assertSame('AB', $this->service->normalizeFileSystemName(' A  B '));
-    $this->assertSame('a-b_c', $this->service->normalizeFileSystemName('a / b.c'));
     $this->assertSame('already', $this->service->normalizeFileSystemName('already'));
 
     $this->expectException(\OCA\CAFEVDB\Exceptions\EnduserNotificationException::class);
