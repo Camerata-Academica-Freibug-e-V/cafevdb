@@ -48,7 +48,7 @@ class ParticipantFieldNamesCommandTest extends TestCase
   public function testTranslatedNamesAreFoundForTheGivenLocaleOnly(): void
   {
     $this->withProject(function(): void {
-      $files = $this->generateDbFileField('files');
+      $files = $this->generateDbFileField('Files');
       $same = $this->generateDbFileField('Same');
       $other = $this->generateDbFileField('Other');
       $empty = $this->generateDbFileField('Empty');
@@ -64,7 +64,7 @@ class ParticipantFieldNamesCommandTest extends TestCase
         self::LOCALE,
       );
       self::assertSame(
-        [[ 'project' => $this->project->getName(), 'field_id' => $files->getId(), 'field' => 'files', 'translation' => 'Dateien' ]],
+        [[ 'project' => $this->project->getName(), 'field_id' => $files->getId(), 'field' => 'Files', 'translation' => 'Dateien' ]],
         $found,
       );
     });
@@ -74,16 +74,16 @@ class ParticipantFieldNamesCommandTest extends TestCase
   public function testFixRenamesFieldToTranslatedName(): void
   {
     $this->withProject(function(): void {
-      $field = $this->generateDbFileField('files');
+      $field = $this->generateDbFileField('Files');
       $this->translate($field, 'Dateien');
 
       $tester = $this->tester();
       self::assertSame(0, $this->runCommand($tester, []), $tester->getDisplay());
       self::assertStringContainsString('Dateien', $tester->getDisplay());
-      self::assertSame('files', $this->storedName($field));
+      self::assertSame('Files', $this->storedName($field));
 
       self::assertSame(0, $this->runCommand($tester, [ '--fix' => true, '--dry-run' => true ]), $tester->getDisplay());
-      self::assertSame('files', $this->storedName($field));
+      self::assertSame('Files', $this->storedName($field));
 
       self::assertSame(0, $this->runCommand($tester, [ '--fix' => true ]), $tester->getDisplay());
       self::assertSame('Dateien', $this->storedName($field));
@@ -94,7 +94,7 @@ class ParticipantFieldNamesCommandTest extends TestCase
   public function testFixDoesNotRenameOnCollisionOrInvalidName(): void
   {
     $this->withProject(function(): void {
-      $field = $this->generateDbFileField('files');
+      $field = $this->generateDbFileField('Files');
       $this->generateDbFileField('Dateien');
       $invalid = $this->generateDbFileField('docs');
       $this->translate($field, 'Dateien');
@@ -102,7 +102,7 @@ class ParticipantFieldNamesCommandTest extends TestCase
 
       $tester = $this->tester();
       self::assertSame(1, $this->runCommand($tester, [ '--fix' => true ]));
-      self::assertSame('files', $this->storedName($field));
+      self::assertSame('Files', $this->storedName($field));
       self::assertSame('docs', $this->storedName($invalid));
     });
   }
