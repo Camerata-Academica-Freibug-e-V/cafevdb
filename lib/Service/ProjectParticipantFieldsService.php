@@ -2056,6 +2056,7 @@ class ProjectParticipantFieldsService
               $this->entityManager->registerPreCommitAction(
                 new Common\UndoableFileRename(generator: $resolve, gracefully: true)
               );
+              $this->registerCloudFileDatumUpdate($datum, $resolve);
             }
           }
           break;
@@ -2125,23 +2126,25 @@ class ProjectParticipantFieldsService
    */
   private function resolveRename(array $oldPaths, string $newPath, callable $exists):array
   {
-    $source = null;
-    foreach ($oldPaths as $oldPath) {
-      if (!empty($exists($oldPath))) {
-        $source = $oldPath;
-        break;
-      }
-    }
-    if ($source === null) {
+    $existing = array_values(array_filter(
+      array_unique($oldPaths),
+      fn(string $path) => !empty($exists($path)),
+    ));
+    if (empty($existing)) {
       $this->logWarn('Cannot find any of "' . implode('", "', $oldPaths) . '" to be renamed to "' . $newPath . '".');
       return [ $oldPaths[0], $newPath ];
     }
-    if ($source !== $newPath && !empty($exists($newPath))) {
+    if (in_array($newPath, $existing, true)) {
+      if (count($existing) == 1) {
+        // already renamed
+        return [ $newPath, $newPath ];
+      }
+      $source = current(array_diff($existing, [ $newPath ]));
       throw new Exceptions\EnduserNotificationException(
         $this->l->t('Cannot rename "%1$s" to "%2$s" as the target already exists.', [ $source, $newPath ])
       );
     }
-    return [ $source, $newPath ];
+    return [ $existing[0], $newPath ];
   }
 
   /**
@@ -2167,6 +2170,42 @@ class ProjectParticipantFieldsService
   }
 
   /**
+   * Keep the stored base-name of a cloud-file datum in sync with the file
+   * after the file has been moved by the preceding rename action. Must be
+   * registered after the rename action.
+   *
+   * @param Entities\ProjectParticipantFieldDatum $datum
+   *
+   * @param Closure $resolve The resolver returning [ SOURCE, TARGET ] of the
+   * rename.
+   *
+   * @return void
+   */
+  private function registerCloudFileDatumUpdate(Entities\ProjectParticipantFieldDatum $datum, Closure $resolve):void
+  {
+    $this->entityManager->registerPreCommitAction(
+      new Common\GenericUndoable(
+        function() use ($datum, $resolve):?string {
+          [ $source, $target ] = $resolve();
+          $oldValue = $datum->getOptionValue();
+          $newValue = basename($target);
+          if ($source === $target || $oldValue === $newValue || empty($this->di(UserStorage::class)->get($target))) {
+            return null;
+          }
+          $datum->setOptionValue($newValue);
+          $this->flush();
+          return $oldValue;
+        },
+        function(?string $oldValue) use ($datum):void {
+          if ($oldValue !== null) {
+            $datum->setOptionValue($oldValue);
+          }
+        },
+      )
+    );
+  }
+
+  /**
    * @param Entities\ProjectParticipantFieldDataOption $option
    *
    * @param string $oldLabel
@@ -2182,11 +2221,30 @@ class ProjectParticipantFieldsService
     }
 
     $field = $option->getField();
-    if ($field->getDataType() != FieldDataType::CLOUD_FILE) {
-      return;
-    }
     if ($field->getMultiplicity() == FieldMultiplicity::SIMPLE) {
       // name based on field name
+      return;
+    }
+    if ($field->getDataType() == FieldDataType::DB_FILE) {
+      // the directory entries of the documents are named after the option label
+      $this->entityManager->registerPreCommitAction(
+        new Common\GenericUndoable(function() use ($option) {
+          /** @var DatabaseStorageFactory $storageFactory */
+          $storageFactory = $this->di(DatabaseStorageFactory::class);
+          $needsFlush = false;
+          /** @var Entities\ProjectParticipantFieldDatum $fieldDatum */
+          foreach ($option->getFieldData() as $fieldDatum) {
+            $participantsStorage = $storageFactory->getProjectParticipantsStorage($fieldDatum->getProjectParticipant());
+            if ($participantsStorage->updateFieldDatumDocument($fieldDatum, flush: false)) {
+              $needsFlush = true;
+            }
+          }
+          $needsFlush && $this->flush();
+        })
+      );
+      return;
+    }
+    if ($field->getDataType() != FieldDataType::CLOUD_FILE) {
       return;
     }
 
@@ -2205,20 +2263,23 @@ class ProjectParticipantFieldsService
         $this->fileSystemNameCandidates($oldLabel),
       );
 
-      $this->entityManager->registerPreCommitAction(
-        new Common\UndoableFileRename(
-          generator: function() use ($oldBaseNames, $newBaseName, $field, $musician) {
-            // invoke only here s.t. any changes to $field are already there
-            $folderPath = $this->doGetFieldFolderPath($field, $musician);
-            return $this->resolveRename(
-              array_map(fn(string $baseName) => $folderPath . UserStorage::PATH_SEP . $baseName, $oldBaseNames),
-              $folderPath . UserStorage::PATH_SEP . $newBaseName,
-              fn(string $path) => $this->di(UserStorage::class)->get($path),
-            );
-          },
-          gracefully: true)
-      );
+      $resolved = null;
+      $resolve = function() use (&$resolved, $oldBaseNames, $newBaseName, $field, $musician):array {
+        // invoke only here s.t. any changes to $field are already there
+        return $resolved ??= (function() use ($oldBaseNames, $newBaseName, $field, $musician):array {
+          $folderPath = $this->doGetFieldFolderPath($field, $musician);
+          return $this->resolveRename(
+            array_map(fn(string $baseName) => $folderPath . UserStorage::PATH_SEP . $baseName, $oldBaseNames),
+            $folderPath . UserStorage::PATH_SEP . $newBaseName,
+            fn(string $path) => $this->di(UserStorage::class)->get($path),
+          );
+        })();
+      };
 
+      $this->entityManager->registerPreCommitAction(
+        new Common\UndoableFileRename(generator: $resolve, gracefully: true)
+      );
+      $this->registerCloudFileDatumUpdate($fieldDatum, $resolve);
     }
 
     $softDeleteableState && $this->enableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
