@@ -29,8 +29,8 @@ class ApplyMigrationsResponse extends \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\D
 {
   /** {@inheritdoc} */
   public function __construct(
-    /** @var array<string> */
-    public readonly array $failing,
+    /** @var ?string Version of the failing migration, if any. */
+    public readonly ?string $failing,
     /** @var array<string> */
     public readonly array $handled,
     /** @var array<string> */

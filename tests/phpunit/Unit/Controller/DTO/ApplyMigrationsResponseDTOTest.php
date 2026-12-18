@@ -52,7 +52,7 @@ class ApplyMigrationsResponseDTOTest extends TestCase
     $this->dto = new TestedDTO(
       payload: ['a', 'b', 'c'],
       handled: ['d', 'e', 'f'],
-      failing: ['g', 'h', 'i'],
+      failing: 'g',
     );
   }
 }
