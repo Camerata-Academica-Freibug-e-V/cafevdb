@@ -2128,20 +2128,20 @@ class ProjectParticipantFieldsService
   {
     $existing = array_values(array_filter(
       array_unique($oldPaths),
-      fn(string $path) => !empty($exists($path)),
+      fn(string $path) => $path !== $newPath && !empty($exists($path)),
     ));
+    $targetExists = !empty($exists($newPath));
     if (empty($existing)) {
-      $this->logWarn('Cannot find any of "' . implode('", "', $oldPaths) . '" to be renamed to "' . $newPath . '".');
-      return [ $oldPaths[0], $newPath ];
-    }
-    if (in_array($newPath, $existing, true)) {
-      if (count($existing) == 1) {
+      if ($targetExists) {
         // already renamed
         return [ $newPath, $newPath ];
       }
-      $source = current(array_diff($existing, [ $newPath ]));
+      $this->logWarn('Cannot find any of "' . implode('", "', $oldPaths) . '" to be renamed to "' . $newPath . '".');
+      return [ $oldPaths[0], $newPath ];
+    }
+    if ($targetExists) {
       throw new Exceptions\EnduserNotificationException(
-        $this->l->t('Cannot rename "%1$s" to "%2$s" as the target already exists.', [ $source, $newPath ])
+        $this->l->t('Cannot rename "%1$s" to "%2$s" as the target already exists.', [ $existing[0], $newPath ])
       );
     }
     return [ $existing[0], $newPath ];
