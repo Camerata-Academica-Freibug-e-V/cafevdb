@@ -95,6 +95,12 @@ class MigrationsController extends Controller
         $message = $this->l->t('Migration step "%1$s" ("%2$s") failed.', [
           $version, $unapplied[$version],
         ]);
+        // The reason (e.g. conflicting names and the occ command to resolve
+        // them) must reach the user, otherwise the migration block cannot be
+        // lifted.
+        if ($t->getMessage() !== '') {
+          $message .= ' ' . $t->getMessage();
+        }
         if (count($applied) > 0) {
           $message .= ' ' . $this->l->n(
             'The following migration has successfully been applied: "%1$s".',
