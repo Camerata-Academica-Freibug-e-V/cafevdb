@@ -39,10 +39,13 @@ use OCA\CAFEVDB\Exceptions\EnduserNotificationException;
 use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Service\MigrationsServiceInterface;
 use OCA\CAFEVDB\Settings\ConfigConstants;
+use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException as ToolkitEnduserNotificationException;
 
 /** Test the failing migration path of the MigrationsController. */
 #[Attributes\CoversClass(Controller\MigrationsController::class)]
 #[Attributes\UsesClass(ApplyMigrationsResponse::class)]
+#[Attributes\UsesClass(EnduserNotificationException::class)]
+#[Attributes\UsesClass(ToolkitEnduserNotificationException::class)]
 class MigrationsControllerTest extends TestCase
 {
   private const UNAPPLIED = [
