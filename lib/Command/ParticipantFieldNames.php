@@ -79,7 +79,7 @@ class ParticipantFieldNames extends Command
         . 'together with the field names and option labels, to the normalized file-system names.'
       )
       ->addOption('locale', null, InputOption::VALUE_REQUIRED, 'Locale of the field-name translations to use, defaults to the orchestra locale.')
-      ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Together with --fix only show the field renames, do not apply them.');
+      ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Together with --fix only show the renames, do not apply any of them.');
   }
 
   /**
@@ -127,6 +127,7 @@ class ParticipantFieldNames extends Command
       $fix = (bool)$input->getOption('fix');
       $output->writeln('<comment>' . $this->l->t('Database-file fields with a translated name in the locale "%s":', $locale) . '</comment>');
       $failures = 0;
+      $planned = [];
       $rows = [];
       foreach ($translated as $row) {
         $fieldId = (int)$row['field_id'];
@@ -139,15 +140,22 @@ class ParticipantFieldNames extends Command
         }
         if ($normalized !== $newName) {
           $status = 'not a normalized file-system name, rename manually';
-        } elseif ($this->fieldNameTaken($fieldId, $newName)) {
+        } elseif (isset($planned[$row['project']][$newName]) || $this->fieldNameTaken($fieldId, $newName)) {
           $status = 'name already in use in the project';
-        } elseif ($fix && !$dryRun) {
-          $update = $connection->createQueryBuilder();
-          $update
-            ->update(DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE)
-            ->set('name', $update->createNamedParameter($newName))
-            ->where($update->expr()->eq('id', $update->createNamedParameter($fieldId)))
-            ->executeStatement();
+        } else {
+          $planned[$row['project']][$newName] = true;
+          if ($fix && !$dryRun) {
+            // go through the ORM in order to synchronize the stored documents
+            try {
+              $participantFieldsService->renameFileSystemEntries([[
+                'type' => 'field',
+                'field_id' => $fieldId,
+                'new' => $newName,
+              ]]);
+            } catch (Throwable $t) {
+              $status = 'renaming failed: ' . $t->getMessage();
+            }
+          }
         }
         if (!in_array($status, [ 'pending', 'dry run', 'renamed' ])) {
           $failures++;
@@ -191,7 +199,7 @@ class ParticipantFieldNames extends Command
         ->render();
     }
 
-    if ($input->getOption('fix') && !empty($changes['legacy'])) {
+    if ($input->getOption('fix') && !$input->getOption('dry-run') && !empty($changes['legacy'])) {
       $output->writeln('<comment>' . $this->l->t('Renaming existing folders and files to the normalized names:') . '</comment>');
       (new Table($output))
         ->setHeaders(['Type', 'Project', 'Field', 'Old name', 'New name'])
