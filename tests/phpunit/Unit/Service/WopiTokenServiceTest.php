@@ -113,9 +113,17 @@ class WopiTokenServiceTest extends TestCase
   }
 
   /** @return void */
-  public function testMissingAppKeyFailsExplicitly(): void
+  public function testUnsetAppKeyIsStoredAsEmptyKey(): void
   {
     $this->eligible(key: '');
+    $this->store->expects($this->once())->method('store')->with('issued-token', 'alice', 2000000000, '');
+    $this->service->provideCredentials('issued-token');
+  }
+
+  /** @return void */
+  public function testMissingAppKeyFailsExplicitly(): void
+  {
+    $this->eligible(key: null);
     $this->store->expects($this->never())->method('store');
     $this->expectException(RuntimeException::class);
     $this->service->provideCredentials('issued-token');
@@ -146,7 +154,7 @@ class WopiTokenServiceTest extends TestCase
    *
    * @return void
    */
-  private function eligible(string $key = 'app-key', string $userId = 'alice'): void
+  private function eligible(?string $key = 'app-key', string $userId = 'alice'): void
   {
     $this->authorization->method('authorized')->willReturn(true);
     $this->mount->method('getOption')->willReturn(true);

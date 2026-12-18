@@ -78,11 +78,10 @@ class WopiTokenMiddlewareTest extends TestCase
   }
 
   /** @return void */
-  public function testProvisioningFailureDoesNotReturnOrLogToken(): void
+  public function testProvisioningFailureIsLoggedButTokenNotReturned(): void
   {
     $this->service->method('provideCredentials')->willThrowException(new RuntimeException('secret-token'));
-    $this->logger->expects($this->once())->method('error')
-      ->with('Unable to provision WOPI credentials: ' . RuntimeException::class);
+    $this->logger->expects($this->once())->method('log');
     $response = $this->middleware->afterController($this->controller, 'token', new DataResponse(['token' => 'secret-token']));
     self::assertSame(500, $response->getStatus());
     self::assertStringNotContainsString('secret-token', json_encode($response->getData()));

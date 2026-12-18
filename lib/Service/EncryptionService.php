@@ -218,10 +218,18 @@ class EncryptionService
     }
     $hash = $this->getAppValue(ConfigConstants::APP_ENCRYPTION_KEY_HASH_KEY);
     $group = $this->getAppValue(ConfigConstants::USER_GROUP_KEY);
-    if ($key === '' || empty($hash) || empty($group) || !$this->hasher->verify($key, $hash)) {
-      throw new Exceptions\EncryptionKeyException('Invalid app encryption credentials.');
+    if ($key === '') {
+      // Encryption is switched off, see initAppEncryptionKey(); there is no app key-pair.
+      if (!empty($hash) && !$this->hasher->verify($key, $hash)) {
+        throw new Exceptions\EncryptionKeyException('Invalid app encryption credentials.');
+      }
+      $cryptor = null;
+    } else {
+      if (empty($hash) || empty($group) || !$this->hasher->verify($key, $hash)) {
+        throw new Exceptions\EncryptionKeyException('Invalid app encryption credentials.');
+      }
+      $cryptor = $this->asymKeyService->getUnlockedCryptor('@' . $group, $key);
     }
-    $cryptor = $this->asymKeyService->getUnlockedCryptor('@' . $group, $key);
     $this->setAppEncryptionKey($key);
     $this->appAsymmetricCryptor = $cryptor;
     $this->userId = $userId;
@@ -232,11 +240,15 @@ class EncryptionService
   /** @return bool Whether app services can access their database and keys. */
   public function appBound(): bool
   {
-    return $this->bound() || ($this->appKeyBound
-      && $this->getAppEncryptionKey() !== null
-      && $this->getAppEncryptionKey() !== ''
-      && $this->appAsymmetricCryptor?->canDecrypt()
-      && $this->appAsymmetricCryptor?->canEncrypt());
+    if ($this->bound()) {
+      return true;
+    }
+    $key = $this->getAppEncryptionKey();
+    if (!$this->appKeyBound || $key === null) {
+      return false;
+    }
+    // An empty key means that encryption is switched off, so no key-pair is needed.
+    return $key === '' || ($this->appAsymmetricCryptor?->canDecrypt() && $this->appAsymmetricCryptor?->canEncrypt());
   }
 
   /**
