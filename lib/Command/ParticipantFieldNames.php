@@ -21,6 +21,7 @@ use Psr\Log\LoggerInterface as ILogger;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Helper\Table;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
 use OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit;
@@ -57,6 +58,13 @@ class ParticipantFieldNames extends Command
         'Audit participant field names and field option labels for duplicates and invalid file-system names. '
         . 'Duplicates (case-sensitive) must be renamed before the unique indices can be created. '
         . 'Soft-deleted entries are included, as they take part in the unique indices.'
+      )
+      ->addOption(
+        'fix',
+        null,
+        InputOption::VALUE_NONE,
+        'Rename the existing folders and files carrying legacy names (e.g. "files" -> "Files"), '
+        . 'together with the field names and option labels, to the normalized file-system names.'
       );
   }
 
@@ -74,11 +82,31 @@ class ParticipantFieldNames extends Command
     $options = ParticipantFieldNameAudit::findDuplicateOptions($connection);
 
     $participantFieldsService = $this->appContainer->get(ProjectParticipantFieldsService::class);
-    $changes = ParticipantFieldNameAudit::findFileSystemNameChanges(
+    $audit = fn() => ParticipantFieldNameAudit::findFileSystemNameChanges(
       $connection,
       fn(string $name) => $participantFieldsService->normalizeFileSystemName($name),
       fn(string $name) => $participantFieldsService->legacyFileSystemName($name),
     );
+    $changes = $audit();
+
+    if ($input->getOption('fix') && !empty($changes['legacy'])) {
+      $output->writeln('<comment>' . $this->l->t('Renaming existing folders and files to the normalized names:') . '</comment>');
+      (new Table($output))
+        ->setHeaders(['Type', 'Project', 'Field', 'Old name', 'New name'])
+        ->setRows(array_map(
+          fn($row) => [ $row['type'], $row['project'], $row['field'], $row['old'], $row['new'] ],
+          $changes['legacy'],
+        ))
+        ->render();
+      try {
+        $count = $participantFieldsService->renameFileSystemEntries($changes['legacy']);
+        $output->writeln('<info>' . $this->l->t('Renamed %d entries.', $count) . '</info>');
+      } catch (\Throwable $t) {
+        $output->writeln('<error>' . $this->l->t('Renaming failed: %s', $t->getMessage()) . '</error>');
+        return 1;
+      }
+      $changes = $audit();
+    }
 
     if (!empty($changes['renames'])) {
       $output->writeln('<comment>' . $this->l->t('The migration will rename these file-system related names:') . '</comment>');
@@ -116,7 +144,7 @@ class ParticipantFieldNames extends Command
         ->setRows(array_map(fn($row) => array_values($row), $options))
         ->render();
     }
-    $output->writeln($this->l->t('Please rename the entries above, then run the database migration again.'));
+    $output->writeln($this->l->t('Please rename the entries above, then run the database migration again. Use the option "--fix" to rename the existing folders and files of legacy names automatically.'));
 
     return 1;
   }

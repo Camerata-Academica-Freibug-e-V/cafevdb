@@ -106,10 +106,12 @@ class ParticipantFieldNameAudit
    * the legacy name-sanitizer has derived from it, i.e. the name of
    * already existing folders. A name is reported as problem if this differs
    * from the normalized name, as the existing folders would not be found
-   * anymore. The operating user has to rename such fields manually.
+   * anymore. The existing folders and files have to be renamed, see
+   * ProjectParticipantFieldsService::renameFileSystemEntries().
    *
    * @return array{
    *   renames: array<int, array{type: string, field_id: int, key: ?string, project: string, field: string, old: string, new: string}>,
+   *   legacy: array<int, array{type: string, field_id: int, key: ?string, project: string, field: string, old: string, new: string, legacy: string}>,
    *   problems: string[]
    * }
    */
@@ -134,6 +136,7 @@ class ParticipantFieldNameAudit
     );
 
     $renames = [];
+    $legacyEntries = [];
     $problems = [];
     // The unique indices use a PAD SPACE collation, hence trailing blanks do not count.
     $groups = [];
@@ -148,9 +151,20 @@ class ParticipantFieldNameAudit
             $new = $normalize($row['name']);
             $legacyName = $legacy($row['name']);
             if ($legacyName !== $new) {
+              $legacyEntries[] = [
+                'type' => $type,
+                'field_id' => (int)$row['field_id'],
+                'key' => $row['opt_key'],
+                'project' => $row['project'],
+                'field' => $row['field'],
+                'old' => $row['name'],
+                'new' => $new,
+                'legacy' => $legacyName,
+              ];
               $problems[] = sprintf(
                 'project "%s", field "%s": the %s "%s" would be renamed to "%s", but existing folders are named "%s". '
-                . 'Please rename it manually to a name which does not contain white-space, slashes, dots or other special characters.',
+                . 'Run "occ cafevdb:projects:field-names --fix" to rename the existing folders and files, '
+                . 'or rename it manually to a name which does not contain white-space, slashes, dots or other special characters.',
                 $row['project'], $row['field'], $type === 'field' ? 'field name' : 'option label', $row['name'], $new, $legacyName,
               );
             }
@@ -195,6 +209,6 @@ class ParticipantFieldNameAudit
       }
     }
 
-    return [ 'renames' => $renames, 'problems' => $problems ];
+    return [ 'renames' => $renames, 'legacy' => $legacyEntries, 'problems' => $problems ];
   }
 }

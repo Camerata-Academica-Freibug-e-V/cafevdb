@@ -255,6 +255,7 @@ class ProjectParticipantFieldsServiceTest extends TestCase
   #[Attributes\Depends('testRenameCloudFolderFieldMovesExistingFolder')]
   #[Attributes\Depends('testRenameCloudFolderFieldMovesLegacyFolder')]
   #[Attributes\Depends('testRenameCloudFolderFieldReportsExistingTarget')]
+  #[Attributes\Depends('testRenameCloudFolderFieldFixesCaseOnlyLegacyName')]
   #[Attributes\Depends('testRenameSimpleCloudFileFieldMovesExistingFile')]
   #[Attributes\Depends('testRenameSimpleCloudFileFieldIgnoresDotsInName')]
   #[Attributes\Depends('testRenameSimpleCloudFileFieldMovesLegacyFile')]
@@ -578,6 +579,19 @@ class ProjectParticipantFieldsServiceTest extends TestCase
         $e->getPrevious(),
       );
     }
+  }
+
+  /**
+   * The audit-fix renames a field "files" to "Files" by changing the stored
+   * name, the folder on disk is called "files" and must be moved.
+   *
+   * @return void
+   */
+  public function testRenameCloudFolderFieldFixesCaseOnlyLegacyName(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    $renames = $this->renameCloudFolderField('files', 'Files', [ $base . 'files' ]);
+    $this->assertSame([ [ $base . 'files', $base . 'Files' ] ], $renames);
   }
 
   /** @return void */
