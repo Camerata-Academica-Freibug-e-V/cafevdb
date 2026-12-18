@@ -59,7 +59,7 @@ class WopiTokenService
       return;
     }
     $appKey = $this->encryptionService->getAppEncryptionKey();
-    if ($this->encryptionService->getUserId() !== $userId || $appKey === null || $appKey === '') {
+    if ($this->encryptionService->getUserId() !== $userId || $appKey === null) {
       throw new RuntimeException('Matching app encryption credentials are unavailable.');
     }
     $this->credentialStore->store($accessToken, $userId, $wopi->getExpiry(), $appKey);

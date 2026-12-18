@@ -162,6 +162,37 @@ class EncryptionServiceTest extends TestCase
   }
 
   /** @return void */
+  public function testWopiBindingWithoutAppKeyUsesUnencryptedMode(): void
+  {
+    $config = $this->createStub(IConfig::class);
+    $config->method('getAppValue')->willReturnCallback(static fn($app, $key, $default = '') => $default);
+    $asymmetric = $this->createMock(AsymmetricKeyService::class);
+    $asymmetric->expects($this->never())->method('getUnlockedCryptor');
+    $symmetric = $this->createStub(SymmetricCryptorInterface::class);
+    $symmetric->method('getEncryptionKey')->willReturn('');
+    $factory = $this->createStub(CryptoFactoryInterface::class);
+    $factory->method('getSymmetricCryptor')->willReturn($symmetric);
+    $encryption = new EncryptionService(
+      'cafevdb',
+      $asymmetric,
+      $config,
+      $this->createStub(IEventDispatcher::class),
+      $this->createStub(IHasher::class),
+      $this->createStub(LoggerInterface::class),
+      $this->createStub(IUserConfig::class),
+      $this->createStub(AuthorizationService::class),
+      $this->createStub(IUserSession::class),
+      $factory,
+      $this->createStub(ICredentialsStore::class),
+      $this->createStub(WopiRequestService::class),
+    );
+
+    $encryption->bindWithAppKey('alice', '');
+    self::assertTrue($encryption->appBound());
+    self::assertSame('alice', $encryption->getUserId());
+  }
+
+  /** @return void */
   public function testUnavailableLoginCredentialsAreLoggedAtDebugLevel(): void
   {
     $user = $this->createStub(IUser::class);

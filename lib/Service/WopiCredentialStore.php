@@ -56,7 +56,8 @@ class WopiCredentialStore
   ): void {
     $this->connectorDatabase();
     $now = time();
-    if ($token === '' || $expiry <= $now || $appKey === '') {
+    // An empty app key denotes an installation with encryption switched off.
+    if ($token === '' || $expiry <= $now) {
       throw new RuntimeException('Cannot store an expired or empty WOPI credential.');
     }
 
@@ -160,7 +161,7 @@ class WopiCredentialStore
       throw new RuntimeException('Invalid WOPI credential.');
     }
     $key = base64_decode($credential['key'], true);
-    if ($key === false || $key === '') {
+    if ($key === false) {
       throw new RuntimeException('Invalid WOPI app key.');
     }
     return $key;
