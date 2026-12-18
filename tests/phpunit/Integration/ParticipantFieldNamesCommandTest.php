@@ -19,6 +19,7 @@ use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
 use Psr\Log\NullLogger;
+use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Tester\CommandTester;
 
 use OCA\CAFEVDB\Command\ParticipantFieldNames;
@@ -154,13 +155,16 @@ class ParticipantFieldNamesCommandTest extends TestCase
    */
   private function translate(Entities\ProjectParticipantField $field, string $content, string $locale = self::LOCALE): void
   {
-    $this->entityManager->getConnection()->insert(DatabaseTables::FIELD_TRANSLATIONS_TABLE, [
+    $connection = $this->entityManager->getConnection();
+    $key = [
       'locale' => $locale,
       'object_class' => Entities\ProjectParticipantField::class,
       'field' => 'name',
       'foreign_key' => (string)$field->getId(),
-      'content' => $content,
-    ]);
+    ];
+    // persisting the entity may already have recorded a translation
+    $connection->delete(DatabaseTables::FIELD_TRANSLATIONS_TABLE, $key);
+    $connection->insert(DatabaseTables::FIELD_TRANSLATIONS_TABLE, $key + [ 'content' => $content ]);
   }
 
   /**
@@ -196,8 +200,8 @@ class ParticipantFieldNamesCommandTest extends TestCase
     $l10n = $this->createStub(IL10N::class);
     $l10n->method('t')->willReturnCallback(static fn(string $text, $parameters = []) => vsprintf($text, (array)$parameters));
     $command = new ParticipantFieldNames('cafevdb', $l10n, new NullLogger, $users, $session, $container);
-    $tester = new CommandTester($command);
-    return $tester;
+    (new Application)->add($command);
+    return new CommandTester($command);
   }
 
   /**
