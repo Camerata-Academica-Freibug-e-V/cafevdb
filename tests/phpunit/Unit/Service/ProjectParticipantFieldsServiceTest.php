@@ -25,6 +25,9 @@
 namespace OCA\CAFEVDB\Tests\Unit\Service;
 
 use ReflectionMethod;
+use OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\ArrayCollection;
+use OCP\Files\File;
+use OCP\Files\Folder;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -38,7 +41,9 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 /** Test aspects of the ProjectParticipantFieldsService class. */
 #[Attributes\CoversClass(Service\ProjectParticipantFieldsService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\AppInfo\Application::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Common\AbstractFileSystemUndoable::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\AbstractUndoable::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Common\UndoableFolderRename::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\GenericUndoable::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Project::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\Sluggable\HashHandler::class)]
@@ -51,6 +56,7 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\TimeFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\Transliterator::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\UndoableRunQueue::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Exceptions\UndoableRunQueueException::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\Util::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\Uuid::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class)]
@@ -119,8 +125,9 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\L10N\BiDirectionalL10N::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\L10N\L10NFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\MailingListsService::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Service\MusicianService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ProjectService::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Common\UndoableFileRename::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\MusicianService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\Registration::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\VCalendarService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Storage\UserStorage::class)]
@@ -245,6 +252,13 @@ class ProjectParticipantFieldsServiceTest extends TestCase
   #[Attributes\Depends('testNormalizeFileSystemName')]
   #[Attributes\Depends('testLegacyFileSystemName')]
   #[Attributes\Depends('testAbsenceFieldNamesAreUnique')]
+  #[Attributes\Depends('testRenameCloudFolderFieldMovesExistingFolder')]
+  #[Attributes\Depends('testRenameCloudFolderFieldMovesLegacyFolder')]
+  #[Attributes\Depends('testRenameCloudFolderFieldReportsExistingTarget')]
+  #[Attributes\Depends('testRenameCloudFolderFieldFixesCaseOnlyLegacyName')]
+  #[Attributes\Depends('testRenameSimpleCloudFileFieldMovesExistingFile')]
+  #[Attributes\Depends('testRenameSimpleCloudFileFieldIgnoresDotsInName')]
+  #[Attributes\Depends('testRenameSimpleCloudFileFieldMovesLegacyFile')]
   public function testUnapplyMigrations(): void
   {
     $this->unapplyMigrations();
@@ -369,6 +383,216 @@ class ProjectParticipantFieldsServiceTest extends TestCase
       'text' => true,
     ],
   ];
+
+  /**
+   * Run handleRenameField() for a cloud-folder field with a single
+   * participant against a storage double which only knows the given existing
+   * folders.
+   *
+   * @param string $oldName
+   *
+   * @param string $newName
+   *
+   * @param array<int, string> $existingFolders
+   *
+   * @return array<int, array{0: string, 1: string}> The performed renames.
+   */
+  private function renameCloudFolderField(string $oldName, string $newName, array $existingFolders): array
+  {
+    $participantFolder = '/projects/Test2099/participants/john-doe';
+
+    $renames = [];
+    $storage = $this->createStub(Storage\UserStorage::class);
+    $storage->method('getFolder')->willReturnCallback(
+      fn(string $path) => in_array($path, $existingFolders, true) ? $this->createStub(Folder::class) : null,
+    );
+    $storage->method('rename')->willReturnCallback(
+      function(string $from, string $to) use (&$renames) {
+        $renames[] = [ $from, $to ];
+      },
+    );
+    $this->mockProvider->registerClassInstance(Storage\UserStorage::class, $storage, global: true);
+
+    $projectService = $this->createStub(Service\ProjectService::class);
+    $projectService->method('ensureParticipantFolder')->willReturn($participantFolder);
+    $this->mockProvider->registerClassInstance(Service\ProjectService::class, $projectService, global: true);
+
+    $participant = $this->createStub(Entities\ProjectParticipant::class);
+    $participant->method('getMusician')->willReturn($this->createStub(Entities\Musician::class));
+    $project = $this->createStub(Entities\Project::class);
+    $project->method('getParticipants')->willReturn(new ArrayCollection([ $participant ]));
+    $field = $this->createStub(Entities\ProjectParticipantField::class);
+    $field->method('getDataType')->willReturn(FieldDataType::CLOUD_FOLDER);
+    $field->method('getProject')->willReturn($project);
+
+    $this->entityManager->beginTransaction();
+    try {
+      $this->service->handleRenameField($field, $oldName, $newName);
+      $this->entityManager->executePreCommitActions();
+      // the rollback below undoes the renames, so take the snapshot now
+      $performed = $renames;
+    } finally {
+      $this->entityManager->rollback();
+    }
+
+    return $performed;
+  }
+
+  /**
+   * Run handleRenameField() for a simple cloud-file field with a single
+   * participant and an uploaded PDF against a storage double which only knows
+   * the given existing files.
+   *
+   * @param string $oldName
+   *
+   * @param string $newName
+   *
+   * @param array<int, string> $existingFiles
+   *
+   * @return array<int, array{0: string, 1: string}> The performed renames.
+   */
+  private function renameSimpleCloudFileField(string $oldName, string $newName, array $existingFiles): array
+  {
+    $participantFolder = '/projects/Test2099/participants/john-doe';
+
+    $renames = [];
+    $storage = $this->createStub(Storage\UserStorage::class);
+    $storage->method('get')->willReturnCallback(
+      fn(string $path) => in_array($path, $existingFiles, true) ? $this->createStub(File::class) : null,
+    );
+    $storage->method('getFolder')->willReturn($this->createStub(Folder::class));
+    $storage->method('rename')->willReturnCallback(
+      function(string $from, string $to) use (&$renames) {
+        $renames[] = [ $from, $to ];
+      },
+    );
+    $this->mockProvider->registerClassInstance(Storage\UserStorage::class, $storage, global: true);
+
+    $projectService = $this->createStub(Service\ProjectService::class);
+    $projectService->method('ensureParticipantFolder')->willReturn($participantFolder);
+    $projectService->method('participantFilename')->willReturnCallback(
+      fn(string $base, $musician, bool $ignoreExtension = false) =>
+        Service\MusicianService::slugifyFileName($base, 'john-doe', $ignoreExtension),
+    );
+    $this->mockProvider->registerClassInstance(Service\ProjectService::class, $projectService, global: true);
+
+    $option = $this->createStub(Entities\ProjectParticipantFieldDataOption::class);
+    $datum = $this->createStub(Entities\ProjectParticipantFieldDatum::class);
+    $datum->method('getOptionValue')->willReturn('upload.pdf');
+    $participant = $this->createStub(Entities\ProjectParticipant::class);
+    $participant->method('getMusician')->willReturn($this->createStub(Entities\Musician::class));
+    $participant->method('getParticipantFieldsDatum')->willReturn($datum);
+    $project = $this->createStub(Entities\Project::class);
+    $project->method('getParticipants')->willReturn(new ArrayCollection([ $participant ]));
+    $field = $this->createStub(Entities\ProjectParticipantField::class);
+    $field->method('getDataType')->willReturn(FieldDataType::CLOUD_FILE);
+    $field->method('getMultiplicity')->willReturn(FieldMultiplicity::SIMPLE);
+    $field->method('getProject')->willReturn($project);
+    $field->method('getSelectableOptions')->willReturn(new ArrayCollection([ $option ]));
+
+    $this->entityManager->beginTransaction();
+    try {
+      $this->service->handleRenameField($field, $oldName, $newName);
+      $this->entityManager->executePreCommitActions();
+      $performed = $renames;
+    } finally {
+      $this->entityManager->rollback();
+    }
+
+    return $performed;
+  }
+
+  /** @return void */
+  public function testRenameSimpleCloudFileFieldMovesExistingFile(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    $renames = $this->renameSimpleCloudFileField(
+      'Passport', 'Visa', [ $base . 'Passport-JohnDoe.pdf' ],
+    );
+    $this->assertSame([ [ $base . 'Passport-JohnDoe.pdf', $base . 'Visa-JohnDoe.pdf' ] ], $renames);
+  }
+
+  /**
+   * Uploaded files are named with dots replaced instead of treating the
+   * last part of the field-name as extension, the rename must do the same.
+   *
+   * @return void
+   */
+  public function testRenameSimpleCloudFileFieldIgnoresDotsInName(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    $renames = $this->renameSimpleCloudFileField(
+      'Passport.v2', 'Visa', [ $base . 'Passport-v2-JohnDoe.pdf' ],
+    );
+    $this->assertSame([ [ $base . 'Passport-v2-JohnDoe.pdf', $base . 'Visa-JohnDoe.pdf' ] ], $renames);
+  }
+
+  /**
+   * @return void
+   */
+  public function testRenameSimpleCloudFileFieldMovesLegacyFile(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    $renames = $this->renameSimpleCloudFileField(
+      'my passport', 'Visa', [ $base . 'MyPassport-JohnDoe.pdf' ],
+    );
+    $this->assertSame([ [ $base . 'MyPassport-JohnDoe.pdf', $base . 'Visa-JohnDoe.pdf' ] ], $renames);
+  }
+
+  /** @return void */
+  public function testRenameCloudFolderFieldMovesExistingFolder(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    $renames = $this->renameCloudFolderField('OldName', 'NewName', [ $base . 'OldName' ]);
+    $this->assertSame([ [ $base . 'OldName', $base . 'NewName' ] ], $renames);
+  }
+
+  /**
+   * Folders were historically created from a sanitized version of the field
+   * name, so the stored name may differ from the name of the folder on
+   * disk. A rename must still move that folder.
+   *
+   * @return void
+   */
+  public function testRenameCloudFolderFieldMovesLegacyFolder(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    $renames = $this->renameCloudFolderField('my field', 'NewName', [ $base . 'MyField' ]);
+    $this->assertSame([ [ $base . 'MyField', $base . 'NewName' ] ], $renames);
+  }
+
+  /**
+   * An existing target must be reported instead of silently skipping or
+   * overwriting.
+   *
+   * @return void
+   */
+  public function testRenameCloudFolderFieldReportsExistingTarget(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    try {
+      $this->renameCloudFolderField('OldName', 'NewName', [ $base . 'OldName', $base . 'NewName' ]);
+      $this->fail('Renaming onto an existing folder should have failed.');
+    } catch (\OCA\CAFEVDB\Exceptions\UndoableRunQueueException $e) {
+      $this->assertInstanceOf(
+        \OCA\CAFEVDB\Exceptions\EnduserNotificationException::class,
+        $e->getPrevious(),
+      );
+    }
+  }
+
+  /**
+   * The audit-fix renames a field "files" to "Files" by changing the stored
+   * name, the folder on disk is called "files" and must be moved.
+   *
+   * @return void
+   */
+  public function testRenameCloudFolderFieldFixesCaseOnlyLegacyName(): void
+  {
+    $base = '/projects/Test2099/participants/john-doe/';
+    $renames = $this->renameCloudFolderField('files', 'Files', [ $base . 'files' ]);
+    $this->assertSame([ [ $base . 'files', $base . 'Files' ] ], $renames);
+  }
 
   /** @return void */
   public function testIsSupportedType(): void

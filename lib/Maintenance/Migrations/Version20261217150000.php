@@ -43,8 +43,10 @@ final class Version20261217150000 extends AbstractStructuralMigration
     $conflicts = array_merge(ParticipantFieldNameAudit::describeConflicts($connection), $changes['problems']);
     if (!empty($conflicts)) {
       throw new RuntimeException(
-        'Duplicate participant field names or option labels must be renamed before this migration can run. '
-        . 'Run "occ cafevdb:projects:field-names" for the list of conflicts. Conflicts: '
+        'Duplicate or invalid participant field names or option labels must be resolved before this migration can run. '
+        . 'Run "occ cafevdb:projects:field-names" on the server for the list of conflicts, '
+        . 'and "occ cafevdb:projects:field-names --fix" to rename existing folders and files with legacy names automatically. '
+        . 'Then reload the page. Conflicts: '
         . "\n  " . implode("\n  ", $conflicts)
       );
     }

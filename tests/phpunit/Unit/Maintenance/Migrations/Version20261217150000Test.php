@@ -101,6 +101,31 @@ class Version20261217150000Test extends TestCase
   }
 
   /** @return void */
+  public function testLegacyNamesAreReportedAsFixable(): void
+  {
+    $fields = [
+      ['field_id' => '1', 'opt_key' => null, 'project' => 'Spring', 'field' => 'my field', 'name' => 'my field', 'is_file' => '1'],
+    ];
+    $connection = $this->createStub(Connection::class);
+    $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls($fields, []);
+    $service = $this->createStub(ProjectParticipantFieldsService::class);
+    $service->method('normalizeFileSystemName')->willReturnCallback(fn(string $name) => str_replace(' ', '', ucwords($name)));
+    $service->method('legacyFileSystemName')->willReturnCallback(fn(string $name) => str_replace(' ', '', $name));
+
+    $changes = ParticipantFieldNameAudit::findFileSystemNameChanges(
+      $connection,
+      fn(string $name) => $service->normalizeFileSystemName($name),
+      fn(string $name) => $service->legacyFileSystemName($name),
+    );
+
+    self::assertCount(1, $changes['legacy']);
+    self::assertSame('MyField', $changes['legacy'][0]['new']);
+    self::assertSame('myfield', $changes['legacy'][0]['legacy']);
+    self::assertCount(1, $changes['problems']);
+    self::assertStringContainsString('--fix', $changes['problems'][0]);
+  }
+
+  /** @return void */
   public function testCollationIsChangedBeforeIndicesAreCreated(): void
   {
     $connection = $this->createStub(Connection::class);
