@@ -85,19 +85,23 @@ class ParticipantFieldNameAudit
    */
   public static function findTranslatedDatabaseFileNames(Connection $connection, string $locale): array
   {
-    return $connection->fetchAllAssociative(
-      'SELECT p.name AS project, f.id AS field_id, f.name AS field, t.content AS translation
-       FROM ' . DatabaseTables::FIELD_TRANSLATIONS_TABLE . ' t
-       INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f
-         ON t.foreign_key = CAST(f.id AS CHAR)
-       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       WHERE t.object_class = ? AND t.field = "name" AND t.locale = ?
-         AND f.data_type = "db-file"
-         AND t.content IS NOT NULL AND t.content <> ""
-         AND t.content COLLATE utf8mb4_bin <> f.name COLLATE utf8mb4_bin
-       ORDER BY p.name, f.id',
-      [ Entities\ProjectParticipantField::class, $locale ],
-    );
+    $qb = $connection->createQueryBuilder();
+    return $qb
+      ->select('p.name AS project', 'f.id AS field_id', 'f.name AS field', 't.content AS translation')
+      ->from(DatabaseTables::FIELD_TRANSLATIONS_TABLE, 't')
+      ->innerJoin('t', DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE, 'f', 't.foreign_key = CAST(f.id AS CHAR)')
+      ->innerJoin('f', DatabaseTables::PROJECTS_TABLE, 'p', 'p.id = f.project_id')
+      ->where($qb->expr()->eq('t.object_class', $qb->createNamedParameter(Entities\ProjectParticipantField::class)))
+      ->andWhere($qb->expr()->eq('t.field', $qb->createNamedParameter('name')))
+      ->andWhere($qb->expr()->eq('t.locale', $qb->createNamedParameter($locale)))
+      ->andWhere($qb->expr()->eq('f.data_type', $qb->createNamedParameter('db-file')))
+      ->andWhere($qb->expr()->isNotNull('t.content'))
+      ->andWhere($qb->expr()->neq('t.content', $qb->createNamedParameter('')))
+      ->andWhere('t.content COLLATE utf8mb4_bin <> f.name COLLATE utf8mb4_bin')
+      ->orderBy('p.name')
+      ->addOrderBy('f.id')
+      ->executeQuery()
+      ->fetchAllAssociative();
   }
 
   /**

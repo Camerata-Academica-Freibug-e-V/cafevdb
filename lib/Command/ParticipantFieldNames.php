@@ -82,6 +82,32 @@ class ParticipantFieldNames extends Command
       ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Together with --fix only show the field renames, do not apply them.');
   }
 
+  /**
+   * @param int $fieldId
+   *
+   * @param string $name
+   *
+   * @return bool Whether another field of the same project already has the given name.
+   */
+  private function fieldNameTaken(int $fieldId, string $name): bool
+  {
+    $qb = $this->entityManager->getConnection()->createQueryBuilder();
+    $projectId = $this->entityManager->getConnection()->createQueryBuilder();
+    $projectId
+      ->select('project_id')
+      ->from(DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE)
+      ->where($projectId->expr()->eq('id', $qb->createNamedParameter($fieldId)));
+    $count = $qb
+      ->select('COUNT(*)')
+      ->from(DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE)
+      ->where('project_id = (' . $projectId->getSQL() . ')')
+      ->andWhere($qb->expr()->neq('id', $qb->createNamedParameter($fieldId)))
+      ->andWhere('name COLLATE utf8mb4_bin = ' . $qb->createNamedParameter($name) . ' COLLATE utf8mb4_bin')
+      ->executeQuery()
+      ->fetchOne();
+    return (int)$count > 0;
+  }
+
   /** {@inheritdoc} */
   protected function execute(InputInterface $input, OutputInterface $output): int
   {
@@ -113,18 +139,14 @@ class ParticipantFieldNames extends Command
         }
         if ($normalized !== $newName) {
           $status = 'not a normalized file-system name, rename manually';
-        } elseif ((int)$connection->fetchOne(
-          'SELECT COUNT(*) FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE
-          . ' WHERE project_id = (SELECT project_id FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' WHERE id = ?)'
-          . ' AND id <> ? AND name COLLATE utf8mb4_bin = ? COLLATE utf8mb4_bin',
-          [ $fieldId, $fieldId, $newName ],
-        ) > 0) {
-          $status = 'name already used by another field of the project, rename manually';
+        } elseif ($this->fieldNameTaken($fieldId, $newName)) {
         } elseif ($fix && !$dryRun) {
-          $connection->executeStatement(
-            'UPDATE ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' SET name = ? WHERE id = ?',
-            [ $newName, $fieldId ],
-          );
+          $update = $connection->createQueryBuilder();
+          $update
+            ->update(DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE)
+            ->set('name', $update->createNamedParameter($newName))
+            ->where($update->expr()->eq('id', $update->createNamedParameter($fieldId)))
+            ->executeStatement();
         }
         if (!in_array($status, [ 'pending', 'dry run', 'renamed' ])) {
           $failures++;
