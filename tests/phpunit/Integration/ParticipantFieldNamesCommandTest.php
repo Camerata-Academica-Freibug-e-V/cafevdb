@@ -136,8 +136,10 @@ class ParticipantFieldNamesCommandTest extends TestCase
       ->setMultiplicity(Types\EnumParticipantFieldMultiplicity::SIMPLE)
       ->setName($name)
       ->setParticipationContext(Types\EnumParticipationContext::PARTICIPANTS);
+    $this->entityManager->beginTransaction();
     $this->entityManager->persist($field);
     $this->entityManager->flush();
+    $this->entityManager->commit();
     return $field;
   }
 
