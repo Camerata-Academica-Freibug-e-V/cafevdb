@@ -3,7 +3,7 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for 3rdparty/vuejs-router/packages/router/dist/RouterLink-TyasWdjU.js</title>
+    <title>Code coverage report for 3rdparty/vuejs-router/packages/router/dist/RouterLink-dc81c628.js</title>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="../../../../../prettify.css" />
     <link rel="stylesheet" href="../../../../../base.css" />
@@ -19,7 +19,7 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../../../../index.html">All files</a> / <a href="index.html">3rdparty/vuejs-router/packages/router/dist</a> RouterLink-TyasWdjU.js</h1>
+        <h1><a href="../../../../../index.html">All files</a> / <a href="index.html">3rdparty/vuejs-router/packages/router/dist</a> RouterLink-dc81c628.js</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
@@ -1018,7 +1018,7 @@
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
-import { h as isArray, m as isAbsolutePath, n as routeLocationKey, r as routerKey, s as diagnostics, y as noop } from "./injectionSymbols-CGHHjbrE.js";
+import { h as isArray, m as isAbsolutePath, n as routeLocationKey, r as routerKey, s as diagnostics, y as noop } from "./injectionSymbols-2bf5de2c.js";
 import { computed, defineComponent, getCurrentInstance, h, inject, reactive, shallowReactive, unref, watchEffect } from "vue";
 // src/utils/env.ts
 const isBrowser = <span class="cstat-no" title="statement not covered" >typeof document !== "undefined";</span>
@@ -1083,7 +1083,7 @@ const ENC_SPACE_RE = <span class="cstat-no" title="statement not covered" >/%20/
 * @returns encoded string
 */
 function commonEncode(text) {
-	return text == null ? <span class="branch-0 cbranch-no" title="branch not covered" >"" : e</span>ncodeURI("" + text).replace(ENC_PIPE_RE, "|").replace(ENC_BRACKET_OPEN_RE, "[").replace(ENC_BRACKET_CLOSE_RE, "]");
+	return text == null ? <span class="branch-0 cbranch-no" title="branch not covered" >"" </span>: encodeURI("" + text).replace(ENC_PIPE_RE, "|").replace(ENC_BRACKET_OPEN_RE, "[").replace(ENC_BRACKET_CLOSE_RE, "]");
 }
 /**
 * Encode characters that need to be encoded on the hash section of the URL.
@@ -1105,7 +1105,7 @@ function encodeHash(text) {
 *
 * @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
-function <span class="fstat-no" title="function not covered" >encodeQueryValue(t</span>ext) {
+function <span class="fstat-no" title="function not covered" >encodeQueryValue(</span>text) {
 <span class="cstat-no" title="statement not covered" >	return commonEncode(text).replace(PLUS_RE, "%2B").replace(ENC_SPACE_RE, "+").replace(HASH_RE, "%23").replace(AMPERSAND_RE, "%26").replace(APOSTROPHE_RE, "%27").replace(ENC_BACKTICK_RE, "`").replace(ENC_CURLY_OPEN_RE, "{").replace(ENC_CURLY_CLOSE_RE, "}").replace(ENC_CARET_RE, "^");</span>
 }
 /**
@@ -1115,7 +1115,7 @@ function <span class="fstat-no" title="function not covered" >encodeQueryValue(t
 *
 * @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
-function <span class="fstat-no" title="function not covered" >encodeQueryKey(t</span>ext) {
+function <span class="fstat-no" title="function not covered" >encodeQueryKey(</span>text) {
 <span class="cstat-no" title="statement not covered" >	return encodeQueryValue(text).replace(EQUAL_RE, "%3D");</span>
 }
 /**
@@ -1126,7 +1126,7 @@ function <span class="fstat-no" title="function not covered" >encodeQueryKey(t</
 *
 * @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
-function <span class="fstat-no" title="function not covered" >encodePath(t</span>ext) {
+function <span class="fstat-no" title="function not covered" >encodePath(</span>text) {
 <span class="cstat-no" title="statement not covered" >	return commonEncode(text).replace(HASH_RE, "%23").replace(IM_RE, "%3F");</span>
 }
 /**
@@ -1140,10 +1140,10 @@ function <span class="fstat-no" title="function not covered" >encodePath(t</span
 *
 * @internal Exposed for integrations (e.g. Nuxt). Not covered by semver.
 */
-function <span class="fstat-no" title="function not covered" >encodeParam(t</span>ext) {
+function <span class="fstat-no" title="function not covered" >encodeParam(</span>text) {
 <span class="cstat-no" title="statement not covered" >	return encodePath(text).replace(SLASH_RE, "%2F");</span>
 }
-function <span class="fstat-no" title="function not covered" >decode(t</span>ext) {
+function <span class="fstat-no" title="function not covered" >decode(</span>text) {
 	<span class="missing-if-branch" title="if path not taken" >I</span>if (text == null) <span class="cstat-no" title="statement not covered" >return null;</span>
 	try {
 		return decodeURIComponent("" + text);
@@ -1170,8 +1170,8 @@ const removeTrailingSlash = (path) =&gt; path.replace(TRAILING_SLASH_RE, "");
 * paths. Must start with `/`. Defaults to `/`
 * @returns a normalized history location
 */
-function parseURL(parseQuery, location, currentLocation = <span class="branch-0 cbranch-no" title="branch not covered" >"/") {</span>
-	let path, query = <span class="cstat-no" title="statement not covered" >{}, s</span>earchString = <span class="cstat-no" title="statement not covered" >"", h</span>ash = <span class="cstat-no" title="statement not covered" >"";</span>
+function parseURL(parseQuery, location, currentLocation = <span class="branch-0 cbranch-no" title="branch not covered" >"/")</span> {
+	let path, query = <span class="cstat-no" title="statement not covered" >{},</span> searchString = <span class="cstat-no" title="statement not covered" >"",</span> hash = <span class="cstat-no" title="statement not covered" >"";</span>
 	const hashPos = <span class="cstat-no" title="statement not covered" >location.indexOf("#");</span>
 	let searchPos = <span class="cstat-no" title="statement not covered" >location.indexOf("?");</span>
 <span class="cstat-no" title="statement not covered" >	searchPos = hashPos &gt;= 0 &amp;&amp; searchPos &gt; hashPos ? -1 : searchPos;</span>
@@ -1184,7 +1184,7 @@ function parseURL(parseQuery, location, currentLocation = <span class="branch-0 
 <span class="cstat-no" title="statement not covered" >		path = path != null ? path : location.slice(0, hashPos);</span>
 <span class="cstat-no" title="statement not covered" >		hash = location.slice(hashPos, location.length);</span>
 	}
-	path = resolveRelativePath(path != null ? <span class="branch-0 cbranch-no" title="branch not covered" >path : l</span>ocation, currentLocation);
+	path = resolveRelativePath(path != null ? <span class="branch-0 cbranch-no" title="branch not covered" >path </span>: location, currentLocation);
 	return {
 		fullPath: path + searchString + hash,
 		path,
@@ -1201,8 +1201,8 @@ function parseURL(parseQuery, location, currentLocation = <span class="branch-0 
 * @param location
 */
 function stringifyURL(stringifyQuery, location) {
-	const query = location.query ? <span class="branch-0 cbranch-no" title="branch not covered" >stringifyQuery(location.query) : "</span>";
-	return location.path + (query &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >"?") + q</span>uery + (location.hash || "");
+	const query = location.query ? <span class="branch-0 cbranch-no" title="branch not covered" >stringifyQuery(location.query) </span>: "";
+	return location.path + (query &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >"?")</span> + query + (location.hash || "");
 }
 /**
 * Strips off the base from the beginning of a location.pathname in a non-case-sensitive way.
@@ -1227,7 +1227,7 @@ function stripBase(pathname, base) {
 function isSameRouteLocation(stringifyQuery, a, b) {
 	const aLastIndex = a.matched.length - 1;
 	const bLastIndex = b.matched.length - 1;
-	return aLastIndex &gt; -1 &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >aLastIndex === bLastIndex &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >i</span>sSameRouteRecord(a.matched[aLastIndex], b.matched[bLastIndex]) &amp;&amp; <span class="branch-3 cbranch-no" title="branch not covered" >i</span>sSameRouteLocationParams(a.params, b.params) &amp;&amp; <span class="branch-4 cbranch-no" title="branch not covered" >s</span>tringifyQuery(a.query) === stringifyQuery(b.query) &amp;&amp; <span class="branch-5 cbranch-no" title="branch not covered" >a</span>.hash === b.hash;</span>
+	return aLastIndex &gt; -1 &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >aLastIndex === bLastIndex </span>&amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >isSameRouteRecord(a.matched[aLastIndex], b.matched[bLastIndex]) </span>&amp;&amp; <span class="branch-3 cbranch-no" title="branch not covered" >isSameRouteLocationParams(a.params, b.params) </span>&amp;&amp; <span class="branch-4 cbranch-no" title="branch not covered" >stringifyQuery(a.query) === stringifyQuery(b.query) </span>&amp;&amp; <span class="branch-5 cbranch-no" title="branch not covered" >a.hash === b.hash;</span>
 }
 /**
 * Check if two `RouteRecords` are equal. Takes into account aliases: they are
@@ -1244,7 +1244,7 @@ function isSameRouteLocationParams(a, b) {
 <span class="cstat-no" title="statement not covered" >	for (var key in a) <span class="cstat-no" title="statement not covered" >if (!isSameRouteLocationParamsValue(a[key], b[key])) <span class="cstat-no" title="statement not covered" >return false;</span></span></span>
 <span class="cstat-no" title="statement not covered" >	return true;</span>
 }
-function <span class="fstat-no" title="function not covered" >isSameRouteLocationParamsValue(a</span>, b) {
+function <span class="fstat-no" title="function not covered" >isSameRouteLocationParamsValue(</span>a, b) {
 <span class="cstat-no" title="statement not covered" >	return isArray(a) ? isEquivalentArray(a, b) : isArray(b) ? isEquivalentArray(b, a) : (a &amp;&amp; a.valueOf()) === (b &amp;&amp; b.valueOf());</span>
 }
 /**
@@ -1254,7 +1254,7 @@ function <span class="fstat-no" title="function not covered" >isSameRouteLocatio
 * @param a - array of values
 * @param b - array of values or a single value
 */
-function <span class="fstat-no" title="function not covered" >isEquivalentArray(a</span>, b) {
+function <span class="fstat-no" title="function not covered" >isEquivalentArray(</span>a, b) {
 <span class="cstat-no" title="statement not covered" >	return isArray(b) ? a.length === b.length &amp;&amp; a.<span class="fstat-no" title="function not covered" >every((v</span>alue, i) =&gt; <span class="cstat-no" title="statement not covered" >value === b[i])</span> : a.length === 1 &amp;&amp; a[0] === b;</span>
 }
 /**
@@ -1341,7 +1341,7 @@ function isRouteName(name) {
 *
 * @param props - a `to` location and an optional `replace` flag
 */
-function <span class="fstat-no" title="function not covered" >useLink(p</span>rops) {
+function <span class="fstat-no" title="function not covered" >useLink(</span>props) {
 	const router = <span class="cstat-no" title="statement not covered" >inject(routerKey);</span>
 	const currentRoute = inject(routeLocationKey);
 	let hasPrevious = false;
@@ -1367,17 +1367,17 @@ function <span class="fstat-no" title="function not covered" >useLink(p</span>ro
 <span class="cstat-no" title="statement not covered" >		return length &gt; 1 &amp;&amp; getOriginalPath(routeMatched) === parentRecordPath &amp;&amp; currentMatched[currentMatched.length - 1].path !== parentRecordPath ? currentMatched.findIndex(isSameRouteRecord.bind(null, matched[length - 2])) : index;</span>
 	});
 	const isActive = computed(() =&gt; activeRecordIndex.value &gt; -1 &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >includesParams(currentRoute.params, route.value.params))</span>;
-	const isExactActive = computed(() =&gt; activeRecordIndex.value &gt; -1 &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >activeRecordIndex.value === currentRoute.matched.length - 1 &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >i</span>sSameRouteLocationParams(currentRoute.params, route.value.params))</span>;
-	function <span class="fstat-no" title="function not covered" >navigate(e</span> = <span class="branch-0 cbranch-no" title="branch not covered" >{}) {</span>
+	const isExactActive = computed(() =&gt; activeRecordIndex.value &gt; -1 &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >activeRecordIndex.value === currentRoute.matched.length - 1 </span>&amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >isSameRouteLocationParams(currentRoute.params, route.value.params))</span>;
+	function <span class="fstat-no" title="function not covered" >navigate(</span>e = <span class="branch-0 cbranch-no" title="branch not covered" >{})</span> {
 <span class="cstat-no" title="statement not covered" >		if (shouldHandleLinkClick(e)) {</span>
 <span class="cstat-no" title="statement not covered" >			e.preventDefault?.();</span>
 			const p = <span class="cstat-no" title="statement not covered" >router[unref(props.replace) ? "replace" : "push"](unref(props.to)).catch(noop);</span>
-<span class="cstat-no" title="statement not covered" >			if (props.viewTransition &amp;&amp; typeof document !== "undefined" &amp;&amp; "startViewTransition" in document) <span class="cstat-no" title="statement not covered" >document.<span class="fstat-no" title="function not covered" >startViewTransition(() =&gt; <span class="cstat-no" title="statement not covered" >p</span>)</span>;</span></span>
+<span class="cstat-no" title="statement not covered" >			if (props.viewTransition &amp;&amp; typeof document !== "undefined" &amp;&amp; "startViewTransition" in document) <span class="cstat-no" title="statement not covered" >document.<span class="fstat-no" title="function not covered" >startViewTransition(()</span> =&gt; <span class="cstat-no" title="statement not covered" >p)</span>;</span></span>
 <span class="cstat-no" title="statement not covered" >			return p;</span>
 		}
 <span class="cstat-no" title="statement not covered" >		return Promise.resolve();</span>
 	}
-<span class="cstat-no" title="statement not covered" ><span class="branch-0 cbranch-no" title="branch not covered" >	if ((process.env.NODE_ENV !== "production" || <span class="branch-1 cbranch-no" title="branch not covered" >_</span>_VUE_PROD_DEVTOOLS__) &amp;&amp; i</span>sBrowser) {</span>
+<span class="cstat-no" title="statement not covered" ><span class="branch-0 cbranch-no" title="branch not covered" >	if ((process.env.NODE_ENV !== "production" </span>|| <span class="branch-1 cbranch-no" title="branch not covered" >__VUE_PROD_DEVTOOLS__)</span> &amp;&amp; isBrowser) {</span>
 		const instance = getCurrentInstance();
 <span class="cstat-no" title="statement not covered" >		if (instance) {</span>
 			const linkContextDevtools = <span class="cstat-no" title="statement not covered" >{</span>
@@ -1459,7 +1459,7 @@ const BLANK_TARGET_RE = /\b_blank\b/i;
 *
 * @internal no semver guarantee, can change in any release
 */
-function <span class="fstat-no" title="function not covered" >shouldHandleLinkClick(e</span>, el = <span class="branch-0 cbranch-no" title="branch not covered" >e.currentTarget) {</span>
+function <span class="fstat-no" title="function not covered" >shouldHandleLinkClick(</span>e, el = <span class="branch-0 cbranch-no" title="branch not covered" >e.currentTarget)</span> {
 <span class="cstat-no" title="statement not covered" >	return !(e.metaKey || e.altKey || e.ctrlKey || e.shiftKey || e.defaultPrevented || e.button || BLANK_TARGET_RE.test(el?.getAttribute?.("target") || ""));</span>
 }
 /** @internal */
@@ -1477,7 +1477,7 @@ function includesParams(outer, inner) {
 * Get the original path value of a record by following its aliasOf
 * @param record
 */
-function <span class="fstat-no" title="function not covered" >getOriginalPath(r</span>ecord) {
+function <span class="fstat-no" title="function not covered" >getOriginalPath(</span>record) {
 <span class="cstat-no" title="statement not covered" >	return record ? record.aliasOf ? record.aliasOf.path : record.path : "";</span>
 }
 /**
@@ -1495,7 +1495,7 @@ export { encodeHash as C, encodeQueryValue as D, encodeQueryKey as E, isBrowser 
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T12:59:21.700Z
+                at 2026-12-18T16:27:08.044Z
             </div>
         <script src="../../../../../prettify.js"></script>
         <script>

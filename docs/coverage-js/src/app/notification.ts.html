@@ -175,51 +175,7 @@
 <a name='L110'></a><a href='#L110'>110</a>
 <a name='L111'></a><a href='#L111'>111</a>
 <a name='L112'></a><a href='#L112'>112</a>
-<a name='L113'></a><a href='#L113'>113</a>
-<a name='L114'></a><a href='#L114'>114</a>
-<a name='L115'></a><a href='#L115'>115</a>
-<a name='L116'></a><a href='#L116'>116</a>
-<a name='L117'></a><a href='#L117'>117</a>
-<a name='L118'></a><a href='#L118'>118</a>
-<a name='L119'></a><a href='#L119'>119</a>
-<a name='L120'></a><a href='#L120'>120</a>
-<a name='L121'></a><a href='#L121'>121</a>
-<a name='L122'></a><a href='#L122'>122</a>
-<a name='L123'></a><a href='#L123'>123</a>
-<a name='L124'></a><a href='#L124'>124</a>
-<a name='L125'></a><a href='#L125'>125</a>
-<a name='L126'></a><a href='#L126'>126</a>
-<a name='L127'></a><a href='#L127'>127</a>
-<a name='L128'></a><a href='#L128'>128</a>
-<a name='L129'></a><a href='#L129'>129</a>
-<a name='L130'></a><a href='#L130'>130</a>
-<a name='L131'></a><a href='#L131'>131</a>
-<a name='L132'></a><a href='#L132'>132</a>
-<a name='L133'></a><a href='#L133'>133</a>
-<a name='L134'></a><a href='#L134'>134</a>
-<a name='L135'></a><a href='#L135'>135</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L113'></a><a href='#L113'>113</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -331,31 +287,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
- * @file
- *
- * Orchestra member, musicion and project management application.
- *
- * CAFEVDB -- Camerata Academica Freiburg e.V. DataBase.
- *
- * @author Claus-Justus Heine
- * @copyright 2011-2016, 2020-2023, 2025, 2026 Claus-Justus Heine &lt;himself@claus-justus-heine.de&gt;
- * @license AGPL-3.0-or-later
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as
- * published by the Free Software Foundation, either version 3 of the
- * License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU Affero General Public License for more details.
- *
- * You should have received a copy of the GNU Affero General Public License
- * along with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.
- *
- * @module
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/*!
+ * SPDX-FileCopyrightText: 2011-2016, 2020-2023, 2025, 2026 Claus-Justus Heine &lt;himself@claus-justus-heine.de&gt;
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 &nbsp;
 import type { ToastOptions } from '@nextcloud/dialogs';
@@ -378,7 +312,7 @@ type ToastHandle = ReturnType&lt;typeof showMessage&gt;;
 &nbsp;
 const toasts = globalState.Notification.toasts;
 &nbsp;
-const hide = <span class="fstat-no" title="function not covered" >function(c</span>allback?: () =&gt; void) {
+const hide = <span class="fstat-no" title="function not covered" >fu</span>nction(callback?: () =&gt; void) {
 <span class="cstat-no" title="statement not covered" >  for (const toast of toasts) {</span>
 <span class="cstat-no" title="statement not covered" >    toast.hideToast();</span>
   }
@@ -388,7 +322,7 @@ const hide = <span class="fstat-no" title="function not covered" >function(c</sp
   }
 };
 &nbsp;
-const escapeHTML = <span class="fstat-no" title="function not covered" >function(t</span>ext: string) {
+const escapeHTML = <span class="fstat-no" title="function not covered" >fu</span>nction(text: string) {
 <span class="cstat-no" title="statement not covered" >  return text.toString()</span>
     .split('&amp;').join('&amp;amp;')
     .split('&lt;').join('&amp;lt;')
@@ -397,13 +331,13 @@ const escapeHTML = <span class="fstat-no" title="function not covered" >function
     .split('\'').join('&amp;#039;');
 };
 &nbsp;
-const tweakTimeout = <span class="fstat-no" title="function not covered" >function(o</span>ptions: ToastOptions) {
+const tweakTimeout = <span class="fstat-no" title="function not covered" >fu</span>nction(options: ToastOptions) {
 <span class="cstat-no" title="statement not covered" >  if (options !== undefined &amp;&amp; options.timeout !== undefined &amp;&amp; options.timeout &lt; 1000) {</span>
 <span class="cstat-no" title="statement not covered" >    options.timeout *= 1000;</span>
   }
 };
 &nbsp;
-const show = <span class="fstat-no" title="function not covered" >function(t</span>ext: string, options: ToastOptions = <span class="branch-0 cbranch-no" title="branch not covered" >{}) {</span>
+const show = <span class="fstat-no" title="function not covered" >fu</span>nction(text: string, options: ToastOptions = <span class="branch-0 cbranch-no" title="branch not covered" >{})</span> {
 <span class="cstat-no" title="statement not covered" >  console.info('TOAST', { text });</span>
 <span class="cstat-no" title="statement not covered" >  tweakTimeout(options);</span>
 <span class="cstat-no" title="statement not covered" >  options.timeout = options.timeout ?? TOAST_PERMANENT_TIMEOUT;</span>
@@ -413,7 +347,7 @@ const show = <span class="fstat-no" title="function not covered" >function(t</sp
 <span class="cstat-no" title="statement not covered" >  return toast;</span>
 };
 &nbsp;
-const showHtml = <span class="fstat-no" title="function not covered" >function(t</span>ext: string, options: ToastOptions = <span class="branch-0 cbranch-no" title="branch not covered" >{}) {</span>
+const showHtml = <span class="fstat-no" title="function not covered" >fu</span>nction(text: string, options: ToastOptions = <span class="branch-0 cbranch-no" title="branch not covered" >{})</span> {
 <span class="cstat-no" title="statement not covered" >  console.info('TOAST', { text });</span>
 <span class="cstat-no" title="statement not covered" >  options.isHTML = true;</span>
 <span class="cstat-no" title="statement not covered" >  tweakTimeout(options);</span>
@@ -423,7 +357,7 @@ const showHtml = <span class="fstat-no" title="function not covered" >function(t
 <span class="cstat-no" title="statement not covered" >  return toast;</span>
 };
 &nbsp;
-const showTemporary = <span class="fstat-no" title="function not covered" >function(t</span>ext: string, options: ToastOptions = <span class="branch-0 cbranch-no" title="branch not covered" >{}) {</span>
+const showTemporary = <span class="fstat-no" title="function not covered" >fu</span>nction(text: string, options: ToastOptions = <span class="branch-0 cbranch-no" title="branch not covered" >{})</span> {
 <span class="cstat-no" title="statement not covered" >  console.info('TOAST', { text });</span>
 <span class="cstat-no" title="statement not covered" >  tweakTimeout(options);</span>
 <span class="cstat-no" title="statement not covered" >  options.timeout = options.timeout ?? TOAST_DEFAULT_TIMEOUT;</span>
@@ -440,7 +374,7 @@ const showTemporary = <span class="fstat-no" title="function not covered" >funct
  * @param options In particular the "timeout" property is
  * interesting.
  */
-function <span class="fstat-no" title="function not covered" >messages(m</span>essages: undefined|string|string[], options: ToastOptions = <span class="branch-0 cbranch-no" title="branch not covered" >{}) {</span>
+function <span class="fstat-no" title="function not covered" >messages(</span>messages: undefined|string|string[], options: ToastOptions = <span class="branch-0 cbranch-no" title="branch not covered" >{})</span> {
   const defaultOptions = <span class="cstat-no" title="statement not covered" >{</span>
     timeout: TOAST_UNDO_TIMEOUT,
   };
@@ -472,7 +406,7 @@ export {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T12:59:21.700Z
+                at 2026-12-18T16:27:08.044Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

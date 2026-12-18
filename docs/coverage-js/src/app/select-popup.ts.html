@@ -236,51 +236,7 @@
 <a name='L171'></a><a href='#L171'>171</a>
 <a name='L172'></a><a href='#L172'>172</a>
 <a name='L173'></a><a href='#L173'>173</a>
-<a name='L174'></a><a href='#L174'>174</a>
-<a name='L175'></a><a href='#L175'>175</a>
-<a name='L176'></a><a href='#L176'>176</a>
-<a name='L177'></a><a href='#L177'>177</a>
-<a name='L178'></a><a href='#L178'>178</a>
-<a name='L179'></a><a href='#L179'>179</a>
-<a name='L180'></a><a href='#L180'>180</a>
-<a name='L181'></a><a href='#L181'>181</a>
-<a name='L182'></a><a href='#L182'>182</a>
-<a name='L183'></a><a href='#L183'>183</a>
-<a name='L184'></a><a href='#L184'>184</a>
-<a name='L185'></a><a href='#L185'>185</a>
-<a name='L186'></a><a href='#L186'>186</a>
-<a name='L187'></a><a href='#L187'>187</a>
-<a name='L188'></a><a href='#L188'>188</a>
-<a name='L189'></a><a href='#L189'>189</a>
-<a name='L190'></a><a href='#L190'>190</a>
-<a name='L191'></a><a href='#L191'>191</a>
-<a name='L192'></a><a href='#L192'>192</a>
-<a name='L193'></a><a href='#L193'>193</a>
-<a name='L194'></a><a href='#L194'>194</a>
-<a name='L195'></a><a href='#L195'>195</a>
-<a name='L196'></a><a href='#L196'>196</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L174'></a><a href='#L174'>174</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -453,31 +409,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
- * @file
- *
- * Orchestra member, musicion and project management application.
- *
- * CAFEVDB -- Camerata Academica Freiburg e.V. DataBase.
- *
- * @author Claus-Justus Heine
- * @copyright 2011-2016, 2020-2022, 2025, 2026 Claus-Justus Heine &lt;himself@claus-justus-heine.de&gt;
- * @license AGPL-3.0-or-later
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as
- * published by the Free Software Foundation, either version 3 of the
- * License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU Affero General Public License for more details.
- *
- * You should have received a copy of the GNU Affero General Public License
- * along with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.
- *
- * @module
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/*!
+ * SPDX-FileCopyrightText: 2011-2016, 2020-2022, 2025, 2026 Claus-Justus Heine &lt;himself@claus-justus-heine.de&gt;
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 &nbsp;
 import type { SelectizeAdapterOptions } from '../services/mountable-selectize.ts';
@@ -552,7 +486,7 @@ const selectPopup = function(contents: string, userOptions: Partial&lt;Options&g
     ...userOptions,
   };
 &nbsp;
-  const cssClass = (options.dialogClass ? <span class="branch-0 cbranch-no" title="branch not covered" >options.dialogClass + ' ' : '</span>') + 'select-popup-dialog';
+  const cssClass = (options.dialogClass ? <span class="branch-0 cbranch-no" title="branch not covered" >options.dialogClass + ' ' </span>: '') + 'select-popup-dialog';
   const dialogHolder = $('&lt;div class="' + cssClass + '"&gt;&lt;/div&gt;');
   dialogHolder.html(contents);
   const selectElement = dialogHolder.find&lt;HTMLSelectElement&gt;('select');
@@ -588,7 +522,7 @@ const selectPopup = function(contents: string, userOptions: Partial&lt;Options&g
       text: options.cancelText,
       class: 'cancel',
       title: options.cancelTitle,
-<span class="fstat-no" title="function not covered" >      click() {</span>
+<span class="fstat-no" title="function not covered" >      cl</span>ick() {
 <span class="cstat-no" title="statement not covered" >        $(this).dialog('close');</span>
       },
     },
@@ -618,7 +552,7 @@ const selectPopup = function(contents: string, userOptions: Partial&lt;Options&g
           ready = true;
           save.prop('disabled', false);
           toolTipsInit(dialogWidget);
-          dialogHolder.on('dblclick', '.pme-select', <span class="fstat-no" title="function not covered" >function(e</span>vent) {
+          dialogHolder.on('dblclick', '.pme-select', <span class="fstat-no" title="function not covered" >fu</span>nction(event) {
 <span class="cstat-no" title="statement not covered" >            if ($(event.target).closest('button').length === 0) {</span>
 <span class="cstat-no" title="statement not covered" >              save.trigger('click');</span>
 <span class="cstat-no" title="statement not covered" >              return false;</span>
@@ -655,7 +589,7 @@ export default selectPopup;
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T12:59:21.700Z
+                at 2026-12-18T16:27:08.044Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

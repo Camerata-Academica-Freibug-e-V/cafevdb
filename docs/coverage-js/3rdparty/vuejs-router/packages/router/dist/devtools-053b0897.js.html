@@ -3,7 +3,7 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for 3rdparty/vuejs-router/packages/router/dist/devtools-OyOGPzc9.js</title>
+    <title>Code coverage report for 3rdparty/vuejs-router/packages/router/dist/devtools-053b0897.js</title>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="../../../../../prettify.css" />
     <link rel="stylesheet" href="../../../../../base.css" />
@@ -19,7 +19,7 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../../../../index.html">All files</a> / <a href="index.html">3rdparty/vuejs-router/packages/router/dist</a> devtools-OyOGPzc9.js</h1>
+        <h1><a href="../../../../../index.html">All files</a> / <a href="index.html">3rdparty/vuejs-router/packages/router/dist</a> devtools-053b0897.js</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
@@ -1096,8 +1096,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">14x</span>
-<span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-yes">13x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1694,8 +1694,8 @@
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
-import { D as encodeQueryValue, E as encodeQueryKey, O as isBrowser, S as decode, b as PLUS_RE, f as isSameRouteRecord, m as removeTrailingSlash, o as isRouteLocation } from "./RouterLink-TyasWdjU.js";
-import { _ as isRouteComponent, f as assign, g as isESModule, h as isArray, l as createRouterError, m as isAbsolutePath, s as diagnostics, t as matchedRouteKey } from "./injectionSymbols-CGHHjbrE.js";
+import { D as encodeQueryValue, E as encodeQueryKey, O as isBrowser, S as decode, b as PLUS_RE, f as isSameRouteRecord, m as removeTrailingSlash, o as isRouteLocation } from "./RouterLink-dc81c628.js";
+import { _ as isRouteComponent, f as assign, g as isESModule, h as isArray, l as createRouterError, m as isAbsolutePath, s as diagnostics, t as matchedRouteKey } from "./injectionSymbols-2bf5de2c.js";
 import { hasInjectionContext, inject, onActivated, onDeactivated, onUnmounted, watch } from "vue";
 import { setupDevtoolsPlugin } from "@vue/devtools-api";
 // src/history/common.ts
@@ -1713,7 +1713,7 @@ function normalizeBase(base) {
 <span class="cstat-no" title="statement not covered" >			base = base.replace(/^\w+:\/\/[^/]+/, "");</span>
 		} else <span class="cstat-no" title="statement not covered" >base = "/";</span>
 	}
-	<span class="missing-if-branch" title="if path not taken" >I</span>if (base[0] !== "/" &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >base[0] !== "#") <span class="cstat-no" title="statement not covered" >b</span>ase = "/" + base;</span>
+	<span class="missing-if-branch" title="if path not taken" >I</span>if (base[0] !== "/" &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >base[0] !== "#")</span> <span class="cstat-no" title="statement not covered" >base = "/" + base;</span>
 	return removeTrailingSlash(base);
 }
 const BEFORE_HASH_RE = <span class="cstat-no" title="statement not covered" >/^[^#]+#/;</span>
@@ -1721,7 +1721,7 @@ function createHref(base, location) {
 	return base.replace(BEFORE_HASH_RE, "#") + location;
 }
 // src/scrollBehavior.ts
-function <span class="fstat-no" title="function not covered" >getElementPosition(e</span>l, offset) {
+function <span class="fstat-no" title="function not covered" >getElementPosition(</span>el, offset) {
 	const docRect = <span class="cstat-no" title="statement not covered" >document.documentElement.getBoundingClientRect();</span>
 	const elRect = <span class="cstat-no" title="statement not covered" >el.getBoundingClientRect();</span>
 <span class="cstat-no" title="statement not covered" >	return {</span>
@@ -1730,7 +1730,7 @@ function <span class="fstat-no" title="function not covered" >getElementPosition
 		top: elRect.top - docRect.top - (offset.top || 0)
 	};
 }
-function <span class="fstat-no" title="function not covered" >scrollToPosition(p</span>osition) {
+function <span class="fstat-no" title="function not covered" >scrollToPosition(</span>position) {
 	let scrollToOptions;
 <span class="cstat-no" title="statement not covered" >	if ("el" in position) {</span>
 		const positionEl = <span class="cstat-no" title="statement not covered" >position.el;</span>
@@ -1797,12 +1797,12 @@ function persistScrollPositions() {
 	} catch {}
 }
 function getScrollKey(path, delta) {
-	return (history.state ? history.state.position - delta : <span class="branch-1 cbranch-no" title="branch not covered" >-1) + p</span>ath;
+	return (history.state ? history.state.position - delta : <span class="branch-1 cbranch-no" title="branch not covered" >-1)</span> + path;
 }
 /**
 * Saves the position of the entry `delta` steps before the current one.
 */
-function <span class="fstat-no" title="function not covered" >saveScrollPosition(p</span>ath, delta = <span class="branch-0 cbranch-no" title="branch not covered" >0) {</span>
+function <span class="fstat-no" title="function not covered" >saveScrollPosition(</span>path, delta = <span class="branch-0 cbranch-no" title="branch not covered" >0)</span> {
 <span class="cstat-no" title="statement not covered" >	if (history.scrollRestoration === "manual") {</span>
 <span class="cstat-no" title="statement not covered" >		scrollPositions[getScrollKey(path, delta)] = {</span>
 			left: window.scrollX,
@@ -1842,11 +1842,11 @@ function invalidateScrollPositions(position, replace = false) {
 * @param search - search string to parse
 * @returns a query object
 */
-function <span class="fstat-no" title="function not covered" >parseQuery(s</span>earch) {
+function <span class="fstat-no" title="function not covered" >parseQuery(</span>search) {
 	const query = <span class="cstat-no" title="statement not covered" >{};</span>
 <span class="cstat-no" title="statement not covered" >	if (search === "" || search === "?") <span class="cstat-no" title="statement not covered" >return query;</span></span>
 	const <span class="cstat-no" title="statement not covered" >searchParams = (search[0] === "?" ? search.slice(1) : search).split("&amp;");</span>
-<span class="cstat-no" title="statement not covered" >	for (let i = <span class="cstat-no" title="statement not covered" >0; i</span> &lt; searchParams.length; ++i) {</span>
+<span class="cstat-no" title="statement not covered" >	for (let i = <span class="cstat-no" title="statement not covered" >0;</span> i &lt; searchParams.length; ++i) {</span>
 		const searchParam = <span class="cstat-no" title="statement not covered" >searchParams[i].replace(PLUS_RE, " ");</span>
 		const eqPos = <span class="cstat-no" title="statement not covered" >searchParam.indexOf("=");</span>
 		const key = <span class="cstat-no" title="statement not covered" >decode(eqPos &lt; 0 ? searchParam : searchParam.slice(0, eqPos));</span>
@@ -1868,7 +1868,7 @@ function <span class="fstat-no" title="function not covered" >parseQuery(s</span
 * @param query - query object to stringify
 * @returns string version of the query without the leading `?`
 */
-function <span class="fstat-no" title="function not covered" >stringifyQuery(q</span>uery) {
+function <span class="fstat-no" title="function not covered" >stringifyQuery(</span>query) {
 	let search = <span class="cstat-no" title="statement not covered" >"";</span>
 <span class="cstat-no" title="statement not covered" >	for (let key in query) {</span>
 		const value = <span class="cstat-no" title="statement not covered" >query[key];</span>
@@ -1894,7 +1894,7 @@ function <span class="fstat-no" title="function not covered" >stringifyQuery(q</
 * @param query - query object to normalize
 * @returns a normalized query object
 */
-function <span class="fstat-no" title="function not covered" >normalizeQuery(q</span>uery) {
+function <span class="fstat-no" title="function not covered" >normalizeQuery(</span>query) {
 	const normalizedQuery = <span class="cstat-no" title="statement not covered" >{};</span>
 <span class="cstat-no" title="statement not covered" >	for (const key in query) {</span>
 		const value = <span class="cstat-no" title="statement not covered" >query[key];</span>
@@ -1906,11 +1906,11 @@ function <span class="fstat-no" title="function not covered" >normalizeQuery(q</
 /**
 * Create a list of callbacks that can be reset. Used to create before and after navigation guards list
 */
-function <span class="fstat-no" title="function not covered" >useCallbacks() {</span>
+function <span class="fstat-no" title="function not covered" >useCallbacks(</span>) {
 	let handlers = <span class="cstat-no" title="statement not covered" >[];</span>
 	function add(handler) {
 		handlers.push(handler);
-<span class="fstat-no" title="function not covered" >		return () =&gt; {</span>
+<span class="fstat-no" title="function not covered" >		return ()</span> =&gt; {
 			const i = <span class="cstat-no" title="statement not covered" >handlers.indexOf(handler);</span>
 <span class="cstat-no" title="statement not covered" >			if (i &gt; -1) <span class="cstat-no" title="statement not covered" >handlers.splice(i, 1);</span></span>
 		};
@@ -1925,7 +1925,7 @@ function <span class="fstat-no" title="function not covered" >useCallbacks() {</
 	};
 }
 // src/navigationGuards.ts
-function <span class="fstat-no" title="function not covered" >registerGuard(a</span>ctiveRecordRef, name, guard) {
+function <span class="fstat-no" title="function not covered" >registerGuard(</span>activeRecordRef, name, guard) {
 	const record = <span class="cstat-no" title="statement not covered" >activeRecordRef.value;</span>
 <span class="cstat-no" title="statement not covered" >	if (!record) {</span>
 <span class="cstat-no" title="statement not covered" >		if (process.env.NODE_ENV !== "production") {</span>
@@ -1935,7 +1935,7 @@ function <span class="fstat-no" title="function not covered" >registerGuard(a</s
 <span class="cstat-no" title="statement not covered" >		return;</span>
 	}
 	let currentRecord = <span class="cstat-no" title="statement not covered" >record;</span>
-	const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >removeFromList = () =&gt; {</span></span>
+	const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >removeFromList = ()</span> =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >		currentRecord[name].delete(guard);</span>
 	};
 <span class="cstat-no" title="statement not covered" >	onUnmounted(removeFromList);</span>
@@ -1955,7 +1955,7 @@ function <span class="fstat-no" title="function not covered" >registerGuard(a</s
 *
 * @param leaveGuard - {@link NavigationGuard}
 */
-function <span class="fstat-no" title="function not covered" >onBeforeRouteLeave(l</span>eaveGuard) {
+function <span class="fstat-no" title="function not covered" >onBeforeRouteLeave(</span>leaveGuard) {
 <span class="cstat-no" title="statement not covered" >	if (process.env.NODE_ENV !== "production" &amp;&amp; !hasInjectionContext()) {</span>
 <span class="cstat-no" title="statement not covered" >		diagnostics.VUE_ROUTER_R0022({ fn: "onBeforeRouteLeave" });</span>
 <span class="cstat-no" title="statement not covered" >		return;</span>
@@ -1969,14 +1969,14 @@ function <span class="fstat-no" title="function not covered" >onBeforeRouteLeave
 *
 * @param updateGuard - {@link NavigationGuard}
 */
-function <span class="fstat-no" title="function not covered" >onBeforeRouteUpdate(u</span>pdateGuard) {
+function <span class="fstat-no" title="function not covered" >onBeforeRouteUpdate(</span>updateGuard) {
 <span class="cstat-no" title="statement not covered" >	if (process.env.NODE_ENV !== "production" &amp;&amp; !hasInjectionContext()) {</span>
 <span class="cstat-no" title="statement not covered" >		diagnostics.VUE_ROUTER_R0022({ fn: "onBeforeRouteUpdate" });</span>
 <span class="cstat-no" title="statement not covered" >		return;</span>
 	}
 <span class="cstat-no" title="statement not covered" >	registerGuard(inject(matchedRouteKey, {}), "updateGuards", updateGuard);</span>
 }
-function <span class="fstat-no" title="function not covered" >guardToPromiseFn(g</span>uard, to, from, transition, record, name, runWithContext = (fn) =&gt; fn()) {
+function <span class="fstat-no" title="function not covered" >guardToPromiseFn(</span>guard, to, from, transition, record, name, runWithContext = (fn) =&gt; fn()) {
 	const enterCallbackArray = <span class="cstat-no" title="statement not covered" >__VUE_OPTIONS_API__ &amp;&amp; record &amp;&amp; (record.enterCallbacks[name] = record.enterCallbacks[name] || []);</span>
 	return () =&gt; new Promise((resolve, reject) =&gt; {
 		const next = (valid) =&gt; {
@@ -1992,11 +1992,11 @@ function <span class="fstat-no" title="function not covered" >guardToPromiseFn(g
 				transition
 			}));
 			else {
-				<span class="missing-if-branch" title="if path not taken" >I</span>if (enterCallbackArray &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >record.enterCallbacks[name] === enterCallbackArray &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >t</span>ypeof valid === "function") <span class="cstat-no" title="statement not covered" >e</span>nterCallbackArray.push(valid);</span>
+				<span class="missing-if-branch" title="if path not taken" >I</span>if (enterCallbackArray &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >record.enterCallbacks[name] === enterCallbackArray </span>&amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >typeof valid === "function")</span> <span class="cstat-no" title="statement not covered" >enterCallbackArray.push(valid);</span>
 				resolve();
 			}
 		};
-		const guardReturn = runWithContext(() =&gt; guard.call(__VUE_OPTIONS_API__ &amp;&amp; record ? <span class="branch-0 cbranch-no" title="branch not covered" >record.instances[name] : v</span>oid 0, to, from, process.env.NODE_ENV !== "production" ? withDeprecationWarning(canOnlyBeCalledOnce(next, to, from)) : <span class="branch-1 cbranch-no" title="branch not covered" >next, t</span>ransition));
+		const guardReturn = runWithContext(() =&gt; guard.call(__VUE_OPTIONS_API__ &amp;&amp; record ? <span class="branch-0 cbranch-no" title="branch not covered" >record.instances[name] </span>: void 0, to, from, process.env.NODE_ENV !== "production" ? withDeprecationWarning(canOnlyBeCalledOnce(next, to, from)) : <span class="branch-1 cbranch-no" title="branch not covered" >next,</span> transition));
 		let guardCall = Promise.resolve(guardReturn);
 		<span class="missing-if-branch" title="else path not taken" >E</span>if (guard.length &lt; 3) guardCall = guardCall.then(next);
 		<span class="missing-if-branch" title="if path not taken" >I</span>if (process.env.NODE_ENV !== "production" &amp;&amp; guard.length &gt; 2) {
@@ -2031,7 +2031,7 @@ function <span class="fstat-no" title="function not covered" >guardToPromiseFn(g
 */
 function withDeprecationWarning(next) {
 	let warned = false;
-	return <span class="fstat-no" title="function not covered" >function() {</span>
+	return <span class="fstat-no" title="function not covered" >fu</span>nction() {
 <span class="cstat-no" title="statement not covered" >		if (!warned) {</span>
 <span class="cstat-no" title="statement not covered" >			warned = true;</span>
 <span class="cstat-no" title="statement not covered" >			diagnostics.VUE_ROUTER_R0025();</span>
@@ -2041,7 +2041,7 @@ function withDeprecationWarning(next) {
 }
 function canOnlyBeCalledOnce(next, to, from) {
 	let called = 0;
-	return <span class="fstat-no" title="function not covered" >function() {</span>
+	return <span class="fstat-no" title="function not covered" >fu</span>nction() {
 <span class="cstat-no" title="statement not covered" >		if (called++ === 1) <span class="cstat-no" title="statement not covered" >diagnostics.VUE_ROUTER_R0024({</span></span>
 			from: from.fullPath,
 			to: to.fullPath
@@ -2057,7 +2057,7 @@ function canOnlyBeCalledOnce(next, to, from) {
 function getOptionGuard(component, guardType) {
 	return __VUE_OPTIONS_API__ &amp;&amp; !component.__vapor ? (component.__vccOpts || component)[guardType] : <span class="branch-1 cbranch-no" title="branch not covered" >void 0;</span>
 }
-function extractComponentsGuards(matched, guardType, to, from, transition, <span class="fstat-no" title="function not covered" ><span class="branch-0 cbranch-no" title="branch not covered" >runWithContext = (f</span>n) =&gt; <span class="cstat-no" title="statement not covered" >fn()) {</span></span>
+function extractComponentsGuards(matched, guardType, to, from, transition, <span class="fstat-no" title="function not covered" ><span class="branch-0 cbranch-no" title="branch not covered" >runWithContext = (f</span>n) =&gt; <span class="cstat-no" title="statement not covered" >fn())</span></span> {
 	const guards = <span class="cstat-no" title="statement not covered" >[];</span>
 <span class="cstat-no" title="statement not covered" >	for (const record of matched) {</span>
 <span class="cstat-no" title="statement not covered" >		if (process.env.NODE_ENV !== "production" &amp;&amp; !record.components &amp;&amp; record.children &amp;&amp; !record.children.length) <span class="cstat-no" title="statement not covered" >diagnostics.VUE_ROUTER_R0026({ path: record.path });</span></span>
@@ -2077,8 +2077,8 @@ function extractComponentsGuards(matched, guardType, to, from, transition, <span
 						path: record.path
 					});
 					const promise = <span class="cstat-no" title="statement not covered" >rawComponent;</span>
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >					rawComponent = () =&gt; <span class="cstat-no" title="statement not covered" >p</span>romise;</span></span>
-				} else <span class="missing-if-branch" title="if path not taken" >I</span>if (rawComponent.__asyncLoader &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >!rawComponent.__warnedDefineAsync) {</span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >					rawComponent = ()</span> =&gt; <span class="cstat-no" title="statement not covered" >promise;</span></span>
+				} else <span class="missing-if-branch" title="if path not taken" >I</span>if (rawComponent.__asyncLoader &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >!rawComponent.__warnedDefineAsync)</span> {
 <span class="cstat-no" title="statement not covered" >					rawComponent.__warnedDefineAsync = true;</span>
 <span class="cstat-no" title="statement not covered" >					diagnostics.VUE_ROUTER_R0029({</span>
 						name,
@@ -2117,7 +2117,7 @@ function extractComponentsGuards(matched, guardType, to, from, transition, <span
 *
 * @param route - resolved route to load
 */
-function <span class="fstat-no" title="function not covered" >loadRouteLocation(r</span>oute) {
+function <span class="fstat-no" title="function not covered" >loadRouteLocation(</span>route) {
 <span class="cstat-no" title="statement not covered" >	return route.matched.<span class="fstat-no" title="function not covered" >every((r</span>ecord) =&gt; <span class="cstat-no" title="statement not covered" >record.redirect)</span> ? Promise.reject(/* @__PURE__ */ new Error("Cannot load a route that redirects.")) : Promise.all(route.matched.<span class="fstat-no" title="function not covered" >map((r</span>ecord) =&gt; <span class="cstat-no" title="statement not covered" >record.components &amp;&amp; Promise.all(Object.keys(record.components).<span class="fstat-no" title="function not covered" >reduce((p</span>romises, name) =&gt; {</span></span>
 		const rawComponent = <span class="cstat-no" title="statement not covered" >record.components[name];</span>
 <span class="cstat-no" title="statement not covered" >		if (typeof rawComponent === "function" &amp;&amp; !("displayName" in rawComponent)) <span class="cstat-no" title="statement not covered" >promises.push(rawComponent().<span class="fstat-no" title="function not covered" >then((r</span>esolved) =&gt; {</span></span>
@@ -2127,7 +2127,7 @@ function <span class="fstat-no" title="function not covered" >loadRouteLocation(
 <span class="cstat-no" title="statement not covered" >			record.components[name] = resolvedComponent;</span>
 		}));
 <span class="cstat-no" title="statement not covered" >		return promises;</span>
-	}, [])))).<span class="fstat-no" title="function not covered" >then(() =&gt; <span class="cstat-no" title="statement not covered" >r</span>oute)</span>;
+	}, [])))).<span class="fstat-no" title="function not covered" >then(()</span> =&gt; <span class="cstat-no" title="statement not covered" >route)</span>;
 }
 /**
 * Split the leaving, updating, and entering records.
@@ -2166,7 +2166,7 @@ function extractChangingRecords(to, from) {
 * @param tooltip - optional tooltip
 * @returns a copy of the routeLocation
 */
-function <span class="fstat-no" title="function not covered" >formatRouteLocation(r</span>outeLocation, tooltip) {
+function <span class="fstat-no" title="function not covered" >formatRouteLocation(</span>routeLocation, tooltip) {
 	const copy = <span class="cstat-no" title="statement not covered" >assign({}, routeLocation, { matched: routeLocation.matched.<span class="fstat-no" title="function not covered" >map((m</span>atched) =&gt; <span class="cstat-no" title="statement not covered" >omit(matched, [</span></span>
 		"instances",
 		"children",
@@ -2180,16 +2180,16 @@ function <span class="fstat-no" title="function not covered" >formatRouteLocatio
 		value: copy
 	} };
 }
-function <span class="fstat-no" title="function not covered" >formatDisplay(d</span>isplay) {
+function <span class="fstat-no" title="function not covered" >formatDisplay(</span>display) {
 <span class="cstat-no" title="statement not covered" >	return { _custom: { display } };</span>
 }
 let routerId = <span class="cstat-no" title="statement not covered" >0;</span>
-function <span class="fstat-no" title="function not covered" >addDevtools(a</span>pp, router, matcher) {
+function <span class="fstat-no" title="function not covered" >addDevtools(</span>app, router, matcher) {
 <span class="cstat-no" title="statement not covered" >	if (router.__hasDevtools) return;</span>
 	router.__hasDevtools = true;
 	const id = routerId++;
 	setupDevtoolsPlugin({
-		id: "org.vuejs.router" + (id ? <span class="branch-0 cbranch-no" title="branch not covered" >"." + id : "</span>"),
+		id: "org.vuejs.router" + (id ? <span class="branch-0 cbranch-no" title="branch not covered" >"." + id </span>: ""),
 		label: "Vue Router",
 		packageName: "vue-router",
 		homepage: "https://router.vuejs.org",
@@ -2242,7 +2242,7 @@ function <span class="fstat-no" title="function not covered" >addDevtools(a</spa
 				});
 			}
 		});
-<span class="cstat-no" title="statement not covered" >		watch(router.<span class="fstat-no" title="function not covered" >currentRoute, () =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >		watch(router.<span class="fstat-no" title="function not covered" >currentRoute, ()</span> =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >			refreshRoutesView();</span>
 <span class="cstat-no" title="statement not covered" >			api.notifyComponentUpdate();</span>
 <span class="cstat-no" title="statement not covered" >			api.sendInspectorTree(routerInspectorId);</span>
@@ -2322,7 +2322,7 @@ function <span class="fstat-no" title="function not covered" >addDevtools(a</spa
 			icon: "book",
 			treeFilterPlaceholder: "Search routes"
 		});
-		function <span class="fstat-no" title="function not covered" >refreshRoutesView() {</span>
+		function <span class="fstat-no" title="function not covered" >refreshRoutesView(</span>) {
 <span class="cstat-no" title="statement not covered" >			if (!activeRoutesPayload) <span class="cstat-no" title="statement not covered" >return;</span></span>
 			const payload = <span class="cstat-no" title="statement not covered" >activeRoutesPayload;</span>
 			let routes = <span class="cstat-no" title="statement not covered" >matcher.getRoutes().<span class="fstat-no" title="function not covered" >filter((r</span>oute) =&gt; <span class="cstat-no" title="statement not covered" >!route.parent || !route.parent.record.components)</span>;</span>
@@ -2349,11 +2349,11 @@ function <span class="fstat-no" title="function not covered" >addDevtools(a</spa
 <span class="cstat-no" title="statement not covered" >		api.sendInspectorState(routerInspectorId);</span>
 	});
 }
-function <span class="fstat-no" title="function not covered" >modifierForKey(k</span>ey) {
+function <span class="fstat-no" title="function not covered" >modifierForKey(</span>key) {
 <span class="cstat-no" title="statement not covered" >	if (key.optional) <span class="cstat-no" title="statement not covered" >return key.repeatable ? "*" : "?";</span></span>
 	else <span class="cstat-no" title="statement not covered" >return key.repeatable ? "+" : "";</span>
 }
-function <span class="fstat-no" title="function not covered" >formatRouteRecordMatcherForStateInspector(r</span>oute) {
+function <span class="fstat-no" title="function not covered" >formatRouteRecordMatcherForStateInspector(</span>route) {
 	const { record } = <span class="cstat-no" title="statement not covered" >route;</span>
 	const fields = <span class="cstat-no" title="statement not covered" >[{</span>
 		editable: false,
@@ -2420,7 +2420,7 @@ const ORANGE_400 = <span class="cstat-no" title="statement not covered" >0xfb923
 const DARK = <span class="cstat-no" title="statement not covered" >6710886;</span>
 const RED_100 = <span class="cstat-no" title="statement not covered" >0xfee2e2;</span>
 const RED_700 = <span class="cstat-no" title="statement not covered" >0xb91c1c;</span>
-function <span class="fstat-no" title="function not covered" >formatRouteRecordForInspector(r</span>oute) {
+function <span class="fstat-no" title="function not covered" >formatRouteRecordForInspector(</span>route) {
 	const tags = <span class="cstat-no" title="statement not covered" >[];</span>
 	const { record } = <span class="cstat-no" title="statement not covered" >route;</span>
 <span class="cstat-no" title="statement not covered" >	if (record.name != null) <span class="cstat-no" title="statement not covered" >tags.push({</span></span>
@@ -2467,17 +2467,17 @@ function <span class="fstat-no" title="function not covered" >formatRouteRecordF
 }
 let routeRecordId = 0;
 const EXTRACT_REGEXP_RE = /^\/(.*)\/([a-z]*)$/;
-function <span class="fstat-no" title="function not covered" >markRouteRecordActive(r</span>oute, currentRoute) {
+function <span class="fstat-no" title="function not covered" >markRouteRecordActive(</span>route, currentRoute) {
 	const isExactActive = <span class="cstat-no" title="statement not covered" >currentRoute.matched.length &amp;&amp; isSameRouteRecord(currentRoute.matched[currentRoute.matched.length - 1], route.record);</span>
 <span class="cstat-no" title="statement not covered" >	route.__vd_exactActive = route.__vd_active = isExactActive;</span>
 <span class="cstat-no" title="statement not covered" >	if (!isExactActive) <span class="cstat-no" title="statement not covered" >route.__vd_active = currentRoute.matched.<span class="fstat-no" title="function not covered" >some((m</span>atch) =&gt; <span class="cstat-no" title="statement not covered" >isSameRouteRecord(match, route.record))</span>;</span></span>
 <span class="cstat-no" title="statement not covered" >	route.children.<span class="fstat-no" title="function not covered" >forEach((c</span>hildRoute) =&gt; <span class="cstat-no" title="statement not covered" >markRouteRecordActive(childRoute, currentRoute))</span>;</span>
 }
-function <span class="fstat-no" title="function not covered" >resetMatchStateOnRouteRecord(r</span>oute) {
+function <span class="fstat-no" title="function not covered" >resetMatchStateOnRouteRecord(</span>route) {
 <span class="cstat-no" title="statement not covered" >	route.__vd_match = false;</span>
 <span class="cstat-no" title="statement not covered" >	route.children.forEach(resetMatchStateOnRouteRecord);</span>
 }
-function <span class="fstat-no" title="function not covered" >isRouteMatching(r</span>oute, filter) {
+function <span class="fstat-no" title="function not covered" >isRouteMatching(</span>route, filter) {
 	const found = <span class="cstat-no" title="statement not covered" >String(route.re).match(EXTRACT_REGEXP_RE);</span>
 <span class="cstat-no" title="statement not covered" >	route.__vd_match = false;</span>
 <span class="cstat-no" title="statement not covered" >	if (!found || found.length &lt; 3) <span class="cstat-no" title="statement not covered" >return false;</span></span>
@@ -2496,7 +2496,7 @@ function <span class="fstat-no" title="function not covered" >isRouteMatching(r<
 <span class="cstat-no" title="statement not covered" >	if (route.record.name &amp;&amp; String(route.record.name).includes(filter)) <span class="cstat-no" title="statement not covered" >return true;</span></span>
 <span class="cstat-no" title="statement not covered" >	return route.children.<span class="fstat-no" title="function not covered" >some((c</span>hild) =&gt; <span class="cstat-no" title="statement not covered" >isRouteMatching(child, filter))</span>;</span>
 }
-function <span class="fstat-no" title="function not covered" >omit(o</span>bj, keys) {
+function <span class="fstat-no" title="function not covered" >omit(</span>obj, keys) {
 	const ret = <span class="cstat-no" title="statement not covered" >{};</span>
 <span class="cstat-no" title="statement not covered" >	for (const key in obj) <span class="cstat-no" title="statement not covered" >if (!keys.includes(key)) <span class="cstat-no" title="statement not covered" >ret[key] = obj[key];</span></span></span>
 <span class="cstat-no" title="statement not covered" >	return ret;</span>
@@ -2509,7 +2509,7 @@ export { normalizeBase as _, loadRouteLocation as a, useCallbacks as c, stringif
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T12:59:21.700Z
+                at 2026-12-18T16:27:08.044Z
             </div>
         <script src="../../../../../prettify.js"></script>
         <script>

@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">45.73% </span>
+                <span class="strong">45.85% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>375/820</span>
+                <span class='fraction'>376/820</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">32.01% </span>
+                <span class="strong">32.29% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>227/709</span>
+                <span class='fraction'>229/709</span>
             </div>
         
             
@@ -2720,15 +2720,15 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-yes">5x</span>
-<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">3x</span>
@@ -2808,12 +2808,12 @@
 * (c) 2026 Eduardo San Martin Morote
 * @license MIT
 */
-import { _ as normalizeBase, a as loadRouteLocation, c as useCallbacks, d as stringifyQuery, f as getSavedScrollPosition, g as createHref, h as scrollToPosition, i as guardToPromiseFn, l as normalizeQuery, m as saveScrollPosition, n as extractChangingRecords, o as onBeforeRouteLeave, p as invalidateScrollPositions, r as extractComponentsGuards, s as onBeforeRouteUpdate, t as addDevtools, u as parseQuery } from "./devtools-OyOGPzc9.js";
-import { c as NavigationFailureType, d as applyToParams, f as assign, h as isArray, i as routerViewLocationKey, l as createRouterError, m as isAbsolutePath, n as routeLocationKey, o as viewDepthKey, r as routerKey, s as diagnostics, t as matchedRouteKey, u as isNavigationFailure, v as mergeOptions, y as noop } from "./injectionSymbols-CGHHjbrE.js";
-import { C as encodeHash, D as encodeQueryValue, E as encodeQueryKey, O as isBrowser, S as decode, T as encodePath, _ as stripBase, a as useLink, c as START_LOCATION_NORMALIZED, g as stringifyURL, i as shouldHandleLinkClick, l as createReactiveRoute, o as isRouteLocation, p as parseURL, s as isRouteName, t as RouterLink, u as isSameRouteLocation, w as encodeParam } from "./RouterLink-TyasWdjU.js";
+import { _ as normalizeBase, a as loadRouteLocation, c as useCallbacks, d as stringifyQuery, f as getSavedScrollPosition, g as createHref, h as scrollToPosition, i as guardToPromiseFn, l as normalizeQuery, m as saveScrollPosition, n as extractChangingRecords, o as onBeforeRouteLeave, p as invalidateScrollPositions, r as extractComponentsGuards, s as onBeforeRouteUpdate, t as addDevtools, u as parseQuery } from "./devtools-053b0897.js";
+import { c as NavigationFailureType, d as applyToParams, f as assign, h as isArray, i as routerViewLocationKey, l as createRouterError, m as isAbsolutePath, n as routeLocationKey, o as viewDepthKey, r as routerKey, s as diagnostics, t as matchedRouteKey, u as isNavigationFailure, v as mergeOptions, y as noop } from "./injectionSymbols-2bf5de2c.js";
+import { C as encodeHash, D as encodeQueryValue, E as encodeQueryKey, O as isBrowser, S as decode, T as encodePath, _ as stripBase, a as useLink, c as START_LOCATION_NORMALIZED, g as stringifyURL, i as shouldHandleLinkClick, l as createReactiveRoute, o as isRouteLocation, p as parseURL, s as isRouteName, t as RouterLink, u as isSameRouteLocation, w as encodeParam } from "./RouterLink-dc81c628.js";
 import { nextTick, shallowRef, unref } from "vue";
-import { t as RouterView } from "./RouterView-COEyhvqj.js";
-import { n as useRouter, t as useRoute } from "./useApi-DoDNUYgs.js";
+import { t as RouterView } from "./RouterView-454b8f9c.js";
+import { n as useRouter, t as useRoute } from "./useApi-d90e6499.js";
 // src/history/html5.ts
 /**
 * Creates a normalized history location from a window.location object
@@ -2857,22 +2857,22 @@ function useHistoryListeners(base, historyState, currentLocation, replace) {
 			});
 		});
 	};
-	function <span class="fstat-no" title="function not covered" >pauseListeners() {</span>
+	function <span class="fstat-no" title="function not covered" >pauseListeners(</span>) {
 <span class="cstat-no" title="statement not covered" >		pauseState = currentLocation.value;</span>
 	}
 	function listen(callback) {
 		listeners.push(callback);
-		const <span class="fstat-no" title="function not covered" >teardown = () =&gt; {</span>
+		const <span class="fstat-no" title="function not covered" >teardown = ()</span> =&gt; {
 			const index = <span class="cstat-no" title="statement not covered" >listeners.indexOf(callback);</span>
 <span class="cstat-no" title="statement not covered" >			if (index &gt; -1) <span class="cstat-no" title="statement not covered" >listeners.splice(index, 1);</span></span>
 		};
 		teardowns.push(teardown);
 		return teardown;
 	}
-	function <span class="fstat-no" title="function not covered" >pageHideListener() {</span>
+	function <span class="fstat-no" title="function not covered" >pageHideListener(</span>) {
 <span class="cstat-no" title="statement not covered" >		saveScrollPosition(currentLocation.value);</span>
 	}
-	function <span class="fstat-no" title="function not covered" >destroy() {</span>
+	function <span class="fstat-no" title="function not covered" >destroy(</span>) {
 <span class="cstat-no" title="statement not covered" >		for (const teardown of teardowns) <span class="cstat-no" title="statement not covered" >teardown();</span></span>
 <span class="cstat-no" title="statement not covered" >		teardowns = [];</span>
 <span class="cstat-no" title="statement not covered" >		window.removeEventListener("popstate", popStateHandler);</span>
@@ -2898,7 +2898,7 @@ function buildState(back, current, forward, replaced = false) {
 		position: window.history.length
 	};
 }
-function <span class="fstat-no" title="function not covered" >useHistoryStateNavigation(b</span>ase) {
+function <span class="fstat-no" title="function not covered" >useHistoryStateNavigation(</span>base) {
 	const { history, location } = <span class="cstat-no" title="statement not covered" >window;</span>
 	const currentLocation = <span class="cstat-no" title="statement not covered" >{ value: createCurrentLocation(base, location) };</span>
 	const historyState = { value: history.state };
@@ -2920,9 +2920,9 @@ function <span class="fstat-no" title="function not covered" >useHistoryStateNav
 		* base tag we can just use everything after the `#`.
 		*/
 		const hashIndex = base.indexOf("#");
-		const url = hashIndex &gt; -<span class="branch-0 cbranch-no" title="branch not covered" >1 ? (location.host &amp;&amp; document.querySelector("base") ? base : base.slice(hashIndex)) + to : "</span>/." + base + to;
+		const url = hashIndex &gt; -<span class="branch-0 cbranch-no" title="branch not covered" >1 ? (location.host &amp;&amp; document.querySelector("base") ? base : base.slice(hashIndex)) + to </span>: "/." + base + to;
 		try {
-			history[replace ? "replaceState" : <span class="branch-1 cbranch-no" title="branch not covered" >"pushState"](</span>state, "", url);
+			history[replace ? "replaceState" : <span class="branch-1 cbranch-no" title="branch not covered" >"pushState"]</span>(state, "", url);
 			historyState.value = state;
 		} catch (err) {
 <span class="cstat-no" title="statement not covered" >			if (process.env.NODE_ENV !== "production") <span class="cstat-no" title="statement not covered" >diagnostics.VUE_ROUTER_R0120({ cause: err });</span></span>
@@ -2936,7 +2936,7 @@ function <span class="fstat-no" title="function not covered" >useHistoryStateNav
 		invalidateScrollPositions(state.position, true);
 		currentLocation.value = to;
 	}
-	function <span class="fstat-no" title="function not covered" >push(t</span>o, data) {
+	function <span class="fstat-no" title="function not covered" >push(</span>to, data) {
 		const currentState = <span class="cstat-no" title="statement not covered" >assign({}, historyState.value, history.state, { forward: to });</span>
 <span class="cstat-no" title="statement not covered" >		if (process.env.NODE_ENV !== "production" &amp;&amp; !history.state) <span class="cstat-no" title="statement not covered" >diagnostics.VUE_ROUTER_R0121();</span></span>
 <span class="cstat-no" title="statement not covered" >		changeLocation(currentState.current, currentState, true);</span>
@@ -2959,11 +2959,11 @@ function <span class="fstat-no" title="function not covered" >useHistoryStateNav
 */
 function createWebHistory(base) {
 	base = normalizeBase(base);
-	<span class="missing-if-branch" title="if path not taken" >I</span>if (process.env.NODE_ENV !== "production" &amp;&amp; location.protocol === "file:" &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >!base.includes("#")) <span class="cstat-no" title="statement not covered" >d</span>iagnostics.VUE_ROUTER_R0127();</span>
+	<span class="missing-if-branch" title="if path not taken" >I</span>if (process.env.NODE_ENV !== "production" &amp;&amp; location.protocol === "file:" &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >!base.includes("#"))</span> <span class="cstat-no" title="statement not covered" >diagnostics.VUE_ROUTER_R0127();</span>
 	<span class="missing-if-branch" title="if path not taken" >I</span>if (process.env.NODE_ENV !== "production" &amp;&amp; location.protocol === "about:") <span class="cstat-no" title="statement not covered" >diagnostics.VUE_ROUTER_R0128();</span>
 	const historyNavigation = useHistoryStateNavigation(base);
 	const historyListeners = useHistoryListeners(base, historyNavigation.state, historyNavigation.location, historyNavigation.replace);
-	function <span class="fstat-no" title="function not covered" >go(d</span>elta, triggerListeners = <span class="branch-0 cbranch-no" title="branch not covered" >true) {</span>
+	function <span class="fstat-no" title="function not covered" >go(</span>delta, triggerListeners = <span class="branch-0 cbranch-no" title="branch not covered" >true)</span> {
 <span class="cstat-no" title="statement not covered" >		if (!triggerListeners) <span class="cstat-no" title="statement not covered" >historyListeners.pauseListeners();</span></span>
 <span class="cstat-no" title="statement not covered" >		history.go(delta);</span>
 	}
@@ -3008,7 +3008,7 @@ function createWebHistory(base) {
 * createWebHashHistory('/iAmIgnored') // gives a url of `file:///usr/etc/folder/index.html#`
 * ```
 */
-function <span class="fstat-no" title="function not covered" >createWebHashHistory(b</span>ase) {
+function <span class="fstat-no" title="function not covered" >createWebHashHistory(</span>base) {
 <span class="cstat-no" title="statement not covered" >	base = location.host ? base || location.pathname + location.search : "";</span>
 <span class="cstat-no" title="statement not covered" >	if (!base.includes("#")) <span class="cstat-no" title="statement not covered" >base += "#";</span></span>
 <span class="cstat-no" title="statement not covered" >	if (process.env.NODE_ENV !== "production" &amp;&amp; !base.endsWith("#/") &amp;&amp; !base.endsWith("#")) <span class="cstat-no" title="statement not covered" >diagnostics.VUE_ROUTER_R0110({</span></span>
@@ -3025,17 +3025,17 @@ function <span class="fstat-no" title="function not covered" >createWebHashHisto
 * @param base - Base applied to all urls, defaults to '/'
 * @returns a history object that can be passed to the router constructor
 */
-function <span class="fstat-no" title="function not covered" >createMemoryHistory(b</span>ase = <span class="branch-0 cbranch-no" title="branch not covered" >"") {</span>
+function <span class="fstat-no" title="function not covered" >createMemoryHistory(</span>base = <span class="branch-0 cbranch-no" title="branch not covered" >"")</span> {
 	let listeners = <span class="cstat-no" title="statement not covered" >[];</span>
 	let queue = <span class="cstat-no" title="statement not covered" >[["", {}]];</span>
 	let position = <span class="cstat-no" title="statement not covered" >0;</span>
 <span class="cstat-no" title="statement not covered" >	base = normalizeBase(base);</span>
-	function <span class="fstat-no" title="function not covered" >setLocation(l</span>ocation, state = <span class="branch-0 cbranch-no" title="branch not covered" >{}) {</span>
+	function <span class="fstat-no" title="function not covered" >setLocation(</span>location, state = <span class="branch-0 cbranch-no" title="branch not covered" >{})</span> {
 <span class="cstat-no" title="statement not covered" >		position++;</span>
 <span class="cstat-no" title="statement not covered" >		if (position !== queue.length) <span class="cstat-no" title="statement not covered" >queue.splice(position);</span></span>
 <span class="cstat-no" title="statement not covered" >		queue.push([location, state]);</span>
 	}
-	function <span class="fstat-no" title="function not covered" >triggerListeners(t</span>o, from, { direction, delta }) {
+	function <span class="fstat-no" title="function not covered" >triggerListeners(</span>to, from, { direction, delta }) {
 		const info = <span class="cstat-no" title="statement not covered" >{</span>
 			direction,
 			delta,
@@ -3048,26 +3048,26 @@ function <span class="fstat-no" title="function not covered" >createMemoryHistor
 		state: {},
 		base,
 		createHref: createHref.bind(null, base),
-<span class="fstat-no" title="function not covered" >		replace(t</span>o, state) {
+<span class="fstat-no" title="function not covered" >		re</span>place(to, state) {
 <span class="cstat-no" title="statement not covered" >			queue.splice(position--, 1);</span>
 <span class="cstat-no" title="statement not covered" >			setLocation(to, state);</span>
 		},
-<span class="fstat-no" title="function not covered" >		push(t</span>o, state) {
+<span class="fstat-no" title="function not covered" >		pu</span>sh(to, state) {
 <span class="cstat-no" title="statement not covered" >			setLocation(to, state);</span>
 		},
-<span class="fstat-no" title="function not covered" >		listen(c</span>allback) {
+<span class="fstat-no" title="function not covered" >		li</span>sten(callback) {
 <span class="cstat-no" title="statement not covered" >			listeners.push(callback);</span>
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >			return () =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >			return ()</span> =&gt; {</span>
 				const index = <span class="cstat-no" title="statement not covered" >listeners.indexOf(callback);</span>
 <span class="cstat-no" title="statement not covered" >				if (index &gt; -1) <span class="cstat-no" title="statement not covered" >listeners.splice(index, 1);</span></span>
 			};
 		},
-<span class="fstat-no" title="function not covered" >		destroy() {</span>
+<span class="fstat-no" title="function not covered" >		de</span>stroy() {
 <span class="cstat-no" title="statement not covered" >			listeners = [];</span>
 <span class="cstat-no" title="statement not covered" >			queue = [["", {}]];</span>
 <span class="cstat-no" title="statement not covered" >			position = 0;</span>
 		},
-<span class="fstat-no" title="function not covered" >		go(d</span>elta, shouldTrigger = <span class="branch-0 cbranch-no" title="branch not covered" >true) {</span>
+<span class="fstat-no" title="function not covered" >		go</span>(delta, shouldTrigger = <span class="branch-0 cbranch-no" title="branch not covered" >true)</span> {
 			const from = <span class="cstat-no" title="statement not covered" >this.location;</span>
 			const direction = <span class="cstat-no" title="statement not covered" >delta &lt; 0 ? "back" : "forward";</span>
 			const previousPosition = <span class="cstat-no" title="statement not covered" >position;</span>
@@ -3081,11 +3081,11 @@ function <span class="fstat-no" title="function not covered" >createMemoryHistor
 	};
 <span class="cstat-no" title="statement not covered" >	Object.defineProperty(routerHistory, "location", {</span>
 		enumerable: true,
-<span class="fstat-no" title="function not covered" >		get: () =&gt; <span class="cstat-no" title="statement not covered" >q</span>ueue[position][0]</span>
+<span class="fstat-no" title="function not covered" >		get: ()</span> =&gt; <span class="cstat-no" title="statement not covered" >queue[position][0]</span>
 	});
 <span class="cstat-no" title="statement not covered" >	Object.defineProperty(routerHistory, "state", {</span>
 		enumerable: true,
-<span class="fstat-no" title="function not covered" >		get: () =&gt; <span class="cstat-no" title="statement not covered" >q</span>ueue[position][1]</span>
+<span class="fstat-no" title="function not covered" >		get: ()</span> =&gt; <span class="cstat-no" title="statement not covered" >queue[position][1]</span>
 	});
 <span class="cstat-no" title="statement not covered" >	return routerHistory;</span>
 }
@@ -3099,7 +3099,7 @@ function tokenizePath(path) {
 	<span class="missing-if-branch" title="if path not taken" >I</span>if (!path) <span class="cstat-no" title="statement not covered" >return [[]];</span>
 	if (path === "/") return [[ROOT_TOKEN]];
 	<span class="missing-if-branch" title="if path not taken" >I</span>if (!isAbsolutePath(path)) <span class="cstat-no" title="statement not covered" >throw new Error(process.env.NODE_ENV !== "production" ? `Route paths should start with a "/": "${path}" should be "/${path}".` : `Invalid path "${path}"`);</span>
-	function <span class="fstat-no" title="function not covered" >crash(m</span>essage) {
+	function <span class="fstat-no" title="function not covered" >crash(</span>message) {
 <span class="cstat-no" title="statement not covered" >		throw new Error(`ERR (${state})/"${buffer}": ${message}`);</span>
 	}
 	let state = 0;
@@ -3117,7 +3117,7 @@ function tokenizePath(path) {
 	function consumeBuffer() {
 		if (!buffer) return;
 		const lastToken = segment[segment.length - 1];
-		<span class="missing-if-branch" title="if path not taken" >I</span>if (lastToken?.type === 1 &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >lastToken.repeatable) <span class="cstat-no" title="statement not covered" >t</span>hrow process.env.NODE_ENV !== "production" ? diagnostics.VUE_ROUTER_R0131({</span>
+		<span class="missing-if-branch" title="if path not taken" >I</span>if (lastToken?.type === 1 &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >lastToken.repeatable)</span> <span class="cstat-no" title="statement not covered" >throw process.env.NODE_ENV !== "production" ? diagnostics.VUE_ROUTER_R0131({</span>
 			param: lastToken.value,
 			path
 		}) : /* @__PURE__ */ new SyntaxError(`Invalid path "${path}"`);
@@ -3125,8 +3125,8 @@ function tokenizePath(path) {
 			type: 0,
 			value: buffer
 		});
-		else if (state === 1 || <span class="branch-1 cbranch-no" title="branch not covered" >state === 2 || <span class="branch-2 cbranch-no" title="branch not covered" >s</span>tate === 3) {</span>
-			<span class="missing-if-branch" title="if path not taken" >I</span>if (segment.length &amp;&amp; (<span class="branch-1 cbranch-no" title="branch not covered" >char === "*" || <span class="branch-2 cbranch-no" title="branch not covered" >c</span>har === "+")) <span class="cstat-no" title="statement not covered" >t</span>hrow process.env.NODE_ENV !== "production" ? diagnostics.VUE_ROUTER_R0131({</span>
+		else if (state === 1 || <span class="branch-1 cbranch-no" title="branch not covered" >state === 2 </span>|| <span class="branch-2 cbranch-no" title="branch not covered" >state === 3)</span> {
+			<span class="missing-if-branch" title="if path not taken" >I</span>if (segment.length &amp;&amp; (<span class="branch-1 cbranch-no" title="branch not covered" >char === "*" </span>|| <span class="branch-2 cbranch-no" title="branch not covered" >char === "+")</span>) <span class="cstat-no" title="statement not covered" >throw process.env.NODE_ENV !== "production" ? diagnostics.VUE_ROUTER_R0131({</span>
 				param: buffer,
 				path
 			}) : /* @__PURE__ */ new SyntaxError(`Invalid path "${path}"`);
@@ -3207,7 +3207,7 @@ const REGEX_CHARS_RE = <span class="cstat-no" title="statement not covered" >/[.
 * @param extraOptions - optional options for the regexp
 * @returns a PathParser
 */
-function <span class="fstat-no" title="function not covered" >tokensToParser(s</span>egments, extraOptions) {
+function <span class="fstat-no" title="function not covered" >tokensToParser(</span>segments, extraOptions) {
 	const options = <span class="cstat-no" title="statement not covered" >assign({}, BASE_PATH_PARSER_OPTIONS, extraOptions);</span>
 	const score = [];
 	let pattern = options.start ? "^" : <span class="branch-1 cbranch-no" title="branch not covered" >"";</span>
@@ -3216,7 +3216,7 @@ function <span class="fstat-no" title="function not covered" >tokensToParser(s</
 	for (const segment of segments) {
 		const segmentScores = segment.length ? [] : <span class="branch-1 cbranch-no" title="branch not covered" >[90];</span>
 <span class="cstat-no" title="statement not covered" >		if (options.strict &amp;&amp; !segment.length) <span class="cstat-no" title="statement not covered" >pattern += "/";</span></span>
-<span class="cstat-no" title="statement not covered" >		for (let tokenIndex = <span class="cstat-no" title="statement not covered" >0; t</span>okenIndex &lt; segment.length; tokenIndex++) {</span>
+<span class="cstat-no" title="statement not covered" >		for (let tokenIndex = <span class="cstat-no" title="statement not covered" >0;</span> tokenIndex &lt; segment.length; tokenIndex++) {</span>
 			const token = <span class="cstat-no" title="statement not covered" >segment[tokenIndex];</span>
 			let subSegmentScore = <span class="cstat-no" title="statement not covered" >40 + (options.sensitive ? .25 : 0);</span>
 <span class="cstat-no" title="statement not covered" >			if (token.type === 0) {</span>
@@ -3242,7 +3242,7 @@ function <span class="fstat-no" title="function not covered" >tokensToParser(s</
 				let subPattern = <span class="cstat-no" title="statement not covered" >repeatable &amp;&amp; re !== ".+" &amp;&amp; re !== ".*" ? `((?:${re})(?:/(?:${re}))*)` : `(${re})`;</span>
 				const next = <span class="cstat-no" title="statement not covered" >segment[tokenIndex + 1];</span>
 				const afterNext = segment[tokenIndex + 2];
-				<span class="missing-if-branch" title="if path not taken" >I</span>if (!hasBackreference &amp;&amp; !regexp &amp;&amp; !repeatable &amp;&amp; afterNext &amp;&amp; <span class="branch-4 cbranch-no" title="branch not covered" >afterNext.type === 1 &amp;&amp; <span class="branch-5 cbranch-no" title="branch not covered" >!</span>afterNext.regexp &amp;&amp; <span class="branch-6 cbranch-no" title="branch not covered" >n</span>ext.type === 0) <span class="cstat-no" title="statement not covered" >s</span>ubPattern = `([^/](?:(?!${next.value.replace(REGEX_CHARS_RE, "\\$&amp;")})[^/])*)`;</span>
+				<span class="missing-if-branch" title="if path not taken" >I</span>if (!hasBackreference &amp;&amp; !regexp &amp;&amp; !repeatable &amp;&amp; afterNext &amp;&amp; <span class="branch-4 cbranch-no" title="branch not covered" >afterNext.type === 1 </span>&amp;&amp; <span class="branch-5 cbranch-no" title="branch not covered" >!afterNext.regexp </span>&amp;&amp; <span class="branch-6 cbranch-no" title="branch not covered" >next.type === 0)</span> <span class="cstat-no" title="statement not covered" >subPattern = `([^/](?:(?!${next.value.replace(REGEX_CHARS_RE, "\\$&amp;")})[^/])*)`;</span>
 <span class="cstat-no" title="statement not covered" >				if (!tokenIndex) subPattern = optional &amp;&amp; segment.length &lt; 2 ? `(?:/${subPattern})` : "/" + subPattern;</span>
 				if (optional) subPattern += "?";
 <span class="cstat-no" title="statement not covered" >				pattern += subPattern;</span>
@@ -3278,7 +3278,7 @@ function <span class="fstat-no" title="function not covered" >tokensToParser(s</
 		let path = "";
 		let avoidDuplicatedSlash = false;
 		for (const segment of segments) {
-			<span class="missing-if-branch" title="else path not taken" >E</span>if (!avoidDuplicatedSlash || <span class="branch-1 cbranch-no" title="branch not covered" >!path.endsWith("/")) p</span>ath += "/";
+			<span class="missing-if-branch" title="else path not taken" >E</span>if (!avoidDuplicatedSlash || <span class="branch-1 cbranch-no" title="branch not covered" >!path.endsWith("/"))</span> path += "/";
 			avoidDuplicatedSlash = false;
 			for (const token of segment) if (token.type === 0) path += token.value;
 			else <span class="cstat-no" title="statement not covered" ><span class="missing-if-branch" title="else path not taken" >E</span>if (token.type === 1) {</span>
@@ -3396,11 +3396,11 @@ function createRouteRecordMatcher(record, parent, options) {
 * @param routes - array of initial routes
 * @param globalOptions - global route options
 */
-function <span class="fstat-no" title="function not covered" >createRouterMatcher(r</span>outes, globalOptions) {
+function <span class="fstat-no" title="function not covered" >createRouterMatcher(</span>routes, globalOptions) {
 	const matchers = <span class="cstat-no" title="statement not covered" >[];</span>
 	const matcherMap = /* @__PURE__ */ <span class="cstat-no" title="statement not covered" >new Map();</span>
 <span class="cstat-no" title="statement not covered" >	globalOptions = mergeOptions(PATH_PARSER_OPTIONS_DEFAULTS, globalOptions);</span>
-	function <span class="fstat-no" title="function not covered" >getRecordMatcher(n</span>ame) {
+	function <span class="fstat-no" title="function not covered" >getRecordMatcher(</span>name) {
 <span class="cstat-no" title="statement not covered" >		return matcherMap.get(name);</span>
 	}
 	function addRoute(record, parent, originalRecord) {
@@ -3424,7 +3424,7 @@ function <span class="fstat-no" title="function not covered" >createRouterMatche
 			const { path } = normalizedRecord;
 			if (parent &amp;&amp; !isAbsolutePath(path)) {
 				const parentPath = parent.record.path;
-				const connectingSlash = parentPath[parentPath.length - 1] === "/" ? <span class="branch-0 cbranch-no" title="branch not covered" >"" : "</span>/";
+				const connectingSlash = parentPath[parentPath.length - 1] === "/" ? <span class="branch-0 cbranch-no" title="branch not covered" >"" </span>: "/";
 				normalizedRecord.path = parent.record.path + (path &amp;&amp; connectingSlash + path);
 			}
 			<span class="missing-if-branch" title="if path not taken" >I</span>if (process.env.NODE_ENV !== "production" &amp;&amp; normalizedRecord.path === "*") <span class="cstat-no" title="statement not covered" >throw new Error("Catch all routes (\"*\") must now be defined using a param with a custom regexp.\nSee more at https://router.vuejs.org/guide/migration/#Removed-star-or-catch-all-routes.");</span>
@@ -3448,7 +3448,7 @@ function <span class="fstat-no" title="function not covered" >createRouterMatche
 			}
 			originalRecord = originalRecord || matcher;
 		}
-		return <span class="fstat-no" title="function not covered" >originalMatcher ? () =&gt; {</span>
+		return <span class="fstat-no" title="function not covered" >originalMatcher ? ()</span> =&gt; {
 <span class="cstat-no" title="statement not covered" >			removeRoute(originalMatcher);</span>
 		} : noop;
 	}
@@ -3471,7 +3471,7 @@ function <span class="fstat-no" title="function not covered" >createRouterMatche
 <span class="cstat-no" title="statement not covered" >			matcherRef.alias.forEach(removeRoute);</span>
 		}
 	}
-	function <span class="fstat-no" title="function not covered" >getRoutes() {</span>
+	function <span class="fstat-no" title="function not covered" >getRoutes(</span>) {
 <span class="cstat-no" title="statement not covered" >		return matchers;</span>
 	}
 	function insertMatcher(matcher) {
@@ -3479,7 +3479,7 @@ function <span class="fstat-no" title="function not covered" >createRouterMatche
 		matchers.splice(index, 0, matcher);
 		<span class="missing-if-branch" title="else path not taken" >E</span>if (matcher.record.name &amp;&amp; !isAliasRecord(matcher)) matcherMap.set(matcher.record.name, matcher);
 	}
-	function <span class="fstat-no" title="function not covered" >resolve(l</span>ocation, currentLocation) {
+	function <span class="fstat-no" title="function not covered" >resolve(</span>location, currentLocation) {
 		let matcher;
 		let params = <span class="cstat-no" title="statement not covered" >{};</span>
 		let path;
@@ -3542,7 +3542,7 @@ function <span class="fstat-no" title="function not covered" >createRouterMatche
 		};
 	}
 	routes.forEach((route) =&gt; addRoute(route));
-	function <span class="fstat-no" title="function not covered" >clearRoutes() {</span>
+	function <span class="fstat-no" title="function not covered" >clearRoutes(</span>) {
 <span class="cstat-no" title="statement not covered" >		matchers.length = 0;</span>
 <span class="cstat-no" title="statement not covered" >		matcherMap.clear();</span>
 	}
@@ -3596,9 +3596,9 @@ function normalizeRouteRecord(record) {
 * components. Also accept a boolean for components.
 * @param record
 */
-function <span class="fstat-no" title="function not covered" >normalizeRecordProps(r</span>ecord) {
+function <span class="fstat-no" title="function not covered" >normalizeRecordProps(</span>record) {
 	const propsObject = <span class="cstat-no" title="statement not covered" >{};</span>
-	const props = <span class="cstat-no" title="statement not covered" ><span class="branch-0 cbranch-no" title="branch not covered" >record.props || f</span>alse;</span>
+	const props = <span class="cstat-no" title="statement not covered" ><span class="branch-0 cbranch-no" title="branch not covered" >record.props </span>|| false;</span>
 <span class="cstat-no" title="statement not covered" >	if ("component" in record) <span class="cstat-no" title="statement not covered" >propsObject.default = props;</span></span>
 	else <span class="cstat-no" title="statement not covered" >for (const name in record.components) <span class="cstat-no" title="statement not covered" >propsObject[name] = typeof props === "object" ? props[name] : props;</span></span>
 	return propsObject;
@@ -3622,7 +3622,7 @@ function isAliasRecord(record) {
 function mergeMetaFields(matched) {
 	return matched.reduce((meta, record) =&gt; assign(meta, record.meta), {});
 }
-function <span class="fstat-no" title="function not covered" >isSameParam(a</span>, b) {
+function <span class="fstat-no" title="function not covered" >isSameParam(</span>a, b) {
 <span class="cstat-no" title="statement not covered" >	return a.name === b.name &amp;&amp; a.optional === b.optional &amp;&amp; a.repeatable === b.repeatable;</span>
 }
 /**
@@ -3631,7 +3631,7 @@ function <span class="fstat-no" title="function not covered" >isSameParam(a</spa
 * @param a - original record
 * @param b - alias record
 */
-function <span class="fstat-no" title="function not covered" >checkSameParams(a</span>, b) {
+function <span class="fstat-no" title="function not covered" >checkSameParams(</span>a, b) {
 <span class="cstat-no" title="statement not covered" >	for (const key of a.keys) <span class="cstat-no" title="statement not covered" >if (!key.optional &amp;&amp; !b.keys.find(isSameParam.bind(null, key))) {</span></span>
 <span class="cstat-no" title="statement not covered" >		diagnostics.VUE_ROUTER_R0102({</span>
 			alias: b.record.path,
@@ -3656,7 +3656,7 @@ function <span class="fstat-no" title="function not covered" >checkSameParams(a<
 * @param parent - RouteRecordMatcher
 */
 function checkChildMissingNameWithEmptyPath(mainNormalizedRecord, parent) {
-<span class="cstat-no" title="statement not covered" >	if (<span class="branch-0 cbranch-no" title="branch not covered" >parent &amp;&amp; p</span>arent.record.name &amp;&amp; !mainNormalizedRecord.name &amp;&amp; <span class="branch-3 cbranch-no" title="branch not covered" >!mainNormalizedRecord.path &amp;&amp; <span class="branch-4 cbranch-no" title="branch not covered" >m</span>ainNormalizedRecord.children.length === 0) <span class="cstat-no" title="statement not covered" >d</span>iagnostics.VUE_ROUTER_R0103({ name: String(parent.record.name) });</span></span>
+<span class="cstat-no" title="statement not covered" >	if (<span class="branch-0 cbranch-no" title="branch not covered" >parent </span>&amp;&amp; parent.record.name &amp;&amp; !mainNormalizedRecord.name &amp;&amp; <span class="branch-3 cbranch-no" title="branch not covered" >!mainNormalizedRecord.path </span>&amp;&amp; <span class="branch-4 cbranch-no" title="branch not covered" >mainNormalizedRecord.children.length === 0)</span> <span class="cstat-no" title="statement not covered" >diagnostics.VUE_ROUTER_R0103({ name: String(parent.record.name) });</span></span>
 }
 function checkSameNameAsAncestor(record, parent) {
 	for (let ancestor = parent; ancestor; ancestor = ancestor.parent) <span class="missing-if-branch" title="if path not taken" >I</span>if (ancestor.record.name === record.name) <span class="cstat-no" title="statement not covered" >throw new Error(`A route named "${String(record.name)}" has been added as a ${parent === ancestor ? "child" : "descendant"} of a route with the same name. Route names must be unique and a nested route cannot use the same name as an ancestor.`);</span>
@@ -3707,7 +3707,7 @@ function checkParamValues(matcher, params) {
 		else <span class="cstat-no" title="statement not covered" >if (key.repeatable &amp;&amp; value != null &amp;&amp; !Array.isArray(value)) <span class="cstat-no" title="statement not covered" >diagnostics.VUE_ROUTER_R0106({ name: key.name });</span></span>
 	}
 }
-function <span class="fstat-no" title="function not covered" >checkMissingParamsInAbsolutePath(r</span>ecord, parent) {
+function <span class="fstat-no" title="function not covered" >checkMissingParamsInAbsolutePath(</span>record, parent) {
 <span class="cstat-no" title="statement not covered" >	for (const key of parent.keys) <span class="cstat-no" title="statement not covered" >if (!record.keys.find(isSameParam.bind(null, key))) {</span></span>
 <span class="cstat-no" title="statement not covered" >		diagnostics.VUE_ROUTER_R0104({</span>
 			path: record.record.path,
@@ -3756,7 +3756,7 @@ function getInsertionAncestor(matcher) {
 * @returns
 */
 function isMatchable({ record }) {
-	return !!(record.name || <span class="branch-1 cbranch-no" title="branch not covered" >record.components &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >O</span>bject.keys(record.components).length || <span class="branch-3 cbranch-no" title="branch not covered" >r</span>ecord.redirect);</span>
+	return !!(record.name || <span class="branch-1 cbranch-no" title="branch not covered" >record.components </span>&amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >Object.keys(record.components).length </span>|| <span class="branch-3 cbranch-no" title="branch not covered" >record.redirect);</span>
 }
 // src/router.ts
 /**
@@ -3764,7 +3764,7 @@ function isMatchable({ record }) {
 *
 * @param options - {@link RouterOptions}
 */
-function <span class="fstat-no" title="function not covered" >createRouter(o</span>ptions) {
+function <span class="fstat-no" title="function not covered" >createRouter(</span>options) {
 	const matcher = <span class="cstat-no" title="statement not covered" >options.matcher || createRouterMatcher(options.routes, options);</span>
 	const parseQuery$1 = <span class="cstat-no" title="statement not covered" >options.parseQuery || parseQuery;</span>
 	const stringifyQuery$1 = <span class="cstat-no" title="statement not covered" >options.stringifyQuery || stringifyQuery;</span>
@@ -3781,7 +3781,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 	const normalizeParams = <span class="cstat-no" title="statement not covered" >applyToParams.bind(<span class="fstat-no" title="function not covered" >null, (p</span>aramValue) =&gt; <span class="cstat-no" title="statement not covered" >"" + paramValue)</span>;</span>
 	const encodeParams = <span class="cstat-no" title="statement not covered" >applyToParams.bind(<span class="fstat-no" title="function not covered" >null, (v</span>) =&gt; <span class="cstat-no" title="statement not covered" >v == null ? v : encodeParam(v))</span>;</span>
 	const decodeParams = <span class="cstat-no" title="statement not covered" >applyToParams.bind(null, decode);</span>
-	function <span class="fstat-no" title="function not covered" >addRoute(p</span>arentOrRoute, route) {
+	function <span class="fstat-no" title="function not covered" >addRoute(</span>parentOrRoute, route) {
 		let parent;
 		let record;
 <span class="cstat-no" title="statement not covered" >		if (isRouteName(parentOrRoute)) {</span>
@@ -3791,26 +3791,26 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 		} else <span class="cstat-no" title="statement not covered" >record = parentOrRoute;</span>
 		const removeRoute = <span class="cstat-no" title="statement not covered" >matcher.addRoute(record, parent);</span>
 <span class="cstat-no" title="statement not covered" >		routesVersion.value++;</span>
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >		return () =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >		return ()</span> =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >			removeRoute();</span>
 <span class="cstat-no" title="statement not covered" >			routesVersion.value++;</span>
 		};
 	}
-	function <span class="fstat-no" title="function not covered" >removeRoute(n</span>ame) {
+	function <span class="fstat-no" title="function not covered" >removeRoute(</span>name) {
 		const recordMatcher = <span class="cstat-no" title="statement not covered" >matcher.getRecordMatcher(name);</span>
 <span class="cstat-no" title="statement not covered" >		if (recordMatcher) {</span>
 <span class="cstat-no" title="statement not covered" >			matcher.removeRoute(recordMatcher);</span>
 <span class="cstat-no" title="statement not covered" >			routesVersion.value++;</span>
 		} else <span class="cstat-no" title="statement not covered" >if (process.env.NODE_ENV !== "production") <span class="cstat-no" title="statement not covered" >diagnostics.VUE_ROUTER_R0002({ name: String(name) });</span></span>
 	}
-	function <span class="fstat-no" title="function not covered" >clearRoutes() {</span>
+	function <span class="fstat-no" title="function not covered" >clearRoutes(</span>) {
 <span class="cstat-no" title="statement not covered" >		matcher.clearRoutes();</span>
 <span class="cstat-no" title="statement not covered" >		routesVersion.value++;</span>
 	}
-	function <span class="fstat-no" title="function not covered" >getRoutes() {</span>
+	function <span class="fstat-no" title="function not covered" >getRoutes(</span>) {
 <span class="cstat-no" title="statement not covered" >		return matcher.getRoutes().<span class="fstat-no" title="function not covered" >map((r</span>outeMatcher) =&gt; <span class="cstat-no" title="statement not covered" >routeMatcher.record)</span>;</span>
 	}
-	function <span class="fstat-no" title="function not covered" >hasRoute(n</span>ame) {
+	function <span class="fstat-no" title="function not covered" >hasRoute(</span>name) {
 <span class="cstat-no" title="statement not covered" >		return !!matcher.getRecordMatcher(name);</span>
 	}
 	function resolve(rawLocation, currentLocation) {
@@ -3837,7 +3837,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 <span class="cstat-no" title="statement not covered" >			diagnostics.VUE_ROUTER_R0005({ rawLocation });</span>
 <span class="cstat-no" title="statement not covered" >			return resolve({});</span>
 		}
-		currentLocation = assign({}, currentLocation || (rawLocation.path != null &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >rawLocation.path.startsWith("/") &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >!</span>("name" in rawLocation &amp;&amp; rawLocation.name) ? <span class="branch-0 cbranch-no" title="branch not covered" >S</span>TART_LOCATION_NORMALIZED : c</span>urrentRoute.value));
+		currentLocation = assign({}, currentLocation || (rawLocation.path != null &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >rawLocation.path.startsWith("/") </span>&amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >!("name" in rawLocation &amp;&amp; rawLocation.name) </span>? <span class="branch-0 cbranch-no" title="branch not covered" >START_LOCATION_NORMALIZED : c</span>urrentRoute.value));
 		let matcherLocation;
 		<span class="missing-if-branch" title="if path not taken" >I</span>if (rawLocation.path != null) {
 <span class="cstat-no" title="statement not covered" >			if (process.env.NODE_ENV !== "production" &amp;&amp; "params" in rawLocation &amp;&amp; !("name" in rawLocation) &amp;&amp; Object.keys(rawLocation.params).length) <span class="cstat-no" title="statement not covered" >diagnostics.VUE_ROUTER_R0006({ path: rawLocation.path });</span></span>
@@ -3848,7 +3848,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 		}
 		const matchedRoute = matcher.resolve(matcherLocation, currentLocation);
 		const hash = rawLocation.hash || "";
-		<span class="missing-if-branch" title="if path not taken" >I</span>if (process.env.NODE_ENV !== "production" &amp;&amp; hash &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >!hash.startsWith("#")) <span class="cstat-no" title="statement not covered" >d</span>iagnostics.VUE_ROUTER_R0007({ hash });</span>
+		<span class="missing-if-branch" title="if path not taken" >I</span>if (process.env.NODE_ENV !== "production" &amp;&amp; hash &amp;&amp; <span class="branch-2 cbranch-no" title="branch not covered" >!hash.startsWith("#"))</span> <span class="cstat-no" title="statement not covered" >diagnostics.VUE_ROUTER_R0007({ hash });</span>
 		matchedRoute.params = normalizeParams(decodeParams(matchedRoute.params));
 		const fullPath = stringifyURL(stringifyQuery$1, assign({}, rawLocation, {
 			hash: encodeHash(hash),
@@ -3871,7 +3871,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 			href
 		});
 	}
-	function <span class="fstat-no" title="function not covered" >locationAsObject(t</span>o) {
+	function <span class="fstat-no" title="function not covered" >locationAsObject(</span>to) {
 <span class="cstat-no" title="statement not covered" >		return typeof to === "string" ? parseURL(parseQuery$1, to, currentRoute.value.path) : assign({}, to);</span>
 	}
 	function checkCanceledNavigation(to, from) {
@@ -3884,7 +3884,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 	function push(to) {
 		return pushWithRedirect(to);
 	}
-	function <span class="fstat-no" title="function not covered" >replace(t</span>o) {
+	function <span class="fstat-no" title="function not covered" >replace(</span>to) {
 <span class="cstat-no" title="statement not covered" >		return push(assign(locationAsObject(to), { replace: true }));</span>
 	}
 	function handleRedirectRecord(to, from) {
@@ -3917,7 +3917,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 		const force = to.force;
 		const replace = to.replace === true;
 		const shouldRedirect = handleRedirectRecord(targetLocation, from);
-		pendingTransition = replace ? <span class="branch-0 cbranch-no" title="branch not covered" >"replace" : "</span>push";
+		pendingTransition = replace ? <span class="branch-0 cbranch-no" title="branch not covered" >"replace" </span>: "push";
 		<span class="missing-if-branch" title="if path not taken" >I</span>if (shouldRedirect) <span class="cstat-no" title="statement not covered" >return pushWithRedirect(assign(locationAsObject(shouldRedirect), {</span>
 			state: typeof shouldRedirect === "object" ? assign({}, data, shouldRedirect.state) : data,
 			force,
@@ -3934,7 +3934,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 			});
 <span class="cstat-no" title="statement not covered" >			handleScroll(from, from);</span>
 		}
-		return (failure ? <span class="branch-0 cbranch-no" title="branch not covered" >Promise.resolve(failure) : n</span>avigate(toLocation, from, pendingTransition)).<span class="fstat-no" title="function not covered" >catch((e</span>rror) =&gt; <span class="cstat-no" title="statement not covered" >isNavigationFailure(error) ? isNavigationFailure(error, 2) ? error : markAsReady(error) : triggerError(error, toLocation, from, pendingTransition))</span>.then((failure) =&gt; {
+		return (failure ? <span class="branch-0 cbranch-no" title="branch not covered" >Promise.resolve(failure) </span>: navigate(toLocation, from, pendingTransition)).<span class="fstat-no" title="function not covered" >catch((e</span>rror) =&gt; <span class="cstat-no" title="statement not covered" >isNavigationFailure(error) ? isNavigationFailure(error, 2) ? error : markAsReady(error) : triggerError(error, toLocation, from, pendingTransition))</span>.then((failure) =&gt; {
 			<span class="missing-if-branch" title="if path not taken" >I</span>if (failure) {
 <span class="cstat-no" title="statement not covered" >				if (isNavigationFailure(failure, 2)) {</span>
 <span class="cstat-no" title="statement not covered" >					if (process.env.NODE_ENV !== "production" &amp;&amp; isSameRouteLocation(stringifyQuery$1, resolve(failure.to), toLocation) &amp;&amp; redirectedFrom &amp;&amp; (redirectedFrom._count = redirectedFrom._count ? redirectedFrom._count + 1 : 1) &gt; 30) {</span>
@@ -3961,7 +3961,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 	*/
 	function checkCanceledNavigationAndReject(to, from) {
 		const error = checkCanceledNavigation(to, from);
-		return error ? <span class="branch-0 cbranch-no" title="branch not covered" >Promise.reject(error) : P</span>romise.resolve();
+		return error ? <span class="branch-0 cbranch-no" title="branch not covered" >Promise.reject(error) </span>: Promise.resolve();
 	}
 	function runWithContext(fn) {
 		const app = installedApps.values().next().value;
@@ -4020,7 +4020,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 		const error = checkCanceledNavigation(toLocation, from);
 		<span class="missing-if-branch" title="if path not taken" >I</span>if (error) <span class="cstat-no" title="statement not covered" >return error;</span>
 		const isFirstNavigation = from === START_LOCATION_NORMALIZED;
-		const savedPosition = isBrowser &amp;&amp; (isFirstNavigation || <span class="branch-2 cbranch-no" title="branch not covered" >!isPush) &amp;&amp; g</span>etSavedScrollPosition(toLocation.fullPath);
+		const savedPosition = isBrowser &amp;&amp; (isFirstNavigation || <span class="branch-2 cbranch-no" title="branch not covered" >!isPush)</span> &amp;&amp; getSavedScrollPosition(toLocation.fullPath);
 		<span class="missing-if-branch" title="else path not taken" >E</span>if (isPush) {
 			if (replace || isFirstNavigation) routerHistory.replace(toLocation.fullPath, data);
 			else <span class="cstat-no" title="statement not covered" ><span class="missing-if-branch" title="else path not taken" >E</span>routerHistory.push(toLocation.fullPath, data);</span>
@@ -4078,7 +4078,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 	* @param from - location we were navigating from when the error happened
 	* @returns the error as a rejected promise
 	*/
-	function <span class="fstat-no" title="function not covered" >triggerError(e</span>rror, to, from, transition) {
+	function <span class="fstat-no" title="function not covered" >triggerError(</span>error, to, from, transition) {
 <span class="cstat-no" title="statement not covered" >		markAsReady(error);</span>
 		const list = <span class="cstat-no" title="statement not covered" >errorListeners.list();</span>
 <span class="cstat-no" title="statement not covered" >		if (list.length) <span class="cstat-no" title="statement not covered" >list.<span class="fstat-no" title="function not covered" >forEach((h</span>andler) =&gt; <span class="cstat-no" title="statement not covered" >handler(error, to, from, transition))</span>;</span></span>
@@ -4089,7 +4089,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 <span class="cstat-no" title="statement not covered" >		return Promise.reject(error);</span>
 	}
 	function isReady() {
-		<span class="missing-if-branch" title="if path not taken" >I</span>if (ready &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >currentRoute.value !== START_LOCATION_NORMALIZED) <span class="cstat-no" title="statement not covered" >r</span>eturn Promise.resolve();</span>
+		if (ready &amp;&amp; currentRoute.value !== START_LOCATION_NORMALIZED) return Promise.resolve();
 		return new Promise((resolve, reject) =&gt; {
 			readyHandlers.add([resolve, reject]);
 		});
@@ -4098,7 +4098,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 		<span class="missing-if-branch" title="else path not taken" >E</span>if (!ready) {
 			ready = !err;
 			setupListeners();
-			readyHandlers.list().forEach(([resolve, reject]) =&gt; err ? <span class="branch-0 cbranch-no" title="branch not covered" >reject(err) : r</span>esolve());
+			readyHandlers.list().forEach(([resolve, reject]) =&gt; err ? <span class="branch-0 cbranch-no" title="branch not covered" >reject(err) </span>: resolve());
 			readyHandlers.reset();
 		}
 		return err;
@@ -4124,8 +4124,8 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 		push,
 		replace,
 		go,
-<span class="fstat-no" title="function not covered" >		back: () =&gt; <span class="cstat-no" title="statement not covered" >g</span>o(-1),</span>
-<span class="fstat-no" title="function not covered" >		forward: () =&gt; <span class="cstat-no" title="statement not covered" >g</span>o(1),</span>
+<span class="fstat-no" title="function not covered" >		back: ()</span> =&gt; <span class="cstat-no" title="statement not covered" >go(-1),</span>
+<span class="fstat-no" title="function not covered" >		forward: ()</span> =&gt; <span class="cstat-no" title="statement not covered" >go(1),</span>
 		beforeEach: beforeGuards.add,
 		beforeResolve: beforeResolveGuards.add,
 		afterEach: afterGuards.add,
@@ -4139,7 +4139,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 			app.config.globalProperties.$router = router;
 			Object.defineProperty(app.config.globalProperties, "$route", {
 				enumerable: true,
-<span class="fstat-no" title="function not covered" >				get: () =&gt; <span class="cstat-no" title="statement not covered" >u</span>nref(currentRoute)</span>
+<span class="fstat-no" title="function not covered" >				get: ()</span> =&gt; <span class="cstat-no" title="statement not covered" >unref(currentRoute)</span>
 			});
 			if (isBrowser &amp;&amp; !started &amp;&amp; currentRoute.value === START_LOCATION_NORMALIZED) {
 				started = true;
@@ -4152,7 +4152,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 			app.provide(routerViewLocationKey, currentRoute);
 			const unmountApp = app.unmount;
 			installedApps.add(app);
-			app.unmount = <span class="fstat-no" title="function not covered" >function() {</span>
+			app.unmount = <span class="fstat-no" title="function not covered" >fu</span>nction() {
 <span class="cstat-no" title="statement not covered" >				installedApps.delete(app);</span>
 <span class="cstat-no" title="statement not covered" >				if (installedApps.size &lt; 1) {</span>
 <span class="cstat-no" title="statement not covered" >					pendingLocation = START_LOCATION_NORMALIZED;</span>
@@ -4164,7 +4164,7 @@ function <span class="fstat-no" title="function not covered" >createRouter(o</sp
 				}
 <span class="cstat-no" title="statement not covered" >				unmountApp();</span>
 			};
-			<span class="missing-if-branch" title="else path not taken" >E</span>if ((process.env.NODE_ENV !== "production" || <span class="branch-1 cbranch-no" title="branch not covered" >__VUE_PROD_DEVTOOLS__) &amp;&amp; i</span>sBrowser &amp;&amp; true) addDevtools(app, router, matcher);
+			<span class="missing-if-branch" title="else path not taken" >E</span>if ((process.env.NODE_ENV !== "production" || <span class="branch-1 cbranch-no" title="branch not covered" >__VUE_PROD_DEVTOOLS__)</span> &amp;&amp; isBrowser &amp;&amp; true) addDevtools(app, router, matcher);
 		}
 	};
 	function runGuardQueue(guards) {
@@ -4180,7 +4180,7 @@ export { NavigationFailureType, RouterLink, RouterView, START_LOCATION_NORMALIZE
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T12:59:21.700Z
+                at 2026-12-18T16:27:08.044Z
             </div>
         <script src="../../../../../prettify.js"></script>
         <script>

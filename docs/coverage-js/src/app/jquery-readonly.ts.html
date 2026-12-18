@@ -457,51 +457,7 @@
 <a name='L392'></a><a href='#L392'>392</a>
 <a name='L393'></a><a href='#L393'>393</a>
 <a name='L394'></a><a href='#L394'>394</a>
-<a name='L395'></a><a href='#L395'>395</a>
-<a name='L396'></a><a href='#L396'>396</a>
-<a name='L397'></a><a href='#L397'>397</a>
-<a name='L398'></a><a href='#L398'>398</a>
-<a name='L399'></a><a href='#L399'>399</a>
-<a name='L400'></a><a href='#L400'>400</a>
-<a name='L401'></a><a href='#L401'>401</a>
-<a name='L402'></a><a href='#L402'>402</a>
-<a name='L403'></a><a href='#L403'>403</a>
-<a name='L404'></a><a href='#L404'>404</a>
-<a name='L405'></a><a href='#L405'>405</a>
-<a name='L406'></a><a href='#L406'>406</a>
-<a name='L407'></a><a href='#L407'>407</a>
-<a name='L408'></a><a href='#L408'>408</a>
-<a name='L409'></a><a href='#L409'>409</a>
-<a name='L410'></a><a href='#L410'>410</a>
-<a name='L411'></a><a href='#L411'>411</a>
-<a name='L412'></a><a href='#L412'>412</a>
-<a name='L413'></a><a href='#L413'>413</a>
-<a name='L414'></a><a href='#L414'>414</a>
-<a name='L415'></a><a href='#L415'>415</a>
-<a name='L416'></a><a href='#L416'>416</a>
-<a name='L417'></a><a href='#L417'>417</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L395'></a><a href='#L395'>395</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -895,31 +851,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">10x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
- * @file
- *
- * Orchestra member, musicion and project management application.
- *
- * CAFEVDB -- Camerata Academica Freiburg e.V. DataBase.
- *
- * @author Claus-Justus Heine
- * @copyright 2011-2016, 2020-2023, 2025, 2026 Claus-Justus Heine &lt;himself@claus-justus-heine.de&gt;
- * @license AGPL-3.0-or-later
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as
- * published by the Free Software Foundation, either version 3 of the
- * License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU Affero General Public License for more details.
- *
- * You should have received a copy of the GNU Affero General Public License
- * along with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.
- *
- * @module
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/*!
+ * SPDX-FileCopyrightText: 2011-2016, 2020-2023, 2025, 2026 Claus-Justus Heine &lt;himself@claus-justus-heine.de&gt;
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 &nbsp;
 import { getMountedDualListbox } from '../services/mountable-dual-listbox.ts';
@@ -1039,7 +973,7 @@ const overrideProp: VanillaPropertyFunction = function&lt;T extends HTMLElement&
           return;
         }
         // we have to disable/enable the placeholders as needed
-<span class="cstat-no" title="statement not covered" >        $this.find('option').each(<span class="fstat-no" title="function not covered" >function() {</span></span>
+<span class="cstat-no" title="statement not covered" >        $this.find('option').each(<span class="fstat-no" title="function not covered" >fu</span>nction() {</span>
           const $option = <span class="cstat-no" title="statement not covered" >$(this);</span>
           const $optionPlaceholder = <span class="cstat-no" title="statement not covered" >data($option).readonlyPlaceholder;</span>
 <span class="cstat-no" title="statement not covered" >          if ($optionPlaceholder) {</span>
@@ -1085,7 +1019,7 @@ $.fn.prop = overrideProp;
  * @param $pivotElement TBD.
  * @param remove TBD.
  */
-function <span class="fstat-no" title="function not covered" >generatePlaceHolder($</span>element: JQuery, name: string, value: string, $pivotElement?: JQuery, remove?: boolean) {
+function <span class="fstat-no" title="function not covered" >generatePlaceHolder(</span>$element: JQuery, name: string, value: string, $pivotElement?: JQuery, remove?: boolean) {
 <span class="cstat-no" title="statement not covered" >  $pivotElement = $pivotElement || $element;</span>
   let id = <span class="cstat-no" title="statement not covered" >$element[0].id;</span>
 <span class="cstat-no" title="statement not covered" >  if (!id) {</span>
@@ -1121,7 +1055,7 @@ $.fn.readonly = function(state?: boolean|string) {
   <span class="missing-if-branch" title="if path not taken" >I</span>if (state === undefined) {
 <span class="cstat-no" title="statement not covered" >    state = true;</span>
   } else <span class="missing-if-branch" title="if path not taken" >I</span>if (state === 'cleanup') {
-<span class="cstat-no" title="statement not covered" >    this.each(<span class="fstat-no" title="function not covered" >function() {</span></span>
+<span class="cstat-no" title="statement not covered" >    this.each(<span class="fstat-no" title="function not covered" >fu</span>nction() {</span>
       let selector = <span class="cstat-no" title="statement not covered" >'.' + placeholderCssClass;</span>
       const $this = <span class="cstat-no" title="statement not covered" >$(this);</span>
       const thisData = <span class="cstat-no" title="statement not covered" >data($this);</span>
@@ -1172,7 +1106,7 @@ $.fn.readonly = function(state?: boolean|string) {
       // disable all options safe the selected one. This essentially
       // makes for a read-only single-select element.
 <span class="cstat-no" title="statement not covered" >      if (!vanillaProp.call($this, 'multiple')) {</span>
-<span class="cstat-no" title="statement not covered" >        $this.find('option').each(<span class="fstat-no" title="function not covered" >function() {</span></span>
+<span class="cstat-no" title="statement not covered" >        $this.find('option').each(<span class="fstat-no" title="function not covered" >fu</span>nction() {</span>
           const $option = <span class="cstat-no" title="statement not covered" >$(this);</span>
 <span class="cstat-no" title="statement not covered" >          if (!state) {</span>
             const restoreDisabled = <span class="cstat-no" title="statement not covered" >data($option).readonlyRestoreDisabled;</span>
@@ -1193,7 +1127,7 @@ $.fn.readonly = function(state?: boolean|string) {
 <span class="cstat-no" title="statement not covered" >          name += '[]';</span>
         }
         const placeholderInitialized = <span class="cstat-no" title="statement not covered" >!!thisData.optionPlaceholdersInitialized;</span>
-<span class="cstat-no" title="statement not covered" >        $this.find('option').each(<span class="fstat-no" title="function not covered" >function() {</span></span>
+<span class="cstat-no" title="statement not covered" >        $this.find('option').each(<span class="fstat-no" title="function not covered" >fu</span>nction() {</span>
           const $option = <span class="cstat-no" title="statement not covered" >$(this);</span>
           const optionValue = <span class="cstat-no" title="statement not covered" >$option.attr('value') || $option.text();</span>
           const placeholderDisabled = <span class="cstat-no" title="statement not covered" >!state || !vanillaProp.call($option, 'selected');</span>
@@ -1248,7 +1182,7 @@ $.fn.readonly = function(state?: boolean|string) {
 <span class="cstat-no" title="statement not covered" >        $container = $('body') as JQuery&lt;HTMLBodyElement&gt;;</span>
       }
       const $radioGroup = <span class="cstat-no" title="statement not covered" >$container.find('input:radio[name="' + $this.attr('name') + '"]');</span>
-<span class="cstat-no" title="statement not covered" >      $radioGroup.each(<span class="fstat-no" title="function not covered" >function() {</span></span>
+<span class="cstat-no" title="statement not covered" >      $radioGroup.each(<span class="fstat-no" title="function not covered" >fu</span>nction() {</span>
         const $radio = <span class="cstat-no" title="statement not covered" >$(this);</span>
 &nbsp;
         // remember the current state in each group member's data-set
@@ -1318,7 +1252,7 @@ $.fn.readonly = function(state?: boolean|string) {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T12:59:21.700Z
+                at 2026-12-18T16:27:08.044Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

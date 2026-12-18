@@ -3,7 +3,7 @@
 <html lang="en">
 
 <head>
-    <title>Code coverage report for 3rdparty/vuejs-router/packages/router/dist/injectionSymbols-CGHHjbrE.js</title>
+    <title>Code coverage report for 3rdparty/vuejs-router/packages/router/dist/injectionSymbols-2bf5de2c.js</title>
     <meta charset="utf-8" />
     <link rel="stylesheet" href="../../../../../prettify.css" />
     <link rel="stylesheet" href="../../../../../base.css" />
@@ -19,7 +19,7 @@
 <body>
 <div class='wrapper'>
     <div class='pad1'>
-        <h1><a href="../../../../../index.html">All files</a> / <a href="index.html">3rdparty/vuejs-router/packages/router/dist</a> injectionSymbols-CGHHjbrE.js</h1>
+        <h1><a href="../../../../../index.html">All files</a> / <a href="index.html">3rdparty/vuejs-router/packages/router/dist</a> injectionSymbols-2bf5de2c.js</h1>
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
@@ -1134,7 +1134,7 @@ function isRouteComponent(component) {
 	return typeof component === "object" || "displayName" in component || "props" in component || "__vccOpts" in component;
 }
 function isESModule(obj) {
-	return obj.__esModule || obj[Symbol.toStringTag] === "Module" || <span class="branch-2 cbranch-no" title="branch not covered" >obj.default &amp;&amp; <span class="branch-3 cbranch-no" title="branch not covered" >i</span>sRouteComponent(obj.default);</span>
+	return obj.__esModule || obj[Symbol.toStringTag] === "Module" || <span class="branch-2 cbranch-no" title="branch not covered" >obj.default </span>&amp;&amp; <span class="branch-3 cbranch-no" title="branch not covered" >isRouteComponent(obj.default);</span>
 }
 const assign = Object.assign;
 function applyToParams(fn, params) {
@@ -1153,10 +1153,10 @@ function applyToParams(fn, params) {
 *
 * @internal
 */
-function <span class="fstat-no" title="function not covered" >toValueWithArgs(v</span>alFn, ...args) {
+function <span class="fstat-no" title="function not covered" >toValueWithArgs(</span>valFn, ...args) {
 <span class="cstat-no" title="statement not covered" >	return typeof valFn === "function" ? valFn(...args) : valFn;</span>
 }
-const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >noop = () =&gt; {</span>};</span>
+const <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >noop = ()</span> =&gt; {};</span>
 /**
 * Typesafe alternative to Array.isArray
 * https://github.com/microsoft/TypeScript/pull/48228
@@ -1164,9 +1164,9 @@ const <span class="cstat-no" title="statement not covered" ><span class="fstat-n
 * @internal
 */
 const isArray = <span class="cstat-no" title="statement not covered" >Array.isArray;</span>
-function <span class="fstat-no" title="function not covered" >mergeOptions(d</span>efaults, partialOptions) {
+function <span class="fstat-no" title="function not covered" >mergeOptions(</span>defaults, partialOptions) {
 	const options = {};
-	for (const key in defaults) options[key] = key in partialOptions ? <span class="branch-0 cbranch-no" title="branch not covered" >partialOptions[key] : d</span>efaults[key];
+	for (const key in defaults) options[key] = key in partialOptions ? <span class="branch-0 cbranch-no" title="branch not covered" >partialOptions[key] </span>: defaults[key];
 	return options;
 }
 // src/errors.ts
@@ -1194,19 +1194,19 @@ let NavigationFailureType = /* @__PURE__ */ <span class="cstat-no" title="statem
 	return NavigationFailureType;
 }({});
 const ErrorTypeMessages = {
-	[<span class="fstat-no" title="function not covered" >1]({</span> location, currentLocation }) {
+<span class="fstat-no" title="function not covered" >	[1</span>]({ location, currentLocation }) {
 <span class="cstat-no" title="statement not covered" >		return `No match for\n ${JSON.stringify(location)}${currentLocation ? "\nwhile being at\n" + JSON.stringify(currentLocation) : ""}`;</span>
 	},
-	[<span class="fstat-no" title="function not covered" >2]({</span> from, to }) {
+<span class="fstat-no" title="function not covered" >	[2</span>]({ from, to }) {
 <span class="cstat-no" title="statement not covered" >		return `Redirected from "${from.fullPath}" to "${stringifyRoute(to)}" via a navigation guard.`;</span>
 	},
-	[<span class="fstat-no" title="function not covered" >4]({</span> from, to }) {
+<span class="fstat-no" title="function not covered" >	[4</span>]({ from, to }) {
 <span class="cstat-no" title="statement not covered" >		return `Navigation aborted from "${from.fullPath}" to "${to.fullPath}" via a navigation guard.`;</span>
 	},
-	[<span class="fstat-no" title="function not covered" >8]({</span> from, to }) {
+<span class="fstat-no" title="function not covered" >	[8</span>]({ from, to }) {
 <span class="cstat-no" title="statement not covered" >		return `Navigation cancelled from "${from.fullPath}" to "${to.fullPath}" with a new navigation.`;</span>
 	},
-	[<span class="fstat-no" title="function not covered" >16]({</span> from, to: _to }) {
+<span class="fstat-no" title="function not covered" >	[1</span>6]({ from, to: _to }) {
 <span class="cstat-no" title="statement not covered" >		return `Avoided redundant navigation to current location: "${from.fullPath}".`;</span>
 	}
 };
@@ -1216,7 +1216,7 @@ const ErrorTypeMessages = {
 * @param type - NavigationFailureType
 * @param params - { from, to }
 */
-function <span class="fstat-no" title="function not covered" >createRouterError(t</span>ype, params) {
+function <span class="fstat-no" title="function not covered" >createRouterError(</span>type, params) {
 <span class="cstat-no" title="statement not covered" >	if (process.env.NODE_ENV !== "production" || false) <span class="cstat-no" title="statement not covered" >return assign(new Error(ErrorTypeMessages[type](params)), {</span></span>
 		type,
 		[NavigationFailureSymbol]: true
@@ -1226,7 +1226,7 @@ function <span class="fstat-no" title="function not covered" >createRouterError(
 		[NavigationFailureSymbol]: true
 	}, params);
 }
-function <span class="fstat-no" title="function not covered" >isNavigationFailure(e</span>rror, type) {
+function <span class="fstat-no" title="function not covered" >isNavigationFailure(</span>error, type) {
 <span class="cstat-no" title="statement not covered" >	return error instanceof Error &amp;&amp; NavigationFailureSymbol in error &amp;&amp; (type == null || !!(error.type &amp; type));</span>
 }
 const propertiesToLog = <span class="cstat-no" title="statement not covered" >[</span>
@@ -1239,7 +1239,7 @@ const propertiesToLog = <span class="cstat-no" title="statement not covered" >[<
 *
 * @internal
 */
-function <span class="fstat-no" title="function not covered" >stringifyRoute(t</span>o) {
+function <span class="fstat-no" title="function not covered" >stringifyRoute(</span>to) {
 <span class="cstat-no" title="statement not covered" >	if (!to || typeof to === "string") <span class="cstat-no" title="statement not covered" >return to;</span></span>
 <span class="cstat-no" title="statement not covered" >	if (to.path != null) <span class="cstat-no" title="statement not covered" >return to.path;</span></span>
 	const location = <span class="cstat-no" title="statement not covered" >{};</span>
@@ -1627,7 +1627,7 @@ export { isRouteComponent as _, routerViewOnRouteRenderedKey as a, toValueWithAr
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T12:59:21.700Z
+                at 2026-12-18T16:27:08.044Z
             </div>
         <script src="../../../../../prettify.js"></script>
         <script>

@@ -436,51 +436,7 @@
 <a name='L371'></a><a href='#L371'>371</a>
 <a name='L372'></a><a href='#L372'>372</a>
 <a name='L373'></a><a href='#L373'>373</a>
-<a name='L374'></a><a href='#L374'>374</a>
-<a name='L375'></a><a href='#L375'>375</a>
-<a name='L376'></a><a href='#L376'>376</a>
-<a name='L377'></a><a href='#L377'>377</a>
-<a name='L378'></a><a href='#L378'>378</a>
-<a name='L379'></a><a href='#L379'>379</a>
-<a name='L380'></a><a href='#L380'>380</a>
-<a name='L381'></a><a href='#L381'>381</a>
-<a name='L382'></a><a href='#L382'>382</a>
-<a name='L383'></a><a href='#L383'>383</a>
-<a name='L384'></a><a href='#L384'>384</a>
-<a name='L385'></a><a href='#L385'>385</a>
-<a name='L386'></a><a href='#L386'>386</a>
-<a name='L387'></a><a href='#L387'>387</a>
-<a name='L388'></a><a href='#L388'>388</a>
-<a name='L389'></a><a href='#L389'>389</a>
-<a name='L390'></a><a href='#L390'>390</a>
-<a name='L391'></a><a href='#L391'>391</a>
-<a name='L392'></a><a href='#L392'>392</a>
-<a name='L393'></a><a href='#L393'>393</a>
-<a name='L394'></a><a href='#L394'>394</a>
-<a name='L395'></a><a href='#L395'>395</a>
-<a name='L396'></a><a href='#L396'>396</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L374'></a><a href='#L374'>374</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -853,31 +809,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
- * @file
- *
- * Orchestra member, musicion and project management application.
- *
- * CAFEVDB -- Camerata Academica Freiburg e.V. DataBase.
- *
- * @author Claus-Justus Heine
- * @copyright 2011-2026 Claus-Justus Heine &lt;himself@claus-justus-heine.de&gt;
- * @license AGPL-3.0-or-later
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as
- * published by the Free Software Foundation, either version 3 of the
- * License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU Affero General Public License for more details.
- *
- * You should have received a copy of the GNU Affero General Public License
- * along with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.
- *
- * @module
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/*!
+ * SPDX-FileCopyrightText: 2011-2026 Claus-Justus Heine &lt;himself@claus-justus-heine.de&gt;
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 &nbsp;
 import { appName } from '../config.ts';
@@ -983,7 +917,7 @@ const makePlaceholder = function($select: JQuerySelect) {
     <span class="missing-if-branch" title="if path not taken" >I</span>if (isVanilla($select)) {
       // restore the data-placeholder as first option if chosen
       // is not active
-<span class="cstat-no" title="statement not covered" >      $select.each(<span class="fstat-no" title="function not covered" >function() {</span></span>
+<span class="cstat-no" title="statement not covered" >      $select.each(<span class="fstat-no" title="function not covered" >fu</span>nction() {</span>
         const $self = <span class="cstat-no" title="statement not covered" >$(this);</span>
         const placeHolder = <span class="cstat-no" title="statement not covered" >$self.data('placeholder');</span>
 <span class="cstat-no" title="statement not covered" >        if (!placeHolder) {</span>
@@ -1194,13 +1128,13 @@ const replaceSelectOptions = function($select: JQuerySelect, options: JQuery|str
   } else <span class="missing-if-branch" title="else path not taken" >E</span>{
 <span class="cstat-no" title="statement not covered" >    $select.html('').append(options);</span>
   }
-  <span class="missing-if-branch" title="if path not taken" >I</span>if (isReadonly &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >!isDisabled) {</span>
+  <span class="missing-if-branch" title="if path not taken" >I</span>if (isReadonly &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >!isDisabled)</span> {
 <span class="cstat-no" title="statement not covered" >    $select.prop('disabled', true);</span>
   }
   if (chosenActive($select)) {
     $select.trigger('chosen:updated');
   }
-  <span class="missing-if-branch" title="if path not taken" >I</span>if (isReadonly &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >!isDisabled) {</span>
+  <span class="missing-if-branch" title="if path not taken" >I</span>if (isReadonly &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >!isDisabled)</span> {
 <span class="cstat-no" title="statement not covered" >    $select.prop('disabled', false);</span>
   }
 };
@@ -1255,7 +1189,7 @@ export {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T12:59:21.700Z
+                at 2026-12-18T16:27:08.044Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

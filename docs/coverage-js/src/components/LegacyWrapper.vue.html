@@ -1921,7 +1921,7 @@ watch(<span class="fstat-no" title="function not covered" >toolTipsEnabled, (v</
 <span class="cstat-no" title="statement not covered" >    asyncEmit(TOGGLE_TOOLTIPS, { enabled: value })</span>
   }
 })
-watch(() =&gt; globalState.<span class="fstat-no" title="function not covered" >toolTipsEnabled, () =&gt; {</span>
+watch(() =&gt; globalState.<span class="fstat-no" title="function not covered" >toolTipsEnabled, ()</span> =&gt; {
 <span class="cstat-no" title="statement not covered" >  toolTipsEnabled.value = globalState.toolTipsEnabled</span>
 })
 &nbsp;
@@ -1984,9 +1984,9 @@ const scheduleHistoryReplace = browserHistory.scheduleHistoryReplace
 const aquireHistoryMutationLock = browserHistory.aquireMutationLock
 const releaseHistoryMutationLock = browserHistory.releaseMutationLock
 &nbsp;
-const <span class="fstat-no" title="function not covered" >navigateBack = () =&gt; <span class="cstat-no" title="statement not covered" >r</span>outer.back()</span>
-const <span class="fstat-no" title="function not covered" >navigateForward = () =&gt; <span class="cstat-no" title="statement not covered" >r</span>outer.forward()</span>
-const reloadPage = <span class="fstat-no" title="function not covered" >async () =&gt; {</span>
+const <span class="fstat-no" title="function not covered" >navigateBack = ()</span> =&gt; <span class="cstat-no" title="statement not covered" >router.back()</span>
+const <span class="fstat-no" title="function not covered" >navigateForward = ()</span> =&gt; <span class="cstat-no" title="statement not covered" >router.forward()</span>
+const reloadPage = <span class="fstat-no" title="function not covered" >as</span>ync () =&gt; {
   const pmeContainer = <span class="cstat-no" title="statement not covered" >document.getElementById(globalState.PHPMyEdit.pmePrefix + '-table-container')</span>
 <span class="cstat-no" title="statement not covered" >  if (pmeContainer) {</span>
     const reloadButton = <span class="cstat-no" title="statement not covered" >pmeContainer.querySelector(pmeForm.value + ' ' + pmeSelector('reload', 'input')) as HTMLElement</span>
@@ -2007,7 +2007,7 @@ const reloadPage = <span class="fstat-no" title="function not covered" >async ()
 <span class="cstat-no" title="statement not covered" >  resolve(undefined)</span>
 }
 &nbsp;
-const <span class="fstat-no" title="function not covered" >onUserManualPopup = () =&gt; {</span>
+const <span class="fstat-no" title="function not covered" >onUserManualPopup = ()</span> =&gt; {
 <span class="cstat-no" title="statement not covered" >  logger.debug('USER MANUAL POPUP')</span>
 <span class="cstat-no" title="statement not covered" >  return asyncEmit(WIKI_POPUP, {</span>
     wikiPage: wikiManualSection.value,
@@ -2027,7 +2027,7 @@ const synchronizeHistoryState = (hash: string) =&gt; {
   return router.replace(target)
 }
 &nbsp;
-const updateLegacyRoute = <span class="fstat-no" title="function not covered" >async (p</span>ost: TemplatePostData, action: 'push'|'replace' = <span class="branch-0 cbranch-no" title="branch not covered" >'replace', h</span>tmlBody?: string) =&gt; {
+const updateLegacyRoute = <span class="fstat-no" title="function not covered" >as</span>ync (post: TemplatePostData, action: 'push'|'replace' = <span class="branch-0 cbranch-no" title="branch not covered" >'replace',</span> htmlBody?: string) =&gt; {
 <span class="cstat-no" title="statement not covered" >  appError.value = null</span>
 <span class="cstat-no" title="statement not covered" >  post = sanitizePostData(post)</span>
   const params: TemplatePostData = <span class="cstat-no" title="statement not covered" >{</span>
@@ -2083,15 +2083,15 @@ const updateLegacyRoute = <span class="fstat-no" title="function not covered" >a
   }
 }
 &nbsp;
-const <span class="fstat-no" title="function not covered" >getPageLoadPromise = () =&gt; <span class="cstat-no" title="statement not covered" >e</span>xposedLoadingPromise</span>
+const <span class="fstat-no" title="function not covered" >getPageLoadPromise = ()</span> =&gt; <span class="cstat-no" title="statement not covered" >exposedLoadingPromise</span>
 &nbsp;
-const <span class="fstat-no" title="function not covered" >nextFrame = () =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >  return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >requestAnimationFrame(() =&gt; {</span></span></span>
+const <span class="fstat-no" title="function not covered" >nextFrame = ()</span> =&gt; {
+<span class="cstat-no" title="statement not covered" >  return new <span class="fstat-no" title="function not covered" >Promise((r</span>esolve) =&gt; <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >requestAnimationFrame(()</span> =&gt; {</span></span>
 <span class="cstat-no" title="statement not covered" >    requestAnimationFrame(resolve)</span>
   }))
 }
 &nbsp;
-const doLoadLegacy = <span class="fstat-no" title="function not covered" >async () =&gt; {</span>
+const doLoadLegacy = <span class="fstat-no" title="function not covered" >as</span>ync () =&gt; {
 <span class="cstat-no" title="statement not covered" >  if (!props.template) {</span>
 <span class="cstat-no" title="statement not covered" >    logger.error('*** TEMPLATE MISSING, CANNOT LOAD PAGE ***')</span>
 <span class="cstat-no" title="statement not covered" >    return</span>
@@ -2179,7 +2179,7 @@ const doLoadLegacy = <span class="fstat-no" title="function not covered" >async 
 }
 &nbsp;
 /** TBD. */
-async function <span class="fstat-no" title="function not covered" >loadLegacy() {</span>
+async function <span class="fstat-no" title="function not covered" >loadLegacy(</span>) {
 <span class="cstat-no" title="statement not covered" >  logger.debug('VUE APP LOAD PAGE LOADING', props.template, props.templateParameters, props.hash)</span>
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let promise: Promise&lt;any&gt;
@@ -2196,7 +2196,7 @@ async function <span class="fstat-no" title="function not covered" >loadLegacy()
 // *** watchers
 watch(
   () =&gt; props.templateParameters?.projectId,
-<span class="fstat-no" title="function not covered" >  async (v</span>alue, oldValue) =&gt; {
+<span class="fstat-no" title="function not covered" >  as</span>ync (value, oldValue) =&gt; {
 <span class="cstat-no" title="statement not covered" >    if (!value &amp;&amp; !oldValue) {</span>
       // protect against change between null, undefined and possibly 0
 <span class="cstat-no" title="statement not covered" >      return</span>
@@ -2208,7 +2208,7 @@ watch(
 )
 watch(
   () =&gt; props.templateParameters?.projectName,
-<span class="fstat-no" title="function not covered" >  async (v</span>alue, oldValue) =&gt; {
+<span class="fstat-no" title="function not covered" >  as</span>ync (value, oldValue) =&gt; {
 <span class="cstat-no" title="statement not covered" >    if (!value &amp;&amp; !oldValue) {</span>
       // protect against change between null, undefined and possibly 0
 <span class="cstat-no" title="statement not covered" >      return</span>
@@ -2293,7 +2293,7 @@ watch(
 // event subscriptions may come last ..
 const legacyPageLoadHandler = asyncSubscribe(
   LEGACY_PAGE_LOAD,
-<span class="fstat-no" title="function not covered" >  async (e</span>ventData) =&gt; {
+<span class="fstat-no" title="function not covered" >  as</span>ync (eventData) =&gt; {
 <span class="cstat-no" title="statement not covered" >    logger.debug('LEGACY PAGE LOAD CALLED', eventData)</span>
 <span class="cstat-no" title="statement not covered" >    appError.value = null</span>
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -2383,7 +2383,7 @@ const errorPageNoSummary = <span class="fstat-no" title="function not covered" >
 let legacyAjaxErrorResolve: (_value: boolean) =&gt; void
 const legacyAjaxErrorHandler = asyncSubscribe(
   LEGACY_AJAX_ERROR,
-<span class="fstat-no" title="function not covered" >  async (e</span>ventData) =&gt; {
+<span class="fstat-no" title="function not covered" >  as</span>ync (eventData) =&gt; {
 <span class="cstat-no" title="statement not covered" >    logger.error('LEGACY_AJAX_ERROR', { eventData })</span>
 <span class="cstat-no" title="statement not covered" >    legacyAjaxError.value = new JQueryAjaxError(</span>
       eventData.message || t(appName, 'An error occured during communication with the server.'),
@@ -2399,7 +2399,7 @@ const legacyAjaxErrorHandler = asyncSubscribe(
 <span class="cstat-no" title="statement not covered" >    errorPageCloseDetailsLabel.value = undefined</span>
   },
 )
-const <span class="fstat-no" title="function not covered" >handleLegacyAjaxErrorClose = () =&gt; {</span>
+const <span class="fstat-no" title="function not covered" >handleLegacyAjaxErrorClose = ()</span> =&gt; {
 <span class="cstat-no" title="statement not covered" >  showLegacyAjaxError.value = false</span>
 <span class="cstat-no" title="statement not covered" >  legacyAjaxErrorResolve(false)</span>
 }
@@ -2485,7 +2485,7 @@ defineExpose({
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T12:59:21.700Z
+                at 2026-12-18T16:27:08.044Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

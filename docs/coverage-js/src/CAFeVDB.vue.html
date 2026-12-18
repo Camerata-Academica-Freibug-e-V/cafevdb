@@ -2372,17 +2372,17 @@ synchronizeGlobalState().then((globalState) =&gt; {
   // update refs through watchers which in effect is just the same.
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  orchestraName.value = globalState.orchestra</span>
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  watch(() =&gt; <span class="cstat-no" title="statement not covered" >g</span>lobalState.<span class="fstat-no" title="function not covered" >orchestra, (v</span></span>alue) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  watch(() =&gt; <span class="cstat-no" title="statement not covered" >g</span>lobalState.<span class="fstat-no" title="function not covered" >orchestra,</span> (v</span>alue) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >    orchestraName.value = value</span>
   })
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  uploadMaxFileSize.value = globalState.uploadMaxFileSize || 0</span>
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  watch(() =&gt; <span class="cstat-no" title="statement not covered" >g</span>lobalState.<span class="fstat-no" title="function not covered" >uploadMaxFileSize, (v</span></span>alue) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  watch(() =&gt; <span class="cstat-no" title="statement not covered" >g</span>lobalState.<span class="fstat-no" title="function not covered" >uploadMaxFileSize,</span> (v</span>alue) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >    uploadMaxFileSize.value = value || 0</span>
   })
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  userPermissions.value = globalState.userPermissions</span>
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  watch(() =&gt; <span class="cstat-no" title="statement not covered" >g</span>lobalState.<span class="fstat-no" title="function not covered" >userPermissions, (v</span></span>alue) =&gt; {</span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  watch(() =&gt; <span class="cstat-no" title="statement not covered" >g</span>lobalState.<span class="fstat-no" title="function not covered" >userPermissions,</span> (v</span>alue) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >    userPermissions.value = value</span>
   })
 &nbsp;
@@ -2414,7 +2414,7 @@ synchronizeGlobalState().then((globalState) =&gt; {
     () =&gt; <span class="cstat-no" title="statement not covered" >globalState.<span class="fstat-no" title="function not covered" >expertMode,</span></span>
     (value, oldValue) =&gt; <span class="cstat-no" title="statement not covered" >updatePersonalSettings('expertMode', value, <span class="fstat-no" title="function not covered" >oldValue, (o</span>ld) =&gt; { <span class="cstat-no" title="statement not covered" >globalState.expertMode = old }</span>),</span>
   )
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  watch(() =&gt; <span class="cstat-no" title="statement not covered" >g</span>lobalState.debugMode, u</span>pdateDebugModes)</span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  watch(() =&gt; <span class="cstat-no" title="statement not covered" >g</span>lobalState.debugMode,</span> updateDebugModes)</span>
 <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >  watch(</span></span>
     () =&gt; <span class="cstat-no" title="statement not covered" >globalState.<span class="fstat-no" title="function not covered" >debugQuerySqlFilter,</span></span>
     (value, oldValue) =&gt; <span class="cstat-no" title="statement not covered" >updatePersonalSettings('debugQuerySqlFilter', value, <span class="fstat-no" title="function not covered" >oldValue, (o</span>ld) =&gt; { <span class="cstat-no" title="statement not covered" >globalState.debugQuerySqlFilter = old }</span>),</span>
@@ -2457,7 +2457,7 @@ const stopRedirectWatcher = <span class="cstat-no" title="statement not covered"
   () =&gt; {
     stopRedirectWatcher()
     // globalState is now initialized
-    <span class="missing-if-branch" title="if path not taken" >I</span>if (globalState.restoreHistory &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >redirectToLastUrlPath.value) {</span>
+    <span class="missing-if-branch" title="if path not taken" >I</span>if (globalState.restoreHistory &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >redirectToLastUrlPath.value)</span> {
 <span class="cstat-no" title="statement not covered" >      history.scheduleHistoryReplace(history.lastUrlData!, history.lastUrlHash)</span>
 <span class="cstat-no" title="statement not covered" >      router.replace(history.lastUrlPath!)</span>
     }
@@ -2471,12 +2471,12 @@ const stopRedirectWatcher = <span class="cstat-no" title="statement not covered"
     value,
 <span class="fstat-no" title="function not covered" >    oldValue,</span>
     (old) =&gt; { <span class="cstat-no" title="statement not covered" >debugModes.value.splice(0, Infinity, ...old) }</span>,
-    value.<span class="fstat-no" title="function not covered" >map(({</span> value }) =&gt; (<span class="cstat-no" title="statement not covered" >{ value }))</span>,
+    value.<span class="fstat-no" title="function not covered" >map(({</span> value }) =&gt; (<span class="cstat-no" title="statement not covered" >{ value })</span>),
   ),
 )
 watch(
   pageTemplate,
-<span class="fstat-no" title="function not covered" >  async (v</span>alue, oldValue) =&gt; {
+<span class="fstat-no" title="function not covered" >  as</span>ync (value, oldValue) =&gt; {
 <span class="cstat-no" title="statement not covered" >    logger.debug('CURRENT TEMPLATE CHANGED', value, oldValue)</span>
 <span class="cstat-no" title="statement not covered" >    if (value === 'home') {</span>
 <span class="cstat-no" title="statement not covered" >      await appData.setCurrentProject(0)</span>
@@ -2546,13 +2546,13 @@ router.beforeEach((to, from, _next = () =&gt; {}, transition) =&gt; {
   // extending given default template parameters (if present).
 })
 &nbsp;
-<span class="cstat-no" title="statement not covered" >watch(<span class="fstat-no" title="function not covered" >historyReady, () =&gt; {</span></span>
+<span class="cstat-no" title="statement not covered" >watch(<span class="fstat-no" title="function not covered" >historyReady, ()</span> =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >  logger.debug('ROUTER ON READY HOOK', {</span>
     urlPath: history.lastUrlPath,
     route,
     windowHistoryState: window?.history?.state,
   })
-<span class="cstat-no" title="statement not covered" >  if (<span class="branch-0 cbranch-no" title="branch not covered" >history.lastUrlPath &amp;&amp; r</span>oute.name === 'home') {</span>
+<span class="cstat-no" title="statement not covered" >  if (<span class="branch-0 cbranch-no" title="branch not covered" >history.lastUrlPath </span>&amp;&amp; route.name === 'home') {</span>
     redirectToLastUrlPath.value = true
   } else {
     stopRedirectWatcher()
@@ -2629,7 +2629,7 @@ onMounted(() =&gt; {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T12:59:21.700Z
+                at 2026-12-18T16:27:08.044Z
             </div>
         <script src="../prettify.js"></script>
         <script>

@@ -1036,7 +1036,7 @@ const loading = <span class="cstat-no" title="statement not covered" >ref(false)
 &nbsp;
 const router = <span class="cstat-no" title="statement not covered" >useRouter()</span>
 &nbsp;
-const loadPostData = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >async (t</span>imestamp: TimestampType, position: `${number}`) =&gt; {</span>
+const loadPostData = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync (timestamp: TimestampType, position: `${number}`) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >  if (historyData.value[timestamp].history[position].post) {</span>
 <span class="cstat-no" title="statement not covered" >    return historyData.value[timestamp].history[position].post</span>
   }
@@ -1048,7 +1048,7 @@ const loadPostData = <span class="cstat-no" title="statement not covered" ><span
 <span class="cstat-no" title="statement not covered" >  return historyData.value[timestamp].history[position].post</span>
 }
 &nbsp;
-const pushRoute = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >async (t</span>imestamp: TimestampType, position: `${number}`) =&gt; {</span>
+const pushRoute = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync (timestamp: TimestampType, position: `${number}`) =&gt; {</span>
   const entry = <span class="cstat-no" title="statement not covered" >historyData.value[timestamp].history[position]</span>
   const postData = <span class="cstat-no" title="statement not covered" >await loadPostData(timestamp, position)</span>
 <span class="cstat-no" title="statement not covered" >  if (!postData) {</span>
@@ -1066,7 +1066,7 @@ const pushRoute = <span class="cstat-no" title="statement not covered" ><span cl
 <span class="cstat-no" title="statement not covered" >  return router.push(location)</span>
 }
 &nbsp;
-const ensurePostData = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >async (t</span>imestamp: TimestampType) =&gt; {</span>
+const ensurePostData = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync (timestamp: TimestampType) =&gt; {</span>
   const promises = (<span class="cstat-no" title="statement not covered" >Object.keys(historyData.value[timestamp].history) as `${number}`[]).<span class="fstat-no" title="function not covered" >map((k</span>ey) =&gt; <span class="cstat-no" title="statement not covered" >loadPostData(timestamp, key))</span></span>
 <span class="cstat-no" title="statement not covered" >  await Promise.all(promises) // the attached error handler should catch all errors</span>
 <span class="cstat-no" title="statement not covered" >  for (const entry of Object.values(historyData.value[timestamp].history)) {</span>
@@ -1077,7 +1077,7 @@ const ensurePostData = <span class="cstat-no" title="statement not covered" ><sp
 <span class="cstat-no" title="statement not covered" >  return true</span>
 }
 &nbsp;
-const pushHistoryStack = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >async (t</span>imestamp: TimestampType) =&gt; {</span>
+const pushHistoryStack = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync (timestamp: TimestampType) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >  if (!await ensurePostData(timestamp)) {</span>
 <span class="cstat-no" title="statement not covered" >    return // user has already be informed</span>
   }
@@ -1085,7 +1085,7 @@ const pushHistoryStack = <span class="cstat-no" title="statement not covered" ><
 <span class="cstat-no" title="statement not covered" >  emit('update:show', false)</span>
 }
 &nbsp;
-const replaceHistoryStack = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >async (t</span>imestamp: TimestampType) =&gt; {</span>
+const replaceHistoryStack = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync (timestamp: TimestampType) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >  if (!await ensurePostData(timestamp)) {</span>
 <span class="cstat-no" title="statement not covered" >    return // user has already be informed</span>
   }
@@ -1093,7 +1093,7 @@ const replaceHistoryStack = <span class="cstat-no" title="statement not covered"
 <span class="cstat-no" title="statement not covered" >  emit('update:show', false)</span>
 }
 &nbsp;
-const appendHistoryStack = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >async (t</span>imestamp: TimestampType) =&gt; {</span>
+const appendHistoryStack = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync (timestamp: TimestampType) =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >  if (!await ensurePostData(timestamp)) {</span>
 <span class="cstat-no" title="statement not covered" >    return // user has already be informed</span>
   }
@@ -1101,7 +1101,7 @@ const appendHistoryStack = <span class="cstat-no" title="statement not covered" 
 <span class="cstat-no" title="statement not covered" >  emit('update:show', false)</span>
 }
 &nbsp;
-const reloadHistoryStates = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >async () =&gt; {</span></span>
+const reloadHistoryStates = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync () =&gt; {</span>
 <span class="cstat-no" title="statement not covered" >  loading.value = true</span>
   const data = <span class="cstat-no" title="statement not covered" >await history.loadHistoryStates()</span>
 <span class="cstat-no" title="statement not covered" >  historyData.value = data || {}</span>
@@ -1116,7 +1116,7 @@ const reloadHistoryStates = <span class="cstat-no" title="statement not covered"
 &nbsp;
 <span class="cstat-no" title="statement not covered" >reloadHistoryStates()</span>
 &nbsp;
-const deleteHistoryState = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >async (t</span>imestamp: TimestampType) =&gt; {</span>
+const deleteHistoryState = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync (timestamp: TimestampType) =&gt; {</span>
   const status = <span class="cstat-no" title="statement not covered" >await history.deleteHistoryState(timestamp)</span>
 <span class="cstat-no" title="statement not covered" >  if (status) {</span>
 <span class="cstat-no" title="statement not covered" >    delete historyData.value[timestamp]</span>
@@ -1127,7 +1127,7 @@ const deleteHistoryState = <span class="cstat-no" title="statement not covered" 
   }
 }
 &nbsp;
-const makePostDataTooltip = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >async (t</span>imestamp: TimestampType, position: `${number}`) =&gt; {</span>
+const makePostDataTooltip = <span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >as</span>ync (timestamp: TimestampType, position: `${number}`) =&gt; {</span>
   const data = <span class="cstat-no" title="statement not covered" >await loadPostData(timestamp, position)</span>
 <span class="cstat-no" title="statement not covered" >  return data</span>
     ? '&lt;pre style="text-align:left;"&gt;' + JSON.stringify(data, undefined, 2) + '&lt;/pre&gt;'
@@ -1162,7 +1162,7 @@ const makePostDataTooltip = <span class="cstat-no" title="statement not covered"
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T12:59:21.700Z
+                at 2026-12-18T16:27:08.044Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

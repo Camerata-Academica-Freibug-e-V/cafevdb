@@ -493,49 +493,7 @@
 <a name='L428'></a><a href='#L428'>428</a>
 <a name='L429'></a><a href='#L429'>429</a>
 <a name='L430'></a><a href='#L430'>430</a>
-<a name='L431'></a><a href='#L431'>431</a>
-<a name='L432'></a><a href='#L432'>432</a>
-<a name='L433'></a><a href='#L433'>433</a>
-<a name='L434'></a><a href='#L434'>434</a>
-<a name='L435'></a><a href='#L435'>435</a>
-<a name='L436'></a><a href='#L436'>436</a>
-<a name='L437'></a><a href='#L437'>437</a>
-<a name='L438'></a><a href='#L438'>438</a>
-<a name='L439'></a><a href='#L439'>439</a>
-<a name='L440'></a><a href='#L440'>440</a>
-<a name='L441'></a><a href='#L441'>441</a>
-<a name='L442'></a><a href='#L442'>442</a>
-<a name='L443'></a><a href='#L443'>443</a>
-<a name='L444'></a><a href='#L444'>444</a>
-<a name='L445'></a><a href='#L445'>445</a>
-<a name='L446'></a><a href='#L446'>446</a>
-<a name='L447'></a><a href='#L447'>447</a>
-<a name='L448'></a><a href='#L448'>448</a>
-<a name='L449'></a><a href='#L449'>449</a>
-<a name='L450'></a><a href='#L450'>450</a>
-<a name='L451'></a><a href='#L451'>451</a>
-<a name='L452'></a><a href='#L452'>452</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L431'></a><a href='#L431'>431</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -965,32 +923,11 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
- * @file
- *
- * Orchestra member, musicion and project management application.
- *
- * CAFEVDB -- Camerata Academica Freiburg e.V. DataBase.
- *
- * @author Claus-Justus Heine
- * @copyright 2011-2016, 2020-2023, 2025, 2026 Claus-Justus Heine &lt;himself@claus-justus-heine.de&gt;
- * @license AGPL-3.0-or-later
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as
- * published by the Free Software Foundation, either version 3 of the
- * License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU Affero General Public License for more details.
- *
- * You should have received a copy of the GNU Affero General Public License
- * along with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.
- *
- * @module
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/*!
+ * SPDX-FileCopyrightText: 2011-2016, 2020-2023, 2025, 2026 Claus-Justus Heine &lt;himself@claus-justus-heine.de&gt;
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+&nbsp;
 /**
  * @file Short popup dialogs. ATM just a wrapper around the old legacy
  * OC dialogs.
@@ -1039,7 +976,7 @@ const <span class="fstat-no" title="function not covered" >getLegacyButtons = (b
     case YES_NO_BUTTONS:
 <span class="cstat-no" title="statement not covered" >      buttonList.push({</span>
         label: (buttons as undefined|LegacyButtonInfo)?.cancel ?? t('core', 'No'),
-<span class="fstat-no" title="function not covered" >        callback: () =&gt; {</span>
+<span class="fstat-no" title="function not covered" >        callback: ()</span> =&gt; {
 <span class="cstat-no" title="statement not covered" >          callback._clicked = true;</span>
 <span class="cstat-no" title="statement not covered" >          callback(false);</span>
         },
@@ -1047,7 +984,7 @@ const <span class="fstat-no" title="function not covered" >getLegacyButtons = (b
 <span class="cstat-no" title="statement not covered" >      buttonList.push({</span>
         label: (buttons as undefined|LegacyButtonInfo)?.confirm ?? t('core', 'Yes'),
         variant: 'primary',
-<span class="fstat-no" title="function not covered" >        callback: () =&gt; {</span>
+<span class="fstat-no" title="function not covered" >        callback: ()</span> =&gt; {
 <span class="cstat-no" title="statement not covered" >          callback._clicked = true;</span>
 <span class="cstat-no" title="statement not covered" >          callback(true);</span>
         },
@@ -1057,7 +994,7 @@ const <span class="fstat-no" title="function not covered" >getLegacyButtons = (b
 <span class="cstat-no" title="statement not covered" >      buttonList.push({</span>
         label: (buttons as undefined|LegacyButtonInfo)?.confirm ?? t('core', 'OK'),
         variant: 'primary',
-<span class="fstat-no" title="function not covered" >        callback: () =&gt; {</span>
+<span class="fstat-no" title="function not covered" >        callback: ()</span> =&gt; {
 <span class="cstat-no" title="statement not covered" >          callback._clicked = true;</span>
 <span class="cstat-no" title="statement not covered" >          callback(true);</span>
         },
@@ -1090,7 +1027,7 @@ const <span class="fstat-no" title="function not covered" >message = ({</span>
   title,
   dialogType,
   buttons,
-<span class="fstat-no" title="function not covered" ><span class="branch-0 cbranch-no" title="branch not covered" >  callback = () =&gt; {</span>},</span>
+<span class="fstat-no" title="function not covered" ><span class="branch-0 cbranch-no" title="branch not covered" >  callback = ()</span> =&gt; {},</span>
   modal,
   allowHtml,
   dialogClasses,
@@ -1118,7 +1055,7 @@ const <span class="fstat-no" title="function not covered" >message = ({</span>
   });
 &nbsp;
   const promise = <span class="cstat-no" title="statement not covered" >dialog.show()</span>
-    .<span class="fstat-no" title="function not covered" >then(() =&gt; {</span>
+    .<span class="fstat-no" title="function not covered" >then(()</span> =&gt; {
 <span class="cstat-no" title="statement not covered" >      if (!callback._clicked) {</span>
 <span class="cstat-no" title="statement not covered" >        callback(false);</span>
       }
@@ -1140,7 +1077,7 @@ const <span class="fstat-no" title="function not covered" >alertInfoNotice = (d<
   const defaultArg = <span class="cstat-no" title="statement not covered" >{</span>
     dialogType,
     buttons: OK_BUTTONS,
-<span class="fstat-no" title="function not covered" >    callback: () =&gt; {</span>},
+<span class="fstat-no" title="function not covered" >    callback: ()</span> =&gt; {},
     modal: false,
     allowHtml: false,
   } as Omit&lt;LegacyMessageParameters, 'title'|'content'&gt;;
@@ -1151,7 +1088,7 @@ const <span class="fstat-no" title="function not covered" >alertInfoNotice = (d<
         ...defaultArg,
         content,
         title: title as string,
-        callback: callback ?? <span class="fstat-no" title="function not covered" >function(_</span>arg: boolean) {},
+        callback: callback ?? <span class="fstat-no" title="function not covered" >fu</span>nction(_arg: boolean) {},
         modal: modal || false,
         allowHtml: allowHtml || false,
       },
@@ -1187,7 +1124,7 @@ export type LegacyConfirmOptions = Partial&lt;LegacyMessageParameters&gt; &amp; 
  */
 const <span class="fstat-no" title="function not covered" >confirm = (c</span>ontent: string, title: string, options?: LegacyCallback|LegacyConfirmOptions, modal?: boolean, allowHtml?: boolean) =&gt; {
   const defaultOptions = <span class="cstat-no" title="statement not covered" >{</span>
-<span class="fstat-no" title="function not covered" >    callback() {</span>},
+<span class="fstat-no" title="function not covered" >    ca</span>llback() {},
     modal: false,
     allowHtml: false,
     default: CONFIRM_DEFAULT_CONFIRM,
@@ -1225,8 +1162,8 @@ const <span class="fstat-no" title="function not covered" >confirm = (c</span>on
       allowHtml: parameters.allowHtml,
       dialogClasses: parameters.dialogClasses,
       onReady: parameters.onReady,
-    }).<span class="fstat-no" title="function not covered" >then(() =&gt; {</span>
-<span class="cstat-no" title="statement not covered" >      $('body').find('.oc-dialog-buttonrow.twobuttons').each(<span class="fstat-no" title="function not covered" >function() {</span></span>
+    }).<span class="fstat-no" title="function not covered" >then(()</span> =&gt; {
+<span class="cstat-no" title="statement not covered" >      $('body').find('.oc-dialog-buttonrow.twobuttons').each(<span class="fstat-no" title="function not covered" >fu</span>nction() {</span>
         const $buttonRow = <span class="cstat-no" title="statement not covered" >$(this);</span>
         const $confirmButton = <span class="cstat-no" title="statement not covered" >$buttonRow.find('button.primary.' + appName);</span>
 <span class="cstat-no" title="statement not covered" >        if (parameters.default === CONFIRM_DEFAULT_CANCEL) {</span>
@@ -1249,7 +1186,7 @@ const <span class="fstat-no" title="function not covered" >confirm = (c</span>on
 const <span class="fstat-no" title="function not covered" >debugPopup = (d</span>ata: unknown, callback?: () =&gt; void) =&gt; {
 <span class="cstat-no" title="statement not covered" >  if (hasProperty('debug', data)) {</span>
 <span class="cstat-no" title="statement not covered" >    if (typeof callback !== 'function') {</span>
-<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >      callback = () =&gt; {</span>};</span>
+<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >      callback = ()</span> =&gt; {};</span>
     }
 <span class="cstat-no" title="statement not covered" >    info({</span>
       title: t(appName, 'Debug Information'),
@@ -1304,7 +1241,7 @@ const filePicker = <span class="fstat-no" title="function not covered" >async &l
       const type = <span class="cstat-no" title="statement not covered" >options.type ?? FilePickerType.Choose;</span>
 &nbsp;
       const isDirectory = <span class="cstat-no" title="statement not covered" >nodes.length === 0</span>
-        || nodes.<span class="fstat-no" title="function not covered" >reduce((r</span>esult: boolean, node: INode) =&gt; <span class="cstat-no" title="statement not covered" >result || node.type === FileType.Folder, f</span>alse);
+        || nodes.<span class="fstat-no" title="function not covered" >reduce((r</span>esult: boolean, node: INode) =&gt; <span class="cstat-no" title="statement not covered" >result || node.type === FileType.Folder,</span> false);
 &nbsp;
 <span class="cstat-no" title="statement not covered" >      if (type === FilePickerType.Choose) {</span>
         let label = <span class="cstat-no" title="statement not covered" >t('appName', 'Choose');</span>
@@ -1423,7 +1360,7 @@ export {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T12:59:21.700Z
+                at 2026-12-18T16:27:08.044Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

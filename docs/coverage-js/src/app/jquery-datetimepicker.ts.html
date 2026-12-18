@@ -227,51 +227,7 @@
 <a name='L162'></a><a href='#L162'>162</a>
 <a name='L163'></a><a href='#L163'>163</a>
 <a name='L164'></a><a href='#L164'>164</a>
-<a name='L165'></a><a href='#L165'>165</a>
-<a name='L166'></a><a href='#L166'>166</a>
-<a name='L167'></a><a href='#L167'>167</a>
-<a name='L168'></a><a href='#L168'>168</a>
-<a name='L169'></a><a href='#L169'>169</a>
-<a name='L170'></a><a href='#L170'>170</a>
-<a name='L171'></a><a href='#L171'>171</a>
-<a name='L172'></a><a href='#L172'>172</a>
-<a name='L173'></a><a href='#L173'>173</a>
-<a name='L174'></a><a href='#L174'>174</a>
-<a name='L175'></a><a href='#L175'>175</a>
-<a name='L176'></a><a href='#L176'>176</a>
-<a name='L177'></a><a href='#L177'>177</a>
-<a name='L178'></a><a href='#L178'>178</a>
-<a name='L179'></a><a href='#L179'>179</a>
-<a name='L180'></a><a href='#L180'>180</a>
-<a name='L181'></a><a href='#L181'>181</a>
-<a name='L182'></a><a href='#L182'>182</a>
-<a name='L183'></a><a href='#L183'>183</a>
-<a name='L184'></a><a href='#L184'>184</a>
-<a name='L185'></a><a href='#L185'>185</a>
-<a name='L186'></a><a href='#L186'>186</a>
-<a name='L187'></a><a href='#L187'>187</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L165'></a><a href='#L165'>165</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -435,31 +391,9 @@
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/**
- * @file
- *
- * Orchestra member, musicion and project management application.
- *
- * CAFEVDB -- Camerata Academica Freiburg e.V. DataBase.
- *
- * @author Claus-Justus Heine
- * @copyright 2021, 2025, 2026 Claus-Justus Heine &lt;himself@claus-justus-heine.de&gt;
- * @license AGPL-3.0-or-later
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Affero General Public License as
- * published by the Free Software Foundation, either version 3 of the
- * License, or (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU Affero General Public License for more details.
- *
- * You should have received a copy of the GNU Affero General Public License
- * along with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.
- *
- * @module
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/*!
+ * SPDX-FileCopyrightText: 2021, 2025, 2026 Claus-Justus Heine &lt;himself@claus-justus-heine.de&gt;
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 &nbsp;
 import { appName } from '../config.ts';
@@ -486,24 +420,24 @@ const datePickerOldValue = `${appName}OldValue` as const;
 type DatePickerOptions = JQueryUI.DatepickerOptions;
 &nbsp;
 // @ts-expect-error 2322 I DO NOT CARE.
-$.fn.datepicker = <span class="fstat-no" title="function not covered" >function(o</span>ptions?: string|DatePickerOptions, ...rest: unknown[]) {
+$.fn.datepicker = <span class="fstat-no" title="function not covered" >fu</span>nction(options?: string|DatePickerOptions, ...rest: unknown[]) {
   const $this = <span class="cstat-no" title="statement not covered" >$(this); // maybe a collection</span>
 &nbsp;
-<span class="cstat-no" title="statement not covered" >  $this.each(<span class="fstat-no" title="function not covered" >function() {</span></span>
+<span class="cstat-no" title="statement not covered" >  $this.each(<span class="fstat-no" title="function not covered" >fu</span>nction() {</span>
     const $this = <span class="cstat-no" title="statement not covered" >$(this);</span>
 <span class="cstat-no" title="statement not covered" >    $this.data(datePickerOldValue, $this.val() ?? null);</span>
   });
 &nbsp;
 <span class="cstat-no" title="statement not covered" >  if (options === 'destroy') {</span>
 <span class="cstat-no" title="statement not covered" >    $this.off(datePickerInterceptEvents);</span>
-<span class="cstat-no" title="statement not covered" >    $this.each(<span class="fstat-no" title="function not covered" >function() {</span></span>
+<span class="cstat-no" title="statement not covered" >    $this.each(<span class="fstat-no" title="function not covered" >fu</span>nction() {</span>
       const $this = <span class="cstat-no" title="statement not covered" >$(this);</span>
 <span class="cstat-no" title="statement not covered" >      $this.removeData(datePickerOldValue);</span>
     });
   } else <span class="cstat-no" title="statement not covered" >if ((typeof options === 'object' &amp;&amp; options !== null) || options === undefined) {</span>
 <span class="cstat-no" title="statement not covered" >    $this</span>
       .off(datePickerInterceptEvents)
-      .on(datePickerInterceptEvents, <span class="fstat-no" title="function not covered" >function(e</span>vent, reason) {
+      .on(datePickerInterceptEvents, <span class="fstat-no" title="function not covered" >fu</span>nction(event, reason) {
         const $eventTarget = <span class="cstat-no" title="statement not covered" >$(this); // the individual element</span>
 <span class="cstat-no" title="statement not covered" >        if (reason !== onselectDatePickerReason) {</span>
           // wait until the date-picker has done its work
@@ -555,7 +489,7 @@ Promise.resolve().then(() =&gt; {
   Object.assign(
     datePickerDefaults,
     {
-<span class="fstat-no" title="function not covered" >      beforeShow(i</span>nputElement: string|HTMLElement|JQuery) {
+<span class="fstat-no" title="function not covered" >      be</span>foreShow(inputElement: string|HTMLElement|JQuery) {
         const $inputElement = <span class="cstat-no" title="statement not covered" >jq(inputElement);</span>
 <span class="cstat-no" title="statement not covered" >        if ($inputElement.prop('readonly')) {</span>
 <span class="cstat-no" title="statement not covered" >          return false;</span>
@@ -564,7 +498,7 @@ Promise.resolve().then(() =&gt; {
 <span class="cstat-no" title="statement not covered" >        return true;</span>
       },
       // The datepicker will not trigger the 'change' event when onSelect() is there
-<span class="fstat-no" title="function not covered" >      onSelect(_</span>dateText: string, _datePickerInstance: unknown) {
+<span class="fstat-no" title="function not covered" >      on</span>Select(_dateText: string, _datePickerInstance: unknown) {
         const $inputElement = <span class="cstat-no" title="statement not covered" >$(this);</span>
 <span class="cstat-no" title="statement not covered" >        console.debug('Re-trigger jQuery-UI datepicker blur event AFTER set-date');</span>
 <span class="cstat-no" title="statement not covered" >        $inputElement.trigger('blur', onselectDatePickerReason);</span>
@@ -603,7 +537,7 @@ Promise.resolve().then(() =&gt; {
         formatTime: timeFormat,
         formatDate: dateFormat,
         step: 5,
-<span class="fstat-no" title="function not covered" >        onShow(_</span>currentTime: unknown, $inputElement: JQuery, _event: unknown) {
+<span class="fstat-no" title="function not covered" >        on</span>Show(_currentTime: unknown, $inputElement: JQuery, _event: unknown) {
 <span class="cstat-no" title="statement not covered" >          return !$inputElement.prop('readonly');</span>
         },
         // onChangeDateTime(currentTime, $inputElement, event) {
@@ -611,7 +545,7 @@ Promise.resolve().then(() =&gt; {
         //   // $inputElement.blur();
         //   console.info('DATETIMEPICKER CURRENT TIME', currentTime);
         // },
-<span class="fstat-no" title="function not covered" >        onClose(_</span>currentTime: unknown, $inputElement: JQuery, _event: unknown) {
+<span class="fstat-no" title="function not covered" >        on</span>Close(_currentTime: unknown, $inputElement: JQuery, _event: unknown) {
           // $inputElement.trigger('blur');
 <span class="cstat-no" title="statement not covered" >          $inputElement.trigger('focusout');</span>
         },
@@ -628,7 +562,7 @@ Promise.resolve().then(() =&gt; {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-18T12:59:21.700Z
+                at 2026-12-18T16:27:08.044Z
             </div>
         <script src="../../prettify.js"></script>
         <script>
