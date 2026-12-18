@@ -25,6 +25,9 @@ use OCA\CAFEVDB\Maintenance\Migrations\Version20261217150000;
 use OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit;
 use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Query\Expression\ExpressionBuilder;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Query\QueryBuilder;
+use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Result;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Schema\Schema;
 
 /** Test the unique-index migration and its duplicate-name pre-check. */
@@ -38,8 +41,7 @@ class Version20261217150000Test extends TestCase
   /** @return void */
   public function testDuplicatesAbortMigrationAndAreListed(): void
   {
-    $connection = $this->createStub(Connection::class);
-    $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls(
+    $connection = $this->connectionReturning(
       [],
       [],
       [['project' => 'Spring', 'name' => 'Score', 'ids' => '1, 2', 'deleted' => 'no, yes']],
@@ -66,8 +68,7 @@ class Version20261217150000Test extends TestCase
     $options = [
       ['field_id' => '1', 'opt_key' => 'AB12', 'project' => 'Spring', 'field' => 'My Field', 'name' => 'Score A', 'is_file' => '1'],
     ];
-    $connection = $this->createStub(Connection::class);
-    $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls($fields, $options, [], []);
+    $connection = $this->connectionReturning($fields, $options, [], []);
     $migration = $this->migration($connection);
     $migration->up(new Schema());
 
@@ -78,8 +79,7 @@ class Version20261217150000Test extends TestCase
     self::assertSame(['ScoreA', 1, 'AB12'], $migration->getSql()[1]->getParameters());
 
     $fields[] = ['field_id' => '2', 'opt_key' => null, 'project' => 'Spring', 'field' => 'MyField', 'name' => 'MyField', 'is_file' => '0'];
-    $connection = $this->createStub(Connection::class);
-    $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls($fields, [], [], []);
+    $connection = $this->connectionReturning($fields, [], [], []);
     $migration = $this->migration($connection);
     $this->expectException(RuntimeException::class);
     $this->expectExceptionMessage('all map to the file-system name "MyField"');
@@ -92,8 +92,7 @@ class Version20261217150000Test extends TestCase
     $fields = [
       ['field_id' => '1', 'opt_key' => null, 'project' => 'Spring', 'field' => 'my field', 'name' => 'my field', 'is_file' => '1'],
     ];
-    $connection = $this->createStub(Connection::class);
-    $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls($fields, [], [], []);
+    $connection = $this->connectionReturning($fields, [], [], []);
     $migration = $this->migration($connection);
     $this->expectException(RuntimeException::class);
     $this->expectExceptionMessage('existing folders are named "myfield"');
@@ -106,8 +105,7 @@ class Version20261217150000Test extends TestCase
     $fields = [
       ['field_id' => '1', 'opt_key' => null, 'project' => 'Spring', 'field' => 'my field', 'name' => 'my field', 'is_file' => '1'],
     ];
-    $connection = $this->createStub(Connection::class);
-    $connection->method('fetchAllAssociative')->willReturnOnConsecutiveCalls($fields, []);
+    $connection = $this->connectionReturning($fields, []);
     $service = $this->createStub(ProjectParticipantFieldsService::class);
     $service->method('normalizeFileSystemName')->willReturnCallback(fn(string $name) => str_replace(' ', '', ucwords($name)));
     $service->method('legacyFileSystemName')->willReturnCallback(fn(string $name) => str_replace(' ', '', $name));
@@ -128,8 +126,7 @@ class Version20261217150000Test extends TestCase
   /** @return void */
   public function testCollationIsChangedBeforeIndicesAreCreated(): void
   {
-    $connection = $this->createStub(Connection::class);
-    $connection->method('fetchAllAssociative')->willReturn([]);
+    $connection = $this->connectionReturning();
     $migration = $this->migration($connection);
     $migration->up(new Schema());
 
@@ -151,6 +148,31 @@ class Version20261217150000Test extends TestCase
     self::assertCount(4, $sql);
     self::assertStringContainsString('DROP INDEX', $sql[0]);
     self::assertStringNotContainsString('utf8mb4_bin', $sql[2] . $sql[3]);
+  }
+
+  /**
+   * The audit builds its queries with the query builder, hence provide a
+   * connection whose builder hands out the given result sets in turn.
+   *
+   * @param array ...$results Result of the n-th executed query, further queries yield no rows.
+   *
+   * @return Connection
+   */
+  private function connectionReturning(array ...$results): Connection
+  {
+    $connection = $this->createStub(Connection::class);
+    $connection->method('createQueryBuilder')->willReturnCallback(function() use (&$results) {
+      $builder = $this->createStub(QueryBuilder::class);
+      foreach (['select', 'from', 'innerJoin', 'where', 'andWhere', 'groupBy', 'having', 'orderBy', 'addOrderBy', 'setParameter'] as $method) {
+        $builder->method($method)->willReturnSelf();
+      }
+      $builder->method('expr')->willReturn(new ExpressionBuilder($this->createStub(Connection::class)));
+      $result = $this->createStub(Result::class);
+      $result->method('fetchAllAssociative')->willReturn(array_shift($results) ?? []);
+      $builder->method('executeQuery')->willReturn($result);
+      return $builder;
+    });
+    return $connection;
   }
 
   /**

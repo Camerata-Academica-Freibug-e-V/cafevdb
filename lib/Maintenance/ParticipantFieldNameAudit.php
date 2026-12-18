@@ -37,16 +37,22 @@ class ParticipantFieldNameAudit
    */
   public static function findDuplicateFields(Connection $connection): array
   {
-    return $connection->fetchAllAssociative(
-      'SELECT p.name AS project, f.name AS name,
-         GROUP_CONCAT(f.id ORDER BY f.id SEPARATOR ", ") AS ids,
-         GROUP_CONCAT(IF(f.deleted IS NULL, "no", "yes") ORDER BY f.id SEPARATOR ", ") AS deleted
-       FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f
-       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       GROUP BY f.project_id, f.name COLLATE utf8mb4_bin
-       HAVING COUNT(*) > 1
-       ORDER BY p.name, f.name'
-    );
+    $qb = $connection->createQueryBuilder();
+    return $qb
+      ->select(
+        'p.name AS project',
+        'f.name AS name',
+        'GROUP_CONCAT(f.id ORDER BY f.id SEPARATOR ", ") AS ids',
+        'GROUP_CONCAT(IF(f.deleted IS NULL, "no", "yes") ORDER BY f.id SEPARATOR ", ") AS deleted',
+      )
+      ->from(DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE, 'f')
+      ->innerJoin('f', DatabaseTables::PROJECTS_TABLE, 'p', 'p.id = f.project_id')
+      ->groupBy('f.project_id', 'f.name COLLATE utf8mb4_bin')
+      ->having('COUNT(*) > 1')
+      ->orderBy('p.name')
+      ->addOrderBy('f.name')
+      ->executeQuery()
+      ->fetchAllAssociative();
   }
 
   /**
@@ -56,117 +62,60 @@ class ParticipantFieldNameAudit
    */
   public static function findDuplicateOptions(Connection $connection): array
   {
-    return $connection->fetchAllAssociative(
-      'SELECT p.name AS project, f.name AS field, o.label AS label,
-         GROUP_CONCAT(BIN2UUID(o.`key`) ORDER BY o.`key` SEPARATOR ", ") AS `keys`,
-         GROUP_CONCAT(IF(o.deleted IS NULL, "no", "yes") ORDER BY o.`key` SEPARATOR ", ") AS deleted
-       FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE . ' o
-       INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f ON f.id = o.field_id
-       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       WHERE o.label IS NOT NULL
-       GROUP BY o.field_id, o.label COLLATE utf8mb4_bin
-       HAVING COUNT(*) > 1
-       ORDER BY p.name, f.name, o.label'
-    );
+    $qb = $connection->createQueryBuilder();
+    return $qb
+      ->select(
+        'p.name AS project',
+        'f.name AS field',
+        'o.label AS label',
+        'GROUP_CONCAT(BIN2UUID(o.`key`) ORDER BY o.`key` SEPARATOR ", ") AS `keys`',
+        'GROUP_CONCAT(IF(o.deleted IS NULL, "no", "yes") ORDER BY o.`key` SEPARATOR ", ") AS deleted',
+      )
+      ->from(DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE, 'o')
+      ->innerJoin('o', DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE, 'f', 'f.id = o.field_id')
+      ->innerJoin('f', DatabaseTables::PROJECTS_TABLE, 'p', 'p.id = f.project_id')
+      ->where($qb->expr()->isNotNull('o.label'))
+      ->groupBy('o.field_id', 'o.label COLLATE utf8mb4_bin')
+      ->having('COUNT(*) > 1')
+      ->orderBy('p.name')
+      ->addOrderBy('f.name')
+      ->addOrderBy('o.label')
+      ->executeQuery()
+      ->fetchAllAssociative();
   }
 
   /**
-   * Find folders in the per-participant database storages which still carry
-   * a stale translation of the name of a database-file field. Before field
-   * names became untranslatable the folder name followed the translation of
-   * the field name in the locale of the operating user. Now the folder name
-   * is the (untranslated) field name, and the folders have to be renamed.
-   *
-   * Only fields with multiplicity other than "simple" are inspected, as only
-   * those have a dedicated folder. Soft-deleted fields are included.
+   * Find database-file fields which carry a translation of their name in
+   * the given locale differing from the stored name. Before the names of
+   * these fields became untranslatable the name displayed (and used for
+   * folder and file names) was the translation in the app-locale, so the
+   * field name has to be set to that translation.
    *
    * @param Connection $connection
    *
-   * @return array<int, array{project: string, field_id: string, field: string, locale: string, stale: string, entries: string, current_exists: string}>
-   */
-  public static function findStaleDatabaseFileFolders(Connection $connection): array
-  {
-    return $connection->fetchAllAssociative(
-      'SELECT p.name AS project, f.id AS field_id, f.name AS field, t.locale AS locale, t.content AS stale,
-         GROUP_CONCAT(DISTINCT de.id ORDER BY de.id SEPARATOR ", ") AS entries,
-         IF(SUM(EXISTS(
-           SELECT 1 FROM ' . DatabaseTables::DATABASE_STORAGE_DIR_ENTRIES_TABLE . ' ce
-           WHERE ce.parent_id = de.parent_id AND ce.type = "folder"
-             AND ce.name COLLATE utf8mb4_bin = f.name COLLATE utf8mb4_bin
-         )) > 0, "yes", "no") AS current_exists
-       FROM ' . DatabaseTables::FIELD_TRANSLATIONS_TABLE . ' t
-       INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f
-         ON t.foreign_key = CAST(f.id AS CHAR)
-       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANTS_TABLE . ' pp ON pp.project_id = f.project_id
-       INNER JOIN ' . DatabaseTables::DATABASE_STORAGES_TABLE . ' s ON s.id = pp.database_documents_id
-       INNER JOIN ' . DatabaseTables::DATABASE_STORAGE_DIR_ENTRIES_TABLE . ' de
-         ON de.parent_id = s.root_id AND de.type = "folder"
-         AND de.name COLLATE utf8mb4_bin = t.content COLLATE utf8mb4_bin
-       WHERE t.object_class = ? AND t.field = "name"
-         AND f.data_type = "db-file" AND f.multiplicity <> "simple"
-         AND t.content COLLATE utf8mb4_bin <> f.name COLLATE utf8mb4_bin
-       GROUP BY f.id, t.locale, t.content
-       ORDER BY p.name, f.name, t.locale',
-      [ Entities\ProjectParticipantField::class ],
-    );
-  }
-
-  /**
-   * Find files of fields with multiplicity "simple" which are named after a
-   * stale translation of the field name. Those files reside directly in the
-   * participant's storage root and are named "FIELDNAME-USERSLUG.EXT", see
-   * MusicianService::slugifyFileName().
+   * @param string $locale The app-locale, e.g. "de_DE".
    *
-   * @param Connection $connection
-   *
-   * @return array<int, array{project: string, field_id: string, field: string, locale: string, entry_id: string, stale: string, expected: string, stale_base: string}>
+   * @return array<int, array{project: string, field_id: string, field: string, translation: string}>
    */
-  public static function findStaleDatabaseFileNames(Connection $connection): array
+  public static function findTranslatedDatabaseFileNames(Connection $connection, string $locale): array
   {
-    $candidates = $connection->fetchAllAssociative(
-      'SELECT p.name AS project, f.id AS field_id, f.name AS field, t.locale AS locale,
-         t.content AS stale_base, m.user_id_slug AS slug, de.id AS entry_id, de.name AS name
-       FROM ' . DatabaseTables::FIELD_TRANSLATIONS_TABLE . ' t
-       INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f
-         ON t.foreign_key = CAST(f.id AS CHAR)
-       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANTS_TABLE . ' pp ON pp.project_id = f.project_id
-       INNER JOIN Musicians m ON m.id = pp.musician_id
-       INNER JOIN ' . DatabaseTables::DATABASE_STORAGES_TABLE . ' s ON s.id = pp.database_documents_id
-       INNER JOIN ' . DatabaseTables::DATABASE_STORAGE_DIR_ENTRIES_TABLE . ' de
-         ON de.parent_id = s.root_id AND de.type = "file"
-         AND LEFT(de.name COLLATE utf8mb4_bin, CHAR_LENGTH(t.content) + 1) = CONCAT(t.content, "-") COLLATE utf8mb4_bin
-       WHERE t.object_class = ? AND t.field = "name"
-         AND f.data_type = "db-file" AND f.multiplicity = "simple"
-         AND t.content COLLATE utf8mb4_bin <> f.name COLLATE utf8mb4_bin
-       ORDER BY p.name, f.name, t.locale, de.id',
-      [ Entities\ProjectParticipantField::class ],
-    );
-
-    $result = [];
-    foreach ($candidates as $row) {
-      $stale = MusicianService::slugifyFileName($row['stale_base'], (string)$row['slug'], ignoreExtension: true);
-      $baseName = pathinfo($row['name'], PATHINFO_FILENAME);
-      if ($baseName !== $stale) {
-        continue;
-      }
-      $extension = pathinfo($row['name'], PATHINFO_EXTENSION);
-      $expected = MusicianService::slugifyFileName($row['field'], (string)$row['slug'], ignoreExtension: true)
-        . ($extension === '' ? '' : '.' . $extension);
-      $result[] = [
-        'project' => $row['project'],
-        'field_id' => $row['field_id'],
-        'field' => $row['field'],
-        'locale' => $row['locale'],
-        'entry_id' => $row['entry_id'],
-        'stale' => $row['name'],
-        'expected' => $expected,
-        'stale_base' => $row['stale_base'],
-      ];
-    }
-
-    return $result;
+    $qb = $connection->createQueryBuilder();
+    return $qb
+      ->select('p.name AS project', 'f.id AS field_id', 'f.name AS field', 't.content AS translation')
+      ->from(DatabaseTables::FIELD_TRANSLATIONS_TABLE, 't')
+      ->innerJoin('t', DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE, 'f', 't.foreign_key = CAST(f.id AS CHAR)')
+      ->innerJoin('f', DatabaseTables::PROJECTS_TABLE, 'p', 'p.id = f.project_id')
+      ->where($qb->expr()->eq('t.object_class', $qb->createNamedParameter(Entities\ProjectParticipantField::class)))
+      ->andWhere($qb->expr()->eq('t.field', $qb->createNamedParameter('name')))
+      ->andWhere($qb->expr()->eq('t.locale', $qb->createNamedParameter($locale)))
+      ->andWhere($qb->expr()->eq('f.data_type', $qb->createNamedParameter('db-file')))
+      ->andWhere($qb->expr()->isNotNull('t.content'))
+      ->andWhere($qb->expr()->neq('t.content', $qb->createNamedParameter('')))
+      ->andWhere('t.content COLLATE utf8mb4_bin <> f.name COLLATE utf8mb4_bin')
+      ->orderBy('p.name')
+      ->addOrderBy('f.id')
+      ->executeQuery()
+      ->fetchAllAssociative();
   }
 
   /**
@@ -219,22 +168,39 @@ class ParticipantFieldNameAudit
   public static function findFileSystemNameChanges(Connection $connection, Closure $normalize, Closure $legacy): array
   {
     $dataTypes = '"cloud-file", "cloud-folder", "db-file"';
-    $fields = $connection->fetchAllAssociative(
-      'SELECT f.id AS field_id, NULL AS opt_key, p.name AS project, f.name AS field, f.name AS name,
-         f.data_type IN (' . $dataTypes . ') AS is_file
-       FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f
-       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       ORDER BY f.id'
-    );
-    $options = $connection->fetchAllAssociative(
-      'SELECT o.field_id AS field_id, HEX(o.`key`) AS opt_key, p.name AS project, f.name AS field, o.label AS name,
-         (f.data_type IN (' . $dataTypes . ') AND f.multiplicity <> "simple") AS is_file
-       FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE . ' o
-       INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f ON f.id = o.field_id
-       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       WHERE o.label IS NOT NULL
-       ORDER BY o.field_id, o.`key`'
-    );
+    $qb = $connection->createQueryBuilder();
+    $fields = $qb
+      ->select(
+        'f.id AS field_id',
+        'NULL AS opt_key',
+        'p.name AS project',
+        'f.name AS field',
+        'f.name AS name',
+        'f.data_type IN (' . $dataTypes . ') AS is_file',
+      )
+      ->from(DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE, 'f')
+      ->innerJoin('f', DatabaseTables::PROJECTS_TABLE, 'p', 'p.id = f.project_id')
+      ->orderBy('f.id')
+      ->executeQuery()
+      ->fetchAllAssociative();
+    $qb = $connection->createQueryBuilder();
+    $options = $qb
+      ->select(
+        'o.field_id AS field_id',
+        'HEX(o.`key`) AS opt_key',
+        'p.name AS project',
+        'f.name AS field',
+        'o.label AS name',
+        '(f.data_type IN (' . $dataTypes . ') AND f.multiplicity <> "simple") AS is_file',
+      )
+      ->from(DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE, 'o')
+      ->innerJoin('o', DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE, 'f', 'f.id = o.field_id')
+      ->innerJoin('f', DatabaseTables::PROJECTS_TABLE, 'p', 'p.id = f.project_id')
+      ->where($qb->expr()->isNotNull('o.label'))
+      ->orderBy('o.field_id')
+      ->addOrderBy('o.`key`')
+      ->executeQuery()
+      ->fetchAllAssociative();
 
     $renames = [];
     $legacyEntries = [];
