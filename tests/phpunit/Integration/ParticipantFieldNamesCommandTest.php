@@ -77,14 +77,14 @@ class ParticipantFieldNamesCommandTest extends TestCase
       $this->translate($field, 'Dateien');
 
       $tester = $this->tester();
-      self::assertSame(0, $this->run($tester, []));
+      self::assertSame(0, $this->runCommand($tester, []));
       self::assertStringContainsString('Dateien', $tester->getDisplay());
       self::assertSame('files', $this->storedName($field));
 
-      self::assertSame(0, $this->run($tester, [ '--fix' => true, '--dry-run' => true ]));
+      self::assertSame(0, $this->runCommand($tester, [ '--fix' => true, '--dry-run' => true ]));
       self::assertSame('files', $this->storedName($field));
 
-      self::assertSame(0, $this->run($tester, [ '--fix' => true ]));
+      self::assertSame(0, $this->runCommand($tester, [ '--fix' => true ]));
       self::assertSame('Dateien', $this->storedName($field));
     });
   }
@@ -100,7 +100,7 @@ class ParticipantFieldNamesCommandTest extends TestCase
       $this->translate($invalid, 'a/b');
 
       $tester = $this->tester();
-      self::assertSame(1, $this->run($tester, [ '--fix' => true ]));
+      self::assertSame(1, $this->runCommand($tester, [ '--fix' => true ]));
       self::assertSame('files', $this->storedName($field));
       self::assertSame('docs', $this->storedName($invalid));
     });
@@ -205,7 +205,7 @@ class ParticipantFieldNamesCommandTest extends TestCase
    *
    * @return int
    */
-  private function run(CommandTester $tester, array $options): int
+  private function runCommand(CommandTester $tester, array $options): int
   {
     $tester->setInputs(['operator', 'password']);
     return $tester->execute($options + [ '--locale' => self::LOCALE ]);
