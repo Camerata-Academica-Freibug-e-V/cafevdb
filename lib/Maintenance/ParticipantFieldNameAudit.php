@@ -119,6 +119,20 @@ class ParticipantFieldNameAudit
   }
 
   /**
+   * @param array<int, array{field_id: string, translation: string}> $translated Result of findTranslatedDatabaseFileNames().
+   *
+   * @return array<int, string> Translations indexed by field id.
+   */
+  public static function translationMap(array $translated): array
+  {
+    $map = [];
+    foreach ($translated as $row) {
+      $map[(int)$row['field_id']] = $row['translation'];
+    }
+    return $map;
+  }
+
+  /**
    * @param Connection $connection
    *
    * @return string[] Human readable descriptions of all conflicts, empty if there are none.
@@ -159,13 +173,19 @@ class ParticipantFieldNameAudit
    * anymore. The existing folders and files have to be renamed, see
    * ProjectParticipantFieldsService::renameFileSystemEntries().
    *
+   * @param array<int, string> $translations Pending translated names of
+   * database-file fields indexed by field id, see
+   * findTranslatedDatabaseFileNames(). Existing folders carry the legacy name
+   * of the translation, hence the translation is taken as the effective name
+   * of these fields. The stored name is renamed to the normalized translation.
+   *
    * @return array{
    *   renames: array<int, array{type: string, field_id: int, key: ?string, project: string, field: string, old: string, new: string}>,
    *   legacy: array<int, array{type: string, field_id: int, key: ?string, project: string, field: string, old: string, new: string, legacy: string}>,
    *   problems: string[]
    * }
    */
-  public static function findFileSystemNameChanges(Connection $connection, Closure $normalize, Closure $legacy): array
+  public static function findFileSystemNameChanges(Connection $connection, Closure $normalize, Closure $legacy, array $translations = []): array
   {
     $dataTypes = '"cloud-file", "cloud-folder", "db-file"';
     $qb = $connection->createQueryBuilder();
@@ -211,6 +231,11 @@ class ParticipantFieldNameAudit
       foreach ($rows as $row) {
         // Other names are not changed, but still take part in the collision check.
         $new = $row['name'];
+        $stored = $row['name'];
+        if ($type === 'field' && isset($translations[(int)$row['field_id']])) {
+          $row['name'] = $translations[(int)$row['field_id']];
+          $new = $row['name'];
+        }
         // An empty option label is valid, the file-name falls back to the key.
         $normalizable = (bool)$row['is_file'] && !($type === 'option' && $row['name'] === '');
         try {
@@ -249,7 +274,7 @@ class ParticipantFieldNameAudit
           'key' => $row['opt_key'],
           'project' => $row['project'],
           'field' => $row['field'],
-          'old' => $row['name'],
+          'old' => $stored,
           'new' => $new,
         ];
         $scope = $type === 'field' ? 'p:' . $row['project'] : 'f:' . $row['field_id'];

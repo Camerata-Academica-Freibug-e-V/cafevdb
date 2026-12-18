@@ -121,11 +121,22 @@ class ParticipantFieldNames extends Command
 
     $locale = $input->getOption('locale')
       ?: explode('.', $this->appContainer->get(ConfigService::class)->getAppLocale(), 2)[0];
-    $translated = ParticipantFieldNameAudit::findTranslatedDatabaseFileNames($connection, $locale);
+    // Translations whose normalized name is already installed, e.g. by the
+    // migration, need no further action.
+    $translated = array_values(array_filter(
+      ParticipantFieldNameAudit::findTranslatedDatabaseFileNames($connection, $locale),
+      function(array $row) use ($participantFieldsService): bool {
+        try {
+          return $participantFieldsService->normalizeFileSystemName($row['translation']) !== $row['field'];
+        } catch (Throwable $t) {
+          return true;
+        }
+      },
+    ));
     if (!empty($translated)) {
       $dryRun = (bool)$input->getOption('dry-run');
       $fix = (bool)$input->getOption('fix');
-      $output->writeln('<comment>' . $this->l->t('Database-file fields with a translated name in the locale "%s":', $locale) . '</comment>');
+      $output->writeln('<comment>' . $this->l->t('Pending renames of database-file fields to their translation in the locale "%s":', $locale) . '</comment>');
       $failures = 0;
       $planned = [];
       $rows = [];
@@ -180,6 +191,9 @@ class ParticipantFieldNames extends Command
       $connection,
       fn(string $name) => $participantFieldsService->normalizeFileSystemName($name),
       fn(string $name) => $participantFieldsService->legacyFileSystemName($name),
+      ParticipantFieldNameAudit::translationMap(
+        ParticipantFieldNameAudit::findTranslatedDatabaseFileNames($connection, $locale),
+      ),
     );
     $changes = $audit();
 
