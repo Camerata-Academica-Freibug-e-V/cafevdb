@@ -265,10 +265,10 @@ index f97caa3..91f565d 100644
  const props = defineProps<{
  	calendar: CalendarInterface
 diff --git a/node_modules/@nextcloud/app-calendar/src/components/AppNavigation/CalendarList/Trashbin.vue b/node_modules/@nextcloud/app-calendar/src/components/AppNavigation/CalendarList/Trashbin.vue
-index 800f8df..e1eeac2 100644
+index b87f7ce..6ed7ba9 100644
 --- a/node_modules/@nextcloud/app-calendar/src/components/AppNavigation/CalendarList/Trashbin.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/components/AppNavigation/CalendarList/Trashbin.vue
-@@ -120,10 +120,10 @@ import {
+@@ -126,10 +126,10 @@ import {
  } from '@nextcloud/vue'
  import { mapState, mapStores } from 'pinia'
  import IconDelete from 'vue-material-design-icons/TrashCanOutline.vue'
@@ -583,7 +583,7 @@ index f5cc251..7f04db4 100644
  interface SearchUser {
  	url: string
 diff --git a/node_modules/@nextcloud/app-calendar/src/components/AppNavigation/Settings/SettingsImportSection.vue b/node_modules/@nextcloud/app-calendar/src/components/AppNavigation/Settings/SettingsImportSection.vue
-index b2647a1..10ac655 100644
+index c24718e..368398a 100644
 --- a/node_modules/@nextcloud/app-calendar/src/components/AppNavigation/Settings/SettingsImportSection.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/components/AppNavigation/Settings/SettingsImportSection.vue
 @@ -51,11 +51,11 @@ import {
@@ -1106,7 +1106,7 @@ index 30c3a5d..b873722 100644
  export default {
  	name: 'InvitationResponseButtons',
 diff --git a/node_modules/@nextcloud/app-calendar/src/components/Editor/Invitees/InviteesList.vue b/node_modules/@nextcloud/app-calendar/src/components/Editor/Invitees/InviteesList.vue
-index e6df72c..59599c6 100644
+index 2bfb38b..4958703 100644
 --- a/node_modules/@nextcloud/app-calendar/src/components/Editor/Invitees/InviteesList.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/components/Editor/Invitees/InviteesList.vue
 @@ -102,17 +102,17 @@ import { mapState, mapStores } from 'pinia'
@@ -2156,7 +2156,7 @@ index a26e2b9..85c71a4 100644
  const pinia = createPinia()
  
 diff --git a/node_modules/@nextcloud/app-calendar/src/mixins/EditorMixin.js b/node_modules/@nextcloud/app-calendar/src/mixins/EditorMixin.js
-index dc04f53..963f2b6 100644
+index 35077bd..61c4d92 100644
 --- a/node_modules/@nextcloud/app-calendar/src/mixins/EditorMixin.js
 +++ b/node_modules/@nextcloud/app-calendar/src/mixins/EditorMixin.js
 @@ -8,21 +8,21 @@ import { translate as t } from '@nextcloud/l10n'
@@ -3413,7 +3413,7 @@ index be53e68..c681fc5 100644
  export default {
  	name: 'ContactsMenuAvailability',
 diff --git a/node_modules/@nextcloud/app-calendar/src/views/EditFull.vue b/node_modules/@nextcloud/app-calendar/src/views/EditFull.vue
-index 70781bb..901c122 100644
+index 9e89640..1614527 100644
 --- a/node_modules/@nextcloud/app-calendar/src/views/EditFull.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/views/EditFull.vue
 @@ -384,29 +384,29 @@ import HelpCircleIcon from 'vue-material-design-icons/HelpCircleOutline.vue'
@@ -3470,10 +3470,10 @@ index 70781bb..901c122 100644
  export default {
  	name: 'EditFull',
 diff --git a/node_modules/@nextcloud/app-calendar/src/views/EditSimple.vue b/node_modules/@nextcloud/app-calendar/src/views/EditSimple.vue
-index 763c97c..6ac3e48 100644
+index 35fc063..49972bc 100644
 --- a/node_modules/@nextcloud/app-calendar/src/views/EditSimple.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/views/EditSimple.vue
-@@ -333,26 +333,26 @@ import EditIcon from 'vue-material-design-icons/PencilOutline.vue'
+@@ -333,27 +333,27 @@ import EditIcon from 'vue-material-design-icons/PencilOutline.vue'
  import Delete from 'vue-material-design-icons/TrashCanOutline.vue'
  import Download from 'vue-material-design-icons/TrayArrowDown.vue'
  import IconVideo from 'vue-material-design-icons/VideoOutline.vue'
@@ -3503,6 +3503,7 @@ index 763c97c..6ac3e48 100644
 -import useCalendarObjectInstanceStore from '@/store/calendarObjectInstance.js'
 -import useSettingsStore from '@/store/settings.js'
 -import useWidgetStore from '@/store/widget.js'
+-import { getUnixTimestampFromDate } from '@/utils/date.js'
 -import logger from '@/utils/logger.js'
 -import { getPrefixedRoute } from '@/utils/router.js'
 +	from '../../src/components/Editor/Properties/PropertyTitleTimePicker.vue'
@@ -3513,6 +3514,7 @@ index 763c97c..6ac3e48 100644
 +import useCalendarObjectInstanceStore from '../../src/store/calendarObjectInstance.js'
 +import useSettingsStore from '../../src/store/settings.js'
 +import useWidgetStore from '../../src/store/widget.js'
++import { getUnixTimestampFromDate } from '../../src/utils/date.js'
 +import logger from '../../src/utils/logger.js'
 +import { getPrefixedRoute } from '../../src/utils/router.js'
  
@@ -3542,7 +3544,7 @@ index 78afb05..71325f8 100644
  const emit = defineEmits<{
  	/** The dialog was closed and can be unmounted */
 diff --git a/node_modules/@nextcloud/app-calendar/src/views/Proposal/ProposalEditor.vue b/node_modules/@nextcloud/app-calendar/src/views/Proposal/ProposalEditor.vue
-index 187cc97..3e8dce9 100644
+index c2c7671..4c759d9 100644
 --- a/node_modules/@nextcloud/app-calendar/src/views/Proposal/ProposalEditor.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/views/Proposal/ProposalEditor.vue
 @@ -213,8 +213,8 @@
