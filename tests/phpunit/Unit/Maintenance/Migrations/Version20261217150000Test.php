@@ -23,6 +23,7 @@ use OCA\CAFEVDB\Database\Doctrine\Migrations\AbstractMigration;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Maintenance\Migrations\Version20261217150000;
 use OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit;
+use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Query\Expression\ExpressionBuilder;
@@ -42,6 +43,7 @@ class Version20261217150000Test extends TestCase
   public function testDuplicatesAbortMigrationAndAreListed(): void
   {
     $connection = $this->connectionReturning(
+      [],
       [],
       [],
       [['project' => 'Spring', 'name' => 'Score', 'ids' => '1, 2', 'deleted' => 'no, yes']],
@@ -68,7 +70,7 @@ class Version20261217150000Test extends TestCase
     $options = [
       ['field_id' => '1', 'opt_key' => 'AB12', 'project' => 'Spring', 'field' => 'My Field', 'name' => 'Score A', 'is_file' => '1'],
     ];
-    $connection = $this->connectionReturning($fields, $options, [], []);
+    $connection = $this->connectionReturning([], $fields, $options, [], []);
     $migration = $this->migration($connection);
     $migration->up(new Schema());
 
@@ -79,7 +81,7 @@ class Version20261217150000Test extends TestCase
     self::assertSame(['ScoreA', 1, 'AB12'], $migration->getSql()[1]->getParameters());
 
     $fields[] = ['field_id' => '2', 'opt_key' => null, 'project' => 'Spring', 'field' => 'MyField', 'name' => 'MyField', 'is_file' => '0'];
-    $connection = $this->connectionReturning($fields, [], [], []);
+    $connection = $this->connectionReturning([], $fields, [], [], []);
     $migration = $this->migration($connection);
     $this->expectException(RuntimeException::class);
     $this->expectExceptionMessage('all map to the file-system name "MyField"');
@@ -92,7 +94,7 @@ class Version20261217150000Test extends TestCase
     $fields = [
       ['field_id' => '1', 'opt_key' => null, 'project' => 'Spring', 'field' => 'my field', 'name' => 'my field', 'is_file' => '1'],
     ];
-    $connection = $this->connectionReturning($fields, [], [], []);
+    $connection = $this->connectionReturning([], $fields, [], [], []);
     $migration = $this->migration($connection);
     $this->expectException(RuntimeException::class);
     $this->expectExceptionMessage('existing folders are named "myfield"');
@@ -121,6 +123,21 @@ class Version20261217150000Test extends TestCase
     self::assertSame('myfield', $changes['legacy'][0]['legacy']);
     self::assertCount(1, $changes['problems']);
     self::assertStringContainsString('--fix', $changes['problems'][0]);
+  }
+
+  /** @return void */
+  public function testPendingTranslationBecomesFieldNameWithoutFolderRename(): void
+  {
+    $translated = [['project' => 'Spring', 'field_id' => '1', 'field' => 'files', 'translation' => 'Dateien']];
+    $fields = [
+      ['field_id' => '1', 'opt_key' => null, 'project' => 'Spring', 'field' => 'files', 'name' => 'files', 'is_file' => '1'],
+    ];
+    $migration = $this->migration($this->connectionReturning($translated, $fields, [], [], []));
+    $migration->up(new Schema());
+
+    $sql = $migration->getSql();
+    self::assertCount(5, $sql);
+    self::assertSame(['Dateien', 1], $sql[0]->getParameters());
   }
 
   /** @return void */
@@ -192,7 +209,11 @@ class Version20261217150000Test extends TestCase
       fn(string $name) => str_replace(' ', '', $name),
     );
     $container = $this->createStub(ContainerInterface::class);
-    $container->method('get')->willReturn($service);
+    $config = $this->createStub(ConfigService::class);
+    $config->method('getAppLocale')->willReturn('de_DE.UTF-8');
+    $container->method('get')->willReturnCallback(
+      fn(string $id) => $id === ConfigService::class ? $config : $service,
+    );
     $migration = new Version20261217150000(
       $entityManager,
       $container,

@@ -17,6 +17,7 @@ use RuntimeException;
 
 use OCA\CAFEVDB\Database\Doctrine\Migrations\AbstractStructuralMigration;
 use OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit;
+use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Schema\Schema;
@@ -35,10 +36,16 @@ final class Version20261217150000 extends AbstractStructuralMigration
   {
     $connection = $this->entityManager->getConnection();
     $fieldsService = $this->appContainer->get(ProjectParticipantFieldsService::class);
+    // Database-file field names used to be translated, existing folders
+    // carry the translation in the app-locale which becomes the field name.
+    $locale = explode('.', $this->appContainer->get(ConfigService::class)->getAppLocale(), 2)[0];
     $changes = ParticipantFieldNameAudit::findFileSystemNameChanges(
       $connection,
       fn(string $name) => $fieldsService->normalizeFileSystemName($name),
       fn(string $name) => $fieldsService->legacyFileSystemName($name),
+      ParticipantFieldNameAudit::translationMap(
+        ParticipantFieldNameAudit::findTranslatedDatabaseFileNames($connection, $locale),
+      ),
     );
     $conflicts = array_merge(ParticipantFieldNameAudit::describeConflicts($connection), $changes['problems']);
     if (!empty($conflicts)) {
