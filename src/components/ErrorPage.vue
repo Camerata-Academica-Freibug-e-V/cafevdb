@@ -284,7 +284,7 @@ import {
 import { isNextcloudExceptionResponse } from '../types/ajax/php-exception-response.ts'
 import Console, { stackTraceOptions } from '../util/console.ts'
 
-const props = withDefaults(defineProps <{
+const props = withDefaults(defineProps<{
   error: Error | AxiosError | AxiosError<NextcloudExceptionLogEntry>
   initialView?: 'summary'|'details'|'report'
   noSummary?: boolean

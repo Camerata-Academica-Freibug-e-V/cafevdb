@@ -1,6 +1,6 @@
-/**
- * @copyright Copyright (c) 2026 Claus-Justus Heine
- * @license AGPL-3.0-or-later
+/*!
+ * SPDX-FileCopyrightText: 2026 Claus-Justus Heine
+ * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
 import type { IDialogButton, IDialogSeverity } from '@nextcloud/dialogs';
