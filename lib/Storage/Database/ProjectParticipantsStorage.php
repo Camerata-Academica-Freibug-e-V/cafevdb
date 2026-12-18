@@ -601,6 +601,10 @@ class ProjectParticipantsStorage extends Storage
   {
     // fetch the current file information based on the existing directory structure
     $currentFileInfo = $this->projectService->participantFileInfo($fieldDatum, newFile: null, includeDeleted: true);
+    if (empty($currentFileInfo)) {
+      // there is no document attached to this datum, hence nothing to rename.
+      return false;
+    }
 
     // fetch the target file information pretending it would be a new file
     $targetFileInfo = $this->projectService->participantFileInfo($fieldDatum, newFile: $currentFileInfo['file'], includeDeleted: true);
