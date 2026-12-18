@@ -120,7 +120,7 @@ class ParticipantFieldNameAudit
    *
    * @param Connection $connection
    *
-   * @return array<int, array{project: string, field_id: string, field: string, locale: string, entry_id: string, stale: string, expected: string}>
+   * @return array<int, array{project: string, field_id: string, field: string, locale: string, entry_id: string, stale: string, expected: string, stale_base: string}>
    */
   public static function findStaleDatabaseFileNames(Connection $connection): array
   {
@@ -162,6 +162,7 @@ class ParticipantFieldNameAudit
         'entry_id' => $row['entry_id'],
         'stale' => $row['name'],
         'expected' => $expected,
+        'stale_base' => $row['stale_base'],
       ];
     }
 
