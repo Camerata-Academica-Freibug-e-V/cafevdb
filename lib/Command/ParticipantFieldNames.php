@@ -60,6 +60,13 @@ class ParticipantFieldNames extends Command
         . 'Soft-deleted entries are included, as they take part in the unique indices.'
       )
       ->addOption(
+        'check-storage',
+        null,
+        InputOption::VALUE_NONE,
+        'Report for each participant which of the old, legacy and new folder names of the affected '
+        . 'fields exist in the cloud storage. Nothing is changed.'
+      )
+      ->addOption(
         'fix',
         null,
         InputOption::VALUE_NONE,
@@ -88,6 +95,22 @@ class ParticipantFieldNames extends Command
       fn(string $name) => $participantFieldsService->legacyFileSystemName($name),
     );
     $changes = $audit();
+
+    if ($input->getOption('check-storage')) {
+      $entries = array_merge($changes['legacy'], array_filter(
+        $changes['renames'],
+        fn($row) => empty(array_filter($changes['legacy'], fn($legacy) => $legacy['type'] === $row['type'] && $legacy['field_id'] === $row['field_id'] && $legacy['key'] === $row['key'])),
+      ));
+      $report = $participantFieldsService->checkFileSystemStorage($entries);
+      $output->writeln('<comment>' . $this->l->t('Existing folders in the cloud storage:') . '</comment>');
+      (new Table($output))
+        ->setHeaders(['Project', 'Field', 'Participant', 'Existing names'])
+        ->setRows(array_map(
+          fn($row) => [ $row['project'], $row['field'], $row['participant'], empty($row['existing']) ? '-' : implode(', ', $row['existing']) ],
+          $report,
+        ))
+        ->render();
+    }
 
     if ($input->getOption('fix') && !empty($changes['legacy'])) {
       $output->writeln('<comment>' . $this->l->t('Renaming existing folders and files to the normalized names:') . '</comment>');
