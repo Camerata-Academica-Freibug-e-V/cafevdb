@@ -1,0 +1,23 @@
+diff --git a/node_modules/@nextcloud/l10n/dist/chunks/lib-BJLTuxEv.mjs b/node_modules/@nextcloud/l10n/dist/chunks/lib-BJLTuxEv.mjs
+index 3e51096..f932653 100644
+--- a/node_modules/@nextcloud/l10n/dist/chunks/lib-BJLTuxEv.mjs
++++ b/node_modules/@nextcloud/l10n/dist/chunks/lib-BJLTuxEv.mjs
+@@ -304,7 +304,7 @@ function translate(app, text, placeholdersOrNumber, optionsOrNumber, options) {
+ 			else return optEscape(match);
+ 		});
+ 	};
+-	let translation = (options?.bundle ?? getAppTranslations(app)).translations[text] || text;
++	let translation = (allOptions?.bundle ?? getAppTranslations(app)).translations[text] || text;
+ 	translation = Array.isArray(translation) ? translation[0] : translation;
+ 	if (typeof vars === "object" || number !== void 0) return optSanitize(_build(translation, vars, number));
+ 	else return optSanitize(translation);
+@@ -351,7 +351,8 @@ async function loadTranslations(appName, callback) {
+ 	}
+ 	let response;
+ 	try {
+-		const url = generateFilePath(appName, "l10n", getLanguage() + ".json");
++		const language = getLanguage().replace('-', '_');
++		const url = generateFilePath(appName, "l10n", language + ".json");
+ 		response = await fetch(url);
+ 	} catch (error) {
+ 		throw new Error("Network error", { cause: error });
