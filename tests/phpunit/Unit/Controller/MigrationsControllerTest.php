@@ -44,7 +44,6 @@ use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationExcept
 /** Test the failing migration path of the MigrationsController. */
 #[Attributes\CoversClass(Controller\MigrationsController::class)]
 #[Attributes\UsesClass(ApplyMigrationsResponse::class)]
-#[Attributes\UsesClass(EnduserNotificationException::class)]
 #[Attributes\UsesClass(ToolkitEnduserNotificationException::class)]
 class MigrationsControllerTest extends TestCase
 {
