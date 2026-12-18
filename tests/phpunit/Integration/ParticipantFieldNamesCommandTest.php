@@ -64,7 +64,7 @@ class ParticipantFieldNamesCommandTest extends TestCase
         self::LOCALE,
       );
       self::assertSame(
-        [[ 'project' => $this->project->getName(), 'field_id' => (string)$files->getId(), 'field' => 'files', 'translation' => 'Dateien' ]],
+        [[ 'project' => $this->project->getName(), 'field_id' => $files->getId(), 'field' => 'files', 'translation' => 'Dateien' ]],
         $found,
       );
     });
@@ -78,14 +78,14 @@ class ParticipantFieldNamesCommandTest extends TestCase
       $this->translate($field, 'Dateien');
 
       $tester = $this->tester();
-      self::assertSame(0, $this->runCommand($tester, []));
+      self::assertSame(0, $this->runCommand($tester, []), $tester->getDisplay());
       self::assertStringContainsString('Dateien', $tester->getDisplay());
       self::assertSame('files', $this->storedName($field));
 
-      self::assertSame(0, $this->runCommand($tester, [ '--fix' => true, '--dry-run' => true ]));
+      self::assertSame(0, $this->runCommand($tester, [ '--fix' => true, '--dry-run' => true ]), $tester->getDisplay());
       self::assertSame('files', $this->storedName($field));
 
-      self::assertSame(0, $this->runCommand($tester, [ '--fix' => true ]));
+      self::assertSame(0, $this->runCommand($tester, [ '--fix' => true ]), $tester->getDisplay());
       self::assertSame('Dateien', $this->storedName($field));
     });
   }

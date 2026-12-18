@@ -140,6 +140,7 @@ class ParticipantFieldNames extends Command
         if ($normalized !== $newName) {
           $status = 'not a normalized file-system name, rename manually';
         } elseif ($this->fieldNameTaken($fieldId, $newName)) {
+          $status = 'name already in use in the project';
         } elseif ($fix && !$dryRun) {
           $update = $connection->createQueryBuilder();
           $update
