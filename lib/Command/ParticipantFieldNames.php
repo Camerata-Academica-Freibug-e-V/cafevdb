@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace OCA\CAFEVDB\Command;
 
+use Throwable;
+
 use OCP\IL10N;
 use OCP\IUserManager;
 use OCP\IUserSession;
@@ -25,6 +27,8 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
 use OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit;
+use OCA\CAFEVDB\PageRenderer\DatabaseTables;
+use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Service\ProjectParticipantFieldsService;
 
 /**
@@ -70,9 +74,12 @@ class ParticipantFieldNames extends Command
         'fix',
         null,
         InputOption::VALUE_NONE,
-        'Rename the existing folders and files carrying legacy names (e.g. "files" -> "Files"), '
+        'Rename database-file fields to their translation in the app-locale and rename the existing '
+        . 'folders and files carrying legacy names (e.g. "files" -> "Files"), '
         . 'together with the field names and option labels, to the normalized file-system names.'
-      );
+      )
+      ->addOption('locale', null, InputOption::VALUE_REQUIRED, 'Locale of the field-name translations to use, defaults to the orchestra locale.')
+      ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Together with --fix only show the field renames, do not apply them.');
   }
 
   /** {@inheritdoc} */
@@ -84,11 +91,60 @@ class ParticipantFieldNames extends Command
     }
 
     $connection = $this->entityManager->getConnection();
+    $participantFieldsService = $this->appContainer->get(ProjectParticipantFieldsService::class);
+
+    $locale = $input->getOption('locale')
+      ?: explode('.', $this->appContainer->get(ConfigService::class)->getAppLocale(), 2)[0];
+    $translated = ParticipantFieldNameAudit::findTranslatedDatabaseFileNames($connection, $locale);
+    if (!empty($translated)) {
+      $dryRun = (bool)$input->getOption('dry-run');
+      $fix = (bool)$input->getOption('fix');
+      $output->writeln('<comment>' . $this->l->t('Database-file fields with a translated name in the locale "%s":', $locale) . '</comment>');
+      $failures = 0;
+      $rows = [];
+      foreach ($translated as $row) {
+        $fieldId = (int)$row['field_id'];
+        $newName = $row['translation'];
+        $status = $fix ? ($dryRun ? 'dry run' : 'renamed') : 'pending';
+        try {
+          $normalized = $participantFieldsService->normalizeFileSystemName($newName);
+        } catch (Throwable $t) {
+          $normalized = null;
+        }
+        if ($normalized !== $newName) {
+          $status = 'not a normalized file-system name, rename manually';
+        } elseif ((int)$connection->fetchOne(
+          'SELECT COUNT(*) FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE
+          . ' WHERE project_id = (SELECT project_id FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' WHERE id = ?)'
+          . ' AND id <> ? AND name COLLATE utf8mb4_bin = ? COLLATE utf8mb4_bin',
+          [ $fieldId, $fieldId, $newName ],
+        ) > 0) {
+          $status = 'name already used by another field of the project, rename manually';
+        } elseif ($fix && !$dryRun) {
+          $connection->executeStatement(
+            'UPDATE ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' SET name = ? WHERE id = ?',
+            [ $newName, $fieldId ],
+          );
+        }
+        if (!in_array($status, [ 'pending', 'dry run', 'renamed' ])) {
+          $failures++;
+        }
+        $rows[] = [ $row['project'], $fieldId, $row['field'], $newName, $status ];
+      }
+      (new Table($output))
+        ->setHeaders(['Project', 'Field id', 'Field name', 'Translated name', 'Status'])
+        ->setRows($rows)
+        ->render();
+      if (!$fix) {
+        $output->writeln($this->l->t('Use the option "--fix" to rename the fields to their translated names.'));
+      } elseif ($failures > 0) {
+        return 1;
+      }
+    }
 
     $fields = ParticipantFieldNameAudit::findDuplicateFields($connection);
     $options = ParticipantFieldNameAudit::findDuplicateOptions($connection);
 
-    $participantFieldsService = $this->appContainer->get(ProjectParticipantFieldsService::class);
     $audit = fn() => ParticipantFieldNameAudit::findFileSystemNameChanges(
       $connection,
       fn(string $name) => $participantFieldsService->normalizeFileSystemName($name),
