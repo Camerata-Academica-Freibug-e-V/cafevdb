@@ -81,6 +81,8 @@ class MigrationsController extends Controller
     $unapplied = $this->migrationsService->getUnapplied();
     $applied = [];
     foreach (array_keys($unapplied) as $version) {
+      // numeric version strings are turned into integer array keys
+      $version = (string)$version;
       try {
         $this->migrationsService->apply($version);
         $applied[] = $version;
@@ -106,7 +108,7 @@ class MigrationsController extends Controller
             'The following migration has successfully been applied: "%1$s".',
             'The following migrations have successfully been applied: "%1$s".',
             count($applied),
-            join(', ', $applied),
+            [ join(', ', $applied) ],
           );
         }
         $remaining = array_diff(array_keys($unapplied), [ $version, ...$applied ]);
@@ -119,7 +121,7 @@ class MigrationsController extends Controller
     return new DTO\ApplyMigrationsResponse(
       payload: $unapplied,
       handled: $applied,
-      failing: [],
+      failing: null,
     )->response();
   }
 }
