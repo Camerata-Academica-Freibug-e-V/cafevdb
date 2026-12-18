@@ -54,7 +54,7 @@ class DatabaseFileFolders extends Command
     $this
       ->setName($this->appName . ':projects:db-file-folders')
       ->setDescription(
-        'Read-only audit of database-file field folders which are out of sync with the field names because '
+        'Read-only audit of database-file field folders and files which are out of sync with the field names because '
         . 'they are named after a stale translation of the field name.'
       );
   }
@@ -67,21 +67,32 @@ class DatabaseFileFolders extends Command
       return $result;
     }
 
-    $stale = ParticipantFieldNameAudit::findStaleDatabaseFileFolders($this->entityManager->getConnection());
+    $connection = $this->entityManager->getConnection();
+    $stale = ParticipantFieldNameAudit::findStaleDatabaseFileFolders($connection);
+    $files = ParticipantFieldNameAudit::findStaleDatabaseFileNames($connection);
 
-    if (empty($stale)) {
-      $output->writeln('<info>' . $this->l->t('No folders named after stale field-name translations found.') . '</info>');
+    if (empty($stale) && empty($files)) {
+      $output->writeln('<info>' . $this->l->t('No folders or files named after stale field-name translations found.') . '</info>');
       return 0;
     }
 
-    $output->writeln('<error>' . $this->l->t('Folders named after stale translations of the field name:') . '</error>');
-    (new Table($output))
-      ->setHeaders(['Project', 'Field id', 'Field name', 'Locale', 'Stale folder name', 'Dir-entry ids', 'Folder with current name exists'])
-      ->setRows(array_map(fn($row) => array_values($row), $stale))
-      ->render();
-    $output->writeln($this->l->t(
-      'The folders should be named like the field name. Rename them, or merge them manually if a folder with the current name already exists.'
-    ));
+    if (!empty($stale)) {
+      $output->writeln('<error>' . $this->l->t('Folders named after stale translations of the field name:') . '</error>');
+      (new Table($output))
+        ->setHeaders(['Project', 'Field id', 'Field name', 'Locale', 'Stale folder name', 'Dir-entry ids', 'Folder with current name exists'])
+        ->setRows(array_map(fn($row) => array_values($row), $stale))
+        ->render();
+      $output->writeln($this->l->t(
+        'The folders should be named like the field name. Rename them, or merge them manually if a folder with the current name already exists.'
+      ));
+    }
+    if (!empty($files)) {
+      $output->writeln('<error>' . $this->l->t('Files of single-value fields named after stale translations of the field name:') . '</error>');
+      (new Table($output))
+        ->setHeaders(['Project', 'Field id', 'Field name', 'Locale', 'Dir-entry id', 'Stale file name', 'Expected file name'])
+        ->setRows(array_map(fn($row) => array_values($row), $files))
+        ->render();
+    }
 
     return 1;
   }

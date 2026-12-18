@@ -18,6 +18,7 @@ use Throwable;
 
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
+use OCA\CAFEVDB\Service\MusicianService;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Connection;
 
 /**
@@ -109,6 +110,62 @@ class ParticipantFieldNameAudit
        ORDER BY p.name, f.name, t.locale',
       [ Entities\ProjectParticipantField::class ],
     );
+  }
+
+  /**
+   * Find files of fields with multiplicity "simple" which are named after a
+   * stale translation of the field name. Those files reside directly in the
+   * participant's storage root and are named "FIELDNAME-USERSLUG.EXT", see
+   * MusicianService::slugifyFileName().
+   *
+   * @param Connection $connection
+   *
+   * @return array<int, array{project: string, field_id: string, field: string, locale: string, entry_id: string, stale: string, expected: string}>
+   */
+  public static function findStaleDatabaseFileNames(Connection $connection): array
+  {
+    $candidates = $connection->fetchAllAssociative(
+      'SELECT p.name AS project, f.id AS field_id, f.name AS field, t.locale AS locale,
+         t.content AS stale_base, m.user_id_slug AS slug, de.id AS entry_id, de.name AS name
+       FROM ' . DatabaseTables::FIELD_TRANSLATIONS_TABLE . ' t
+       INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f
+         ON t.foreign_key = CAST(f.id AS CHAR)
+       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
+       INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANTS_TABLE . ' pp ON pp.project_id = f.project_id
+       INNER JOIN Musicians m ON m.id = pp.musician_id
+       INNER JOIN ' . DatabaseTables::DATABASE_STORAGES_TABLE . ' s ON s.id = pp.database_documents_id
+       INNER JOIN ' . DatabaseTables::DATABASE_STORAGE_DIR_ENTRIES_TABLE . ' de
+         ON de.parent_id = s.root_id AND de.type = "file"
+         AND LEFT(de.name COLLATE utf8mb4_bin, CHAR_LENGTH(t.content) + 1) = CONCAT(t.content, "-") COLLATE utf8mb4_bin
+       WHERE t.object_class = ? AND t.field = "name"
+         AND f.data_type = "db-file" AND f.multiplicity = "simple"
+         AND t.content COLLATE utf8mb4_bin <> f.name COLLATE utf8mb4_bin
+       ORDER BY p.name, f.name, t.locale, de.id',
+      [ Entities\ProjectParticipantField::class ],
+    );
+
+    $result = [];
+    foreach ($candidates as $row) {
+      $stale = MusicianService::slugifyFileName($row['stale_base'], (string)$row['slug'], ignoreExtension: true);
+      $baseName = pathinfo($row['name'], PATHINFO_FILENAME);
+      if ($baseName !== $stale) {
+        continue;
+      }
+      $extension = pathinfo($row['name'], PATHINFO_EXTENSION);
+      $expected = MusicianService::slugifyFileName($row['field'], (string)$row['slug'], ignoreExtension: true)
+        . ($extension === '' ? '' : '.' . $extension);
+      $result[] = [
+        'project' => $row['project'],
+        'field_id' => $row['field_id'],
+        'field' => $row['field'],
+        'locale' => $row['locale'],
+        'entry_id' => $row['entry_id'],
+        'stale' => $row['name'],
+        'expected' => $expected,
+      ];
+    }
+
+    return $result;
   }
 
   /**
