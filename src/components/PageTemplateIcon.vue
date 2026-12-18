@@ -48,7 +48,7 @@ import DefaultIcon from 'vue-material-design-icons/Table.vue'
 import ProjectParticipantFieldsIcon from 'vue-material-design-icons/TableAccount.vue'
 import InstrumentsIcon from 'vue-material-design-icons/Trumpet.vue'
 
-const props = defineProps <{ pageTemplate: string }>()
+const props = defineProps<{ pageTemplate: string }>()
 
 const icon = computed(() => {
   switch (props.pageTemplate) {
