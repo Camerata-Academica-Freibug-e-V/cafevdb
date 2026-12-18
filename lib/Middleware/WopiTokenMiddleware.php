@@ -56,8 +56,7 @@ class WopiTokenMiddleware extends Middleware
     try {
       $this->appContainer->get(WopiTokenService::class)->provideCredentials($data['token']);
     } catch (Throwable $exception) {
-      // Provider exceptions can contain the token or its derived passphrase.
-      $this->logger->error('Unable to provision WOPI credentials: ' . $exception::class);
+      $this->logException($exception, 'Unable to provision WOPI credentials.');
       return new DataResponse(['message' => 'Unable to prepare database-backed document access.'], 500);
     }
     return $response;
