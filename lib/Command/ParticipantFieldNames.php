@@ -126,6 +126,11 @@ class ParticipantFieldNames extends Command
         $output->writeln('<info>' . $this->l->t('Renamed %d entries.', $count) . '</info>');
       } catch (\Throwable $t) {
         $output->writeln('<error>' . $this->l->t('Renaming failed: %s', $t->getMessage()) . '</error>');
+        if ($output->isVerbose()) {
+          for ($e = $t; $e !== null; $e = $e->getPrevious()) {
+            $output->writeln(get_class($e) . ': ' . $e->getMessage() . "\n" . $e->getTraceAsString());
+          }
+        }
         return 1;
       }
       $changes = $audit();
