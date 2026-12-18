@@ -37,16 +37,22 @@ class ParticipantFieldNameAudit
    */
   public static function findDuplicateFields(Connection $connection): array
   {
-    return $connection->fetchAllAssociative(
-      'SELECT p.name AS project, f.name AS name,
-         GROUP_CONCAT(f.id ORDER BY f.id SEPARATOR ", ") AS ids,
-         GROUP_CONCAT(IF(f.deleted IS NULL, "no", "yes") ORDER BY f.id SEPARATOR ", ") AS deleted
-       FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f
-       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       GROUP BY f.project_id, f.name COLLATE utf8mb4_bin
-       HAVING COUNT(*) > 1
-       ORDER BY p.name, f.name'
-    );
+    $qb = $connection->createQueryBuilder();
+    return $qb
+      ->select(
+        'p.name AS project',
+        'f.name AS name',
+        'GROUP_CONCAT(f.id ORDER BY f.id SEPARATOR ", ") AS ids',
+        'GROUP_CONCAT(IF(f.deleted IS NULL, "no", "yes") ORDER BY f.id SEPARATOR ", ") AS deleted',
+      )
+      ->from(DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE, 'f')
+      ->innerJoin('f', DatabaseTables::PROJECTS_TABLE, 'p', 'p.id = f.project_id')
+      ->groupBy('f.project_id', 'f.name COLLATE utf8mb4_bin')
+      ->having('COUNT(*) > 1')
+      ->orderBy('p.name')
+      ->addOrderBy('f.name')
+      ->executeQuery()
+      ->fetchAllAssociative();
   }
 
   /**
@@ -56,18 +62,26 @@ class ParticipantFieldNameAudit
    */
   public static function findDuplicateOptions(Connection $connection): array
   {
-    return $connection->fetchAllAssociative(
-      'SELECT p.name AS project, f.name AS field, o.label AS label,
-         GROUP_CONCAT(BIN2UUID(o.`key`) ORDER BY o.`key` SEPARATOR ", ") AS `keys`,
-         GROUP_CONCAT(IF(o.deleted IS NULL, "no", "yes") ORDER BY o.`key` SEPARATOR ", ") AS deleted
-       FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE . ' o
-       INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f ON f.id = o.field_id
-       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       WHERE o.label IS NOT NULL
-       GROUP BY o.field_id, o.label COLLATE utf8mb4_bin
-       HAVING COUNT(*) > 1
-       ORDER BY p.name, f.name, o.label'
-    );
+    $qb = $connection->createQueryBuilder();
+    return $qb
+      ->select(
+        'p.name AS project',
+        'f.name AS field',
+        'o.label AS label',
+        'GROUP_CONCAT(BIN2UUID(o.`key`) ORDER BY o.`key` SEPARATOR ", ") AS `keys`',
+        'GROUP_CONCAT(IF(o.deleted IS NULL, "no", "yes") ORDER BY o.`key` SEPARATOR ", ") AS deleted',
+      )
+      ->from(DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE, 'o')
+      ->innerJoin('o', DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE, 'f', 'f.id = o.field_id')
+      ->innerJoin('f', DatabaseTables::PROJECTS_TABLE, 'p', 'p.id = f.project_id')
+      ->where($qb->expr()->isNotNull('o.label'))
+      ->groupBy('o.field_id', 'o.label COLLATE utf8mb4_bin')
+      ->having('COUNT(*) > 1')
+      ->orderBy('p.name')
+      ->addOrderBy('f.name')
+      ->addOrderBy('o.label')
+      ->executeQuery()
+      ->fetchAllAssociative();
   }
 
   /**
@@ -154,22 +168,39 @@ class ParticipantFieldNameAudit
   public static function findFileSystemNameChanges(Connection $connection, Closure $normalize, Closure $legacy): array
   {
     $dataTypes = '"cloud-file", "cloud-folder", "db-file"';
-    $fields = $connection->fetchAllAssociative(
-      'SELECT f.id AS field_id, NULL AS opt_key, p.name AS project, f.name AS field, f.name AS name,
-         f.data_type IN (' . $dataTypes . ') AS is_file
-       FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f
-       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       ORDER BY f.id'
-    );
-    $options = $connection->fetchAllAssociative(
-      'SELECT o.field_id AS field_id, HEX(o.`key`) AS opt_key, p.name AS project, f.name AS field, o.label AS name,
-         (f.data_type IN (' . $dataTypes . ') AND f.multiplicity <> "simple") AS is_file
-       FROM ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE . ' o
-       INNER JOIN ' . DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE . ' f ON f.id = o.field_id
-       INNER JOIN ' . DatabaseTables::PROJECTS_TABLE . ' p ON p.id = f.project_id
-       WHERE o.label IS NOT NULL
-       ORDER BY o.field_id, o.`key`'
-    );
+    $qb = $connection->createQueryBuilder();
+    $fields = $qb
+      ->select(
+        'f.id AS field_id',
+        'NULL AS opt_key',
+        'p.name AS project',
+        'f.name AS field',
+        'f.name AS name',
+        'f.data_type IN (' . $dataTypes . ') AS is_file',
+      )
+      ->from(DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE, 'f')
+      ->innerJoin('f', DatabaseTables::PROJECTS_TABLE, 'p', 'p.id = f.project_id')
+      ->orderBy('f.id')
+      ->executeQuery()
+      ->fetchAllAssociative();
+    $qb = $connection->createQueryBuilder();
+    $options = $qb
+      ->select(
+        'o.field_id AS field_id',
+        'HEX(o.`key`) AS opt_key',
+        'p.name AS project',
+        'f.name AS field',
+        'o.label AS name',
+        '(f.data_type IN (' . $dataTypes . ') AND f.multiplicity <> "simple") AS is_file',
+      )
+      ->from(DatabaseTables::PROJECT_PARTICIPANT_FIELDS_OPTIONS_TABLE, 'o')
+      ->innerJoin('o', DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE, 'f', 'f.id = o.field_id')
+      ->innerJoin('f', DatabaseTables::PROJECTS_TABLE, 'p', 'p.id = f.project_id')
+      ->where($qb->expr()->isNotNull('o.label'))
+      ->orderBy('o.field_id')
+      ->addOrderBy('o.`key`')
+      ->executeQuery()
+      ->fetchAllAssociative();
 
     $renames = [];
     $legacyEntries = [];
