@@ -121,7 +121,18 @@ class ParticipantFieldNames extends Command
 
     $locale = $input->getOption('locale')
       ?: explode('.', $this->appContainer->get(ConfigService::class)->getAppLocale(), 2)[0];
-    $translated = ParticipantFieldNameAudit::findTranslatedDatabaseFileNames($connection, $locale);
+    // Translations whose normalized name is already installed, e.g. by the
+    // migration, need no further action.
+    $translated = array_values(array_filter(
+      ParticipantFieldNameAudit::findTranslatedDatabaseFileNames($connection, $locale),
+      function(array $row) use ($participantFieldsService): bool {
+        try {
+          return $participantFieldsService->normalizeFileSystemName($row['translation']) !== $row['field'];
+        } catch (Throwable $t) {
+          return true;
+        }
+      },
+    ));
     if (!empty($translated)) {
       $dryRun = (bool)$input->getOption('dry-run');
       $fix = (bool)$input->getOption('fix');
