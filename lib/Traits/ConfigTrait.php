@@ -892,16 +892,7 @@ trait ConfigTrait
    */
   protected function getPoBoxSubFolderDefaultName(string $configKey):string
   {
-    if ($configKey === ConfigConstants::PO_BOX_INCOMING_FOLDER) {
-      // TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
-      // TRANSLATORS: (orchestra/post-box/) which receives public uploads,
-      // TRANSLATORS: i.e. incoming data.
-      return $this->appL10n()->t('incoming');
-    }
-    // TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
-    // TRANSLATORS: (orchestra/post-box/) which holds data provided to others,
-    // TRANSLATORS: i.e. outgoing data.
-    return $this->appL10n()->t('outgoing');
+    return $this->configService->getPoBoxSubFolderDefaultName($configKey);
   }
 
   /** @return string Image web-path to the app-icon. */

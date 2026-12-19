@@ -876,6 +876,31 @@ class ConfigCheckService
   }
 
   /**
+   * Rename a folder below the share owner's home. The node is moved inside
+   * its storage, so existing shares of the folder survive.
+   *
+   * @param string $from Path of the folder relative to the share owner's home.
+   *
+   * @param string $to New path of the folder relative to the share owner's home.
+   *
+   * @return bool @c true if the folder has been renamed, @c false if the
+   * source does not exist or the target is already in use.
+   */
+  public function renameFolder(string $from, string $to):bool
+  {
+    $shareOwner = $this->getConfigValue(ConfigConstants::SHARE_OWNER_KEY);
+
+    return $this->sudo($shareOwner, function(string $shareOwner) use ($from, $to) {
+      $userFolder = $this->rootFolder->getUserFolder($shareOwner);
+      if (!$userFolder->nodeExists($from) || $userFolder->nodeExists($to)) {
+        return false;
+      }
+      $userFolder->get($from)->move($userFolder->getPath() . '/' . ltrim($to, '/'));
+      return true;
+    });
+  }
+
+  /**
    * Check for the existence of the shared folder and create it when
    * not found.
    *

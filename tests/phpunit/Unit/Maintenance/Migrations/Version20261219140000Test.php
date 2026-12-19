@@ -33,4 +33,11 @@ class Version20261219140000Test extends TestCase
     $this->expectException(RuntimeException::class);
     Version20261219140000::commonFirstComponent(['postbox/incoming', 'outbox']);
   }
+
+  /** @return void */
+  public function testSubFolderName(): void
+  {
+    self::assertSame('Eingang', Version20261219140000::subFolderName('Postfach/Eingang'));
+    self::assertNull(Version20261219140000::subFolderName('Postfach'));
+  }
 }
