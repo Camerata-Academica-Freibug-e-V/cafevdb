@@ -33,6 +33,7 @@
     <post-migration>
       <step>OCA\CAFEVDB\Migration\RegisterMimeTypes</step>
       <step>OCA\CAFEVDB\Migration\RecordModificationTimes</step>
+      <step>OCA\CAFEVDB\Migration\ConfigurePoBoxFolder</step>
     </post-migration>
   </repair-steps>
   <!--
