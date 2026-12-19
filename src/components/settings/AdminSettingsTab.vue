@@ -46,14 +46,14 @@
             <NcTextField :id="field.key"
                          :label="field.label"
                          :modelValue="String(values[field.key] ?? '')"
-                         :disabled="saving[field.key] || (!!saved[field.key] && !force[field.key])"
+                         :disabled="(field.type === 'folder' ? folderSaving() : saving[field.key]) || (!!saved[field.key] && !force[field.key])"
                          @update:modelValue="values[field.key] = $event"
             />
             <span v-if="field.suffix" class="admin-setting-affix">{{ affix(field.suffix) }}</span>
             <NcCheckboxRadioSwitch v-model="force[field.key]">
               {{ t(appId, 'force') }}
             </NcCheckboxRadioSwitch>
-            <NcButton :disabled="saving[field.key] || (!values[field.key] && field.type === 'owner')"
+            <NcButton :disabled="(field.type === 'folder' ? folderSaving() : saving[field.key]) || (!values[field.key] && field.type === 'owner')"
                       @click="save(field, values[field.key], true)"
             >
               {{ t(appId, field.type === 'folder' || field.type === 'owner' ? 'Check' : 'Set') }}
@@ -144,6 +144,7 @@
             />
           </template>
         </div>
+        <slot :name="`after-${field.key}`" :settings="saved" />
       </template>
       <slot v-if="group.slot" :name="group.slot" />
     </div>
@@ -187,7 +188,7 @@ export type AdminSettingGroup = {
 }
 
 const props = defineProps<{ entry: TabEntry, groups: AdminSettingGroup[] }>()
-const emit = defineEmits<{ error: [error: Error], saved: [key: string, value: unknown] }>()
+const emit = defineEmits<{ error: [error: Error], saved: [key: string, value: unknown, data: Record<string, unknown>] }>()
 
 const initialState = getInitialState<{ [key: string]: unknown }>({
   section: 'adminSettings',
@@ -213,6 +214,10 @@ const setFieldValue = (field: AdminSettingField, value: unknown, downloadLink = 
 }
 const affix = (value: Affix) => typeof value === 'function' ? value(saved) : value
 const saving = reactive<Record<string, boolean>>({})
+// Folder settings depend on each other, so do not allow overlapping saves.
+const folderSaving = () => props.groups.some((group) => group.fields.some(
+  (other) => other.type === 'folder' && saving[other.key],
+))
 const force = reactive<Record<string, boolean>>({})
 
 const selectedOption = (field: AdminSettingField) =>
@@ -282,7 +287,7 @@ const save = async (field: AdminSettingField, value: unknown, forceSubmit = fals
     }
     syncRelatedFields(field, response.data)
     showSettingFeedback(response.data, field.label)
-    emit('saved', field.key, values[field.key])
+    emit('saved', field.key, values[field.key], response.data)
   } catch (error) {
     values[field.key] = previous
     handleSettingError(error, (forwarded) => emit('error', forwarded))

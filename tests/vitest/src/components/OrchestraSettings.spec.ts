@@ -91,6 +91,8 @@ vi.mock('@nextcloud/vue', () => ({
 }));
 vi.mock('../../../../src/components/settings/WysiwygField.vue', () => ({ default: {} }));
 vi.mock('../../../../src/config.ts', () => ({ appName: 'cafevdb' }));
+vi.mock('../../../../src/event-bus-events.ts', () => ({ PO_BOX_FOLDER_NAMES_CHANGED: 'po-box-folder-names-changed' }));
+vi.mock('@rotdrop/async-nextcloud-event-bus', () => ({ emit: vi.fn(), subscribe: vi.fn(), unsubscribe: vi.fn() }));
 vi.mock('../../../../src/app/settings-urls.ts', () => ({ getAppUrl: vi.fn() }));
 vi.mock('../../../../src/services/admin-settings.ts', () => ({ getAdminSetting: vi.fn(), setAdminSetting: mocks.setAdminSetting }));
 vi.mock('../../../../src/services/setting-feedback.ts', () => ({

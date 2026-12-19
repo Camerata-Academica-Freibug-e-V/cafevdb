@@ -51,6 +51,7 @@ import type { TabEntry } from './settings-tree.ts'
 import { showSuccess } from '@nextcloud/dialogs'
 import { translate as t } from '@nextcloud/l10n'
 import { NcButton, NcNoteCard, NcPasswordField } from '@nextcloud/vue'
+import { emit as asyncEmit } from '@rotdrop/async-nextcloud-event-bus'
 import { reactive, ref } from 'vue'
 import AdminSettingsTab from './AdminSettingsTab.vue'
 import LocaleInfo from './LocaleInfo.vue'
@@ -63,6 +64,7 @@ import {
   ORCHESTRA_NAME_KEY,
 } from '../../../build/ts-types/php-modules/Settings/ConfigConstants.ts'
 import { appName as appId } from '../../config.ts'
+import { PO_BOX_FOLDER_NAMES_CHANGED } from '../../event-bus-events.ts'
 import { getAdminSetting, getLocaleInfo, setAdminSetting } from '../../services/admin-settings.ts'
 import { handleSettingError } from '../../services/setting-feedback.ts'
 import getInitialState from '../../toolkit/util/initial-state.ts'
@@ -82,10 +84,14 @@ const localeInfo = reactive({
   currencyCode: state?.orchestraCurrencyCode ?? '',
   dateTimeZone: state?.dateTimeZone ?? 'UTC',
 })
-const onSaved = async (key: string) => {
+const onSaved = async (key: string, _value: unknown, data: Record<string, unknown>) => {
   if (key !== ORCHESTRA_LOCALE_KEY) {
     return
   }
+  asyncEmit(PO_BOX_FOLDER_NAMES_CHANGED, {
+    incoming: String(data.poBoxIncomingFolderName ?? ''),
+    outgoing: String(data.poBoxOutgoingFolderName ?? ''),
+  })
   try {
     Object.assign(localeInfo, (await getLocaleInfo('app')).data)
   } catch (error) {
