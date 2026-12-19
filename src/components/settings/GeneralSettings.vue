@@ -63,6 +63,15 @@ import {
   ORCHESTRA_LOCALE_KEY,
   ORCHESTRA_NAME_KEY,
 } from '../../../build/ts-types/php-modules/Settings/ConfigConstants.ts'
+import {
+  DATE_TIME_ZONE,
+  LOCALE_OPTIONS,
+  ORCHESTRA_CURRENCY_CODE,
+  ORCHESTRA_CURRENCY_SYMBOL,
+  PO_BOX_INCOMING_FOLDER_NAME,
+  PO_BOX_OUTGOING_FOLDER_NAME,
+  SECTION_ADMIN_SETTINGS,
+} from '../../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
 import { appName as appId } from '../../config.ts'
 import { PO_BOX_FOLDER_NAMES_CHANGED } from '../../event-bus-events.ts'
 import { getAdminSetting, getLocaleInfo, setAdminSetting } from '../../services/admin-settings.ts'
@@ -72,25 +81,25 @@ import getInitialState from '../../toolkit/util/initial-state.ts'
 const props = defineProps<{ entry: TabEntry }>()
 const emit = defineEmits<{ error: [error: Error] }>()
 const state = getInitialState<{
-  localeOptions?: Array<{ value: string, name: string }>
-  orchestraLocale?: string
-  orchestraCurrencySymbol?: string
-  orchestraCurrencyCode?: string
-  dateTimeZone?: string
-}>({ section: 'adminSettings', defaults: {} })
+  [LOCALE_OPTIONS]?: Array<{ value: string, name: string }>
+  [ORCHESTRA_LOCALE_KEY]?: string
+  [ORCHESTRA_CURRENCY_SYMBOL]?: string
+  [ORCHESTRA_CURRENCY_CODE]?: string
+  [DATE_TIME_ZONE]?: string
+}>({ section: SECTION_ADMIN_SETTINGS, defaults: {} })
 const localeInfo = reactive({
-  localeSymbol: state?.orchestraLocale ?? '',
-  currencySymbol: state?.orchestraCurrencySymbol ?? '',
-  currencyCode: state?.orchestraCurrencyCode ?? '',
-  dateTimeZone: state?.dateTimeZone ?? 'UTC',
+  localeSymbol: state?.[ORCHESTRA_LOCALE_KEY] ?? '',
+  currencySymbol: state?.[ORCHESTRA_CURRENCY_SYMBOL] ?? '',
+  currencyCode: state?.[ORCHESTRA_CURRENCY_CODE] ?? '',
+  dateTimeZone: state?.[DATE_TIME_ZONE] ?? 'UTC',
 })
 const onSaved = async (key: string, _value: unknown, data: Record<string, unknown>) => {
   if (key !== ORCHESTRA_LOCALE_KEY) {
     return
   }
   asyncEmit(PO_BOX_FOLDER_NAMES_CHANGED, {
-    incoming: String(data.poBoxIncomingFolderName ?? ''),
-    outgoing: String(data.poBoxOutgoingFolderName ?? ''),
+    incoming: String(data[PO_BOX_INCOMING_FOLDER_NAME] ?? ''),
+    outgoing: String(data[PO_BOX_OUTGOING_FOLDER_NAME] ?? ''),
   })
   try {
     Object.assign(localeInfo, (await getLocaleInfo('app')).data)
@@ -98,7 +107,7 @@ const onSaved = async (key: string, _value: unknown, data: Record<string, unknow
     handleSettingError(error, (forwarded) => emit('error', forwarded))
   }
 }
-const localeOptions = (state?.localeOptions ?? []).map(({ value, name }) => ({ value, label: name }))
+const localeOptions = (state?.[LOCALE_OPTIONS] ?? []).map(({ value, name }) => ({ value, label: name }))
 
 const field = (key: string, label: string, type: AdminSettingField['type'] = 'text'): AdminSettingField => ({
   key,

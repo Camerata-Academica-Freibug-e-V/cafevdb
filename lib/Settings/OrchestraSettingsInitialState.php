@@ -29,6 +29,8 @@ use Throwable;
 
 use OCP\IInitialStateService;
 
+use OCA\RotDrop\DevScripts\PhpToTypeScript;
+
 use OCA\CAFEVDB\AddressBook\AddressBookProvider;
 use OCA\CAFEVDB\Common\Util;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipationStatus as ParticipationStatus;
@@ -44,12 +46,40 @@ use OCA\CAFEVDB\Wrapped\Carbon\CarbonImmutable;
 use OCA\CAFEVDB\Wrapped\Cmixin\BusinessDay;
 
 /** Initial state for the orchestra configuration. */
+#[PhpToTypeScript\Attributes\TypeScript]
 class OrchestraSettingsInitialState
 {
   use \OCA\CAFEVDB\Traits\ConfigTrait;
   use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\ResponseTrait;
 
   public const CSP_FAILURE_REPORTING_KEY = 'cspfailurereporting';
+  public const SECTION_ADMIN_SETTINGS = 'adminSettings';
+  public const SECTION_ORCHESTRA_SETTINGS = 'orchestraSettings';
+  public const STATE_ENABLED = 'enabled';
+  public const STATE_ERROR = 'error';
+  public const DOCUMENT_TEMPLATE_FILE_NAME_SUFFIX = 'FileName';
+  public const DOCUMENT_TEMPLATE_DOWNLOAD_LINK_SUFFIX = 'DownloadLink';
+  public const WEB_PAGE_CATEGORIES = 'webPageCategories';
+  public const WEB_PAGE_TEMPLATES = 'webPageTemplates';
+  public const WEB_PAGE_MODULES = 'webPageModules';
+  public const LOCALE_OPTIONS = 'localeOptions';
+  public const LOCALE_COUNTRY_NAMES = 'localeCountryNames';
+  public const ORCHESTRA_CURRENCY_CODE = 'orchestraCurrencyCode';
+  public const ORCHESTRA_CURRENCY_SYMBOL = 'orchestraCurrencySymbol';
+  public const DATE_TIME_ZONE = 'dateTimeZone';
+  public const BANK_HOLIDAY_OPTIONS = 'bankHolidayOptions';
+  public const EXECUTIVE_BOARD_MEMBERS = 'executiveBoardMembers';
+  public const USER_GROUP_MEMBERS = 'userGroupMembers';
+  public const USER_GROUPS = 'userGroups';
+  public const CLOUD_USER_REQUIREMENTS = 'cloudUserRequirements';
+  public const CLOUD_USER_VIEWS_DATABASE = 'cloudUserViewsDatabase';
+  public const CLOUD_CONNECTOR_ACCOUNT = 'cloudConnectorAccount';
+  public const WOPI_CONNECTOR_ACCOUNT = 'wopiConnectorAccount';
+  public const WOPI_CREDENTIALS_VIEW_ENABLED = 'wopiCredentialsViewEnabled';
+  public const WOPI_CREDENTIALS_VIEW_DATABASE = 'wopiCredentialsViewDatabase';
+  public const PO_BOX_INCOMING_FOLDER_NAME = 'poBoxIncomingFolderName';
+  public const PO_BOX_OUTGOING_FOLDER_NAME = 'poBoxOutgoingFolderName';
+  public const POSTBOX_FOLDER_SHARE_LINK = 'postboxFolderShareLink';
 
   private ProjectService $projectService;
   private WebPagesRPC $webPagesRPC;
@@ -73,18 +103,18 @@ class OrchestraSettingsInitialState
    */
   public function publish():void
   {
-    $state = ['enabled' => false];
+    $state = [self::STATE_ENABLED => false];
     try {
       if ($this->inGroup() && $this->isSubAdminOfGroup() && $this->encryptionKeyValid()) {
         $settings = $this->buildSettings();
-        $this->initialStateService->provideInitialState($this->appName(), 'adminSettings', $settings);
-        $state['enabled'] = true;
+        $this->initialStateService->provideInitialState($this->appName(), self::SECTION_ADMIN_SETTINGS, $settings);
+        $state[self::STATE_ENABLED] = true;
       }
     } catch (Throwable $t) {
       $this->logException($t);
-      $state['error'] = $this->l->t('Unable to load orchestra settings. The remaining administration settings are still available. See the server log for details.');
+      $state[self::STATE_ERROR] = $this->l->t('Unable to load orchestra settings. The remaining administration settings are still available. See the server log for details.');
     }
-    $this->initialStateService->provideInitialState($this->appName(), 'orchestraSettings', $state);
+    $this->initialStateService->provideInitialState($this->appName(), self::SECTION_ORCHESTRA_SETTINGS, $state);
   }
 
   /** @return array Sanitized orchestra configuration, published only after loading succeeds. */
@@ -135,17 +165,17 @@ class OrchestraSettingsInitialState
       'localeSymbol' => $this->getLocale(), // locale itself should already have been provided by NC core
       'locales' => $this->findAvailableLocales(),
       'languages' => $this->findAvailableLanguages(),
-      'localeCountryNames' => $this->localeCountryNames(),
+      self::LOCALE_COUNTRY_NAMES => $this->localeCountryNames(),
       'localeLanguageNames' => $this->localeLanguageNames(),
       'currencyCode' => $this->currencyCode(),
       'currencySymbol' => $this->currencySymbol(),
       //
       'appLocale' => $this->appLocale(),
-      'dateTimeZone' => $this->getDateTimeZone(),
+      self::DATE_TIME_ZONE => $this->getDateTimeZone(),
       //
-      'webPageCategories' => $webPageCategories,
-      'webPageTemplates' => $webPageTemplates,
-      'webPageModules' => $webPageModules,
+      self::WEB_PAGE_CATEGORIES => $webPageCategories,
+      self::WEB_PAGE_TEMPLATES => $webPageTemplates,
+      self::WEB_PAGE_MODULES => $webPageModules,
     ];
 
     $memberProject = $this->getConfigValue('memberProject', $this->l->t('ClubMembers'));
@@ -223,24 +253,24 @@ class OrchestraSettingsInitialState
         'clubMembers' => $clubMembers,
         'executiveBoardProject' => $executiveBoardProject,
         'executiveBoardProjectId' => $executiveBoardProjectId,
-        'executiveBoardMembers' => $executiveBoardMembers,
-        'userGroupMembers' => $userGroupMembers,
-        'userGroups' => $userGroups,
+        self::EXECUTIVE_BOARD_MEMBERS => $executiveBoardMembers,
+        self::USER_GROUP_MEMBERS => $userGroupMembers,
+        self::USER_GROUPS => $userGroups,
         ConfigConstants::ORCHESTRA_NAME_KEY => $this->getConfigValue(ConfigConstants::ORCHESTRA_NAME_KEY),
 
-        'cloudUserRequirements' => $this->cloudUserService->checkRequirements(
+        self::CLOUD_USER_REQUIREMENTS => $this->cloudUserService->checkRequirements(
           $this->getConfigValue('cloudUserViewsDatabase')
         ),
         'importClubMembersAsCloudUsers' => $this->getConfigValue('importClubMembersAsCloudUsers', 'off') === 'on',
-        'cloudUserViewsDatabase' => $this->getConfigValue('cloudUserViewsDatabase'),
-        'cloudConnectorAccount' => $this->cloudUserService->getConnectorAccount(),
-        'wopiConnectorAccount' => array_intersect_key($wopiCredentials, array_flip(['user', 'accountHost'])),
+        self::CLOUD_USER_VIEWS_DATABASE => $this->getConfigValue('cloudUserViewsDatabase'),
+        self::CLOUD_CONNECTOR_ACCOUNT => $this->cloudUserService->getConnectorAccount(),
+        self::WOPI_CONNECTOR_ACCOUNT => array_intersect_key($wopiCredentials, array_flip(['user', 'accountHost'])),
         'musicianPersonalizedViews' => $this->getConfigValue('musicianPersonalizedViews'),
-        'wopiCredentialsViewEnabled' => $this->getConfigValue(
+        self::WOPI_CREDENTIALS_VIEW_ENABLED => $this->getConfigValue(
           'wopiCredentialsViewEnabled',
           $this->getAppValue(WopiCredentialStore::CONNECTOR_DATABASE_CONFIG, '') !== '' ? 'on' : 'off',
         ) === 'on',
-        'wopiCredentialsViewDatabase' => $this->getConfigValue(
+        self::WOPI_CREDENTIALS_VIEW_DATABASE => $this->getConfigValue(
           'wopiCredentialsViewDatabase',
           $this->getAppValue(WopiCredentialStore::CONNECTOR_DATABASE_CONFIG, '')
             ?: $this->getConfigValue('cloudUserViewsDatabase', ''),
@@ -265,9 +295,9 @@ class OrchestraSettingsInitialState
         ConfigConstants::SHARED_FOLDER => $sharedFolder,
         'sharedFolderLink' => $sharedFolderLink,
         ConfigConstants::PO_BOX_FOLDER => $poBoxFolder,
-        'postboxFolderShareLink' => $postboxFolderShareLink,
-        'poBoxIncomingFolderName' => $this->configService->getPoInBoxFolderName(),
-        'poBoxOutgoingFolderName' => $this->configService->getPoOutBoxFolderName(),
+        self::POSTBOX_FOLDER_SHARE_LINK => $postboxFolderShareLink,
+        self::PO_BOX_INCOMING_FOLDER_NAME => $this->configService->getPoInBoxFolderName(),
+        self::PO_BOX_OUTGOING_FOLDER_NAME => $this->configService->getPoOutBoxFolderName(),
         ConfigConstants::DOCUMENT_TEMPLATES_FOLDER => $documentTemplatesFolder,
         ConfigConstants::PROJECTS_FOLDER => $this->getConfigValue(ConfigConstants::PROJECTS_FOLDER, ''),
         ConfigConstants::PROJECT_PARTICIPANTS_FOLDER => $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, ''),
@@ -287,10 +317,10 @@ class OrchestraSettingsInitialState
     foreach (ConfigConstants::BANK_ACCOUNT_CONFIG_KEYS as $configKey) {
       $this->parameterFromConfig($templateParameters, $configKey);
     }
-    $templateParameters['bankHolidayOptions'] = $this->bankHolidayOptions($templateParameters['appLocale']);
+    $templateParameters[self::BANK_HOLIDAY_OPTIONS] = $this->bankHolidayOptions($templateParameters['appLocale']);
     if (empty($templateParameters[ConfigConstants::BANK_ACCOUNT_BANK_HOLIDAYS])) {
       $nationalTag = locale_get_region($templateParameters['appLocale']) . '-NATIONAL';
-      if (($templateParameters['bankHolidayOptions'][0]['value'] ?? null) === $nationalTag) {
+      if (($templateParameters[self::BANK_HOLIDAY_OPTIONS][0]['value'] ?? null) === $nationalTag) {
         $templateParameters[ConfigConstants::BANK_ACCOUNT_BANK_HOLIDAYS] = $nationalTag;
       }
     }
@@ -302,7 +332,7 @@ class OrchestraSettingsInitialState
               . $documentTemplatesFolder . UserStorage::PATH_SEP;
       foreach (ConfigConstants::DOCUMENT_TEMPLATES as $documentTemplate => $templateInfo) {
         $fileName = $this->getConfigValue($documentTemplate);
-        $templateParameters[$documentTemplate . 'FileName'] = $fileName;
+        $templateParameters[$documentTemplate . self::DOCUMENT_TEMPLATE_FILE_NAME_SUFFIX] = $fileName;
         $subFolder = $templateInfo['folder']??'';
         if (!empty($subFolder)) {
           $subFolderName = $this->getConfigValue($subFolder) . UserStorage::PATH_SEP;
@@ -313,13 +343,13 @@ class OrchestraSettingsInitialState
         $templateParameters[$documentTemplate . 'SubFolderName'] = $subFolderName;
         if (!empty($fileName)) {
           try {
-            $templateParameters[$documentTemplate . 'DownloadLink'] = $this->userStorage->getDownloadLink($folder . $subFolderName . $fileName);
+            $templateParameters[$documentTemplate . self::DOCUMENT_TEMPLATE_DOWNLOAD_LINK_SUFFIX] = $this->userStorage->getDownloadLink($folder . $subFolderName . $fileName);
           } catch (\Throwable $t) {
             $this->logException($t);
-            $templateParameters[$documentTemplate . 'DownloadLink'] = null;
+            $templateParameters[$documentTemplate . self::DOCUMENT_TEMPLATE_DOWNLOAD_LINK_SUFFIX] = null;
           }
         } else {
-          $templateParameters[$documentTemplate . 'DownloadLink'] = null;
+          $templateParameters[$documentTemplate . self::DOCUMENT_TEMPLATE_DOWNLOAD_LINK_SUFFIX] = null;
         }
       }
     }
@@ -433,11 +463,11 @@ class OrchestraSettingsInitialState
       ];
     }
     usort($localeOptions, fn($a, $b) => strcmp($a['name'], $b['name']));
-    $adminSettings['localeOptions'] = $localeOptions;
+    $adminSettings[self::LOCALE_OPTIONS] = $localeOptions;
     [$adminSettings[ConfigConstants::ORCHESTRA_LOCALE_KEY],] = explode('.', $this->appLocale(), 2);
-    $adminSettings['orchestraCurrencyCode'] = $this->currencyCode($this->appLocale());
-    $adminSettings['orchestraCurrencySymbol'] = $this->currencySymbol($this->appLocale());
-    $adminSettings['dateTimeZone'] = $this->getDateTimeZone()->getName();
+    $adminSettings[self::ORCHESTRA_CURRENCY_CODE] = $this->currencyCode($this->appLocale());
+    $adminSettings[self::ORCHESTRA_CURRENCY_SYMBOL] = $this->currencySymbol($this->appLocale());
+    $adminSettings[self::DATE_TIME_ZONE] = $this->getDateTimeZone()->getName();
     $this->encryptionService()->publishConnectorDescriptor();
     return $adminSettings;
   }

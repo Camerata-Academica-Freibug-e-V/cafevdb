@@ -14,16 +14,22 @@ import {
   CMS_PREFIX,
   CMS_TEMPLATES,
 } from '../../../build/ts-types/php-modules/Settings/ConfigConstants.ts'
+import {
+  SECTION_ADMIN_SETTINGS,
+  WEB_PAGE_CATEGORIES,
+  WEB_PAGE_MODULES,
+  WEB_PAGE_TEMPLATES,
+} from '../../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
 import { appName as appId } from '../../config.ts'
 import getInitialState from '../../toolkit/util/initial-state.ts'
 
 const props = defineProps<{ entry: TabEntry }>()
 const emit = defineEmits<{ error: [error: Error] }>()
 const state = getInitialState<{
-  webPageCategories?: Array<{ id: number|string, name: string, level?: number }>
-  webPageTemplates?: Array<{ id: number|string, name: string }>
-  webPageModules?: Array<{ id: number|string, name: string }>
-}>({ section: 'adminSettings', defaults: {} })
+  [WEB_PAGE_CATEGORIES]?: Array<{ id: number|string, name: string, level?: number }>
+  [WEB_PAGE_TEMPLATES]?: Array<{ id: number|string, name: string }>
+  [WEB_PAGE_MODULES]?: Array<{ id: number|string, name: string }>
+}>({ section: SECTION_ADMIN_SETTINGS, defaults: {} })
 const keyFor = (slug: string) => CMS_PREFIX + slug
   .split('-')
   .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
@@ -50,14 +56,14 @@ const groups = [
       keyFor(slug),
       t(appId, 'Id of Redaxo {slug} Category', { slug: slug.charAt(0).toUpperCase() + slug.slice(1) }),
     ),
-    ...(state?.webPageCategories?.length
-      ? { type: 'select' as const, options: options(state.webPageCategories) }
+    ...(state?.[WEB_PAGE_CATEGORIES]?.length
+      ? { type: 'select' as const, options: options(state[WEB_PAGE_CATEGORIES]) }
       : {}),
   }))),
   group(1, t(appId, 'Redaxo Templates'), CMS_TEMPLATES.map((slug) => ({
     ...field(keyFor(slug) + 'Template', t(appId, 'Id of Redaxo {slug} Template', { slug })),
-    ...(state?.webPageTemplates?.length
-      ? { type: 'select' as const, options: options(state.webPageTemplates) }
+    ...(state?.[WEB_PAGE_TEMPLATES]?.length
+      ? { type: 'select' as const, options: options(state[WEB_PAGE_TEMPLATES]) }
       : {}),
   }))),
   group(2, t(appId, 'Redaxo Modules'), CMS_MODULES.map((slug) => ({
@@ -65,8 +71,8 @@ const groups = [
       keyFor(slug) + 'Module',
       t(appId, 'Id of Redaxo {slug} Module', { slug: slug.charAt(0).toUpperCase() + slug.slice(1) }),
     ),
-    ...(state?.webPageModules?.length
-      ? { type: 'select' as const, options: options(state.webPageModules) }
+    ...(state?.[WEB_PAGE_MODULES]?.length
+      ? { type: 'select' as const, options: options(state[WEB_PAGE_MODULES]) }
       : {}),
   }))),
 ]

@@ -31,7 +31,7 @@
       </div>
     </template>
     <template #members-as-cloud-users>
-      <ConnectorAccount :account="state?.cloudConnectorAccount" @error="emit('error', $event)" />
+      <ConnectorAccount :account="state?.[CLOUD_CONNECTOR_ACCOUNT]" @error="emit('error', $event)" />
       <NcNoteCard type="info">
         {{ t(appId, 'The views account and password are shared with the members app and, when permitted, configured in user_sql. The account host is the host part of the MariaDB account, not the database server address.') }}
       </NcNoteCard>
@@ -55,7 +55,7 @@
       <slot name="userBackend" />
     </template>
     <template #wopi-credentials-view>
-      <ConnectorAccount setting="wopiConnectorCredentials" :account="state?.wopiConnectorAccount" @error="emit('error', $event)" />
+      <ConnectorAccount setting="wopiConnectorCredentials" :account="state?.[WOPI_CONNECTOR_ACCOUNT]" @error="emit('error', $event)" />
       <div class="admin-actions">
         <NcButton v-if="wopiViewEnabled" :disabled="runningWopiAction" @click="recreateWopiView">
           {{ t(appId, 'Regenerate WOPI access views') }}
@@ -98,6 +98,18 @@ import {
   SHARED_FOLDER,
   TRANSACTIONS_FOLDER,
 } from '../../../build/ts-types/php-modules/Settings/ConfigConstants.ts'
+import {
+  CLOUD_CONNECTOR_ACCOUNT,
+  CLOUD_USER_REQUIREMENTS,
+  CLOUD_USER_VIEWS_DATABASE,
+  POSTBOX_FOLDER_SHARE_LINK,
+  PO_BOX_INCOMING_FOLDER_NAME,
+  PO_BOX_OUTGOING_FOLDER_NAME,
+  SECTION_ADMIN_SETTINGS,
+  WOPI_CONNECTOR_ACCOUNT,
+  WOPI_CREDENTIALS_VIEW_DATABASE,
+  WOPI_CREDENTIALS_VIEW_ENABLED,
+} from '../../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
 import { appName as appId } from '../../config.ts'
 import { PO_BOX_FOLDER_NAMES_CHANGED } from '../../event-bus-events.ts'
 import { getAdminSetting, setAdminSetting } from '../../services/admin-settings.ts'
@@ -107,22 +119,22 @@ import getInitialState from '../../toolkit/util/initial-state.ts'
 const props = defineProps<{ entry: TabEntry }>()
 const emit = defineEmits<{ error: [error: Error] }>()
 const state = getInitialState<{
-  cloudUserRequirements?: { hints?: string[] }|string[]
-  cloudUserViewsDatabase?: string
-  cloudConnectorAccount?: { user?: string, accountHost?: string }
-  wopiConnectorAccount?: { user?: string, accountHost?: string }
-  wopiCredentialsViewEnabled?: boolean|string
-  wopiCredentialsViewDatabase?: string
+  [CLOUD_USER_REQUIREMENTS]?: { hints?: string[] }|string[]
+  [CLOUD_USER_VIEWS_DATABASE]?: string
+  [CLOUD_CONNECTOR_ACCOUNT]?: { user?: string, accountHost?: string }
+  [WOPI_CONNECTOR_ACCOUNT]?: { user?: string, accountHost?: string }
+  [WOPI_CREDENTIALS_VIEW_ENABLED]?: boolean|string
+  [WOPI_CREDENTIALS_VIEW_DATABASE]?: string
   [SHARED_FOLDER]?: string
-  poBoxIncomingFolderName?: string
-  poBoxOutgoingFolderName?: string
-  postboxFolderShareLink?: string
-}>({ section: 'adminSettings', defaults: {} })
-const viewsDatabase = ref(String(state?.cloudUserViewsDatabase ?? '').trim())
-const wopiViewEnabled = ref(state?.wopiCredentialsViewEnabled === true || state?.wopiCredentialsViewEnabled === 'on')
-const poBoxIncomingFolderName = ref(String(state?.poBoxIncomingFolderName ?? ''))
-const poBoxOutgoingFolderName = ref(String(state?.poBoxOutgoingFolderName ?? ''))
-const poBoxShareLink = ref(String(state?.postboxFolderShareLink ?? ''))
+  [PO_BOX_INCOMING_FOLDER_NAME]?: string
+  [PO_BOX_OUTGOING_FOLDER_NAME]?: string
+  [POSTBOX_FOLDER_SHARE_LINK]?: string
+}>({ section: SECTION_ADMIN_SETTINGS, defaults: {} })
+const viewsDatabase = ref(String(state?.[CLOUD_USER_VIEWS_DATABASE] ?? '').trim())
+const wopiViewEnabled = ref(state?.[WOPI_CREDENTIALS_VIEW_ENABLED] === true || state?.[WOPI_CREDENTIALS_VIEW_ENABLED] === 'on')
+const poBoxIncomingFolderName = ref(String(state?.[PO_BOX_INCOMING_FOLDER_NAME] ?? ''))
+const poBoxOutgoingFolderName = ref(String(state?.[PO_BOX_OUTGOING_FOLDER_NAME] ?? ''))
+const poBoxShareLink = ref(String(state?.[POSTBOX_FOLDER_SHARE_LINK] ?? ''))
 const onPoBoxFolderNamesChanged = (names: { incoming: string, outgoing: string }) => {
   poBoxIncomingFolderName.value = names.incoming
   poBoxOutgoingFolderName.value = names.outgoing
@@ -146,7 +158,7 @@ const onSaved = (key: string, value: unknown, data: Record<string, unknown>) => 
   }
 }
 const cloudUserRequirements = computed(() => {
-  const requirements = state?.cloudUserRequirements
+  const requirements = state?.[CLOUD_USER_REQUIREMENTS]
   if (Array.isArray(requirements)) {
     return requirements
   }

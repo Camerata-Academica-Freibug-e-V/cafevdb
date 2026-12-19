@@ -135,7 +135,7 @@
           />
         </div>
       </NcSettingsSection>
-      <NcSettingsSection v-if="(config.isSubAdmin || config.isAdmin) && !orchestraState?.enabled" id="admin-settings-configure-user-backend" :name="t(appId, 'Configure User Backend')">
+      <NcSettingsSection v-if="(config.isSubAdmin || config.isAdmin) && !orchestraState?.[STATE_ENABLED]" id="admin-settings-configure-user-backend" :name="t(appId, 'Configure User Backend')">
         <div>
           <button type="button"
                   name="cloudUserBackendConfig"
@@ -276,8 +276,8 @@
           </NcActions>
         </span>
       </NcSettingsSection>
-      <NcNoteCard v-if="orchestraState?.error" type="error" class="orchestra-settings-error">
-        {{ orchestraState.error }}
+      <NcNoteCard v-if="orchestraState?.[STATE_ERROR]" type="error" class="orchestra-settings-error">
+        {{ orchestraState[STATE_ERROR] }}
       </NcNoteCard>
       <component :is="orchestraComponents[tab.key]"
                  v-for="tab in orchestraTabs"
@@ -595,6 +595,11 @@ import {
   END_POINT_REVOKE,
 } from '../../build/ts-types/php-modules/Controller/EncryptionController.ts'
 import * as SettingsKeys from '../../build/ts-types/php-modules/Settings/Admin.ts'
+import {
+  SECTION_ORCHESTRA_SETTINGS,
+  STATE_ENABLED,
+  STATE_ERROR,
+} from '../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
 import { appName as appId } from '../config.ts'
 import { useCloudUsersGroupsStore } from '../stores/cloud-users-groups.ts'
 import useErrorHandlerStore from '../stores/error-handler.ts'
@@ -768,11 +773,11 @@ const generateTestError = () => {
 const settingsBackup = reactive<AppAdminSettings>(settings)
 const orchestraGroups = reactive({} as Record<string, GroupType>)
 const config = reactive(initialState)
-const orchestraState = getInitialState<{ enabled: boolean, error?: string }>({ section: 'orchestraSettings', defaults: { enabled: false } })
+const orchestraState = getInitialState<{ [STATE_ENABLED]: boolean, [STATE_ERROR]?: string }>({ section: SECTION_ORCHESTRA_SETTINGS, defaults: { [STATE_ENABLED]: false } })
 const tree = getAdminSettingsTree({
   isAdmin: config.isAdmin,
   isSubAdmin: config.isSubAdmin,
-  orchestraSettingsEnabled: !!orchestraState?.enabled,
+  orchestraSettingsEnabled: !!orchestraState?.[STATE_ENABLED],
 })
 const orchestraTabs = tree.filter((tab) => tab.key in orchestraComponents)
 

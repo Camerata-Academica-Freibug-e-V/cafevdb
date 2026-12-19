@@ -53,6 +53,9 @@ import {
   SMTP_SECURITY,
   SMTP_SERVER,
 } from '../../../build/ts-types/php-modules/Settings/ConfigConstants.ts'
+import {
+  SECTION_ADMIN_SETTINGS,
+} from '../../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
 import { appName as appId } from '../../config.ts'
 import { setAdminSetting } from '../../services/admin-settings.ts'
 import { handleSettingError } from '../../services/setting-feedback.ts'
@@ -60,7 +63,7 @@ import getInitialState from '../../toolkit/util/initial-state.ts'
 
 const props = defineProps<{ entry: TabEntry }>()
 const emit = defineEmits<{ error: [error: Error] }>()
-const state = getInitialState<Record<string, unknown>>({ section: 'adminSettings', defaults: {} })
+const state = getInitialState<Record<string, unknown>>({ section: SECTION_ADMIN_SETTINGS, defaults: {} })
 const field = (
   key: string,
   label: string,
