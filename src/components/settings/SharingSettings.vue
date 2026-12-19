@@ -69,6 +69,7 @@
 </template>
 
 <script setup lang="ts">
+import type { WOPI_CREDENTIALS_VIEW_DATABASE } from '../../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
 import type { AdminSettingField, AdminSettingGroup } from './AdminSettingsTab.vue'
 import type { TabEntry } from './settings-tree.ts'
 
@@ -109,7 +110,6 @@ import {
   WOPI_CONNECTOR_ACCOUNT,
   WOPI_CREDENTIALS_VIEW_ENABLED,
 } from '../../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
-import type { WOPI_CREDENTIALS_VIEW_DATABASE } from '../../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
 import { appName as appId } from '../../config.ts'
 import { PO_BOX_FOLDER_NAMES_CHANGED } from '../../event-bus-events.ts'
 import { getAdminSetting, setAdminSetting } from '../../services/admin-settings.ts'
