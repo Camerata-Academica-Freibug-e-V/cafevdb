@@ -579,6 +579,7 @@ import SettingsNavigation from './settings/SettingsNavigation.vue'
 import SharingSettings from './settings/SharingSettings.vue'
 import SettingsSelectGroup from './SettingsSelectGroup.vue'
 import SettingsSelectUsers from './SettingsSelectUsers.vue'
+import { EnumEmailVerificationStatus } from '../../build/ts-types/php-modules/Controller.ts'
 import {
   END_POINT as controllerEndPoint,
   FONT_CACHE_PURGE,
@@ -593,7 +594,6 @@ import {
   END_POINT_RECRYPT,
   END_POINT_REVOKE,
 } from '../../build/ts-types/php-modules/Controller/EncryptionController.ts'
-import { EnumEmailVerificationStatus } from '../../build/ts-types/php-modules/Controller.ts'
 import * as SettingsKeys from '../../build/ts-types/php-modules/Settings/Admin.ts'
 import { appName as appId } from '../config.ts'
 import { useCloudUsersGroupsStore } from '../stores/cloud-users-groups.ts'
