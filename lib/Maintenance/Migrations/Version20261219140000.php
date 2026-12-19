@@ -77,31 +77,29 @@ final class Version20261219140000 extends AbstractStructuralMigration
       if ($legacyName === null || $legacyName === $newName) {
         continue;
       }
-      if (!$configCheck->renameFolder(
+      // Retry-safe: a missing source means it has already been renamed,
+      // an existing target raises an exception.
+      $configCheck->renameFolder(
         $poBoxPath . Constants::PATH_SEP . $legacyName,
         $poBoxPath . Constants::PATH_SEP . $newName,
-      )) {
-        throw new RuntimeException(
-          'Unable to rename the legacy PO-Box sub-folder "' . $legacyName . '" to "' . $newName
-          . '", please resolve the conflict and retry.'
-        );
-      }
+      );
     }
 
     // Repair the share-link setting, it may contain a bogus value like "1".
     // The incoming folder keeps an existing write-only link share, otherwise
     // a new one is generated. Stale shares of the parent would expose the
-    // outgoing folder.
-    $configCheck->removeLinkShares($poBoxPath);
+    // outgoing folder and are removed once the incoming link is known.
     $shareLink = $configCheck->checkLinkSharedFolder(
       $poBoxPath . Constants::PATH_SEP . $config->getPoInBoxFolderName()
     );
     if (empty($shareLink)) {
       throw new RuntimeException('Unable to find or create the link-share of the incoming PO-Box folder.');
     }
+    $configCheck->removeLinkShares($poBoxPath);
 
-    $this->storeConfigValue($config, ConfigConstants::PO_BOX_FOLDER, $poBoxFolder);
+    // PO_BOX_FOLDER is the completion marker and thus stored last.
     $this->storeConfigValue($config, ConfigConstants::POSTBOX_SHARE_LINK, $shareLink);
+    $this->storeConfigValue($config, ConfigConstants::PO_BOX_FOLDER, $poBoxFolder);
   }
 
   /**

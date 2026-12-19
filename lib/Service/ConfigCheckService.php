@@ -884,7 +884,9 @@ class ConfigCheckService
    * @param string $to New path of the folder relative to the share owner's home.
    *
    * @return bool @c true if the folder has been renamed, @c false if the
-   * source does not exist or the target is already in use.
+   * source does not exist, i.e. there is nothing to rename.
+   *
+   * @throws RuntimeException If the target is already in use.
    */
   public function renameFolder(string $from, string $to):bool
   {
@@ -892,8 +894,11 @@ class ConfigCheckService
 
     return $this->sudo($shareOwner, function(string $shareOwner) use ($from, $to) {
       $userFolder = $this->rootFolder->getUserFolder($shareOwner);
-      if (!$userFolder->nodeExists($from) || $userFolder->nodeExists($to)) {
+      if (!$userFolder->nodeExists($from)) {
         return false;
+      }
+      if ($userFolder->nodeExists($to)) {
+        throw new RuntimeException($this->l->t('Unable to rename "%1$s" to "%2$s", the target exists.', [ $from, $to ]));
       }
       $userFolder->get($from)->move($userFolder->getPath() . '/' . ltrim($to, '/'));
       return true;

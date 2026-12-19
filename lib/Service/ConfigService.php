@@ -321,22 +321,45 @@ class ConfigService
     return $this->appL10n;
   }
 
-  /** @return string The name of the incoming PO-Box sub-folder in the orchestra locale. */
-  public function getPoInBoxFolderName():string
+  /**
+   * @param null|string $locale Locale to translate to, defaults to the
+   * orchestra locale.
+   *
+   * @return string The name of the incoming PO-Box sub-folder.
+   */
+  public function getPoInBoxFolderName(?string $locale = null):string
   {
     // TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
     // TRANSLATORS: (orchestra/post-box/) which receives public uploads,
     // TRANSLATORS: i.e. incoming data.
-    return $this->getAppL10n()->t('incoming');
+    return $this->getFolderNameL10n($locale)->t('incoming');
   }
 
-  /** @return string The name of the outgoing PO-Box sub-folder in the orchestra locale. */
-  public function getPoOutBoxFolderName():string
+  /**
+   * @param null|string $locale Locale to translate to, defaults to the
+   * orchestra locale.
+   *
+   * @return string The name of the outgoing PO-Box sub-folder.
+   */
+  public function getPoOutBoxFolderName(?string $locale = null):string
   {
     // TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
     // TRANSLATORS: (orchestra/post-box/) which holds data provided to others,
     // TRANSLATORS: i.e. outgoing data.
-    return $this->getAppL10n()->t('outgoing');
+    return $this->getFolderNameL10n($locale)->t('outgoing');
+  }
+
+  /**
+   * @param null|string $locale
+   *
+   * @return IL10N The app translator for the given locale or the orchestra locale.
+   */
+  private function getFolderNameL10n(?string $locale):IL10N
+  {
+    if (empty($locale)) {
+      return $this->getAppL10n();
+    }
+    return $this->getL10NFactory()->get($this->appName, locale_get_primary_language($locale), $locale);
   }
 
   /** @return string The orchestra orga-group id. */

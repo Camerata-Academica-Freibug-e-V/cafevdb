@@ -154,6 +154,7 @@ class OrchestraSettingsController extends Controller
     switch ($parameter) {
       case ConfigConstants::ORCHESTRA_LOCALE_KEY: // could check for valid locale ...
         $realValue = trim($value);
+        $this->renamePoBoxSubFolders($realValue);
         $this->setConfigValue($parameter, $realValue);
         return (new OrchestraLocaleResponse(
           value: $realValue,
@@ -2260,6 +2261,55 @@ class OrchestraSettingsController extends Controller
   private static function isSimpleFolderName(string $name):bool
   {
     return $name !== '.' && $name !== '..' && !str_contains($name, '/') && !str_contains($name, '\\');
+  }
+
+  /**
+   * The names of the PO-Box sub-folders depend on the orchestra locale, so
+   * rename existing sub-folders when the locale changes. Both renames are
+   * undone if one of them fails.
+   *
+   * @param string $newLocale
+   *
+   * @return void
+   *
+   * @throws Exceptions\EnduserNotificationException
+   */
+  private function renamePoBoxSubFolders(string $newLocale):void
+  {
+    $poBoxPath = $this->getPoBoxFolderPath();
+    if (empty($poBoxPath)) {
+      return;
+    }
+    $renames = [
+      $this->configService->getPoInBoxFolderName() => $this->configService->getPoInBoxFolderName($newLocale),
+      $this->configService->getPoOutBoxFolderName() => $this->configService->getPoOutBoxFolderName($newLocale),
+    ];
+    $done = [];
+    try {
+      foreach ($renames as $from => $to) {
+        if ($from === $to) {
+          continue;
+        }
+        $fromPath = $poBoxPath . UserStorage::PATH_SEP . $from;
+        $toPath = $poBoxPath . UserStorage::PATH_SEP . $to;
+        if ($this->configCheckService->renameFolder($fromPath, $toPath)) {
+          $done[$toPath] = $fromPath;
+        }
+      }
+    } catch (Throwable $t) {
+      foreach (array_reverse($done, true) as $toPath => $fromPath) {
+        try {
+          $this->configCheckService->renameFolder($toPath, $fromPath);
+        } catch (Throwable $rollbackFailure) {
+          $this->logException($rollbackFailure);
+        }
+      }
+      throw new Exceptions\EnduserNotificationException(
+        $this->l->t('Unable to rename the PO-Box sub-folders for the new locale "%s", the locale is unchanged.', $newLocale),
+        0,
+        $t,
+      );
+    }
   }
 
   /**
