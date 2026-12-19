@@ -15,6 +15,7 @@ export const EMAIL_FORM_EVENT = appEventName('email-form-event');
 export const HISTORY_GO_REQUEST = appEventName('history-go-request');
 export const LEGACY_RECORD_POPUP = appEventName('legacy-record-popup');
 export const PAGE_TEMPLATE_ACTION_MENU = appEventName('page-template-action-menu');
+export const PO_BOX_FOLDER_NAMES_CHANGED = appEventName('po-box-folder-names-changed');
 export const POP_BUSY_STATE = appEventName('pop-busy-state');
 export const PROJECT_EVENTS_LISTING = appEventName('project-events-listing');
 export const PROJECT_INSTRUMENTATION_NUMBERS_POPUP = appEventName('project-instrumentation-numbers-popup');

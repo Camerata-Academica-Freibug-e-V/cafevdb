@@ -188,7 +188,7 @@ export type AdminSettingGroup = {
 }
 
 const props = defineProps<{ entry: TabEntry, groups: AdminSettingGroup[] }>()
-const emit = defineEmits<{ error: [error: Error], saved: [key: string, value: unknown] }>()
+const emit = defineEmits<{ error: [error: Error], saved: [key: string, value: unknown, data: Record<string, unknown>] }>()
 
 const initialState = getInitialState<{ [key: string]: unknown }>({
   section: 'adminSettings',
@@ -283,7 +283,7 @@ const save = async (field: AdminSettingField, value: unknown, forceSubmit = fals
     }
     syncRelatedFields(field, response.data)
     showSettingFeedback(response.data, field.label)
-    emit('saved', field.key, values[field.key])
+    emit('saved', field.key, values[field.key], response.data)
   } catch (error) {
     values[field.key] = previous
     handleSettingError(error, (forwarded) => emit('error', forwarded))

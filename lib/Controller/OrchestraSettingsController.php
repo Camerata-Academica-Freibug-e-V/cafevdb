@@ -159,6 +159,8 @@ class OrchestraSettingsController extends Controller
         return (new OrchestraLocaleResponse(
           value: $realValue,
           message: $this->l->t('"%s" set to "%s".', [$parameter, $realValue]),
+          poBoxIncomingFolderName: $this->configService->getPoInBoxFolderName($realValue),
+          poBoxOutgoingFolderName: $this->configService->getPoOutBoxFolderName($realValue),
         ))->response();
 
       case ConfigConstants::ORCHESTRA_NAME_KEY:
@@ -1020,6 +1022,10 @@ class OrchestraSettingsController extends Controller
 
             if ($this->configCheckService->checkSharedFolder($real)) {
               $this->setConfigValue($parameter, $real);
+              if ($real !== $actual) {
+                // The stored link points into the previous shared folder.
+                $this->setConfigValue(ConfigConstants::POSTBOX_SHARE_LINK, '');
+              }
               try {
                 $folderLink = $this->userStorage->getFilesAppLink($real);
               } catch (Throwable $t) {

@@ -20,12 +20,14 @@
     </template>
     <template #[`after-${PO_BOX_FOLDER}`]="{ settings }">
       <div class="po-box-details">
-        <div>{{ t(appId, 'Incoming folder') }}: <code>{{ poBoxSubFolderPath(settings, state?.poBoxIncomingFolderName) }}</code></div>
-        <div>{{ t(appId, 'Outgoing folder') }}: <code>{{ poBoxSubFolderPath(settings, state?.poBoxOutgoingFolderName) }}</code></div>
-        <div v-if="state?.postboxFolderShareLink">
-          {{ t(appId, 'Share link of the incoming folder') }}:
-          <a :href="state.postboxFolderShareLink" target="_blank" rel="noopener noreferrer">{{ state.postboxFolderShareLink }}</a>
-        </div>
+        <template v-if="poBoxSubFolderPath(settings, poBoxIncomingFolderName)">
+          <div>{{ t(appId, 'Incoming folder') }}: <code>{{ poBoxSubFolderPath(settings, poBoxIncomingFolderName) }}</code></div>
+          <div>{{ t(appId, 'Outgoing folder') }}: <code>{{ poBoxSubFolderPath(settings, poBoxOutgoingFolderName) }}</code></div>
+          <div v-if="poBoxShareLink">
+            {{ t(appId, 'Share link of the incoming folder') }}:
+            <a :href="poBoxShareLink" target="_blank" rel="noopener noreferrer">{{ poBoxShareLink }}</a>
+          </div>
+        </template>
       </div>
     </template>
     <template #members-as-cloud-users>
@@ -73,7 +75,8 @@ import type { TabEntry } from './settings-tree.ts'
 import { showSuccess } from '@nextcloud/dialogs'
 import { translate as t } from '@nextcloud/l10n'
 import { NcButton, NcNoteCard, NcPasswordField } from '@nextcloud/vue'
-import { computed, ref } from 'vue'
+import { subscribe, unsubscribe } from '@rotdrop/async-nextcloud-event-bus'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import AdminSettingsTab from './AdminSettingsTab.vue'
 import ConnectorAccount from './ConnectorAccount.vue'
 import {
@@ -96,6 +99,7 @@ import {
   TRANSACTIONS_FOLDER,
 } from '../../../build/ts-types/php-modules/Settings/ConfigConstants.ts'
 import { appName as appId } from '../../config.ts'
+import { PO_BOX_FOLDER_NAMES_CHANGED } from '../../event-bus-events.ts'
 import { getAdminSetting, setAdminSetting } from '../../services/admin-settings.ts'
 import { handleSettingError } from '../../services/setting-feedback.ts'
 import getInitialState from '../../toolkit/util/initial-state.ts'
@@ -115,7 +119,21 @@ const state = getInitialState<{
 }>({ section: 'adminSettings', defaults: {} })
 const viewsDatabase = ref(String(state?.cloudUserViewsDatabase ?? '').trim())
 const wopiViewEnabled = ref(state?.wopiCredentialsViewEnabled === true || state?.wopiCredentialsViewEnabled === 'on')
-const onSaved = (key: string, value: unknown) => {
+const poBoxIncomingFolderName = ref(String(state?.poBoxIncomingFolderName ?? ''))
+const poBoxOutgoingFolderName = ref(String(state?.poBoxOutgoingFolderName ?? ''))
+const poBoxShareLink = ref(String(state?.postboxFolderShareLink ?? ''))
+const onPoBoxFolderNamesChanged = (names: { incoming: string, outgoing: string }) => {
+  poBoxIncomingFolderName.value = names.incoming
+  poBoxOutgoingFolderName.value = names.outgoing
+}
+onMounted(() => subscribe(PO_BOX_FOLDER_NAMES_CHANGED, onPoBoxFolderNamesChanged))
+onBeforeUnmount(() => unsubscribe(PO_BOX_FOLDER_NAMES_CHANGED, onPoBoxFolderNamesChanged))
+const onSaved = (key: string, value: unknown, data: Record<string, unknown>) => {
+  if (key === SHARED_FOLDER) {
+    poBoxShareLink.value = ''
+  } else if (key === PO_BOX_FOLDER) {
+    poBoxShareLink.value = String(data.url ?? '')
+  }
   if (key === 'cloudUserViewsDatabase') {
     viewsDatabase.value = String(value ?? '').trim()
   } else if (key === 'wopiCredentialsViewEnabled') {
@@ -166,8 +184,13 @@ const displayName = (key: string) => key
 
 const folderPart = (saved: Record<string, unknown>, key: string) => String(saved[key] ?? '')
 const sharedPrefix = (saved: Record<string, unknown>) => `.../${folderPart(saved, SHARED_FOLDER)}/`
-const poBoxSubFolderPath = (saved: Record<string, unknown>, name?: string) =>
-  `${sharedPrefix(saved)}${folderPart(saved, PO_BOX_FOLDER)}/${name ?? ''}/`
+const poBoxSubFolderPath = (saved: Record<string, unknown>, name?: string) => {
+  const poBox = folderPart(saved, PO_BOX_FOLDER)
+  if (!folderPart(saved, SHARED_FOLDER) || !poBox) {
+    return ''
+  }
+  return `${sharedPrefix(saved)}${poBox}/${name ?? ''}/`
+}
 const projectPath = (saved: Record<string, unknown>) =>
   `${sharedPrefix(saved)}${folderPart(saved, PROJECTS_FOLDER)}/${t(appId, 'YEAR')}/${t(appId, 'PROJECT')}/`
 const financePrefix = (saved: Record<string, unknown>) =>

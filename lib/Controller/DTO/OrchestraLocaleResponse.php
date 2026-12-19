@@ -34,6 +34,10 @@ class OrchestraLocaleResponse extends MessagesResponse
     string $message,
     /** Acutal locale value */
     public readonly string $value,
+    /** Name of the incoming PO-Box sub-folder for the new locale. */
+    public readonly string $poBoxIncomingFolderName = '',
+    /** Name of the outgoing PO-Box sub-folder for the new locale. */
+    public readonly string $poBoxOutgoingFolderName = '',
   ) {
     parent::__construct([ $message ]);
   }
@@ -52,6 +56,11 @@ class OrchestraLocaleResponse extends MessagesResponse
   {
     static::initKeys();
     extract(array_intersect_key($data, array_flip(static::$keys[__CLASS__])));
-    return new self($messsage, $value);
+    return new self(
+      $messsage,
+      $value,
+      $data['poBoxIncomingFolderName'] ?? '',
+      $data['poBoxOutgoingFolderName'] ?? '',
+    );
   }
 }
