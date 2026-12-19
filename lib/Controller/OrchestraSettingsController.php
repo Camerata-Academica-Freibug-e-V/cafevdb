@@ -2301,9 +2301,6 @@ class OrchestraSettingsController extends Controller
         $this->l->t('Failed to create the incoming post-box folder "%s".', $inBoxPath),
       );
     }
-    foreach ([ConfigConstants::PO_BOX_INCOMING_FOLDER, ConfigConstants::PO_BOX_OUTGOING_FOLDER] as $key) {
-      $this->setConfigValue($key, $this->getPoBoxSubFolderName($key));
-    }
     $this->setConfigValue(ConfigConstants::POSTBOX_SHARE_LINK, $url);
     return $url;
   }

@@ -65,18 +65,15 @@ final class Version20261219140000 extends AbstractStructuralMigration
     $configCheck = $this->appContainer->get(ConfigCheckService::class);
     $poBoxPath = Constants::PATH_SEP . $sharedFolder . Constants::PATH_SEP . $poBoxFolder;
 
-    // The sub-folders get their fixed names in the orchestra locale. Rename
+    // The sub-folders have fixed names in the orchestra locale. Rename
     // existing legacy sub-folders of the same parent; shares are bound to
     // the folder node and thus survive the renaming.
     $subFolders = [
-      ConfigConstants::PO_BOX_INCOMING_FOLDER => ConfigConstants::POSTBOX_FOLDER,
-      ConfigConstants::PO_BOX_OUTGOING_FOLDER => ConfigConstants::OUTBOX_FOLDER,
+      ConfigConstants::POSTBOX_FOLDER => $config->getPoInBoxFolderName(),
+      ConfigConstants::OUTBOX_FOLDER => $config->getPoOutBoxFolderName(),
     ];
-    $subFolderNames = [];
-    foreach ($subFolders as $key => $legacyKey) {
-      $newName = $config->getPoBoxSubFolderDefaultName($key);
+    foreach ($subFolders as $legacyKey => $newName) {
       $legacyName = self::subFolderName(trim((string)$config->getConfigValue($legacyKey), Constants::PATH_SEP));
-      $subFolderNames[$key] = $newName;
       if ($legacyName === null || $legacyName === $newName) {
         continue;
       }
@@ -84,11 +81,10 @@ final class Version20261219140000 extends AbstractStructuralMigration
         $poBoxPath . Constants::PATH_SEP . $legacyName,
         $poBoxPath . Constants::PATH_SEP . $newName,
       )) {
-        // Do not lose track of the existing data.
-        $this->write(
-          'Unable to rename the legacy PO-Box sub-folder "' . $legacyName . '" to "' . $newName . '", keeping the old name.'
+        throw new RuntimeException(
+          'Unable to rename the legacy PO-Box sub-folder "' . $legacyName . '" to "' . $newName
+          . '", please resolve the conflict and retry.'
         );
-        $subFolderNames[$key] = $legacyName;
       }
     }
 
@@ -98,16 +94,13 @@ final class Version20261219140000 extends AbstractStructuralMigration
     // outgoing folder.
     $configCheck->removeLinkShares($poBoxPath);
     $shareLink = $configCheck->checkLinkSharedFolder(
-      $poBoxPath . Constants::PATH_SEP . $subFolderNames[ConfigConstants::PO_BOX_INCOMING_FOLDER]
+      $poBoxPath . Constants::PATH_SEP . $config->getPoInBoxFolderName()
     );
     if (empty($shareLink)) {
       throw new RuntimeException('Unable to find or create the link-share of the incoming PO-Box folder.');
     }
 
     $this->storeConfigValue($config, ConfigConstants::PO_BOX_FOLDER, $poBoxFolder);
-    foreach ($subFolderNames as $key => $name) {
-      $this->storeConfigValue($config, $key, $name);
-    }
     $this->storeConfigValue($config, ConfigConstants::POSTBOX_SHARE_LINK, $shareLink);
   }
 

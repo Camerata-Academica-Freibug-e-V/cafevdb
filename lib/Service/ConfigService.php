@@ -321,26 +321,22 @@ class ConfigService
     return $this->appL10n;
   }
 
-  /**
-   * @param string $configKey One of ConfigConstants::PO_BOX_INCOMING_FOLDER
-   * and ConfigConstants::PO_BOX_OUTGOING_FOLDER.
-   *
-   * @return string The default name of the PO-Box sub-folder translated to
-   * the orchestra locale.
-   */
-  public function getPoBoxSubFolderDefaultName(string $configKey):string
+  /** @return string The name of the incoming PO-Box sub-folder in the orchestra locale. */
+  public function getPoInBoxFolderName():string
   {
-    $l = $this->getAppL10n();
-    if ($configKey === ConfigConstants::PO_BOX_INCOMING_FOLDER) {
-      // TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
-      // TRANSLATORS: (orchestra/post-box/) which receives public uploads,
-      // TRANSLATORS: i.e. incoming data.
-      return $l->t('incoming');
-    }
+    // TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
+    // TRANSLATORS: (orchestra/post-box/) which receives public uploads,
+    // TRANSLATORS: i.e. incoming data.
+    return $this->getAppL10n()->t('incoming');
+  }
+
+  /** @return string The name of the outgoing PO-Box sub-folder in the orchestra locale. */
+  public function getPoOutBoxFolderName():string
+  {
     // TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
     // TRANSLATORS: (orchestra/post-box/) which holds data provided to others,
     // TRANSLATORS: i.e. outgoing data.
-    return $l->t('outgoing');
+    return $this->getAppL10n()->t('outgoing');
   }
 
   /** @return string The orchestra orga-group id. */
