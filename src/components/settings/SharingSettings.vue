@@ -113,6 +113,7 @@ const state = getInitialState<{
   wopiConnectorAccount?: { user?: string, accountHost?: string }
   wopiCredentialsViewEnabled?: boolean|string
   wopiCredentialsViewDatabase?: string
+  [SHARED_FOLDER]?: string
   poBoxIncomingFolderName?: string
   poBoxOutgoingFolderName?: string
   postboxFolderShareLink?: string
@@ -128,9 +129,13 @@ const onPoBoxFolderNamesChanged = (names: { incoming: string, outgoing: string }
 }
 onMounted(() => subscribe(PO_BOX_FOLDER_NAMES_CHANGED, onPoBoxFolderNamesChanged))
 onBeforeUnmount(() => unsubscribe(PO_BOX_FOLDER_NAMES_CHANGED, onPoBoxFolderNamesChanged))
+let sharedFolderName: unknown = state?.[SHARED_FOLDER]
 const onSaved = (key: string, value: unknown, data: Record<string, unknown>) => {
   if (key === SHARED_FOLDER) {
-    poBoxShareLink.value = ''
+    if (value !== sharedFolderName) {
+      poBoxShareLink.value = ''
+    }
+    sharedFolderName = value
   } else if (key === PO_BOX_FOLDER) {
     poBoxShareLink.value = String(data.url ?? '')
   }
