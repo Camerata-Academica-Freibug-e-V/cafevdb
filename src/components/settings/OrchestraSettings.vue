@@ -105,8 +105,8 @@ import {
   EXECUTIVE_BOARD_MEMBERS,
   LOCALE_COUNTRY_NAMES,
   SECTION_ADMIN_SETTINGS,
-  USER_GROUPS,
   USER_GROUP_MEMBERS,
+  USER_GROUPS,
 } from '../../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
 import { getAppUrl } from '../../app/settings-urls.ts'
 import { appName as appId } from '../../config.ts'
