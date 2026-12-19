@@ -18,10 +18,10 @@
         {{ passwordMessage }}
       </NcNoteCard>
     </template>
-    <template #[`after-${PO_BOX_FOLDER}`]>
+    <template #[`after-${PO_BOX_FOLDER}`]="{ settings }">
       <div class="po-box-details">
-        <div>{{ t(appId, 'Incoming folder') }}: <code>{{ state?.poBoxIncomingFolderName }}</code></div>
-        <div>{{ t(appId, 'Outgoing folder') }}: <code>{{ state?.poBoxOutgoingFolderName }}</code></div>
+        <div>{{ t(appId, 'Incoming folder') }}: <code>{{ poBoxSubFolderPath(settings, state?.poBoxIncomingFolderName) }}</code></div>
+        <div>{{ t(appId, 'Outgoing folder') }}: <code>{{ poBoxSubFolderPath(settings, state?.poBoxOutgoingFolderName) }}</code></div>
         <div v-if="state?.postboxFolderShareLink">
           {{ t(appId, 'Share link of the incoming folder') }}:
           <a :href="state.postboxFolderShareLink" target="_blank" rel="noopener noreferrer">{{ state.postboxFolderShareLink }}</a>
@@ -166,6 +166,8 @@ const displayName = (key: string) => key
 
 const folderPart = (saved: Record<string, unknown>, key: string) => String(saved[key] ?? '')
 const sharedPrefix = (saved: Record<string, unknown>) => `.../${folderPart(saved, SHARED_FOLDER)}/`
+const poBoxSubFolderPath = (saved: Record<string, unknown>, name?: string) =>
+  `${sharedPrefix(saved)}${folderPart(saved, PO_BOX_FOLDER)}/${name ?? ''}/`
 const projectPath = (saved: Record<string, unknown>) =>
   `${sharedPrefix(saved)}${folderPart(saved, PROJECTS_FOLDER)}/${t(appId, 'YEAR')}/${t(appId, 'PROJECT')}/`
 const financePrefix = (saved: Record<string, unknown>) =>
