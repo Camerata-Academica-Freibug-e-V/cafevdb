@@ -3012,6 +3012,9 @@ msgid ""
 "Folder name \"%s\" must be a single path component, i.e. it must not contain "
 "slashes and must not be \".\" or \"..\"."
 msgstr ""
+"Der Ordnername \"%s\" muss aus einer einzigen Pfadkomponente bestehen, "
+"d.h. er darf keine Schrägstriche enthalten und weder \".\" noch \"..\" "
+"sein."
 
 #: lib/Controller/OrchestraSettingsController.php:1028
 #: lib/Controller/OrchestraSettingsController.php:1193
@@ -6006,6 +6009,8 @@ msgid ""
 "Configure a single post-box folder from the former post-box and out-box "
 "folder settings."
 msgstr ""
+"Einen einzelnen Postfach-Ordner aus den bisherigen Einstellungen für "
+"Posteingangs- und Postausgangsordner konfigurieren."
 
 #: lib/Maintenance/Sanitizers/AbstractSanitizer.php:138
 #: lib/Maintenance/Sanitizers/AbstractSanitizer.php:147
@@ -13772,6 +13777,9 @@ msgid ""
 "uploads of larger files and the \"outgoing\" sub-folder for data provided to "
 "others."
 msgstr ""
+"Postfach-Ordner. Enthält den Unterordner \"Eingang\" für anonyme "
+"öffentliche Uploads größerer Dateien und den Unterordner \"Ausgang\" für "
+"Daten, die anderen zur Verfügung gestellt werden."
 
 #: lib/Service/ToolTipsDataService.php:1462
 msgid "Shared folder for document templates."
