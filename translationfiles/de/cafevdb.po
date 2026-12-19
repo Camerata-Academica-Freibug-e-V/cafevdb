@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cafevdb 10.2.3\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
-"POT-Creation-Date: 2026-12-19 12:13+0100\n"
-"PO-Revision-Date: 2026-12-19 12:32+0100\n"
+"POT-Creation-Date: 2026-12-19 13:28+0100\n"
+"PO-Revision-Date: 2026-12-19 13:32+0100\n"
 "Last-Translator: Claus-Justus Heine <himself@claus-justus-heine.de>\n"
 "Language-Team: de <himself@claus-justus-heine.de>\n"
 "Language: de\n"
@@ -893,12 +893,16 @@ msgstr "Hallo Welt!"
 msgid ""
 "Pending renames of database-file fields to their translation in the locale "
 "\"%s\":"
-msgstr "Anstehende Umbenennungen von Datei-Feldern zum übersetzten Feldnamen in der Lokale \"%s\":"
+msgstr ""
+"Anstehende Umbenennungen von Datei-Feldern zum übersetzten Feldnamen in der "
+"Lokale \"%s\":"
 
 #: lib/Command/ParticipantFieldNames.php:181
 msgid ""
 "Use the option \"--fix\" to rename the fields to their translated names."
-msgstr "Die Option \"--fix\" verwenden, um die Felder zum übersetzten Namen umzubenennen."
+msgstr ""
+"Die Option \"--fix\" verwenden, um die Felder zum übersetzten Namen "
+"umzubenennen."
 
 #: lib/Command/ParticipantFieldNames.php:206
 msgid "Existing folders in the cloud storage:"
@@ -906,7 +910,9 @@ msgstr "Vorhandene Cloud-Storage-Ordner:"
 
 #: lib/Command/ParticipantFieldNames.php:217
 msgid "Renaming existing folders and files to the normalized names:"
-msgstr "Umbenennen von existierenden Dateien und Ordnern in ihre normalisierten Namen:"
+msgstr ""
+"Umbenennen von existierenden Dateien und Ordnern in ihre normalisierten "
+"Namen:"
 
 #: lib/Command/ParticipantFieldNames.php:227
 #, php-format
@@ -1803,7 +1809,7 @@ msgstr ""
 "Die Einstellung \"%s\" können ausschließlich Administratoren vornehmen."
 
 #: lib/Controller/AdminSettingsController.php:261
-#: lib/Controller/OrchestraSettingsController.php:1709
+#: lib/Controller/OrchestraSettingsController.php:1708
 #, php-format
 msgid "Unable to parse email address \"%1$s\": %2$s"
 msgstr ""
@@ -1967,7 +1973,7 @@ msgstr ""
 "Voreinstellung der Schriftart für den Tabellen-Export auf \"%s\" gesetzt."
 
 #: lib/Controller/AdminSettingsController.php:538
-#: lib/Controller/OrchestraSettingsController.php:1957
+#: lib/Controller/OrchestraSettingsController.php:1956
 #: lib/Controller/PersonalSettingsController.php:282
 #: lib/Controller/ProjectParticipantsController.php:1048
 #, php-format
@@ -2017,7 +2023,7 @@ msgid "Blog entry with id `%s' could not be retrieved."
 msgstr "Der Blog-Beitrag mit der ID \"%s\" konnte nicht geladen werden."
 
 #: lib/Controller/BlogController.php:200
-#: lib/Controller/OrchestraSettingsController.php:1801
+#: lib/Controller/OrchestraSettingsController.php:1800
 #: lib/Controller/PersonalSettingsController.php:106
 #, php-format
 msgid "Value \"%1$s\" for set \"%2$s\" is not convertible to boolean."
@@ -2729,20 +2735,20 @@ msgstr ""
 "Benutzende verteilt werden."
 
 #: lib/Controller/OrchestraSettingsController.php:393
-#: lib/Controller/OrchestraSettingsController.php:1929
+#: lib/Controller/OrchestraSettingsController.php:1928
 #, php-format
 msgid " \"%s\" set to \"%s\"."
 msgstr "\"%s\" auf \"%s\" eingestellt."
 
 #: lib/Controller/OrchestraSettingsController.php:399
 #: lib/Controller/OrchestraSettingsController.php:999
-#: lib/Controller/OrchestraSettingsController.php:1085
+#: lib/Controller/OrchestraSettingsController.php:1090
 msgid "Invalid request parameters: "
 msgstr "Ungültige Anfrage-Parameter: "
 
 #: lib/Controller/OrchestraSettingsController.php:409
-#: lib/Controller/OrchestraSettingsController.php:1009
-#: lib/Controller/OrchestraSettingsController.php:1099
+#: lib/Controller/OrchestraSettingsController.php:1015
+#: lib/Controller/OrchestraSettingsController.php:1112
 #, php-format
 msgid "Submitted \"%s\" != \"%s\" (stored)"
 msgstr "Eingegeber Wert \"%s\" != \"%s\" (gespeichert)"
@@ -2778,7 +2784,7 @@ msgstr "Orchester Telefon-Nummer auf %s konfiguriert"
 
 #: lib/Controller/OrchestraSettingsController.php:476
 #: lib/Controller/OrchestraSettingsController.php:666
-#: lib/Controller/OrchestraSettingsController.php:2467
+#: lib/Controller/OrchestraSettingsController.php:2504
 #, php-format
 msgid "Erased config value for parameter \"%s\"."
 msgstr "Einstellung für Parameter \"%s\" gelöscht."
@@ -2985,56 +2991,64 @@ msgid "Successfully deleted old document-template \"%s\"."
 msgstr "Dokumentenvorlage \"%s\" erfolgreich gelöscht."
 
 #: lib/Controller/OrchestraSettingsController.php:990
-#: lib/Controller/OrchestraSettingsController.php:1065
+#: lib/Controller/OrchestraSettingsController.php:1070
 msgid "App user-group is not set."
 msgstr "Anwender-Gruppe nicht gesetzt."
 
 #: lib/Controller/OrchestraSettingsController.php:994
-#: lib/Controller/OrchestraSettingsController.php:1071
+#: lib/Controller/OrchestraSettingsController.php:1076
 msgid "Share-owner is not set."
 msgstr "Share-Strohpuppe ist nicht eingestellt"
 
 #: lib/Controller/OrchestraSettingsController.php:1006
-#: lib/Controller/OrchestraSettingsController.php:1094
+#: lib/Controller/OrchestraSettingsController.php:1099
 msgid "Folder must not be empty."
 msgstr "Ordner darf nicht leer sein."
 
-#: lib/Controller/OrchestraSettingsController.php:1022
-#: lib/Controller/OrchestraSettingsController.php:1187
+#: lib/Controller/OrchestraSettingsController.php:1010
+#: lib/Controller/OrchestraSettingsController.php:1105
+#, php-format
+msgid ""
+"Folder name \"%s\" must be a single path component, i.e. it must not contain "
+"slashes and must not be \".\" or \"..\"."
+msgstr ""
+
+#: lib/Controller/OrchestraSettingsController.php:1028
+#: lib/Controller/OrchestraSettingsController.php:1193
 #, php-format
 msgid "Created and shared new folder \"%s\"."
 msgstr "Neuen Ordner \"%s\" erzeugt und `geteilt'."
 
-#: lib/Controller/OrchestraSettingsController.php:1027
-#: lib/Controller/OrchestraSettingsController.php:1192
+#: lib/Controller/OrchestraSettingsController.php:1033
+#: lib/Controller/OrchestraSettingsController.php:1198
 #, php-format
 msgid "Failed to create new shared folder \"%s\"."
 msgstr "Fehler beim Erzeugen des gemeinsamen Ordners \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1038
-#: lib/Controller/OrchestraSettingsController.php:1231
+#: lib/Controller/OrchestraSettingsController.php:1044
+#: lib/Controller/OrchestraSettingsController.php:1230
 #, php-format
 msgid "\"%s\" which is configured as \"%s\" exists and is usable."
 msgstr ""
 "\"%s\" -- konfiguriert als \"%s\" -- existiert und kann verwendet werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1043
-#: lib/Controller/OrchestraSettingsController.php:1236
+#: lib/Controller/OrchestraSettingsController.php:1049
+#: lib/Controller/OrchestraSettingsController.php:1235
 #, php-format
 msgid "\"%s\" does not exist or is unaccessible."
 msgstr "\"%s\" existiert nicht oder ist nicht erreichbar."
 
-#: lib/Controller/OrchestraSettingsController.php:1047
-#: lib/Controller/OrchestraSettingsController.php:1241
+#: lib/Controller/OrchestraSettingsController.php:1053
+#: lib/Controller/OrchestraSettingsController.php:1240
 #, php-format
 msgid "Failure checking folder \"%s\", caught an exception."
 msgstr "Fehler beim Zugriffstest auf den Ordner \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1077
+#: lib/Controller/OrchestraSettingsController.php:1082
 msgid "Shared folder is not set."
 msgstr "Gemeinsamer Ordner ist nicht festgelegt."
 
-#: lib/Controller/OrchestraSettingsController.php:1113
+#: lib/Controller/OrchestraSettingsController.php:1126
 #, php-format
 msgid ""
 "Folder name \"%1$s\" collides with the name of \"%2$s\", both live in the "
@@ -3043,72 +3057,72 @@ msgstr ""
 "Der Dateiordner-Name \"%1$s\" kollidiert mit dem Namen \"%2$s\", beide\n"
 "liegen im selben Eltern-Ordner."
 
-#: lib/Controller/OrchestraSettingsController.php:1123
+#: lib/Controller/OrchestraSettingsController.php:1136
 #, php-format
 msgid "Participants-folder set to \"%s\"."
 msgstr "Teilnehmenden-Order auf \"%s\" eingestellt."
 
-#: lib/Controller/OrchestraSettingsController.php:1126
+#: lib/Controller/OrchestraSettingsController.php:1139
 #, php-format
 msgid "Posters-folder set to \"%s\"."
 msgstr "Poster-Ordner auf \"%s\" eingestellt."
 
-#: lib/Controller/OrchestraSettingsController.php:1129
+#: lib/Controller/OrchestraSettingsController.php:1142
 #, php-format
 msgid "Participants downloads-folder set to \"%s\"."
 msgstr "Teilnehmenden-Download-Order auf \"%s\" eingestellt."
 
-#: lib/Controller/OrchestraSettingsController.php:1137
+#: lib/Controller/OrchestraSettingsController.php:1150
 #, php-format
 msgid "\"%s\" has to be defined first before defining \"%s\"."
 msgstr "\"%s\" muss angegeben werden bevor \"%s\" spezifiziert werden kann."
 
-#: lib/Controller/OrchestraSettingsController.php:1262
+#: lib/Controller/OrchestraSettingsController.php:1261
 #, php-format
 msgid "Created and shared new calendar \"%s\"."
 msgstr "Kalender \"%s\" erzeugt und `geteilt'."
 
-#: lib/Controller/OrchestraSettingsController.php:1263
+#: lib/Controller/OrchestraSettingsController.php:1262
 #, php-format
 msgid "Validated shared calendar \"%s\"."
 msgstr "Gemeinsamer Kalender \"%s\" erfolgreich validiert."
 
-#: lib/Controller/OrchestraSettingsController.php:1267
+#: lib/Controller/OrchestraSettingsController.php:1266
 #, php-format
 msgid "Failed to create new shared calendar \"%s\"."
 msgstr "Fehler beim Erzeugen des gemeinsamen Kalenders \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1271
+#: lib/Controller/OrchestraSettingsController.php:1270
 #, php-format
 msgid "Failure checking calendar \"%s\", caught an exception."
 msgstr "Fehler beim Zugriffstest auf den Kalender \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1286
+#: lib/Controller/OrchestraSettingsController.php:1285
 #, php-format
 msgid "Failed to create new shared address book \"%s\"."
 msgstr "Fehler beim erzeugen des gemeinsamen Adressbuchs \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1292
+#: lib/Controller/OrchestraSettingsController.php:1291
 #, php-format
 msgid "Created and shared new address book \"%s\"."
 msgstr "Neues Adressbuch \"%s\" erzeugt und geteilt."
 
-#: lib/Controller/OrchestraSettingsController.php:1297
+#: lib/Controller/OrchestraSettingsController.php:1296
 #, php-format
 msgid "Failure checking address book \"%s\", caught an exception."
 msgstr "Fehler beim Zugriffstest auf das Adressbuch \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1310
+#: lib/Controller/OrchestraSettingsController.php:1309
 #, php-format
 msgid "Display name of musicians-addressbook reset to \"%s\"."
 msgstr "Anzeigename des Musizierende-Adressbuchs auf \"%s\" zurückgesetzt."
 
-#: lib/Controller/OrchestraSettingsController.php:1312
+#: lib/Controller/OrchestraSettingsController.php:1311
 #, php-format
 msgid "Display name of musicians-addressbook set to \"%s\"."
 msgstr "Anzeigename des Musizierende-Adressbuchs auf \"%s\" gesetzt."
 
-#: lib/Controller/OrchestraSettingsController.php:1317
+#: lib/Controller/OrchestraSettingsController.php:1316
 #, php-format
 msgid ""
 "Unable to set display-name of musicians-addressbook to \"%s\", it remains at "
@@ -3117,35 +3131,35 @@ msgstr ""
 "Kann den Anzeigenamen des Musker-Adressbhuchs nicht auf \"%s\" setzen, es "
 "bleibt bei \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1330
+#: lib/Controller/OrchestraSettingsController.php:1329
 #: lib/Controller/PersonalSettingsController.php:119
 #, php-format
 msgid "Value \"%1$s\" for set \"%2$s\" is not in the allowed range."
 msgstr "Wert \"%1$s\" für \"%2$s\" ist nicht im erlaubten Bereich."
 
-#: lib/Controller/OrchestraSettingsController.php:1333
+#: lib/Controller/OrchestraSettingsController.php:1332
 #, php-format
 msgid "Setting %2$s to %1$s minutes."
 msgstr "Setze `%2$s' auf `%1$s' Minuten."
 
-#: lib/Controller/OrchestraSettingsController.php:1338
-#: lib/Controller/OrchestraSettingsController.php:1465
-#: lib/Controller/OrchestraSettingsController.php:1505
-#: lib/Controller/OrchestraSettingsController.php:1668
+#: lib/Controller/OrchestraSettingsController.php:1337
+#: lib/Controller/OrchestraSettingsController.php:1464
+#: lib/Controller/OrchestraSettingsController.php:1504
+#: lib/Controller/OrchestraSettingsController.php:1667
 #, php-format
 msgid "Value \"%s\" for set \"%s\" is not convertible to boolean."
 msgstr ""
 "Wert \"%s\" für \"%s\" kann nicht als Wahrheitswert interpretiert werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1378
+#: lib/Controller/OrchestraSettingsController.php:1377
 msgid "Unable to configure the club-member's cloud user backend."
 msgstr "Kann das User-Backend für die Vereinsmitglieder nicht konfigurieren."
 
-#: lib/Controller/OrchestraSettingsController.php:1379
+#: lib/Controller/OrchestraSettingsController.php:1378
 msgid "Unable to disable the club-member's cloud user backend."
 msgstr "Kann das User-Backend für die Vereinsmitglieder nicht deaktivieren."
 
-#: lib/Controller/OrchestraSettingsController.php:1403
+#: lib/Controller/OrchestraSettingsController.php:1402
 msgid ""
 "The user_sql settings could not be fully updated or verified. Check the "
 "configuration; access to its administrative settings may be required."
@@ -3154,15 +3168,15 @@ msgstr ""
 "geprüft werden. Prüfen Sie die Konfiguration; möglicherweise ist Zugriff auf "
 "die administrativen Einstellungen erforderlich."
 
-#: lib/Controller/OrchestraSettingsController.php:1411
+#: lib/Controller/OrchestraSettingsController.php:1410
 msgid "Unable to recreate the views for the cloud user backend."
 msgstr "Kann die Tabellen-Ansichten für das Cloud User-Backend nicht erzeugen."
 
-#: lib/Controller/OrchestraSettingsController.php:1415
+#: lib/Controller/OrchestraSettingsController.php:1414
 msgid "Cloud-user-views have been regenerated successfully."
 msgstr "Cloud User-Views wurden erfolgreich erzeugt."
 
-#: lib/Controller/OrchestraSettingsController.php:1450
+#: lib/Controller/OrchestraSettingsController.php:1449
 msgid ""
 "Unable to reconfigure the database for the cloud - orchestra member "
 "interaction."
@@ -3170,24 +3184,24 @@ msgstr ""
 "Kann die Datenbank für die Cloud-Vereinsmitglieder-Interaktion nicht neu "
 "konfigurieren."
 
-#: lib/Controller/OrchestraSettingsController.php:1479
+#: lib/Controller/OrchestraSettingsController.php:1478
 msgid "Unable to enable WOPI access to database storage."
 msgstr ""
 "Der WOPI-Zugriff auf den Datenbankspeicher konnte nicht aktiviert werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1480
+#: lib/Controller/OrchestraSettingsController.php:1479
 msgid "Unable to disable WOPI access to database storage."
 msgstr ""
 "Der WOPI-Zugriff auf den Datenbankspeicher konnte nicht deaktiviert werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1496
+#: lib/Controller/OrchestraSettingsController.php:1495
 msgid "Unable to reconfigure WOPI access to database storage."
 msgstr ""
 "Der WOPI-Zugriff auf den Datenbankspeicher konnte nicht neu konfiguriert "
 "werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1524
-#: lib/Controller/OrchestraSettingsController.php:1548
+#: lib/Controller/OrchestraSettingsController.php:1523
+#: lib/Controller/OrchestraSettingsController.php:1547
 msgid ""
 "Unable to regenerate the views for the personal access of club-members to "
 "their data."
@@ -3195,7 +3209,7 @@ msgstr ""
 "Kann die die Datenankansichten für den Zugriff der Vereinsmitglieder auf "
 "ihre persönlichen Daten nicht neu erzeugen."
 
-#: lib/Controller/OrchestraSettingsController.php:1525
+#: lib/Controller/OrchestraSettingsController.php:1524
 msgid ""
 "Unable to remove the view for the personal access of club-members to their "
 "data."
@@ -3203,52 +3217,52 @@ msgstr ""
 "Kann die Datenbankansichten für den Zugriff der Vereinsmitglieder auf ihre "
 "persönlichen Daten nicht löschen."
 
-#: lib/Controller/OrchestraSettingsController.php:1553
+#: lib/Controller/OrchestraSettingsController.php:1552
 msgid ""
 "Personalized single-row database-views have been regenerated successfully."
 msgstr ""
 "Die personalisierten Datenbank-Ansichten wurden erfolgreich regeneriert."
 
-#: lib/Controller/OrchestraSettingsController.php:1572
-#: specialVueFakeDummyForL10nScript.js:9514
+#: lib/Controller/OrchestraSettingsController.php:1571
+#: specialVueFakeDummyForL10nScript.js:9512
 msgid "Unable to regenerate the WOPI credential view."
 msgstr "Die WOPI-Anmeldeinformationsansicht konnte nicht neu erzeugt werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1577
+#: lib/Controller/OrchestraSettingsController.php:1576
 msgid "WOPI credential view has been regenerated successfully."
 msgstr "Die WOPI-Anmeldeinformationsansicht wurde erfolgreich neu erzeugt."
 
-#: lib/Controller/OrchestraSettingsController.php:1605
+#: lib/Controller/OrchestraSettingsController.php:1604
 #, php-format
 msgid "%s connection seems functional."
 msgstr "%s Verbindung scheint zu funktionieren."
 
-#: lib/Controller/OrchestraSettingsController.php:1606
+#: lib/Controller/OrchestraSettingsController.php:1605
 #, php-format
 msgid "Unable to establish %s connection to %s@%s:%d"
 msgstr "Kann keine %s-Verbindung zu %s@%s:%d herstellen."
 
-#: lib/Controller/OrchestraSettingsController.php:1626
+#: lib/Controller/OrchestraSettingsController.php:1625
 #, php-format
 msgid "Server name \"%s\" has neither an IPV4 nor an IPV6 address"
 msgstr "Der Server-Name \"%s\" hat weder eine IPV4- noch eine IPV6-Adresse."
 
-#: lib/Controller/OrchestraSettingsController.php:1640
+#: lib/Controller/OrchestraSettingsController.php:1639
 #, php-format
 msgid "\"%s\" is not an integral number in the range [%d, %d]"
 msgstr "\"%s\" ist keine Ganzzahl im Bereicht [%d, %d]."
 
-#: lib/Controller/OrchestraSettingsController.php:1649
+#: lib/Controller/OrchestraSettingsController.php:1648
 #, php-format
 msgid "Unknown transport security method: \"%s\"."
 msgstr "Unbekannter Transport-Sicherheits-Typ: \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1657
+#: lib/Controller/OrchestraSettingsController.php:1656
 #, php-format
 msgid "Using transport security \"%s\" for protocol \"%s\"."
 msgstr "Verwende Transport-Verschlüsselung \"%s\" für das Protokoll \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1679
+#: lib/Controller/OrchestraSettingsController.php:1678
 msgid ""
 "Please configure the mailing-list address first, otherwise I do not know "
 "which list I have to work on."
@@ -3256,11 +3270,11 @@ msgstr ""
 "Bitte die Listen-Adresse zuerst eingeben, sonst weiß ich ja nicht, was ich "
 "konfigurieren soll."
 
-#: lib/Controller/OrchestraSettingsController.php:1698
+#: lib/Controller/OrchestraSettingsController.php:1697
 msgid "none"
 msgstr "keine"
 
-#: lib/Controller/OrchestraSettingsController.php:1696
+#: lib/Controller/OrchestraSettingsController.php:1695
 #, php-format
 msgid ""
 "Autoconfiguration of the mailing list \"%1$s\" successful, owner set to "
@@ -3271,7 +3285,7 @@ msgstr ""
 "wurde erfolgreich vorgenommen. Eigentümer ist \"%2$s\", Moderator und nicht-"
 "moderierter Author ist \"%3$s\", spezialisierte automatische Antworten: %4$s."
 
-#: lib/Controller/OrchestraSettingsController.php:1712
+#: lib/Controller/OrchestraSettingsController.php:1711
 #, php-format
 msgid ""
 "\"%s\" seems to contain multiple email addresses, only a single address is "
@@ -3280,7 +3294,7 @@ msgstr ""
 "\"%s\" scheint mehrere Email-Adressen zu enthalten; hier darf aber nur eine "
 "einzelne Adresse angegeben werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1739
+#: lib/Controller/OrchestraSettingsController.php:1738
 #, php-format
 msgid ""
 "The Mailing list \"%1$s\" does not seem to exist on the configured mailing-"
@@ -3289,13 +3303,13 @@ msgstr ""
 "Die Email-Verteiler-Liste \"%1$s\" scheint auf dem eingetragenen Listen-"
 "Server nicht zu existieren."
 
-#: lib/Controller/OrchestraSettingsController.php:1748
-#: lib/Controller/OrchestraSettingsController.php:1870
+#: lib/Controller/OrchestraSettingsController.php:1747
+#: lib/Controller/OrchestraSettingsController.php:1869
 msgid "announcements"
 msgstr "Ankündigungen"
 
-#: lib/Controller/OrchestraSettingsController.php:1750
-#: lib/Controller/OrchestraSettingsController.php:1871
+#: lib/Controller/OrchestraSettingsController.php:1749
+#: lib/Controller/OrchestraSettingsController.php:1870
 #, php-format
 msgid ""
 "Link-shared auto-responses directory for the announcements mailing list is "
@@ -3303,14 +3317,14 @@ msgid ""
 msgstr ""
 "Uri für automatische Antworten des Ankündigungs-Email-Verteilers ist \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1765
+#: lib/Controller/OrchestraSettingsController.php:1764
 msgid ""
 "Please first configure the email domain you intend to send messages form."
 msgstr ""
 "Bitte erst die Email-Domain konfigurieren, von der Nachrichten gesendet "
 "werden sollen."
 
-#: lib/Controller/OrchestraSettingsController.php:1781
+#: lib/Controller/OrchestraSettingsController.php:1780
 #, php-format
 msgid ""
 "Configured the Roundcube mailer for SSO using the current user's user-id and "
@@ -3319,49 +3333,49 @@ msgstr ""
 "Habe den Roundcueb-Mailer für SSO mit der User-Id und den Login-Password des "
 "aktuellen Nutzer für die Email-Domain \"%1$s\" konfiguriert."
 
-#: lib/Controller/OrchestraSettingsController.php:1805
+#: lib/Controller/OrchestraSettingsController.php:1804
 #: lib/Controller/PersonalSettingsController.php:112
 #, php-format
 msgid "Switching %2$s %1$s"
 msgstr "Schalte %2$s %1$s"
 
-#: lib/Controller/OrchestraSettingsController.php:1818
-#: lib/Settings/OrchestraSettingsInitialState.php:371
+#: lib/Controller/OrchestraSettingsController.php:1817
+#: lib/Settings/OrchestraSettingsInitialState.php:369
 #, php-format
 msgid "%d days"
 msgstr "%d Tage"
 
-#: lib/Controller/OrchestraSettingsController.php:1857
-#: lib/Controller/OrchestraSettingsController.php:1863
+#: lib/Controller/OrchestraSettingsController.php:1856
+#: lib/Controller/OrchestraSettingsController.php:1862
 #, php-format
 msgid "Unable to connect to mailing list service at \"%s\""
 msgstr "Kann keine Verbindung zum Mailing-List-Service unter \"%s\" aufnehmen."
 
-#: lib/Controller/OrchestraSettingsController.php:1874
+#: lib/Controller/OrchestraSettingsController.php:1873
 msgid "projects"
 msgstr "Projekte"
 
-#: lib/Controller/OrchestraSettingsController.php:1875
+#: lib/Controller/OrchestraSettingsController.php:1874
 #, php-format
 msgid ""
 "Link-shared auto-responses directory for project mailing lists is \"%s\"."
 msgstr ""
 "Uri für automatische Antworten der Projekt-Email-Verteilers ist \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1882
+#: lib/Controller/OrchestraSettingsController.php:1881
 msgid "Empty translation phrase or language"
 msgstr "Leere Übersetzung oder Sprache"
 
-#: lib/Controller/OrchestraSettingsController.php:1885
+#: lib/Controller/OrchestraSettingsController.php:1884
 msgid "Missing translation"
 msgstr "Fehlende Übersetzung"
 
-#: lib/Controller/OrchestraSettingsController.php:1889
+#: lib/Controller/OrchestraSettingsController.php:1888
 #, php-format
 msgid "Empty translation for phrase \"%s\"."
 msgstr "Leere Übersetzung der Phrase \"%s\""
 
-#: lib/Controller/OrchestraSettingsController.php:1893
+#: lib/Controller/OrchestraSettingsController.php:1892
 #, php-format
 msgid ""
 "Language specifier must between 2 and 5 chars (e.g. de or en_US), got %s"
@@ -3369,86 +3383,91 @@ msgstr ""
 "Sprachkürzel (%s) müsste eine Länge zweischen 2 und 5 Buchstaben haben (e.g. "
 "de or en_US)"
 
-#: lib/Controller/OrchestraSettingsController.php:1897
+#: lib/Controller/OrchestraSettingsController.php:1896
 msgid "Recording the translation failed"
 msgstr "Speichern der Übersetzung fehlgeschlagen"
 
-#: lib/Controller/OrchestraSettingsController.php:1899
+#: lib/Controller/OrchestraSettingsController.php:1898
 #, php-format
 msgid "Successfully recorded the given translation for the language \"%s\""
 msgstr "Übersetzung für Sprache \"%s\" erfolgreich gespeichert."
 
-#: lib/Controller/OrchestraSettingsController.php:1902
+#: lib/Controller/OrchestraSettingsController.php:1901
 msgid "Failed to erase all recorded translations."
 msgstr "Das Löschen aller aufgezeichneter Übersetzungen ist fehlgeschlagen."
 
-#: lib/Controller/OrchestraSettingsController.php:1904
+#: lib/Controller/OrchestraSettingsController.php:1903
 msgid "All recorded translations have been erased."
 msgstr "Alle aufgezeichneten Übersetzungen wurden gelöscht."
 
-#: lib/Controller/OrchestraSettingsController.php:1916
+#: lib/Controller/OrchestraSettingsController.php:1915
 #, php-format
 msgid "Value \"%1$s\" for set \"%2$s\" is not a valid URL."
 msgstr "Wert \"%1$s\" für \"%2$s\" ist keine gültige URL."
 
-#: lib/Controller/OrchestraSettingsController.php:1920
+#: lib/Controller/OrchestraSettingsController.php:1919
 #, php-format
 msgid "\"%1$s\" must be a http(s) URL, scheme \"%2$s\" not supported."
 msgstr ""
 "\"%1$s\" muss eine http(s)-URL sein, Schema \"%2$s\" nicht unterstützt."
 
-#: lib/Controller/OrchestraSettingsController.php:1944
+#: lib/Controller/OrchestraSettingsController.php:1943
 #, php-format
 msgid "Unknown configuation key %s"
 msgstr "Unbekannter Konfigurationseintrag `%s'"
 
-#: lib/Controller/OrchestraSettingsController.php:1948
+#: lib/Controller/OrchestraSettingsController.php:1947
 #, php-format
 msgid "Value \"%s\" for setting \"%s\" is not in the allowed range."
 msgstr "Wert \"%s\" für \"%s\" ist nicht im erlaubten Bereich."
 
-#: lib/Controller/OrchestraSettingsController.php:1953
+#: lib/Controller/OrchestraSettingsController.php:1952
 #, php-format
 msgid "Redaxo categorie Id for \"%s\" set to \"%s\"."
 msgstr "Redaxo-Kategorie für \"%s\" auf \"%s\" gesetzt."
 
-#: lib/Controller/OrchestraSettingsController.php:1993
+#: lib/Controller/OrchestraSettingsController.php:1992
 #, php-format
 msgid "Unknown auto-fill template: \"%s\"."
 msgstr "Unbekannte Serienbrief-Vorlage \"%s\" "
 
-#: lib/Controller/OrchestraSettingsController.php:2191
+#: lib/Controller/OrchestraSettingsController.php:2190
 #, php-format
 msgid "Auto-fill test for template \"%s: not yet implemented, sorry."
 msgstr ""
 "Serienbrief-Test für die Vorlage \"%s\" ist leider noch nicht implementiert, "
 "tut uns leid."
 
-#: lib/Controller/OrchestraSettingsController.php:2204
+#: lib/Controller/OrchestraSettingsController.php:2203
 #, php-format
 msgid "There is no template file for template \"%s\""
 msgstr "Es gibt keine Template-Datei für das Template \"%s\""
 
-#: lib/Controller/OrchestraSettingsController.php:2285
-#: lib/Controller/OrchestraSettingsController.php:2393
+#: lib/Controller/OrchestraSettingsController.php:2269
+#, php-format
+msgid "Failed to create the outgoing post-box folder \"%s\"."
+msgstr "Fehler beim Erzeugen des Postausgangsordners \"%s\"."
+
+#: lib/Controller/OrchestraSettingsController.php:2322
+#: lib/Controller/OrchestraSettingsController.php:2430
 msgid "Enter a database username, account host and password."
 msgstr ""
 "Geben Sie einen Datenbank-Benutzernamen, den Kontohost und das Passwort ein."
 
-#: lib/Controller/OrchestraSettingsController.php:2299
-#: lib/Controller/OrchestraSettingsController.php:2400
+#: lib/Controller/OrchestraSettingsController.php:2336
+#: lib/Controller/OrchestraSettingsController.php:2437
 msgid "Enter the password for the views database account."
 msgstr "Geben Sie das Passwort für das Datenbankkonto der Ansichten ein."
 
-#: lib/Controller/OrchestraSettingsController.php:2305
-#: lib/Controller/OrchestraSettingsController.php:2406
+#: lib/Controller/OrchestraSettingsController.php:2342
+#: lib/Controller/OrchestraSettingsController.php:2443
 msgid ""
 "The connected MariaDB account host does not match the specified account host."
 msgstr ""
 "Der Kontohost des verbundenen MariaDB-Kontos stimmt nicht mit dem "
 "angegebenen Kontohost überein."
 
-#: lib/Controller/OrchestraSettingsController.php:2345
+#: lib/Controller/OrchestraSettingsController.php:2382
 msgid ""
 "Unable to save or restore the connector account. Check the views account and "
 "consumer settings."
@@ -3456,13 +3475,13 @@ msgstr ""
 "Das Verbindungskonto konnte nicht gespeichert oder wiederhergestellt werden. "
 "Prüfen Sie das Ansichtenkonto und die Verbraucher-Einstellungen."
 
-#: lib/Controller/OrchestraSettingsController.php:2348
-#: lib/Controller/OrchestraSettingsController.php:2354
+#: lib/Controller/OrchestraSettingsController.php:2385
+#: lib/Controller/OrchestraSettingsController.php:2391
 #: specialVueFakeDummyForL10nScript.js:8332
 msgid "Unable to save the connector database account."
 msgstr "Das Datenbankkonto des Verbinders konnte nicht gespeichert werden."
 
-#: lib/Controller/OrchestraSettingsController.php:2364
+#: lib/Controller/OrchestraSettingsController.php:2401
 msgid ""
 "The user_sql settings could not be updated. Check the configuration; access "
 "to its administrative settings may be required."
@@ -3471,30 +3490,30 @@ msgstr ""
 "Konfiguration; möglicherweise ist Zugriff auf die administrativen "
 "Einstellungen erforderlich."
 
-#: lib/Controller/OrchestraSettingsController.php:2368
+#: lib/Controller/OrchestraSettingsController.php:2405
 msgid "Connector database account saved."
 msgstr "Datenbankkonto des Verbinders gespeichert."
 
-#: lib/Controller/OrchestraSettingsController.php:2383
+#: lib/Controller/OrchestraSettingsController.php:2420
 msgid "Enter a database username and password."
 msgstr "Geben Sie einen Datenbank-Benutzernamen und ein Passwort ein."
 
-#: lib/Controller/OrchestraSettingsController.php:2417
+#: lib/Controller/OrchestraSettingsController.php:2454
 #: specialVueFakeDummyForL10nScript.js:8379
 msgid "Unable to save connector database credentials."
 msgstr ""
 "Die Datenbank-Anmeldeinformationen des Verbinders konnten nicht gespeichert "
 "werden."
 
-#: lib/Controller/OrchestraSettingsController.php:2421
+#: lib/Controller/OrchestraSettingsController.php:2458
 msgid "Restored Nextcloud database credentials."
 msgstr "Nextcloud-Datenbank-Anmeldeinformationen wiederhergestellt."
 
-#: lib/Controller/OrchestraSettingsController.php:2421
+#: lib/Controller/OrchestraSettingsController.php:2458
 msgid "Connector database credentials saved."
 msgstr "Datenbank-Anmeldeinformationen des Verbinders gespeichert."
 
-#: lib/Controller/OrchestraSettingsController.php:2450
+#: lib/Controller/OrchestraSettingsController.php:2487
 #, php-format
 msgid ""
 "Configuration key \"%1$s\" is not known. This is an internal error, please "
@@ -3503,36 +3522,36 @@ msgstr ""
 "Der Konfigurationsschlüssel \"%1$s\" ist unbekannt. Das ist ein interner "
 "Fehler, bitte den Server-Administrator kontaktieren."
 
-#: lib/Controller/OrchestraSettingsController.php:2481
+#: lib/Controller/OrchestraSettingsController.php:2518
 #, php-format
 msgid "Value for \"%1$s\" set to \"%2$s\""
 msgstr "Wert für \"%1$s\" auf \"%2$s\" gesetzt"
 
-#: lib/Controller/OrchestraSettingsController.php:2504
+#: lib/Controller/OrchestraSettingsController.php:2541
 msgid "App encryption key is invalid, will not distribute it."
 msgstr ""
 "Der App-Verschlüsselungs-Schlüssel ist ungültig; er wird nicht verteilt."
 
-#: lib/Controller/OrchestraSettingsController.php:2527
+#: lib/Controller/OrchestraSettingsController.php:2564
 #, php-format
 msgid "Successfully distributed the app encryption key to %s."
 msgstr ""
 "App-Verschlüsselungs-Schlüssel erfolgreich an folgende Benutzer verteilt: %s."
 
-#: lib/Controller/OrchestraSettingsController.php:2529
+#: lib/Controller/OrchestraSettingsController.php:2566
 msgid "Unable to distribute the app encryption key to any user."
 msgstr ""
 "Konnte den App-Verschlüsselungs-Schlüssel an keinen einzigen Benutzer "
 "verteilen."
 
-#: lib/Controller/OrchestraSettingsController.php:2532
+#: lib/Controller/OrchestraSettingsController.php:2569
 #, php-format
 msgid "Public key missing for %s, key distribution failed."
 msgstr ""
 "Kann den App-Verschlüsselungs-Schlüssel nicht an die Person %s weitergeben, "
 "da deren öffentlicher Verschlüsselungs-Schlüssel fehlt."
 
-#: lib/Controller/OrchestraSettingsController.php:2537
+#: lib/Controller/OrchestraSettingsController.php:2574
 #, php-format
 msgid "Setting the app encryption key for %s failed fatally: \"%s\"."
 msgstr ""
@@ -5978,7 +5997,15 @@ msgstr "OrgaTeam Verknüpfung erzeugen."
 #: lib/Maintenance/Migrations/Version20261217150000.php:31
 msgid ""
 "Make participant field names and option labels case-sensitive and unique."
-msgstr "Macht die Namen der Extra-Personen-Daten-Felder und -Optionen eindeutig und von der Groß-/Kleinschreibung abhängig."
+msgstr ""
+"Macht die Namen der Extra-Personen-Daten-Felder und -Optionen eindeutig und "
+"von der Groß-/Kleinschreibung abhängig."
+
+#: lib/Maintenance/Migrations/Version20261219140000.php:32
+msgid ""
+"Configure a single post-box folder from the former post-box and out-box "
+"folder settings."
+msgstr ""
 
 #: lib/Maintenance/Sanitizers/AbstractSanitizer.php:138
 #: lib/Maintenance/Sanitizers/AbstractSanitizer.php:147
@@ -6214,7 +6241,7 @@ msgstr "Konsistenztests waren erfolgreich"
 #: lib/PageRenderer/ProjectParticipantFields.php:350
 #: lib/PageRenderer/ProjectPayments.php:586
 #: lib/PageRenderer/SepaBulkTransactions.php:371
-#: specialVueFakeDummyForL10nScript.js:10292
+#: specialVueFakeDummyForL10nScript.js:10290
 msgid "Project"
 msgstr "Projekt"
 
@@ -6353,8 +6380,8 @@ msgstr "Gesamtversicherungssumme ab %s"
 #: lib/PageRenderer/Export/PMETableSpreadsheetExporter.php:95
 #: lib/Service/CloudUserConnectorService.php:552
 #: specialVueFakeDummyForL10nScript.js:1764
-#: specialVueFakeDummyForL10nScript.js:10276
-#: specialVueFakeDummyForL10nScript.js:10288
+#: specialVueFakeDummyForL10nScript.js:10274
+#: specialVueFakeDummyForL10nScript.js:10286
 msgid "Musicians"
 msgstr "Personen"
 
@@ -8239,7 +8266,7 @@ msgstr "Vorankündigung"
 #. TRANSLATORS src/views/FilesTab.vue:94
 #: lib/PageRenderer/SepaBulkTransactions.php:612
 #: specialVueFakeDummyForL10nScript.js:2273
-#: specialVueFakeDummyForL10nScript.js:10280
+#: specialVueFakeDummyForL10nScript.js:10278
 #: templates/emailform/part.emailform.composer.php:183
 msgid "Recipients"
 msgstr "Empfänger*innen"
@@ -8928,9 +8955,9 @@ msgstr "MAKLER"
 #. TRANSLATORS: placeholder keywords in the target language.
 #: lib/Service/Finance/InstrumentInsuranceReceivablesGenerator.php:108
 #: lib/Service/Finance/InstrumentInsuranceReceivablesGenerator.php:266
-#: specialVueFakeDummyForL10nScript.js:9379
-#: specialVueFakeDummyForL10nScript.js:9387
-#: specialVueFakeDummyForL10nScript.js:9398
+#: specialVueFakeDummyForL10nScript.js:9377
+#: specialVueFakeDummyForL10nScript.js:9385
+#: specialVueFakeDummyForL10nScript.js:9396
 msgid "YEAR"
 msgstr "JAHR"
 
@@ -9234,7 +9261,7 @@ msgid "John"
 msgstr "Max"
 
 #: lib/Service/InstrumentationService.php:105
-#: specialVueFakeDummyForL10nScript.js:9389
+#: specialVueFakeDummyForL10nScript.js:9387
 msgid "john.doe"
 msgstr "lieschen.mueller"
 
@@ -9631,7 +9658,8 @@ msgstr "Fortlaufend \"%s\""
 #: lib/Service/ProjectParticipantFieldsService.php:524
 #, php-format
 msgid "\"%s\" is not an acceptable file-name, please choose a different name."
-msgstr "\"%s\" ist kein gültiger Dateinname, bitte einen anderen Namen auswählen."
+msgstr ""
+"\"%s\" ist kein gültiger Dateinname, bitte einen anderen Namen auswählen."
 
 #: lib/Service/ProjectParticipantFieldsService.php:807
 #: lib/Service/ProjectParticipantFieldsService.php:852
@@ -9745,7 +9773,8 @@ msgstr ""
 #: lib/Service/ProjectParticipantFieldsService.php:2144
 #, php-format
 msgid "Cannot rename \"%1$s\" to \"%2$s\" as the target already exists."
-msgstr "Kann \"%1$s\" nicht in \"%2$s\" umbenennen, weil das Ziel bereits existiert."
+msgstr ""
+"Kann \"%1$s\" nicht in \"%2$s\" umbenennen, weil das Ziel bereits existiert."
 
 #: lib/Service/ProjectParticipantFieldsService.php:2317
 #, php-format
@@ -9755,7 +9784,8 @@ msgstr "Kann das Personen-Daten-Feld mit der Id %d nicht finden."
 #: lib/Service/ProjectParticipantFieldsService.php:2333
 #, php-format
 msgid "Unable to find the option \"%s\" of the field with id %d."
-msgstr "Kann die Option \"%1$s\" zum Personen-Daten-Feld mit Id %d nicht finden."
+msgstr ""
+"Kann die Option \"%1$s\" zum Personen-Daten-Feld mit Id %d nicht finden."
 
 #: lib/Service/ProjectService.php:527 src/files-hooks.ts:111
 msgid "templates"
@@ -9852,7 +9882,7 @@ msgstr "Fehlendes Projekt."
 
 #: lib/Service/ProjectService.php:1748 lib/Service/ProjectService.php:1921
 #: lib/Service/ProjectService.php:1966 lib/Service/ProjectService.php:2026
-#: lib/Settings/OrchestraSettingsInitialState.php:257
+#: lib/Settings/OrchestraSettingsInitialState.php:256
 msgid "Rehearsals"
 msgstr "Proben"
 
@@ -13738,11 +13768,10 @@ msgstr "Gemeinsamer Ordner der Orchestergruppe."
 
 #: lib/Service/ToolTipsDataService.php:1461
 msgid ""
-"Public upload \"postbox\" folder. Meant for anonymous public uploads of "
-"larger files."
+"Post-box folder. Contains the \"incoming\" sub-folder for anonymous public "
+"uploads of larger files and the \"outgoing\" sub-folder for data provided to "
+"others."
 msgstr ""
-"Öffentlicher \"Briefkasten\"-Ordner. Für anonymes Hochladen von größeren "
-"Dateien."
 
 #: lib/Service/ToolTipsDataService.php:1462
 msgid "Shared folder for document templates."
@@ -14507,30 +14536,30 @@ msgstr "Vereinsmitglieder"
 msgid "ExecutiveBoardMembers"
 msgstr "Vorstand"
 
-#: lib/Settings/OrchestraSettingsInitialState.php:256
+#: lib/Settings/OrchestraSettingsInitialState.php:255
 msgid "Concerts"
 msgstr "Konzerte"
 
-#: lib/Settings/OrchestraSettingsInitialState.php:258
+#: lib/Settings/OrchestraSettingsInitialState.php:257
 msgid "Other"
 msgstr "Sonstiges"
 
-#: lib/Settings/OrchestraSettingsInitialState.php:259
+#: lib/Settings/OrchestraSettingsInitialState.php:258
 msgid "Management"
 msgstr "Vorstand"
 
 #. TRANSLATORS src/components/AdminSettings.vue:307
-#: lib/Settings/OrchestraSettingsInitialState.php:260
+#: lib/Settings/OrchestraSettingsInitialState.php:259
 #: specialVueFakeDummyForL10nScript.js:1788
 #: src/components/settings/settings-tree.ts:141
 msgid "Finance"
 msgstr "Kasse"
 
-#: lib/Settings/OrchestraSettingsInitialState.php:263
+#: lib/Settings/OrchestraSettingsInitialState.php:262
 msgid "Miscellaneous"
 msgstr "Sonstiges"
 
-#: lib/Settings/OrchestraSettingsInitialState.php:477
+#: lib/Settings/OrchestraSettingsInitialState.php:475
 msgid "national holidays"
 msgstr "Nationale Feiertage"
 
@@ -14612,7 +14641,7 @@ msgstr "ZuwendungsBestätigung-%1$d-%2$s-%3$s"
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_INVOICE_NAME = 'invoice';
 #: lib/Storage/Database/DatabaseStorageNodeNameTrait.php:385
 #: lib/Storage/Database/InvoicesStorage.php:105
-#: lib/Settings/ConfigConstants.php:307
+#: lib/Settings/ConfigConstants.php:309
 #, php-format
 msgid "invoice"
 msgstr "Rechnung"
@@ -14804,6 +14833,20 @@ msgstr "FreistellungsBescheide"
 msgid "debit-mandates"
 msgstr "LastschriftMandate"
 
+#. TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
+#. TRANSLATORS: (orchestra/post-box/) which receives public uploads,
+#. TRANSLATORS: i.e. incoming data.
+#: lib/Traits/ConfigTrait.php:857
+msgid "incoming"
+msgstr "Eingang"
+
+#. TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
+#. TRANSLATORS: (orchestra/post-box/) which holds data provided to others,
+#. TRANSLATORS: i.e. outgoing data.
+#: lib/Traits/ConfigTrait.php:872
+msgid "outgoing"
+msgstr "Ausgang"
+
 #: lib/Traits/InitialStateTrait.php:165
 msgid "Select a filter option."
 msgstr "Wähle einen Filter."
@@ -14899,7 +14942,7 @@ msgstr "Überblick über {currentProjectName}"
 #. TRANSLATORS src/CAFeVDB.vue:70
 #. TRANSLATORS src/components/settings/UserSettings.vue:33
 #: specialVueFakeDummyForL10nScript.js:589
-#: specialVueFakeDummyForL10nScript.js:9747
+#: specialVueFakeDummyForL10nScript.js:9745
 msgid "Tool-Tips"
 msgstr "Ballon-Hilfe"
 
@@ -14911,7 +14954,7 @@ msgstr "Webbrowser-Verlauf"
 #. TRANSLATORS src/CAFeVDB.vue:79
 #. TRANSLATORS src/components/settings/UserSettings.vue:41
 #: specialVueFakeDummyForL10nScript.js:593
-#: specialVueFakeDummyForL10nScript.js:9749
+#: specialVueFakeDummyForL10nScript.js:9747
 msgid "Restore Last View"
 msgstr "Letzte Ansicht wieder herstellen"
 
@@ -14928,77 +14971,77 @@ msgstr "Gespeicherte Browserverläufe verwalten"
 #. TRANSLATORS src/CAFeVDB.vue:104
 #. TRANSLATORS src/components/settings/UserSettings.vue:49
 #: specialVueFakeDummyForL10nScript.js:599
-#: specialVueFakeDummyForL10nScript.js:9751
+#: specialVueFakeDummyForL10nScript.js:9749
 msgid "Filter-Controls"
 msgstr "Such-Filter"
 
 #. TRANSLATORS src/CAFeVDB.vue:109
 #. TRANSLATORS src/components/settings/UserSettings.vue:57
 #: specialVueFakeDummyForL10nScript.js:601
-#: specialVueFakeDummyForL10nScript.js:9753
+#: specialVueFakeDummyForL10nScript.js:9751
 msgid "Quick Change-Dialog"
 msgstr "Ändern-Dialog bei Mausklick"
 
 #. TRANSLATORS src/CAFeVDB.vue:114
 #. TRANSLATORS src/components/settings/UserSettings.vue:65
 #: specialVueFakeDummyForL10nScript.js:603
-#: specialVueFakeDummyForL10nScript.js:9755
+#: specialVueFakeDummyForL10nScript.js:9753
 msgid "Deselect Invisible"
 msgstr "Unsichtbare abwählen"
 
 #. TRANSLATORS src/CAFeVDB.vue:118
 #. TRANSLATORS src/components/settings/UserSettings.vue:71
 #: specialVueFakeDummyForL10nScript.js:605
-#: specialVueFakeDummyForL10nScript.js:9757
+#: specialVueFakeDummyForL10nScript.js:9755
 msgid "#Rows/Page in Tables"
 msgstr "#Zeilen/Seite für Tabellen"
 
 #. TRANSLATORS src/CAFeVDB.vue:139
 #. TRANSLATORS src/components/settings/UserSettings.vue:94
 #: specialVueFakeDummyForL10nScript.js:607
-#: specialVueFakeDummyForL10nScript.js:9761
+#: specialVueFakeDummyForL10nScript.js:9759
 msgid "Finance-Mode"
 msgstr "Finanz-Modus"
 
 #. TRANSLATORS src/CAFeVDB.vue:144
 #. TRANSLATORS src/components/settings/UserSettings.vue:102
 #: specialVueFakeDummyForL10nScript.js:609
-#: specialVueFakeDummyForL10nScript.js:9763
+#: specialVueFakeDummyForL10nScript.js:9761
 msgid "Expert-Mode"
 msgstr "Experten-Modus"
 
 #. TRANSLATORS src/CAFeVDB.vue:150
 #. TRANSLATORS src/components/settings/UserSettings.vue:111
 #: specialVueFakeDummyForL10nScript.js:611
-#: specialVueFakeDummyForL10nScript.js:9765
+#: specialVueFakeDummyForL10nScript.js:9763
 msgid "Show Disabled Data-Sets"
 msgstr "Zeige inaktive Datensätze"
 
 #. TRANSLATORS src/CAFeVDB.vue:155
 #. TRANSLATORS src/components/settings/UserSettings.vue:117
 #: specialVueFakeDummyForL10nScript.js:613
-#: specialVueFakeDummyForL10nScript.js:9767
+#: specialVueFakeDummyForL10nScript.js:9765
 msgid "Debug"
 msgstr "Fehlersuche"
 
 #. TRANSLATORS src/CAFeVDB.vue:167
 #. TRANSLATORS src/components/settings/UserSettings.vue:125
 #: specialVueFakeDummyForL10nScript.js:615
-#: specialVueFakeDummyForL10nScript.js:9769
+#: specialVueFakeDummyForL10nScript.js:9767
 msgid "SQL Filter"
 msgstr "SQL Filter"
 
 #. TRANSLATORS src/CAFeVDB.vue:168
 #. TRANSLATORS src/components/settings/UserSettings.vue:126
 #: specialVueFakeDummyForL10nScript.js:617
-#: specialVueFakeDummyForL10nScript.js:9771
+#: specialVueFakeDummyForL10nScript.js:9769
 msgid "SQL filter regexp"
 msgstr "Regulärer Ausdruck als SQL-Filter"
 
 #. TRANSLATORS src/CAFeVDB.vue:169
 #. TRANSLATORS src/components/settings/UserSettings.vue:127
 #: specialVueFakeDummyForL10nScript.js:619
-#: specialVueFakeDummyForL10nScript.js:9773
+#: specialVueFakeDummyForL10nScript.js:9771
 msgid "A regular expression which selects matching SQL queries for logging."
 msgstr ""
 "Ein regulärer Ausdruck, der darauf passende SQL-Abfragen zum Mitschneiden "
@@ -15023,8 +15066,8 @@ msgstr "Kontakte hinzufügen"
 #. TRANSLATORS src/components/AddContactsToProject.vue:33
 #. TRANSLATORS src/views/FilesTab.vue:152
 #: specialVueFakeDummyForL10nScript.js:745
-#: specialVueFakeDummyForL10nScript.js:9413
-#: specialVueFakeDummyForL10nScript.js:10296
+#: specialVueFakeDummyForL10nScript.js:9411
+#: specialVueFakeDummyForL10nScript.js:10294
 #: src/components/settings/settings-tree.ts:99
 msgid "Contacts"
 msgstr "Kontakte"
@@ -15032,14 +15075,14 @@ msgstr "Kontakte"
 #. TRANSLATORS src/components/AddContactsToProject.vue:34
 #. TRANSLATORS src/views/FilesTab.vue:153
 #: specialVueFakeDummyForL10nScript.js:747
-#: specialVueFakeDummyForL10nScript.js:10298
+#: specialVueFakeDummyForL10nScript.js:10296
 msgid "e.g. Bilbo Baggins"
 msgstr "z.B. Bilbo Beutlin"
 
 #. TRANSLATORS src/components/AddContactsToProject.vue:46
 #. TRANSLATORS src/views/FilesTab.vue:165
 #: specialVueFakeDummyForL10nScript.js:749
-#: specialVueFakeDummyForL10nScript.js:10300
+#: specialVueFakeDummyForL10nScript.js:10298
 msgid "Address-Books"
 msgstr "Adressbücher"
 
@@ -15070,7 +15113,7 @@ msgstr "unzugänglich"
 #: specialVueFakeDummyForL10nScript.js:1521
 #: specialVueFakeDummyForL10nScript.js:1592
 #: specialVueFakeDummyForL10nScript.js:1645
-#: specialVueFakeDummyForL10nScript.js:10231
+#: specialVueFakeDummyForL10nScript.js:10229
 #: src/toolkit/util/settings-sync.ts:51 src/toolkit/util/settings-sync.ts:92
 #: src/toolkit/util/settings-sync.ts:174 src/toolkit/util/settings-sync.ts:294
 msgid "reason unknown"
@@ -15292,7 +15335,7 @@ msgstr "Keine Neuverschlüsselungs-Anfragen anhängig."
 #. TRANSLATORS src/components/AdminSettings.vue:216
 #. TRANSLATORS src/views/FilesTab.vue:131
 #: specialVueFakeDummyForL10nScript.js:1766
-#: specialVueFakeDummyForL10nScript.js:10290
+#: specialVueFakeDummyForL10nScript.js:10288
 msgid "e.g. Jane Doe"
 msgstr "z.B. Maximiliane Musterfrau"
 
@@ -15304,7 +15347,7 @@ msgstr "Benutzerauswahl auf ein Projekt einschränken"
 #. TRANSLATORS src/components/AdminSettings.vue:228
 #. TRANSLATORS src/views/FilesTab.vue:142
 #: specialVueFakeDummyForL10nScript.js:1770
-#: specialVueFakeDummyForL10nScript.js:10294
+#: specialVueFakeDummyForL10nScript.js:10292
 msgid "e.g. Auvergne2019"
 msgstr "z.B. Auvergne2019"
 
@@ -16836,7 +16879,7 @@ msgstr "Neuer Schlüssel"
 #. TRANSLATORS src/components/settings/GeneralSettings.vue:20
 #. TRANSLATORS src/components/settings/SharingSettings.vue:11
 #: specialVueFakeDummyForL10nScript.js:8809
-#: specialVueFakeDummyForL10nScript.js:9524
+#: specialVueFakeDummyForL10nScript.js:9522
 msgid "Generate"
 msgstr "Erzeugen"
 
@@ -17014,99 +17057,99 @@ msgstr "Inhaltsverzeichnis Einstellungen"
 
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Service\Finance\GnuCashConnectorService::PROJECT_KEY = 'PROJECT';
-#: specialVueFakeDummyForL10nScript.js:9379
-#: specialVueFakeDummyForL10nScript.js:9387
-#: specialVueFakeDummyForL10nScript.js:9398
+#: specialVueFakeDummyForL10nScript.js:9377
+#: specialVueFakeDummyForL10nScript.js:9385
+#: specialVueFakeDummyForL10nScript.js:9396
 #: lib/Service/Finance/GnuCashConnectorService.php:129
 #, php-format
 msgid "PROJECT"
 msgstr "PROJEKT"
 
-#: specialVueFakeDummyForL10nScript.js:9406
+#: specialVueFakeDummyForL10nScript.js:9404
 #: src/components/settings/settings-tree.ts:97
 msgid "Share owner"
 msgstr "Share-Strohpuppe"
 
-#: specialVueFakeDummyForL10nScript.js:9407
+#: specialVueFakeDummyForL10nScript.js:9405
 msgid "Share owner user ID"
 msgstr "Share-Strohpuppe"
 
-#: specialVueFakeDummyForL10nScript.js:9409
+#: specialVueFakeDummyForL10nScript.js:9407
 #: src/components/settings/settings-tree.ts:98
 msgid "Calendars"
 msgstr "Kalender"
 
-#: specialVueFakeDummyForL10nScript.js:9411
+#: specialVueFakeDummyForL10nScript.js:9409
 msgid "Default event duration (minutes)"
 msgstr "Voreinstellung Termin-Dauer"
 
-#: specialVueFakeDummyForL10nScript.js:9414
+#: specialVueFakeDummyForL10nScript.js:9412
 msgid "General address book"
 msgstr "Allgemeines Adressbuch"
 
-#: specialVueFakeDummyForL10nScript.js:9415
+#: specialVueFakeDummyForL10nScript.js:9413
 msgid "Musicians address book"
 msgstr "Musizierenden-Adressbuch"
 
-#: specialVueFakeDummyForL10nScript.js:9417
+#: specialVueFakeDummyForL10nScript.js:9415
 #: src/components/settings/settings-tree.ts:100
 msgid "Shared folder"
 msgstr "Gemeinsamer Ordner"
 
-#: specialVueFakeDummyForL10nScript.js:9421
+#: specialVueFakeDummyForL10nScript.js:9419
 #: src/components/settings/settings-tree.ts:101
 msgid "Members as Cloud-Users"
 msgstr "Mitglieder als Cloud-Accounts"
 
-#: specialVueFakeDummyForL10nScript.js:9422
+#: specialVueFakeDummyForL10nScript.js:9420
 msgid "Import club members as cloud users"
 msgstr "Orchestermitglieder als Benutzer-Accounts in die Cloud importieren"
 
-#: specialVueFakeDummyForL10nScript.js:9423
+#: specialVueFakeDummyForL10nScript.js:9421
 msgid "Musician personalized views"
 msgstr "Personalisierte Datenbank-Ansichten für die Mitglieder erzeugen"
 
-#: specialVueFakeDummyForL10nScript.js:9424
+#: specialVueFakeDummyForL10nScript.js:9422
 msgid "Dedicated views database"
 msgstr "Datenbank für die Views"
 
-#: specialVueFakeDummyForL10nScript.js:9426
+#: specialVueFakeDummyForL10nScript.js:9424
 #: src/components/settings/settings-tree.ts:102
 msgid "WOPI access to DB-Storage"
 msgstr "WOPI-Zugriff auf DB-Speicher"
 
-#: specialVueFakeDummyForL10nScript.js:9427
+#: specialVueFakeDummyForL10nScript.js:9425
 msgid "Enable WOPI access to database storage"
 msgstr "WOPI-Zugriff auf Datenbankspeicher aktivieren"
 
-#: specialVueFakeDummyForL10nScript.js:9428
+#: specialVueFakeDummyForL10nScript.js:9426
 msgid "WOPI views database"
 msgstr "WOPI-Ansichten-Datenbank"
 
-#: specialVueFakeDummyForL10nScript.js:9453
+#: specialVueFakeDummyForL10nScript.js:9451
 msgid "Unable to generate a password."
 msgstr "Kann kein Passwort erzeugen."
 
-#: specialVueFakeDummyForL10nScript.js:9474
+#: specialVueFakeDummyForL10nScript.js:9472
 msgid "Unable to change the share-owner password."
 msgstr "Kann das Passwort der Orchester-Strohpuppe nicht ändern."
 
-#: specialVueFakeDummyForL10nScript.js:9495
+#: specialVueFakeDummyForL10nScript.js:9493
 msgid "Unable to update cloud-user views."
 msgstr "Kann die Tabellenansichten für die Cloud-User nicht aktualisieren."
 
 #. TRANSLATORS src/components/settings/SharingSettings.vue:9
-#: specialVueFakeDummyForL10nScript.js:9522
+#: specialVueFakeDummyForL10nScript.js:9520
 msgid "Share-owner password"
 msgstr "Passwort der Strohpuppe"
 
 #. TRANSLATORS src/components/settings/SharingSettings.vue:14
-#: specialVueFakeDummyForL10nScript.js:9526
+#: specialVueFakeDummyForL10nScript.js:9524
 msgid "Change"
 msgstr "Ändern"
 
 #. TRANSLATORS src/components/settings/SharingSettings.vue:24
-#: specialVueFakeDummyForL10nScript.js:9528
+#: specialVueFakeDummyForL10nScript.js:9526
 msgid ""
 "The views account and password are shared with the members app and, when "
 "permitted, configured in user_sql. The account host is the host part of the "
@@ -17117,132 +17160,132 @@ msgstr ""
 "Anteil des MariaDB-Kontos, nicht die Adresse des Datenbankservers."
 
 #. TRANSLATORS src/components/settings/SharingSettings.vue:31
-#: specialVueFakeDummyForL10nScript.js:9530
+#: specialVueFakeDummyForL10nScript.js:9528
 msgid "Recreate cloud-user views"
 msgstr "Cloud-User Ansichten regenerieren"
 
 #. TRANSLATORS src/components/settings/SharingSettings.vue:34
-#: specialVueFakeDummyForL10nScript.js:9532
+#: specialVueFakeDummyForL10nScript.js:9530
 msgid "Recreate personalized views"
 msgstr "Per-Person Ansichten regenerieren"
 
 #. TRANSLATORS src/components/settings/SharingSettings.vue:49
-#: specialVueFakeDummyForL10nScript.js:9534
+#: specialVueFakeDummyForL10nScript.js:9532
 msgid "Regenerate WOPI access views"
 msgstr "WOPI-Zugriffsansichten neu erzeugen"
 
-#: specialVueFakeDummyForL10nScript.js:9715
+#: specialVueFakeDummyForL10nScript.js:9713
 msgid "You must type in your login password."
 msgstr "Sie müssen Ihr Anmelde-Passwort eingeben."
 
-#: specialVueFakeDummyForL10nScript.js:9725
+#: specialVueFakeDummyForL10nScript.js:9723
 msgid "The encryption key has been set successfully."
 msgstr "Der Schlüssel wurde erfolgreich installiert."
 
-#: specialVueFakeDummyForL10nScript.js:9727
+#: specialVueFakeDummyForL10nScript.js:9725
 msgid "Encryption key changed, reloading settings form."
 msgstr ""
 "Verschlüsselungsschlüssel wurde geändert, Einstellungsdialog wird neu "
 "geladen."
 
-#: specialVueFakeDummyForL10nScript.js:9737
+#: specialVueFakeDummyForL10nScript.js:9735
 msgid "Unable to set the encryption key."
 msgstr "Kann den Schlüssel nicht installieren."
 
 #. TRANSLATORS src/components/settings/UserSettings.vue:81
-#: specialVueFakeDummyForL10nScript.js:9759
+#: specialVueFakeDummyForL10nScript.js:9757
 msgid "WYSIWYG Text-Editor"
 msgstr "WYSIWYG Editor"
 
 #. TRANSLATORS src/components/settings/UserSettings.vue:143
-#: specialVueFakeDummyForL10nScript.js:9775
+#: specialVueFakeDummyForL10nScript.js:9773
 msgid "Own Password"
 msgstr "Eigenes Passwort"
 
 #. TRANSLATORS src/components/settings/UserSettings.vue:150
-#: specialVueFakeDummyForL10nScript.js:9777
+#: specialVueFakeDummyForL10nScript.js:9775
 msgid "DB Encryption Key"
 msgstr "DB Schlüssel"
 
 #. TRANSLATORS src/components/settings/UserSettings.vue:158
-#: specialVueFakeDummyForL10nScript.js:9779
+#: specialVueFakeDummyForL10nScript.js:9777
 msgid "Set Encryption Key"
 msgstr "Schlüssel speichern"
 
-#: specialVueFakeDummyForL10nScript.js:10058
+#: specialVueFakeDummyForL10nScript.js:10056
 msgid "Required."
 msgstr "Benötigt."
 
-#: specialVueFakeDummyForL10nScript.js:10213
+#: specialVueFakeDummyForL10nScript.js:10211
 msgid "File download failed for {fileName}."
 msgstr "Laden der Datei {fileName} ist fehlgeschlagen."
 
-#: specialVueFakeDummyForL10nScript.js:10249
+#: specialVueFakeDummyForL10nScript.js:10247
 msgid "no response received from {ajaxUrl}"
 msgstr "keine Antwort von {ajaxUrl} erhalten"
 
-#: specialVueFakeDummyForL10nScript.js:10253
+#: specialVueFakeDummyForL10nScript.js:10251
 msgid "Could not perform mail-merge: {message}"
 msgstr "Konnte die Vorlage nicht ausfüllen: {message}"
 
 #. TRANSLATORS src/views/FilesTab.vue:31
-#: specialVueFakeDummyForL10nScript.js:10260
+#: specialVueFakeDummyForL10nScript.js:10258
 msgid "Mail merge operations"
 msgstr "Serienbrief-Operation"
 
 #. TRANSLATORS src/views/FilesTab.vue:40
-#: specialVueFakeDummyForL10nScript.js:10262
+#: specialVueFakeDummyForL10nScript.js:10260
 msgid "Download Merged Document"
 msgstr "Ausgefüllte Vorlage laden"
 
 #. TRANSLATORS src/views/FilesTab.vue:43
-#: specialVueFakeDummyForL10nScript.js:10264
+#: specialVueFakeDummyForL10nScript.js:10262
 msgid "download locally"
 msgstr "lokal laden"
 
 #. TRANSLATORS src/views/FilesTab.vue:48
-#: specialVueFakeDummyForL10nScript.js:10266
+#: specialVueFakeDummyForL10nScript.js:10264
 msgid "Merge Document into Cloud"
 msgstr "Ergebnis in der Cloud speichern"
 
 #. TRANSLATORS src/views/FilesTab.vue:54
-#: specialVueFakeDummyForL10nScript.js:10268
+#: specialVueFakeDummyForL10nScript.js:10266
 msgid "save to cloud"
 msgstr "in die Cloud speichern"
 
 #. TRANSLATORS src/views/FilesTab.vue:59
-#: specialVueFakeDummyForL10nScript.js:10270
+#: specialVueFakeDummyForL10nScript.js:10268
 msgid "Download Replacement Data"
 msgstr "Ersetzungs-Datensatz laden"
 
 #. TRANSLATORS src/views/FilesTab.vue:65
-#: specialVueFakeDummyForL10nScript.js:10272
+#: specialVueFakeDummyForL10nScript.js:10270
 msgid "download data"
 msgstr "Daten laden"
 
 #. TRANSLATORS src/views/FilesTab.vue:72
-#: specialVueFakeDummyForL10nScript.js:10274
+#: specialVueFakeDummyForL10nScript.js:10272
 #: templates/emailform/part.emailform.composer.php:146
 msgid "Sender"
 msgstr "Absender*in"
 
 #. TRANSLATORS src/views/FilesTab.vue:80
-#: specialVueFakeDummyForL10nScript.js:10278
+#: specialVueFakeDummyForL10nScript.js:10276
 msgid "e.g. John Doe"
 msgstr "z.B. Max Mustermann"
 
 #. TRANSLATORS src/views/FilesTab.vue:105
-#: specialVueFakeDummyForL10nScript.js:10282
+#: specialVueFakeDummyForL10nScript.js:10280
 msgid "Musician's Datebase"
 msgstr "Musiker-Datenbank"
 
 #. TRANSLATORS src/views/FilesTab.vue:113
-#: specialVueFakeDummyForL10nScript.js:10284
+#: specialVueFakeDummyForL10nScript.js:10282
 msgid "Addressbooks"
 msgstr "Adressbücher"
 
 #. TRANSLATORS src/views/FilesTab.vue:123
-#: specialVueFakeDummyForL10nScript.js:10286
+#: specialVueFakeDummyForL10nScript.js:10284
 msgid "Enter Address"
 msgstr "Anschrift eingeben"
 
@@ -20052,7 +20095,7 @@ msgstr "Datei-Anhänge"
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_GENERAL_DEBIT_NOTE_MANDATE_NAME = 'general debit-note mandate';
 #: templates/settings/orchestra-settings.php:142
-#: lib/Settings/ConfigConstants.php:305
+#: lib/Settings/ConfigConstants.php:307
 #, php-format
 msgid "general debit-note mandate"
 msgstr "Allgemeines Lastschriftmandat"
@@ -20060,7 +20103,7 @@ msgstr "Allgemeines Lastschriftmandat"
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_PROJECT_DEBIT_NOTE_MANDATE_NAME = 'project debit-note mandate';
 #: templates/settings/orchestra-settings.php:142
-#: lib/Settings/ConfigConstants.php:304
+#: lib/Settings/ConfigConstants.php:306
 #, php-format
 msgid "project debit-note mandate"
 msgstr "Projekt-Lastschriftmandat"
@@ -20073,7 +20116,7 @@ msgstr "Unterschrift"
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_INSTRUMENT_INSURANCE_RECORD_NAME = 'instrument insurance record template';
 #: templates/settings/orchestra-settings.php:142
-#: lib/Settings/ConfigConstants.php:310
+#: lib/Settings/ConfigConstants.php:312
 #, php-format
 msgid "instrument insurance record template"
 msgstr "Vorlage Versicherungsaufstellung"
@@ -20139,7 +20182,7 @@ msgstr "Welt"
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_LOGO_NAME = 'orchestra logo';
 #: templates/settings/orchestra-settings.php:156
-#: lib/Settings/ConfigConstants.php:301
+#: lib/Settings/ConfigConstants.php:303
 #, php-format
 msgid "orchestra logo"
 msgstr "Orchester-Logo"
@@ -20153,7 +20196,7 @@ msgstr "Orchester-Logo auswählen"
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_SEAL_NAME = 'orchestra seal';
 #: templates/settings/orchestra-settings.php:159
-#: lib/Settings/ConfigConstants.php:302
+#: lib/Settings/ConfigConstants.php:304
 #, php-format
 msgid "orchestra seal"
 msgstr "Orchester-Stempel"
@@ -20276,7 +20319,7 @@ msgstr "Formular für Mitgliedsdaten-Aktualisierung"
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_MEMBER_DATA_UPDATE_NAME = 'member data update';
 #: lib/EmailForm/Composer.php:4016
 #: templates/settings/orchestra-settings.php:180
-#: lib/Settings/ConfigConstants.php:306
+#: lib/Settings/ConfigConstants.php:308
 #, php-format
 msgid "member data update"
 msgstr "Mitgliedsdaten-Aktualisierung"
@@ -20541,21 +20584,21 @@ msgstr "Zeigt einfach alle Spalten an."
 
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_STANDARD_LETTER_NAME = 'standard letter';
-#: lib/Settings/ConfigConstants.php:303
+#: lib/Settings/ConfigConstants.php:305
 #, php-format
 msgid "standard letter"
 msgstr "Standard-Brief"
 
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_STANDARD_RECEIPT_NAME = 'standard receipt';
-#: lib/Settings/ConfigConstants.php:308
+#: lib/Settings/ConfigConstants.php:310
 #, php-format
 msgid "standard receipt"
 msgstr "Standard-Quittung"
 
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_DONATION_RECEIPT_NAME = 'donation receipt';
-#: lib/Settings/ConfigConstants.php:309
+#: lib/Settings/ConfigConstants.php:311
 #, php-format
 msgid "donation receipt"
 msgstr "Zuwendungsbestätigung"
@@ -21615,6 +21658,13 @@ msgstr "GLOBAL"
 #, php-format
 msgid "ENUM_VALUE_SUBSTITUTION_NAMESPACE: MEMBER"
 msgstr "MITGLIED"
+
+#~ msgid ""
+#~ "Public upload \"postbox\" folder. Meant for anonymous public uploads of "
+#~ "larger files."
+#~ msgstr ""
+#~ "Öffentlicher \"Briefkasten\"-Ordner. Für anonymes Hochladen von größeren "
+#~ "Dateien."
 
 #, php-format
 #~ msgid "%1$s (renamed)"
