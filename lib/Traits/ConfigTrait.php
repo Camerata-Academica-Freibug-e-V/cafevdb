@@ -834,19 +834,74 @@ trait ConfigTrait
   }
 
   /**
+   * @return null|string Return the full path to the post-box folder which
+   * contains the incoming and outgoing sub-folders.
+   */
+  protected function getPoBoxFolderPath():?string
+  {
+    return $this->getSharedSubFolderPath(ConfigConstants::PO_BOX_FOLDER);
+  }
+
+  /**
    * @return null|string Return the full path to incoming post-box folder.
    */
-  protected function getPostBoxFolderPath():?string
+  protected function getPoInBoxFolderPath():?string
   {
-    return $this->getSharedSubFolderPath(ConfigConstants::POSTBOX_FOLDER);
+    $poBoxFolder = $this->getPoBoxFolderPath();
+    if (empty($poBoxFolder)) {
+      return null;
+    }
+    return $poBoxFolder . Constants::PATH_SEP . $this->getPoBoxSubFolderName(ConfigConstants::PO_BOX_INCOMING_FOLDER);
   }
 
   /**
    * @return null|string Return the full path to the outgoing postbox folder.
    */
-  protected function getOutBoxFolderPath():?string
+  protected function getPoOutBoxFolderPath():?string
   {
-    return $this->getSharedSubFolderPath(ConfigConstants::OUTBOX_FOLDER);
+    $poBoxFolder = $this->getPoBoxFolderPath();
+    if (empty($poBoxFolder)) {
+      return null;
+    }
+    return $poBoxFolder . Constants::PATH_SEP . $this->getPoBoxSubFolderName(ConfigConstants::PO_BOX_OUTGOING_FOLDER);
+  }
+
+  /**
+   * Return the physical name of a PO-Box sub-folder. The name is persisted
+   * once the sub-folders have been set up s.t. later locale changes do not
+   * silently redirect to different folders.
+   *
+   * @param string $configKey One of ConfigConstants::PO_BOX_INCOMING_FOLDER
+   * and ConfigConstants::PO_BOX_OUTGOING_FOLDER.
+   *
+   * @return string
+   */
+  protected function getPoBoxSubFolderName(string $configKey):string
+  {
+    $stored = $this->getConfigValue($configKey);
+    if (!empty($stored)) {
+      return $stored;
+    }
+    return $this->getPoBoxSubFolderDefaultName($configKey);
+  }
+
+  /**
+   * @param string $configKey
+   *
+   * @return string The translated default name of the sub-folder.
+   */
+  protected function getPoBoxSubFolderDefaultName(string $configKey):string
+  {
+    if ($configKey === ConfigConstants::PO_BOX_INCOMING_FOLDER) {
+      // TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
+      // TRANSLATORS: (orchestra/post-box/) which receives public uploads,
+      // TRANSLATORS: i.e. incoming data.
+      return $this->appL10n()->t('incoming');
+    }
+    // TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
+    // TRANSLATORS: (orchestra/post-box/) which holds data provided to others,
+    // TRANSLATORS: i.e. outgoing data.
+    return $this->appL10n()->t('outgoing');
   }
 
   /** @return string Image web-path to the app-icon. */

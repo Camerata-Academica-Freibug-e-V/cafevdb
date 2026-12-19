@@ -1005,6 +1005,12 @@ class OrchestraSettingsController extends Controller
         if (empty($real)) {
           return self::grumble($this->l->t('Folder must not be empty.'));
         }
+        if (!self::isSimpleFolderName($real)) {
+          return self::grumble($this->l->t(
+            'Folder name "%s" must be a single path component, i.e. it must not contain slashes and must not be "." or "..".',
+            $real,
+          ));
+        }
         if ($actual != $saved) {
           return self::grumble($this->l->t('Submitted "%s" != "%s" (stored)', [$saved, $actual]));
         }
@@ -1049,8 +1055,7 @@ class OrchestraSettingsController extends Controller
           );
         }
         // return self::valueResponse('hello', print_r($value, true)); unreached
-      case ConfigConstants::POSTBOX_FOLDER:
-      case ConfigConstants::OUTBOX_FOLDER:
+      case ConfigConstants::PO_BOX_FOLDER:
       case ConfigConstants::DOCUMENT_TEMPLATES_FOLDER:
       case ConfigConstants::PROJECT_PARTICIPANTS_FOLDER:
       case ConfigConstants::PROJECT_POSTERS_FOLDER:
@@ -1092,6 +1097,14 @@ class OrchestraSettingsController extends Controller
         if (empty($real)) {
           throw new Exceptions\EnduserNotificationException(
             $this->l->t('Folder must not be empty.'),
+          );
+        }
+        if (!self::isSimpleFolderName($real)) {
+          throw new Exceptions\EnduserNotificationException(
+            $this->l->t(
+              'Folder name "%s" must be a single path component, i.e. it must not contain slashes and must not be "." or "..".',
+              $real,
+            ),
           );
         }
         if ($actual != $saved) {
@@ -1160,14 +1173,14 @@ class OrchestraSettingsController extends Controller
                 $this->logException($t);
               }
               switch ($parameter) {
-                case ConfigConstants::POSTBOX_FOLDER:
+                case ConfigConstants::PO_BOX_FOLDER:
                   try {
-                    $url = $this->configCheckService->checkLinkSharedFolder(
-                      $sharedFolder . $prefixFolder . $real
-                    );
-                    $this->setConfigValue($parameter . 'ShareLink', $url);
+                    $url = $this->checkPoBoxFolders();
                   } catch (Throwable $t) {
-                    $this->logException($t);
+                    // The form restores its previous value, keep the stored
+                    // setting in sync s.t. a retry is not rejected.
+                    $this->setConfigValue($parameter, $actual);
+                    throw $t;
                   }
                   break;
                 case ConfigConstants::DOCUMENT_TEMPLATES_FOLDER:
@@ -1204,15 +1217,8 @@ class OrchestraSettingsController extends Controller
             }
 
             switch ($parameter) {
-              case ConfigConstants::POSTBOX_FOLDER:
-                try {
-                  $url = $this->configCheckService->checkLinkSharedFolder(
-                    $sharedFolder . UserStorage::PATH_SEP . $prefixFolder . $real
-                  );
-                  $this->setConfigValue($parameter . 'ShareLink', $url);
-                } catch (Throwable $t) {
-                  $this->logException($t);
-                }
+              case ConfigConstants::PO_BOX_FOLDER:
+                $url = $this->checkPoBoxFolders();
                 break;
               case ConfigConstants::DOCUMENT_TEMPLATES_FOLDER:
                 $skeletonPaths = $this->projectService->getProjectSkeletonPaths();
@@ -2241,6 +2247,65 @@ class OrchestraSettingsController extends Controller
           return new Http\DataDownloadResponse($fileData, $fileName, $mimeType);
         }
     }
+  }
+
+  /**
+   * Folder names configured in the settings are renamed in one go, hence they
+   * must consist of a single path component.
+   *
+   * @param string $name
+   *
+   * @return bool
+   */
+  private static function isSimpleFolderName(string $name):bool
+  {
+    return $name !== '.' && $name !== '..' && !str_contains($name, '/') && !str_contains($name, '\\');
+  }
+
+  /**
+   * Ensure that the incoming and outgoing sub-folders of the post-box folder
+   * exist, and that the incoming folder is link-shared.
+   *
+   * @return string The share-link of the incoming folder.
+   *
+   * @throws Exceptions\EnduserNotificationException If either sub-folder
+   * cannot be created or shared.
+   */
+  private function checkPoBoxFolders():string
+  {
+    if (empty($this->getPoBoxFolderPath())) {
+      throw new Exceptions\EnduserNotificationException(
+        $this->l->t('The shared folder or the post-box folder is not configured.'),
+      );
+    }
+    $outBoxPath = $this->getPoOutBoxFolderPath();
+    if (!$this->configCheckService->checkProjectFolder($outBoxPath, repairPermissions: false)) {
+      throw new Exceptions\EnduserNotificationException(
+        $this->l->t('Failed to create the outgoing post-box folder "%s".', $outBoxPath),
+      );
+    }
+    // The incoming folder is the only publicly shared one and must not allow
+    // reading, a link share on the parent would expose the outgoing data.
+    $this->configCheckService->removeLinkShares($this->getPoBoxFolderPath());
+    $inBoxPath = $this->getPoInBoxFolderPath();
+    try {
+      $url = $this->configCheckService->checkLinkSharedFolder($inBoxPath);
+    } catch (Throwable $t) {
+      throw new Exceptions\EnduserNotificationException(
+        message: $this->l->t('Failed to create the incoming post-box folder "%s".', $inBoxPath),
+        previous: $t,
+      );
+    }
+    if (empty($url)) {
+      throw new Exceptions\EnduserNotificationException(
+        $this->l->t('Failed to create the incoming post-box folder "%s".', $inBoxPath),
+      );
+    }
+    foreach ([ConfigConstants::PO_BOX_INCOMING_FOLDER, ConfigConstants::PO_BOX_OUTGOING_FOLDER] as $key) {
+      $this->setConfigValue($key, $this->getPoBoxSubFolderName($key));
+    }
+    $this->setConfigValue(ConfigConstants::POSTBOX_SHARE_LINK, $url);
+    return $url;
   }
 
   /** @return bool Whether WOPI access to database storage is enabled. */

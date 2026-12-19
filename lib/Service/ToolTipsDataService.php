@@ -1458,7 +1458,7 @@ and contact the treasurer for further instructions.',
       ],
 
       ConfigConstants::SHARED_FOLDER => self::t('Folder shared by the orchestra group.'),
-      ConfigConstants::POSTBOX_FOLDER => self::t('Public upload "postbox" folder. Meant for anonymous public uploads of larger files.'),
+      ConfigConstants::PO_BOX_FOLDER => self::t('Post-box folder. Contains the "incoming" sub-folder for anonymous public uploads of larger files and the "outgoing" sub-folder for data provided to others.'),
       ConfigConstants::DOCUMENT_TEMPLATES_FOLDER => self::t('Shared folder for document templates.'),
       ConfigConstants::PROJECTS_FOLDER => self::t('Shared folder for per-project data.'),
       ConfigConstants::PROJECT_PARTICIPANTS_FOLDER => self::t('Shared folder for per-project per-participant data'),
