@@ -16,6 +16,8 @@ namespace OCA\CAFEVDB\Maintenance\Migrations;
 use RuntimeException;
 
 use OCA\CAFEVDB\Database\Doctrine\Migrations\AbstractStructuralMigration;
+use OCA\CAFEVDB\Constants;
+use OCA\CAFEVDB\Service\ConfigCheckService;
 use OCA\CAFEVDB\Service\ConfigService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Schema\Schema;
@@ -51,7 +53,7 @@ final class Version20261219140000 extends AbstractStructuralMigration
     }
 
     $legacyFolders = array_filter(array_map(
-      fn(string $key) => trim((string)$config->getConfigValue($key), '/'),
+      fn(string $key) => trim((string)$config->getConfigValue($key), Constants::PATH_SEP),
       [ ConfigConstants::POSTBOX_FOLDER, ConfigConstants::OUTBOX_FOLDER ],
     ));
     if (empty($legacyFolders)) {
@@ -59,19 +61,45 @@ final class Version20261219140000 extends AbstractStructuralMigration
     }
 
     $poBoxFolder = self::commonFirstComponent($legacyFolders);
-    $this->storeConfigValue($config, ConfigConstants::PO_BOX_FOLDER, $poBoxFolder);
+    $sharedFolder = trim((string)$config->getConfigValue(ConfigConstants::SHARED_FOLDER), Constants::PATH_SEP);
+    $configCheck = $this->appContainer->get(ConfigCheckService::class);
+    $poBoxPath = Constants::PATH_SEP . $sharedFolder . Constants::PATH_SEP . $poBoxFolder;
 
-    // Preserve the physical sub-folder names of existing deployments.
+    // The sub-folders have fixed names in the orchestra locale. Rename
+    // existing legacy sub-folders of the same parent; shares are bound to
+    // the folder node and thus survive the renaming.
     $subFolders = [
-      ConfigConstants::PO_BOX_INCOMING_FOLDER => ConfigConstants::POSTBOX_FOLDER,
-      ConfigConstants::PO_BOX_OUTGOING_FOLDER => ConfigConstants::OUTBOX_FOLDER,
+      ConfigConstants::POSTBOX_FOLDER => $config->getPoInBoxFolderName(),
+      ConfigConstants::OUTBOX_FOLDER => $config->getPoOutBoxFolderName(),
     ];
-    foreach ($subFolders as $key => $legacyKey) {
-      $parts = explode('/', trim((string)$config->getConfigValue($legacyKey), '/'), 2);
-      if (!empty($parts[1])) {
-        $this->storeConfigValue($config, $key, $parts[1]);
+    foreach ($subFolders as $legacyKey => $newName) {
+      $legacyName = self::subFolderName(trim((string)$config->getConfigValue($legacyKey), Constants::PATH_SEP));
+      if ($legacyName === null || $legacyName === $newName) {
+        continue;
       }
+      // Retry-safe: a missing source means it has already been renamed,
+      // an existing target raises an exception.
+      $configCheck->renameFolder(
+        $poBoxPath . Constants::PATH_SEP . $legacyName,
+        $poBoxPath . Constants::PATH_SEP . $newName,
+      );
     }
+
+    // Repair the share-link setting, it may contain a bogus value like "1".
+    // The incoming folder keeps an existing write-only link share, otherwise
+    // a new one is generated. Stale shares of the parent would expose the
+    // outgoing folder and are removed once the incoming link is known.
+    $shareLink = $configCheck->checkLinkSharedFolder(
+      $poBoxPath . Constants::PATH_SEP . $config->getPoInBoxFolderName()
+    );
+    if (empty($shareLink)) {
+      throw new RuntimeException('Unable to find or create the link-share of the incoming PO-Box folder.');
+    }
+    $configCheck->removeLinkShares($poBoxPath);
+
+    // PO_BOX_FOLDER is the completion marker and thus stored last.
+    $this->storeConfigValue($config, ConfigConstants::POSTBOX_SHARE_LINK, $shareLink);
+    $this->storeConfigValue($config, ConfigConstants::PO_BOX_FOLDER, $poBoxFolder);
   }
 
   /**
@@ -95,6 +123,18 @@ final class Version20261219140000 extends AbstractStructuralMigration
     }
   }
 
+  /**
+   * @param string $folder Legacy folder path relative to the shared folder.
+   *
+   * @return null|string The name of the sub-folder below the first path
+   * component, or null if there is none.
+   */
+  public static function subFolderName(string $folder):?string
+  {
+    $parts = explode(Constants::PATH_SEP, trim($folder, Constants::PATH_SEP), 2);
+    return empty($parts[1]) ? null : $parts[1];
+  }
+
   /** {@inheritdoc} */
   public function down(Schema $schema): void
   {
@@ -111,7 +151,7 @@ final class Version20261219140000 extends AbstractStructuralMigration
   public static function commonFirstComponent(array $folders): string
   {
     $firstComponents = array_unique(array_map(
-      fn(string $folder) => explode('/', trim($folder, '/'), 2)[0],
+      fn(string $folder) => explode(Constants::PATH_SEP, trim($folder, Constants::PATH_SEP), 2)[0],
       $folders,
     ));
     if (count($firstComponents) !== 1) {

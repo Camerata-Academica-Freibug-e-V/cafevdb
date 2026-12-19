@@ -96,10 +96,6 @@ class ConfigConstants
   public const TRANSACTIONS_FOLDER = 'transactions' . self::FOLDER_PREFIX;
   public const DOCUMENT_TEMPLATES_FOLDER = 'documentTemplates' . self::FOLDER_PREFIX;
   public const PO_BOX_FOLDER = 'poBox' . self::FOLDER_PREFIX;
-  /** Physical name of the incoming sub-folder, persisted to survive locale changes. */
-  public const PO_BOX_INCOMING_FOLDER = 'poBoxIncoming' . self::FOLDER_PREFIX;
-  /** Physical name of the outgoing sub-folder, persisted to survive locale changes. */
-  public const PO_BOX_OUTGOING_FOLDER = 'poBoxOutgoing' . self::FOLDER_PREFIX;
   /** @deprecated Only kept for migrating to PO_BOX_FOLDER, the sub-folders are fixed now. */
   public const POSTBOX_FOLDER = 'postbox' . self::FOLDER_PREFIX;
   /** @deprecated Only kept for migrating to PO_BOX_FOLDER, the sub-folders are fixed now. */
