@@ -197,9 +197,8 @@ class OrchestraSettingsInitialState
       // don't care
     }
     $documentTemplatesFolder = $this->getConfigValue(ConfigConstants::DOCUMENT_TEMPLATES_FOLDER);
-    $postboxFolder = $this->getConfigValue(ConfigConstants::POSTBOX_FOLDER);
-    $postboxFolderShareLink = $this->getConfigValue(ConfigConstants::POSTBOX_FOLDER . 'ShareLink');
-    $outboxFolder = $this->getConfigValue(ConfigConstants::OUTBOX_FOLDER);
+    $poBoxFolder = $this->getConfigValue(ConfigConstants::PO_BOX_FOLDER);
+    $postboxFolderShareLink = $this->getConfigValue(ConfigConstants::POSTBOX_SHARE_LINK);
 
     $wopiCredentials = $this->di(ConnectorDatabaseCredentials::class)->load(ConnectorDatabaseCredentials::WOPI);
     $templateParameters = array_merge(
@@ -265,9 +264,8 @@ class OrchestraSettingsInitialState
 
         ConfigConstants::SHARED_FOLDER => $sharedFolder,
         'sharedFolderLink' => $sharedFolderLink,
-        ConfigConstants::POSTBOX_FOLDER => $postboxFolder,
+        ConfigConstants::PO_BOX_FOLDER => $poBoxFolder,
         'postboxFolderShareLink' => $postboxFolderShareLink,
-        ConfigConstants::OUTBOX_FOLDER => $outboxFolder,
         ConfigConstants::DOCUMENT_TEMPLATES_FOLDER => $documentTemplatesFolder,
         ConfigConstants::PROJECTS_FOLDER => $this->getConfigValue(ConfigConstants::PROJECTS_FOLDER, ''),
         ConfigConstants::PROJECT_PARTICIPANTS_FOLDER => $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, ''),
