@@ -98,6 +98,16 @@ import {
   STREET_ADDRESS_STREET,
   STREET_ADDRESS_ZIP,
 } from '../../../build/ts-types/php-modules/Settings/ConfigConstants.ts'
+import {
+  BANK_HOLIDAY_OPTIONS,
+  DOCUMENT_TEMPLATE_DOWNLOAD_LINK_SUFFIX,
+  DOCUMENT_TEMPLATE_FILE_NAME_SUFFIX,
+  EXECUTIVE_BOARD_MEMBERS,
+  LOCALE_COUNTRY_NAMES,
+  SECTION_ADMIN_SETTINGS,
+  USER_GROUP_MEMBERS,
+  USER_GROUPS,
+} from '../../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
 import { getAppUrl } from '../../app/settings-urls.ts'
 import { appName as appId } from '../../config.ts'
 import { setAdminSetting } from '../../services/admin-settings.ts'
@@ -109,12 +119,12 @@ import getInitialState from '../../toolkit/util/initial-state.ts'
 const props = defineProps<{ entry: TabEntry }>()
 const emit = defineEmits<{ error: [error: Error] }>()
 const state = getInitialState<{
-  bankHolidayOptions?: Array<{ value: string, name: string }>
-  executiveBoardMembers?: Array<{ value: string|number, name: string }>
-  localeCountryNames?: Record<string, string>
-  userGroupMembers?: string[]|Record<string, string>
-  userGroups?: Array<{ value: string, name: string }>
-}>({ section: 'adminSettings', defaults: {} })
+  [BANK_HOLIDAY_OPTIONS]?: Array<{ value: string, name: string }>
+  [EXECUTIVE_BOARD_MEMBERS]?: Array<{ value: string|number, name: string }>
+  [LOCALE_COUNTRY_NAMES]?: Record<string, string>
+  [USER_GROUP_MEMBERS]?: string[]|Record<string, string>
+  [USER_GROUPS]?: Array<{ value: string, name: string }>
+}>({ section: SECTION_ADMIN_SETTINGS, defaults: {} })
 const field = (key: string, label: string, type: AdminSettingField['type'] = 'text'): AdminSettingField => ({
   key,
   label,
@@ -321,7 +331,7 @@ const groups: AdminSettingGroup[] = [
     {
       // TRANSLATORS: STREET_ADDRESS_COUNTRY
       ...field(STREET_ADDRESS_COUNTRY, t(appId, 'Country'), 'select'),
-      options: Object.entries(state?.localeCountryNames ?? {}).map(([value, label]) => ({ value, label })),
+      options: Object.entries(state?.[LOCALE_COUNTRY_NAMES] ?? {}).map(([value, label]) => ({ value, label })),
     },
     field('registerName', t(appId, 'Register name')),
     field('registerNumber', t(appId, 'Register number')),
@@ -336,15 +346,15 @@ const groups: AdminSettingGroup[] = [
     field(BANK_ACCOUNT_CREDITOR_IDENTIFIER, t(appId, 'Creditor identifier')),
     {
       ...field(BANK_ACCOUNT_BANK_HOLIDAYS, t(appId, 'Bank holiday region'), 'select'),
-      options: options(state?.bankHolidayOptions),
+      options: options(state?.[BANK_HOLIDAY_OPTIONS]),
     },
   ]),
   group(2, t(appId, 'Document templates'), Object.entries(DOCUMENT_TEMPLATES).map(([key, info]) => ({
     key,
     label: t(appId, info.name),
     type: 'text' as const,
-    initialValueKey: key + 'FileName',
-    downloadLinkKey: key + 'DownloadLink',
+    initialValueKey: key + DOCUMENT_TEMPLATE_FILE_NAME_SUFFIX,
+    downloadLinkKey: key + DOCUMENT_TEMPLATE_DOWNLOAD_LINK_SUFFIX,
   }))),
   group(3, t(appId, 'Executive board and club members'), [
     field('memberProject', t(appId, 'Club members project')),
@@ -358,17 +368,17 @@ const groups: AdminSettingGroup[] = [
         // TRANSLATORS: {role} denotes a management board role like president or treasurer.
         ...field(`${role}Id`, t(appId, '{role} participant', { role: roleName }), 'select'),
         heading: roleName,
-        options: options(state?.executiveBoardMembers),
+        options: options(state?.[EXECUTIVE_BOARD_MEMBERS]),
       },
       {
         // TRANSLATORS: {role} denotes a management board role like president or treasurer.
         ...field(`${role}UserId`, t(appId, '{role} cloud user', { role: roleName }), 'select'),
-        options: Object.values(state?.userGroupMembers ?? []).map((value) => ({ value, label: value })),
+        options: Object.values(state?.[USER_GROUP_MEMBERS] ?? []).map((value) => ({ value, label: value })),
       },
       {
         // TRANSLATORS: {role} denotes a management board role like president or treasurer.
         ...field(`${role}GroupId`, t(appId, '{role} group', { role: roleName }), 'select'),
-        options: options(state?.userGroups),
+        options: options(state?.[USER_GROUPS]),
       },
       // TRANSLATORS: {role} denotes a management board role like president or treasurer.
       field(`${role}Email`, t(appId, '{role} email', { role: roleName })),

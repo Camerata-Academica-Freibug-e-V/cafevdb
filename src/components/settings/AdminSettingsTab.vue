@@ -159,6 +159,7 @@ import { NcCheckboxRadioSwitch, NcPasswordField, NcSelect, NcSettingsSection, Nc
 import { NcButton } from '@nextcloud/vue'
 import { reactive } from 'vue'
 import WysiwygField from './WysiwygField.vue'
+import { SECTION_ADMIN_SETTINGS } from '../../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
 import { appName as appId } from '../../config.ts'
 import { setAdminSetting } from '../../services/admin-settings.ts'
 import { handleSettingError, showSettingFeedback } from '../../services/setting-feedback.ts'
@@ -191,7 +192,7 @@ const props = defineProps<{ entry: TabEntry, groups: AdminSettingGroup[] }>()
 const emit = defineEmits<{ error: [error: Error], saved: [key: string, value: unknown, data: Record<string, unknown>] }>()
 
 const initialState = getInitialState<{ [key: string]: unknown }>({
-  section: 'adminSettings',
+  section: SECTION_ADMIN_SETTINGS,
   defaults: {},
 })
 const initialValues: Record<string, unknown> = { ...(initialState ?? {}) }

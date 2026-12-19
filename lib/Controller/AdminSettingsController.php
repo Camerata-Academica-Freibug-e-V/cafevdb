@@ -60,6 +60,9 @@ class AdminSettingsController extends Controller
 
   public const POST_REQUEST_FONT_CACHE = 'font-cache';
 
+  /** Placeholder value reported instead of a stored secret. */
+  public const TOKEN_SET = 'set';
+
   /**
    * Part of a "requirements" attribute paramter.
    */
@@ -121,16 +124,20 @@ class AdminSettingsController extends Controller
         $challenge =  $this->getAppValue(AdminSettings::PROBLEM_REPORT_EMAIL_RECIPIENT_KEY . AdminSettings::EMAIL_CHALLENGE_SUFFIX, '');
         if (!$email || !$challenge) {
           // TRANSLATORS: status of verification of problem report email address
-          $this->l->t($value = 'irrelevant');
+          $this->l->t('irrelevant');
+          $value = EnumEmailVerificationStatus::IRRELEVANT->value;
         } elseif ($challenge === $verification) {
           // TRANSLATORS: status of verification of problem report email address
-          $this->l->t($value = 'verified');
+          $this->l->t('verified');
+          $value = EnumEmailVerificationStatus::VERIFIED->value;
         } elseif (!$verification) {
           // TRANSLATORS: status of verification of problem report email address
-          $this->l->t($value = 'pending');
+          $this->l->t('pending');
+          $value = EnumEmailVerificationStatus::PENDING->value;
         } else {
           // TRANSLATORS: status of verification of problem report email address
-          $this->l->t($value = 'failed');
+          $this->l->t('failed');
+          $value = EnumEmailVerificationStatus::FAILED->value;
         }
         break;
       case AdminSettings::PROBLEM_REPORT_GITHUB_REPOSITORY_KEY:
@@ -138,7 +145,7 @@ class AdminSettingsController extends Controller
         break;
       case AdminSettings::PROBLEM_REPORT_GITHUB_TOKEN_KEY:
         // never expose the token itself, just tell if it is set
-        $value = $this->problemReportGithubService->hasToken() ? 'set' : '';
+        $value = $this->problemReportGithubService->hasToken() ? self::TOKEN_SET : '';
         break;
       case AdminSettings::USER_AND_GROUP_BACKEND_KEY:
         $value = $this->getAppValue(ConfigConstants::USER_AND_GROUP_BACKEND_KEY, AdminSettings::DEFAULT_USER_AND_GROUP_BACKEND);
@@ -335,7 +342,7 @@ Please enter the confirmation code contained in the email into the admin-setting
         }
         $this->problemReportGithubService->storeToken($token);
         return new DTO\AdminSettingsResponse(
-          value: $token === '' ? '' : 'set',
+          value: $token === '' ? '' : self::TOKEN_SET,
           messages: new DTO\PermanentTransientMessages(
             transient: $token === ''
               ? $this->l->t('The GitHub access token for problem reports has been removed.')
