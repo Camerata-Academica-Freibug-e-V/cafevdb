@@ -18,6 +18,16 @@
         {{ passwordMessage }}
       </NcNoteCard>
     </template>
+    <template #[`after-${PO_BOX_FOLDER}`]>
+      <div class="po-box-details">
+        <div>{{ t(appId, 'Incoming folder') }}: <code>{{ state?.poBoxIncomingFolderName }}</code></div>
+        <div>{{ t(appId, 'Outgoing folder') }}: <code>{{ state?.poBoxOutgoingFolderName }}</code></div>
+        <div v-if="state?.postboxFolderShareLink">
+          {{ t(appId, 'Share link of the incoming folder') }}:
+          <a :href="state.postboxFolderShareLink" target="_blank" rel="noopener noreferrer">{{ state.postboxFolderShareLink }}</a>
+        </div>
+      </div>
+    </template>
     <template #members-as-cloud-users>
       <ConnectorAccount :account="state?.cloudConnectorAccount" @error="emit('error', $event)" />
       <NcNoteCard type="info">
@@ -99,6 +109,9 @@ const state = getInitialState<{
   wopiConnectorAccount?: { user?: string, accountHost?: string }
   wopiCredentialsViewEnabled?: boolean|string
   wopiCredentialsViewDatabase?: string
+  poBoxIncomingFolderName?: string
+  poBoxOutgoingFolderName?: string
+  postboxFolderShareLink?: string
 }>({ section: 'adminSettings', defaults: {} })
 const viewsDatabase = ref(String(state?.cloudUserViewsDatabase ?? '').trim())
 const wopiViewEnabled = ref(state?.wopiCredentialsViewEnabled === true || state?.wopiCredentialsViewEnabled === 'on')
@@ -298,6 +311,11 @@ const recreateWopiView = async () => {
 </script>
 
 <style lang="scss" scoped>
+.po-box-details {
+  flex-basis: 100%;
+  color: var(--color-text-maxcontrast);
+}
+
 .admin-actions {
   display: flex;
   flex-wrap: wrap;

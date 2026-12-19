@@ -266,6 +266,8 @@ class OrchestraSettingsInitialState
         'sharedFolderLink' => $sharedFolderLink,
         ConfigConstants::PO_BOX_FOLDER => $poBoxFolder,
         'postboxFolderShareLink' => $postboxFolderShareLink,
+        'poBoxIncomingFolderName' => $this->getPoInBoxFolderName(),
+        'poBoxOutgoingFolderName' => $this->getPoOutBoxFolderName(),
         ConfigConstants::DOCUMENT_TEMPLATES_FOLDER => $documentTemplatesFolder,
         ConfigConstants::PROJECTS_FOLDER => $this->getConfigValue(ConfigConstants::PROJECTS_FOLDER, ''),
         ConfigConstants::PROJECT_PARTICIPANTS_FOLDER => $this->getConfigValue(ConfigConstants::PROJECT_PARTICIPANTS_FOLDER, ''),

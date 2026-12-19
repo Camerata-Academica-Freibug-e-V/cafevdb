@@ -144,6 +144,7 @@
             />
           </template>
         </div>
+        <slot :name="`after-${field.key}`" :settings="saved" />
       </template>
       <slot v-if="group.slot" :name="group.slot" />
     </div>
