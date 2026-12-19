@@ -71,7 +71,6 @@ class ConfigConstants
    */
   public const SHARE_OWNER_KEY = 'shareOwner';
   public const SHARE_OWNER_PASSWORD_KEY = self::SHARE_OWNER_KEY . 'Password';
-  public const SHARE_OWNER_FOLDER_SERVICE_KEY = 'shareowner_folder';
   public const SHARE_OWNER_CALENDAR_SERVICE_KEY = 'shareowner_calendar';
   public const SHARE_OWNER_ADDRESSBOOK_SERVICE_KEY = 'shareowner_addressbook';
 

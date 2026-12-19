@@ -286,106 +286,6 @@ class ConfigCheckService
   }
 
   /**
-   * Check whether the shared object exists. Note: this function has
-   * to be executed under the uid of the user the object belongs
-   * to. See ConfigConstants::sudo().
-   *
-   * @param int $id The @b numeric id of the object (not the name).
-   *
-   * @param string $group The group to share the item with.
-   *
-   * @param string $type The type of the item, for exmaple calendar,
-   * event, folder, file etc.
-   *
-   * @param null|string $shareOwner
-   *
-   * @return bool @c true for success, @c false on error.
-   */
-  public function groupSharedExists(int $id, string $group, string $type, ?string $shareOwner = null)
-  {
-    // First check whether the object is already shared.
-    $shareType  = IShare::TYPE_GROUP;
-    $groupPerms = self::SHARE_PERMISSIONS;
-
-    if ($type != 'folder' && $type != 'file') {
-      $this->logError('only folder and file for now');
-      return false;
-    }
-
-    if (empty($shareOwner)) {
-      $shareOwner = $this->userId();
-    }
-
-    // retrieve all shared items for $shareOwner
-    foreach ($this->shareManager->getSharesBy($shareOwner, $shareType) as $share) {
-      if ($share->getNodeId() === $id && $share->getSharedWith() == $group) {
-        return $share->getPermissions() === $groupPerms;
-      }
-    }
-    return false;
-  }
-
-  /**
-   * Share an object between the members of the specified group. Note:
-   * this function has to be executed under the uid of the user the
-   * object belongs to. See ConfigConstants::sudo().
-   *
-   * @param int $id The @b numeric id of the object (not the name).
-   *
-   * @param string $groupId The group to share the item with.
-   *
-   * @param string $type The type of the item, for exmaple calendar,
-   * event, folder, file etc.
-   *
-   * @param null|string  $shareOwner The user sharing the object.
-   *
-   * @return bool @c true for success, @c false on error.
-   */
-  public function groupShareObject(int $id, string $groupId, string $type = 'calendar', ?string $shareOwner = null):bool
-  {
-    $shareType = IShare::TYPE_GROUP;
-    $groupPerms = self::SHARE_PERMISSIONS;
-
-    if ($type != 'folder' && $type != 'file') {
-      $this->logError('only folder and file for now');
-      return false;
-    }
-
-    if (empty($shareOwner)) {
-      $shareOwner = $this->userId();
-    }
-
-    // retrieve all shared items for $shareOwner
-    foreach ($this->shareManager->getSharesBy($shareOwner, $shareType) as $share) {
-      if ($share->getNodeId() === $id && $share->getSharedWith() == $groupId) {
-        // check permissions
-        if ($share->getPermissions() !== $groupPerms) {
-          $share->setPermissions($groupPerms);
-          $this->shareManager->updateShare($share);
-        }
-        return $share->getPermissions() === $groupPerms;
-      }
-    }
-
-    // Otherwise it should be legal to attempt a new share ...
-    $share = $this->shareManager->newShare();
-    $share->setNodeId($id);
-    $share->setSharedWith($groupId);
-    $share->setPermissions($groupPerms);
-    $share->setShareType($shareType);
-    $share->setShareOwner($shareOwner);
-    $share->setSharedBy($shareOwner);
-
-    try {
-      $this->shareManager->createShare($share);
-      return true;
-    } catch (Throwable $t) {
-      $this->logException($t);
-      return false;
-    }
-  }
-
-  /**
    * Return @c true if the share-group is set as application
    * configuration option and exists.
    *
@@ -519,24 +419,10 @@ class ConfigCheckService
    * @param null|string $sharedFolder Optional. If unset, the name is fetched
    * from the application configuration options.
    *
-   * @param null|string $postfix Postfix to append to the folder name. This is
-   * need in order to implement the migration from the personally shared
-   * share-holder folder to the anonymously shared group-folder.
-   *
    * @return bool @c true on success.
    */
-  public function groupFolderExists(?string $sharedFolder = '', ?string $postfix = null):bool
+  public function groupFolderExists(?string $sharedFolder = ''):bool
   {
-    if ($postfix === null) {
-      // check whether the folder migrations has been run or not.
-      if ($this->getConfigValue(ConfigConstants::SHARE_OWNER_FOLDER_SERVICE_KEY, true)) {
-        $postfix = '-testing'; // @todo remove after it has proven useful
-      } else {
-        $postfix = '';
-      }
-    }
-    // $this->logInfo('POSTFIX ' . $postfix);
-
     $sharedFolder == '' && $sharedFolder = $this->getConfigValue(ConfigConstants::SHARED_FOLDER, '');
 
     if ($sharedFolder == '') {
@@ -544,8 +430,6 @@ class ConfigCheckService
       // not configured
       return false;
     }
-    $sharedFolder .= $postfix;
-
     /** @var GroupFoldersService $groupFoldersService */
     $groupFoldersService = $this->appContainer()->get(GroupFoldersService::class);
     $folderInfo = $groupFoldersService->getFolder($sharedFolder);
@@ -591,60 +475,6 @@ class ConfigCheckService
     } catch (Throwable $t) {
       $result = false;
     }
-    if (!$this->getConfigValue(ConfigConstants::SHARE_OWNER_FOLDER_SERVICE_KEY, true)) {
-      // migration has been performed, so do nothing else
-      return $result;
-    }
-
-    $this->logInfo('Migration to group folders has not been performed: ' . $this->getConfigValue(ConfigConstants::SHARE_OWNER_FOLDER_SERVICE_KEY, true));
-
-    if (!$this->shareOwnerExists()) {
-      return false;
-    }
-
-    $shareGroup   = $this->getAppValue(ConfigConstants::USER_GROUP_KEY);
-    $shareGroupIds = [];
-    foreach (AuthorizationService::GROUP_SUFFIX_LIST as $permissions => $groupSuffix) {
-      $permissions |= AuthorizationService::IMPLIED_PERMISSIONS[$permissions];
-      if ($permissions & AuthorizationService::PERMISSION_FILESYSTEM) {
-        $shareGroupIds[] = $shareGroup . $groupSuffix;
-      }
-    }
-    $shareOwner   = $this->getConfigValue(ConfigConstants::SHARE_OWNER_KEY);
-    // $groupadmin   = $this->userId();
-
-    $sharedFolder == '' && $sharedFolder = $this->getConfigValue(ConfigConstants::SHARED_FOLDER, '');
-
-    if ($sharedFolder == '') {
-      $this->logError('no folder');
-      // not configured
-      return false;
-    }
-
-    //$id = \OC\Files\Cache\Cache::getId($sharedFolder, $vfsroot);
-    $result = $this->sudo($shareOwner, function(string $shareOwner) use ($sharedFolder, $shareGroupIds) {
-
-      if ($sharedFolder[0] != '/') {
-        $sharedFolder = '/'.$sharedFolder;
-      }
-
-      try {
-        $id = $this->rootFolder->getUserFolder($shareOwner)->get($sharedFolder)->getId();
-        $this->logDebug('Shared folder id: ' . $id);
-        foreach ($shareGroupIds as $shareGroupId) {
-          if (!$this->groupSharedExists($id, $shareGroupId, 'folder', $shareOwner)) {
-            $this->logError('Shared folder not shared with ' . $shareGroupId);
-            return false;
-          }
-        }
-        return true;
-      } catch (Throwable $e) {
-        $this->logError('No file id for  ' . $sharedFolder . ' ' . $e->getMessage());
-        $this->logException($e);
-        return false;
-      }
-    });
-
     return $result;
   }
 
@@ -654,28 +484,10 @@ class ConfigCheckService
    *
    * @param string $sharedFolder The name of the folder.
    *
-   * @param null|string $postfix Postfix to append to the folder name. This is
-   * need in order to implement the migration from the personally shared
-   * share-holder folder to the anonymously shared group-folder.
-   *
    * @return bool \true on success.
    */
-  public function checkGroupFolder(string $sharedFolder, ?string $postfix = null):bool
+  public function checkGroupFolder(string $sharedFolder):bool
   {
-    if ($postfix === null) {
-      // check whether the folder migrations has been run or not.
-      if ($this->getConfigValue(ConfigConstants::SHARE_OWNER_FOLDER_SERVICE_KEY, true)) {
-        $postfix = '-testing'; // @todo remove after it has proven useful
-      } else {
-        $postfix = '';
-      }
-    }
-    // $this->logInfo('POSTFIX ' . $postfix);
-
-    $sharedFolder .= $postfix;
-
-    // $this->logInfo('TRY CREATE ' . $sharedFolder);
-
     $adminGroupId = $this->subAdminGroupId();
     if (empty($adminGroupId)) {
       $this->logInfo('NO ADMIN GROUP');
@@ -753,92 +565,7 @@ class ConfigCheckService
       $this->logException($t, 'CANNOT CREATE OR UPDATTE GROUP SHARED FOLDER');
       $result = false;
     }
-    if (!$this->getConfigValue(ConfigConstants::SHARE_OWNER_FOLDER_SERVICE_KEY, true)) {
-      // migration has been performed, so do nothing else
-      return $result;
-    }
-
-    if ($sharedFolder == '') {
-      return false;
-    }
-
-    if ($sharedFolder[0] != '/') {
-      $sharedFolder = '/'.$sharedFolder;
-    }
-
-    if ($this->sharedFolderExists($sharedFolder)) {
-      // no need to create
-      return true;
-    }
-
-    $shareGroup = $this->getAppValue(ConfigConstants::USER_GROUP_KEY);
-    $shareGroupIds = [];
-    foreach (AuthorizationService::GROUP_SUFFIX_LIST as $permissions => $groupSuffix) {
-      $permissions |= AuthorizationService::IMPLIED_PERMISSIONS[$permissions];
-      if ($permissions & AuthorizationService::PERMISSION_FILESYSTEM) {
-        $shareGroupIds[] = $shareGroup . $groupSuffix;
-      }
-    }
-    $groupAdmin = $this->userId();
-    $shareOwner = $this->getConfigValue(ConfigConstants::SHARE_OWNER_KEY);
-
-    foreach ($shareGroupIds as $shareGroupId) {
-      if (!$this->isSubAdminOfGroup($groupAdmin, $shareGroupId)) {
-        $this->logError('Permission denied: ' . $groupAdmin . ' is not a group admin of ' . $shareGroupId . '.');
-        return false;
-      }
-    }
-
-    // try to create the folder and share it with the group
-    /* $result = */ $this->sudo($shareOwner, function(string $shareOwner) use ($sharedFolder, $shareGroupIds, $groupAdmin) {
-      $userId    = $this->userId();
-      // $user      = $this->user();
-
-      $rootView = $this->rootFolder->getUserFolder($shareOwner);
-
-      if ($rootView->nodeExists($sharedFolder)) {
-        $node = $rootView->get($sharedFolder);
-        if ($node->getType() != FileInfo::TYPE_FOLDER || !$node->isShareable()) {
-          try {
-            $node->delete();
-          } catch (Throwable $t) {
-            $this->logException($t);
-            return false;
-          }
-        }
-      }
-
-      //->get($sharedFolder)->getId();
-      if (!$rootView->nodeExists($sharedFolder) && !$rootView->newFolder($sharedFolder)) {
-        return false;
-      }
-
-      $node = $rootView->nodeExists($sharedFolder) ? $rootView->get($sharedFolder) : null; //
-      if (empty($node) || $node->getType() != FileInfo::TYPE_FOLDER) {
-        throw new Exception($this->l->t('Folder \`%s\' could not be created', [$sharedFolder]));
-      }
-
-      // Now it should exist as directory and $node should contain its file-info
-
-      $result = true;
-      if ($node) {
-        $id = $node->getId();
-        $this->logDebug('shared folder id ' . $id);
-        foreach ($shareGroupIds as $shareGroupId) {
-          if (!$this->groupShareObject($id, $shareGroupId, 'folder', $userId)
-              || !$this->groupSharedExists($id, $shareGroupId, 'folder', $userId)) {
-            $result = false;
-          }
-        }
-      } else {
-        $this->logError('No file info for ' . $sharedFolder);
-        $result = false;
-      }
-
-      return $result;
-    });
-
-    return $this->sharedFolderExists($sharedFolder);
+    return $result;
   }
 
   /**
