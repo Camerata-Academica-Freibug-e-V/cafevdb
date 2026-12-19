@@ -40,7 +40,7 @@
                                   :multiple="false"
                                   :loading="loading.settings"
                                   :disabled="loading.general || !config.isAdmin"
-                                  @update="saveSetting('userAndGroupBackend')"
+                                  @update="saveSetting(SettingsKeys.USER_AND_GROUP_BACKEND_KEY)"
                                   @error="showErrorToast"
           >
             <template #alignedAfter>
@@ -64,7 +64,7 @@
                                :required="true"
                                :loading="loading.settings"
                                :disabled="loading.general || !config.isAdmin"
-                               @update="saveSetting('orchestraUserGroup')"
+                               @update="saveSetting(SettingsKeys.ORCHESTRA_USER_GROUP_KEY)"
                                @error="showErrorToast"
           />
           <SettingsSelectUsers v-model="settings.orchestraUserGroupAdmins"
@@ -74,7 +74,7 @@
                                :disabled="loading.general || groupAdminsDisabled"
                                :required="true"
                                @input="logger.info"
-                               @update="saveSetting('orchestraUserGroupAdmins')"
+                               @update="saveSetting(SettingsKeys.ORCHESTRA_USER_GROUP_ADMINS_KEY)"
                                @error="showErrorToast"
           />
         </div>
@@ -131,7 +131,7 @@
                      :label="t(appId, 'Wiki Name-Space')"
                      :hint="hints['settings:admin:wiki-name-space']"
                      :disabled="loading.general || !config.isAdmin"
-                     @submit="saveSetting('wikiNameSpace', settings.wikiNameSpace)"
+                     @submit="saveSetting(SettingsKeys.WIKI_NAME_SPACE_KEY, settings.wikiNameSpace)"
           />
         </div>
       </NcSettingsSection>
@@ -141,7 +141,7 @@
                   name="cloudUserBackendConfig"
                   value="update"
                   :disabled="!config.haveCloudUserBackendConfig"
-                  @click="saveSetting('haveCloudUserBackendConfig', 'true')"
+                  @click="saveSetting(SettingsKeys.HAVE_CLOUD_USER_BACKEND_CONFIG_KEY, 'true')"
           >
             {{ t(appId, 'Autoconfigure "{cloudUserBackend}" app', { cloudUserBackend: config.cloudUserBackend }) }}
           </button>
@@ -291,7 +291,7 @@
                     name="cloudUserBackendConfig"
                     value="update"
                     :disabled="!config.haveCloudUserBackendConfig"
-                    @click="saveSetting('haveCloudUserBackendConfig', 'true')"
+                    @click="saveSetting(SettingsKeys.HAVE_CLOUD_USER_BACKEND_CONFIG_KEY, 'true')"
             >
               {{ t(appId, 'Autoconfigure "{cloudUserBackend}" app', { cloudUserBackend: config.cloudUserBackend }) }}
             </button>
@@ -317,7 +317,7 @@
                      :label="t(appId, 'GnuCash Participant Receivables Account')"
                      :placeholder="t(appId, 'e.g. &quot;assets:receivables:participants:{PERSON}:{PROJECT}:{GENERATOR_TAG}&quot;.')"
                      :hint="hints['settings:admin:gnu-cash:participant-receivables-account']"
-                     @submit="saveSetting('gnuCashParticipantReceivablesAccount', settings.gnuCashParticipantReceivablesAccount)"
+                     @submit="saveSetting(SettingsKeys.GNU_CASH_PARTICIPANT_RECEIVABLES_ACCOUNT_KEY, settings.gnuCashParticipantReceivablesAccount)"
           />
           <label for="gnucash-instrument-insurances-template">
             {{ t(appId, 'GnuCash Instrument Insurances Balancing Account') }}
@@ -329,7 +329,7 @@
                      :label="t(appId, 'GnuCash Instrument Insurances Balancing Account')"
                      :placeholder="t(appId, 'e.g. &quot;outside-capital:escrow-accounts:insurances:receivables:{BROKER}&quot;.')"
                      :hint="hints['settings:admin:gnu-cash:instrument-insurance-balancing-account']"
-                     @submit="saveSetting('gnuCashInstrumentInsuranceBalancingAccount', settings.gnuCashInstrumentInsuranceBalancingAccount)"
+                     @submit="saveSetting(SettingsKeys.GNU_CASH_INSTRUMENT_INSURANCE_BALANCING_ACCOUNT_KEY, settings.gnuCashInstrumentInsuranceBalancingAccount)"
           />
           <label for="gnucash-accounts-tree-data">
             {{ t(appId, 'GnuCash Accounts Tree') }}
@@ -341,7 +341,7 @@
                      :label="t(appId, 'GnuCash Accounts Tree (CSV export)')"
                      :placeholder="t(appId, 'e.g. &quot;{sharedFolder}/finance/ledger/accounts.csv&quot;.', config)"
                      :hint="hints['settings:admin:gnu-cash:accounts-tree-data']"
-                     @submit="saveSetting('gnuCashAccountsTreeData', settings.gnuCashAccountsTreeData)"
+                     @submit="saveSetting(SettingsKeys.GNU_CASH_ACCOUNTS_TREE_DATA_KEY, settings.gnuCashAccountsTreeData)"
           >
             <template #alignedAfter>
               <NcActions>
@@ -380,7 +380,7 @@
                                 :clearAction="false"
                                 :resetAction="false"
                                 :resetState="savedDefaultOfficeFont"
-                                @update="saveSetting('defaultOfficeFont')"
+                                @update="saveSetting(SettingsKeys.DEFAULT_OFFICE_FONT_CONFIG)"
                                 @error="showErrorToast"
         >
           <template #alignedBefore>
@@ -408,22 +408,22 @@
       >
         <div class="problem-report email-recipient" :class="['verification-status-' + settings.problemReportEmailRecipientStatus]">
           <TextField v-model="settings.problemReportEmailRecipient"
-                     :disabled="settings.problemReportEmailRecipientStatus === 'pending'"
+                     :disabled="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.PENDING"
                      type="text"
                      :label="t(appId, 'Problem Report Email Recipient')"
                      class="recipient-email-address"
                      :showTrailingButton="true"
                      trailingButtonIcon="arrowRight"
                      :helperText="hints['settings:admin:problem-report:email:recipient']"
-                     :success="settings.problemReportEmailRecipientStatus === 'verified'"
-                     :error="settings.problemReportEmailRecipientStatus === 'failed'"
+                     :success="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.VERIFIED"
+                     :error="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.FAILED"
                      @submit="saveProblemReportEmailRecipient"
           >
-            <IconEmailVerified v-if="settings.problemReportEmailRecipientStatus === 'verified'"
+            <IconEmailVerified v-if="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.VERIFIED"
                                v-tooltip="hints['settings:admin:problem-report:email:verification:status:verified']"
                                :size="props.leadingIconSize"
             />
-            <IconEmailVerificationFailed v-else-if="settings.problemReportEmailRecipientStatus === 'failed'"
+            <IconEmailVerificationFailed v-else-if="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.FAILED"
                                          v-tooltip="hints['settings:admin:problem-report:email:verification:status:failed']"
                                          :size="props.leadingIconSize"
             />
@@ -432,18 +432,18 @@
                                           :size="props.leadingIconSize"
             />
           </TextField>
-          <TextField v-if="settings.problemReportEmailRecipientStatus === 'pending' || settings.problemReportEmailRecipientStatus === 'failed'"
+          <TextField v-if="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.PENDING || settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.FAILED"
                      v-model="settings.problemReportEmailRecipientVerification"
                      type="text"
                      :label="t(appId, 'Email Verification Code')"
                      :helperText="hints['settings:admin:problem-report:email:verification:code']"
                      class="verification-code"
                      :class="[{ 'new-input': problemReportRecipientVerificationInput }]"
-                     :error="settings.problemReportEmailRecipientStatus === 'failed'"
+                     :error="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.FAILED"
                      @input="problemReportRecipientVerificationInput = true"
                      @submit="saveProblemReportEmailRecipientVerification"
           >
-            <IconEmailVerificationFailed v-if="settings.problemReportEmailRecipientStatus === 'failed'"
+            <IconEmailVerificationFailed v-if="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.FAILED"
                                          v-tooltip="hints['settings:admin:problem-report:email:verification:status:failed']"
                                          :size="props.leadingIconSize"
             />
@@ -480,11 +480,11 @@
                      class="github-repository"
                      :showTrailingButton="true"
                      trailingButtonIcon="arrowRight"
-                     @submit="saveSetting('problemReportGithubRepository')"
+                     @submit="saveSetting(SettingsKeys.PROBLEM_REPORT_GITHUB_REPOSITORY_KEY)"
           />
           <TextField v-model="problemReportGithubTokenInput"
                      type="password"
-                     :label="settings.problemReportGithubToken === 'set' ? t(appId, 'GitHub Access Token (set, enter new value to replace)') : t(appId, 'GitHub Access Token')"
+                     :label="settings.problemReportGithubToken === TOKEN_SET ? t(appId, 'GitHub Access Token (set, enter new value to replace)') : t(appId, 'GitHub Access Token')"
                      class="github-token"
                      autocomplete="off"
                      :showTrailingButton="true"
@@ -581,7 +581,11 @@ import SettingsSelectGroup from './SettingsSelectGroup.vue'
 import SettingsSelectUsers from './SettingsSelectUsers.vue'
 import {
   END_POINT as controllerEndPoint,
+  FONT_CACHE_PURGE,
+  FONT_CACHE_RESCAN,
+  FONT_CACHE_UPDATE,
   POST_REQUEST_FONT_CACHE,
+  TOKEN_SET,
 } from '../../build/ts-types/php-modules/Controller/AdminSettingsController.ts'
 import {
   BASE_PATH as encryptionBasePath,
@@ -589,6 +593,7 @@ import {
   END_POINT_RECRYPT,
   END_POINT_REVOKE,
 } from '../../build/ts-types/php-modules/Controller/EncryptionController.ts'
+import { EnumEmailVerificationStatus } from '../../build/ts-types/php-modules/Controller.ts'
 import * as SettingsKeys from '../../build/ts-types/php-modules/Settings/Admin.ts'
 import { appName as appId } from '../config.ts'
 import { useCloudUsersGroupsStore } from '../stores/cloud-users-groups.ts'
@@ -708,10 +713,7 @@ type AccessActionGrant = 'grant'
 type AccessActionDeny = 'deny'
 type AccessActions = AccessActionGrant | AccessActionDeny
 
-type FontCacheOperationUpdate = 'update'
-type FontCacheOperationRescan = 'rescan'
-type FontCacheOperationPurge = 'purge'
-type FontCacheOperations = FontCacheOperationPurge | FontCacheOperationRescan | FontCacheOperationUpdate
+type FontCacheOperations = typeof FONT_CACHE_PURGE | typeof FONT_CACHE_RESCAN | typeof FONT_CACHE_UPDATE
 
 type GroupType = (CloudGroup|Pick<CloudGroup, 'id'|'displayname'|'backends'|'users'|'usercount'|'disabled'>) & {
   l10nStatus?: string
@@ -733,20 +735,20 @@ const loading = reactive({
 })
 
 const settings: AppAdminSettings = reactive<AppAdminSettings>({
-  haveCloudUserBackendConfig: false,
-  defaultOfficeFont: '',
-  gnuCashAccountsTreeData: '',
-  gnuCashInstrumentInsuranceBalancingAccount: '',
-  gnuCashParticipantReceivablesAccount: '',
-  orchestraUserGroup: '',
-  orchestraUserGroupAdmins: [],
-  problemReportEmailRecipient: '',
-  problemReportEmailRecipientStatus: '',
-  problemReportEmailRecipientVerification: '',
-  problemReportGithubRepository: '',
-  problemReportGithubToken: '',
-  userAndGroupBackend: '',
-  wikiNameSpace: '',
+  [SettingsKeys.HAVE_CLOUD_USER_BACKEND_CONFIG_KEY]: false,
+  [SettingsKeys.DEFAULT_OFFICE_FONT_CONFIG]: '',
+  [SettingsKeys.GNU_CASH_ACCOUNTS_TREE_DATA_KEY]: '',
+  [SettingsKeys.GNU_CASH_INSTRUMENT_INSURANCE_BALANCING_ACCOUNT_KEY]: '',
+  [SettingsKeys.GNU_CASH_PARTICIPANT_RECEIVABLES_ACCOUNT_KEY]: '',
+  [SettingsKeys.ORCHESTRA_USER_GROUP_KEY]: '',
+  [SettingsKeys.ORCHESTRA_USER_GROUP_ADMINS_KEY]: [],
+  [SettingsKeys.PROBLEM_REPORT_EMAIL_RECIPIENT_KEY]: '',
+  [problemReportEmailRecipientStatusKey]: '',
+  [problemReportEmailRecipientVerificationKey]: '',
+  [SettingsKeys.PROBLEM_REPORT_GITHUB_REPOSITORY_KEY]: '',
+  [SettingsKeys.PROBLEM_REPORT_GITHUB_TOKEN_KEY]: '',
+  [SettingsKeys.USER_AND_GROUP_BACKEND_KEY]: '',
+  [SettingsKeys.WIKI_NAME_SPACE_KEY]: '',
 })
 
 const problemReportRecipientVerificationInput = ref(false)
@@ -1040,32 +1042,32 @@ const saveSetting = async (settingsKey: keyof AppAdminSettings, inputValue?: str
 }
 
 const saveProblemReportEmailRecipient = async () => {
-  const key = 'problemReportEmailRecipient'
+  const key = SettingsKeys.PROBLEM_REPORT_EMAIL_RECIPIENT_KEY
   const requestedValue = settings[key]
   await saveSetting(key)
   if (requestedValue === settings[key]) {
-    getSettingsData([`${key}Verification`, `${key}Status`])
+    getSettingsData([`${key}${SettingsKeys.EMAIL_VERIFICATION_SUFFIX}`, `${key}${SettingsKeys.EMAIL_STATUS_SUFFIX}`])
   }
   problemReportRecipientVerificationInput.value = false
 }
 const saveProblemReportGithubToken = async () => {
-  const key = 'problemReportGithubToken'
+  const key = SettingsKeys.PROBLEM_REPORT_GITHUB_TOKEN_KEY
   await saveSetting(key, problemReportGithubTokenInput.value)
   problemReportGithubTokenInput.value = ''
   getSettingsData([key])
 }
 const saveProblemReportEmailRecipientVerification = async () => {
-  const baseKey = 'problemReportEmailRecipient'
-  const key = `${baseKey}Verification`
+  const baseKey = SettingsKeys.PROBLEM_REPORT_EMAIL_RECIPIENT_KEY
+  const key = `${baseKey}${SettingsKeys.EMAIL_VERIFICATION_SUFFIX}` as const
   const requestedValue = settings[key]
   await saveSetting(key)
   if (requestedValue === settings[key]) {
-    getSettingsData([`${baseKey}Status`])
+    getSettingsData([`${baseKey}${SettingsKeys.EMAIL_STATUS_SUFFIX}`])
   }
   problemReportRecipientVerificationInput.value = false
 }
 const cancelProblemReportEmailRecipientVerification = async () => {
-  const keys = ['problemReportEmailRecipient', 'problemReportEmailRecipientVerification'] as const
+  const keys = [SettingsKeys.PROBLEM_REPORT_EMAIL_RECIPIENT_KEY, problemReportEmailRecipientVerificationKey] as const
   for (const key of keys) {
     settings[key] = ''
     await saveSetting(key)
@@ -1073,7 +1075,7 @@ const cancelProblemReportEmailRecipientVerification = async () => {
       return
     }
   }
-  getSettingsData([...keys, `${keys[0]}Status`])
+  getSettingsData([...keys, problemReportEmailRecipientStatusKey])
   problemReportRecipientVerificationInput.value = false
 }
 
@@ -1419,11 +1421,11 @@ const fontCacheOperaton = async (operation: FontCacheOperations) => {
   loading.fonts = false
 }
 
-const updateFontData = () => fontCacheOperaton('update')
+const updateFontData = () => fontCacheOperaton(FONT_CACHE_UPDATE)
 
-const rescanFontData = () => fontCacheOperaton('rescan')
+const rescanFontData = () => fontCacheOperaton(FONT_CACHE_RESCAN)
 
-const purgeFontData = () => fontCacheOperaton('purge')
+const purgeFontData = () => fontCacheOperaton(FONT_CACHE_PURGE)
 
 const fontDisabled: Record<string, boolean> = {}
 
