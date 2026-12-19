@@ -1717,7 +1717,14 @@
 <a name='L1652'></a><a href='#L1652'>1652</a>
 <a name='L1653'></a><a href='#L1653'>1653</a>
 <a name='L1654'></a><a href='#L1654'>1654</a>
-<a name='L1655'></a><a href='#L1655'>1655</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L1655'></a><a href='#L1655'>1655</a>
+<a name='L1656'></a><a href='#L1656'>1656</a>
+<a name='L1657'></a><a href='#L1657'>1657</a>
+<a name='L1658'></a><a href='#L1658'>1658</a>
+<a name='L1659'></a><a href='#L1659'>1659</a>
+<a name='L1660'></a><a href='#L1660'>1660</a>
+<a name='L1661'></a><a href='#L1661'>1661</a>
+<a name='L1662'></a><a href='#L1662'>1662</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -2332,6 +2339,16 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">11x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -2381,9 +2398,6 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">11x</span>
 <span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -3413,7 +3427,7 @@
                                   :multiple="false"
                                   :loading="loading.settings"
                                   :disabled="loading.general || !config.isAdmin"
-                                  @update<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting('userAndGroupBackend')"</span>
+                                  @update<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting(SettingsKeys.USER_AND_GROUP_BACKEND_KEY)"</span>
                                   @error="showErrorToast"
           &gt;
             &lt;template #alignedAfter&gt;
@@ -3437,7 +3451,7 @@
                                :required="true"
                                :loading="loading.settings"
                                :disabled="loading.general || !config.isAdmin"
-                               @update<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting('orchestraUserGroup')"</span>
+                               @update<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting(SettingsKeys.ORCHESTRA_USER_GROUP_KEY)"</span>
                                @error="showErrorToast"
           /&gt;
           &lt;SettingsSelectUsers v-model="<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >settings.o</span>rchestraUserGroupAdmins"</span>
@@ -3447,7 +3461,7 @@
                                :disabled="loading.general || groupAdminsDisabled"
                                :required="true"
                                @input="logger.info"
-                               @update<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting('orchestraUserGroupAdmins')"</span>
+                               @update<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting(SettingsKeys.ORCHESTRA_USER_GROUP_ADMINS_KEY)"</span>
                                @error="showErrorToast"
           /&gt;
         &lt;/div&gt;
@@ -3504,17 +3518,17 @@
                      :label="t(appId, 'Wiki Name-Space')"
                      :hint="hints['settings:admin:wiki-name-space']"
                      :disabled="loading.general || !config.isAdmin"
-                     @submit<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting('wikiNameSpace', settings.wikiNameSpace)"</span>
+                     @submit<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting(SettingsKeys.WIKI_NAME_SPACE_KEY, settings.wikiNameSpace)"</span>
           /&gt;
         &lt;/div&gt;
       &lt;/NcSettingsSection&gt;
-      &lt;NcSettingsSection v-if="(config.isSubAdmin || config.isAdmin) &amp;&amp; !orchestraState?.enabled" id="admin-settings-configure-user-backend" :name="t(appId, 'Configure User Backend')"&gt;
+      &lt;NcSettingsSection v-if="(config.isSubAdmin || config.isAdmin) &amp;&amp; !orchestraState?.[STATE_ENABLED]" id="admin-settings-configure-user-backend" :name="t(appId, 'Configure User Backend')"&gt;
         &lt;div&gt;
           &lt;button type="button"
                   name="cloudUserBackendConfig"
                   value="update"
                   :disabled="!config.haveCloudUserBackendConfig"
-                  @click="saveSetting('haveCloudUserBackendConfig', 'true')"
+                  @click="saveSetting(SettingsKeys.HAVE_CLOUD_USER_BACKEND_CONFIG_KEY, 'true')"
           &gt;
             {{ t(appId, 'Autoconfigure "{cloudUserBackend}" app', { cloudUserBackend: config.cloudUserBackend }) }}
           &lt;/button&gt;
@@ -3649,8 +3663,8 @@
           &lt;/NcActions&gt;
         &lt;/span&gt;
       &lt;/NcSettingsSection&gt;
-      &lt;NcNoteCard v-if="orchestraState?.error" type="error" class="orchestra-settings-error"&gt;
-        {{ orchestraState.error }}
+      &lt;NcNoteCard v-if="orchestraState?.[STATE_ERROR]" type="error" class="orchestra-settings-error"&gt;
+        {{ orchestraState[STATE_ERROR] }}
       &lt;/NcNoteCard&gt;
       &lt;component :is="orchestraComponents[tab.key]"
                  v-for="tab in orchestraTabs"
@@ -3664,7 +3678,7 @@
                     name="cloudUserBackendConfig"
                     value="update"
                     :disabled="!config.haveCloudUserBackendConfig"
-                    @click<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting('haveCloudUserBackendConfig', 'true')"</span>
+                    @click<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting(SettingsKeys.HAVE_CLOUD_USER_BACKEND_CONFIG_KEY, 'true')"</span>
             &gt;
               {{ t(appId, 'Autoconfigure "{cloudUserBackend}" app', { cloudUserBackend: config.cloudUserBackend }) }}
             &lt;/button&gt;
@@ -3690,7 +3704,7 @@
                      :label="t(appId, 'GnuCash Participant Receivables Account')"
                      :placeholder="t(appId, 'e.g. &amp;quot;assets:receivables:participants:{PERSON}:{PROJECT}:{GENERATOR_TAG}&amp;quot;.')"
                      :hint="hints['settings:admin:gnu-cash:participant-receivables-account']"
-                     @submit<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting('gnuCashParticipantReceivablesAccount', settings.gnuCashParticipantReceivablesAccount)"</span>
+                     @submit<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting(SettingsKeys.GNU_CASH_PARTICIPANT_RECEIVABLES_ACCOUNT_KEY, settings.gnuCashParticipantReceivablesAccount)"</span>
           /&gt;
           &lt;label for="gnucash-instrument-insurances-template"&gt;
             {{ t(appId, 'GnuCash Instrument Insurances Balancing Account') }}
@@ -3702,7 +3716,7 @@
                      :label="t(appId, 'GnuCash Instrument Insurances Balancing Account')"
                      :placeholder="t(appId, 'e.g. &amp;quot;outside-capital:escrow-accounts:insurances:receivables:{BROKER}&amp;quot;.')"
                      :hint="hints['settings:admin:gnu-cash:instrument-insurance-balancing-account']"
-                     @submit<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting('gnuCashInstrumentInsuranceBalancingAccount', settings.gnuCashInstrumentInsuranceBalancingAccount)"</span>
+                     @submit<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting(SettingsKeys.GNU_CASH_INSTRUMENT_INSURANCE_BALANCING_ACCOUNT_KEY, settings.gnuCashInstrumentInsuranceBalancingAccount)"</span>
           /&gt;
           &lt;label for="gnucash-accounts-tree-data"&gt;
             {{ t(appId, 'GnuCash Accounts Tree') }}
@@ -3714,7 +3728,7 @@
                      :label="t(appId, 'GnuCash Accounts Tree (CSV export)')"
                      :placeholder="t(appId, 'e.g. &amp;quot;{sharedFolder}/finance/ledger/accounts.csv&amp;quot;.', config)"
                      :hint="hints['settings:admin:gnu-cash:accounts-tree-data']"
-                     @submit<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting('gnuCashAccountsTreeData', settings.gnuCashAccountsTreeData)"</span>
+                     @submit<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting(SettingsKeys.GNU_CASH_ACCOUNTS_TREE_DATA_KEY, settings.gnuCashAccountsTreeData)"</span>
           &gt;
             &lt;template #alignedAfter&gt;
               &lt;NcActions&gt;
@@ -3753,7 +3767,7 @@
                                 :clearAction="false"
                                 :resetAction="false"
                                 :resetState="savedDefaultOfficeFont"
-                                @update<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting('defaultOfficeFont')"</span>
+                                @update<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting(SettingsKeys.DEFAULT_OFFICE_FONT_CONFIG)"</span>
                                 @error="showErrorToast"
         &gt;
           &lt;template #alignedBefore&gt;
@@ -3781,22 +3795,22 @@
       &gt;
         &lt;div class="problem-report email-recipient" :class="['verification-status-' + settings.problemReportEmailRecipientStatus]"&gt;
           &lt;TextField v-model="<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >settings.p</span>roblemReportEmailRecipient"</span>
-                     :disabled="settings.problemReportEmailRecipientStatus === 'pending'"
+                     :disabled="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.PENDING"
                      type="text"
                      :label="t(appId, 'Problem Report Email Recipient')"
                      class="recipient-email-address"
                      :showTrailingButton="true"
                      trailingButtonIcon="arrowRight"
                      :helperText="hints['settings:admin:problem-report:email:recipient']"
-                     :success="settings.problemReportEmailRecipientStatus === 'verified'"
-                     :error="settings.problemReportEmailRecipientStatus === 'failed'"
+                     :success="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.VERIFIED"
+                     :error="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.FAILED"
                      @submit="saveProblemReportEmailRecipient"
           &gt;
-<span class="fstat-no" title="function not covered" >            &lt;IconEmailVerified v-if="s</span>ettings.problemReportEmailRecipientStatus === 'verified'"
+<span class="fstat-no" title="function not covered" >            &lt;IconEmailVerified v-if="s</span>ettings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.VERIFIED"
                                v-tooltip="hints['settings:admin:problem-report:email:verification:status:verified']"
                                :size="props.leadingIconSize"
             /&gt;<span class="cstat-no" title="statement not covered" ></span>
-            &lt;IconEmailVerificationFailed v-else-if="settings.problemReportEmailRecipientStatus === 'failed'"
+            &lt;IconEmailVerificationFailed v-else-if="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.FAILED"
                                          v-tooltip="hints['settings:admin:problem-report:email:verification:status:failed']"
                                          :size="props.leadingIconSize"
             /&gt;
@@ -3805,18 +3819,18 @@
                                           :size="props.leadingIconSize"
             /&gt;
           &lt;/TextField&gt;
-<span class="branch-0 cbranch-no" title="branch not covered" >          &lt;TextField v-if="settings.problemReportEmailRecipientStatus === 'pending' || settings.problemReportEmailRecipientStatus === 'failed'"</span>
+<span class="branch-0 cbranch-no" title="branch not covered" >          &lt;TextField v-if="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.PENDING || settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.FAILED"</span>
                      v-model="<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >settings.p</span>roblemReportEmailRecipientVerification"</span>
                      type="text"
                      :label="t(appId, 'Email Verification Code')"
                      :helperText="hints['settings:admin:problem-report:email:verification:code']"
                      class="verification-code"
                      :class="[{ 'new-input': problemReportRecipientVerificationInput }]"
-                     :error="settings.problemReportEmailRecipientStatus === 'failed'"
+                     :error="settings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.FAILED"
                      @input<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >p</span>roblemReportRecipientVerificationInput = true"</span>
                      @submit="saveProblemReportEmailRecipientVerification"
           &gt;
-<span class="fstat-no" title="function not covered" >            &lt;IconEmailVerificationFailed v-if="s</span>ettings.problemReportEmailRecipientStatus === 'failed'"
+<span class="fstat-no" title="function not covered" >            &lt;IconEmailVerificationFailed v-if="s</span>ettings.problemReportEmailRecipientStatus === EnumEmailVerificationStatus.FAILED"
                                          v-tooltip="hints['settings:admin:problem-report:email:verification:status:failed']"
                                          :size="props.leadingIconSize"
             /&gt;<span class="cstat-no" title="statement not covered" ></span>
@@ -3853,11 +3867,11 @@
                      class="github-repository"
                      :showTrailingButton="true"
                      trailingButtonIcon="arrowRight"
-                     @submit<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting('problemReportGithubRepository')"</span>
+                     @submit<span class="fstat-no" title="function not covered" >="<span class="cstat-no" title="statement not covered" >s</span>aveSetting(SettingsKeys.PROBLEM_REPORT_GITHUB_REPOSITORY_KEY)"</span>
           /&gt;
           &lt;TextField v-model="<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >problemReportGithubTokenInput"</span></span>
                      type="password"
-                     :label="settings.problemReportGithubToken === 'set' ? <span class="branch-0 cbranch-no" title="branch not covered" >t(appId, 'GitHub Access Token (set, enter new value to replace)') : t</span>(appId, 'GitHub Access Token')"
+                     :label="settings.problemReportGithubToken === TOKEN_SET ? <span class="branch-0 cbranch-no" title="branch not covered" >t(appId, 'GitHub Access Token (set, enter new value to replace)') : t</span>(appId, 'GitHub Access Token')"
                      class="github-token"
                      autocomplete="off"
                      :showTrailingButton="true"
@@ -3952,9 +3966,14 @@ import SettingsNavigation from './settings/SettingsNavigation.vue'
 import SharingSettings from './settings/SharingSettings.vue'
 import SettingsSelectGroup from './SettingsSelectGroup.vue'
 import SettingsSelectUsers from './SettingsSelectUsers.vue'
+import { EnumEmailVerificationStatus } from '../../build/ts-types/php-modules/Controller.ts'
 import {
   END_POINT as controllerEndPoint,
+  FONT_CACHE_PURGE,
+  FONT_CACHE_RESCAN,
+  FONT_CACHE_UPDATE,
   POST_REQUEST_FONT_CACHE,
+  TOKEN_SET,
 } from '../../build/ts-types/php-modules/Controller/AdminSettingsController.ts'
 import {
   BASE_PATH as encryptionBasePath,
@@ -3963,6 +3982,11 @@ import {
   END_POINT_REVOKE,
 } from '../../build/ts-types/php-modules/Controller/EncryptionController.ts'
 import * as SettingsKeys from '../../build/ts-types/php-modules/Settings/Admin.ts'
+import {
+  SECTION_ORCHESTRA_SETTINGS,
+  STATE_ENABLED,
+  STATE_ERROR,
+} from '../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
 import { appName as appId } from '../config.ts'
 import { useCloudUsersGroupsStore } from '../stores/cloud-users-groups.ts'
 import useErrorHandlerStore from '../stores/error-handler.ts'
@@ -4081,10 +4105,7 @@ type AccessActionGrant = 'grant'
 type AccessActionDeny = 'deny'
 type AccessActions = AccessActionGrant | AccessActionDeny
 &nbsp;
-type FontCacheOperationUpdate = 'update'
-type FontCacheOperationRescan = 'rescan'
-type FontCacheOperationPurge = 'purge'
-type FontCacheOperations = FontCacheOperationPurge | FontCacheOperationRescan | FontCacheOperationUpdate
+type FontCacheOperations = typeof FONT_CACHE_PURGE | typeof FONT_CACHE_RESCAN | typeof FONT_CACHE_UPDATE
 &nbsp;
 type GroupType = (CloudGroup|Pick&lt;CloudGroup, 'id'|'displayname'|'backends'|'users'|'usercount'|'disabled'&gt;) &amp; {
   l10nStatus?: string
@@ -4106,20 +4127,20 @@ const loading = reactive({
 })
 &nbsp;
 const settings: AppAdminSettings = reactive&lt;AppAdminSettings&gt;({
-  haveCloudUserBackendConfig: false,
-  defaultOfficeFont: '',
-  gnuCashAccountsTreeData: '',
-  gnuCashInstrumentInsuranceBalancingAccount: '',
-  gnuCashParticipantReceivablesAccount: '',
-  orchestraUserGroup: '',
-  orchestraUserGroupAdmins: [],
-  problemReportEmailRecipient: '',
-  problemReportEmailRecipientStatus: '',
-  problemReportEmailRecipientVerification: '',
-  problemReportGithubRepository: '',
-  problemReportGithubToken: '',
-  userAndGroupBackend: '',
-  wikiNameSpace: '',
+  [SettingsKeys.HAVE_CLOUD_USER_BACKEND_CONFIG_KEY]: false,
+  [SettingsKeys.DEFAULT_OFFICE_FONT_CONFIG]: '',
+  [SettingsKeys.GNU_CASH_ACCOUNTS_TREE_DATA_KEY]: '',
+  [SettingsKeys.GNU_CASH_INSTRUMENT_INSURANCE_BALANCING_ACCOUNT_KEY]: '',
+  [SettingsKeys.GNU_CASH_PARTICIPANT_RECEIVABLES_ACCOUNT_KEY]: '',
+  [SettingsKeys.ORCHESTRA_USER_GROUP_KEY]: '',
+  [SettingsKeys.ORCHESTRA_USER_GROUP_ADMINS_KEY]: [],
+  [SettingsKeys.PROBLEM_REPORT_EMAIL_RECIPIENT_KEY]: '',
+  [problemReportEmailRecipientStatusKey]: '',
+  [problemReportEmailRecipientVerificationKey]: '',
+  [SettingsKeys.PROBLEM_REPORT_GITHUB_REPOSITORY_KEY]: '',
+  [SettingsKeys.PROBLEM_REPORT_GITHUB_TOKEN_KEY]: '',
+  [SettingsKeys.USER_AND_GROUP_BACKEND_KEY]: '',
+  [SettingsKeys.WIKI_NAME_SPACE_KEY]: '',
 })
 &nbsp;
 const problemReportRecipientVerificationInput = ref(false)
@@ -4139,11 +4160,11 @@ const generateTestError = () =&gt; {
 const settingsBackup = reactive&lt;AppAdminSettings&gt;(settings)
 const orchestraGroups = reactive({} as Record&lt;string, GroupType&gt;)
 const config = reactive(initialState)
-const orchestraState = getInitialState&lt;{ enabled: boolean, error?: string }&gt;({ section: 'orchestraSettings', defaults: { enabled: false } })
+const orchestraState = getInitialState&lt;{ [STATE_ENABLED]: boolean, [STATE_ERROR]?: string }&gt;({ section: SECTION_ORCHESTRA_SETTINGS, defaults: { [STATE_ENABLED]: false } })
 const tree = getAdminSettingsTree({
   isAdmin: config.isAdmin,
   isSubAdmin: config.isSubAdmin,
-  orchestraSettingsEnabled: !!orchestraState?.enabled,
+  orchestraSettingsEnabled: !!orchestraState?.[STATE_ENABLED],
 })
 const orchestraTabs = tree.filter((tab) =&gt; tab.key in orchestraComponents)
 &nbsp;
@@ -4413,32 +4434,32 @@ const saveSetting = async (settingsKey: keyof AppAdminSettings, inputValue?: str
 }
 &nbsp;
 const saveProblemReportEmailRecipient = <span class="fstat-no" title="function not covered" >as</span>ync () =&gt; {
-  const key = <span class="cstat-no" title="statement not covered" >'problemReportEmailRecipient'</span>
+  const key = <span class="cstat-no" title="statement not covered" >SettingsKeys.PROBLEM_REPORT_EMAIL_RECIPIENT_KEY</span>
   const requestedValue = <span class="cstat-no" title="statement not covered" >settings[key]</span>
 <span class="cstat-no" title="statement not covered" >  await saveSetting(key)</span>
 <span class="cstat-no" title="statement not covered" >  if (requestedValue === settings[key]) {</span>
-<span class="cstat-no" title="statement not covered" >    getSettingsData([`${key}Verification`, `${key}Status`])</span>
+<span class="cstat-no" title="statement not covered" >    getSettingsData([`${key}${SettingsKeys.EMAIL_VERIFICATION_SUFFIX}`, `${key}${SettingsKeys.EMAIL_STATUS_SUFFIX}`])</span>
   }
 <span class="cstat-no" title="statement not covered" >  problemReportRecipientVerificationInput.value = false</span>
 }
 const saveProblemReportGithubToken = <span class="fstat-no" title="function not covered" >as</span>ync () =&gt; {
-  const key = <span class="cstat-no" title="statement not covered" >'problemReportGithubToken'</span>
+  const key = <span class="cstat-no" title="statement not covered" >SettingsKeys.PROBLEM_REPORT_GITHUB_TOKEN_KEY</span>
 <span class="cstat-no" title="statement not covered" >  await saveSetting(key, problemReportGithubTokenInput.value)</span>
 <span class="cstat-no" title="statement not covered" >  problemReportGithubTokenInput.value = ''</span>
 <span class="cstat-no" title="statement not covered" >  getSettingsData([key])</span>
 }
 const saveProblemReportEmailRecipientVerification = <span class="fstat-no" title="function not covered" >as</span>ync () =&gt; {
-  const baseKey = <span class="cstat-no" title="statement not covered" >'problemReportEmailRecipient'</span>
-  const key = <span class="cstat-no" title="statement not covered" >`${baseKey}Verification`</span>
+  const baseKey = <span class="cstat-no" title="statement not covered" >SettingsKeys.PROBLEM_REPORT_EMAIL_RECIPIENT_KEY</span>
+  const key = <span class="cstat-no" title="statement not covered" >`${baseKey}${SettingsKeys.EMAIL_VERIFICATION_SUFFIX}` as const</span>
   const requestedValue = <span class="cstat-no" title="statement not covered" >settings[key]</span>
 <span class="cstat-no" title="statement not covered" >  await saveSetting(key)</span>
 <span class="cstat-no" title="statement not covered" >  if (requestedValue === settings[key]) {</span>
-<span class="cstat-no" title="statement not covered" >    getSettingsData([`${baseKey}Status`])</span>
+<span class="cstat-no" title="statement not covered" >    getSettingsData([`${baseKey}${SettingsKeys.EMAIL_STATUS_SUFFIX}`])</span>
   }
 <span class="cstat-no" title="statement not covered" >  problemReportRecipientVerificationInput.value = false</span>
 }
 const cancelProblemReportEmailRecipientVerification = <span class="fstat-no" title="function not covered" >as</span>ync () =&gt; {
-  const keys = <span class="cstat-no" title="statement not covered" >['problemReportEmailRecipient', 'problemReportEmailRecipientVerification'] as const</span>
+  const keys = <span class="cstat-no" title="statement not covered" >[SettingsKeys.PROBLEM_REPORT_EMAIL_RECIPIENT_KEY, problemReportEmailRecipientVerificationKey] as const</span>
 <span class="cstat-no" title="statement not covered" >  for (const key of keys) {</span>
 <span class="cstat-no" title="statement not covered" >    settings[key] = ''</span>
 <span class="cstat-no" title="statement not covered" >    await saveSetting(key)</span>
@@ -4446,7 +4467,7 @@ const cancelProblemReportEmailRecipientVerification = <span class="fstat-no" tit
 <span class="cstat-no" title="statement not covered" >      return</span>
     }
   }
-<span class="cstat-no" title="statement not covered" >  getSettingsData([...keys, `${keys[0]}Status`])</span>
+<span class="cstat-no" title="statement not covered" >  getSettingsData([...keys, problemReportEmailRecipientStatusKey])</span>
 <span class="cstat-no" title="statement not covered" >  problemReportRecipientVerificationInput.value = false</span>
 }
 &nbsp;
@@ -4792,11 +4813,11 @@ const fontCacheOperaton = <span class="fstat-no" title="function not covered" >a
 <span class="cstat-no" title="statement not covered" >  loading.fonts = false</span>
 }
 &nbsp;
-const <span class="fstat-no" title="function not covered" >updateFontData = ()</span> =&gt; <span class="cstat-no" title="statement not covered" >fontCacheOperaton('update')</span>
+const <span class="fstat-no" title="function not covered" >updateFontData = ()</span> =&gt; <span class="cstat-no" title="statement not covered" >fontCacheOperaton(FONT_CACHE_UPDATE)</span>
 &nbsp;
-const <span class="fstat-no" title="function not covered" >rescanFontData = ()</span> =&gt; <span class="cstat-no" title="statement not covered" >fontCacheOperaton('rescan')</span>
+const <span class="fstat-no" title="function not covered" >rescanFontData = ()</span> =&gt; <span class="cstat-no" title="statement not covered" >fontCacheOperaton(FONT_CACHE_RESCAN)</span>
 &nbsp;
-const <span class="fstat-no" title="function not covered" >purgeFontData = ()</span> =&gt; <span class="cstat-no" title="statement not covered" >fontCacheOperaton('purge')</span>
+const <span class="fstat-no" title="function not covered" >purgeFontData = ()</span> =&gt; <span class="cstat-no" title="statement not covered" >fontCacheOperaton(FONT_CACHE_PURGE)</span>
 &nbsp;
 const fontDisabled: Record&lt;string, boolean&gt; = {}
 &nbsp;
@@ -5032,7 +5053,7 @@ onUnmounted(() =&gt; {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-19T19:35:29.422Z
+                at 2026-12-19T20:47:12.029Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

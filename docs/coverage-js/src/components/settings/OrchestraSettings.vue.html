@@ -450,7 +450,17 @@
 <a name='L385'></a><a href='#L385'>385</a>
 <a name='L386'></a><a href='#L386'>386</a>
 <a name='L387'></a><a href='#L387'>387</a>
-<a name='L388'></a><a href='#L388'>388</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L388'></a><a href='#L388'>388</a>
+<a name='L389'></a><a href='#L389'>389</a>
+<a name='L390'></a><a href='#L390'>390</a>
+<a name='L391'></a><a href='#L391'>391</a>
+<a name='L392'></a><a href='#L392'>392</a>
+<a name='L393'></a><a href='#L393'>393</a>
+<a name='L394'></a><a href='#L394'>394</a>
+<a name='L395'></a><a href='#L395'>395</a>
+<a name='L396'></a><a href='#L396'>396</a>
+<a name='L397'></a><a href='#L397'>397</a>
+<a name='L398'></a><a href='#L398'>398</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">18x</span>
 <span class="cline-any cline-yes">152x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -501,6 +511,16 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -937,6 +957,16 @@ import {
   STREET_ADDRESS_STREET,
   STREET_ADDRESS_ZIP,
 } from '../../../build/ts-types/php-modules/Settings/ConfigConstants.ts'
+import {
+  BANK_HOLIDAY_OPTIONS,
+  DOCUMENT_TEMPLATE_DOWNLOAD_LINK_SUFFIX,
+  DOCUMENT_TEMPLATE_FILE_NAME_SUFFIX,
+  EXECUTIVE_BOARD_MEMBERS,
+  LOCALE_COUNTRY_NAMES,
+  SECTION_ADMIN_SETTINGS,
+  USER_GROUP_MEMBERS,
+  USER_GROUPS,
+} from '../../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
 import { getAppUrl } from '../../app/settings-urls.ts'
 import { appName as appId } from '../../config.ts'
 import { setAdminSetting } from '../../services/admin-settings.ts'
@@ -948,12 +978,12 @@ import getInitialState from '../../toolkit/util/initial-state.ts'
 const props = defineProps&lt;{ entry: TabEntry }&gt;()
 const emit = defineEmits&lt;{ error: [error: Error] }&gt;()
 const state = getInitialState&lt;{
-  bankHolidayOptions?: Array&lt;{ value: string, name: string }&gt;
-  executiveBoardMembers?: Array&lt;{ value: string|number, name: string }&gt;
-  localeCountryNames?: Record&lt;string, string&gt;
-  userGroupMembers?: string[]|Record&lt;string, string&gt;
-  userGroups?: Array&lt;{ value: string, name: string }&gt;
-}&gt;({ section: 'adminSettings', defaults: {} })
+  [BANK_HOLIDAY_OPTIONS]?: Array&lt;{ value: string, name: string }&gt;
+  [EXECUTIVE_BOARD_MEMBERS]?: Array&lt;{ value: string|number, name: string }&gt;
+  [LOCALE_COUNTRY_NAMES]?: Record&lt;string, string&gt;
+  [USER_GROUP_MEMBERS]?: string[]|Record&lt;string, string&gt;
+  [USER_GROUPS]?: Array&lt;{ value: string, name: string }&gt;
+}&gt;({ section: SECTION_ADMIN_SETTINGS, defaults: {} })
 const field = (key: string, label: string, type: AdminSettingField['type'] = 'text'): AdminSettingField =&gt; ({
   key,
   label,
@@ -1160,7 +1190,7 @@ const groups: AdminSettingGroup[] = [
     {
       // TRANSLATORS: STREET_ADDRESS_COUNTRY
       ...field(STREET_ADDRESS_COUNTRY, t(appId, 'Country'), 'select'),
-      options: Object.entries(state?.localeCountryNames ?? {}).<span class="fstat-no" title="function not covered" >map(([</span>value, label]) =&gt; (<span class="cstat-no" title="statement not covered" >{ value, label })</span>),
+      options: Object.entries(state?.[LOCALE_COUNTRY_NAMES] ?? {}).<span class="fstat-no" title="function not covered" >map(([</span>value, label]) =&gt; (<span class="cstat-no" title="statement not covered" >{ value, label })</span>),
     },
     field('registerName', t(appId, 'Register name')),
     field('registerNumber', t(appId, 'Register number')),
@@ -1175,15 +1205,15 @@ const groups: AdminSettingGroup[] = [
     field(BANK_ACCOUNT_CREDITOR_IDENTIFIER, t(appId, 'Creditor identifier')),
     {
       ...field(BANK_ACCOUNT_BANK_HOLIDAYS, t(appId, 'Bank holiday region'), 'select'),
-      options: options(state?.bankHolidayOptions),
+      options: options(state?.[BANK_HOLIDAY_OPTIONS]),
     },
   ]),
   group(2, t(appId, 'Document templates'), Object.entries(DOCUMENT_TEMPLATES).map(([key, info]) =&gt; ({
     key,
     label: t(appId, info.name),
     type: 'text' as const,
-    initialValueKey: key + 'FileName',
-    downloadLinkKey: key + 'DownloadLink',
+    initialValueKey: key + DOCUMENT_TEMPLATE_FILE_NAME_SUFFIX,
+    downloadLinkKey: key + DOCUMENT_TEMPLATE_DOWNLOAD_LINK_SUFFIX,
   }))),
   group(3, t(appId, 'Executive board and club members'), [
     field('memberProject', t(appId, 'Club members project')),
@@ -1197,17 +1227,17 @@ const groups: AdminSettingGroup[] = [
         // TRANSLATORS: {role} denotes a management board role like president or treasurer.
         ...field(`${role}Id`, t(appId, '{role} participant', { role: roleName }), 'select'),
         heading: roleName,
-        options: options(state?.executiveBoardMembers),
+        options: options(state?.[EXECUTIVE_BOARD_MEMBERS]),
       },
       {
         // TRANSLATORS: {role} denotes a management board role like president or treasurer.
         ...field(`${role}UserId`, t(appId, '{role} cloud user', { role: roleName }), 'select'),
-        options: Object.values(state?.userGroupMembers ?? []).<span class="fstat-no" title="function not covered" >map((v</span>alue) =&gt; (<span class="cstat-no" title="statement not covered" >{ value, label: value })</span>),
+        options: Object.values(state?.[USER_GROUP_MEMBERS] ?? []).<span class="fstat-no" title="function not covered" >map((v</span>alue) =&gt; (<span class="cstat-no" title="statement not covered" >{ value, label: value })</span>),
       },
       {
         // TRANSLATORS: {role} denotes a management board role like president or treasurer.
         ...field(`${role}GroupId`, t(appId, '{role} group', { role: roleName }), 'select'),
-        options: options(state?.userGroups),
+        options: options(state?.[USER_GROUPS]),
       },
       // TRANSLATORS: {role} denotes a management board role like president or treasurer.
       field(`${role}Email`, t(appId, '{role} email', { role: roleName })),
@@ -1231,7 +1261,7 @@ const groups: AdminSettingGroup[] = [
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-19T19:35:29.422Z
+                at 2026-12-19T20:47:12.029Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
