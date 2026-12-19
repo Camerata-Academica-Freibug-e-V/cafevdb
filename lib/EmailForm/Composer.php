@@ -2779,7 +2779,7 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
     $linkExpirationLimit = $this->getConfigValue('attachmentLinkExpirationLimit', self::DEFAULT_ATTACHMENT_LINK_EXPIRATION_LIMIT);
 
     $outBoxSubFolderPath = self::outBoxSubFolderFromMessageId($messageId);
-    $outBoxSubFolderPath = UserStorage::pathCat($this->getOutBoxFolderPath(), $outBoxSubFolderPath);
+    $outBoxSubFolderPath = UserStorage::pathCat($this->getPoOutBoxFolderPath(), $outBoxSubFolderPath);
 
     $expirationDate = $linkExpirationLimit <= 0
       ? null
@@ -5510,7 +5510,7 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
 
     // the job-list takes care by itself that no duplicates are added
     $jobList->add(CleanupExpiredDownloads::class, [
-      'paths' => [ $this->getOutBoxFolderPath(), ],
+      'paths' => [ $this->getPoOutBoxFolderPath(), ],
       'uid' => $this->shareOwnerId(),
     ]);
   }
@@ -5525,14 +5525,14 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
    */
   public function cleanAttachmentDownloads():void
   {
-    $outBoxFolderPath = $this->getOutBoxFolderPath();
+    $outBoxFolderPath = $this->getPoOutBoxFolderPath();
     if (empty($outBoxFolderPath)) {
-      $this->logError('Outbox folder path "' . $this->getOutBoxFolderPath() . '" not configured');
+      $this->logError('Outbox folder path "' . $this->getPoOutBoxFolderPath() . '" not configured');
       return;
     }
-    $outboxFolder = $this->userStorage->getFolder($this->getOutBoxFolderPath());
+    $outboxFolder = $this->userStorage->getFolder($this->getPoOutBoxFolderPath());
     if (empty($outboxFolder)) {
-      $this->logError('Outbox folder "' . $this->getOutBoxFolderPath() . '" could not be found');
+      $this->logError('Outbox folder "' . $this->getPoOutBoxFolderPath() . '" could not be found');
       return;
     }
 

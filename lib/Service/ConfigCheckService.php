@@ -842,16 +842,51 @@ class ConfigCheckService
   }
 
   /**
+   * Remove all public link shares of an existing folder, e.g. stale shares
+   * of a folder which became the parent of a write-only upload folder.
+   *
+   * @param string $folder Path of the folder relative to the share owner's
+   * home.
+   *
+   * @return int The number of removed shares.
+   */
+  public function removeLinkShares(string $folder):int
+  {
+    if ($folder === '') {
+      return 0;
+    }
+    if ($folder[0] != '/') {
+      $folder = '/' . $folder;
+    }
+    $shareOwner = $this->getConfigValue(ConfigConstants::SHARE_OWNER_KEY);
+
+    return $this->sudo($shareOwner, function(string $shareOwner) use ($folder) {
+      $rootView = $this->rootFolder->getUserFolder($shareOwner);
+      if (!$rootView->nodeExists($folder)) {
+        return 0;
+      }
+      $node = $rootView->get($folder);
+      $count = 0;
+      foreach ($this->shareManager->getSharesBy($shareOwner, IShare::TYPE_LINK, $node) as $share) {
+        $this->shareManager->deleteShare($share);
+        ++$count;
+      }
+      return $count;
+    });
+  }
+
+  /**
    * Check for the existence of the shared folder and create it when
    * not found.
    *
    * @param string $sharedFolder The name of the folder.
    *
-   * @return bool @c true on success.
+   * @return null|string The public share URL of the folder, or @c null on
+   * failure.
    *
    * @todo The sudo() stuff should no longer be neccessary.
    */
-  public function checkLinkSharedFolder(string $sharedFolder):bool
+  public function checkLinkSharedFolder(string $sharedFolder):?string
   {
     if ($sharedFolder == '') {
       return null;
@@ -921,9 +956,14 @@ class ConfigCheckService
    * @param string $projectFolder The name of the folder. The name may
    * be composed of several path components.
    *
+   * @param bool $repairPermissions If @c false then existing folders are
+   * kept as they are, even if their permissions differ. By default folders
+   * with unexpected permissions are deleted and re-created, which must not
+   * be done for folders holding user data.
+   *
    * @return bool @c true on success.
    */
-  public function checkProjectFolder(string $projectFolder):bool
+  public function checkProjectFolder(string $projectFolder, bool $repairPermissions = true):bool
   {
     $sharedFolder = $this->getConfigValue(ConfigConstants::SHARED_FOLDER);
 
@@ -967,9 +1007,10 @@ class ConfigCheckService
           }
         }
         if ($node->getType() != FileInfo::TYPE_FOLDER
-            || $node->getPermissions() != self::SHARE_PERMISSIONS) {
+            || ($repairPermissions && $node->getPermissions() != self::SHARE_PERMISSIONS)) {
           try {
             $node->delete();
+            $node = null;
           } catch (Throwable $t) {
             $this->logException($t);
             $this->logError('Could not delete node ' . $path
