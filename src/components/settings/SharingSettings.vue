@@ -107,9 +107,9 @@ import {
   POSTBOX_FOLDER_SHARE_LINK,
   SECTION_ADMIN_SETTINGS,
   WOPI_CONNECTOR_ACCOUNT,
-  type WOPI_CREDENTIALS_VIEW_DATABASE,
   WOPI_CREDENTIALS_VIEW_ENABLED,
 } from '../../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
+import type { WOPI_CREDENTIALS_VIEW_DATABASE } from '../../../build/ts-types/php-modules/Settings/OrchestraSettingsInitialState.ts'
 import { appName as appId } from '../../config.ts'
 import { PO_BOX_FOLDER_NAMES_CHANGED } from '../../event-bus-events.ts'
 import { getAdminSetting, setAdminSetting } from '../../services/admin-settings.ts'
