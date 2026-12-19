@@ -834,11 +834,27 @@ trait ConfigTrait
   }
 
   /**
+   * @return null|string Return the full path to the post-box folder which
+   * contains the incoming and outgoing sub-folders.
+   */
+  protected function getPoBoxFolderPath():?string
+  {
+    return $this->getSharedSubFolderPath(ConfigConstants::PO_BOX_FOLDER);
+  }
+
+  /**
    * @return null|string Return the full path to incoming post-box folder.
    */
   protected function getPostBoxFolderPath():?string
   {
-    return $this->getSharedSubFolderPath(ConfigConstants::POSTBOX_FOLDER);
+    $poBoxFolder = $this->getPoBoxFolderPath();
+    if (empty($poBoxFolder)) {
+      return null;
+    }
+    // TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
+    // TRANSLATORS: (orchestra/post-box/) which receives public uploads,
+    // TRANSLATORS: i.e. incoming data.
+    return $poBoxFolder . Constants::PATH_SEP . $this->appL10n()->t('incoming');
   }
 
   /**
@@ -846,7 +862,14 @@ trait ConfigTrait
    */
   protected function getOutBoxFolderPath():?string
   {
-    return $this->getSharedSubFolderPath(ConfigConstants::OUTBOX_FOLDER);
+    $poBoxFolder = $this->getPoBoxFolderPath();
+    if (empty($poBoxFolder)) {
+      return null;
+    }
+    // TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
+    // TRANSLATORS: (orchestra/post-box/) which holds data provided to others,
+    // TRANSLATORS: i.e. outgoing data.
+    return $poBoxFolder . Constants::PATH_SEP . $this->appL10n()->t('outgoing');
   }
 
   /** @return string Image web-path to the app-icon. */
