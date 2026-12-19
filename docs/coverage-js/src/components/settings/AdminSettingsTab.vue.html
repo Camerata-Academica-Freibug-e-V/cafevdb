@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">67.74% </span>
+                <span class="strong">69.07% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>63/93</span>
+                <span class='fraction'>67/97</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">76.19% </span>
+                <span class="strong">77.09% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>96/126</span>
+                <span class='fraction'>101/131</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">51.51% </span>
+                <span class="strong">55.55% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>17/33</span>
+                <span class='fraction'>20/36</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">67.04% </span>
+                <span class="strong">67.77% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>59/88</span>
+                <span class='fraction'>61/90</span>
             </div>
         
             
@@ -432,7 +432,12 @@
 <a name='L367'></a><a href='#L367'>367</a>
 <a name='L368'></a><a href='#L368'>368</a>
 <a name='L369'></a><a href='#L369'>369</a>
-<a name='L370'></a><a href='#L370'>370</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L370'></a><a href='#L370'>370</a>
+<a name='L371'></a><a href='#L371'>371</a>
+<a name='L372'></a><a href='#L372'>372</a>
+<a name='L373'></a><a href='#L373'>373</a>
+<a name='L374'></a><a href='#L374'>374</a>
+<a name='L375'></a><a href='#L375'>375</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -620,6 +625,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">14x</span>
 <span class="cline-any cline-yes">14x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -647,6 +653,10 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">28x</span>
 <span class="cline-any cline-yes">14x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">240x</span>
+<span class="cline-any cline-yes">960x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">14x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">14x</span>
@@ -849,14 +859,14 @@
             &lt;NcTextField :id="field.key"
                          :label="field.label"
                          :modelValue="String(values[field.key] ?? '')"
-                         :disabled="saving[field.key] || (!!saved[field.key<span class="branch-2 cbranch-no" title="branch not covered" >] &amp;&amp; !force[field.key])"</span>
+                         :disabled="(field.type === 'folder' ? folderSaving() : saving[field.key]) || (!!saved[field.key<span class="branch-2 cbranch-no" title="branch not covered" >] &amp;&amp; !force[field.key])"</span>
                          @<span class="fstat-no" title="function not covered" >update:modelValue=</span>"<span class="cstat-no" title="statement not covered" >values[field.key] = $event"</span>
             /&gt;
             &lt;span v-if="field.suffix" class="admin-setting-affix"&gt;{{ affix(field.suffix) }}&lt;/span&gt;
             &lt;NcCheckboxRadioSwitch v-model="<span class="cstat-no" title="statement not covered" ><span class="fstat-no" title="function not covered" >force[f</span>ield.key]"&gt;</span>
               {{ t(appId, 'force') }}
             &lt;/NcCheckboxRadioSwitch&gt;
-            &lt;NcButton :disabled="saving[field.key] || (!values[field.key] &amp;&amp; field.type === 'owner')"
+            &lt;NcButton :disabled="(field.type === 'folder' ? folderSaving() : saving[field.key]) || (!values[field.key] &amp;&amp; field.type === 'owner')"
                       @<span class="fstat-no" title="function not covered" >click=</span>"<span class="cstat-no" title="statement not covered" >save(field, values[field.key], true)"</span>
             &gt;
               {{ t(appId, field.type === 'folder' || field.type<span class="branch-1 cbranch-no" title="branch not covered" > === 'owner' ? 'Check' : 'Set') }}</span>
@@ -947,6 +957,7 @@
             /&gt;
           &lt;/template&gt;
         &lt;/div&gt;
+        &lt;slot :name="`after-${field.key}`" :settings="saved" /&gt;
       &lt;/template&gt;
       &lt;slot v-if="group.slot" :name="group.slot" /&gt;
     &lt;/div&gt;
@@ -990,7 +1001,7 @@ export type AdminSettingGroup = {
 }
 &nbsp;
 const props = defineProps&lt;{ entry: TabEntry, groups: AdminSettingGroup[] }&gt;()
-const emit = defineEmits&lt;{ error: [error: Error], saved: [key: string, value: unknown] }&gt;()
+const emit = defineEmits&lt;{ error: [error: Error], saved: [key: string, value: unknown, data: Record&lt;string, unknown&gt;] }&gt;()
 &nbsp;
 const initialState = getInitialState&lt;{ [key: string]: unknown }&gt;({
   section: 'adminSettings',
@@ -1016,6 +1027,10 @@ const setFieldValue = (field: AdminSettingField, value: unknown, downloadLink = 
 }
 const affix = (value: Affix) =&gt; typeof value === 'function' ? value(saved) : value
 const saving = reactive&lt;Record&lt;string, boolean&gt;&gt;({})
+// Folder settings depend on each other, so do not allow overlapping saves.
+const folderSaving = () =&gt; props.groups.some((group) =&gt; group.fields.some(
+  (other) =&gt; other.type === 'folder' &amp;&amp; saving[other.key],
+))
 const force = reactive&lt;Record&lt;string, boolean&gt;&gt;({})
 &nbsp;
 const selectedOption = (field: AdminSettingField) =&gt;
@@ -1085,7 +1100,7 @@ const save = async (field: AdminSettingField, value: unknown, forceSubmit = fals
     }
     syncRelatedFields(field, response.data)
     showSettingFeedback(response.data, field.label)
-    emit('saved', field.key, values[field.key])
+    emit('saved', field.key, values[field.key], response.data)
   } catch (error) {
 <span class="cstat-no" title="statement not covered" >    values[field.key] = previous</span>
 <span class="cstat-no" title="statement not covered" >    handleSettingError(<span class="fstat-no" title="function not covered" >error, (f</span>orwarded) =&gt; <span class="cstat-no" title="statement not covered" >emit('error', forwarded))</span></span>
@@ -1177,7 +1192,7 @@ const save = async (field: AdminSettingField, value: unknown, forceSubmit = fals
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-19T17:07:21.528Z
+                at 2026-12-19T19:35:29.422Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

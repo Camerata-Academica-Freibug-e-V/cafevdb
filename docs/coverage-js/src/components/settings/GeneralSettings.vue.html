@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">36.95% </span>
+                <span class="strong">36.55% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>34/92</span>
+                <span class='fraction'>34/93</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">48.07% </span>
+                <span class="strong">44.64% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>25/52</span>
+                <span class='fraction'>25/56</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">37.93% </span>
+                <span class="strong">37.5% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>33/87</span>
+                <span class='fraction'>33/88</span>
             </div>
         
             
@@ -294,7 +294,13 @@
 <a name='L229'></a><a href='#L229'>229</a>
 <a name='L230'></a><a href='#L230'>230</a>
 <a name='L231'></a><a href='#L231'>231</a>
-<a name='L232'></a><a href='#L232'>232</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L232'></a><a href='#L232'>232</a>
+<a name='L233'></a><a href='#L233'>233</a>
+<a name='L234'></a><a href='#L234'>234</a>
+<a name='L235'></a><a href='#L235'>235</a>
+<a name='L236'></a><a href='#L236'>236</a>
+<a name='L237'></a><a href='#L237'>237</a>
+<a name='L238'></a><a href='#L238'>238</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -363,6 +369,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -381,6 +389,10 @@
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -578,6 +590,7 @@ import type { TabEntry } from './settings-tree.ts'
 import { showSuccess } from '@nextcloud/dialogs'
 import { translate as t } from '@nextcloud/l10n'
 import { NcButton, NcNoteCard, NcPasswordField } from '@nextcloud/vue'
+import { emit as asyncEmit } from '@rotdrop/async-nextcloud-event-bus'
 import { reactive, ref } from 'vue'
 import AdminSettingsTab from './AdminSettingsTab.vue'
 import LocaleInfo from './LocaleInfo.vue'
@@ -590,6 +603,7 @@ import {
   ORCHESTRA_NAME_KEY,
 } from '../../../build/ts-types/php-modules/Settings/ConfigConstants.ts'
 import { appName as appId } from '../../config.ts'
+import { PO_BOX_FOLDER_NAMES_CHANGED } from '../../event-bus-events.ts'
 import { getAdminSetting, getLocaleInfo, setAdminSetting } from '../../services/admin-settings.ts'
 import { handleSettingError } from '../../services/setting-feedback.ts'
 import getInitialState from '../../toolkit/util/initial-state.ts'
@@ -609,10 +623,14 @@ const localeInfo = reactive({
   currencyCode: state?.orchestraCurrencyCode ?? '',
   dateTimeZone: state?.dateTimeZone ?? 'UTC',
 })
-const onSaved = <span class="fstat-no" title="function not covered" >as</span>ync (key: string) =&gt; {
+const onSaved = <span class="fstat-no" title="function not covered" >as</span>ync (key: string, _value: unknown, data: Record&lt;string, unknown&gt;) =&gt; {
 <span class="cstat-no" title="statement not covered" >  if (key !== ORCHESTRA_LOCALE_KEY) {</span>
 <span class="cstat-no" title="statement not covered" >    return</span>
   }
+<span class="cstat-no" title="statement not covered" >  asyncEmit(PO_BOX_FOLDER_NAMES_CHANGED, {</span>
+    incoming: String(data.poBoxIncomingFolderName ?? ''),
+    outgoing: String(data.poBoxOutgoingFolderName ?? ''),
+  })
 <span class="cstat-no" title="statement not covered" >  try {</span>
 <span class="cstat-no" title="statement not covered" >    Object.assign(localeInfo, (await getLocaleInfo('app')).data)</span>
   } catch (error) {
@@ -763,7 +781,7 @@ const testDatabasePassword = <span class="fstat-no" title="function not covered"
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-19T17:07:21.528Z
+                at 2026-12-19T19:35:29.422Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
