@@ -97,7 +97,7 @@ class ReadMeFactory extends AbstractReadMeFactory
         $updated = (new DateTime)->setTimestamp(
           $this->cloudConfig->getAppValue($this->appName, AppMTimeService::L10N_MTIME_KEY, 1),
         );
-        $this->documentCache[$dirName] = new InMemoryFileNode($parent, $this->getReadMeFileNames()[0], $content, self::MIME_TYPE, $updated);
+        $this->documentCache[$dirName] = new InMemoryFileNode($parent, $this->getDefaultReadMeFileName(), $content, self::MIME_TYPE, $updated);
       }
     }
     return $this->documentCache[$dirName];

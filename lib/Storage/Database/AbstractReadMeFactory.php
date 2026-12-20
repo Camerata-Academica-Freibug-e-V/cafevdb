@@ -41,10 +41,16 @@ abstract class AbstractReadMeFactory implements ReadMeFactoryInterface
   public const MIME_TYPE = 'text/plain'; // markdown';
 
   /**
+   * Name used for newly generated readme files. It is found by the text app
+   * in every locale, in contrast to the localized variants.
+   */
+  public const DEFAULT_FILE_NAME = 'Readme.md';
+
+  /**
    * @var array
    *
-   * A cache for possible names of the Readme.md. The first element is the
-   * preferred localized name.
+   * A cache for possible names of the Readme.md. Existing files may use any
+   * of them, new ones are created as DEFAULT_FILE_NAME.
    */
   protected ?array $readMeFileNames = null;
 
@@ -88,6 +94,14 @@ abstract class AbstractReadMeFactory implements ReadMeFactoryInterface
       }
     }
     return $this->readMeFileNames;
+  }
+
+  /**
+   * @return string The name to use for newly generated readme files.
+   */
+  public function getDefaultReadMeFileName():string
+  {
+    return self::DEFAULT_FILE_NAME;
   }
 
   /**

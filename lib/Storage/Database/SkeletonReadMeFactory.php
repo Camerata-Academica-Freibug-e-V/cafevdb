@@ -100,7 +100,7 @@ class SkeletonReadMeFactory extends ReadMeFactory
     } else {
       $node = new InMemoryFileNode(
         $parent,
-        $this->getReadMeFileNames()[0],
+        $this->getDefaultReadMeFileName(),
         $readMeFile->getContent(),
         self::MIME_TYPE,
         (new DateTime)->setTimestamp($readMeFile->getMTime()),
