@@ -3,8 +3,8 @@
  * SPDX-FileCopyrightText: 2016-2024 Nextcloud GmbH and Nextcloud contributors
  * SPDX-FileCopyrightText: ownCloud, Inc.
  * SPDX-License-Identifier: AGPL-3.0-only
- *x
- * @file Copied from the Nextcloud mail app, {@see https://github.com/nextcloud/mail.git}.
+ *
+ * Copied from the Nextcloud mail app, {@see https://github.com/nextcloud/mail.git}.
  */
 
 declare(strict_types=1);

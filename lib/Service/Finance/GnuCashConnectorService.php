@@ -145,7 +145,9 @@ class GnuCashConnectorService
    * valid for autocompletion are income and expense accounts.
    *
    * @return null|array
-   * ```[ 'income' => [ AC0, AC1, ... ], 'expense' => [ AC0, AC1, ... ] ]```
+   * ```
+   * [ 'income' => [ AC0, AC1, ... ], 'expense' => [ AC0, AC1, ... ] ]
+   * ```
    */
   public function generateAccountsAutocompleteData(): ?array
   {
