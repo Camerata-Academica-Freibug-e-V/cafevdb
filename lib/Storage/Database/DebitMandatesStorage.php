@@ -65,7 +65,7 @@ class DebitMandatesStorage extends Storage
           $mandate->getProject()->getName(),
         ];
         if ($mandate->getDeleted() !== null && $mandate->getDeleted() <= $now) {
-          $parts[] = $this->getAppL10n()->t('Revoked');
+          $parts[] = $this->getInvalidatedDebitMandatesFolderName();
         }
         $extension = pathinfo($document->getName(), PATHINFO_EXTENSION);
         $parts[] = $this->getDebitMandateFileName($mandate, $extension !== '' ? $extension : null);

@@ -633,7 +633,11 @@ abstract class PMETableViewBase extends AbstractPageRenderer
       ],
       // Gedmo\SoftDeleteable\Traits\SoftDeleteableEntity
       'deleted' => [
-        'name' => $this->l->t('Revoked'),
+        // TRANSLATORS: The name of the column in the legacy PageRenderer
+        // TRANSLATORS: tables for the special soft-deleted value which marks
+        // TRANSLATORS: fields as out-of-use but keeps the data in the
+        // TRANSLATORS: database.
+        'name' => $this->l->t('Invalidated'),
         'input' => $this->expertMode ? '' : 'R',
         'select'=> 'T',
         'maxlen' => 10,

@@ -220,6 +220,32 @@ class InvoicesStorageTest extends TestCase
 
   private DateTimeImmutable $now;
 
+  /** @return object Accessor for the folder names defined by the node-name trait. */
+  private function nodeNames(): object
+  {
+    return new class {
+      use DatabaseStorage\DatabaseStorageNodeNameTrait;
+
+      /** @return string */
+      public function invoices(): string
+      {
+        return $this->getInvoicesFolderName();
+      }
+
+      /** @return string */
+      public function donationReceipts(): string
+      {
+        return $this->getDonationReceiptsFolderName();
+      }
+
+      /** @return string */
+      public function invalidatedDebitMandates(): string
+      {
+        return $this->getInvalidatedDebitMandatesFolderName();
+      }
+    };
+  }
+
   /** {@inheritdoc} */
   public function setup(): void
   {
@@ -293,7 +319,7 @@ class InvoicesStorageTest extends TestCase
       $entityManager->flush();
 
       $root = $participant->getDatabaseDocuments()->getRoot();
-      $folderName = $this->mockProvider->getConfigService()->getAppL10n()->t($invoice ? 'Invoices' : 'DonationReceipts');
+      $folderName = $invoice ? $this->nodeNames()->invoices() : $this->nodeNames()->donationReceipts();
       $folder = $root->getFolderByName($folderName);
       self::assertNotNull($folder);
       $participantLink = $folder->getFileByName('first.pdf');
@@ -409,7 +435,7 @@ class InvoicesStorageTest extends TestCase
       $participantStorage->synchronizeFinancialDocument($entity, $document);
       $entityManager->flush();
 
-      $folderName = $this->mockProvider->getConfigService()->getAppL10n()->t($invoice ? 'Invoices' : 'DonationReceipts');
+      $folderName = $invoice ? $this->nodeNames()->invoices() : $this->nodeNames()->donationReceipts();
       $folder = $participant->getDatabaseDocuments()->getRoot()->getFolderByName($folderName);
       $name = $document->getName();
       $participantLink = $folder->getFileByName($name);
@@ -654,7 +680,7 @@ class InvoicesStorageTest extends TestCase
 
       $mandate->setDeleted(new DateTimeImmutable('-1 minute'));
       $entityManager->flush();
-      $revokedName = $this->mockProvider->getConfigService()->getAppL10n()->t('Revoked');
+      $revokedName = $this->nodeNames()->invalidatedDebitMandates();
       $blocker = $projectFolder->addDocument($file, $revokedName);
       $entityManager->persist($blocker);
       $entityManager->flush();
