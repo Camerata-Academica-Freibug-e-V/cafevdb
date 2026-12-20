@@ -21,10 +21,13 @@
     <template #[`after-${PO_BOX_FOLDER}`]="{ settings }">
       <div class="po-box-details">
         <template v-if="poBoxSubFolderPath(settings, poBoxIncomingFolderName)">
-          <div>{{ t(appId, 'Incoming folder') }}: <code>{{ poBoxSubFolderPath(settings, poBoxIncomingFolderName) }}</code></div>
-          <div>{{ t(appId, 'Outgoing folder') }}: <code>{{ poBoxSubFolderPath(settings, poBoxOutgoingFolderName) }}</code></div>
+          <!-- TRANSLATORS: Heading introducing the display of the shared PO-box incoming folder. -->
+          <div>{{ t(appId, 'PO Box incoming') }}: <code>{{ poBoxSubFolderPath(settings, poBoxIncomingFolderName) }}</code></div>
+          <!-- TRANSLATORS: Heading introducing the display of the shared PO-box outgoing folder. -->
+          <div>{{ t(appId, 'PO Box outgoing') }}: <code>{{ poBoxSubFolderPath(settings, poBoxOutgoingFolderName) }}</code></div>
           <div v-if="poBoxShareLink">
-            {{ t(appId, 'Share link of the incoming folder') }}:
+            <!-- TRANSLATORS: Heading introducing the display of the public share web-link for the PO-box incoming folder. -->
+            {{ t(appId, 'Public share link of the incoming folder') }}:
             <a :href="poBoxShareLink" target="_blank" rel="noopener noreferrer">{{ poBoxShareLink }}</a>
           </div>
         </template>
