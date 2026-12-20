@@ -9,6 +9,19 @@ on:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
   pull_request:
+    paths:
+      - 'lib/**'
+      - 'src/**'
+      - 'doc/**'
+      - 'Makefile'
+      - 'composer.json.in'
+      - 'composer-wrapped.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - 'patches/**'
+      - '.github/workflows/gh-pages.yml'
   workflow_dispatch:
 
 # Pushing to gh-pages needs write access.
