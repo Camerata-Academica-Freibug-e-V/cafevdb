@@ -29,6 +29,7 @@ use Throwable;
 use Psr\Container\ContainerInterface;
 use OCP\IL10N;
 
+use OCA\CAFEVDB\Constants;
 use OCA\CAFEVDB\Service\L10N\AppL10N;
 use OCA\CAFEVDB\Storage\StorageUtil;
 use OCA\Text\Service\WorkspaceService;
@@ -44,7 +45,7 @@ abstract class AbstractReadMeFactory implements ReadMeFactoryInterface
    * Name used for newly generated readme files. It is found by the text app
    * in every locale, in contrast to the localized variants.
    */
-  public const DEFAULT_FILE_NAME = 'Readme.md';
+  public const DEFAULT_FILE_NAME = Constants::README_NAME;
 
   /**
    * @var array

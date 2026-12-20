@@ -1752,7 +1752,7 @@ class ProjectParticipantFieldsService
         fn(CloudFiles\Node $node) => $node->getName(),
         empty($folderNode) ? [] : $folderNode->getDirectoryListing(),
       ),
-      fn(string $nodeName) => $nodeName != Constants::README_NAME
+      fn(string $nodeName) => !in_array($nodeName, Constants::README_NAMES)
     );
     /** @var Entities\ProjectParticipantFieldDataOption $fieldOption */
     $fieldOption = $field->getDataOption();
@@ -1854,7 +1854,7 @@ class ProjectParticipantFieldsService
         fn(CloudFiles\Node $node) => $node->getName(),
         empty($folderNode) ? [] : $folderNode->getDirectoryListing(),
       ),
-      fn(string $nodeName) => $nodeName != Constants::README_NAME
+      fn(string $nodeName) => !in_array($nodeName, Constants::README_NAMES)
     );
     $folderContents = array_combine(
       $folderContents,

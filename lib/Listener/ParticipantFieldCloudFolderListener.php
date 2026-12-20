@@ -265,7 +265,7 @@ class ParticipantFieldCloudFolderListener implements IEventListener
                 // only HintException and \OC\ServerNotAvailableException can cancel the operation.
                 throw new HintException($message, $hint);
               }
-            } elseif ($baseName !== Constants::README_NAME) { // baseName given
+            } elseif (!in_array($baseName, Constants::README_NAMES)) { // baseName given
               if ($fieldType == FieldDataType::CLOUD_FILE && $fieldMultiplicity != FieldMultiplicity::SIMPLE) {
                 // check if the name matches one of the registered options
                 if (null == $this->getOptionFromFileName($baseName, $userIdSlug, $field)) {
@@ -294,7 +294,7 @@ class ParticipantFieldCloudFolderListener implements IEventListener
             $readMeGenerator->do();
           }
 
-          if (!$checkOnly && $baseName !== null && $baseName !== Constants::README_NAME) { // work only on the folder-contents, not the folder itself
+          if (!$checkOnly && $baseName !== null && !in_array($baseName, Constants::README_NAMES)) { // work only on the folder-contents, not the folder itself
             if ($fieldType == FieldDataType::CLOUD_FOLDER) {
               /** @var Entities\ProjectParticipantFieldDatum $fieldDatum */
               $fieldDatum = $this->getFieldDatum($criterion);
@@ -416,7 +416,7 @@ class ParticipantFieldCloudFolderListener implements IEventListener
             }
           }
 
-          if (!$checkOnly && $baseName !== null && $baseName !== Constants::README_NAME) {
+          if (!$checkOnly && $baseName !== null && !in_array($baseName, Constants::README_NAMES)) {
             // work only on the relevant folder-contents, not the folder itself
             if ($fieldType == FieldDataType::CLOUD_FOLDER) {
               /** @var Entities\ProjectParticipantFieldDatum $fieldDatum */

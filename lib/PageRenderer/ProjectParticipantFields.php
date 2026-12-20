@@ -1180,12 +1180,12 @@ __EOT__;
 
     $this->debugPrintValues($oldValues, $changed, $newValues, null, 'before');
 
-    if ($newValues['name'] === Constants::README_NAME) {
+    if (in_array($newValues['name'], Constants::README_NAMES, true)) {
       throw new Exceptions\EnduserNotificationException(
         $this->l->t(
           'The name "%1$s" is reserved by the app in order to provide general help texts in the file-system'
           . ' and may not be used as a field-name.',
-          Constants::README_NAME));
+          $newValues['name']));
     }
 
     $newMultiplicity = FieldMultiplicity::get($newValues['multiplicity']);
