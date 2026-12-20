@@ -226,16 +226,19 @@ class InvoicesStorageTest extends TestCase
     return new class {
       use DatabaseStorage\DatabaseStorageNodeNameTrait;
 
+      /** @return string */
       public function invoices(): string
       {
         return $this->getInvoicesFolderName();
       }
 
+      /** @return string */
       public function donationReceipts(): string
       {
         return $this->getDonationReceiptsFolderName();
       }
 
+      /** @return string */
       public function invalidatedDebitMandates(): string
       {
         return $this->getInvalidatedDebitMandatesFolderName();
