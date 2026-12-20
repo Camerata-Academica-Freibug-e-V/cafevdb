@@ -176,7 +176,8 @@ describe('ErrorPageModal component', () => {
     expect(onUpdateShow).toHaveBeenCalledExactlyOnceWith(false);
 
     await wrapper.setProps({ show: false });
-    expect(wrapper.getComponent(NcModal).props('show')).toBe(false);
+    // The modal's `show` prop is not part of its public typings.
+    expect((wrapper.getComponent(NcModal).props() as Record<string, unknown>).show).toBe(false);
     wrapper.unmount();
   });
 

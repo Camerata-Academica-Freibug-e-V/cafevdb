@@ -150,7 +150,7 @@ describe('AdminSettings component', () => {
       },
     });
     if (permissions.isSubAdmin) {
-      expect(wrapper.getComponent(SettingsNavigation).props('tree').map(({ id }) => id))
+      expect(wrapper.getComponent(SettingsNavigation).props('tree').map(({ id }: { id: string }) => id))
         .toContain('admin-settings-configure-user-backend');
     } else {
       expect(wrapper.findComponent(SettingsNavigation).exists()).toBe(false);
@@ -204,8 +204,8 @@ describe('AdminSettings component', () => {
     expect(wrapper.find('#admin-settings-about').exists()).toBe(false);
     expect(wrapper.find('#admin-settings-orchestra').exists()).toBe(false);
     const tree = wrapper.getComponent(SettingsNavigation).props('tree');
-    expect(tree.map(({ id }) => id)).not.toContain('admin-settings-orchestra');
-    expect(tree.map(({ id }) => id)).toContain('admin-settings-access-control');
+    expect(tree.map(({ id }: { id: string }) => id)).not.toContain('admin-settings-orchestra');
+    expect(tree.map(({ id }: { id: string }) => id)).toContain('admin-settings-access-control');
     wrapper.unmount();
   });
 
@@ -233,7 +233,7 @@ describe('AdminSettings component', () => {
     });
     const tree = wrapper.getComponent(SettingsNavigation).props('tree');
     expect(wrapper.findAll('[id^="admin-settings-"]').map((section) => section.attributes('id')))
-      .toEqual(tree.map(({ id }) => id));
+      .toEqual(tree.map(({ id }: { id: string }) => id));
     expect(wrapper.find('#personal-settings-user').exists()).toBe(false);
     wrapper.unmount();
   });

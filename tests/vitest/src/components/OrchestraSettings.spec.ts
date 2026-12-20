@@ -168,7 +168,7 @@ describe('Orchestra and sharing settings fields', () => {
     await flushPromises();
     expect(mocks.setAdminSetting).toHaveBeenCalledWith('bankAccountBankHolidays', 'DE-NATIONAL');
     expect(select.element.value).toBe('DE-NATIONAL');
-    expect(groups.flatMap(({ fields }) => fields).some(({ key }) => key === EVENT_DURATION_KEY)).toBe(false);
+    expect(groups.flatMap(({ fields }: { fields: { key: string }[] }) => fields).some(({ key }: { key: string }) => key === EVENT_DURATION_KEY)).toBe(false);
   });
 
   it('places the numeric default duration immediately after all calendar inputs', () => {
@@ -177,7 +177,7 @@ describe('Orchestra and sharing settings fields', () => {
     });
 
     const groups = wrapper.getComponent(AdminSettingsTab).props('groups');
-    expect(groups[1].fields.map(({ key }) => key)).toEqual([
+    expect(groups[1].fields.map(({ key }: { key: string }) => key)).toEqual([
       ...Object.values(CALENDARS).map(({ uri }) => uri + CALENDAR_KEY_POSTFIX),
       EVENT_DURATION_KEY,
     ]);
@@ -195,7 +195,7 @@ describe('Orchestra and sharing settings fields', () => {
       global: { stubs: { ConnectorAccount: true } },
     });
     const groups = wrapper.getComponent(AdminSettingsTab).props('groups');
-    expect(groups[4].fields.map(({ key }) => key)).toEqual([
+    expect(groups[4].fields.map(({ key }: { key: string }) => key)).toEqual([
       'importClubMembersAsCloudUsers',
       'musicianPersonalizedViews',
       'cloudUserViewsDatabase',
