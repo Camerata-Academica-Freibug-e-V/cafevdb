@@ -84,14 +84,13 @@ abstract class AbstractReadMeFactory implements ReadMeFactoryInterface
         $workspaceService = $this->appContainer->get(WorkspaceService::class);
         $this->readMeFileNames = $workspaceService->getSupportedFilenames();
       } catch (Throwable/* $t */) {
-        $this->readMeFileNames = array_map(
-          fn($value) => $value . '.md', [
-            $this->l->t('Readme'),
-            $this->appL10n->t('Readme'),
-            'Readme.md',
-            'README.md',
-            'readme.md'
-          ]);
+        $this->readMeFileNames = array_values(array_unique([
+          $this->l->t('Readme') . '.md',
+          $this->appL10n->t('Readme') . '.md',
+          self::DEFAULT_FILE_NAME,
+          Constants::LEGACY_README_NAME,
+          'readme.md',
+        ]));
       }
     }
     return $this->readMeFileNames;

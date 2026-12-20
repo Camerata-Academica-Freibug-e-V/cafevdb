@@ -356,7 +356,7 @@ class ProjectParticipantFieldsController extends Controller
             $item = array_shift($dataOptions);
 
             if (in_array($item['label'], Constants::README_NAMES, true)) {
-              new Exceptions\EnduserNotificationException(
+              throw new Exceptions\EnduserNotificationException(
                 ($this->l->t(
                   'Using "%1$s" as option-label is not allowed.'
                   . ' The "%2$s"-file is reserved by the app to hold the contents of the tooltip for this field.', [
@@ -395,7 +395,7 @@ class ProjectParticipantFieldsController extends Controller
                   break;
                 case FieldDataType::CLOUD_FILE:
                   if (in_array($item['label'], Constants::README_NAMES, true)) {
-                    new Exceptions\EnduserNotificationException(
+                    throw new Exceptions\EnduserNotificationException(
                       ($this->l->t(
                         'Using "%1$s" as option-label is not allowed.'
                         . ' The "%2$s"-file is used by the app to hold the contents of the help-text for this field.', [
