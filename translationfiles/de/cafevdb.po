@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cafevdb 10.2.3\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
-"POT-Creation-Date: 2026-12-19 15:19+0100\n"
-"PO-Revision-Date: 2026-12-19 14:06+0100\n"
+"POT-Creation-Date: 2026-12-20 13:32+0100\n"
+"PO-Revision-Date: 2026-12-20 13:33+0100\n"
 "Last-Translator: Claus-Justus Heine <himself@claus-justus-heine.de>\n"
 "Language-Team: de <himself@claus-justus-heine.de>\n"
 "Language: de\n"
@@ -483,7 +483,7 @@ msgstr ""
 #: lib/Command/DatabaseStorage.php:476
 #: lib/Service/EmailTemplateDefaultsService.php:311
 #: lib/Storage/Database/DatabaseStorageNodeNameTrait.php:151
-#: specialVueFakeDummyForL10nScript.js:4856
+#: specialVueFakeDummyForL10nScript.js:4863
 msgid "Invoices"
 msgstr "Rechnungen"
 
@@ -1661,7 +1661,7 @@ msgid "Subject"
 msgstr "Betreff"
 
 #: lib/Command/SentNotifications.php:263
-#: specialVueFakeDummyForL10nScript.js:8542
+#: specialVueFakeDummyForL10nScript.js:8563
 msgid "IMAP Server"
 msgstr "IMAP Server"
 
@@ -1783,39 +1783,39 @@ msgid "Unknown upload error"
 msgstr "Irgendein Hochlade-Fehler"
 
 #. TRANSLATORS: status of verification of problem report email address
-#: lib/Controller/AdminSettingsController.php:124
+#: lib/Controller/AdminSettingsController.php:127
 msgid "irrelevant"
 msgstr "irrelevant"
 
 #. TRANSLATORS: status of verification of problem report email address
-#: lib/Controller/AdminSettingsController.php:127
+#: lib/Controller/AdminSettingsController.php:131
 msgid "verified"
 msgstr "verifiziert"
 
 #. TRANSLATORS: status of verification of problem report email address
-#: lib/Controller/AdminSettingsController.php:130
+#: lib/Controller/AdminSettingsController.php:135
 msgid "pending"
 msgstr "ausstehend"
 
 #. TRANSLATORS: status of verification of problem report email address
-#: lib/Controller/AdminSettingsController.php:133
+#: lib/Controller/AdminSettingsController.php:139
 msgid "failed"
 msgstr "fehlgeschlagen"
 
-#: lib/Controller/AdminSettingsController.php:234
+#: lib/Controller/AdminSettingsController.php:241
 #, php-format
 msgid "Settings is reserved to cloud-administrators: \"%s\"."
 msgstr ""
 "Die Einstellung \"%s\" können ausschließlich Administratoren vornehmen."
 
-#: lib/Controller/AdminSettingsController.php:261
-#: lib/Controller/OrchestraSettingsController.php:1715
+#: lib/Controller/AdminSettingsController.php:268
+#: lib/Controller/OrchestraSettingsController.php:1722
 #, php-format
 msgid "Unable to parse email address \"%1$s\": %2$s"
 msgstr ""
 "Die Email-Adresse \"%1$s\" scheint ein ungültiges Format zu haben: %2$s."
 
-#: lib/Controller/AdminSettingsController.php:283
+#: lib/Controller/AdminSettingsController.php:290
 #, php-format
 msgid ""
 "A verification email has been sent to \"%s\".\n"
@@ -1826,46 +1826,46 @@ msgstr ""
 "gesendet. Bitte den darin enthaltenen Verifikations-Code bei den\n"
 "Admin-Einstellungen eintragen."
 
-#: lib/Controller/AdminSettingsController.php:287
+#: lib/Controller/AdminSettingsController.php:294
 #, php-format
 msgid "Setting the problem report email recipient to \"%s\"."
 msgstr "Setze die Empfangsadresse für Fehlerberichte auf \"%s\"."
 
-#: lib/Controller/AdminSettingsController.php:298
+#: lib/Controller/AdminSettingsController.php:305
 #, php-format
 msgid "Submitted verification code \"%s\" differs from sent email challenge."
 msgstr ""
 "Der angegebene Verifikations-Code \"%s\" unterscheidet sich leider vom "
 "gesendeten Verifikations-Code."
 
-#: lib/Controller/AdminSettingsController.php:304
+#: lib/Controller/AdminSettingsController.php:311
 #, php-format
 msgid "Setting the problem report email verification code to \"%s\"."
 msgstr ""
 "Setze den Verifikations-Code für die Em@il-Adresse für Fehlerberichte auf "
 "\"%s\"."
 
-#: lib/Controller/AdminSettingsController.php:312
+#: lib/Controller/AdminSettingsController.php:319
 #, php-format
 msgid "The GitHub repository must be specified as \"owner/name\", got \"%s\"."
 msgstr ""
 "Das GitHub-Repository muss als „owner/name“ angegeben werden, erhalten wurde "
 "„%s“."
 
-#: lib/Controller/AdminSettingsController.php:326
+#: lib/Controller/AdminSettingsController.php:333
 #, php-format
 msgid "Setting the GitHub repository for problem reports to \"%s\"."
 msgstr "Das GitHub-Repository für Problemberichte wird auf „%s“ gesetzt."
 
-#: lib/Controller/AdminSettingsController.php:341
+#: lib/Controller/AdminSettingsController.php:348
 msgid "The GitHub access token for problem reports has been removed."
 msgstr "Das GitHub-Zugriffstoken für Problemberichte wurde entfernt."
 
-#: lib/Controller/AdminSettingsController.php:342
+#: lib/Controller/AdminSettingsController.php:349
 msgid "The GitHub access token for problem reports has been stored."
 msgstr "Das GitHub-Zugriffstoken für Problemberichte wurde gespeichert."
 
-#: lib/Controller/AdminSettingsController.php:352
+#: lib/Controller/AdminSettingsController.php:359
 #, php-format
 msgid ""
 "Setting user and group backend to \"%s\". Please have a look at the action-"
@@ -1874,7 +1874,7 @@ msgstr ""
 "Setze das Benutzer- und Gruppen-Backend auf \"%s\". Bitte einmal das Aktions-"
 "Menü für weitere Aktionen anklicken."
 
-#: lib/Controller/AdminSettingsController.php:374
+#: lib/Controller/AdminSettingsController.php:381
 #, php-format
 msgid ""
 "Setting orchestra group to \"%s\". Please login as group administrator and "
@@ -1884,73 +1884,73 @@ msgstr ""
 "Gruppenadministrator-Account einloggen und die `Camerata DB'-Anwendung "
 "konfigurieren."
 
-#: lib/Controller/AdminSettingsController.php:380
+#: lib/Controller/AdminSettingsController.php:387
 msgid "Expecting a list of user-ids."
 msgstr "Erwartete eine Liste von Benutzer-Ids."
 
-#: lib/Controller/AdminSettingsController.php:384
+#: lib/Controller/AdminSettingsController.php:391
 msgid "Orchestra management group is unset or non-existent"
 msgstr ""
 "Die Orchester-Benutzer-Gruppe ist nicht eingestellt oder existiert nicht"
 
-#: lib/Controller/AdminSettingsController.php:393
+#: lib/Controller/AdminSettingsController.php:400
 #, php-format
 msgid "Already as sub-admin of \"%1$s\" configured: %2$s."
 msgstr "Bereits als Gruppen-Administrator von \"%1$s\" konfiguriert: %2$s.<\n"
 
-#: lib/Controller/AdminSettingsController.php:399
+#: lib/Controller/AdminSettingsController.php:406
 #, php-format
 msgid "Added \"%1$s\" as sub-admin of \"%2$s\"."
 msgstr "\"%1$s\" als Gruppen-Administrator von \"%2$s\" eingetragen."
 
-#: lib/Controller/AdminSettingsController.php:402
+#: lib/Controller/AdminSettingsController.php:409
 #, php-format
 msgid "Failed to add \"%1$s\" as sub-admin to \"%2$s\": %3$s"
 msgstr ""
 "Konnte \"%1$s\" nicht als Gruppen-Administrator für \"%2$s\" eingetragen: "
 "%3$s"
 
-#: lib/Controller/AdminSettingsController.php:409
+#: lib/Controller/AdminSettingsController.php:416
 #, php-format
 msgid "Deleted \"%1$s\" as sub-admin from \"%2$s\"."
 msgstr "\"%1$s\" als Gruppenadministrator von \"%2$s\" ausgetragen."
 
-#: lib/Controller/AdminSettingsController.php:412
+#: lib/Controller/AdminSettingsController.php:419
 #, php-format
 msgid "Failed to delete \"%1$s\" as sub-admin from \"%2$s\": %3$s"
 msgstr ""
 "Konnte \"%1$s\" nicht als Gruppen-Administrator von \"%2$s\" austragen: %3$s"
 
-#: lib/Controller/AdminSettingsController.php:436
+#: lib/Controller/AdminSettingsController.php:443
 #, php-format
 msgid "Setting wiki name-space to \"%s\"."
 msgstr "Setze den Wiki-Namensraum auf \"%s\""
 
-#: lib/Controller/AdminSettingsController.php:447
+#: lib/Controller/AdminSettingsController.php:454
 #, php-format
 msgid "Setting the GnuCash instrument insurance balancing account to \"%s\"."
 msgstr ""
 "Das GnuCash-Gegenkonto für Instrumentversicherungsbeiträge wird auf \"%s\" "
 "gesetzt."
 
-#: lib/Controller/AdminSettingsController.php:458
+#: lib/Controller/AdminSettingsController.php:465
 #, php-format
 msgid "Setting the GnuCash participant receivables account to \"%s\"."
 msgstr ""
 "Das GnuCash-Konto für Forderungen bzw. Verbindlichkeiten von Teilnehmenden "
 "wird auf \"%s\" gesetzt."
 
-#: lib/Controller/AdminSettingsController.php:473
+#: lib/Controller/AdminSettingsController.php:480
 #, php-format
 msgid "Setting the GnuCash accounts tree data file to \"%s\"."
 msgstr "Setze die GnuCash Konten-Datei auf \"%s\"."
 
-#: lib/Controller/AdminSettingsController.php:491
+#: lib/Controller/AdminSettingsController.php:498
 #, php-format
 msgid "\"%1$s\" controller answered with \"%2$s\"."
 msgstr "\"%1$s\" Kontrollsoftware hat mit \"%2$s\" geantwortet."
 
-#: lib/Controller/AdminSettingsController.php:501
+#: lib/Controller/AdminSettingsController.php:508
 #, php-format
 msgid ""
 "Please head over to the %1$s settings and check the generated \"%2$s\"-"
@@ -1959,45 +1959,45 @@ msgstr ""
 "Bitte die %1$s-Einstellungen öffnen und die dort automatisch eingetragenen "
 "\"%2$s\"-Einstellungen überprüfen."
 
-#: lib/Controller/AdminSettingsController.php:519
+#: lib/Controller/AdminSettingsController.php:526
 #, php-format
 msgid "Default office font reset to default \"%s\"."
 msgstr ""
 "Voreinstellung der Schriftart für den Tabellen-Export auf \"%s\" zurück "
 "gesetzt."
 
-#: lib/Controller/AdminSettingsController.php:522
+#: lib/Controller/AdminSettingsController.php:529
 #, php-format
 msgid "Default office font set to \"%s\"."
 msgstr ""
 "Voreinstellung der Schriftart für den Tabellen-Export auf \"%s\" gesetzt."
 
-#: lib/Controller/AdminSettingsController.php:538
-#: lib/Controller/OrchestraSettingsController.php:1963
+#: lib/Controller/AdminSettingsController.php:545
+#: lib/Controller/OrchestraSettingsController.php:1970
 #: lib/Controller/PersonalSettingsController.php:282
 #: lib/Controller/ProjectParticipantsController.php:1048
 #, php-format
 msgid "Unknown Request: \"%s\""
 msgstr "Unbekannte Anfrage: \"%s\""
 
-#: lib/Controller/AdminSettingsController.php:597
+#: lib/Controller/AdminSettingsController.php:604
 #, php-format
 msgid "Unknown font cache operation: \"%s\"."
 msgstr "Unbekannte Schriftarten-Operation: \"%s\"."
 
-#: lib/Controller/AdminSettingsController.php:601
+#: lib/Controller/AdminSettingsController.php:608
 #, php-format
 msgid "Font operation \"%1$s\" failed with exception \"%2$s\"."
 msgstr ""
 "Die Schriftarten-Operation \"%1$s\" ist mit der Nachricht \"%2$s\" "
 "fehlgeschlagen."
 
-#: lib/Controller/AdminSettingsController.php:607
+#: lib/Controller/AdminSettingsController.php:614
 #, php-format
 msgid "Font operation \"%s\" successful."
 msgstr "Schriftarten-Operation \"%s\" war erfolgreich."
 
-#: lib/Controller/AdminSettingsController.php:612
+#: lib/Controller/AdminSettingsController.php:619
 #, php-format
 msgid "Unknown internal error during font-cache operation: \"%s\"."
 msgstr ""
@@ -2023,7 +2023,7 @@ msgid "Blog entry with id `%s' could not be retrieved."
 msgstr "Der Blog-Beitrag mit der ID \"%s\" konnte nicht geladen werden."
 
 #: lib/Controller/BlogController.php:200
-#: lib/Controller/OrchestraSettingsController.php:1807
+#: lib/Controller/OrchestraSettingsController.php:1814
 #: lib/Controller/PersonalSettingsController.php:106
 #, php-format
 msgid "Value \"%1$s\" for set \"%2$s\" is not convertible to boolean."
@@ -2573,7 +2573,7 @@ msgid "Also still pending: \"%1$s\"."
 msgstr "Ebenfalls anhängig: \"%1$s\"."
 
 #: lib/Controller/MusicianValidationController.php:157
-#: lib/Controller/OrchestraSettingsController.php:448
+#: lib/Controller/OrchestraSettingsController.php:451
 #, php-format
 msgid "The phone number %s does not appear to be a valid phone number. "
 msgstr "Die Rufnummer %s scheint keine gültige Telefonnummer zu sein."
@@ -2646,19 +2646,19 @@ msgstr ""
 "Personen aus den Cloud-Usern oder den Adressbüchern auszuwählen wird leider "
 "noch nicht unterstützt."
 
-#: lib/Controller/OrchestraSettingsController.php:160
-#: lib/Controller/OrchestraSettingsController.php:173
-#: lib/Controller/OrchestraSettingsController.php:702
-#: lib/Controller/OrchestraSettingsController.php:727
+#: lib/Controller/OrchestraSettingsController.php:161
+#: lib/Controller/OrchestraSettingsController.php:176
+#: lib/Controller/OrchestraSettingsController.php:705
+#: lib/Controller/OrchestraSettingsController.php:730
 #, php-format
 msgid "\"%s\" set to \"%s\"."
 msgstr "\"%s\" als \"%s\" konfiguriert."
 
-#: lib/Controller/OrchestraSettingsController.php:182
+#: lib/Controller/OrchestraSettingsController.php:185
 msgid "DB-test passed and DB-password set."
 msgstr "Datenbank-Test erfolgreich; Datenbank-Passwort gespeichert."
 
-#: lib/Controller/OrchestraSettingsController.php:186
+#: lib/Controller/OrchestraSettingsController.php:189
 msgid ""
 "DB-test failed. Check the account settings. Check was performed with the new "
 "password."
@@ -2666,48 +2666,48 @@ msgstr ""
 "Datenbank-TEst fehlgeschlagen. Bitte Einstellungen überprüfen. Der Test "
 "wurde mit dem neuen Passwort durchgeführt."
 
-#: lib/Controller/OrchestraSettingsController.php:192
+#: lib/Controller/OrchestraSettingsController.php:195
 msgid "DB-test passed with stored password (empty input ignored)."
 msgstr ""
 "Datenbank-Test mit gespeichertem Passwort erfolgreich (leeres neues Passwort "
 "ignoriert)."
 
-#: lib/Controller/OrchestraSettingsController.php:195
+#: lib/Controller/OrchestraSettingsController.php:198
 msgid "DB-test failed with stored password (empty input ignored)."
 msgstr ""
 "Datenbank-Test mit gespeichertem Passwort fehlgeschlagen (leeres neues "
 "Passwort ignoriert)."
 
-#: lib/Controller/OrchestraSettingsController.php:201
+#: lib/Controller/OrchestraSettingsController.php:204
 msgid "DB-test failed with an exception"
 msgstr "Datenbank-Test fehlgeschlagen."
 
-#: lib/Controller/OrchestraSettingsController.php:209
+#: lib/Controller/OrchestraSettingsController.php:212
 #, php-format
 msgid "Missing parameter \"%s\"."
 msgstr "Fehlender Parameter \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:220
+#: lib/Controller/OrchestraSettingsController.php:223
 msgid "Wrong old encryption key"
 msgstr "Falscher alter Verschlüsselungs-Schlüssel"
 
-#: lib/Controller/OrchestraSettingsController.php:229
-#: lib/Controller/OrchestraSettingsController.php:235
+#: lib/Controller/OrchestraSettingsController.php:232
+#: lib/Controller/OrchestraSettingsController.php:238
 msgid "Configuration locked, refusing to change encryption key."
 msgstr ""
 "Die Konfigurationdaten ist zum Bearbeiten gesperrt, kann den Schlüssel nicht "
 "ändern."
 
-#: lib/Controller/OrchestraSettingsController.php:246
+#: lib/Controller/OrchestraSettingsController.php:249
 msgid "Unable to decrypt the config values with the old encryptionkey."
 msgstr ""
 "Kann die App-Einstellungen mit dem alten Schlüssel nicht entschlüsseln."
 
-#: lib/Controller/OrchestraSettingsController.php:273
+#: lib/Controller/OrchestraSettingsController.php:276
 msgid "Unable to take a backup of the decrypted config values."
 msgstr "Kann keine Sicherungskopie der entschlüsselten Einstellungen machen."
 
-#: lib/Controller/OrchestraSettingsController.php:320
+#: lib/Controller/OrchestraSettingsController.php:323
 #, php-format
 msgid ""
 "Failed to restore config-values %s, keeping all backup values with suffix "
@@ -2716,17 +2716,17 @@ msgstr ""
 "Kann die Einstellungen %s nicht wieder herstellen und behalte deshalb\n"
 "alle Sicherungskopieen unter der Namensendung \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:333
-#: lib/Controller/OrchestraSettingsController.php:357
+#: lib/Controller/OrchestraSettingsController.php:336
+#: lib/Controller/OrchestraSettingsController.php:360
 #, php-format
 msgid "Failed to remove backups for config-values %s."
 msgstr "Kann die Sicherungskopien für die Einstellungen %s nicht löschen."
 
-#: lib/Controller/OrchestraSettingsController.php:371
+#: lib/Controller/OrchestraSettingsController.php:374
 msgid "Stored new encryption key."
 msgstr "Neuer Schlüssel wurde gespeichert."
 
-#: lib/Controller/OrchestraSettingsController.php:373
+#: lib/Controller/OrchestraSettingsController.php:376
 msgid ""
 "Stored the new encryption key, however, distributing the new encryption key "
 "failed for at least some of the users."
@@ -2734,128 +2734,128 @@ msgstr ""
 "Neues Verschlüsselungs-Passwort eingestellt, aber es konnte nicht an alle "
 "Benutzende verteilt werden."
 
-#: lib/Controller/OrchestraSettingsController.php:393
-#: lib/Controller/OrchestraSettingsController.php:1935
+#: lib/Controller/OrchestraSettingsController.php:396
+#: lib/Controller/OrchestraSettingsController.php:1942
 #, php-format
 msgid " \"%s\" set to \"%s\"."
 msgstr "\"%s\" auf \"%s\" eingestellt."
 
-#: lib/Controller/OrchestraSettingsController.php:399
-#: lib/Controller/OrchestraSettingsController.php:999
-#: lib/Controller/OrchestraSettingsController.php:1090
+#: lib/Controller/OrchestraSettingsController.php:402
+#: lib/Controller/OrchestraSettingsController.php:1002
+#: lib/Controller/OrchestraSettingsController.php:1097
 msgid "Invalid request parameters: "
 msgstr "Ungültige Anfrage-Parameter: "
 
-#: lib/Controller/OrchestraSettingsController.php:409
-#: lib/Controller/OrchestraSettingsController.php:1015
-#: lib/Controller/OrchestraSettingsController.php:1112
+#: lib/Controller/OrchestraSettingsController.php:412
+#: lib/Controller/OrchestraSettingsController.php:1018
+#: lib/Controller/OrchestraSettingsController.php:1119
 #, php-format
 msgid "Submitted \"%s\" != \"%s\" (stored)"
 msgstr "Eingegeber Wert \"%s\" != \"%s\" (gespeichert)"
 
-#: lib/Controller/OrchestraSettingsController.php:412
+#: lib/Controller/OrchestraSettingsController.php:415
 msgid "Share-owner user id must not be empty."
 msgstr "Benutzer-Kennung der `Teilen-Strohpuppe' darf nicht leer sein."
 
-#: lib/Controller/OrchestraSettingsController.php:417
+#: lib/Controller/OrchestraSettingsController.php:420
 #, php-format
 msgid "New share-owner \"%s\"."
 msgstr "Share-Strohpuppe \"%s\""
 
-#: lib/Controller/OrchestraSettingsController.php:419
+#: lib/Controller/OrchestraSettingsController.php:422
 #, php-format
 msgid "Failure creating account for user-id \"%s\"."
 msgstr "Fehler beim Einrichten des Accounts \"%s\""
 
-#: lib/Controller/OrchestraSettingsController.php:426
+#: lib/Controller/OrchestraSettingsController.php:429
 #, php-format
 msgid "Failure checking account for user-id \"%s\"."
 msgstr "Fehler beim Testen des Accounts \"%s\""
 
-#: lib/Controller/OrchestraSettingsController.php:429
+#: lib/Controller/OrchestraSettingsController.php:432
 #, php-format
 msgid "Share-owner user \"%s\" ok."
 msgstr "Share-Strohpuppe \"%s\" in Ordnung"
 
-#: lib/Controller/OrchestraSettingsController.php:444
+#: lib/Controller/OrchestraSettingsController.php:447
 #, php-format
 msgid "Orchestra Phone Number set to %s"
 msgstr "Orchester Telefon-Nummer auf %s konfiguriert"
 
-#: lib/Controller/OrchestraSettingsController.php:476
-#: lib/Controller/OrchestraSettingsController.php:666
-#: lib/Controller/OrchestraSettingsController.php:2532
+#: lib/Controller/OrchestraSettingsController.php:479
+#: lib/Controller/OrchestraSettingsController.php:669
+#: lib/Controller/OrchestraSettingsController.php:2585
 #, php-format
 msgid "Erased config value for parameter \"%s\"."
 msgstr "Einstellung für Parameter \"%s\" gelöscht."
 
-#: lib/Controller/OrchestraSettingsController.php:488
-#: lib/Controller/OrchestraSettingsController.php:495
-#: lib/Controller/OrchestraSettingsController.php:505
-#: lib/Controller/OrchestraSettingsController.php:529
-#: lib/Controller/OrchestraSettingsController.php:540
-#: lib/Controller/OrchestraSettingsController.php:549
-#: lib/Controller/OrchestraSettingsController.php:559
-#: lib/Controller/OrchestraSettingsController.php:590
-#: lib/Controller/OrchestraSettingsController.php:602
-#: lib/Controller/OrchestraSettingsController.php:623
-#: lib/Controller/OrchestraSettingsController.php:638
+#: lib/Controller/OrchestraSettingsController.php:491
+#: lib/Controller/OrchestraSettingsController.php:498
+#: lib/Controller/OrchestraSettingsController.php:508
+#: lib/Controller/OrchestraSettingsController.php:532
+#: lib/Controller/OrchestraSettingsController.php:543
+#: lib/Controller/OrchestraSettingsController.php:552
+#: lib/Controller/OrchestraSettingsController.php:562
+#: lib/Controller/OrchestraSettingsController.php:593
+#: lib/Controller/OrchestraSettingsController.php:605
+#: lib/Controller/OrchestraSettingsController.php:626
+#: lib/Controller/OrchestraSettingsController.php:641
 #: lib/Controller/SepaDebitMandatesController.php:565
 #, php-format
 msgid "Value for \"%s\" set to \"%s\"."
 msgstr "Wert für \"%s\" auf \"%s\" gesetzt."
 
-#: lib/Controller/OrchestraSettingsController.php:568
+#: lib/Controller/OrchestraSettingsController.php:571
 #: lib/Controller/SepaDebitMandatesController.php:422
 #, php-format
 msgid "Invalid IBAN: \"%s\"."
 msgstr "Ungültige IBAN: \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:645
+#: lib/Controller/OrchestraSettingsController.php:648
 #, php-format
 msgid "Value for \"%s\" invalid: \"%s\"."
 msgstr "Der Wert für \"%s\" ist ungültig: \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:673
+#: lib/Controller/OrchestraSettingsController.php:676
 msgid "Delete old Project?"
 msgstr "Altes Projekt löschen?"
 
-#: lib/Controller/OrchestraSettingsController.php:675
+#: lib/Controller/OrchestraSettingsController.php:678
 #, php-format
 msgid "Delete old project \"%s\" (%d) and all its associated data?"
 msgstr "Altes Projekt \"%s\" (%d) und alle verknüpften Daten löschen?"
 
-#: lib/Controller/OrchestraSettingsController.php:692
+#: lib/Controller/OrchestraSettingsController.php:695
 #, php-format
 msgid "Sanitized project name from \"%s\" to \"%s\"."
 msgstr "Der Projekt-Name wurde von \"%s\" zu \"%s\" vereinfacht."
 
-#: lib/Controller/OrchestraSettingsController.php:714
+#: lib/Controller/OrchestraSettingsController.php:717
 msgid "Rename Project?"
 msgstr "Projekt umbenennen?"
 
-#: lib/Controller/OrchestraSettingsController.php:716
+#: lib/Controller/OrchestraSettingsController.php:719
 #, php-format
 msgid "\"%s\" project already exists, rename it from \"%s\" to \"%s?"
 msgstr ""
 "Ein Projekt \"%s\" existiert bereits, soll es von \"%s\" nach \"%s\" "
 "umbenannt werden?"
 
-#: lib/Controller/OrchestraSettingsController.php:733
+#: lib/Controller/OrchestraSettingsController.php:736
 #, php-format
 msgid "Type of project \"%s\" set to \"%s\"."
 msgstr "Art des Projekts \"%s\" auf \"%s\" gesetzt."
 
-#: lib/Controller/OrchestraSettingsController.php:738
+#: lib/Controller/OrchestraSettingsController.php:741
 msgid "Create project?"
 msgstr "Projekt erzeugen?"
 
-#: lib/Controller/OrchestraSettingsController.php:740
+#: lib/Controller/OrchestraSettingsController.php:743
 #, php-format
 msgid "A project with name \"%s\" does not exist, shall we create it?"
 msgstr "Ein Projekt mit Namen \"%s\" existiert nicht, soll es erzeugt werden?"
 
-#: lib/Controller/OrchestraSettingsController.php:759
+#: lib/Controller/OrchestraSettingsController.php:762
 #, php-format
 msgid ""
 "Configured project-id %d and submitted project id %d differ, please reload "
@@ -2864,37 +2864,37 @@ msgstr ""
 "Die Projekt-Id %d in der Konfigurationsdatenbank und die übermittelte "
 "Projekt-Id %d sind verschieden. Bitte die Seite im Browser neu laden."
 
-#: lib/Controller/OrchestraSettingsController.php:773
+#: lib/Controller/OrchestraSettingsController.php:776
 #, php-format
 msgid "Unable to create project with name \"%s\"."
 msgstr "Konnte das Projekt mit dem Namen \"%s\" nicht laden"
 
-#: lib/Controller/OrchestraSettingsController.php:783
+#: lib/Controller/OrchestraSettingsController.php:786
 #, php-format
 msgid "Created Project \"%s\" with id \"%d\"."
 msgstr "Projekt erzeugt mit Namen \"%s\" und Id \"%d\""
 
-#: lib/Controller/OrchestraSettingsController.php:794
+#: lib/Controller/OrchestraSettingsController.php:797
 #, php-format
 msgid "Unable to find the project with id %d."
 msgstr "Konnte kein Projekt mit der Id %d finden."
 
-#: lib/Controller/OrchestraSettingsController.php:801
+#: lib/Controller/OrchestraSettingsController.php:804
 #, php-format
 msgid "Unable to sanitize the project \"%s\"."
 msgstr "Kann das Projekt \"%s\" nicht bereinigen."
 
-#: lib/Controller/OrchestraSettingsController.php:810
+#: lib/Controller/OrchestraSettingsController.php:813
 #, php-format
 msgid "Project \"%s\" successfully validated."
 msgstr "Das Projekt \"%s\" wurde erfolgreich validiert."
 
-#: lib/Controller/OrchestraSettingsController.php:826
+#: lib/Controller/OrchestraSettingsController.php:829
 #, php-format
 msgid "Deleted project \"%s\" with id \"%d\"."
 msgstr "Projekt \"%s\" mit Id \"%d\" gelöscht."
 
-#: lib/Controller/OrchestraSettingsController.php:828
+#: lib/Controller/OrchestraSettingsController.php:831
 #, php-format
 msgid ""
 "Project \"%s\", id \"%d\" has been marked as disabled as it is still needed "
@@ -2903,110 +2903,110 @@ msgstr ""
 "Das Projekt \"%s\", Id \"%d\", wurde als deaktiviert markiert; es wird nach "
 "wie vor für die Finanzbuchhaltung benötigt."
 
-#: lib/Controller/OrchestraSettingsController.php:833
+#: lib/Controller/OrchestraSettingsController.php:836
 #: lib/Service/ProjectService.php:3023
 #, php-format
 msgid "Failed to remove project \"%s\", id \"%d\"."
 msgstr "Konnte das Projekt \"%s\" mit der Id \"%d\" nicht löschen."
 
-#: lib/Controller/OrchestraSettingsController.php:854
+#: lib/Controller/OrchestraSettingsController.php:857
 msgid "Result of rename is empty without throwing an exception."
 msgstr ""
 "Ergebnis des Umbenennens scheint ungültig, aber es wurde keine Fehlerausgabe "
 "erzeugt."
 
-#: lib/Controller/OrchestraSettingsController.php:859
+#: lib/Controller/OrchestraSettingsController.php:862
 #, php-format
 msgid "Renamed project \"%s\" (%d) to \"%s\"."
 msgstr "Projekt \"%s\" (%d) zu \"%s\" umbenannt."
 
-#: lib/Controller/OrchestraSettingsController.php:867
+#: lib/Controller/OrchestraSettingsController.php:870
 #: lib/Service/ProjectService.php:3326
 #, php-format
 msgid "Failed to rename project \"%s\", id \"%d\" to new name \"%s\"."
 msgstr ""
 "Fehler beim Umbennen des Projekts \"%s\", Id \"%d\" zum neuen Namen \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:898
+#: lib/Controller/OrchestraSettingsController.php:901
 #, php-format
 msgid "SETTING %s NOT YET IMPLEMENTED"
 msgstr "EINSTELLUNG %s NOCH IMPLEMENTIERT WERDEN"
 
-#: lib/Controller/OrchestraSettingsController.php:904
+#: lib/Controller/OrchestraSettingsController.php:907
 msgid "Please create the share-owner user first."
 msgstr "Erzeuge eine neue Share-Strohpuppe."
 
-#: lib/Controller/OrchestraSettingsController.php:908
+#: lib/Controller/OrchestraSettingsController.php:911
 msgid "Share-owner does not seem to exist, please recreate."
 msgstr "Teilen-Strohpuppe scheint nicht zu existieren, bitte neu erzeugen."
 
-#: lib/Controller/OrchestraSettingsController.php:911
+#: lib/Controller/OrchestraSettingsController.php:914
 msgid "Authentication backend does not support changing passwords."
 msgstr ""
 "Authentifizierungs-Maschinerie erlaubt nicht das Ändern von Passwörtern."
 
-#: lib/Controller/OrchestraSettingsController.php:915
+#: lib/Controller/OrchestraSettingsController.php:918
 msgid "Password must not be empty"
 msgstr "Password darf nicht leer sein"
 
-#: lib/Controller/OrchestraSettingsController.php:918
+#: lib/Controller/OrchestraSettingsController.php:921
 #, php-format
 msgid "Unable to set password for \"%s\"."
 msgstr "Ingültiges Passwort für \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:921
+#: lib/Controller/OrchestraSettingsController.php:924
 #, php-format
 msgid "Successfully changed passsword for \"%s\"."
 msgstr "Passwort für \"%s\" erfolgreich geändert."
 
-#: lib/Controller/OrchestraSettingsController.php:937
+#: lib/Controller/OrchestraSettingsController.php:940
 msgid "Shared folder is not configured, cannot store templates."
 msgstr ""
 "Gemeinsamer Ordner ist nicht konfiguriert, kann Vorlagen nicht speichern."
 
-#: lib/Controller/OrchestraSettingsController.php:942
+#: lib/Controller/OrchestraSettingsController.php:945
 msgid "Document template folder is not configured, cannot store templates."
 msgstr ""
 "Ort für Vorlagen-Ordner ist nicht konfiguriert, kann Dokumentenvorlagen "
 "nicht speichern."
 
-#: lib/Controller/OrchestraSettingsController.php:957
+#: lib/Controller/OrchestraSettingsController.php:960
 #, php-format
 msgid "Removed setting for document-template \"%s\"."
 msgstr "Einstellung für Dokumentenvorlage \"%s\" gelöscht."
 
-#: lib/Controller/OrchestraSettingsController.php:963
+#: lib/Controller/OrchestraSettingsController.php:966
 #, php-format
 msgid "Unable to find the file \"%s\"."
 msgstr "Kann die Datei \"%s\" nicht finden."
 
-#: lib/Controller/OrchestraSettingsController.php:969
+#: lib/Controller/OrchestraSettingsController.php:972
 #, php-format
 msgid "Document-template \"%s\" successfully set to \"%s\"."
 msgstr "Dokumenten-Vorlage \"%s\" auf \"%s\" gesetzt."
 
-#: lib/Controller/OrchestraSettingsController.php:979
+#: lib/Controller/OrchestraSettingsController.php:982
 #, php-format
 msgid "Successfully deleted old document-template \"%s\"."
 msgstr "Dokumentenvorlage \"%s\" erfolgreich gelöscht."
 
-#: lib/Controller/OrchestraSettingsController.php:990
-#: lib/Controller/OrchestraSettingsController.php:1070
+#: lib/Controller/OrchestraSettingsController.php:993
+#: lib/Controller/OrchestraSettingsController.php:1077
 msgid "App user-group is not set."
 msgstr "Anwender-Gruppe nicht gesetzt."
 
-#: lib/Controller/OrchestraSettingsController.php:994
-#: lib/Controller/OrchestraSettingsController.php:1076
+#: lib/Controller/OrchestraSettingsController.php:997
+#: lib/Controller/OrchestraSettingsController.php:1083
 msgid "Share-owner is not set."
 msgstr "Share-Strohpuppe ist nicht eingestellt"
 
-#: lib/Controller/OrchestraSettingsController.php:1006
-#: lib/Controller/OrchestraSettingsController.php:1099
+#: lib/Controller/OrchestraSettingsController.php:1009
+#: lib/Controller/OrchestraSettingsController.php:1106
 msgid "Folder must not be empty."
 msgstr "Ordner darf nicht leer sein."
 
-#: lib/Controller/OrchestraSettingsController.php:1010
-#: lib/Controller/OrchestraSettingsController.php:1105
+#: lib/Controller/OrchestraSettingsController.php:1013
+#: lib/Controller/OrchestraSettingsController.php:1112
 #, php-format
 msgid ""
 "Folder name \"%s\" must be a single path component, i.e. it must not contain "
@@ -3015,42 +3015,42 @@ msgstr ""
 "Der Ordnername \"%s\" muss aus einer einzigen Pfadkomponente bestehen, d.h. "
 "er darf keine Schrägstriche enthalten und weder \".\" noch \"..\" sein."
 
-#: lib/Controller/OrchestraSettingsController.php:1028
-#: lib/Controller/OrchestraSettingsController.php:1200
+#: lib/Controller/OrchestraSettingsController.php:1035
+#: lib/Controller/OrchestraSettingsController.php:1207
 #, php-format
 msgid "Created and shared new folder \"%s\"."
 msgstr "Neuen Ordner \"%s\" erzeugt und `geteilt'."
 
-#: lib/Controller/OrchestraSettingsController.php:1033
-#: lib/Controller/OrchestraSettingsController.php:1205
+#: lib/Controller/OrchestraSettingsController.php:1040
+#: lib/Controller/OrchestraSettingsController.php:1212
 #, php-format
 msgid "Failed to create new shared folder \"%s\"."
 msgstr "Fehler beim Erzeugen des gemeinsamen Ordners \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1044
-#: lib/Controller/OrchestraSettingsController.php:1237
+#: lib/Controller/OrchestraSettingsController.php:1051
+#: lib/Controller/OrchestraSettingsController.php:1244
 #, php-format
 msgid "\"%s\" which is configured as \"%s\" exists and is usable."
 msgstr ""
 "\"%s\" -- konfiguriert als \"%s\" -- existiert und kann verwendet werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1049
-#: lib/Controller/OrchestraSettingsController.php:1242
+#: lib/Controller/OrchestraSettingsController.php:1056
+#: lib/Controller/OrchestraSettingsController.php:1249
 #, php-format
 msgid "\"%s\" does not exist or is unaccessible."
 msgstr "\"%s\" existiert nicht oder ist nicht erreichbar."
 
-#: lib/Controller/OrchestraSettingsController.php:1053
-#: lib/Controller/OrchestraSettingsController.php:1247
+#: lib/Controller/OrchestraSettingsController.php:1060
+#: lib/Controller/OrchestraSettingsController.php:1254
 #, php-format
 msgid "Failure checking folder \"%s\", caught an exception."
 msgstr "Fehler beim Zugriffstest auf den Ordner \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1082
+#: lib/Controller/OrchestraSettingsController.php:1089
 msgid "Shared folder is not set."
 msgstr "Gemeinsamer Ordner ist nicht festgelegt."
 
-#: lib/Controller/OrchestraSettingsController.php:1126
+#: lib/Controller/OrchestraSettingsController.php:1133
 #, php-format
 msgid ""
 "Folder name \"%1$s\" collides with the name of \"%2$s\", both live in the "
@@ -3059,72 +3059,72 @@ msgstr ""
 "Der Dateiordner-Name \"%1$s\" kollidiert mit dem Namen \"%2$s\", beide\n"
 "liegen im selben Eltern-Ordner."
 
-#: lib/Controller/OrchestraSettingsController.php:1136
+#: lib/Controller/OrchestraSettingsController.php:1143
 #, php-format
 msgid "Participants-folder set to \"%s\"."
 msgstr "Teilnehmenden-Order auf \"%s\" eingestellt."
 
-#: lib/Controller/OrchestraSettingsController.php:1139
+#: lib/Controller/OrchestraSettingsController.php:1146
 #, php-format
 msgid "Posters-folder set to \"%s\"."
 msgstr "Poster-Ordner auf \"%s\" eingestellt."
 
-#: lib/Controller/OrchestraSettingsController.php:1142
+#: lib/Controller/OrchestraSettingsController.php:1149
 #, php-format
 msgid "Participants downloads-folder set to \"%s\"."
 msgstr "Teilnehmenden-Download-Order auf \"%s\" eingestellt."
 
-#: lib/Controller/OrchestraSettingsController.php:1150
+#: lib/Controller/OrchestraSettingsController.php:1157
 #, php-format
 msgid "\"%s\" has to be defined first before defining \"%s\"."
 msgstr "\"%s\" muss angegeben werden bevor \"%s\" spezifiziert werden kann."
 
-#: lib/Controller/OrchestraSettingsController.php:1268
+#: lib/Controller/OrchestraSettingsController.php:1275
 #, php-format
 msgid "Created and shared new calendar \"%s\"."
 msgstr "Kalender \"%s\" erzeugt und `geteilt'."
 
-#: lib/Controller/OrchestraSettingsController.php:1269
+#: lib/Controller/OrchestraSettingsController.php:1276
 #, php-format
 msgid "Validated shared calendar \"%s\"."
 msgstr "Gemeinsamer Kalender \"%s\" erfolgreich validiert."
 
-#: lib/Controller/OrchestraSettingsController.php:1273
+#: lib/Controller/OrchestraSettingsController.php:1280
 #, php-format
 msgid "Failed to create new shared calendar \"%s\"."
 msgstr "Fehler beim Erzeugen des gemeinsamen Kalenders \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1277
+#: lib/Controller/OrchestraSettingsController.php:1284
 #, php-format
 msgid "Failure checking calendar \"%s\", caught an exception."
 msgstr "Fehler beim Zugriffstest auf den Kalender \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1292
+#: lib/Controller/OrchestraSettingsController.php:1299
 #, php-format
 msgid "Failed to create new shared address book \"%s\"."
 msgstr "Fehler beim erzeugen des gemeinsamen Adressbuchs \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1298
+#: lib/Controller/OrchestraSettingsController.php:1305
 #, php-format
 msgid "Created and shared new address book \"%s\"."
 msgstr "Neues Adressbuch \"%s\" erzeugt und geteilt."
 
-#: lib/Controller/OrchestraSettingsController.php:1303
+#: lib/Controller/OrchestraSettingsController.php:1310
 #, php-format
 msgid "Failure checking address book \"%s\", caught an exception."
 msgstr "Fehler beim Zugriffstest auf das Adressbuch \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1316
+#: lib/Controller/OrchestraSettingsController.php:1323
 #, php-format
 msgid "Display name of musicians-addressbook reset to \"%s\"."
 msgstr "Anzeigename des Musizierende-Adressbuchs auf \"%s\" zurückgesetzt."
 
-#: lib/Controller/OrchestraSettingsController.php:1318
+#: lib/Controller/OrchestraSettingsController.php:1325
 #, php-format
 msgid "Display name of musicians-addressbook set to \"%s\"."
 msgstr "Anzeigename des Musizierende-Adressbuchs auf \"%s\" gesetzt."
 
-#: lib/Controller/OrchestraSettingsController.php:1323
+#: lib/Controller/OrchestraSettingsController.php:1330
 #, php-format
 msgid ""
 "Unable to set display-name of musicians-addressbook to \"%s\", it remains at "
@@ -3133,35 +3133,35 @@ msgstr ""
 "Kann den Anzeigenamen des Musker-Adressbhuchs nicht auf \"%s\" setzen, es "
 "bleibt bei \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1336
+#: lib/Controller/OrchestraSettingsController.php:1343
 #: lib/Controller/PersonalSettingsController.php:119
 #, php-format
 msgid "Value \"%1$s\" for set \"%2$s\" is not in the allowed range."
 msgstr "Wert \"%1$s\" für \"%2$s\" ist nicht im erlaubten Bereich."
 
-#: lib/Controller/OrchestraSettingsController.php:1339
+#: lib/Controller/OrchestraSettingsController.php:1346
 #, php-format
 msgid "Setting %2$s to %1$s minutes."
 msgstr "Setze `%2$s' auf `%1$s' Minuten."
 
-#: lib/Controller/OrchestraSettingsController.php:1344
-#: lib/Controller/OrchestraSettingsController.php:1471
-#: lib/Controller/OrchestraSettingsController.php:1511
-#: lib/Controller/OrchestraSettingsController.php:1674
+#: lib/Controller/OrchestraSettingsController.php:1351
+#: lib/Controller/OrchestraSettingsController.php:1478
+#: lib/Controller/OrchestraSettingsController.php:1518
+#: lib/Controller/OrchestraSettingsController.php:1681
 #, php-format
 msgid "Value \"%s\" for set \"%s\" is not convertible to boolean."
 msgstr ""
 "Wert \"%s\" für \"%s\" kann nicht als Wahrheitswert interpretiert werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1384
+#: lib/Controller/OrchestraSettingsController.php:1391
 msgid "Unable to configure the club-member's cloud user backend."
 msgstr "Kann das User-Backend für die Vereinsmitglieder nicht konfigurieren."
 
-#: lib/Controller/OrchestraSettingsController.php:1385
+#: lib/Controller/OrchestraSettingsController.php:1392
 msgid "Unable to disable the club-member's cloud user backend."
 msgstr "Kann das User-Backend für die Vereinsmitglieder nicht deaktivieren."
 
-#: lib/Controller/OrchestraSettingsController.php:1409
+#: lib/Controller/OrchestraSettingsController.php:1416
 msgid ""
 "The user_sql settings could not be fully updated or verified. Check the "
 "configuration; access to its administrative settings may be required."
@@ -3170,15 +3170,15 @@ msgstr ""
 "geprüft werden. Prüfen Sie die Konfiguration; möglicherweise ist Zugriff auf "
 "die administrativen Einstellungen erforderlich."
 
-#: lib/Controller/OrchestraSettingsController.php:1417
+#: lib/Controller/OrchestraSettingsController.php:1424
 msgid "Unable to recreate the views for the cloud user backend."
 msgstr "Kann die Tabellen-Ansichten für das Cloud User-Backend nicht erzeugen."
 
-#: lib/Controller/OrchestraSettingsController.php:1421
+#: lib/Controller/OrchestraSettingsController.php:1428
 msgid "Cloud-user-views have been regenerated successfully."
 msgstr "Cloud User-Views wurden erfolgreich erzeugt."
 
-#: lib/Controller/OrchestraSettingsController.php:1456
+#: lib/Controller/OrchestraSettingsController.php:1463
 msgid ""
 "Unable to reconfigure the database for the cloud - orchestra member "
 "interaction."
@@ -3186,24 +3186,24 @@ msgstr ""
 "Kann die Datenbank für die Cloud-Vereinsmitglieder-Interaktion nicht neu "
 "konfigurieren."
 
-#: lib/Controller/OrchestraSettingsController.php:1485
+#: lib/Controller/OrchestraSettingsController.php:1492
 msgid "Unable to enable WOPI access to database storage."
 msgstr ""
 "Der WOPI-Zugriff auf den Datenbankspeicher konnte nicht aktiviert werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1486
+#: lib/Controller/OrchestraSettingsController.php:1493
 msgid "Unable to disable WOPI access to database storage."
 msgstr ""
 "Der WOPI-Zugriff auf den Datenbankspeicher konnte nicht deaktiviert werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1502
+#: lib/Controller/OrchestraSettingsController.php:1509
 msgid "Unable to reconfigure WOPI access to database storage."
 msgstr ""
 "Der WOPI-Zugriff auf den Datenbankspeicher konnte nicht neu konfiguriert "
 "werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1530
-#: lib/Controller/OrchestraSettingsController.php:1554
+#: lib/Controller/OrchestraSettingsController.php:1537
+#: lib/Controller/OrchestraSettingsController.php:1561
 msgid ""
 "Unable to regenerate the views for the personal access of club-members to "
 "their data."
@@ -3211,7 +3211,7 @@ msgstr ""
 "Kann die die Datenankansichten für den Zugriff der Vereinsmitglieder auf "
 "ihre persönlichen Daten nicht neu erzeugen."
 
-#: lib/Controller/OrchestraSettingsController.php:1531
+#: lib/Controller/OrchestraSettingsController.php:1538
 msgid ""
 "Unable to remove the view for the personal access of club-members to their "
 "data."
@@ -3219,52 +3219,52 @@ msgstr ""
 "Kann die Datenbankansichten für den Zugriff der Vereinsmitglieder auf ihre "
 "persönlichen Daten nicht löschen."
 
-#: lib/Controller/OrchestraSettingsController.php:1559
+#: lib/Controller/OrchestraSettingsController.php:1566
 msgid ""
 "Personalized single-row database-views have been regenerated successfully."
 msgstr ""
 "Die personalisierten Datenbank-Ansichten wurden erfolgreich regeneriert."
 
-#: lib/Controller/OrchestraSettingsController.php:1578
-#: specialVueFakeDummyForL10nScript.js:9512
+#: lib/Controller/OrchestraSettingsController.php:1585
+#: specialVueFakeDummyForL10nScript.js:9601
 msgid "Unable to regenerate the WOPI credential view."
 msgstr "Die WOPI-Anmeldeinformationsansicht konnte nicht neu erzeugt werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1583
+#: lib/Controller/OrchestraSettingsController.php:1590
 msgid "WOPI credential view has been regenerated successfully."
 msgstr "Die WOPI-Anmeldeinformationsansicht wurde erfolgreich neu erzeugt."
 
-#: lib/Controller/OrchestraSettingsController.php:1611
+#: lib/Controller/OrchestraSettingsController.php:1618
 #, php-format
 msgid "%s connection seems functional."
 msgstr "%s Verbindung scheint zu funktionieren."
 
-#: lib/Controller/OrchestraSettingsController.php:1612
+#: lib/Controller/OrchestraSettingsController.php:1619
 #, php-format
 msgid "Unable to establish %s connection to %s@%s:%d"
 msgstr "Kann keine %s-Verbindung zu %s@%s:%d herstellen."
 
-#: lib/Controller/OrchestraSettingsController.php:1632
+#: lib/Controller/OrchestraSettingsController.php:1639
 #, php-format
 msgid "Server name \"%s\" has neither an IPV4 nor an IPV6 address"
 msgstr "Der Server-Name \"%s\" hat weder eine IPV4- noch eine IPV6-Adresse."
 
-#: lib/Controller/OrchestraSettingsController.php:1646
+#: lib/Controller/OrchestraSettingsController.php:1653
 #, php-format
 msgid "\"%s\" is not an integral number in the range [%d, %d]"
 msgstr "\"%s\" ist keine Ganzzahl im Bereicht [%d, %d]."
 
-#: lib/Controller/OrchestraSettingsController.php:1655
+#: lib/Controller/OrchestraSettingsController.php:1662
 #, php-format
 msgid "Unknown transport security method: \"%s\"."
 msgstr "Unbekannter Transport-Sicherheits-Typ: \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1663
+#: lib/Controller/OrchestraSettingsController.php:1670
 #, php-format
 msgid "Using transport security \"%s\" for protocol \"%s\"."
 msgstr "Verwende Transport-Verschlüsselung \"%s\" für das Protokoll \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1685
+#: lib/Controller/OrchestraSettingsController.php:1692
 msgid ""
 "Please configure the mailing-list address first, otherwise I do not know "
 "which list I have to work on."
@@ -3272,11 +3272,11 @@ msgstr ""
 "Bitte die Listen-Adresse zuerst eingeben, sonst weiß ich ja nicht, was ich "
 "konfigurieren soll."
 
-#: lib/Controller/OrchestraSettingsController.php:1704
+#: lib/Controller/OrchestraSettingsController.php:1711
 msgid "none"
 msgstr "keine"
 
-#: lib/Controller/OrchestraSettingsController.php:1702
+#: lib/Controller/OrchestraSettingsController.php:1709
 #, php-format
 msgid ""
 "Autoconfiguration of the mailing list \"%1$s\" successful, owner set to "
@@ -3287,7 +3287,7 @@ msgstr ""
 "wurde erfolgreich vorgenommen. Eigentümer ist \"%2$s\", Moderator und nicht-"
 "moderierter Author ist \"%3$s\", spezialisierte automatische Antworten: %4$s."
 
-#: lib/Controller/OrchestraSettingsController.php:1718
+#: lib/Controller/OrchestraSettingsController.php:1725
 #, php-format
 msgid ""
 "\"%s\" seems to contain multiple email addresses, only a single address is "
@@ -3296,7 +3296,7 @@ msgstr ""
 "\"%s\" scheint mehrere Email-Adressen zu enthalten; hier darf aber nur eine "
 "einzelne Adresse angegeben werden."
 
-#: lib/Controller/OrchestraSettingsController.php:1745
+#: lib/Controller/OrchestraSettingsController.php:1752
 #, php-format
 msgid ""
 "The Mailing list \"%1$s\" does not seem to exist on the configured mailing-"
@@ -3305,13 +3305,13 @@ msgstr ""
 "Die Email-Verteiler-Liste \"%1$s\" scheint auf dem eingetragenen Listen-"
 "Server nicht zu existieren."
 
-#: lib/Controller/OrchestraSettingsController.php:1754
-#: lib/Controller/OrchestraSettingsController.php:1876
+#: lib/Controller/OrchestraSettingsController.php:1761
+#: lib/Controller/OrchestraSettingsController.php:1883
 msgid "announcements"
 msgstr "Ankündigungen"
 
-#: lib/Controller/OrchestraSettingsController.php:1756
-#: lib/Controller/OrchestraSettingsController.php:1877
+#: lib/Controller/OrchestraSettingsController.php:1763
+#: lib/Controller/OrchestraSettingsController.php:1884
 #, php-format
 msgid ""
 "Link-shared auto-responses directory for the announcements mailing list is "
@@ -3319,14 +3319,14 @@ msgid ""
 msgstr ""
 "Uri für automatische Antworten des Ankündigungs-Email-Verteilers ist \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1771
+#: lib/Controller/OrchestraSettingsController.php:1778
 msgid ""
 "Please first configure the email domain you intend to send messages form."
 msgstr ""
 "Bitte erst die Email-Domain konfigurieren, von der Nachrichten gesendet "
 "werden sollen."
 
-#: lib/Controller/OrchestraSettingsController.php:1787
+#: lib/Controller/OrchestraSettingsController.php:1794
 #, php-format
 msgid ""
 "Configured the Roundcube mailer for SSO using the current user's user-id and "
@@ -3335,49 +3335,49 @@ msgstr ""
 "Habe den Roundcueb-Mailer für SSO mit der User-Id und den Login-Password des "
 "aktuellen Nutzer für die Email-Domain \"%1$s\" konfiguriert."
 
-#: lib/Controller/OrchestraSettingsController.php:1811
+#: lib/Controller/OrchestraSettingsController.php:1818
 #: lib/Controller/PersonalSettingsController.php:112
 #, php-format
 msgid "Switching %2$s %1$s"
 msgstr "Schalte %2$s %1$s"
 
-#: lib/Controller/OrchestraSettingsController.php:1824
-#: lib/Settings/OrchestraSettingsInitialState.php:369
+#: lib/Controller/OrchestraSettingsController.php:1831
+#: lib/Settings/OrchestraSettingsInitialState.php:401
 #, php-format
 msgid "%d days"
 msgstr "%d Tage"
 
-#: lib/Controller/OrchestraSettingsController.php:1863
-#: lib/Controller/OrchestraSettingsController.php:1869
+#: lib/Controller/OrchestraSettingsController.php:1870
+#: lib/Controller/OrchestraSettingsController.php:1876
 #, php-format
 msgid "Unable to connect to mailing list service at \"%s\""
 msgstr "Kann keine Verbindung zum Mailing-List-Service unter \"%s\" aufnehmen."
 
-#: lib/Controller/OrchestraSettingsController.php:1880
+#: lib/Controller/OrchestraSettingsController.php:1887
 msgid "projects"
 msgstr "Projekte"
 
-#: lib/Controller/OrchestraSettingsController.php:1881
+#: lib/Controller/OrchestraSettingsController.php:1888
 #, php-format
 msgid ""
 "Link-shared auto-responses directory for project mailing lists is \"%s\"."
 msgstr ""
 "Uri für automatische Antworten der Projekt-Email-Verteilers ist \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:1888
+#: lib/Controller/OrchestraSettingsController.php:1895
 msgid "Empty translation phrase or language"
 msgstr "Leere Übersetzung oder Sprache"
 
-#: lib/Controller/OrchestraSettingsController.php:1891
+#: lib/Controller/OrchestraSettingsController.php:1898
 msgid "Missing translation"
 msgstr "Fehlende Übersetzung"
 
-#: lib/Controller/OrchestraSettingsController.php:1895
+#: lib/Controller/OrchestraSettingsController.php:1902
 #, php-format
 msgid "Empty translation for phrase \"%s\"."
 msgstr "Leere Übersetzung der Phrase \"%s\""
 
-#: lib/Controller/OrchestraSettingsController.php:1899
+#: lib/Controller/OrchestraSettingsController.php:1906
 #, php-format
 msgid ""
 "Language specifier must between 2 and 5 chars (e.g. de or en_US), got %s"
@@ -3385,103 +3385,112 @@ msgstr ""
 "Sprachkürzel (%s) müsste eine Länge zweischen 2 und 5 Buchstaben haben (e.g. "
 "de or en_US)"
 
-#: lib/Controller/OrchestraSettingsController.php:1903
+#: lib/Controller/OrchestraSettingsController.php:1910
 msgid "Recording the translation failed"
 msgstr "Speichern der Übersetzung fehlgeschlagen"
 
-#: lib/Controller/OrchestraSettingsController.php:1905
+#: lib/Controller/OrchestraSettingsController.php:1912
 #, php-format
 msgid "Successfully recorded the given translation for the language \"%s\""
 msgstr "Übersetzung für Sprache \"%s\" erfolgreich gespeichert."
 
-#: lib/Controller/OrchestraSettingsController.php:1908
+#: lib/Controller/OrchestraSettingsController.php:1915
 msgid "Failed to erase all recorded translations."
 msgstr "Das Löschen aller aufgezeichneter Übersetzungen ist fehlgeschlagen."
 
-#: lib/Controller/OrchestraSettingsController.php:1910
+#: lib/Controller/OrchestraSettingsController.php:1917
 msgid "All recorded translations have been erased."
 msgstr "Alle aufgezeichneten Übersetzungen wurden gelöscht."
 
-#: lib/Controller/OrchestraSettingsController.php:1922
+#: lib/Controller/OrchestraSettingsController.php:1929
 #, php-format
 msgid "Value \"%1$s\" for set \"%2$s\" is not a valid URL."
 msgstr "Wert \"%1$s\" für \"%2$s\" ist keine gültige URL."
 
-#: lib/Controller/OrchestraSettingsController.php:1926
+#: lib/Controller/OrchestraSettingsController.php:1933
 #, php-format
 msgid "\"%1$s\" must be a http(s) URL, scheme \"%2$s\" not supported."
 msgstr ""
 "\"%1$s\" muss eine http(s)-URL sein, Schema \"%2$s\" nicht unterstützt."
 
-#: lib/Controller/OrchestraSettingsController.php:1950
+#: lib/Controller/OrchestraSettingsController.php:1957
 #, php-format
 msgid "Unknown configuation key %s"
 msgstr "Unbekannter Konfigurationseintrag `%s'"
 
-#: lib/Controller/OrchestraSettingsController.php:1954
+#: lib/Controller/OrchestraSettingsController.php:1961
 #, php-format
 msgid "Value \"%s\" for setting \"%s\" is not in the allowed range."
 msgstr "Wert \"%s\" für \"%s\" ist nicht im erlaubten Bereich."
 
-#: lib/Controller/OrchestraSettingsController.php:1959
+#: lib/Controller/OrchestraSettingsController.php:1966
 #, php-format
 msgid "Redaxo categorie Id for \"%s\" set to \"%s\"."
 msgstr "Redaxo-Kategorie für \"%s\" auf \"%s\" gesetzt."
 
-#: lib/Controller/OrchestraSettingsController.php:1999
+#: lib/Controller/OrchestraSettingsController.php:2006
 #, php-format
 msgid "Unknown auto-fill template: \"%s\"."
 msgstr "Unbekannte Serienbrief-Vorlage \"%s\" "
 
-#: lib/Controller/OrchestraSettingsController.php:2197
+#: lib/Controller/OrchestraSettingsController.php:2204
 #, php-format
 msgid "Auto-fill test for template \"%s: not yet implemented, sorry."
 msgstr ""
 "Serienbrief-Test für die Vorlage \"%s\" ist leider noch nicht implementiert, "
 "tut uns leid."
 
-#: lib/Controller/OrchestraSettingsController.php:2210
+#: lib/Controller/OrchestraSettingsController.php:2217
 #, php-format
 msgid "There is no template file for template \"%s\""
 msgstr "Es gibt keine Template-Datei für das Template \"%s\""
 
-#: lib/Controller/OrchestraSettingsController.php:2278
+#: lib/Controller/OrchestraSettingsController.php:2314
+#, php-format
+msgid ""
+"Unable to rename the PO-Box sub-folders for the new locale \"%s\", the "
+"locale is unchanged."
+msgstr ""
+"Kann die Postfach-Unterordner nicht an die neue Lokale \"%s\" anpassen, die "
+"Lokale wird beibehalten."
+
+#: lib/Controller/OrchestraSettingsController.php:2334
 msgid "The shared folder or the post-box folder is not configured."
 msgstr ""
 "Der Postfach-Ordner oder der übergeordnete gemeinsame Ordner ist nicht "
 "festgelegt."
 
-#: lib/Controller/OrchestraSettingsController.php:2284
+#: lib/Controller/OrchestraSettingsController.php:2340
 #, php-format
 msgid "Failed to create the outgoing post-box folder \"%s\"."
 msgstr "Fehler beim Erzeugen des Postausgangsordners \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:2295
-#: lib/Controller/OrchestraSettingsController.php:2301
+#: lib/Controller/OrchestraSettingsController.php:2351
+#: lib/Controller/OrchestraSettingsController.php:2357
 #, php-format
 msgid "Failed to create the incoming post-box folder \"%s\"."
 msgstr "Fehler beim Erzeugen des Posteingangsordners \"%s\"."
 
-#: lib/Controller/OrchestraSettingsController.php:2350
-#: lib/Controller/OrchestraSettingsController.php:2458
+#: lib/Controller/OrchestraSettingsController.php:2403
+#: lib/Controller/OrchestraSettingsController.php:2511
 msgid "Enter a database username, account host and password."
 msgstr ""
 "Geben Sie einen Datenbank-Benutzernamen, den Kontohost und das Passwort ein."
 
-#: lib/Controller/OrchestraSettingsController.php:2364
-#: lib/Controller/OrchestraSettingsController.php:2465
+#: lib/Controller/OrchestraSettingsController.php:2417
+#: lib/Controller/OrchestraSettingsController.php:2518
 msgid "Enter the password for the views database account."
 msgstr "Geben Sie das Passwort für das Datenbankkonto der Ansichten ein."
 
-#: lib/Controller/OrchestraSettingsController.php:2370
-#: lib/Controller/OrchestraSettingsController.php:2471
+#: lib/Controller/OrchestraSettingsController.php:2423
+#: lib/Controller/OrchestraSettingsController.php:2524
 msgid ""
 "The connected MariaDB account host does not match the specified account host."
 msgstr ""
 "Der Kontohost des verbundenen MariaDB-Kontos stimmt nicht mit dem "
 "angegebenen Kontohost überein."
 
-#: lib/Controller/OrchestraSettingsController.php:2410
+#: lib/Controller/OrchestraSettingsController.php:2463
 msgid ""
 "Unable to save or restore the connector account. Check the views account and "
 "consumer settings."
@@ -3489,13 +3498,13 @@ msgstr ""
 "Das Verbindungskonto konnte nicht gespeichert oder wiederhergestellt werden. "
 "Prüfen Sie das Ansichtenkonto und die Verbraucher-Einstellungen."
 
-#: lib/Controller/OrchestraSettingsController.php:2413
-#: lib/Controller/OrchestraSettingsController.php:2419
-#: specialVueFakeDummyForL10nScript.js:8332
+#: lib/Controller/OrchestraSettingsController.php:2466
+#: lib/Controller/OrchestraSettingsController.php:2472
+#: specialVueFakeDummyForL10nScript.js:8350
 msgid "Unable to save the connector database account."
 msgstr "Das Datenbankkonto des Verbinders konnte nicht gespeichert werden."
 
-#: lib/Controller/OrchestraSettingsController.php:2429
+#: lib/Controller/OrchestraSettingsController.php:2482
 msgid ""
 "The user_sql settings could not be updated. Check the configuration; access "
 "to its administrative settings may be required."
@@ -3504,30 +3513,30 @@ msgstr ""
 "Konfiguration; möglicherweise ist Zugriff auf die administrativen "
 "Einstellungen erforderlich."
 
-#: lib/Controller/OrchestraSettingsController.php:2433
+#: lib/Controller/OrchestraSettingsController.php:2486
 msgid "Connector database account saved."
 msgstr "Datenbankkonto des Verbinders gespeichert."
 
-#: lib/Controller/OrchestraSettingsController.php:2448
+#: lib/Controller/OrchestraSettingsController.php:2501
 msgid "Enter a database username and password."
 msgstr "Geben Sie einen Datenbank-Benutzernamen und ein Passwort ein."
 
-#: lib/Controller/OrchestraSettingsController.php:2482
-#: specialVueFakeDummyForL10nScript.js:8379
+#: lib/Controller/OrchestraSettingsController.php:2535
+#: specialVueFakeDummyForL10nScript.js:8397
 msgid "Unable to save connector database credentials."
 msgstr ""
 "Die Datenbank-Anmeldeinformationen des Verbinders konnten nicht gespeichert "
 "werden."
 
-#: lib/Controller/OrchestraSettingsController.php:2486
+#: lib/Controller/OrchestraSettingsController.php:2539
 msgid "Restored Nextcloud database credentials."
 msgstr "Nextcloud-Datenbank-Anmeldeinformationen wiederhergestellt."
 
-#: lib/Controller/OrchestraSettingsController.php:2486
+#: lib/Controller/OrchestraSettingsController.php:2539
 msgid "Connector database credentials saved."
 msgstr "Datenbank-Anmeldeinformationen des Verbinders gespeichert."
 
-#: lib/Controller/OrchestraSettingsController.php:2515
+#: lib/Controller/OrchestraSettingsController.php:2568
 #, php-format
 msgid ""
 "Configuration key \"%1$s\" is not known. This is an internal error, please "
@@ -3536,36 +3545,36 @@ msgstr ""
 "Der Konfigurationsschlüssel \"%1$s\" ist unbekannt. Das ist ein interner "
 "Fehler, bitte den Server-Administrator kontaktieren."
 
-#: lib/Controller/OrchestraSettingsController.php:2546
+#: lib/Controller/OrchestraSettingsController.php:2599
 #, php-format
 msgid "Value for \"%1$s\" set to \"%2$s\""
 msgstr "Wert für \"%1$s\" auf \"%2$s\" gesetzt"
 
-#: lib/Controller/OrchestraSettingsController.php:2569
+#: lib/Controller/OrchestraSettingsController.php:2622
 msgid "App encryption key is invalid, will not distribute it."
 msgstr ""
 "Der App-Verschlüsselungs-Schlüssel ist ungültig; er wird nicht verteilt."
 
-#: lib/Controller/OrchestraSettingsController.php:2592
+#: lib/Controller/OrchestraSettingsController.php:2645
 #, php-format
 msgid "Successfully distributed the app encryption key to %s."
 msgstr ""
 "App-Verschlüsselungs-Schlüssel erfolgreich an folgende Benutzer verteilt: %s."
 
-#: lib/Controller/OrchestraSettingsController.php:2594
+#: lib/Controller/OrchestraSettingsController.php:2647
 msgid "Unable to distribute the app encryption key to any user."
 msgstr ""
 "Konnte den App-Verschlüsselungs-Schlüssel an keinen einzigen Benutzer "
 "verteilen."
 
-#: lib/Controller/OrchestraSettingsController.php:2597
+#: lib/Controller/OrchestraSettingsController.php:2650
 #, php-format
 msgid "Public key missing for %s, key distribution failed."
 msgstr ""
 "Kann den App-Verschlüsselungs-Schlüssel nicht an die Person %s weitergeben, "
 "da deren öffentlicher Verschlüsselungs-Schlüssel fehlt."
 
-#: lib/Controller/OrchestraSettingsController.php:2602
+#: lib/Controller/OrchestraSettingsController.php:2655
 #, php-format
 msgid "Setting the app encryption key for %s failed fatally: \"%s\"."
 msgstr ""
@@ -3685,7 +3694,7 @@ msgstr ""
 "andere Kommunikationskanäle, um über den Fehler zu berichten."
 
 #: lib/Controller/ProblemReportController.php:128
-#: specialVueFakeDummyForL10nScript.js:2683
+#: specialVueFakeDummyForL10nScript.js:2690
 msgid "Unable to generate the preview of the GitHub issue."
 msgstr "Die Vorschau des GitHub-Issues konnte nicht erzeugt werden."
 
@@ -6015,7 +6024,7 @@ msgstr ""
 "Macht die Namen der Extra-Personen-Daten-Felder und -Optionen eindeutig und "
 "von der Groß-/Kleinschreibung abhängig."
 
-#: lib/Maintenance/Migrations/Version20261219140000.php:32
+#: lib/Maintenance/Migrations/Version20261219140000.php:34
 msgid ""
 "Configure a single post-box folder from the former post-box and out-box "
 "folder settings."
@@ -6257,7 +6266,7 @@ msgstr "Konsistenztests waren erfolgreich"
 #: lib/PageRenderer/ProjectParticipantFields.php:350
 #: lib/PageRenderer/ProjectPayments.php:586
 #: lib/PageRenderer/SepaBulkTransactions.php:371
-#: specialVueFakeDummyForL10nScript.js:10290
+#: specialVueFakeDummyForL10nScript.js:10385
 msgid "Project"
 msgstr "Projekt"
 
@@ -6285,7 +6294,16 @@ msgstr "Freistellungsbescheid"
 msgid "Mailing Date"
 msgstr "Versanddatum"
 
+#. TRANSLATORS: The name of the column in the legacy PageRenderer
+#. TRANSLATORS: tables for the special soft-deleted value which marks
+#. TRANSLATORS: fields as out-of-use but keeps the data in the
+#. TRANSLATORS: database.
+#. TRANSLATORS: The name of a sub-folder in the debit-mandates
+#. TRANSLATORS: storage which holds the hard-copies of no longer
+#. TRANSLATORS: valid debit mandates.
 #: lib/PageRenderer/DonationReceipts.php:738
+#: lib/PageRenderer/PMETableViewBase.php:640
+#: lib/Storage/Database/DebitMandatesStorage.php:71
 msgid "Invalidated"
 msgstr "Löschdatum"
 
@@ -6395,9 +6413,9 @@ msgstr "Gesamtversicherungssumme ab %s"
 #. TRANSLATORS src/views/FilesTab.vue:77
 #: lib/PageRenderer/Export/PMETableSpreadsheetExporter.php:95
 #: lib/Service/CloudUserConnectorService.php:552
-#: specialVueFakeDummyForL10nScript.js:1764
-#: specialVueFakeDummyForL10nScript.js:10274
-#: specialVueFakeDummyForL10nScript.js:10286
+#: specialVueFakeDummyForL10nScript.js:1771
+#: specialVueFakeDummyForL10nScript.js:10369
+#: specialVueFakeDummyForL10nScript.js:10381
 msgid "Musicians"
 msgstr "Personen"
 
@@ -6457,8 +6475,8 @@ msgstr "Nicht Bestätigt"
 #: lib/PageRenderer/ProjectParticipantFields.php:1052
 #: lib/PageRenderer/ProjectParticipantFields.php:1668
 #: lib/Service/ProjectParticipantFieldsService.php:719
-#: specialVueFakeDummyForL10nScript.js:1239
-#: specialVueFakeDummyForL10nScript.js:1266
+#: specialVueFakeDummyForL10nScript.js:1246
+#: specialVueFakeDummyForL10nScript.js:1273
 #: src/toolkit/util/settings-sync.ts:161 src/toolkit/util/settings-sync.ts:184
 msgid "true"
 msgstr "wahr"
@@ -6706,8 +6724,8 @@ msgid "SEPA Debit Mandate Reference"
 msgstr "SEPA Lastschriftmandatsreferenz"
 
 #: lib/PageRenderer/FieldTraits/SepaAccountsTrait.php:127
-msgid "SEPA Debit Mandate Deleted"
-msgstr "Lastschriftmandat-Entwertung"
+msgid "SEPA Debit Mandate Invalidated"
+msgstr "Lastschriftmandat Entwertet"
 
 #: lib/PageRenderer/FieldTraits/SepaAccountsTrait.php:155
 #: lib/PageRenderer/FieldTraits/SepaAccountsTrait.php:291
@@ -6794,7 +6812,7 @@ msgstr "Kurzinformation; Makler, vers. Person, versicherter Gegenstand"
 
 #. TRANSLATORS src/components/LegacyPageActionsMenu.vue:47
 #: lib/PageRenderer/InstrumentInsurances.php:225
-#: specialVueFakeDummyForL10nScript.js:3299
+#: specialVueFakeDummyForL10nScript.js:3306
 msgid "Overview"
 msgstr "Übersicht"
 
@@ -6934,14 +6952,14 @@ msgstr "Kurzbezeichnung"
 #: lib/PageRenderer/InsuranceBrokers.php:179
 #: lib/PageRenderer/ProjectAssociates.php:428
 #: lib/PageRenderer/ProjectParticipants.php:493
-#: specialVueFakeDummyForL10nScript.js:7987
-#: specialVueFakeDummyForL10nScript.js:9113
+#: specialVueFakeDummyForL10nScript.js:7994
+#: specialVueFakeDummyForL10nScript.js:9159
 msgid "Name"
 msgstr "Name"
 
 #. TRANSLATORS src/components/oc-template/MusicianAddressViewTemplate.vue:63
 #: lib/PageRenderer/InsuranceBrokers.php:187
-#: specialVueFakeDummyForL10nScript.js:7993
+#: specialVueFakeDummyForL10nScript.js:8000
 msgid "Address"
 msgstr "Adresse"
 
@@ -7115,7 +7133,7 @@ msgstr "Datum des Bankauftrags"
 
 #: lib/PageRenderer/Invoices.php:1628 lib/PageRenderer/ProjectPayments.php:1345
 #: lib/PageRenderer/SepaBulkTransactions.php:430
-#: specialVueFakeDummyForL10nScript.js:9135
+#: specialVueFakeDummyForL10nScript.js:9181
 msgid "IBAN"
 msgstr "IBAN"
 
@@ -7284,7 +7302,7 @@ msgstr "Adresszusatz"
 #: lib/PageRenderer/Musicians.php:773
 #: lib/PageRenderer/ProjectAssociates.php:957
 #: lib/PageRenderer/ProjectParticipants.php:1227
-#: specialVueFakeDummyForL10nScript.js:9117
+#: specialVueFakeDummyForL10nScript.js:9163
 msgid "Street"
 msgstr "Straße"
 
@@ -7304,7 +7322,7 @@ msgstr "Postleitzahl"
 #: lib/PageRenderer/Musicians.php:819
 #: lib/PageRenderer/ProjectAssociates.php:1002
 #: lib/PageRenderer/ProjectParticipants.php:1272
-#: specialVueFakeDummyForL10nScript.js:9123
+#: specialVueFakeDummyForL10nScript.js:9169
 msgid "City"
 msgstr "Stadt"
 
@@ -7313,7 +7331,7 @@ msgstr "Stadt"
 #: lib/PageRenderer/ProjectAssociates.php:1014
 #: lib/PageRenderer/ProjectParticipants.php:1284
 #: lib/PageRenderer/TaxationStatutorySources.php:214
-#: specialVueFakeDummyForL10nScript.js:9126
+#: specialVueFakeDummyForL10nScript.js:9172
 msgid "Country"
 msgstr "Land"
 
@@ -7342,8 +7360,8 @@ msgstr "Adressbuch"
 #. TRANSLATORS src/components/ProjectActionsMenu.vue:101
 #. TRANSLATORS src/components/ProjectEventsListing.vue:82
 #: lib/PageRenderer/PME/Config.php:66 lib/PageRenderer/PMETableViewBase.php:582
-#: specialVueFakeDummyForL10nScript.js:4848
-#: specialVueFakeDummyForL10nScript.js:5858
+#: specialVueFakeDummyForL10nScript.js:4855
+#: specialVueFakeDummyForL10nScript.js:5865
 msgid "Em@il"
 msgstr "Em@il"
 
@@ -7355,7 +7373,7 @@ msgstr[1] "%n Daten-Felder betroffen"
 
 #. TRANSLATORS src/components/LegacyQueryLog.vue:26
 #: lib/PageRenderer/PMETableViewBase.php:332
-#: specialVueFakeDummyForL10nScript.js:3359
+#: specialVueFakeDummyForL10nScript.js:3366
 msgid "Query Log"
 msgstr "Abfrage-Protokoll"
 
@@ -7372,16 +7390,11 @@ msgstr "Beiträge"
 msgid "expenses negative"
 msgstr "Ausgaben negativ"
 
-#: lib/PageRenderer/PMETableViewBase.php:636
-#: lib/Storage/Database/DebitMandatesStorage.php:68
-msgid "Revoked"
-msgstr "Entwertung"
-
-#: lib/PageRenderer/PMETableViewBase.php:647
+#: lib/PageRenderer/PMETableViewBase.php:651
 msgid "birthday"
 msgstr "Geburtstag"
 
-#: lib/PageRenderer/PMETableViewBase.php:913
+#: lib/PageRenderer/PMETableViewBase.php:917
 #, php-format
 msgid ""
 "Table \"%s\": missing identifier for field \"%s\" and grouping field \"%s\" "
@@ -7390,8 +7403,8 @@ msgstr ""
 "Tabelle \"%s\": fehlender Id-Wert für Datenbank-Feld \"%s\" und das "
 "Gruppierungsfeld \"%s\" ist bereits belegt."
 
-#: lib/PageRenderer/PMETableViewBase.php:956
-#: lib/PageRenderer/PMETableViewBase.php:1555
+#: lib/PageRenderer/PMETableViewBase.php:960
+#: lib/PageRenderer/PMETableViewBase.php:1559
 #, php-format
 msgid ""
 "Identifier column \"%s\" for single-valued join-table \"%s\" contains more "
@@ -7401,10 +7414,10 @@ msgstr ""
 "mehr als einen Schlüssel: \"%s\" / \"%s\".\n"
 "\n"
 
-#: lib/PageRenderer/PMETableViewBase.php:973
-#: lib/PageRenderer/PMETableViewBase.php:1347
-#: lib/PageRenderer/PMETableViewBase.php:1579
-#: lib/PageRenderer/PMETableViewBase.php:1796
+#: lib/PageRenderer/PMETableViewBase.php:977
+#: lib/PageRenderer/PMETableViewBase.php:1351
+#: lib/PageRenderer/PMETableViewBase.php:1583
+#: lib/PageRenderer/PMETableViewBase.php:1800
 #, php-format
 msgid ""
 "Field \"%s.%s\": nested multi-value join tables with unexpected pivot-"
@@ -7413,20 +7426,20 @@ msgstr ""
 "Feld \"%s.%s\": geschachtelte Multi-Key Verknüpfungstabelle mit unerwarteter "
 "Pivot-Spalte: %s."
 
-#: lib/PageRenderer/PMETableViewBase.php:1055
+#: lib/PageRenderer/PMETableViewBase.php:1059
 #, php-format
 msgid ""
 "Inconsistent removal request for \"%1$s\" (%3$s), major key \"%2$s\" (%4$s)."
 msgstr ""
 "Inkonsistenter Löschversuch für \"%1$s\" (%3$s), Haupt-Id \"%2$s\" (%4$s)."
 
-#: lib/PageRenderer/PMETableViewBase.php:1084
+#: lib/PageRenderer/PMETableViewBase.php:1088
 msgid ""
 "Inconsistent add request for \"%1$s\" (%3$%s), major key \"%2$s\" (%4$s)."
 msgstr ""
 "Inkonsistenter Einfüge-Versuch für \"%1$s\" (%3$s), Haupt-Id \"%2$s\" (%4$s)."
 
-#: lib/PageRenderer/PMETableViewBase.php:1113
+#: lib/PageRenderer/PMETableViewBase.php:1117
 #, php-format
 msgid ""
 "Inconsistent remaining data for \"%1$s\" (%3$s), major key \"%2$s\" (%4$s)."
@@ -7434,19 +7447,19 @@ msgstr ""
 "Inkonsistente verbleibende Daten für \"%1$s\" (%3$s), Haupt-Id \"%2$s\" "
 "(%4$s)."
 
-#: lib/PageRenderer/PMETableViewBase.php:1139
-#: lib/PageRenderer/PMETableViewBase.php:1653
+#: lib/PageRenderer/PMETableViewBase.php:1143
+#: lib/PageRenderer/PMETableViewBase.php:1657
 #, php-format
 msgid "No value for identifier field \"%s / %s\"."
 msgstr "Fehlender Wert für Id-Feld: \"%s / %s\"."
 
-#: lib/PageRenderer/PMETableViewBase.php:1166
+#: lib/PageRenderer/PMETableViewBase.php:1170
 #, php-format
 msgid "Unmable to find master entity for key \"%s\"."
 msgstr "Kann die Haupt-Entität zum Schlüssel \"%s\" nicht finden."
 
-#: lib/PageRenderer/PMETableViewBase.php:1340
-#: lib/PageRenderer/PMETableViewBase.php:1789
+#: lib/PageRenderer/PMETableViewBase.php:1344
+#: lib/PageRenderer/PMETableViewBase.php:1793
 #, php-format
 msgid ""
 "Adding a new entity \"%1$s\" resulted in an inconsistent value for the "
@@ -7456,17 +7469,17 @@ msgstr ""
 "inkonsistenten Daten für die Spalte \"%2$s\",\n"
 "der fest eingestellte Wert war \"%3$s\", der neue Wert ist \"%4$s\"."
 
-#: lib/PageRenderer/PMETableViewBase.php:1362
+#: lib/PageRenderer/PMETableViewBase.php:1366
 #, php-format
 msgid "Unable to find entity in table %s given id %s"
 msgstr "Kann die Entität in Tabelle %s zur id %s nicht finden"
 
-#: lib/PageRenderer/PMETableViewBase.php:1430
+#: lib/PageRenderer/PMETableViewBase.php:1434
 #, php-format
 msgid "Change-set %s should be empty."
 msgstr "Änderungen-Menge %s muss leer sein."
 
-#: lib/PageRenderer/PMETableViewBase.php:1540
+#: lib/PageRenderer/PMETableViewBase.php:1544
 #, php-format
 msgid ""
 "Missing identifier for field \"%s\" and grouping field \"%s\" already set."
@@ -7474,30 +7487,30 @@ msgstr ""
 "Fehlender Id-Wert für Datenbank-Feld \"%s\" und das Gruppierungsfeld \"%s\" "
 "ist bereits belegt."
 
-#: lib/PageRenderer/PMETableViewBase.php:1629
+#: lib/PageRenderer/PMETableViewBase.php:1633
 #, php-format
 msgid "Inconsistent add request for \"%1$s\", major key \"%2$s\"."
 msgstr "Inkonsistenter Einfüge-Versuch für \"%1$s\", Haupt-Id \"%2$s\"."
 
-#: lib/PageRenderer/PMETableViewBase.php:1672
+#: lib/PageRenderer/PMETableViewBase.php:1676
 msgid "Master entity is unset."
 msgstr "Hauptentität ist nicht angegeben."
 
-#: lib/PageRenderer/PMETableViewBase.php:1875
+#: lib/PageRenderer/PMETableViewBase.php:1879
 #, php-format
 msgid "Remaining change-set %s must be empty"
 msgstr "Es dürften keine geänderten Felder (%s) übrig bleiben. "
 
-#: lib/PageRenderer/PMETableViewBase.php:2095
+#: lib/PageRenderer/PMETableViewBase.php:2099
 #, php-format
 msgid "Unknown column description: \"%s\""
 msgstr "Unbekannte Spalten-Beschreibung: \"%s\"."
 
-#: lib/PageRenderer/PMETableViewBase.php:2252
+#: lib/PageRenderer/PMETableViewBase.php:2256
 msgid "Table-name not specified"
 msgstr "Tabellen-Name wurde nicht angegeben"
 
-#: lib/PageRenderer/PMETableViewBase.php:2310
+#: lib/PageRenderer/PMETableViewBase.php:2314
 #, php-format
 msgid ""
 "Master join-table field for %1$s not found, avalaible fields: \"%2$s\", "
@@ -7600,7 +7613,7 @@ msgstr "Besetzungszahlen für `%s'"
 #. TRANSLATORS src/components/ProjectActionsMenu.vue:45
 #: lib/PageRenderer/ProjectInstrumentationNumbers.php:123
 #: lib/Service/ToolTipsDataService.php:1562
-#: specialVueFakeDummyForL10nScript.js:4838
+#: specialVueFakeDummyForL10nScript.js:4845
 msgid "Instrumentation Numbers"
 msgstr "Besetzungszahlen"
 
@@ -7676,14 +7689,14 @@ msgstr "Anzeige"
 
 #. TRANSLATORS src/components/AdminSettings.vue:211
 #: lib/PageRenderer/ProjectParticipantFields.php:293
-#: specialVueFakeDummyForL10nScript.js:1762
+#: specialVueFakeDummyForL10nScript.js:1769
 #: src/components/settings/settings-tree.ts:66
 msgid "Access Control"
 msgstr "Zugriffskontrolle"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:165
 #: lib/PageRenderer/ProjectParticipantFields.php:341
-#: specialVueFakeDummyForL10nScript.js:5872
+#: specialVueFakeDummyForL10nScript.js:5879
 msgid "Year"
 msgstr "Jahr"
 
@@ -8024,13 +8037,13 @@ msgid "Public Downloads"
 msgstr "Öffentliche Freigabe"
 
 #. TRANSLATORS src/components/ProjectActionsMenu.vue:56
-#: lib/PageRenderer/Projects.php:940 specialVueFakeDummyForL10nScript.js:4840
+#: lib/PageRenderer/Projects.php:940 specialVueFakeDummyForL10nScript.js:4847
 msgid "Participant Fields"
 msgstr "Tabellen-Spalten"
 
 #. TRANSLATORS src/components/ProjectActionsMenu.vue:36
 #: lib/PageRenderer/Projects.php:1003 lib/Service/ToolTipsDataService.php:1564
-#: specialVueFakeDummyForL10nScript.js:4836
+#: specialVueFakeDummyForL10nScript.js:4843
 msgid "Participants"
 msgstr "Teilnehmende"
 
@@ -8056,7 +8069,7 @@ msgid "Copy of %s"
 msgstr "Kopie von %s"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:275
-#: lib/PageRenderer/Projects.php:1172 specialVueFakeDummyForL10nScript.js:5888
+#: lib/PageRenderer/Projects.php:1172 specialVueFakeDummyForL10nScript.js:5895
 msgid "edit"
 msgstr "bearbeiten"
 
@@ -8194,7 +8207,7 @@ msgid "Bank account associated to this debit mandate."
 msgstr "Bankverbindung, die zu diesem Mandat gehört."
 
 #: lib/PageRenderer/SepaBankAccounts.php:1075
-#: specialVueFakeDummyForL10nScript.js:9133
+#: specialVueFakeDummyForL10nScript.js:9179
 #: src/components/settings/settings-tree.ts:87
 #: templates/sepa-debit-mandate.php:123
 msgid "Bank Account"
@@ -8281,8 +8294,8 @@ msgstr "Vorankündigung"
 
 #. TRANSLATORS src/views/FilesTab.vue:94
 #: lib/PageRenderer/SepaBulkTransactions.php:612
-#: specialVueFakeDummyForL10nScript.js:2273
-#: specialVueFakeDummyForL10nScript.js:10278
+#: specialVueFakeDummyForL10nScript.js:2280
+#: specialVueFakeDummyForL10nScript.js:10373
 #: templates/emailform/part.emailform.composer.php:183
 msgid "Recipients"
 msgstr "Empfänger*innen"
@@ -8371,7 +8384,7 @@ msgstr "Gesetzestext"
 
 #. TRANSLATORS src/components/PmeExportMenu.vue:7
 #: lib/PageRenderer/Util/Navigation.php:238
-#: specialVueFakeDummyForL10nScript.js:4547
+#: specialVueFakeDummyForL10nScript.js:4554
 msgid "Export Table"
 msgstr "Exportieren"
 
@@ -8516,17 +8529,36 @@ msgstr ""
 msgid "Unable to delete personalized view: %s."
 msgstr "Kann die personalisierten Datenbank-Ansichten nicht löschen: %s."
 
-#: lib/Service/ConfigCheckService.php:818
-#: lib/Service/ConfigCheckService.php:931
+#: lib/Service/ConfigCheckService.php:628
+#, php-format
+msgid "Unable to rename \"%1$s\" to \"%2$s\", the target exists."
+msgstr ""
+"Kann \"%1$s\" nicht in \"%2$s\" umbenennen, weil das Ziel bereits existiert."
+
+#: lib/Service/ConfigCheckService.php:688
 #: lib/Service/MailingListsService.php:1250
 #, php-format
 msgid "Folder \\`%s' could not be created"
 msgstr "Der Ordner `%s' konnte nicht erzeugt werden."
 
-#: lib/Service/ConfigCheckService.php:1307
+#: lib/Service/ConfigCheckService.php:1064
 #, php-format
 msgid "Unapplied migrations: %s."
 msgstr "Ausstehende Datenmigrationen: %s."
+
+#. TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
+#. TRANSLATORS: (orchestra/post-box/) which receives public uploads,
+#. TRANSLATORS: i.e. incoming data.
+#: lib/Service/ConfigService.php:335
+msgid "incoming"
+msgstr "Eingang"
+
+#. TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
+#. TRANSLATORS: (orchestra/post-box/) which holds data provided to others,
+#. TRANSLATORS: i.e. outgoing data.
+#: lib/Service/ConfigService.php:349
+msgid "outgoing"
+msgstr "Ausgang"
 
 #: lib/Service/ConnectorDatabaseCredentials.php:139
 msgid ""
@@ -8971,9 +9003,9 @@ msgstr "MAKLER"
 #. TRANSLATORS: placeholder keywords in the target language.
 #: lib/Service/Finance/InstrumentInsuranceReceivablesGenerator.php:108
 #: lib/Service/Finance/InstrumentInsuranceReceivablesGenerator.php:266
-#: specialVueFakeDummyForL10nScript.js:9377
-#: specialVueFakeDummyForL10nScript.js:9385
-#: specialVueFakeDummyForL10nScript.js:9396
+#: specialVueFakeDummyForL10nScript.js:9466
+#: specialVueFakeDummyForL10nScript.js:9474
+#: specialVueFakeDummyForL10nScript.js:9485
 msgid "YEAR"
 msgstr "JAHR"
 
@@ -9277,7 +9309,7 @@ msgid "John"
 msgstr "Max"
 
 #: lib/Service/InstrumentationService.php:105
-#: specialVueFakeDummyForL10nScript.js:9387
+#: specialVueFakeDummyForL10nScript.js:9476
 msgid "john.doe"
 msgstr "lieschen.mueller"
 
@@ -9531,7 +9563,7 @@ msgstr ""
 "%s"
 
 #: lib/Service/ProblemReportService.php:303
-#: specialVueFakeDummyForL10nScript.js:2641
+#: specialVueFakeDummyForL10nScript.js:2648
 msgid "System Error Report"
 msgstr "Fehlerbericht des Systems"
 
@@ -9627,8 +9659,8 @@ msgstr "Kommentar"
 
 #. TRANSLATORS src/components/ErrorPage.vue:133
 #: lib/Service/ProblemReportService.php:511
-#: specialVueFakeDummyForL10nScript.js:2638
-#: specialVueFakeDummyForL10nScript.js:2803
+#: specialVueFakeDummyForL10nScript.js:2645
+#: specialVueFakeDummyForL10nScript.js:2810
 msgid "Problem Report"
 msgstr "Fehlerbericht"
 
@@ -9898,7 +9930,7 @@ msgstr "Fehlendes Projekt."
 
 #: lib/Service/ProjectService.php:1748 lib/Service/ProjectService.php:1921
 #: lib/Service/ProjectService.php:1966 lib/Service/ProjectService.php:2026
-#: lib/Settings/OrchestraSettingsInitialState.php:256
+#: lib/Settings/OrchestraSettingsInitialState.php:286
 msgid "Rehearsals"
 msgstr "Proben"
 
@@ -10983,13 +11015,13 @@ msgstr ""
 
 #. TRANSLATORS src/components/ErrorPage.vue:141
 #: lib/Service/ToolTipsDataService.php:445
-#: specialVueFakeDummyForL10nScript.js:2805
+#: specialVueFakeDummyForL10nScript.js:2812
 msgid "Cancel the problem report."
 msgstr "Verfassen des Fehlerberichts abbrechen."
 
 #. TRANSLATORS src/components/ErrorPage.vue:152
 #: lib/Service/ToolTipsDataService.php:446
-#: specialVueFakeDummyForL10nScript.js:2807
+#: specialVueFakeDummyForL10nScript.js:2814
 msgid "Submit the problem report."
 msgstr "Den Fehlerbericht abschicken."
 
@@ -14359,14 +14391,14 @@ msgstr "Diese Dokumentenvorlage vom Server löschen"
 
 #. TRANSLATORS src/components/settings/DocumentTemplateFile.vue:4
 #: lib/Service/ToolTipsDataService.php:1610
-#: specialVueFakeDummyForL10nScript.js:8467
-#: specialVueFakeDummyForL10nScript.js:9040
+#: specialVueFakeDummyForL10nScript.js:8485
+#: specialVueFakeDummyForL10nScript.js:9086
 msgid "Choose a template file from the cloud storage."
 msgstr "Dokumentenvorlage-Datei aus der \"Cloud\" auswählen"
 
 #. TRANSLATORS src/components/settings/DocumentTemplateFile.vue:13
 #: lib/Service/ToolTipsDataService.php:1611
-#: specialVueFakeDummyForL10nScript.js:8469
+#: specialVueFakeDummyForL10nScript.js:8487
 msgid "Upload a document template from your computer or mobile."
 msgstr "Eine Dokumentenvorlage von Ihrem Computer oder Mobilgerät laden."
 
@@ -14538,7 +14570,7 @@ msgstr ""
 "verwenden, oder Sie müssen separate Verbindungs-Anmeldeinformationen "
 "konfigurieren."
 
-#: lib/Settings/OrchestraSettingsInitialState.php:85
+#: lib/Settings/OrchestraSettingsInitialState.php:115
 msgid ""
 "Unable to load orchestra settings. The remaining administration settings are "
 "still available. See the server log for details."
@@ -14547,38 +14579,38 @@ msgstr ""
 "administrativen Einstellungen sind weiterhin verfügbar. Einzelheiten finden "
 "Sie im Server-Log."
 
-#: lib/Settings/OrchestraSettingsInitialState.php:151
+#: lib/Settings/OrchestraSettingsInitialState.php:181
 msgid "ClubMembers"
 msgstr "Vereinsmitglieder"
 
-#: lib/Settings/OrchestraSettingsInitialState.php:153
+#: lib/Settings/OrchestraSettingsInitialState.php:183
 msgid "ExecutiveBoardMembers"
 msgstr "Vorstand"
 
-#: lib/Settings/OrchestraSettingsInitialState.php:255
+#: lib/Settings/OrchestraSettingsInitialState.php:285
 msgid "Concerts"
 msgstr "Konzerte"
 
-#: lib/Settings/OrchestraSettingsInitialState.php:257
+#: lib/Settings/OrchestraSettingsInitialState.php:287
 msgid "Other"
 msgstr "Sonstiges"
 
-#: lib/Settings/OrchestraSettingsInitialState.php:258
+#: lib/Settings/OrchestraSettingsInitialState.php:288
 msgid "Management"
 msgstr "Vorstand"
 
 #. TRANSLATORS src/components/AdminSettings.vue:307
-#: lib/Settings/OrchestraSettingsInitialState.php:259
-#: specialVueFakeDummyForL10nScript.js:1788
+#: lib/Settings/OrchestraSettingsInitialState.php:289
+#: specialVueFakeDummyForL10nScript.js:1795
 #: src/components/settings/settings-tree.ts:141
 msgid "Finance"
 msgstr "Kasse"
 
-#: lib/Settings/OrchestraSettingsInitialState.php:262
+#: lib/Settings/OrchestraSettingsInitialState.php:292
 msgid "Miscellaneous"
 msgstr "Sonstiges"
 
-#: lib/Settings/OrchestraSettingsInitialState.php:475
+#: lib/Settings/OrchestraSettingsInitialState.php:507
 msgid "national holidays"
 msgstr "Nationale Feiertage"
 
@@ -14660,7 +14692,7 @@ msgstr "ZuwendungsBestätigung-%1$d-%2$s-%3$s"
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_INVOICE_NAME = 'invoice';
 #: lib/Storage/Database/DatabaseStorageNodeNameTrait.php:385
 #: lib/Storage/Database/InvoicesStorage.php:105
-#: lib/Settings/ConfigConstants.php:313
+#: lib/Settings/ConfigConstants.php:308
 #, php-format
 msgid "invoice"
 msgstr "Rechnung"
@@ -14852,20 +14884,6 @@ msgstr "FreistellungsBescheide"
 msgid "debit-mandates"
 msgstr "LastschriftMandate"
 
-#. TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
-#. TRANSLATORS: (orchestra/post-box/) which receives public uploads,
-#. TRANSLATORS: i.e. incoming data.
-#: lib/Traits/ConfigTrait.php:899
-msgid "incoming"
-msgstr "Eingang"
-
-#. TRANSLATORS: This is the name of the sub-folder of the PO-Box folder
-#. TRANSLATORS: (orchestra/post-box/) which holds data provided to others,
-#. TRANSLATORS: i.e. outgoing data.
-#: lib/Traits/ConfigTrait.php:904
-msgid "outgoing"
-msgstr "Ausgang"
-
 #: lib/Traits/InitialStateTrait.php:165
 msgid "Select a filter option."
 msgstr "Wähle einen Filter."
@@ -14899,14 +14917,14 @@ msgid "Orchestra Management Application"
 msgstr "Orchester-Verwaltungs-Anwendung"
 
 #: specialVueFakeDummyForL10nScript.js:98
-#: specialVueFakeDummyForL10nScript.js:2517
-#: specialVueFakeDummyForL10nScript.js:4490
+#: specialVueFakeDummyForL10nScript.js:2524
+#: specialVueFakeDummyForL10nScript.js:4497
 msgid "Top-Level Error"
 msgstr "Fehler in der obersten App-Ebene"
 
 #. TRANSLATORS: unknown orchestra name placeholder
 #: specialVueFakeDummyForL10nScript.js:120
-#: specialVueFakeDummyForL10nScript.js:7299
+#: specialVueFakeDummyForL10nScript.js:7306
 msgid "[UNKNOWN]"
 msgstr "[UNBEKANNT]"
 
@@ -14948,7 +14966,7 @@ msgstr "{appId} Navigation"
 
 #. TRANSLATORS src/CAFeVDB.vue:27
 #: specialVueFakeDummyForL10nScript.js:585
-#: specialVueFakeDummyForL10nScript.js:1900 src/router/routes.ts:28
+#: specialVueFakeDummyForL10nScript.js:1907 src/router/routes.ts:28
 #: src/stores/history.ts:399
 msgid "Home"
 msgstr "Startseite"
@@ -14961,7 +14979,7 @@ msgstr "Überblick über {currentProjectName}"
 #. TRANSLATORS src/CAFeVDB.vue:70
 #. TRANSLATORS src/components/settings/UserSettings.vue:33
 #: specialVueFakeDummyForL10nScript.js:589
-#: specialVueFakeDummyForL10nScript.js:9745
+#: specialVueFakeDummyForL10nScript.js:9840
 msgid "Tool-Tips"
 msgstr "Ballon-Hilfe"
 
@@ -14973,7 +14991,7 @@ msgstr "Webbrowser-Verlauf"
 #. TRANSLATORS src/CAFeVDB.vue:79
 #. TRANSLATORS src/components/settings/UserSettings.vue:41
 #: specialVueFakeDummyForL10nScript.js:593
-#: specialVueFakeDummyForL10nScript.js:9747
+#: specialVueFakeDummyForL10nScript.js:9842
 msgid "Restore Last View"
 msgstr "Letzte Ansicht wieder herstellen"
 
@@ -14990,77 +15008,77 @@ msgstr "Gespeicherte Browserverläufe verwalten"
 #. TRANSLATORS src/CAFeVDB.vue:104
 #. TRANSLATORS src/components/settings/UserSettings.vue:49
 #: specialVueFakeDummyForL10nScript.js:599
-#: specialVueFakeDummyForL10nScript.js:9749
+#: specialVueFakeDummyForL10nScript.js:9844
 msgid "Filter-Controls"
 msgstr "Such-Filter"
 
 #. TRANSLATORS src/CAFeVDB.vue:109
 #. TRANSLATORS src/components/settings/UserSettings.vue:57
 #: specialVueFakeDummyForL10nScript.js:601
-#: specialVueFakeDummyForL10nScript.js:9751
+#: specialVueFakeDummyForL10nScript.js:9846
 msgid "Quick Change-Dialog"
 msgstr "Ändern-Dialog bei Mausklick"
 
 #. TRANSLATORS src/CAFeVDB.vue:114
 #. TRANSLATORS src/components/settings/UserSettings.vue:65
 #: specialVueFakeDummyForL10nScript.js:603
-#: specialVueFakeDummyForL10nScript.js:9753
+#: specialVueFakeDummyForL10nScript.js:9848
 msgid "Deselect Invisible"
 msgstr "Unsichtbare abwählen"
 
 #. TRANSLATORS src/CAFeVDB.vue:118
 #. TRANSLATORS src/components/settings/UserSettings.vue:71
 #: specialVueFakeDummyForL10nScript.js:605
-#: specialVueFakeDummyForL10nScript.js:9755
+#: specialVueFakeDummyForL10nScript.js:9850
 msgid "#Rows/Page in Tables"
 msgstr "#Zeilen/Seite für Tabellen"
 
 #. TRANSLATORS src/CAFeVDB.vue:139
 #. TRANSLATORS src/components/settings/UserSettings.vue:94
 #: specialVueFakeDummyForL10nScript.js:607
-#: specialVueFakeDummyForL10nScript.js:9759
+#: specialVueFakeDummyForL10nScript.js:9854
 msgid "Finance-Mode"
 msgstr "Finanz-Modus"
 
 #. TRANSLATORS src/CAFeVDB.vue:144
 #. TRANSLATORS src/components/settings/UserSettings.vue:102
 #: specialVueFakeDummyForL10nScript.js:609
-#: specialVueFakeDummyForL10nScript.js:9761
+#: specialVueFakeDummyForL10nScript.js:9856
 msgid "Expert-Mode"
 msgstr "Experten-Modus"
 
 #. TRANSLATORS src/CAFeVDB.vue:150
 #. TRANSLATORS src/components/settings/UserSettings.vue:111
 #: specialVueFakeDummyForL10nScript.js:611
-#: specialVueFakeDummyForL10nScript.js:9763
+#: specialVueFakeDummyForL10nScript.js:9858
 msgid "Show Disabled Data-Sets"
 msgstr "Zeige inaktive Datensätze"
 
 #. TRANSLATORS src/CAFeVDB.vue:155
 #. TRANSLATORS src/components/settings/UserSettings.vue:117
 #: specialVueFakeDummyForL10nScript.js:613
-#: specialVueFakeDummyForL10nScript.js:9765
+#: specialVueFakeDummyForL10nScript.js:9860
 msgid "Debug"
 msgstr "Fehlersuche"
 
 #. TRANSLATORS src/CAFeVDB.vue:167
 #. TRANSLATORS src/components/settings/UserSettings.vue:125
 #: specialVueFakeDummyForL10nScript.js:615
-#: specialVueFakeDummyForL10nScript.js:9767
+#: specialVueFakeDummyForL10nScript.js:9862
 msgid "SQL Filter"
 msgstr "SQL Filter"
 
 #. TRANSLATORS src/CAFeVDB.vue:168
 #. TRANSLATORS src/components/settings/UserSettings.vue:126
 #: specialVueFakeDummyForL10nScript.js:617
-#: specialVueFakeDummyForL10nScript.js:9769
+#: specialVueFakeDummyForL10nScript.js:9864
 msgid "SQL filter regexp"
 msgstr "Regulärer Ausdruck als SQL-Filter"
 
 #. TRANSLATORS src/CAFeVDB.vue:169
 #. TRANSLATORS src/components/settings/UserSettings.vue:127
 #: specialVueFakeDummyForL10nScript.js:619
-#: specialVueFakeDummyForL10nScript.js:9771
+#: specialVueFakeDummyForL10nScript.js:9866
 msgid "A regular expression which selects matching SQL queries for logging."
 msgstr ""
 "Ein regulärer Ausdruck, der darauf passende SQL-Abfragen zum Mitschneiden "
@@ -15085,8 +15103,8 @@ msgstr "Kontakte hinzufügen"
 #. TRANSLATORS src/components/AddContactsToProject.vue:33
 #. TRANSLATORS src/views/FilesTab.vue:152
 #: specialVueFakeDummyForL10nScript.js:745
-#: specialVueFakeDummyForL10nScript.js:9411
-#: specialVueFakeDummyForL10nScript.js:10294
+#: specialVueFakeDummyForL10nScript.js:9500
+#: specialVueFakeDummyForL10nScript.js:10389
 #: src/components/settings/settings-tree.ts:99
 msgid "Contacts"
 msgstr "Kontakte"
@@ -15094,326 +15112,326 @@ msgstr "Kontakte"
 #. TRANSLATORS src/components/AddContactsToProject.vue:34
 #. TRANSLATORS src/views/FilesTab.vue:153
 #: specialVueFakeDummyForL10nScript.js:747
-#: specialVueFakeDummyForL10nScript.js:10296
+#: specialVueFakeDummyForL10nScript.js:10391
 msgid "e.g. Bilbo Baggins"
 msgstr "z.B. Bilbo Beutlin"
 
 #. TRANSLATORS src/components/AddContactsToProject.vue:46
 #. TRANSLATORS src/views/FilesTab.vue:165
 #: specialVueFakeDummyForL10nScript.js:749
-#: specialVueFakeDummyForL10nScript.js:10298
+#: specialVueFakeDummyForL10nScript.js:10393
 msgid "Address-Books"
 msgstr "Adressbücher"
 
-#: specialVueFakeDummyForL10nScript.js:874
+#: specialVueFakeDummyForL10nScript.js:884
 msgid "Unable to save administrative setting."
 msgstr "Die administrative Einstellung konnte nicht gespeichert werden."
 
-#: specialVueFakeDummyForL10nScript.js:992
+#: specialVueFakeDummyForL10nScript.js:999
 msgid "Artificial error for testing problem reports."
 msgstr "Künstlicher Fehler zum Testen von Problemberichten."
 
-#: specialVueFakeDummyForL10nScript.js:1091
+#: specialVueFakeDummyForL10nScript.js:1098
 msgid "{current} of {totals}"
 msgstr "{current} von {totals}"
 
-#: specialVueFakeDummyForL10nScript.js:1156
+#: specialVueFakeDummyForL10nScript.js:1163
 msgid "accessible"
 msgstr "zugänglich"
 
-#: specialVueFakeDummyForL10nScript.js:1165
+#: specialVueFakeDummyForL10nScript.js:1172
 msgid "inaccessible"
 msgstr "unzugänglich"
 
-#: specialVueFakeDummyForL10nScript.js:1195
-#: specialVueFakeDummyForL10nScript.js:1257
-#: specialVueFakeDummyForL10nScript.js:1426
-#: specialVueFakeDummyForL10nScript.js:1455
-#: specialVueFakeDummyForL10nScript.js:1521
-#: specialVueFakeDummyForL10nScript.js:1592
-#: specialVueFakeDummyForL10nScript.js:1645
-#: specialVueFakeDummyForL10nScript.js:10229
+#: specialVueFakeDummyForL10nScript.js:1202
+#: specialVueFakeDummyForL10nScript.js:1264
+#: specialVueFakeDummyForL10nScript.js:1433
+#: specialVueFakeDummyForL10nScript.js:1462
+#: specialVueFakeDummyForL10nScript.js:1528
+#: specialVueFakeDummyForL10nScript.js:1599
+#: specialVueFakeDummyForL10nScript.js:1652
+#: specialVueFakeDummyForL10nScript.js:10324
 #: src/toolkit/util/settings-sync.ts:51 src/toolkit/util/settings-sync.ts:92
 #: src/toolkit/util/settings-sync.ts:174 src/toolkit/util/settings-sync.ts:294
 msgid "reason unknown"
 msgstr "Grund unbekannt"
 
-#: specialVueFakeDummyForL10nScript.js:1200
+#: specialVueFakeDummyForL10nScript.js:1207
 msgid "Could not fetch the value for \"{key}\": {message}"
 msgstr "Konnte den Wert für die Einstellung \"{key}\" nicht laden: {message}"
 
-#: specialVueFakeDummyForL10nScript.js:1220 src/app/project-participants.ts:934
+#: specialVueFakeDummyForL10nScript.js:1227 src/app/project-participants.ts:934
 #: src/app/projects.ts:492 src/app/sepa-debit-mandate.ts:928
 #: src/toolkit/util/settings-sync.ts:249
 msgid "Confirmation Required"
 msgstr "Bestätigung erforderlich"
 
-#: specialVueFakeDummyForL10nScript.js:1226
+#: specialVueFakeDummyForL10nScript.js:1233
 #: src/toolkit/util/settings-sync.ts:255
 msgid "Unconfirmed, reverting to old value."
 msgstr "Bestätigung nicht erteilt, setze auf den alten Wert zurück."
 
-#: specialVueFakeDummyForL10nScript.js:1241
+#: specialVueFakeDummyForL10nScript.js:1248
 msgid "Successfully set value for \"{settingsKey}\" to \"{value}\"."
 msgstr "Wert für \"{settingsKey}\" auf \"{value}\" gesetzt."
 
-#: specialVueFakeDummyForL10nScript.js:1243
+#: specialVueFakeDummyForL10nScript.js:1250
 msgid "Value for \"{settingsKey}\" has been erased."
 msgstr "Der Wert der Einstellung \"{settingsKey}\" wurde gelöscht."
 
-#: specialVueFakeDummyForL10nScript.js:1267
+#: specialVueFakeDummyForL10nScript.js:1274
 msgid "Could not set \"{settingsKey}\" to \"{value}\": {message}"
 msgstr "Konnte \"{settingsKey}\" nicht auf \"{value}\" setzen: {message}"
 
-#: specialVueFakeDummyForL10nScript.js:1269
+#: specialVueFakeDummyForL10nScript.js:1276
 msgid "Could not set \"{settingsKey}\": {message}"
 msgstr "Konnte \"{settingsKey}\" nicht einstellen: {message}"
 
-#: specialVueFakeDummyForL10nScript.js:1388
+#: specialVueFakeDummyForL10nScript.js:1395
 msgid "Synchronizing user backends not yet implemented."
 msgstr ""
 "Die Synchronisierung des Benutzer-Backends ist noch nicht implementiert."
 
-#: specialVueFakeDummyForL10nScript.js:1419
+#: specialVueFakeDummyForL10nScript.js:1426
 msgid "Successfully handled recryption request for {userId}."
 msgstr "Neu-Verschlüsselungs-Anfrage für {userId} erfolgreich bearbeitet."
 
-#: specialVueFakeDummyForL10nScript.js:1434
+#: specialVueFakeDummyForL10nScript.js:1441
 msgid "Could not resolve the recryption request for {userId}: {message}"
 msgstr ""
 "Konnte die Neu-Verschlüsselungs-Anfrage für {userId} nicht abarbeiten: "
 "{message}"
 
-#: specialVueFakeDummyForL10nScript.js:1448
+#: specialVueFakeDummyForL10nScript.js:1455
 msgid "Successfully deleted recryption request for {userId}."
 msgstr "Neu-Verschlüsselungs-Anfrage für {userId} erfolgreich gelöscht."
 
-#: specialVueFakeDummyForL10nScript.js:1459
+#: specialVueFakeDummyForL10nScript.js:1466
 msgid "Could not delete the recryption request for {userId}: {message}"
 msgstr ""
 "Konnte die Neuverschlüsselungs-Anfrage für {userId} nicht löschen: {message}"
 
-#: specialVueFakeDummyForL10nScript.js:1493
+#: specialVueFakeDummyForL10nScript.js:1500
 msgid "No musicians selected, doing nothing."
 msgstr "Keine Personen ausgewählt, mache nichts."
 
-#: specialVueFakeDummyForL10nScript.js:1513
-#: specialVueFakeDummyForL10nScript.js:1583
+#: specialVueFakeDummyForL10nScript.js:1520
+#: specialVueFakeDummyForL10nScript.js:1590
 msgid "Processed user-id {userId}."
 msgstr "Benutzerkennung {userId} erledigt."
 
-#: specialVueFakeDummyForL10nScript.js:1515
-#: specialVueFakeDummyForL10nScript.js:1585
+#: specialVueFakeDummyForL10nScript.js:1522
+#: specialVueFakeDummyForL10nScript.js:1592
 msgid "{failedUsers} users have failed."
 msgstr "{failedUsers} Benutzerkennungen sind fehlgeschlagen."
 
-#: specialVueFakeDummyForL10nScript.js:1530
-#: specialVueFakeDummyForL10nScript.js:1601
+#: specialVueFakeDummyForL10nScript.js:1537
+#: specialVueFakeDummyForL10nScript.js:1608
 msgid "Unable to handle access action: {message}"
 msgstr "Kann die Zugriffs-Kontroll-Aktion nicht ausführen: {message}"
 
-#: specialVueFakeDummyForL10nScript.js:1537
-#: specialVueFakeDummyForL10nScript.js:1608
+#: specialVueFakeDummyForL10nScript.js:1544
+#: specialVueFakeDummyForL10nScript.js:1615
 msgid "Failed after {numUsers} users have been processed successfully."
 msgstr ""
 "Abbruch nachdem {numUsers} Benutzerkennungen erfolgreich bearbeitet wurden."
 
-#: specialVueFakeDummyForL10nScript.js:1539
-#: specialVueFakeDummyForL10nScript.js:1545
-#: specialVueFakeDummyForL10nScript.js:1610
-#: specialVueFakeDummyForL10nScript.js:1616
+#: specialVueFakeDummyForL10nScript.js:1546
+#: specialVueFakeDummyForL10nScript.js:1552
+#: specialVueFakeDummyForL10nScript.js:1617
+#: specialVueFakeDummyForL10nScript.js:1623
 msgid "{failedUsers} were processed unsuccessfully."
 msgstr ""
 "Die Bearbeitung von {failedUsers} Benutzerkennungen ist fehlgeschlagen."
 
-#: specialVueFakeDummyForL10nScript.js:1541
-#: specialVueFakeDummyForL10nScript.js:1612
+#: specialVueFakeDummyForL10nScript.js:1548
+#: specialVueFakeDummyForL10nScript.js:1619
 msgid "{remainingUsers} remain unprocessed."
 msgstr "{remainingUsers} Benutzerkennungen wurden noch nicht bearbeitet."
 
-#: specialVueFakeDummyForL10nScript.js:1543
-#: specialVueFakeDummyForL10nScript.js:1614
+#: specialVueFakeDummyForL10nScript.js:1550
+#: specialVueFakeDummyForL10nScript.js:1621
 msgid "{numUsers} users have been processed successfully."
 msgstr "{numUsers} Benutzerkennungen wurden erfolgreich bearbeitet."
 
-#: specialVueFakeDummyForL10nScript.js:1635
+#: specialVueFakeDummyForL10nScript.js:1642
 msgid "Font cache operation {operation} completed successfully."
 msgstr ""
 "Die Operation {operation} für den Schriftwarten-Speicher wurde erfolgreich "
 "ausgeführt."
 
-#: specialVueFakeDummyForL10nScript.js:1650
+#: specialVueFakeDummyForL10nScript.js:1657
 msgid ""
 "Could not perform the requested font-cache operation \"{operation}\": "
 "{message}"
 msgstr ""
 "Konnte die Schriftarten-Operation \"{operation}\" nicht ausführen: {message}"
 
-#: specialVueFakeDummyForL10nScript.js:1691
+#: specialVueFakeDummyForL10nScript.js:1698
 msgid "Choose the CSV file with the GnuCash accounts tree"
 msgstr "Wähle die CSV-Datei mit den GnuCash-Konten aus."
 
-#: specialVueFakeDummyForL10nScript.js:1699 src/app/dialogs.ts:324
+#: specialVueFakeDummyForL10nScript.js:1706 src/app/dialogs.ts:324
 msgid "Choose {file}"
 msgstr "{file} auswählen"
 
 #. TRANSLATORS src/components/AdminSettings.vue:26
-#: specialVueFakeDummyForL10nScript.js:1722
+#: specialVueFakeDummyForL10nScript.js:1729
 #: src/components/settings/settings-tree.ts:59
 msgid "Camerata DB"
 msgstr "Camerata DB"
 
 #. TRANSLATORS src/components/AdminSettings.vue:35
-#: specialVueFakeDummyForL10nScript.js:1724
+#: specialVueFakeDummyForL10nScript.js:1731
 msgid "User and group backend"
 msgstr "Benutzer- und Gruppen-Backend"
 
 #. TRANSLATORS src/components/AdminSettings.vue:48
-#: specialVueFakeDummyForL10nScript.js:1726
+#: specialVueFakeDummyForL10nScript.js:1733
 msgid "Sychronize User Backends"
 msgstr "Benutzer-Backend synchronisieren"
 
 #. TRANSLATORS src/components/AdminSettings.vue:61
-#: specialVueFakeDummyForL10nScript.js:1728
+#: specialVueFakeDummyForL10nScript.js:1735
 msgid "User Group"
 msgstr "Benutzer-Gruppe"
 
 #. TRANSLATORS src/components/AdminSettings.vue:71
-#: specialVueFakeDummyForL10nScript.js:1730
+#: specialVueFakeDummyForL10nScript.js:1737
 msgid "User Group Admins"
 msgstr "Gruppen-Administratoren"
 
 #. TRANSLATORS src/components/AdminSettings.vue:111
-#: specialVueFakeDummyForL10nScript.js:1732
+#: specialVueFakeDummyForL10nScript.js:1739
 msgid "Create Group"
 msgstr "Gruppe erzeugen"
 
 #. TRANSLATORS src/components/AdminSettings.vue:125
 #. TRANSLATORS src/components/AdminSettings.vue:131
-#: specialVueFakeDummyForL10nScript.js:1734
-#: specialVueFakeDummyForL10nScript.js:1736
+#: specialVueFakeDummyForL10nScript.js:1741
+#: specialVueFakeDummyForL10nScript.js:1743
 msgid "Wiki Name-Space"
 msgstr "Wiki Namensraum"
 
 #. TRANSLATORS src/components/AdminSettings.vue:138
-#: specialVueFakeDummyForL10nScript.js:1738
+#: specialVueFakeDummyForL10nScript.js:1745
 #: src/components/settings/settings-tree.ts:61
 msgid "Configure User Backend"
 msgstr "Konfiguration des Benutzer-Backends"
 
 #. TRANSLATORS src/components/AdminSettings.vue:146
-#: specialVueFakeDummyForL10nScript.js:1740
-#: specialVueFakeDummyForL10nScript.js:1786
+#: specialVueFakeDummyForL10nScript.js:1747
+#: specialVueFakeDummyForL10nScript.js:1793
 msgid "Autoconfigure \"{cloudUserBackend}\" app"
 msgstr "Autokonfiguration für die \"{cloudUserBackend}\"-App vornehmen"
 
 #. TRANSLATORS src/components/AdminSettings.vue:157
-#: specialVueFakeDummyForL10nScript.js:1742
+#: specialVueFakeDummyForL10nScript.js:1749
 #: src/components/settings/settings-tree.ts:65
 msgid "Recryption Requests"
 msgstr "Neuverschlüsselungs-Anfragen"
 
 #. TRANSLATORS src/components/AdminSettings.vue:169
-#: specialVueFakeDummyForL10nScript.js:1744
-#: specialVueFakeDummyForL10nScript.js:1756
+#: specialVueFakeDummyForL10nScript.js:1751
+#: specialVueFakeDummyForL10nScript.js:1763
 msgid "recrypt"
 msgstr "neu verschlüsseln"
 
 #. TRANSLATORS src/components/AdminSettings.vue:172
-#: specialVueFakeDummyForL10nScript.js:1746
-#: specialVueFakeDummyForL10nScript.js:1758
+#: specialVueFakeDummyForL10nScript.js:1753
+#: specialVueFakeDummyForL10nScript.js:1765
 #: templates/fragments/mailing-lists/announcements-list-controls.php:84
 msgid "reject"
 msgstr "zurückweisen"
 
 #. TRANSLATORS src/components/AdminSettings.vue:179
-#: specialVueFakeDummyForL10nScript.js:1748
+#: specialVueFakeDummyForL10nScript.js:1755
 msgid "organizer"
 msgstr "Organisator"
 
 #. TRANSLATORS src/components/AdminSettings.vue:181
-#: specialVueFakeDummyForL10nScript.js:1750
+#: specialVueFakeDummyForL10nScript.js:1757
 msgid "group-admin"
 msgstr "Gruppen-Administrator"
 
 #. TRANSLATORS src/components/AdminSettings.vue:191
-#: specialVueFakeDummyForL10nScript.js:1752
+#: specialVueFakeDummyForL10nScript.js:1759
 msgid "mark/unmark all."
 msgstr "alle aus-/abwählen"
 
 #. TRANSLATORS src/components/AdminSettings.vue:193
-#: specialVueFakeDummyForL10nScript.js:1754
+#: specialVueFakeDummyForL10nScript.js:1761
 msgid "With the marked requests perform the following action:"
 msgstr "Mit den ausgewählten Anfragen die folgende Aktion ausführen:"
 
 #. TRANSLATORS src/components/AdminSettings.vue:205
-#: specialVueFakeDummyForL10nScript.js:1760
+#: specialVueFakeDummyForL10nScript.js:1767
 msgid "No recryption requests are pending."
 msgstr "Keine Neuverschlüsselungs-Anfragen anhängig."
 
 #. TRANSLATORS src/components/AdminSettings.vue:216
 #. TRANSLATORS src/views/FilesTab.vue:131
-#: specialVueFakeDummyForL10nScript.js:1766
-#: specialVueFakeDummyForL10nScript.js:10288
+#: specialVueFakeDummyForL10nScript.js:1773
+#: specialVueFakeDummyForL10nScript.js:10383
 msgid "e.g. Jane Doe"
 msgstr "z.B. Maximiliane Musterfrau"
 
 #. TRANSLATORS src/components/AdminSettings.vue:227
-#: specialVueFakeDummyForL10nScript.js:1768
+#: specialVueFakeDummyForL10nScript.js:1775
 msgid "Restrict User Selection to Project"
 msgstr "Benutzerauswahl auf ein Projekt einschränken"
 
 #. TRANSLATORS src/components/AdminSettings.vue:228
 #. TRANSLATORS src/views/FilesTab.vue:142
-#: specialVueFakeDummyForL10nScript.js:1770
-#: specialVueFakeDummyForL10nScript.js:10292
+#: specialVueFakeDummyForL10nScript.js:1777
+#: specialVueFakeDummyForL10nScript.js:10387
 msgid "e.g. Auvergne2019"
 msgstr "z.B. Auvergne2019"
 
 #. TRANSLATORS src/components/AdminSettings.vue:239
-#: specialVueFakeDummyForL10nScript.js:1772
+#: specialVueFakeDummyForL10nScript.js:1779
 msgid "include disabled accounts"
 msgstr "gesperrte Benutzerkonten einschließen"
 
 #. TRANSLATORS src/components/AdminSettings.vue:248
-#: specialVueFakeDummyForL10nScript.js:1774
+#: specialVueFakeDummyForL10nScript.js:1781
 msgid "include deactivated accounts"
 msgstr "deaktivierte Benutzerkonten einschließen"
 
 #. TRANSLATORS src/components/AdminSettings.vue:255
-#: specialVueFakeDummyForL10nScript.js:1776
+#: specialVueFakeDummyForL10nScript.js:1783
 msgid "Remove the status feedback from the last action."
 msgstr "Die Status-Rückmeldung der letzten Aktion entfernden."
 
 #. TRANSLATORS src/components/AdminSettings.vue:258
-#: specialVueFakeDummyForL10nScript.js:1778
+#: specialVueFakeDummyForL10nScript.js:1785
 msgid "Ok"
 msgstr "Fertig"
 
 #. TRANSLATORS src/components/AdminSettings.vue:267
-#: specialVueFakeDummyForL10nScript.js:1780
+#: specialVueFakeDummyForL10nScript.js:1787
 msgid "With the selected musicians perform the following action:"
 msgstr "Mit den ausgewählten Personen die folgende Aktion ausführen:"
 
 #. TRANSLATORS src/components/AdminSettings.vue:271
-#: specialVueFakeDummyForL10nScript.js:1782
+#: specialVueFakeDummyForL10nScript.js:1789
 msgid "deny access"
 msgstr "Zugriff entziehen"
 
 #. TRANSLATORS src/components/AdminSettings.vue:274
-#: specialVueFakeDummyForL10nScript.js:1784
+#: specialVueFakeDummyForL10nScript.js:1791
 msgid "grant access"
 msgstr "Zugriff gewähren"
 
 #. TRANSLATORS src/components/AdminSettings.vue:311
 #. TRANSLATORS src/components/AdminSettings.vue:317
-#: specialVueFakeDummyForL10nScript.js:1790
-#: specialVueFakeDummyForL10nScript.js:1792
+#: specialVueFakeDummyForL10nScript.js:1797
+#: specialVueFakeDummyForL10nScript.js:1799
 msgid "GnuCash Participant Receivables Account"
 msgstr "GnuCash Teilnehmende-Forderungen-Konto"
 
 #. TRANSLATORS src/components/AdminSettings.vue:318
-#: specialVueFakeDummyForL10nScript.js:1794
+#: specialVueFakeDummyForL10nScript.js:1801
 msgid ""
 "e.g. &quot;assets:receivables:participants:{PERSON}:{PROJECT}:{GENERATOR_TAG}"
 "&quot;."
@@ -15423,13 +15441,13 @@ msgstr ""
 
 #. TRANSLATORS src/components/AdminSettings.vue:323
 #. TRANSLATORS src/components/AdminSettings.vue:329
-#: specialVueFakeDummyForL10nScript.js:1796
-#: specialVueFakeDummyForL10nScript.js:1798
+#: specialVueFakeDummyForL10nScript.js:1803
+#: specialVueFakeDummyForL10nScript.js:1805
 msgid "GnuCash Instrument Insurances Balancing Account"
 msgstr "GnuCash Instrumentversicherung-Ausgleichskonto"
 
 #. TRANSLATORS src/components/AdminSettings.vue:330
-#: specialVueFakeDummyForL10nScript.js:1800
+#: specialVueFakeDummyForL10nScript.js:1807
 msgid ""
 "e.g. &quot;outside-capital:escrow-accounts:insurances:receivables:{BROKER}"
 "&quot;."
@@ -15439,98 +15457,98 @@ msgstr ""
 "{MAKLER}&quot;"
 
 #. TRANSLATORS src/components/AdminSettings.vue:335
-#: specialVueFakeDummyForL10nScript.js:1802
+#: specialVueFakeDummyForL10nScript.js:1809
 msgid "GnuCash Accounts Tree"
 msgstr "GnuCash Kontenhierarchie"
 
 #. TRANSLATORS src/components/AdminSettings.vue:341
-#: specialVueFakeDummyForL10nScript.js:1804
+#: specialVueFakeDummyForL10nScript.js:1811
 msgid "GnuCash Accounts Tree (CSV export)"
 msgstr "GnuCash Kontenhierarchie (CSV export)"
 
 #. TRANSLATORS src/components/AdminSettings.vue:342
-#: specialVueFakeDummyForL10nScript.js:1806
+#: specialVueFakeDummyForL10nScript.js:1813
 msgid "e.g. &quot;{sharedFolder}/finance/ledger/accounts.csv&quot;."
 msgstr "z.B. &quot;{sharedFolder}/Finanzen/Kassenbuch/Konten.csv&quot;."
 
 #. TRANSLATORS src/components/AdminSettings.vue:348
-#: specialVueFakeDummyForL10nScript.js:1808
+#: specialVueFakeDummyForL10nScript.js:1815
 msgid "choose"
 msgstr "auswählen"
 
 #. TRANSLATORS src/components/AdminSettings.vue:363
-#: specialVueFakeDummyForL10nScript.js:1810
+#: specialVueFakeDummyForL10nScript.js:1817
 #: src/components/settings/settings-tree.ts:142
 msgid "Configure Office Fonts for Office Exports"
 msgstr "Schriftarten für den Export der Office-Tabellen konfigurieren."
 
 #. TRANSLATORS src/components/AdminSettings.vue:366
-#: specialVueFakeDummyForL10nScript.js:1812
+#: specialVueFakeDummyForL10nScript.js:1819
 msgid "Font Data Folder"
 msgstr "Schriftarten Daten-Ordner"
 
 #. TRANSLATORS src/components/AdminSettings.vue:388
-#: specialVueFakeDummyForL10nScript.js:1814
+#: specialVueFakeDummyForL10nScript.js:1821
 msgid "Default Font"
 msgstr "Voreinstellung"
 
 #. TRANSLATORS src/components/AdminSettings.vue:393
-#: specialVueFakeDummyForL10nScript.js:1816
+#: specialVueFakeDummyForL10nScript.js:1823
 msgid "Update Font Data"
 msgstr "Schriftarten aktualisieren"
 
 #. TRANSLATORS src/components/AdminSettings.vue:396
-#: specialVueFakeDummyForL10nScript.js:1818
+#: specialVueFakeDummyForL10nScript.js:1825
 msgid "Rescan Font Data"
 msgstr "Erneut nach Schriftarten suchen"
 
 #. TRANSLATORS src/components/AdminSettings.vue:399
-#: specialVueFakeDummyForL10nScript.js:1820
+#: specialVueFakeDummyForL10nScript.js:1827
 msgid "Purge Font Data"
 msgstr "Schriftarten-Daten löschen"
 
 #. TRANSLATORS src/components/AdminSettings.vue:407
-#: specialVueFakeDummyForL10nScript.js:1822
+#: specialVueFakeDummyForL10nScript.js:1829
 #: src/components/settings/settings-tree.ts:143
 msgid "Configure Problem Report Handling"
 msgstr "Fehlerberichte konfigurieren"
 
 #. TRANSLATORS src/components/AdminSettings.vue:413
-#: specialVueFakeDummyForL10nScript.js:1824
+#: specialVueFakeDummyForL10nScript.js:1831
 msgid "Problem Report Email Recipient"
 msgstr "Em@il-Adressat für Fehlerberichte."
 
 #. TRANSLATORS src/components/AdminSettings.vue:438
-#: specialVueFakeDummyForL10nScript.js:1826
+#: specialVueFakeDummyForL10nScript.js:1833
 msgid "Email Verification Code"
 msgstr "Em@il-Bestätigungs-Code"
 
 #. TRANSLATORS src/components/AdminSettings.vue:457
-#: specialVueFakeDummyForL10nScript.js:1828
+#: specialVueFakeDummyForL10nScript.js:1835
 msgid "resend verification code"
 msgstr "Verifikations-Code erneut senden"
 
 #. TRANSLATORS src/components/AdminSettings.vue:465
-#: specialVueFakeDummyForL10nScript.js:1830
+#: specialVueFakeDummyForL10nScript.js:1837
 msgid "cancel verification"
 msgstr "Bestätigung abbrechen"
 
 #. TRANSLATORS src/components/AdminSettings.vue:479
-#: specialVueFakeDummyForL10nScript.js:1832
+#: specialVueFakeDummyForL10nScript.js:1839
 msgid "GitHub Repository for Problem Reports (owner/name)"
 msgstr "GitHub-Repository für Problemberichte (Besitzer/Name)"
 
 #. TRANSLATORS src/components/AdminSettings.vue:487
-#: specialVueFakeDummyForL10nScript.js:1834
+#: specialVueFakeDummyForL10nScript.js:1841
 msgid "GitHub Access Token (set, enter new value to replace)"
 msgstr "GitHub-Zugriffstoken (gesetzt, neuen Wert zum Ersetzen eingeben)"
 
-#: specialVueFakeDummyForL10nScript.js:1834
+#: specialVueFakeDummyForL10nScript.js:1841
 msgid "GitHub Access Token"
 msgstr "GitHub-Zugriffstoken"
 
 #. TRANSLATORS src/components/AdminSettings.vue:496
-#: specialVueFakeDummyForL10nScript.js:1836
+#: specialVueFakeDummyForL10nScript.js:1843
 msgid ""
 "Generate an artificial error, then submit its problem report to test the "
 "configured reporting methods."
@@ -15539,83 +15557,83 @@ msgstr ""
 "die konfigurierten Meldeverfahren zu testen."
 
 #. TRANSLATORS src/components/AdminSettings.vue:499
-#: specialVueFakeDummyForL10nScript.js:1838
+#: specialVueFakeDummyForL10nScript.js:1845
 msgid "Generate Test Error"
 msgstr "Testfehler erzeugen"
 
-#: specialVueFakeDummyForL10nScript.js:1882
+#: specialVueFakeDummyForL10nScript.js:1889
 msgid "Manage Saved Web-Browser History"
 msgstr "Gespeicherte Browserverläufe verwalten"
 
-#: specialVueFakeDummyForL10nScript.js:2018
+#: specialVueFakeDummyForL10nScript.js:2025
 msgid "No data coulde be found."
 msgstr "Es konnten keine Daten gefunden werden."
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:41
-#: specialVueFakeDummyForL10nScript.js:2022
+#: specialVueFakeDummyForL10nScript.js:2029
 msgid "Reload History States"
 msgstr "Browserverläufe neu laden"
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:61
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:124
-#: specialVueFakeDummyForL10nScript.js:2024
-#: specialVueFakeDummyForL10nScript.js:2036
+#: specialVueFakeDummyForL10nScript.js:2031
+#: specialVueFakeDummyForL10nScript.js:2043
 msgid "Active page when the history was saved."
 msgstr "Aktive Seite zum Zeitpunkt des Speicherns des Browserverlaufs."
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:67
 #. TRANSLATORS src/components/ProjectEventsListing.vue:149
-#: specialVueFakeDummyForL10nScript.js:2026
-#: specialVueFakeDummyForL10nScript.js:5870
+#: specialVueFakeDummyForL10nScript.js:2033
+#: specialVueFakeDummyForL10nScript.js:5877
 msgid "Toggle Details"
 msgstr "Details ein- oder ausblenden"
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:84
-#: specialVueFakeDummyForL10nScript.js:2028
+#: specialVueFakeDummyForL10nScript.js:2035
 msgid "Push History"
 msgstr "An aktueller Position anhängen"
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:93
-#: specialVueFakeDummyForL10nScript.js:2030
+#: specialVueFakeDummyForL10nScript.js:2037
 msgid "Replace History"
 msgstr "Browserverlauf ersetzen"
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:102
-#: specialVueFakeDummyForL10nScript.js:2032
+#: specialVueFakeDummyForL10nScript.js:2039
 msgid "Append to Current"
 msgstr "An aktuellen Verlauf anhängen"
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:108
 #. TRANSLATORS src/components/settings/OrchestraSettings.vue:49
-#: specialVueFakeDummyForL10nScript.js:2034
-#: specialVueFakeDummyForL10nScript.js:9189 src/app/sepa-debit-mandate.ts:692
+#: specialVueFakeDummyForL10nScript.js:2041
+#: specialVueFakeDummyForL10nScript.js:9235 src/app/sepa-debit-mandate.ts:692
 #: templates/blog/blogthreads.php:100
 msgid "Delete"
 msgstr "Löschen"
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:133
-#: specialVueFakeDummyForL10nScript.js:2038
+#: specialVueFakeDummyForL10nScript.js:2045
 msgid "Loading form data, please wait ..."
 msgstr "Die Formulardaten werden geladen, bitte warten ..."
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:147
-#: specialVueFakeDummyForL10nScript.js:2040
+#: specialVueFakeDummyForL10nScript.js:2047
 msgid "Show the raw data submitted to the server (expert use)."
 msgstr ""
 "Die Rohdaten anzeigen, die dem Server übermittelt wurden (für Experten)."
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:150
-#: specialVueFakeDummyForL10nScript.js:2042
+#: specialVueFakeDummyForL10nScript.js:2049
 msgid "Hide the raw data submitted to the server."
 msgstr "Die Rohdaten verstecken, die dem Server übermittelt wurden."
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:153
-#: specialVueFakeDummyForL10nScript.js:2044
+#: specialVueFakeDummyForL10nScript.js:2051
 msgid "Data-Record"
 msgstr "Datensatz"
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:77
-#: specialVueFakeDummyForL10nScript.js:2046
+#: specialVueFakeDummyForL10nScript.js:2053
 msgid ""
 "Push the listed items after the current view and navigate to the last active "
 "view of the saved history."
@@ -15625,7 +15643,7 @@ msgstr ""
 "Verlaufs springen."
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:86
-#: specialVueFakeDummyForL10nScript.js:2048
+#: specialVueFakeDummyForL10nScript.js:2055
 msgid ""
 "Replace the current browser history by the listed items and navigate to the "
 "last active view of the saved history."
@@ -15634,7 +15652,7 @@ msgstr ""
 "und zur zuletzt aktiven Seite des gespeicherten Verlaufs springen."
 
 #. TRANSLATORS src/components/BrowserHistoryModal.vue:95
-#: specialVueFakeDummyForL10nScript.js:2050
+#: specialVueFakeDummyForL10nScript.js:2057
 msgid ""
 "Append the listed items at the end of the current browser history and "
 "navigate to the last active view of the saved history."
@@ -15643,20 +15661,20 @@ msgstr ""
 "anhängen und zur zuletzt aktiven Seite des gespeicherten Verlaufs\n"
 "springen."
 
-#: specialVueFakeDummyForL10nScript.js:2138
-#: specialVueFakeDummyForL10nScript.js:2734
-#: specialVueFakeDummyForL10nScript.js:3033 src/app/file-download.ts:29
+#: specialVueFakeDummyForL10nScript.js:2145
+#: specialVueFakeDummyForL10nScript.js:2741
+#: specialVueFakeDummyForL10nScript.js:3040 src/app/file-download.ts:29
 #: templates/emailform/part.emailform.statuspage.php:362
 msgid "unknown error"
 msgstr "irgendein Fehler"
 
-#: specialVueFakeDummyForL10nScript.js:2143
+#: specialVueFakeDummyForL10nScript.js:2150
 msgid "Unable to download the donation receipt with id {receiptId}: {error}."
 msgstr ""
 "Der Spendenbeleg mit der ID {receiptId} konnte nicht heruntergeladen werden: "
 "{error}."
 
-#: specialVueFakeDummyForL10nScript.js:2144
+#: specialVueFakeDummyForL10nScript.js:2151
 msgid ""
 "Unable to download the mail-merge substitutions for donation receipt with id "
 "{receiptId}: {error}."
@@ -15666,165 +15684,165 @@ msgstr ""
 
 #. TRANSLATORS src/components/DonationReceiptsActionMenu.vue:35
 #. TRANSLATORS src/components/ProjectPaymentActionsMenu.vue:34
-#: specialVueFakeDummyForL10nScript.js:2161
-#: specialVueFakeDummyForL10nScript.js:6042
+#: specialVueFakeDummyForL10nScript.js:2168
+#: specialVueFakeDummyForL10nScript.js:6049
 msgid "Download Donation Receipt"
 msgstr "Zuwendungsbestätigung laden"
 
 #. TRANSLATORS src/components/DonationReceiptsActionMenu.vue:45
 #. TRANSLATORS src/components/ProjectPaymentActionsMenu.vue:45
-#: specialVueFakeDummyForL10nScript.js:2163
-#: specialVueFakeDummyForL10nScript.js:6044
+#: specialVueFakeDummyForL10nScript.js:2170
+#: specialVueFakeDummyForL10nScript.js:6051
 msgid "Email Donation Receipt"
 msgstr "Zuwendungsbestätigung per Email"
 
 #. TRANSLATORS src/components/DonationReceiptsActionMenu.vue:55
 #. TRANSLATORS src/components/InvoiceActionsMenu.vue:55
 #. TRANSLATORS src/components/ProjectPaymentActionsMenu.vue:78
-#: specialVueFakeDummyForL10nScript.js:2165
-#: specialVueFakeDummyForL10nScript.js:3066
-#: specialVueFakeDummyForL10nScript.js:6050
+#: specialVueFakeDummyForL10nScript.js:2172
+#: specialVueFakeDummyForL10nScript.js:3073
+#: specialVueFakeDummyForL10nScript.js:6057
 msgid "Download Substitution Data"
 msgstr "Ersetzungsdaten laden"
 
-#: specialVueFakeDummyForL10nScript.js:2188
+#: specialVueFakeDummyForL10nScript.js:2195
 msgid "Remaining Recipients"
 msgstr "Verbleibende Empfänger"
 
-#: specialVueFakeDummyForL10nScript.js:2189
+#: specialVueFakeDummyForL10nScript.js:2196
 msgid "Selected Recipients"
 msgstr "Ausgewählte Empfänger"
 
-#: specialVueFakeDummyForL10nScript.js:2195
+#: specialVueFakeDummyForL10nScript.js:2202
 msgid "Empty list"
 msgstr "Leere Liste"
 
-#: specialVueFakeDummyForL10nScript.js:2197
+#: specialVueFakeDummyForL10nScript.js:2204
 msgid "Filtered"
 msgstr "Suchergebnis"
 
-#: specialVueFakeDummyForL10nScript.js:2197
+#: specialVueFakeDummyForL10nScript.js:2204
 msgid "from"
 msgstr "von"
 
 #. TRANSLATORS src/components/DualListbox.vue:16
 #. TRANSLATORS src/components/DualListbox.vue:17
-#: specialVueFakeDummyForL10nScript.js:2198
-#: specialVueFakeDummyForL10nScript.js:2244
-#: specialVueFakeDummyForL10nScript.js:2246
+#: specialVueFakeDummyForL10nScript.js:2205
+#: specialVueFakeDummyForL10nScript.js:2251
+#: specialVueFakeDummyForL10nScript.js:2253
 msgid "Filter"
 msgstr "Suchbegriff"
 
 #. TRANSLATORS src/components/DualListbox.vue:18
-#: specialVueFakeDummyForL10nScript.js:2248
+#: specialVueFakeDummyForL10nScript.js:2255
 msgid "show all"
 msgstr "alle anzeigen"
 
 #. TRANSLATORS src/components/DualListbox.vue:34
-#: specialVueFakeDummyForL10nScript.js:2250
+#: specialVueFakeDummyForL10nScript.js:2257
 msgid "Select all"
 msgstr "Alle auswählen "
 
-#: specialVueFakeDummyForL10nScript.js:2250
+#: specialVueFakeDummyForL10nScript.js:2257
 msgid "Remove all"
 msgstr "Alle entfernen"
 
 #. TRANSLATORS src/components/DualListbox.vue:40
-#: specialVueFakeDummyForL10nScript.js:2252
+#: specialVueFakeDummyForL10nScript.js:2259
 msgid "Click on the names to move the respective person to the other box"
 msgstr ""
 "Bitte die Namen anklicken, um den jeweiligen Adressaten in den anderen "
 "Kasten zu schieben."
 
-#: specialVueFakeDummyForL10nScript.js:2274
+#: specialVueFakeDummyForL10nScript.js:2281
 msgid "Message Composition"
 msgstr "Verfassen der Nachricht"
 
-#: specialVueFakeDummyForL10nScript.js:2275
+#: specialVueFakeDummyForL10nScript.js:2282
 msgid "Status and Preview"
 msgstr "Vorschau und Fehler-Infos"
 
 #. TRANSLATORS src/components/EmailFormEnvelope.vue:43
-#: specialVueFakeDummyForL10nScript.js:2337
-#: specialVueFakeDummyForL10nScript.js:2403
+#: specialVueFakeDummyForL10nScript.js:2344
+#: specialVueFakeDummyForL10nScript.js:2410
 msgid "Email Form"
 msgstr "Em@il Formular"
 
-#: specialVueFakeDummyForL10nScript.js:2337
-#: specialVueFakeDummyForL10nScript.js:3628
-#: specialVueFakeDummyForL10nScript.js:5097 src/app/user-manual.ts:55
+#: specialVueFakeDummyForL10nScript.js:2344
+#: specialVueFakeDummyForL10nScript.js:3635
+#: specialVueFakeDummyForL10nScript.js:5104 src/app/user-manual.ts:55
 msgid "User Manual: {section}"
 msgstr "Benutzerhandbuch: {section}"
 
 #. TRANSLATORS src/components/EmailFormEnvelope.vue:20
-#: specialVueFakeDummyForL10nScript.js:2399
+#: specialVueFakeDummyForL10nScript.js:2406
 msgid "Minimize"
 msgstr "Minimieren"
 
 #. TRANSLATORS src/components/EmailFormEnvelope.vue:28
-#: specialVueFakeDummyForL10nScript.js:2401 src/app/sepa-debit-mandate.ts:683
+#: specialVueFakeDummyForL10nScript.js:2408 src/app/sepa-debit-mandate.ts:683
 msgid "Close"
 msgstr "Schließen"
 
 #. TRANSLATORS src/components/EmailFormEnvelope.vue:59
-#: specialVueFakeDummyForL10nScript.js:2405
+#: specialVueFakeDummyForL10nScript.js:2412
 msgid "Manual"
 msgstr "Handbuch"
 
 #. TRANSLATORS src/components/EmailFormEnvelope.vue:61
-#: specialVueFakeDummyForL10nScript.js:2407
+#: specialVueFakeDummyForL10nScript.js:2414
 msgid "Manual (other tab)"
 msgstr "Handbuch (anderes Fenster/Tab)"
 
 #. TRANSLATORS src/components/EmailFormEnvelope.vue:64
 #. TRANSLATORS src/components/LegacyWrapper.vue:86
 #. TRANSLATORS src/components/ProjectEventsListing.vue:114
-#: specialVueFakeDummyForL10nScript.js:2409
-#: specialVueFakeDummyForL10nScript.js:4054
-#: specialVueFakeDummyForL10nScript.js:5864
+#: specialVueFakeDummyForL10nScript.js:2416
+#: specialVueFakeDummyForL10nScript.js:4061
+#: specialVueFakeDummyForL10nScript.js:5871
 msgid "Manual (popup)"
 msgstr "Handbuch (dieses Fenster, Popup)"
 
 #. TRANSLATORS src/components/EmailFormEnvelope.vue:116
-#: specialVueFakeDummyForL10nScript.js:2411
+#: specialVueFakeDummyForL10nScript.js:2418
 msgid "Cancel upload"
 msgstr "Hochladen abbrechen"
 
 #. TRANSLATORS src/components/EmailFormEnvelope.vue:127
-#: specialVueFakeDummyForL10nScript.js:2413
+#: specialVueFakeDummyForL10nScript.js:2420
 msgid "Message Delivery"
 msgstr "Sendevorgang"
 
-#: specialVueFakeDummyForL10nScript.js:2413
+#: specialVueFakeDummyForL10nScript.js:2420
 msgid "Copy to Sent"
 msgstr "Privatkopie"
 
-#: specialVueFakeDummyForL10nScript.js:2424
+#: specialVueFakeDummyForL10nScript.js:2431
 msgid "Restore {title}"
 msgstr "{title} wiederherstellen"
 
-#: specialVueFakeDummyForL10nScript.js:2496
-#: specialVueFakeDummyForL10nScript.js:2858
+#: specialVueFakeDummyForL10nScript.js:2503
+#: specialVueFakeDummyForL10nScript.js:2865
 msgid "close details view"
 msgstr "Detailansicht schließen"
 
-#: specialVueFakeDummyForL10nScript.js:2624
+#: specialVueFakeDummyForL10nScript.js:2631
 msgid "Personal Comments by {user}"
 msgstr "Eigene Kommentare von {user}"
 
-#: specialVueFakeDummyForL10nScript.js:2625
+#: specialVueFakeDummyForL10nScript.js:2632
 msgid "No comment."
 msgstr "Kein Kommentar"
 
-#: specialVueFakeDummyForL10nScript.js:2634
+#: specialVueFakeDummyForL10nScript.js:2641
 msgid "Data Record"
 msgstr "Datensatz"
 
-#: specialVueFakeDummyForL10nScript.js:2642
+#: specialVueFakeDummyForL10nScript.js:2649
 msgid "You cannot change this part of the report."
 msgstr "Diesen Teil des Berichts kannst Du nicht ändern."
 
-#: specialVueFakeDummyForL10nScript.js:2707
+#: specialVueFakeDummyForL10nScript.js:2714
 msgid ""
 "Your comment has already been submitted with the following notification: "
 "{notification}."
@@ -15832,127 +15850,127 @@ msgstr ""
 "Deine Kommentare wurden bereits übermittelt mit der folgenden\n"
 "Rückmeldung: {notification}."
 
-#: specialVueFakeDummyForL10nScript.js:2719
+#: specialVueFakeDummyForL10nScript.js:2726
 msgid "Your problem-report has been submitted."
 msgstr "Dein Fehlerbericht wurde abgeschickt."
 
-#: specialVueFakeDummyForL10nScript.js:2736
+#: specialVueFakeDummyForL10nScript.js:2743
 msgid "Could not submit the problem report: \"{errorString}\"."
 msgstr "Konnten den Fehlerbericht nicht senden: \"{errorString}\"."
 
 #. TRANSLATORS src/components/ErrorPage.vue:44
-#: specialVueFakeDummyForL10nScript.js:2779
+#: specialVueFakeDummyForL10nScript.js:2786
 msgid "Error Details"
 msgstr "Fehler-Details"
 
 #. TRANSLATORS src/components/ErrorPage.vue:61
 #. TRANSLATORS src/components/HtmlErrorModal.vue:37
 #. TRANSLATORS src/components/LogEntry/LogDetailsModal.vue:16
-#: specialVueFakeDummyForL10nScript.js:2781
-#: specialVueFakeDummyForL10nScript.js:2929
-#: specialVueFakeDummyForL10nScript.js:4327
+#: specialVueFakeDummyForL10nScript.js:2788
+#: specialVueFakeDummyForL10nScript.js:2936
+#: specialVueFakeDummyForL10nScript.js:4334
 msgid "report error"
 msgstr "Fehler berichten"
 
 #. TRANSLATORS src/components/ErrorPage.vue:72
-#: specialVueFakeDummyForL10nScript.js:2783
+#: specialVueFakeDummyForL10nScript.js:2790
 msgid "show details"
 msgstr "Einzelheiten anzeigen"
 
 #. TRANSLATORS src/components/ErrorPage.vue:79
-#: specialVueFakeDummyForL10nScript.js:2785 src/toolkit/util/dialog-alert.ts:23
+#: specialVueFakeDummyForL10nScript.js:2792 src/toolkit/util/dialog-alert.ts:23
 #: templates/fragments/projects/project-mailing-list.php:95
 msgid "close"
 msgstr "Schließen"
 
 #. TRANSLATORS src/components/ErrorPage.vue:87
-#: specialVueFakeDummyForL10nScript.js:2787
+#: specialVueFakeDummyForL10nScript.js:2794
 msgid "go to previous page"
 msgstr "zur vorherigen Seite gehen"
 
 #. TRANSLATORS src/components/ErrorPage.vue:95
-#: specialVueFakeDummyForL10nScript.js:2789
+#: specialVueFakeDummyForL10nScript.js:2796
 msgid "try to reload"
 msgstr "Seite neu laden"
 
 #. TRANSLATORS src/components/ErrorPage.vue:106
-#: specialVueFakeDummyForL10nScript.js:2791
+#: specialVueFakeDummyForL10nScript.js:2798
 msgid "AXIOS ERROR WITH RESPONSE DATA"
 msgstr "AXIOS-Fehler mit Antwortdaten"
 
 #. TRANSLATORS src/components/ErrorPage.vue:110
-#: specialVueFakeDummyForL10nScript.js:2793
+#: specialVueFakeDummyForL10nScript.js:2800
 msgid "AXIOS ERROR WITHOUT RESPONSE DATA"
 msgstr "AXIOS-Fehler ohne Antwortdaten"
 
 #. TRANSLATORS src/components/ErrorPage.vue:114
-#: specialVueFakeDummyForL10nScript.js:2795
+#: specialVueFakeDummyForL10nScript.js:2802
 msgid "FRONTEND ERROR"
 msgstr "Fehler im Web-Frontend"
 
 #. TRANSLATORS src/components/ErrorPage.vue:118
-#: specialVueFakeDummyForL10nScript.js:2797
+#: specialVueFakeDummyForL10nScript.js:2804
 msgid "jQuery AJAX ERROR WITH RESPONSE DATA"
 msgstr "jQuery AJAX-Fehler mit Antwort-Daten"
 
 #. TRANSLATORS src/components/ErrorPage.vue:122
-#: specialVueFakeDummyForL10nScript.js:2799
+#: specialVueFakeDummyForL10nScript.js:2806
 msgid "jQuery AJAX ERROR WITHOUT RESPONSE DATA"
 msgstr "jQuery-AJAX-Fehler ohne Antwortdaten"
 
 #. TRANSLATORS src/components/ErrorPage.vue:125
-#: specialVueFakeDummyForL10nScript.js:2801
+#: specialVueFakeDummyForL10nScript.js:2808
 msgid "UNKNOWN ERROR"
 msgstr "Unspezifizierbarer Fehler"
 
 #. TRANSLATORS src/components/ErrorPage.vue:163
-#: specialVueFakeDummyForL10nScript.js:2809
+#: specialVueFakeDummyForL10nScript.js:2816
 msgid "Modify the comment of the problem report."
 msgstr "Den Kommentar des Fehlerberichts abändern."
 
 #. TRANSLATORS src/components/ErrorPage.vue:174
-#: specialVueFakeDummyForL10nScript.js:2811
+#: specialVueFakeDummyForL10nScript.js:2818
 msgid "Close the problem report page."
 msgstr "Den Ansicht mit dem Fehlerbericht schließen."
 
 #. TRANSLATORS src/components/ErrorPage.vue:183
-#: specialVueFakeDummyForL10nScript.js:2813
+#: specialVueFakeDummyForL10nScript.js:2820
 msgid "Optional Comment"
 msgstr "Fakultativer Kommentar"
 
 #. TRANSLATORS src/components/ErrorPage.vue:185
-#: specialVueFakeDummyForL10nScript.js:2815
+#: specialVueFakeDummyForL10nScript.js:2822
 msgid "You can optionally add comments. Markdown is supported."
 msgstr ""
 "Du kannst fakultative Kommentare hinzufügen. Markdown wird unterstützt."
 
 #. TRANSLATORS src/components/ErrorPage.vue:186
-#: specialVueFakeDummyForL10nScript.js:2817
+#: specialVueFakeDummyForL10nScript.js:2824
 msgid "manual"
 msgstr "Handbuch"
 
 #. TRANSLATORS src/components/ErrorPage.vue:187
-#: specialVueFakeDummyForL10nScript.js:2819
+#: specialVueFakeDummyForL10nScript.js:2826
 msgid "A preview of the error report is shown below."
 msgstr "Eine Vorschau des Fehlerberichts findet sich unten."
 
 #. TRANSLATORS src/components/ErrorPage.vue:194
-#: specialVueFakeDummyForL10nScript.js:2821
+#: specialVueFakeDummyForL10nScript.js:2828
 msgid "Please add your personal notes here."
 msgstr "Eigene Anmerkungen gerne hier einfügen."
 
 #. TRANSLATORS src/components/ErrorPage.vue:196
-#: specialVueFakeDummyForL10nScript.js:2823
+#: specialVueFakeDummyForL10nScript.js:2830
 msgid "Preview"
 msgstr "Vorschau"
 
 #. TRANSLATORS src/components/ErrorPage.vue:205
-#: specialVueFakeDummyForL10nScript.js:2825
+#: specialVueFakeDummyForL10nScript.js:2832
 msgid "Public GitHub Issue"
 msgstr "Öffentliches GitHub-Issue"
 
 #. TRANSLATORS src/components/ErrorPage.vue:207
-#: specialVueFakeDummyForL10nScript.js:2827
+#: specialVueFakeDummyForL10nScript.js:2834
 msgid ""
 "The report is additionally published as issue in a public GitHub repository. "
 "Personal data has been removed automatically as far as possible, you are "
@@ -15965,22 +15983,22 @@ msgstr ""
 "Bitte prüfen Sie den folgenden Text, er entspricht genau dem, was "
 "veröffentlicht wird."
 
-#: specialVueFakeDummyForL10nScript.js:2855
+#: specialVueFakeDummyForL10nScript.js:2862
 msgid "Sorry, an Error Occurred"
 msgstr "'Tschuldigung, da gab es einen Fehler"
 
 #. TRANSLATORS src/components/HtmlErrorModal.vue:31
-#: specialVueFakeDummyForL10nScript.js:2927
+#: specialVueFakeDummyForL10nScript.js:2934
 msgid "An Error Occurred"
 msgstr "'Tschuldigung, da gab es einen Fehler"
 
-#: specialVueFakeDummyForL10nScript.js:3037
+#: specialVueFakeDummyForL10nScript.js:3044
 msgid ""
 "Unable to download the invoice with invoice-number {invoiceNumber}: {error}."
 msgstr ""
 "Kann die Rechnung zur Rechnungsnummer {invoiceNumber} nicht laden: {error}."
 
-#: specialVueFakeDummyForL10nScript.js:3038
+#: specialVueFakeDummyForL10nScript.js:3045
 msgid ""
 "Unable to download the mail-merge substituions for invoice-number "
 "{invoiceNumber}: {error}."
@@ -15989,351 +16007,351 @@ msgstr ""
 "nicht laden: {error}."
 
 #. TRANSLATORS src/components/InvoiceActionsMenu.vue:35
-#: specialVueFakeDummyForL10nScript.js:3062
+#: specialVueFakeDummyForL10nScript.js:3069
 msgid "Download Standard Invoice"
 msgstr "Standard Rechnung laden"
 
 #. TRANSLATORS src/components/InvoiceActionsMenu.vue:45
-#: specialVueFakeDummyForL10nScript.js:3064
+#: specialVueFakeDummyForL10nScript.js:3071
 msgid "Email Standard Invoice"
 msgstr "Standard-Rechnung per Email"
 
-#: specialVueFakeDummyForL10nScript.js:3405
+#: specialVueFakeDummyForL10nScript.js:3412
 msgid "Query has been copied to the clipboard."
 msgstr "Die Abfrage wurde in die Zwischenablage kopiert."
 
-#: specialVueFakeDummyForL10nScript.js:3408
+#: specialVueFakeDummyForL10nScript.js:3415
 msgid "Failed copying query to the clipboard: {error}."
 msgstr ""
 "Die Abfrage konnte nicht in die Zwischenablage kopiert werden: {error}."
 
 #. TRANSLATORS src/components/LegacyQueryLogModal.vue:35
-#: specialVueFakeDummyForL10nScript.js:3414
+#: specialVueFakeDummyForL10nScript.js:3421
 msgid "Legacy Sql Query Log"
 msgstr "SQL Altlast-Abfrage-Protokoll"
 
 #. TRANSLATORS src/components/LegacyQueryLogModal.vue:47
-#: specialVueFakeDummyForL10nScript.js:3416
+#: specialVueFakeDummyForL10nScript.js:3423
 msgid "SQL Query"
 msgstr "SQL Abfrage"
 
 #. TRANSLATORS src/components/LegacyQueryLogModal.vue:54
-#: specialVueFakeDummyForL10nScript.js:3418
-#: specialVueFakeDummyForL10nScript.js:3420
+#: specialVueFakeDummyForL10nScript.js:3425
+#: specialVueFakeDummyForL10nScript.js:3427
 msgid "Copy to Clipboard"
 msgstr "In die Zwischenablage kopieren"
 
-#: specialVueFakeDummyForL10nScript.js:3692
+#: specialVueFakeDummyForL10nScript.js:3699
 msgid "Error updating legacy route from {template} to {newTemplate}."
 msgstr "Fehler beim Ändern der App-Route von {template} auf {newTemplate}."
 
-#: specialVueFakeDummyForL10nScript.js:3786
+#: specialVueFakeDummyForL10nScript.js:3793
 msgid "Error loading view \"{template}\"."
 msgstr "Fehler beim Laden der Ansicht \"{template}\"."
 
-#: specialVueFakeDummyForL10nScript.js:3893
+#: specialVueFakeDummyForL10nScript.js:3900
 msgid "Error synchronizing history state for template \"{template}\"."
 msgstr ""
 "Fehler beim Synchronisieren der Browser-Historie für das Template "
 "\"{template}\"."
 
-#: specialVueFakeDummyForL10nScript.js:4003
+#: specialVueFakeDummyForL10nScript.js:4010
 msgid "An error occured during communication with the server."
 msgstr ""
 "Es ist ein Fehler während der Kommunikation mit dem Server aufgetreten."
 
 #. TRANSLATORS src/components/LegacyWrapper.vue:28
-#: specialVueFakeDummyForL10nScript.js:4042
+#: specialVueFakeDummyForL10nScript.js:4049
 msgid "Navigate to the previous view in the browser history stack."
 msgstr "Zurück zur vorigen Ansicht in der Seiten-Historie."
 
 #. TRANSLATORS src/components/LegacyWrapper.vue:39
-#: specialVueFakeDummyForL10nScript.js:4044
+#: specialVueFakeDummyForL10nScript.js:4051
 msgid "Reload the current view."
 msgstr "Aktuelle Ansicht neu laden."
 
 #. TRANSLATORS src/components/LegacyWrapper.vue:49
-#: specialVueFakeDummyForL10nScript.js:4046
+#: specialVueFakeDummyForL10nScript.js:4053
 msgid "Navigate to the next view in the browser history stack."
 msgstr "Zur nächsten Ansicht in der Seiten-Historie wechseln."
 
 #. TRANSLATORS src/components/LegacyWrapper.vue:59
-#: specialVueFakeDummyForL10nScript.js:4048
+#: specialVueFakeDummyForL10nScript.js:4055
 msgid "Go to the start page of the app."
 msgstr "Zur Startseite der App springen."
 
 #. TRANSLATORS src/components/LegacyWrapper.vue:75
-#: specialVueFakeDummyForL10nScript.js:4050
+#: specialVueFakeDummyForL10nScript.js:4057
 msgid "Tooltips"
 msgstr "Kontext-Hilfe"
 
 #. TRANSLATORS src/components/LegacyWrapper.vue:81
 #. TRANSLATORS src/components/ProjectEventsListing.vue:106
-#: specialVueFakeDummyForL10nScript.js:4052
-#: specialVueFakeDummyForL10nScript.js:5862
+#: specialVueFakeDummyForL10nScript.js:4059
+#: specialVueFakeDummyForL10nScript.js:5869
 msgid "Manual (other tab or window)"
 msgstr "Handbuch (anderes Fenster/Tab)"
 
-#: specialVueFakeDummyForL10nScript.js:4287
-#: specialVueFakeDummyForL10nScript.js:4296
+#: specialVueFakeDummyForL10nScript.js:4294
+#: specialVueFakeDummyForL10nScript.js:4303
 msgid "Log entry successfully copied"
 msgstr "Protokolleintrag erfolgreich kopiert"
 
 #. TRANSLATORS src/components/LogEntry/LogDetailsModal.vue:36
-#: specialVueFakeDummyForL10nScript.js:4329
+#: specialVueFakeDummyForL10nScript.js:4336
 msgid "Level"
 msgstr "Stufe"
 
 #. TRANSLATORS src/components/LogEntry/LogDetailsModal.vue:38
-#: specialVueFakeDummyForL10nScript.js:4331
+#: specialVueFakeDummyForL10nScript.js:4338
 msgid "App"
 msgstr "App"
 
 #. TRANSLATORS src/components/LogEntry/LogDetailsModal.vue:40
-#: specialVueFakeDummyForL10nScript.js:4333
+#: specialVueFakeDummyForL10nScript.js:4340
 msgid "No app in context"
 msgstr "Keine App im Kontext"
 
 #. TRANSLATORS src/components/LogEntry/LogDetailsModal.vue:42
-#: specialVueFakeDummyForL10nScript.js:4335
+#: specialVueFakeDummyForL10nScript.js:4342
 msgid "Time"
 msgstr "Zeit"
 
 #. TRANSLATORS src/components/LogEntry/LogDetailsModal.vue:45
 #. TRANSLATORS src/components/LogEntry/LogDetailsModal.vue:49
-#: specialVueFakeDummyForL10nScript.js:4337
-#: specialVueFakeDummyForL10nScript.js:4339
+#: specialVueFakeDummyForL10nScript.js:4344
+#: specialVueFakeDummyForL10nScript.js:4346
 msgid "Copy raw entry"
 msgstr "Roheintrag kopieren"
 
 #. TRANSLATORS src/components/LogEntry/LogDetailsModal.vue:51
 #. TRANSLATORS src/components/LogEntry/LogDetailsModal.vue:55
-#: specialVueFakeDummyForL10nScript.js:4341
-#: specialVueFakeDummyForL10nScript.js:4343
+#: specialVueFakeDummyForL10nScript.js:4348
+#: specialVueFakeDummyForL10nScript.js:4350
 msgid "Copy formatted entry"
 msgstr "Formatierten Eintrag kopieren"
 
 #. TRANSLATORS src/components/LogEntry/LogDetailsModal.vue:61
-#: specialVueFakeDummyForL10nScript.js:4345
+#: specialVueFakeDummyForL10nScript.js:4352
 msgid "Hide exception details"
 msgstr "Ausnahmedetails ausblenden"
 
-#: specialVueFakeDummyForL10nScript.js:4345
+#: specialVueFakeDummyForL10nScript.js:4352
 msgid "View exception details"
 msgstr "Ausnahmedetails anzeigen"
 
 #. TRANSLATORS src/components/LogEntry/LogDetailsModal.vue:72
-#: specialVueFakeDummyForL10nScript.js:4347
+#: specialVueFakeDummyForL10nScript.js:4354
 msgid "Raw log entry"
 msgstr "Roh-Protokoll Eintrag"
 
-#: specialVueFakeDummyForL10nScript.js:4376
+#: specialVueFakeDummyForL10nScript.js:4383
 msgid "Caused by {exception}"
 msgstr "Verursacht von {exception}"
 
 #. TRANSLATORS src/components/LogEntry/exception/TraceLine.vue:10
-#: specialVueFakeDummyForL10nScript.js:4426
+#: specialVueFakeDummyForL10nScript.js:4433
 msgid "Line {line}"
 msgstr "Zeile {line}"
 
-#: specialVueFakeDummyForL10nScript.js:4500
+#: specialVueFakeDummyForL10nScript.js:4507
 msgid "Unable to save personal setting."
 msgstr "Kann die persönlichen Einstellungen leider nicht speichern."
 
-#: specialVueFakeDummyForL10nScript.js:4539
+#: specialVueFakeDummyForL10nScript.js:4546
 msgid "Unable to download table in format \"{format}\"."
 msgstr "Die Tabelle konnte nicht im Format „{format}“ heruntergeladen werden."
 
 #. TRANSLATORS src/components/PmeExportMenu.vue:18
-#: specialVueFakeDummyForL10nScript.js:4549
+#: specialVueFakeDummyForL10nScript.js:4556
 msgid "Excel Export"
 msgstr "\"Excel\" Export"
 
 #. TRANSLATORS src/components/PmeExportMenu.vue:26
-#: specialVueFakeDummyForL10nScript.js:4551
+#: specialVueFakeDummyForL10nScript.js:4558
 msgid "CSV Export"
 msgstr "CSV Export"
 
-#: specialVueFakeDummyForL10nScript.js:4795
+#: specialVueFakeDummyForL10nScript.js:4802
 msgid "Project Wiki for {projectName}"
 msgstr "Wiki Projekt-Seite für {projectName}"
 
 #. TRANSLATORS src/components/ProjectActionsMenu.vue:68
-#: specialVueFakeDummyForL10nScript.js:4842
+#: specialVueFakeDummyForL10nScript.js:4849
 msgid "Project Files"
 msgstr "Projekt-Dateien"
 
 #. TRANSLATORS src/components/ProjectActionsMenu.vue:79
-#: specialVueFakeDummyForL10nScript.js:4844
+#: specialVueFakeDummyForL10nScript.js:4851
 msgid "Project Notes"
 msgstr "Projekt-Notizen"
 
 #. TRANSLATORS src/components/ProjectActionsMenu.vue:90
-#: specialVueFakeDummyForL10nScript.js:4846
+#: specialVueFakeDummyForL10nScript.js:4853
 msgid "Events"
 msgstr "Termine"
 
 #. TRANSLATORS src/components/ProjectActionsMenu.vue:113
-#: specialVueFakeDummyForL10nScript.js:4850
+#: specialVueFakeDummyForL10nScript.js:4857
 msgid "Business Contacts / Associates"
 msgstr "Geschäftskontakte und Assoziierte"
 
 #. TRANSLATORS src/components/ProjectActionsMenu.vue:123
-#: specialVueFakeDummyForL10nScript.js:4852
+#: specialVueFakeDummyForL10nScript.js:4859
 msgid "Debit Mandates"
 msgstr "Lastschriftmandate"
 
 #. TRANSLATORS src/components/ProjectActionsMenu.vue:133
-#: specialVueFakeDummyForL10nScript.js:4854
+#: specialVueFakeDummyForL10nScript.js:4861
 msgid "Payments"
 msgstr "Zahlungen"
 
 #. TRANSLATORS src/components/ProjectActionsMenu.vue:152
-#: specialVueFakeDummyForL10nScript.js:4858
+#: specialVueFakeDummyForL10nScript.js:4865
 msgid "Financial Balance"
 msgstr "Gewinn-/Verlustrechung"
 
-#: specialVueFakeDummyForL10nScript.js:5097
+#: specialVueFakeDummyForL10nScript.js:5104
 #: templates/emailform/part.emailform.composer.php:336
 msgid "Project Events"
 msgstr "Projekt-Termine"
 
-#: specialVueFakeDummyForL10nScript.js:5408
+#: specialVueFakeDummyForL10nScript.js:5415
 msgid "{startDate}, until {endTime}"
 msgstr "{startDate}, bis {endTime}"
 
-#: specialVueFakeDummyForL10nScript.js:5560
+#: specialVueFakeDummyForL10nScript.js:5567
 msgid "Unable to export selected events."
 msgstr "Kann die ausgewählten Termine nicht exportieren."
 
-#: specialVueFakeDummyForL10nScript.js:5662
+#: specialVueFakeDummyForL10nScript.js:5669
 msgid "Unable to modify the absence field."
 msgstr "Kann das Abwesenheitsfeld nicht modifizieren."
 
-#: specialVueFakeDummyForL10nScript.js:5705
+#: specialVueFakeDummyForL10nScript.js:5712
 msgid "Unable to detach events from the project."
 msgstr "Kann die Termine nicht vom Projekt lösen."
 
-#: specialVueFakeDummyForL10nScript.js:5781
+#: specialVueFakeDummyForL10nScript.js:5788
 msgid "Unable to delete events."
 msgstr "Kann die Termine nicht löschen."
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:26
-#: specialVueFakeDummyForL10nScript.js:5848
+#: specialVueFakeDummyForL10nScript.js:5855
 msgid "{name} - Appointments"
 msgstr "{name} - Termine"
 
-#: specialVueFakeDummyForL10nScript.js:5848
+#: specialVueFakeDummyForL10nScript.js:5855
 msgid "Appointments"
 msgstr "Termine"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:37
-#: specialVueFakeDummyForL10nScript.js:5850
+#: specialVueFakeDummyForL10nScript.js:5857
 msgid "create a new appointment"
 msgstr "Einen neuen Termin erstellen"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:57
-#: specialVueFakeDummyForL10nScript.js:5852
+#: specialVueFakeDummyForL10nScript.js:5859
 msgid "mark all events"
 msgstr "alle Termine markieren"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:66
-#: specialVueFakeDummyForL10nScript.js:5854
+#: specialVueFakeDummyForL10nScript.js:5861
 msgid "unmark all events"
 msgstr "alle Markierungen entfernen"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:75
-#: specialVueFakeDummyForL10nScript.js:5856
+#: specialVueFakeDummyForL10nScript.js:5863
 msgid "open email editor"
 msgstr "Termin-Editor öffnen"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:85
-#: specialVueFakeDummyForL10nScript.js:5860
+#: specialVueFakeDummyForL10nScript.js:5867
 msgid "export events"
 msgstr "Termine exportieren"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:120
-#: specialVueFakeDummyForL10nScript.js:5866
+#: specialVueFakeDummyForL10nScript.js:5873
 msgid "reload the project appointments"
 msgstr "Projekt-Termine neu laden"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:134
-#: specialVueFakeDummyForL10nScript.js:5868
+#: specialVueFakeDummyForL10nScript.js:5875
 msgid "no events"
 msgstr "keine Termine"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:166
-#: specialVueFakeDummyForL10nScript.js:5874
+#: specialVueFakeDummyForL10nScript.js:5881
 msgid "select a year"
 msgstr "Jahr auswählen"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:182
-#: specialVueFakeDummyForL10nScript.js:5876
+#: specialVueFakeDummyForL10nScript.js:5883
 msgid "detached"
 msgstr "losgelöst"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:218
-#: specialVueFakeDummyForL10nScript.js:5878
+#: specialVueFakeDummyForL10nScript.js:5885
 msgid "act only on this event"
 msgstr "nur dieser Termin"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:228
-#: specialVueFakeDummyForL10nScript.js:5880
+#: specialVueFakeDummyForL10nScript.js:5887
 msgid "act on the event series"
 msgstr "Terminserie"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:238
-#: specialVueFakeDummyForL10nScript.js:5882
+#: specialVueFakeDummyForL10nScript.js:5889
 msgid "act on all related events"
 msgstr "alle zugehörigen Termine"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:251
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Service\EventsService::RECORD_ABSENCE_CATEGORY = 'record absence';
-#: specialVueFakeDummyForL10nScript.js:5884 lib/Service/EventsService.php:1278
+#: specialVueFakeDummyForL10nScript.js:5891 lib/Service/EventsService.php:1278
 #, php-format
 msgid "record absence"
 msgstr "Abwesenheit erfassen"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:265
-#: specialVueFakeDummyForL10nScript.js:5886
+#: specialVueFakeDummyForL10nScript.js:5893
 msgid "mark for download / em@il"
 msgstr "markieren für Em@il / Export"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:286
-#: specialVueFakeDummyForL10nScript.js:5890
-#: specialVueFakeDummyForL10nScript.js:5892
+#: specialVueFakeDummyForL10nScript.js:5897
+#: specialVueFakeDummyForL10nScript.js:5899
 msgid "open in calendar-app"
 msgstr "in der Kalender-App öffnen"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:307
-#: specialVueFakeDummyForL10nScript.js:5894
+#: specialVueFakeDummyForL10nScript.js:5901
 #: templates/fragments/projects/project-mailing-list.php:113
 msgid "delete"
 msgstr "löschen"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:318
-#: specialVueFakeDummyForL10nScript.js:5896
+#: specialVueFakeDummyForL10nScript.js:5903
 msgid "detach from project"
 msgstr "vom Projekt lösen"
 
 #. TRANSLATORS src/components/ProjectEventsListing.vue:329
-#: specialVueFakeDummyForL10nScript.js:5898
+#: specialVueFakeDummyForL10nScript.js:5905
 msgid "reattach to project"
 msgstr "mit dem Projekt verknüpfen"
 
-#: specialVueFakeDummyForL10nScript.js:5993
-#: specialVueFakeDummyForL10nScript.js:5999
+#: specialVueFakeDummyForL10nScript.js:6000
+#: specialVueFakeDummyForL10nScript.js:6006
 msgid "Sending receipts by email is not yet supported."
 msgstr ""
 "Das Versenden von Quittungen per Email wird derzeit noch nicht unterstützt."
 
-#: specialVueFakeDummyForL10nScript.js:6029
+#: specialVueFakeDummyForL10nScript.js:6036
 msgid ""
 "Unable to download the receipt for the payment with id {paymentId}: {error}."
 msgstr "Kann die Quittung zur Zahlungs-Id {paymentId} nicht laden: {error}."
 
-#: specialVueFakeDummyForL10nScript.js:6030
+#: specialVueFakeDummyForL10nScript.js:6037
 msgid ""
 "Unable to download the mail-merge substituions for the payment with id "
 "{paymentId}: {error}."
@@ -16342,17 +16360,17 @@ msgstr ""
 "{error}."
 
 #. TRANSLATORS src/components/ProjectPaymentActionsMenu.vue:56
-#: specialVueFakeDummyForL10nScript.js:6046
+#: specialVueFakeDummyForL10nScript.js:6053
 msgid "Download Standard Receipt"
 msgstr "Standard-Quittung laden"
 
 #. TRANSLATORS src/components/ProjectPaymentActionsMenu.vue:67
-#: specialVueFakeDummyForL10nScript.js:6048
+#: specialVueFakeDummyForL10nScript.js:6055
 msgid "Email Standard Receipt"
 msgstr "Standard-Quittung per Email"
 
-#: specialVueFakeDummyForL10nScript.js:6322
-#: specialVueFakeDummyForL10nScript.js:6654
+#: specialVueFakeDummyForL10nScript.js:6329
+#: specialVueFakeDummyForL10nScript.js:6661
 msgid "** everybody **"
 msgstr "*** alle ***"
 
@@ -16361,33 +16379,33 @@ msgstr "*** alle ***"
 #. TRANSLATORS src/components/SelectProjects.vue:43
 #. TRANSLATORS src/components/SettingsSelectGroup.vue:46
 #. TRANSLATORS src/components/SettingsSelectUsers.vue:59
-#: specialVueFakeDummyForL10nScript.js:6458
-#: specialVueFakeDummyForL10nScript.js:6460
-#: specialVueFakeDummyForL10nScript.js:6462
-#: specialVueFakeDummyForL10nScript.js:6464
-#: specialVueFakeDummyForL10nScript.js:6757
-#: specialVueFakeDummyForL10nScript.js:6759
-#: specialVueFakeDummyForL10nScript.js:6761
-#: specialVueFakeDummyForL10nScript.js:6763
-#: specialVueFakeDummyForL10nScript.js:6924
-#: specialVueFakeDummyForL10nScript.js:6928
-#: specialVueFakeDummyForL10nScript.js:6930
-#: specialVueFakeDummyForL10nScript.js:7167
-#: specialVueFakeDummyForL10nScript.js:7169
-#: specialVueFakeDummyForL10nScript.js:7171
-#: specialVueFakeDummyForL10nScript.js:7173
-#: specialVueFakeDummyForL10nScript.js:7280
-#: specialVueFakeDummyForL10nScript.js:7282
-#: specialVueFakeDummyForL10nScript.js:7284
-#: specialVueFakeDummyForL10nScript.js:7286
+#: specialVueFakeDummyForL10nScript.js:6465
+#: specialVueFakeDummyForL10nScript.js:6467
+#: specialVueFakeDummyForL10nScript.js:6469
+#: specialVueFakeDummyForL10nScript.js:6471
+#: specialVueFakeDummyForL10nScript.js:6764
+#: specialVueFakeDummyForL10nScript.js:6766
+#: specialVueFakeDummyForL10nScript.js:6768
+#: specialVueFakeDummyForL10nScript.js:6770
+#: specialVueFakeDummyForL10nScript.js:6931
+#: specialVueFakeDummyForL10nScript.js:6935
+#: specialVueFakeDummyForL10nScript.js:6937
+#: specialVueFakeDummyForL10nScript.js:7174
+#: specialVueFakeDummyForL10nScript.js:7176
+#: specialVueFakeDummyForL10nScript.js:7178
+#: specialVueFakeDummyForL10nScript.js:7180
+#: specialVueFakeDummyForL10nScript.js:7287
+#: specialVueFakeDummyForL10nScript.js:7289
+#: specialVueFakeDummyForL10nScript.js:7291
+#: specialVueFakeDummyForL10nScript.js:7293
 msgid "undefined"
 msgstr "nicht definiert"
 
-#: specialVueFakeDummyForL10nScript.js:6865
+#: specialVueFakeDummyForL10nScript.js:6872
 msgid "Permanent"
 msgstr "Permanent"
 
-#: specialVueFakeDummyForL10nScript.js:7024
+#: specialVueFakeDummyForL10nScript.js:7031
 msgid ""
 "Unable to export the bank import-data for the bulktransaction with id "
 "\"{entityId}\"."
@@ -16395,7 +16413,7 @@ msgstr ""
 "Kann die Bank-Importdaten für den Sammelauftrag mit der Id \"{entityId}\" "
 "nicht exportieren."
 
-#: specialVueFakeDummyForL10nScript.js:7064
+#: specialVueFakeDummyForL10nScript.js:7071
 msgid ""
 "Unable to export the balancing items for the bulktransaction with id "
 "\"{entityId}\"."
@@ -16404,38 +16422,38 @@ msgstr ""
 "nicht exportieren."
 
 #. TRANSLATORS src/components/SepaBulkTransactionActionsMenu.vue:35
-#: specialVueFakeDummyForL10nScript.js:7072
+#: specialVueFakeDummyForL10nScript.js:7079
 msgid "Bank Transaction Data"
 msgstr "Importdaten für die Bank"
 
 #. TRANSLATORS src/components/SepaBulkTransactionActionsMenu.vue:45
-#: specialVueFakeDummyForL10nScript.js:7074
+#: specialVueFakeDummyForL10nScript.js:7081
 msgid "SEPA-XML Data"
 msgstr "SEPA-XML Daten"
 
 #. TRANSLATORS src/components/SepaBulkTransactionActionsMenu.vue:55
-#: specialVueFakeDummyForL10nScript.js:7076
+#: specialVueFakeDummyForL10nScript.js:7083
 msgid "Email Pre-Notification"
 msgstr "Email-Vorankündigung"
 
 #. TRANSLATORS src/components/SepaBulkTransactionActionsMenu.vue:65
-#: specialVueFakeDummyForL10nScript.js:7078
+#: specialVueFakeDummyForL10nScript.js:7085
 msgid "GnuCash Balance Data"
 msgstr "GnuCash Ausgleichsbuchungen"
 
 #. TRANSLATORS src/components/StartPage.vue:26
-#: specialVueFakeDummyForL10nScript.js:7303
+#: specialVueFakeDummyForL10nScript.js:7310
 msgid "{orchestraName} Orchestra Management App"
 msgstr "{orchestraName} Orchester-Verwaltungs-Anwendung"
 
 #. TRANSLATORS src/components/StartPage.vue:35
-#: specialVueFakeDummyForL10nScript.js:7305
+#: specialVueFakeDummyForL10nScript.js:7312
 msgid "Please click on the ◧-button in order to open the navigation menu."
 msgstr ""
 "Bitte auf den the ◧-Knopf drücken, um in das Navigationsmenü zu gelangen."
 
 #. TRANSLATORS src/components/StartPage.vue:36
-#: specialVueFakeDummyForL10nScript.js:7307
+#: specialVueFakeDummyForL10nScript.js:7314
 msgid ""
 "Please click on your avatar or initials (top-right) for logout and "
 "configuration options."
@@ -16443,75 +16461,75 @@ msgstr ""
 "Bitte Deinen Avatar oder Deine Initialen (oben rechts) anklicken, um\n"
 "zu den Einstellungen zu gelangen oder Dich abzumelden."
 
-#: specialVueFakeDummyForL10nScript.js:7569
-#: specialVueFakeDummyForL10nScript.js:7605
+#: specialVueFakeDummyForL10nScript.js:7576
+#: specialVueFakeDummyForL10nScript.js:7612
 msgid "The validation response does not contain a valid option."
 msgstr "Die Validierungsantwort enthält keine gültige Option."
 
-#: specialVueFakeDummyForL10nScript.js:7618
+#: specialVueFakeDummyForL10nScript.js:7625
 msgid "This option is disabled."
 msgstr "Diese Option ist deaktiviert."
 
-#: specialVueFakeDummyForL10nScript.js:7634
+#: specialVueFakeDummyForL10nScript.js:7641
 msgid "Could not add \"{value}\": {message}"
 msgstr "„{value}“ konnte nicht hinzugefügt werden: {message}"
 
-#: specialVueFakeDummyForL10nScript.js:7821
+#: specialVueFakeDummyForL10nScript.js:7828
 msgid "Please wait for validation to finish."
 msgstr "Bitte warten Sie, bis die Validierung abgeschlossen ist."
 
-#: specialVueFakeDummyForL10nScript.js:7822
+#: specialVueFakeDummyForL10nScript.js:7829
 msgid "Please select an item."
 msgstr "Bitte ein Element auswählen."
 
 #. TRANSLATORS src/components/VueSelect.vue:57
-#: specialVueFakeDummyForL10nScript.js:7850
+#: specialVueFakeDummyForL10nScript.js:7857
 msgid "Add \"{value}\""
 msgstr "„{value}“ hinzufügen"
 
 #. TRANSLATORS src/components/VueSelect.vue:82
-#: specialVueFakeDummyForL10nScript.js:7852
+#: specialVueFakeDummyForL10nScript.js:7859
 msgid "Move {label} earlier"
 msgstr "{label} früher verschieben"
 
 #. TRANSLATORS src/components/VueSelect.vue:90
-#: specialVueFakeDummyForL10nScript.js:7854
+#: specialVueFakeDummyForL10nScript.js:7861
 msgid "Move {label} later"
 msgstr "{label} später verschieben"
 
 #. TRANSLATORS src/components/VueSelect.vue:100
-#: specialVueFakeDummyForL10nScript.js:7856
+#: specialVueFakeDummyForL10nScript.js:7863
 msgid "Remove {label}"
 msgstr "{label} entfernen"
 
 #. TRANSLATORS src/components/oc-template/MusicianAddressViewTemplate.vue:43
-#: specialVueFakeDummyForL10nScript.js:7989
+#: specialVueFakeDummyForL10nScript.js:7996
 #: src/components/settings/settings-tree.ts:108
 msgid "Email"
 msgstr "Email"
 
 #. TRANSLATORS src/components/oc-template/MusicianAddressViewTemplate.vue:51
-#: specialVueFakeDummyForL10nScript.js:7991
+#: specialVueFakeDummyForL10nScript.js:7998
 msgid "Phone"
 msgstr "Telefon"
 
 #. TRANSLATORS src/components/oc-template/MusicianAddressViewTemplate.vue:79
-#: specialVueFakeDummyForL10nScript.js:7995
+#: specialVueFakeDummyForL10nScript.js:8002
 msgid "Probability"
 msgstr "Wahrscheinlichkeit"
 
 #. TRANSLATORS src/components/settings/AboutSettings.vue:40
-#: specialVueFakeDummyForL10nScript.js:8072
+#: specialVueFakeDummyForL10nScript.js:8079
 msgid "Source Code:"
 msgstr "Quell-Code-Archiv:"
 
 #. TRANSLATORS src/components/settings/AboutSettings.vue:45
-#: specialVueFakeDummyForL10nScript.js:8074
+#: specialVueFakeDummyForL10nScript.js:8081
 msgid "Licenced under the {licence}"
 msgstr "Lizenziert unter der {licence}"
 
 #. TRANSLATORS src/components/settings/AboutSettings.vue:49
-#: specialVueFakeDummyForL10nScript.js:8076
+#: specialVueFakeDummyForL10nScript.js:8083
 msgid ""
 "There is a long list of free software projects this application depends on, "
 "coded in the spare-time of an amazingly long list of volunteers. We just "
@@ -16525,650 +16543,665 @@ msgstr ""
 "an. Die Liste aktualisiert \"sich\" alle {seconds} Sekunden."
 
 #. TRANSLATORS src/components/settings/AdminSettingsTab.vue:54
-#: specialVueFakeDummyForL10nScript.js:8219
+#: specialVueFakeDummyForL10nScript.js:8231
 msgid "force"
 msgstr "zwingen"
 
 #. TRANSLATORS src/components/settings/AdminSettingsTab.vue:66
-#: specialVueFakeDummyForL10nScript.js:8221
+#: specialVueFakeDummyForL10nScript.js:8233
 msgid "Open folder"
 msgstr "Ordner öffnen"
 
 #. TRANSLATORS src/components/settings/AdminSettingsTab.vue:110
-#: specialVueFakeDummyForL10nScript.js:8223
+#: specialVueFakeDummyForL10nScript.js:8235
 msgid "Test Link"
 msgstr "Link testen"
 
-#: specialVueFakeDummyForL10nScript.js:8267
+#: specialVueFakeDummyForL10nScript.js:8285
 #: src/components/settings/settings-tree.ts:122
 msgid "Redaxo Categories"
 msgstr "Redaxo Kategorien"
 
-#: specialVueFakeDummyForL10nScript.js:8270
+#: specialVueFakeDummyForL10nScript.js:8288
 msgid "Id of Redaxo {slug} Category"
 msgstr "Id der Redaxo {slug} Kategorie"
 
-#: specialVueFakeDummyForL10nScript.js:8276
+#: specialVueFakeDummyForL10nScript.js:8294
 #: src/components/settings/settings-tree.ts:123
 msgid "Redaxo Templates"
 msgstr "Redaxo Vorlagen"
 
-#: specialVueFakeDummyForL10nScript.js:8277
+#: specialVueFakeDummyForL10nScript.js:8295
 msgid "Id of Redaxo {slug} Template"
 msgstr "Id des Redaxo {slug} Templates"
 
-#: specialVueFakeDummyForL10nScript.js:8282
+#: specialVueFakeDummyForL10nScript.js:8300
 #: src/components/settings/settings-tree.ts:124
 msgid "Redaxo Modules"
 msgstr "Redaxo Module"
 
-#: specialVueFakeDummyForL10nScript.js:8285
+#: specialVueFakeDummyForL10nScript.js:8303
 msgid "Id of Redaxo {slug} Module"
 msgstr "Id des Redaxo {slug} Moduls"
 
 #. TRANSLATORS src/components/settings/ConnectorAccount.vue:4
-#: specialVueFakeDummyForL10nScript.js:8324
-#: specialVueFakeDummyForL10nScript.js:8341
+#: specialVueFakeDummyForL10nScript.js:8342
+#: specialVueFakeDummyForL10nScript.js:8359
 msgid "Views database account"
 msgstr "Ansichten-Datenbankkonto"
 
 #. TRANSLATORS src/components/settings/ConnectorAccount.vue:6
-#: specialVueFakeDummyForL10nScript.js:8343
+#: specialVueFakeDummyForL10nScript.js:8361
 msgid "Account username"
 msgstr "Kontobenutzername"
 
-#: specialVueFakeDummyForL10nScript.js:8343
+#: specialVueFakeDummyForL10nScript.js:8361
 msgid "e.g. connector"
 msgstr "z. B. connector"
 
 #. TRANSLATORS src/components/settings/ConnectorAccount.vue:8
-#: specialVueFakeDummyForL10nScript.js:8345
+#: specialVueFakeDummyForL10nScript.js:8363
 msgid "Account host"
 msgstr "Kontohost"
 
-#: specialVueFakeDummyForL10nScript.js:8345
+#: specialVueFakeDummyForL10nScript.js:8363
 msgid "e.g. localhost or %"
 msgstr "z. B. localhost oder %"
 
 #. TRANSLATORS src/components/settings/ConnectorAccount.vue:11
-#: specialVueFakeDummyForL10nScript.js:8347
+#: specialVueFakeDummyForL10nScript.js:8365
 msgid "MariaDB account:"
 msgstr "MariaDB-Konto:"
 
 #. TRANSLATORS src/components/settings/ConnectorAccount.vue:15
-#: specialVueFakeDummyForL10nScript.js:8349
+#: specialVueFakeDummyForL10nScript.js:8367
 msgid "Views database password"
 msgstr "Passwort für die Ansichten-Datenbank"
 
 #. TRANSLATORS src/components/settings/ConnectorAccount.vue:16
-#: specialVueFakeDummyForL10nScript.js:8351
+#: specialVueFakeDummyForL10nScript.js:8369
 msgid "Leave blank to keep the current password."
 msgstr "Leer lassen, um das aktuelle Passwort beizubehalten."
 
 #. TRANSLATORS src/components/settings/ConnectorAccount.vue:20
-#: specialVueFakeDummyForL10nScript.js:8353
+#: specialVueFakeDummyForL10nScript.js:8371
 msgid "Save views database account"
 msgstr "Ansichten-Datenbankkonto speichern"
 
 #. TRANSLATORS src/components/settings/ConnectorAccount.vue:23
-#: specialVueFakeDummyForL10nScript.js:8355
+#: specialVueFakeDummyForL10nScript.js:8373
 msgid "Use Nextcloud database account"
 msgstr "Nextcloud-Datenbankkonto verwenden"
 
-#: specialVueFakeDummyForL10nScript.js:8374
+#: specialVueFakeDummyForL10nScript.js:8392
 msgid "Connector database credentials"
 msgstr "Datenbank-Anmeldeinformationen des Verbinders"
 
 #. TRANSLATORS src/components/settings/ConnectorCredentials.vue:3
-#: specialVueFakeDummyForL10nScript.js:8388
+#: specialVueFakeDummyForL10nScript.js:8406
 msgid "Connector database username"
 msgstr "Datenbank-Benutzername des Verbinders"
 
 #. TRANSLATORS src/components/settings/ConnectorCredentials.vue:4
-#: specialVueFakeDummyForL10nScript.js:8390
+#: specialVueFakeDummyForL10nScript.js:8408
 msgid "Connector database password"
 msgstr "Datenbank-Passwort des Verbinders"
 
 #. TRANSLATORS src/components/settings/ConnectorCredentials.vue:6
-#: specialVueFakeDummyForL10nScript.js:8392
+#: specialVueFakeDummyForL10nScript.js:8410
 msgid "Save connector credentials"
 msgstr "Verbindungs-Anmeldeinformationen speichern"
 
 #. TRANSLATORS src/components/settings/ConnectorCredentials.vue:9
-#: specialVueFakeDummyForL10nScript.js:8394
+#: specialVueFakeDummyForL10nScript.js:8412
 msgid "Use Nextcloud database credentials"
 msgstr "Nextcloud-Datenbank-Anmeldeinformationen verwenden"
 
-#: specialVueFakeDummyForL10nScript.js:8413
+#: specialVueFakeDummyForL10nScript.js:8431
 #: src/components/settings/settings-tree.ts:132
 msgid "Links"
 msgstr "Web-Links"
 
-#: specialVueFakeDummyForL10nScript.js:8415
+#: specialVueFakeDummyForL10nScript.js:8433
 msgid "Link to the database {appId}@phpMyAdmin"
 msgstr "Link zur Datenbank {appId}@phpMyAdmin"
 
-#: specialVueFakeDummyForL10nScript.js:8416
+#: specialVueFakeDummyForL10nScript.js:8434
 msgid "Link to the database Cloud@phpMyAdmin"
 msgstr "Link zur Datenbank Cloud@phpMyAdmin"
 
-#: specialVueFakeDummyForL10nScript.js:8417
+#: specialVueFakeDummyForL10nScript.js:8435
 msgid "Link to the source-code"
 msgstr "Web-Verweis zum Quellcode."
 
-#: specialVueFakeDummyForL10nScript.js:8418
+#: specialVueFakeDummyForL10nScript.js:8436
 msgid "Link to the source-code documentation"
 msgstr "Web-Verweis zur Quell-Code-Dokumentation. "
 
-#: specialVueFakeDummyForL10nScript.js:8419
+#: specialVueFakeDummyForL10nScript.js:8437
 msgid "Link to cloud Developer Information"
 msgstr "Web-Verweis auf die Cloud-Entwickler-Dokumentation"
 
-#: specialVueFakeDummyForL10nScript.js:8420
+#: specialVueFakeDummyForL10nScript.js:8438
 msgid "Link for uploading CSP failure information"
 msgstr "Link für die Meldung von CSP-Fehlern"
 
-#: specialVueFakeDummyForL10nScript.js:8452
+#: specialVueFakeDummyForL10nScript.js:8470
 msgid "Please select a single document template file."
 msgstr "Bitte eine einzelne Dokumentenvorlage auswählen."
 
 #. TRANSLATORS src/components/settings/DocumentTemplateFile.vue:41
-#: specialVueFakeDummyForL10nScript.js:8471
+#: specialVueFakeDummyForL10nScript.js:8489
 msgid "drop or click"
 msgstr "Ablegen oder anklicken"
 
 #. TRANSLATORS src/components/settings/DocumentTemplateFile.vue:51
-#: specialVueFakeDummyForL10nScript.js:8473
+#: specialVueFakeDummyForL10nScript.js:8491
 msgid "Upload progress"
 msgstr "Hochlade-Fortschritt."
 
-#: specialVueFakeDummyForL10nScript.js:8538
+#: specialVueFakeDummyForL10nScript.js:8559
 #: src/components/settings/settings-tree.ts:110
 msgid "Email Server and Account"
 msgstr "Email Server und Account"
 
-#: specialVueFakeDummyForL10nScript.js:8539
+#: specialVueFakeDummyForL10nScript.js:8560
 msgid "SMTP Server"
 msgstr "SMTP Server"
 
-#: specialVueFakeDummyForL10nScript.js:8540
+#: specialVueFakeDummyForL10nScript.js:8561
 msgid "SMTP Port"
 msgstr "SMTP Port"
 
-#: specialVueFakeDummyForL10nScript.js:8541
+#: specialVueFakeDummyForL10nScript.js:8562
 msgid "SMTP Security"
 msgstr "SMTP Sicherheit"
 
-#: specialVueFakeDummyForL10nScript.js:8543
+#: specialVueFakeDummyForL10nScript.js:8564
 msgid "IMAP Port"
 msgstr "IMAP Passwort"
 
-#: specialVueFakeDummyForL10nScript.js:8544
+#: specialVueFakeDummyForL10nScript.js:8565
 msgid "IMAP Security"
 msgstr "IMAP Sicherheit"
 
-#: specialVueFakeDummyForL10nScript.js:8545
+#: specialVueFakeDummyForL10nScript.js:8566
 msgid "Email user"
 msgstr "Em@il-Login"
 
-#: specialVueFakeDummyForL10nScript.js:8546
+#: specialVueFakeDummyForL10nScript.js:8567
 msgid "Email password"
 msgstr "Email-Passwort"
 
-#: specialVueFakeDummyForL10nScript.js:8548
+#: specialVueFakeDummyForL10nScript.js:8569
 #: src/components/settings/settings-tree.ts:111
 msgid "Bulk Email Composition"
 msgstr "Verfassen von Massenmail"
 
-#: specialVueFakeDummyForL10nScript.js:8549
+#: specialVueFakeDummyForL10nScript.js:8570
 msgid "Announcements mailing list"
 msgstr "Ankündigungs-Email-Verteiler"
 
-#: specialVueFakeDummyForL10nScript.js:8551
+#: specialVueFakeDummyForL10nScript.js:8572
 msgid "Sender email address"
 msgstr "Email Absende-Adresse"
 
-#: specialVueFakeDummyForL10nScript.js:8556
+#: specialVueFakeDummyForL10nScript.js:8577
 msgid "Sender email domain"
 msgstr "Email-Absende Domain"
 
-#: specialVueFakeDummyForL10nScript.js:8558
+#: specialVueFakeDummyForL10nScript.js:8579
 msgid "Bulk email subject tag"
 msgstr "Massen-Absender-Betreff"
 
-#: specialVueFakeDummyForL10nScript.js:8560
+#: specialVueFakeDummyForL10nScript.js:8581
 msgid "ProjectNameYYYY"
 msgstr "ProjektNameJJJJ"
 
-#: specialVueFakeDummyForL10nScript.js:8560
+#: specialVueFakeDummyForL10nScript.js:8581
 msgid "Example Subject"
 msgstr "Freitext"
 
-#: specialVueFakeDummyForL10nScript.js:8562
+#: specialVueFakeDummyForL10nScript.js:8583
 msgid "Attachment link size limit"
 msgstr "Größere Anhänge als Download-Link"
 
-#: specialVueFakeDummyForL10nScript.js:8563
+#: specialVueFakeDummyForL10nScript.js:8584
 msgid "Attachment link expiration limit"
 msgstr "Gültigkeit der Download-Links"
 
-#: specialVueFakeDummyForL10nScript.js:8564
+#: specialVueFakeDummyForL10nScript.js:8585
 msgid "Verify external-link SSL certificates"
 msgstr "SSL-Zertifikate der externen Links validieren"
 
-#: specialVueFakeDummyForL10nScript.js:8565
+#: specialVueFakeDummyForL10nScript.js:8586
 msgid "Require HTTPS for external links"
 msgstr "Erzwinge https:// für externe Web-Links"
 
-#: specialVueFakeDummyForL10nScript.js:8567
-#: specialVueFakeDummyForL10nScript.js:8568
+#: specialVueFakeDummyForL10nScript.js:8588
+#: specialVueFakeDummyForL10nScript.js:8589
 #: src/components/settings/settings-tree.ts:112
 msgid "Bulk Email Privacy Notice"
 msgstr "Massenmail Datenschutz-Hinweis"
 
-#: specialVueFakeDummyForL10nScript.js:8570
+#: specialVueFakeDummyForL10nScript.js:8591
 #: src/components/settings/settings-tree.ts:113
 msgid "Mailing List Service"
 msgstr "Mailing-Listen Service"
 
-#: specialVueFakeDummyForL10nScript.js:8571
+#: specialVueFakeDummyForL10nScript.js:8592
 msgid "Mailing list service URL"
 msgstr "Mailing-Listen Service URL"
 
-#: specialVueFakeDummyForL10nScript.js:8572
+#: specialVueFakeDummyForL10nScript.js:8593
 msgid "Mailing list service user"
 msgstr "Mailing-Listen Service User"
 
-#: specialVueFakeDummyForL10nScript.js:8573
+#: specialVueFakeDummyForL10nScript.js:8594
 msgid "Mailing list service password"
 msgstr "Mailing-Listen Service Passwort"
 
-#: specialVueFakeDummyForL10nScript.js:8574
+#: specialVueFakeDummyForL10nScript.js:8595
 msgid "Mailing list email domain"
 msgstr "Mailing-Listen Email-Domain"
 
-#: specialVueFakeDummyForL10nScript.js:8575
+#: specialVueFakeDummyForL10nScript.js:8596
 msgid "Mailing list web pages"
 msgstr "Mailing-Listen Service Web-Seiten"
 
-#: specialVueFakeDummyForL10nScript.js:8576
+#: specialVueFakeDummyForL10nScript.js:8597
 msgid "Default mailing list owner"
 msgstr "Voreinstellung Email-Verteiler-Eigentümer"
 
-#: specialVueFakeDummyForL10nScript.js:8577
+#: specialVueFakeDummyForL10nScript.js:8598
 msgid "Default mailing list moderator"
 msgstr "Voreinstellunge Email-Verteiler-Moderator"
 
-#: specialVueFakeDummyForL10nScript.js:8579
+#: specialVueFakeDummyForL10nScript.js:8600
 #: src/components/settings/settings-tree.ts:114
 msgid "Test Settings"
 msgstr "Test-Einstellungen"
 
-#: specialVueFakeDummyForL10nScript.js:8580
+#: specialVueFakeDummyForL10nScript.js:8601
 msgid "Email test mode"
 msgstr "Em@il Test-Modus"
 
-#: specialVueFakeDummyForL10nScript.js:8582
+#: specialVueFakeDummyForL10nScript.js:8603
 msgid "Test recipient address"
 msgstr "Test-Empfangs-Adresse"
 
-#: specialVueFakeDummyForL10nScript.js:8621
+#: specialVueFakeDummyForL10nScript.js:8642
 msgid "Unable to test the email settings."
 msgstr "Konnte den Email-Einstellungen nicht testen."
 
-#: specialVueFakeDummyForL10nScript.js:8624
+#: specialVueFakeDummyForL10nScript.js:8645
 msgid "Unable to configure the mailing list."
 msgstr "Konnte den Email-Verteiler nicht konfigurieren."
 
 #. TRANSLATORS src/components/settings/EmailSettings.vue:5
-#: specialVueFakeDummyForL10nScript.js:8633
+#: specialVueFakeDummyForL10nScript.js:8654
 msgid "Autoconfigure announcement mailing list"
 msgstr "Ankündigungs-Email-Verteiler automatisch konfigurieren"
 
 #. TRANSLATORS src/components/settings/EmailSettings.vue:13
-#: specialVueFakeDummyForL10nScript.js:8635
+#: specialVueFakeDummyForL10nScript.js:8656
 msgid "Test Email Settings"
 msgstr "Email-Einstellungen testen"
 
-#: specialVueFakeDummyForL10nScript.js:8695
+#: specialVueFakeDummyForL10nScript.js:8731
 #: src/components/settings/settings-tree.ts:76
 msgid "General settings"
 msgstr "Allgemeine Einstellungen"
 
-#: specialVueFakeDummyForL10nScript.js:8698
+#: specialVueFakeDummyForL10nScript.js:8734
 msgid "Name of orchestra"
 msgstr "Name des Orchesters"
 
-#: specialVueFakeDummyForL10nScript.js:8699
+#: specialVueFakeDummyForL10nScript.js:8735
 msgid "Locale of the orchestra"
 msgstr "Gebietsschema des Orchesters"
 
-#: specialVueFakeDummyForL10nScript.js:8704
+#: specialVueFakeDummyForL10nScript.js:8740
 #: src/components/settings/settings-tree.ts:77
 msgid "Encryption settings"
 msgstr "Verschlüsselungs Einstellungen"
 
-#: specialVueFakeDummyForL10nScript.js:8710
+#: specialVueFakeDummyForL10nScript.js:8746
 #: src/components/settings/settings-tree.ts:78
 msgid "Database settings"
 msgstr "Datenbank Einstellungen"
 
-#: specialVueFakeDummyForL10nScript.js:8713
+#: specialVueFakeDummyForL10nScript.js:8749
 msgid "Database server"
 msgstr "Datenbank-Server"
 
-#: specialVueFakeDummyForL10nScript.js:8714
+#: specialVueFakeDummyForL10nScript.js:8750
 msgid "Database name"
 msgstr "Datenbank-Name"
 
-#: specialVueFakeDummyForL10nScript.js:8715
+#: specialVueFakeDummyForL10nScript.js:8751
 msgid "Database user"
 msgstr "Datenbank-Benutzer"
 
-#: specialVueFakeDummyForL10nScript.js:8754
+#: specialVueFakeDummyForL10nScript.js:8790
 msgid "Encryption key changed."
 msgstr "Verschlüsselungsschlüssel wurde geändert."
 
-#: specialVueFakeDummyForL10nScript.js:8760
+#: specialVueFakeDummyForL10nScript.js:8796
 msgid "Unable to change the encryption key."
 msgstr "Kann den Schlüssel nicht ändern"
 
-#: specialVueFakeDummyForL10nScript.js:8773
+#: specialVueFakeDummyForL10nScript.js:8809
 msgid "Encryption key distributed."
 msgstr "Der DB Schlüssel wurde verteilt."
 
-#: specialVueFakeDummyForL10nScript.js:8777
+#: specialVueFakeDummyForL10nScript.js:8813
 msgid "Unable to distribute the encryption key."
 msgstr "Kann den Schlüssel nicht verteilen."
 
-#: specialVueFakeDummyForL10nScript.js:8797
+#: specialVueFakeDummyForL10nScript.js:8833
 msgid "Database password test failed."
 msgstr "Datenbank-Passwort-Test fehlgeschlagen."
 
 #. TRANSLATORS src/components/settings/GeneralSettings.vue:17
-#: specialVueFakeDummyForL10nScript.js:8805
+#: specialVueFakeDummyForL10nScript.js:8841
 msgid "Current Key"
 msgstr "Aktueller Schlüssel"
 
 #. TRANSLATORS src/components/settings/GeneralSettings.vue:18
-#: specialVueFakeDummyForL10nScript.js:8807
+#: specialVueFakeDummyForL10nScript.js:8843
 msgid "New Key"
 msgstr "Neuer Schlüssel"
 
 #. TRANSLATORS src/components/settings/GeneralSettings.vue:20
 #. TRANSLATORS src/components/settings/SharingSettings.vue:11
-#: specialVueFakeDummyForL10nScript.js:8809
-#: specialVueFakeDummyForL10nScript.js:9522
+#: specialVueFakeDummyForL10nScript.js:8845
+#: specialVueFakeDummyForL10nScript.js:9611
 msgid "Generate"
 msgstr "Erzeugen"
 
 #. TRANSLATORS src/components/settings/GeneralSettings.vue:23
-#: specialVueFakeDummyForL10nScript.js:8811
+#: specialVueFakeDummyForL10nScript.js:8847
 msgid "Change Encryption Key"
 msgstr "Schlüssel ändern"
 
 #. TRANSLATORS src/components/settings/GeneralSettings.vue:26
-#: specialVueFakeDummyForL10nScript.js:8813
+#: specialVueFakeDummyForL10nScript.js:8849
 msgid "Distribute Encryption Key"
 msgstr "Schlüssel publizieren"
 
 #. TRANSLATORS src/components/settings/GeneralSettings.vue:35
-#: specialVueFakeDummyForL10nScript.js:8815
+#: specialVueFakeDummyForL10nScript.js:8851
 msgid "Database password"
 msgstr "Datenbank-Passwort"
 
 #. TRANSLATORS src/components/settings/GeneralSettings.vue:37
-#: specialVueFakeDummyForL10nScript.js:8817
+#: specialVueFakeDummyForL10nScript.js:8853
 msgid "Test Database Password"
 msgstr "Datenbank-Passwort testen"
 
 #. TRANSLATORS src/components/settings/LocaleInfo.vue:25
-#: specialVueFakeDummyForL10nScript.js:8864
+#: specialVueFakeDummyForL10nScript.js:8900
 msgid "Locale Information:"
 msgstr "Locale Information:"
 
-#: specialVueFakeDummyForL10nScript.js:9045 src/app/dialogs.ts:350
+#: specialVueFakeDummyForL10nScript.js:9091 src/app/dialogs.ts:350
 msgid "Copy"
 msgstr "Kopieren"
 
-#: specialVueFakeDummyForL10nScript.js:9051 src/app/dialogs.ts:368
+#: specialVueFakeDummyForL10nScript.js:9097 src/app/dialogs.ts:368
 msgid "Move"
 msgstr "Verschieben"
 
-#: specialVueFakeDummyForL10nScript.js:9111
+#: specialVueFakeDummyForL10nScript.js:9157
 #: src/components/settings/settings-tree.ts:86
 msgid "Street Address"
 msgstr "Postanschrift"
 
 #. TRANSLATORS: STREET_ADDRESS_NAME_02
-#: specialVueFakeDummyForL10nScript.js:9115
+#: specialVueFakeDummyForL10nScript.js:9161
 msgid "Additional name"
 msgstr "Name (Zeile 2)"
 
 #. TRANSLATORS: STREET_ADDRESS_HOUSE_NUMBER
-#: specialVueFakeDummyForL10nScript.js:9119
+#: specialVueFakeDummyForL10nScript.js:9165
 msgid "House number"
 msgstr "Hausnummer"
 
 #. TRANSLATORS: STREET_ADDRESS_ZIP
-#: specialVueFakeDummyForL10nScript.js:9121
+#: specialVueFakeDummyForL10nScript.js:9167
 msgid "ZIP"
 msgstr "Postleitzahl"
 
-#: specialVueFakeDummyForL10nScript.js:9129
+#: specialVueFakeDummyForL10nScript.js:9175
 msgid "Register name"
 msgstr "Registergericht"
 
-#: specialVueFakeDummyForL10nScript.js:9130
+#: specialVueFakeDummyForL10nScript.js:9176
 msgid "Register number"
 msgstr "Registernummer"
 
-#: specialVueFakeDummyForL10nScript.js:9131
+#: specialVueFakeDummyForL10nScript.js:9177
 msgid "Phone number"
 msgstr "Telefonnummer"
 
-#: specialVueFakeDummyForL10nScript.js:9134
+#: specialVueFakeDummyForL10nScript.js:9180
 msgid "Account owner"
 msgstr "Kontoinhaber"
 
-#: specialVueFakeDummyForL10nScript.js:9136
+#: specialVueFakeDummyForL10nScript.js:9182
 msgid "Bank code"
 msgstr "BLZ"
 
-#: specialVueFakeDummyForL10nScript.js:9137
+#: specialVueFakeDummyForL10nScript.js:9183
 msgid "BIC"
 msgstr "BIC"
 
-#: specialVueFakeDummyForL10nScript.js:9138
+#: specialVueFakeDummyForL10nScript.js:9184
 msgid "Bank name"
 msgstr "Name der Bank"
 
-#: specialVueFakeDummyForL10nScript.js:9139
+#: specialVueFakeDummyForL10nScript.js:9185
 msgid "Creditor identifier"
 msgstr "Orchester-CI"
 
-#: specialVueFakeDummyForL10nScript.js:9141
+#: specialVueFakeDummyForL10nScript.js:9187
 msgid "Bank holiday region"
 msgstr "Region für die Bankfeiertage"
 
-#: specialVueFakeDummyForL10nScript.js:9145
+#: specialVueFakeDummyForL10nScript.js:9191
 #: src/components/settings/settings-tree.ts:88
 msgid "Document templates"
 msgstr "Dokumentenvorlagen"
 
-#: specialVueFakeDummyForL10nScript.js:9152
+#: specialVueFakeDummyForL10nScript.js:9198
 #: src/components/settings/settings-tree.ts:89
 msgid "Executive board and club members"
 msgstr "Vorstands- und Vereinsmitglieder"
 
-#: specialVueFakeDummyForL10nScript.js:9153
+#: specialVueFakeDummyForL10nScript.js:9199
 msgid "Club members project"
 msgstr "Vereinsmitglieder-Pseudo-Projekt"
 
-#: specialVueFakeDummyForL10nScript.js:9154
+#: specialVueFakeDummyForL10nScript.js:9200
 msgid "Executive board project"
 msgstr "Vorstands-Pseudo-Projekt"
 
-#: specialVueFakeDummyForL10nScript.js:9156
+#: specialVueFakeDummyForL10nScript.js:9202
 #: templates/settings/orchestra-settings.php:200
 #, php-format
 msgid "President"
 msgstr "Vorsitz"
 
-#: specialVueFakeDummyForL10nScript.js:9157
+#: specialVueFakeDummyForL10nScript.js:9203
 #: templates/settings/orchestra-settings.php:201
 #, php-format
 msgid "Secretary"
 msgstr "Schriftführung"
 
-#: specialVueFakeDummyForL10nScript.js:9158
+#: specialVueFakeDummyForL10nScript.js:9204
 msgid "Treasurer"
 msgstr "Schatzmeister"
 
 #. TRANSLATORS: {role} denotes a management board role like president or treasurer.
-#: specialVueFakeDummyForL10nScript.js:9162
+#: specialVueFakeDummyForL10nScript.js:9208
 msgid "{role} participant"
 msgstr "Projekt-Person für {role}"
 
 #. TRANSLATORS: {role} denotes a management board role like president or treasurer.
-#: specialVueFakeDummyForL10nScript.js:9168
+#: specialVueFakeDummyForL10nScript.js:9214
 msgid "{role} cloud user"
 msgstr "Cloud-Benutzer für {role}"
 
 #. TRANSLATORS: {role} denotes a management board role like president or treasurer.
-#: specialVueFakeDummyForL10nScript.js:9173
+#: specialVueFakeDummyForL10nScript.js:9219
 msgid "{role} group"
 msgstr "Cloud-Gruppe für {role}"
 
 #. TRANSLATORS: {role} denotes a management board role like president or treasurer.
-#: specialVueFakeDummyForL10nScript.js:9177
+#: specialVueFakeDummyForL10nScript.js:9223
 msgid "{role} email"
 msgstr "Email für {role}"
 
 #. TRANSLATORS src/components/settings/OrchestraSettings.vue:19
-#: specialVueFakeDummyForL10nScript.js:9183
+#: specialVueFakeDummyForL10nScript.js:9229
 msgid "Auto-fill test"
 msgstr "Ausfülltest"
 
 #. TRANSLATORS src/components/settings/OrchestraSettings.vue:29
-#: specialVueFakeDummyForL10nScript.js:9185
+#: specialVueFakeDummyForL10nScript.js:9231
 msgid "Auto-fill test (PDF)"
 msgstr "Ausfülltest (PDF)"
 
 #. TRANSLATORS src/components/settings/OrchestraSettings.vue:39
-#: specialVueFakeDummyForL10nScript.js:9187
+#: specialVueFakeDummyForL10nScript.js:9233
 msgid "Test data"
 msgstr "Erneut testen"
 
 #. TRANSLATORS src/components/settings/SettingsNavigation.vue:27
-#: specialVueFakeDummyForL10nScript.js:9276
+#: specialVueFakeDummyForL10nScript.js:9322
 msgid "Hide settings navigation"
 msgstr "Navigationsbereich verbergen"
 
-#: specialVueFakeDummyForL10nScript.js:9276
+#: specialVueFakeDummyForL10nScript.js:9322
 msgid "Show settings navigation"
 msgstr "Navigationsbereich anzeigen"
 
 #. TRANSLATORS src/components/settings/SettingsNavigation.vue:40
-#: specialVueFakeDummyForL10nScript.js:9278
+#: specialVueFakeDummyForL10nScript.js:9324
 msgid "Settings navigation"
 msgstr "Inhaltsverzeichnis Einstellungen"
 
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Service\Finance\GnuCashConnectorService::PROJECT_KEY = 'PROJECT';
-#: specialVueFakeDummyForL10nScript.js:9377
-#: specialVueFakeDummyForL10nScript.js:9385
-#: specialVueFakeDummyForL10nScript.js:9396
+#: specialVueFakeDummyForL10nScript.js:9466
+#: specialVueFakeDummyForL10nScript.js:9474
+#: specialVueFakeDummyForL10nScript.js:9485
 #: lib/Service/Finance/GnuCashConnectorService.php:129
 #, php-format
 msgid "PROJECT"
 msgstr "PROJEKT"
 
-#: specialVueFakeDummyForL10nScript.js:9404
+#: specialVueFakeDummyForL10nScript.js:9493
 #: src/components/settings/settings-tree.ts:97
 msgid "Share owner"
 msgstr "Share-Strohpuppe"
 
-#: specialVueFakeDummyForL10nScript.js:9405
+#: specialVueFakeDummyForL10nScript.js:9494
 msgid "Share owner user ID"
 msgstr "Share-Strohpuppe"
 
-#: specialVueFakeDummyForL10nScript.js:9407
+#: specialVueFakeDummyForL10nScript.js:9496
 #: src/components/settings/settings-tree.ts:98
 msgid "Calendars"
 msgstr "Kalender"
 
-#: specialVueFakeDummyForL10nScript.js:9409
+#: specialVueFakeDummyForL10nScript.js:9498
 msgid "Default event duration (minutes)"
 msgstr "Voreinstellung Termin-Dauer"
 
-#: specialVueFakeDummyForL10nScript.js:9412
+#: specialVueFakeDummyForL10nScript.js:9501
 msgid "General address book"
 msgstr "Allgemeines Adressbuch"
 
-#: specialVueFakeDummyForL10nScript.js:9413
+#: specialVueFakeDummyForL10nScript.js:9502
 msgid "Musicians address book"
 msgstr "Musizierenden-Adressbuch"
 
-#: specialVueFakeDummyForL10nScript.js:9415
+#: specialVueFakeDummyForL10nScript.js:9504
 #: src/components/settings/settings-tree.ts:100
 msgid "Shared folder"
 msgstr "Gemeinsamer Ordner"
 
-#: specialVueFakeDummyForL10nScript.js:9419
+#: specialVueFakeDummyForL10nScript.js:9508
 #: src/components/settings/settings-tree.ts:101
 msgid "Members as Cloud-Users"
 msgstr "Mitglieder als Cloud-Accounts"
 
-#: specialVueFakeDummyForL10nScript.js:9420
+#: specialVueFakeDummyForL10nScript.js:9509
 msgid "Import club members as cloud users"
 msgstr "Orchestermitglieder als Benutzer-Accounts in die Cloud importieren"
 
-#: specialVueFakeDummyForL10nScript.js:9421
+#: specialVueFakeDummyForL10nScript.js:9510
 msgid "Musician personalized views"
 msgstr "Personalisierte Datenbank-Ansichten für die Mitglieder erzeugen"
 
-#: specialVueFakeDummyForL10nScript.js:9422
+#: specialVueFakeDummyForL10nScript.js:9511
 msgid "Dedicated views database"
 msgstr "Datenbank für die Views"
 
-#: specialVueFakeDummyForL10nScript.js:9424
+#: specialVueFakeDummyForL10nScript.js:9513
 #: src/components/settings/settings-tree.ts:102
 msgid "WOPI access to DB-Storage"
 msgstr "WOPI-Zugriff auf DB-Speicher"
 
-#: specialVueFakeDummyForL10nScript.js:9425
+#: specialVueFakeDummyForL10nScript.js:9514
 msgid "Enable WOPI access to database storage"
 msgstr "WOPI-Zugriff auf Datenbankspeicher aktivieren"
 
-#: specialVueFakeDummyForL10nScript.js:9426
+#: specialVueFakeDummyForL10nScript.js:9515
 msgid "WOPI views database"
 msgstr "WOPI-Ansichten-Datenbank"
 
-#: specialVueFakeDummyForL10nScript.js:9451
+#: specialVueFakeDummyForL10nScript.js:9540
 msgid "Unable to generate a password."
 msgstr "Kann kein Passwort erzeugen."
 
-#: specialVueFakeDummyForL10nScript.js:9472
+#: specialVueFakeDummyForL10nScript.js:9561
 msgid "Unable to change the share-owner password."
 msgstr "Kann das Passwort der Orchester-Strohpuppe nicht ändern."
 
-#: specialVueFakeDummyForL10nScript.js:9493
+#: specialVueFakeDummyForL10nScript.js:9582
 msgid "Unable to update cloud-user views."
 msgstr "Kann die Tabellenansichten für die Cloud-User nicht aktualisieren."
 
 #. TRANSLATORS src/components/settings/SharingSettings.vue:9
-#: specialVueFakeDummyForL10nScript.js:9520
+#: specialVueFakeDummyForL10nScript.js:9609
 msgid "Share-owner password"
 msgstr "Passwort der Strohpuppe"
 
 #. TRANSLATORS src/components/settings/SharingSettings.vue:14
-#: specialVueFakeDummyForL10nScript.js:9524
+#: specialVueFakeDummyForL10nScript.js:9613
 msgid "Change"
 msgstr "Ändern"
 
-#. TRANSLATORS src/components/settings/SharingSettings.vue:24
-#: specialVueFakeDummyForL10nScript.js:9526
+#. TRANSLATORS Heading introducing the display of the shared PO-box incoming folder. (src/components/settings/SharingSettings.vue:25)
+#: specialVueFakeDummyForL10nScript.js:9615
+msgid "PO Box incoming"
+msgstr "Postfach-Eingang"
+
+#. TRANSLATORS Heading introducing the display of the shared PO-box outgoing folder. (src/components/settings/SharingSettings.vue:27)
+#: specialVueFakeDummyForL10nScript.js:9617
+msgid "PO Box outgoing"
+msgstr "Postfach-Ausgang"
+
+#. TRANSLATORS Heading introducing the display of the public share web-link for the PO-box incoming folder. (src/components/settings/SharingSettings.vue:30)
+#: specialVueFakeDummyForL10nScript.js:9619
+msgid "Public share link of the incoming folder"
+msgstr "Öffentliche Web-Adresse des Posteingangsordners"
+
+#. TRANSLATORS src/components/settings/SharingSettings.vue:39
+#: specialVueFakeDummyForL10nScript.js:9621
 msgid ""
 "The views account and password are shared with the members app and, when "
 "permitted, configured in user_sql. The account host is the host part of the "
@@ -17178,133 +17211,133 @@ msgstr ""
 "und, sofern zulässig, in user_sql konfiguriert. Der Kontohost ist der Host-"
 "Anteil des MariaDB-Kontos, nicht die Adresse des Datenbankservers."
 
-#. TRANSLATORS src/components/settings/SharingSettings.vue:31
-#: specialVueFakeDummyForL10nScript.js:9528
+#. TRANSLATORS src/components/settings/SharingSettings.vue:46
+#: specialVueFakeDummyForL10nScript.js:9623
 msgid "Recreate cloud-user views"
 msgstr "Cloud-User Ansichten regenerieren"
 
-#. TRANSLATORS src/components/settings/SharingSettings.vue:34
-#: specialVueFakeDummyForL10nScript.js:9530
+#. TRANSLATORS src/components/settings/SharingSettings.vue:49
+#: specialVueFakeDummyForL10nScript.js:9625
 msgid "Recreate personalized views"
 msgstr "Per-Person Ansichten regenerieren"
 
-#. TRANSLATORS src/components/settings/SharingSettings.vue:49
-#: specialVueFakeDummyForL10nScript.js:9532
+#. TRANSLATORS src/components/settings/SharingSettings.vue:64
+#: specialVueFakeDummyForL10nScript.js:9627
 msgid "Regenerate WOPI access views"
 msgstr "WOPI-Zugriffsansichten neu erzeugen"
 
-#: specialVueFakeDummyForL10nScript.js:9713
+#: specialVueFakeDummyForL10nScript.js:9808
 msgid "You must type in your login password."
 msgstr "Sie müssen Ihr Anmelde-Passwort eingeben."
 
-#: specialVueFakeDummyForL10nScript.js:9723
+#: specialVueFakeDummyForL10nScript.js:9818
 msgid "The encryption key has been set successfully."
 msgstr "Der Schlüssel wurde erfolgreich installiert."
 
-#: specialVueFakeDummyForL10nScript.js:9725
+#: specialVueFakeDummyForL10nScript.js:9820
 msgid "Encryption key changed, reloading settings form."
 msgstr ""
 "Verschlüsselungsschlüssel wurde geändert, Einstellungsdialog wird neu "
 "geladen."
 
-#: specialVueFakeDummyForL10nScript.js:9735
+#: specialVueFakeDummyForL10nScript.js:9830
 msgid "Unable to set the encryption key."
 msgstr "Kann den Schlüssel nicht installieren."
 
 #. TRANSLATORS src/components/settings/UserSettings.vue:81
-#: specialVueFakeDummyForL10nScript.js:9757
+#: specialVueFakeDummyForL10nScript.js:9852
 msgid "WYSIWYG Text-Editor"
 msgstr "WYSIWYG Editor"
 
 #. TRANSLATORS src/components/settings/UserSettings.vue:143
-#: specialVueFakeDummyForL10nScript.js:9773
+#: specialVueFakeDummyForL10nScript.js:9868
 msgid "Own Password"
 msgstr "Eigenes Passwort"
 
 #. TRANSLATORS src/components/settings/UserSettings.vue:150
-#: specialVueFakeDummyForL10nScript.js:9775
+#: specialVueFakeDummyForL10nScript.js:9870
 msgid "DB Encryption Key"
 msgstr "DB Schlüssel"
 
 #. TRANSLATORS src/components/settings/UserSettings.vue:158
-#: specialVueFakeDummyForL10nScript.js:9777
+#: specialVueFakeDummyForL10nScript.js:9872
 msgid "Set Encryption Key"
 msgstr "Schlüssel speichern"
 
-#: specialVueFakeDummyForL10nScript.js:10056
+#: specialVueFakeDummyForL10nScript.js:10151
 msgid "Required."
 msgstr "Benötigt."
 
-#: specialVueFakeDummyForL10nScript.js:10211
+#: specialVueFakeDummyForL10nScript.js:10306
 msgid "File download failed for {fileName}."
 msgstr "Laden der Datei {fileName} ist fehlgeschlagen."
 
-#: specialVueFakeDummyForL10nScript.js:10247
+#: specialVueFakeDummyForL10nScript.js:10342
 msgid "no response received from {ajaxUrl}"
 msgstr "keine Antwort von {ajaxUrl} erhalten"
 
-#: specialVueFakeDummyForL10nScript.js:10251
+#: specialVueFakeDummyForL10nScript.js:10346
 msgid "Could not perform mail-merge: {message}"
 msgstr "Konnte die Vorlage nicht ausfüllen: {message}"
 
 #. TRANSLATORS src/views/FilesTab.vue:31
-#: specialVueFakeDummyForL10nScript.js:10258
+#: specialVueFakeDummyForL10nScript.js:10353
 msgid "Mail merge operations"
 msgstr "Serienbrief-Operation"
 
 #. TRANSLATORS src/views/FilesTab.vue:40
-#: specialVueFakeDummyForL10nScript.js:10260
+#: specialVueFakeDummyForL10nScript.js:10355
 msgid "Download Merged Document"
 msgstr "Ausgefüllte Vorlage laden"
 
 #. TRANSLATORS src/views/FilesTab.vue:43
-#: specialVueFakeDummyForL10nScript.js:10262
+#: specialVueFakeDummyForL10nScript.js:10357
 msgid "download locally"
 msgstr "lokal laden"
 
 #. TRANSLATORS src/views/FilesTab.vue:48
-#: specialVueFakeDummyForL10nScript.js:10264
+#: specialVueFakeDummyForL10nScript.js:10359
 msgid "Merge Document into Cloud"
 msgstr "Ergebnis in der Cloud speichern"
 
 #. TRANSLATORS src/views/FilesTab.vue:54
-#: specialVueFakeDummyForL10nScript.js:10266
+#: specialVueFakeDummyForL10nScript.js:10361
 msgid "save to cloud"
 msgstr "in die Cloud speichern"
 
 #. TRANSLATORS src/views/FilesTab.vue:59
-#: specialVueFakeDummyForL10nScript.js:10268
+#: specialVueFakeDummyForL10nScript.js:10363
 msgid "Download Replacement Data"
 msgstr "Ersetzungs-Datensatz laden"
 
 #. TRANSLATORS src/views/FilesTab.vue:65
-#: specialVueFakeDummyForL10nScript.js:10270
+#: specialVueFakeDummyForL10nScript.js:10365
 msgid "download data"
 msgstr "Daten laden"
 
 #. TRANSLATORS src/views/FilesTab.vue:72
-#: specialVueFakeDummyForL10nScript.js:10272
+#: specialVueFakeDummyForL10nScript.js:10367
 #: templates/emailform/part.emailform.composer.php:146
 msgid "Sender"
 msgstr "Absender*in"
 
 #. TRANSLATORS src/views/FilesTab.vue:80
-#: specialVueFakeDummyForL10nScript.js:10276
+#: specialVueFakeDummyForL10nScript.js:10371
 msgid "e.g. John Doe"
 msgstr "z.B. Max Mustermann"
 
 #. TRANSLATORS src/views/FilesTab.vue:105
-#: specialVueFakeDummyForL10nScript.js:10280
+#: specialVueFakeDummyForL10nScript.js:10375
 msgid "Musician's Datebase"
 msgstr "Musiker-Datenbank"
 
 #. TRANSLATORS src/views/FilesTab.vue:113
-#: specialVueFakeDummyForL10nScript.js:10282
+#: specialVueFakeDummyForL10nScript.js:10377
 msgid "Addressbooks"
 msgstr "Adressbücher"
 
 #. TRANSLATORS src/views/FilesTab.vue:123
-#: specialVueFakeDummyForL10nScript.js:10284
+#: specialVueFakeDummyForL10nScript.js:10379
 msgid "Enter Address"
 msgstr "Anschrift eingeben"
 
@@ -20114,7 +20147,7 @@ msgstr "Datei-Anhänge"
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_GENERAL_DEBIT_NOTE_MANDATE_NAME = 'general debit-note mandate';
 #: templates/settings/orchestra-settings.php:142
-#: lib/Settings/ConfigConstants.php:311
+#: lib/Settings/ConfigConstants.php:306
 #, php-format
 msgid "general debit-note mandate"
 msgstr "Allgemeines Lastschriftmandat"
@@ -20122,7 +20155,7 @@ msgstr "Allgemeines Lastschriftmandat"
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_PROJECT_DEBIT_NOTE_MANDATE_NAME = 'project debit-note mandate';
 #: templates/settings/orchestra-settings.php:142
-#: lib/Settings/ConfigConstants.php:310
+#: lib/Settings/ConfigConstants.php:305
 #, php-format
 msgid "project debit-note mandate"
 msgstr "Projekt-Lastschriftmandat"
@@ -20135,7 +20168,7 @@ msgstr "Unterschrift"
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_INSTRUMENT_INSURANCE_RECORD_NAME = 'instrument insurance record template';
 #: templates/settings/orchestra-settings.php:142
-#: lib/Settings/ConfigConstants.php:316
+#: lib/Settings/ConfigConstants.php:311
 #, php-format
 msgid "instrument insurance record template"
 msgstr "Vorlage Versicherungsaufstellung"
@@ -20201,7 +20234,7 @@ msgstr "Welt"
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_LOGO_NAME = 'orchestra logo';
 #: templates/settings/orchestra-settings.php:156
-#: lib/Settings/ConfigConstants.php:307
+#: lib/Settings/ConfigConstants.php:302
 #, php-format
 msgid "orchestra logo"
 msgstr "Orchester-Logo"
@@ -20215,7 +20248,7 @@ msgstr "Orchester-Logo auswählen"
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_SEAL_NAME = 'orchestra seal';
 #: templates/settings/orchestra-settings.php:159
-#: lib/Settings/ConfigConstants.php:308
+#: lib/Settings/ConfigConstants.php:303
 #, php-format
 msgid "orchestra seal"
 msgstr "Orchester-Stempel"
@@ -20338,7 +20371,7 @@ msgstr "Formular für Mitgliedsdaten-Aktualisierung"
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_MEMBER_DATA_UPDATE_NAME = 'member data update';
 #: lib/EmailForm/Composer.php:4016
 #: templates/settings/orchestra-settings.php:180
-#: lib/Settings/ConfigConstants.php:312
+#: lib/Settings/ConfigConstants.php:307
 #, php-format
 msgid "member data update"
 msgstr "Mitgliedsdaten-Aktualisierung"
@@ -20603,21 +20636,21 @@ msgstr "Zeigt einfach alle Spalten an."
 
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_STANDARD_LETTER_NAME = 'standard letter';
-#: lib/Settings/ConfigConstants.php:309
+#: lib/Settings/ConfigConstants.php:304
 #, php-format
 msgid "standard letter"
 msgstr "Standard-Brief"
 
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_STANDARD_RECEIPT_NAME = 'standard receipt';
-#: lib/Settings/ConfigConstants.php:314
+#: lib/Settings/ConfigConstants.php:309
 #, php-format
 msgid "standard receipt"
 msgstr "Standard-Quittung"
 
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_DONATION_RECEIPT_NAME = 'donation receipt';
-#: lib/Settings/ConfigConstants.php:315
+#: lib/Settings/ConfigConstants.php:310
 #, php-format
 msgid "donation receipt"
 msgstr "Zuwendungsbestätigung"
@@ -21678,6 +21711,19 @@ msgstr "GLOBAL"
 msgid "ENUM_VALUE_SUBSTITUTION_NAMESPACE: MEMBER"
 msgstr "MITGLIED"
 
+#, fuzzy
+#~| msgid "finance folder"
+#~ msgid "Incoming folder"
+#~ msgstr "Finanz-Ordner"
+
+#, fuzzy
+#~| msgid "Open folder"
+#~ msgid "Outgoing folder"
+#~ msgstr "Ordner öffnen"
+
+#~ msgid "Revoked"
+#~ msgstr "Entwertung"
+
 #~ msgid ""
 #~ "Public upload \"postbox\" folder. Meant for anonymous public uploads of "
 #~ "larger files."
@@ -22332,9 +22378,6 @@ msgstr "MITGLIED"
 
 #~ msgid "Participants Downloads"
 #~ msgstr "Teilnehmenden-Download-Ordner"
-
-#~ msgid "finance folder"
-#~ msgstr "Finanz-Ordner"
 
 #~ msgid "transactions"
 #~ msgstr "Bankaufträge"
