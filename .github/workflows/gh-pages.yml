@@ -1,9 +1,27 @@
 name: API docs
 
+# Pull requests only check that the docs (phpdoc, doxygen, jsdoc, typedoc)
+# can be generated. Deployment to gh-pages happens after a merge into the
+# default branch, for release tags and on manual dispatch.
 on:
   push:
+    branches: [ nextcloud35 ]
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
+  pull_request:
+    paths:
+      - 'lib/**'
+      - 'src/**'
+      - 'doc/**'
+      - 'Makefile'
+      - 'composer.json.in'
+      - 'composer-wrapped.json'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - 'vite.config.ts'
+      - 'patches/**'
+      - '.github/workflows/gh-pages.yml'
   workflow_dispatch:
 
 # Pushing to gh-pages needs write access.
@@ -11,8 +29,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: gh-pages
-  cancel-in-progress: false
+  group: gh-pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   NC_REPO: Camerata-Academica-Freibug-e-V/nextcloud-server
@@ -27,7 +45,7 @@ jobs:
   gh-pages:
     runs-on: ubuntu-latest
     # The tag glob above is not a regex: rule out suffixes like v1.2.3-rc1.
-    if: github.event_name == 'workflow_dispatch' || (!contains(github.ref_name, '-') && !contains(github.ref_name, '+'))
+    if: github.ref_type != 'tag' || (!contains(github.ref_name, '-') && !contains(github.ref_name, '+'))
     env:
       PHP_VERSION: '8.5'
       MARIADB_MAJOR: '12'
@@ -50,6 +68,7 @@ jobs:
           submodules: recursive
 
       - name: Checkout gh-pages branch where the Makefile expects it
+        if: github.event_name != 'pull_request'
         uses: actions/checkout@v7
         with:
           ref: gh-pages
@@ -70,14 +89,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends curl ca-certificates apt-transport-https
           sudo install -d /etc/apt/keyrings
-          sudo curl -fsSL -o /etc/apt/keyrings/mariadb-keyring.pgp \
+          sudo curl -fsSL -o /etc/apt/keyrings/mariadb-keyring.asc \
             https://mariadb.org/mariadb_release_signing_key.pgp
           MARIADB_VERSION="$(curl -fsSL https://downloads.mariadb.org/rest-api/mariadb/ \
             | jq -r --arg m "${MARIADB_MAJOR}." \
               '[.major_releases[] | select(.release_id | startswith($m)) | select(.release_status | IN("Stable","RC"))][0].release_id')"
           [ -n "$MARIADB_VERSION" ] && [ "$MARIADB_VERSION" != null ] || { echo "no MariaDB ${MARIADB_MAJOR}.x series found"; exit 1; }
           codename="$(lsb_release -cs)"
-          echo "deb [signed-by=/etc/apt/keyrings/mariadb-keyring.pgp] https://archive.mariadb.org/mariadb-${MARIADB_VERSION}/repo/ubuntu ${codename} main" \
+          echo "deb [signed-by=/etc/apt/keyrings/mariadb-keyring.asc] https://archive.mariadb.org/mariadb-${MARIADB_VERSION}/repo/ubuntu ${codename} main" \
             | sudo tee /etc/apt/sources.list.d/mariadb.list
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends mariadb-server mariadb-client
@@ -167,7 +186,13 @@ jobs:
         working-directory: server/apps/${{ env.APP_NAME }}
         run: CAFEVDB_USER=cafevdb-ci make build
 
+      - name: Generate API docs (pull request, no deployment)
+        if: github.event_name == 'pull_request'
+        working-directory: server/apps/${{ env.APP_NAME }}
+        run: CAFEVDB_USER=cafevdb-ci make doc
+
       - name: Generate API docs and push to gh-pages
+        if: github.event_name != 'pull_request'
         working-directory: server/apps/${{ env.APP_NAME }}
         run: |
           trap 'rm -f .clipassword' EXIT
