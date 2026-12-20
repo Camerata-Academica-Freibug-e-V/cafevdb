@@ -182,6 +182,14 @@ class CacheNotifier
           $sameEntry = $entryId !== null && $later->getEntryId() === $entryId;
           // Legacy outbox rows can only be combined when consecutive.
           $legacyAdjacent = $entryId === null && $later->getEntryId() === null && $next === $lastMoveIndex + 1;
+          if ($sameEntry && $later->getOldPath() === null && $later->getPath() === $path) {
+            // Plain touch of the entry at its current path: the final
+            // reconcile of the chain covers it, so it neither blocks the
+            // chain nor needs a separate operation.
+            $changeIds[] = $later->getId();
+            $consumed[$next] = true;
+            continue;
+          }
           if (($sameEntry || $legacyAdjacent) && $later->getOldPath() === $path) {
             foreach ($intervening as $other) {
               if ($this->changeOverlapsPath($other, $later->getPath())) {

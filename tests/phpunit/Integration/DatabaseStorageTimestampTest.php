@@ -1180,6 +1180,72 @@ class DatabaseStorageTimestampTest extends TestCase
   }
 
   /** @return void */
+  /** @return void */
+  public function testTouchRowsBetweenRenamesDoNotBlockChain(): void
+  {
+    $this->mockProvider = MockProvider::create($this);
+    $this->mockProvider->registerClassInstance(IMountManager::class, Filesystem::getMountManager(), global: true);
+    $this->applyMigrations('latest');
+    $storageId = 'integration/touch-rows/' . bin2hex(random_bytes(8));
+    $mountPath = '/files_external/cafevdb-touch-rows-' . bin2hex(random_bytes(8));
+    $storage = null;
+    $mounted = false;
+    try {
+      $root = (new Entities\DatabaseStorageFolder)->setName('');
+      $storageEntity = (new Entities\DatabaseStorage)->setStorageId($storageId)->setRoot($root);
+      $root->setStorage($storageEntity);
+      $file = $root->addDocument(new Entities\EncryptedFile('a.txt', 'content', 'text/plain'));
+      $this->entityManager->persist($root);
+      $this->entityManager->persist($storageEntity);
+      $this->flushTransaction();
+
+      $storage = $this->createScanStorage($storageId);
+      $cache = $storage->getCache();
+      $storage->getScanner()->scan('', Scanner::SCAN_RECURSIVE);
+      $fileId = $cache->get('a.txt')->getId();
+
+      // rename, plain touches of the same entry at the new path, rename again
+      $file->setName('b.txt');
+      $this->flushTransaction();
+      foreach ([1, 2] as $unused) {
+        $this->entityManager->persist(
+          new Entities\DatabaseStorageCacheChange($storageId, 'b.txt', null, $file->getId()),
+        );
+      }
+      $this->flushTransaction();
+      $file->setName('c.txt');
+      $this->flushTransaction();
+
+      $storage = $this->createScanStorage($storageId);
+      Filesystem::getMountManager()->addMount(new MountPoint($storage, $mountPath));
+      $mounted = true;
+      $storage->hasUpdated('', time());
+
+      self::assertFalse($cache->get('a.txt'));
+      self::assertFalse($cache->get('b.txt'));
+      $renamed = $cache->get('c.txt');
+      self::assertNotFalse($renamed);
+      self::assertSame($fileId, $renamed->getId());
+      self::assertSame(
+        [],
+        $this->entityManager->getRepository(Entities\DatabaseStorageCacheChange::class)
+          ->findBy(['storageId' => $storageId]),
+      );
+    } finally {
+      while ($this->entityManager->isOwnTransactionActive()) {
+        $this->entityManager->rollback();
+      }
+      if ($mounted) {
+        Filesystem::getMountManager()->removeMount($mountPath);
+      }
+      if ($storage !== null) {
+        $storage->getCache()->remove('');
+      }
+      $this->unapplyMigrations();
+    }
+  }
+
+  /** @return void */
   public function testStorageAccessRetriesPersistentPlannerFailure(): void
   {
     $this->mockProvider = MockProvider::create($this);
