@@ -4,7 +4,7 @@
 - [doxygen](doxygen/html/index.html)
 - [jsdoc](jsdoc/html/index.html)
 - [tsdoc](typedoc/html/index.html)
-  
+
 <!-- coverage-report-start -->
 ## Code coverage
 
