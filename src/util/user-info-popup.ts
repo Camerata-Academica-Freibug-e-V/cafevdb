@@ -42,7 +42,7 @@ export const groupInfoPopup = (groupOption: GroupOption) => {
   }
   const additionalInfo: string[] = [];
   if (groupOption.usercount) {
-    additionalInfo.push(t(appName, '#Users: {usercount}', { usercount: groupOption.usercount }));
+    additionalInfo.push(t(appName, '#Users: {usercount}', { usercount: String(groupOption.usercount) }));
   }
   if (groupOption.backends) {
     const providers = groupOption.backends;
