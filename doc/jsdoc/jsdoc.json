@@ -13,7 +13,7 @@
   },
   "plugins": [
     "plugins/markdown",
-    "node_modules/jsdoc-babel"
+    "doc/jsdoc/typescript-plugin.js"
   ],
   "opts": {
     "template": "node_modules/docdash",
@@ -25,12 +25,5 @@
   "templates": {
     "cleverLinks": false,
     "monospaceLinks": false
-  },
-  "babel": {
-    "extensions": ["ts", "tsx"],
-    "ignore": ["**/*.(test|spec).ts"],
-    "babelrc": false,
-    "presets": [["@babel/preset-env", { "targets": { "node": true } }], "@babel/preset-typescript"],
-    "plugins": ["@babel/plugin-syntax-dynamic-import","@babel/proposal-class-properties", "@babel/plugin-transform-object-rest-spread"]
   }
 }
