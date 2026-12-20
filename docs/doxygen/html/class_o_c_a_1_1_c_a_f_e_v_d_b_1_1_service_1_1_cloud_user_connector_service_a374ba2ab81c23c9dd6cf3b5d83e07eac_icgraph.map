@@ -1,0 +1,5 @@
+<map id="requireUserSqlSettingsAccess" name="requireUserSqlSettingsAccess">
+<area shape="rect" id="Node000001" title=" " alt="" coords="257,5,472,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#aee54635650e4518e9304818f60a6ca38" title="Hijack the user&#45;sql backend by flushing pre&#45;computed values into its config&#45;space when the logged&#45;in ..." alt="" coords="5,5,209,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="238,19,209,22,209,17,244,19"/>
+</map>

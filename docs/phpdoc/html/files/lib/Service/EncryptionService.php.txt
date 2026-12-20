@@ -24,8 +24,10 @@
 
 namespace OCA\CAFEVDB\Service;
 
+use SensitiveParameter;
 use Throwable;
 
+use OCP\Authentication\Exceptions\CredentialsUnavailableException;
 use OCP\Authentication\LoginCredentials\IStore as ICredentialsStore;
 use OCP\Config\IUserConfig;
 use OCP\EventDispatcher\IEventDispatcher;
@@ -50,15 +52,15 @@ use OCA\CAFEVDB\Settings\OldSettingsKeys;
  * - encrypted per-user config values where needed
  * - asymmetric encryption for per-user encryption key
  *
- * We only support the case where the password is available through
- * the credential store of the emedding cloud instance.
+ * User-private operations require password credentials. WOPI mounts can bind
+ * only the app key, without unlocking the user's private key.
  *
  * @todo One could cache the decrypted configuration values given that
  * encryption may be costly.
  */
 class EncryptionService
 {
-  use \OCA\CAFEVDB\Toolkit\Traits\LoggerTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\LoggerTrait;
   use \OCA\CAFEVDB\Traits\AppConfigTrait;
   use \OCA\CAFEVDB\Traits\UserPreferencesTrait;
 
@@ -84,6 +86,10 @@ class EncryptionService
     ConfigConstants::ORCHESTRA_NAME_KEY, // used in the member's app for the front-page announcement
     ConfigConstants::ORCHESTRA_LOCALE_KEY, // used in the member's app for consistent currencies etc.
     ConfigConstants::APP_ENCRYPTION_KEY_HASH_KEY,
+    ConfigConstants::CONNECTOR_DESCRIPTOR_KEY,
+    CloudUserConnectorService::CONNECTOR_ACCOUNT_CONFIG,
+    ConnectorDatabaseCredentials::CLOUD,
+    ConnectorDatabaseCredentials::CLOUD_MANAGED,
   ];
 
   /** @var Crypto\SymmetricCryptorInterface */
@@ -101,6 +107,8 @@ class EncryptionService
   /** @var Crypto\AsymmetricCryptorInterface */
   private $userAsymmetricCryptor;
 
+  private bool $appKeyBound = false;
+
   private $l;
 
   /** {@inheritdoc} */
@@ -116,6 +124,7 @@ class EncryptionService
     IUserSession $userSession,
     Crypto\CryptoFactoryInterface $cryptoFactory,
     ICredentialsStore $credentialsStore,
+    WopiRequestService $wopiRequestService,
     // private IL10N $l,
   ) {
     $this->appCryptor = $cryptoFactory->getSymmetricCryptor();
@@ -139,6 +148,10 @@ class EncryptionService
       }
     };
 
+    if ($wopiRequestService->isWopiRoute()) {
+      return;
+    }
+
     try {
       $userId = $userSession->getUser()->getUID();
     } catch (Throwable $t) {
@@ -151,7 +164,11 @@ class EncryptionService
     try {
       $userPassword = $credentialsStore->getLoginCredentials()->getPassword();
     } catch (Throwable $t) {
-      $this->logException($t, 'Unable to obtain login-password for "' . $userId . '".');
+      if ($t instanceof CredentialsUnavailableException) {
+        $this->logDebug('Login credentials unavailable for "' . $userId . '".');
+      } else {
+        $this->logException($t, 'Unable to obtain login-password for "' . $userId . '".');
+      }
       $userPassword = null;
     }
     if (!empty($userId) && !empty($userPassword)) {
@@ -175,6 +192,7 @@ class EncryptionService
    */
   public function bind(string $userId, string $password):void
   {
+    $this->appKeyBound = false;
     // $this->logDebug('BINDING TO ' . $userId . ' PW LEN ' . strlen($password));
     $this->userId = $userId;
     $this->userPassword = $password;
@@ -182,6 +200,55 @@ class EncryptionService
     $this->initAppEncryptionKey();
     $this->initAppKeyPair();
     $this->eventDispatcher->dispatchTyped(new EncryptionServiceBoundEvent($userId));
+  }
+
+  /**
+   * Bind app services only, without unlocking user-private keys or logging in.
+   *
+   * @param string $userId Validated local WOPI identity.
+   *
+   * @param string $key Token-decrypted app key.
+   *
+   * @return void
+   */
+  public function bindWithAppKey(string $userId, #[SensitiveParameter] string $key): void
+  {
+    if ($this->getUserId() !== null && $this->getUserId() !== $userId) {
+      throw new Exceptions\EncryptionKeyException('Encryption services are already bound to another user.');
+    }
+    $hash = $this->getAppValue(ConfigConstants::APP_ENCRYPTION_KEY_HASH_KEY);
+    $group = $this->getAppValue(ConfigConstants::USER_GROUP_KEY);
+    if ($key === '') {
+      // Encryption is switched off, see initAppEncryptionKey(); there is no app key-pair.
+      if (!empty($hash) && !$this->hasher->verify($key, $hash)) {
+        throw new Exceptions\EncryptionKeyException('Invalid app encryption credentials.');
+      }
+      $cryptor = null;
+    } else {
+      if (empty($hash) || empty($group) || !$this->hasher->verify($key, $hash)) {
+        throw new Exceptions\EncryptionKeyException('Invalid app encryption credentials.');
+      }
+      $cryptor = $this->asymKeyService->getUnlockedCryptor('@' . $group, $key);
+    }
+    $this->setAppEncryptionKey($key);
+    $this->appAsymmetricCryptor = $cryptor;
+    $this->userId = $userId;
+    $this->appKeyBound = true;
+    $this->eventDispatcher->dispatchTyped(new EncryptionServiceBoundEvent($userId));
+  }
+
+  /** @return bool Whether app services can access their database and keys. */
+  public function appBound(): bool
+  {
+    if ($this->bound()) {
+      return true;
+    }
+    $key = $this->getAppEncryptionKey();
+    if (!$this->appKeyBound || $key === null) {
+      return false;
+    }
+    // An empty key means that encryption is switched off, so no key-pair is needed.
+    return $key === '' || ($this->appAsymmetricCryptor?->canDecrypt() && $this->appAsymmetricCryptor?->canEncrypt());
   }
 
   /**
@@ -201,7 +268,7 @@ class EncryptionService
   /** @return null|string Bound user id if any. */
   public function getUserId():?string
   {
-    return $this->bound() ? $this->userId : null;
+    return $this->appBound() ? $this->userId : null;
   }
 
   /** @return string App encryption key */
@@ -433,6 +500,9 @@ class EncryptionService
    */
   public function getSharedPrivateValue(string $key, mixed $default = null)
   {
+    if (!$this->bound()) {
+      throw new Exceptions\EncryptionKeyException('User-private credentials are unavailable.');
+    }
     return $this->asymKeyService->getSharedPrivateValue($this->userId, $key, $default);
   }
 
@@ -477,7 +547,7 @@ class EncryptionService
    */
   public function encryptionKeyValid(?string $encryptionKey = null):bool
   {
-    if (!$this->bound()) {
+    if (!$this->appBound()) {
       throw new Exceptions\EncryptionKeyException($this->l->t('Cannot validate app encryption key without bound user credentials'));
     }
 
@@ -599,7 +669,51 @@ class EncryptionService
       $value = $this->appCryptor->encrypt($value);
     }
     $this->setAppValue($key, $value);
+    if (!$ignoreLock && in_array($key, [ConfigConstants::APP_DB_NAME, 'cloudUserViewsDatabase', 'musicianPersonalizedViews'], true)) {
+      $this->publishConnectorDescriptor();
+    }
     return true;
+  }
+
+  /**
+   * Publish non-secret connector metadata for consumers without the app key.
+   *
+   * @return void
+   */
+  public function publishConnectorDescriptor(): void
+  {
+    $database = $this->getConfigValue('cloudUserViewsDatabase', null, ignoreLock: true);
+    if ($database === false) {
+      throw new Exceptions\EncryptionKeyException('Cannot publish connector metadata before unlocking the orchestra configuration.');
+    }
+    $database = $database ?: $this->getConfigValue(ConfigConstants::APP_DB_NAME, null, ignoreLock: true);
+    if ($database === false) {
+      throw new Exceptions\EncryptionKeyException('Cannot publish connector metadata before unlocking the orchestra configuration.');
+    }
+    if (!is_string($database) || $database === '') {
+      $this->cloudConfig->deleteAppValue($this->appName, ConfigConstants::CONNECTOR_DESCRIPTOR_KEY);
+      return;
+    }
+    $storedAccount = $this->cloudConfig->getAppValue($this->appName, CloudUserConnectorService::CONNECTOR_ACCOUNT_CONFIG, '');
+    $account = $storedAccount === ''
+      ? ['user' => $this->cloudConfig->getSystemValue('dbuser', ''), 'accountHost' => 'localhost']
+      : json_decode($storedAccount, true, flags: JSON_THROW_ON_ERROR);
+    $personalizedViews = $this->getConfigValue('musicianPersonalizedViews', 'off', ignoreLock: true);
+    if ($personalizedViews === false) {
+      throw new Exceptions\EncryptionKeyException('Cannot publish connector metadata before unlocking the orchestra configuration.');
+    }
+    $descriptor = [
+      'version' => 1,
+      'database' => $database,
+      'account' => ['user' => $account['user'], 'accountHost' => $account['accountHost']],
+      'personalizedViewsEnabled' => $personalizedViews === 'on',
+    ];
+    $descriptor['revision'] = hash('sha256', json_encode($descriptor, JSON_THROW_ON_ERROR));
+    $this->cloudConfig->setAppValue(
+      $this->appName,
+      ConfigConstants::CONNECTOR_DESCRIPTOR_KEY,
+      json_encode($descriptor, JSON_THROW_ON_ERROR),
+    );
   }
 
   /**

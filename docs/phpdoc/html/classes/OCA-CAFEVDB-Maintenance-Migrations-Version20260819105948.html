@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Maintenance\Migrations\Version20260819105948
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -186,6 +185,12 @@
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
+    <a class="" href="classes/OCA-CAFEVDB-Database-Doctrine-Migrations-AbstractMigration.html#property_dryRun">$dryRun</a>
+    <span>
+                        &nbsp;: bool            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/OCA-CAFEVDB-Database-Doctrine-Migrations-AbstractMigration.html#property_entityManager">$entityManager</a>
     <span>
                         &nbsp;: <a href="classes/OCA-CAFEVDB-Database-EntityManager.html"><abbr title="\OCA\CAFEVDB\Database\EntityManager">EntityManager</abbr></a>            </span>
@@ -233,6 +238,12 @@
 <dd>{@inheritdoc}</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Database-Doctrine-Migrations-AbstractMigration.html#method_setDryRun">setDryRun()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#method_up">up()</a>
     <span>
                                 &nbsp;: void    </span>
@@ -260,9 +271,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/Migrations/AbstractStructuralMigration.php"><a href="files/lib-database-doctrine-migrations-abstractstructuralmigration.html"><abbr title="lib/Database/Doctrine/Migrations/AbstractStructuralMigration.php">AbstractStructuralMigration.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">34</span>
+    <span class="phpdocumentor-element-found-in__line">36</span>
 
-            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.34" class="phpdocumentor-element-found-in__source" data-line="34" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractStructuralMigration.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.36" class="phpdocumentor-element-found-in__source" data-line="36" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractStructuralMigration.php.txt"></a>
     </aside>
 
     
@@ -307,9 +318,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/Migrations/AbstractMigration.php"><a href="files/lib-database-doctrine-migrations-abstractmigration.html"><abbr title="lib/Database/Doctrine/Migrations/AbstractMigration.php">AbstractMigration.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">52</span>
+    <span class="phpdocumentor-element-found-in__line">55</span>
 
-            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.52" class="phpdocumentor-element-found-in__source" data-line="52" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractMigration.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.55" class="phpdocumentor-element-found-in__source" data-line="55" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractMigration.php.txt"></a>
     </aside>
 
     
@@ -319,6 +330,44 @@
             <span class="phpdocumentor-signature__type"><abbr title="\Psr\Container\ContainerInterface">ContainerInterface</abbr></span>
     <span class="phpdocumentor-signature__name">$appContainer</span>
     </code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -protected
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_dryRun">
+        $dryRun
+        <a href="classes/OCA-CAFEVDB-Database-Doctrine-Migrations-AbstractMigration.html#property_dryRun" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/Migrations/AbstractMigration.php"><a href="files/lib-database-doctrine-migrations-abstractmigration.html"><abbr title="lib/Database/Doctrine/Migrations/AbstractMigration.php">AbstractMigration.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">44</span>
+
+            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.44" class="phpdocumentor-element-found-in__source" data-line="44" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractMigration.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">protected</span>
+            <span class="phpdocumentor-signature__type">bool</span>
+    <span class="phpdocumentor-signature__name">$dryRun</span>
+     = <span class="phpdocumentor-signature__default-value">true</span></code>
 
     
     
@@ -345,9 +394,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/Migrations/AbstractMigration.php"><a href="files/lib-database-doctrine-migrations-abstractmigration.html"><abbr title="lib/Database/Doctrine/Migrations/AbstractMigration.php">AbstractMigration.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">51</span>
+    <span class="phpdocumentor-element-found-in__line">54</span>
 
-            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.51" class="phpdocumentor-element-found-in__source" data-line="51" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractMigration.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.54" class="phpdocumentor-element-found-in__source" data-line="54" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractMigration.php.txt"></a>
     </aside>
 
     
@@ -383,9 +432,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/Migrations/AbstractMigration.php"><a href="files/lib-database-doctrine-migrations-abstractmigration.html"><abbr title="lib/Database/Doctrine/Migrations/AbstractMigration.php">AbstractMigration.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">53</span>
+    <span class="phpdocumentor-element-found-in__line">56</span>
 
-            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.53" class="phpdocumentor-element-found-in__source" data-line="53" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractMigration.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.56" class="phpdocumentor-element-found-in__source" data-line="56" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractMigration.php.txt"></a>
     </aside>
 
     
@@ -426,9 +475,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/Migrations/AbstractMigration.php"><a href="files/lib-database-doctrine-migrations-abstractmigration.html"><abbr title="lib/Database/Doctrine/Migrations/AbstractMigration.php">AbstractMigration.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">50</span>
+    <span class="phpdocumentor-element-found-in__line">53</span>
 
-            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.50" class="phpdocumentor-element-found-in__source" data-line="50" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractMigration.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.53" class="phpdocumentor-element-found-in__source" data-line="53" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractMigration.php.txt"></a>
     </aside>
 
     
@@ -571,9 +620,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/Migrations/AbstractMigration.php"><a href="files/lib-database-doctrine-migrations-abstractmigration.html"><abbr title="lib/Database/Doctrine/Migrations/AbstractMigration.php">AbstractMigration.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">58</span>
+    <span class="phpdocumentor-element-found-in__line">61</span>
 
-            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.58" class="phpdocumentor-element-found-in__source" data-line="58" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractMigration.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.61" class="phpdocumentor-element-found-in__source" data-line="61" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractMigration.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">{@inheritdoc}</p>
@@ -596,6 +645,53 @@
         <span class="phpdocumentor-signature__response_type">bool</span>
             </section>
 
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_setDryRun">
+        setDryRun()
+        <a href="classes/OCA-CAFEVDB-Database-Doctrine-Migrations-AbstractMigration.html#method_setDryRun" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/Migrations/AbstractMigration.php"><a href="files/lib-database-doctrine-migrations-abstractmigration.html"><abbr title="lib/Database/Doctrine/Migrations/AbstractMigration.php">AbstractMigration.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">71</span>
+
+            <a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#source-view.71" class="phpdocumentor-element-found-in__source" data-line="71" data-modal="source-view" data-src="files/lib/Database/Doctrine/Migrations/AbstractMigration.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">setDryRun</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dryRun</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$dryRun</span>
+                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Whether this execution only previews the migration.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+    
 </article>
                     <article
         class="phpdocumentor-element
@@ -766,6 +862,7 @@
                 <li>
                     <ul class="phpdocumentor-list -clean">
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Database-Doctrine-Migrations-AbstractMigration.html#property_appContainer">$appContainer</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Database-Doctrine-Migrations-AbstractMigration.html#property_dryRun">$dryRun</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Database-Doctrine-Migrations-AbstractMigration.html#property_entityManager">$entityManager</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Database-Doctrine-Migrations-AbstractMigration.html#property_l">$l</a></li>
                                             </ul>
@@ -778,6 +875,7 @@
                                             <li class=""><a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#method_down">down()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#method_getDescription">getDescription()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Database-Doctrine-Migrations-AbstractMigration.html#method_isTransactional">isTransactional()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Database-Doctrine-Migrations-AbstractMigration.html#method_setDryRun">setDryRun()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Maintenance-Migrations-Version20260819105948.html#method_up">up()</a></li>
                                     </ul>
             </li>

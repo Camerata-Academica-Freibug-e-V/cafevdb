@@ -1,0 +1,9 @@
+<map id="request" name="request">
+<area shape="rect" id="Node000001" title=" " alt="" coords="154,57,224,85"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_problem_report_github_service.html#a1feb1447b3ef9a415a8418051e472542" title="Submit a report: either create a new issue or comment on the existing issue for the same fingerprint." alt="" coords="25,5,86,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,53,86,33,86,28,142,51"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_problem_report_github_service.html#a1fbfc1a0a93e7123cd8d5e9afae99f22" title="Check that the given token grants access to the given repository." alt="" coords="26,57,85,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="136,73,86,74,85,69,140,70"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_problem_report_github_service.html#a4de140c27a9f5686abc3a39a5adc6541" title="Check the stored token against the given repository." alt="" coords="5,109,106,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="142,90,94,111,92,106,137,91"/>
+</map>

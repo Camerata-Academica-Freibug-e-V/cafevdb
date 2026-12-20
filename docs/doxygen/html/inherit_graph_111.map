@@ -1,5 +1,19 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,137,32"/>
-<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_soft_deletea161a99f3c182860d968fd34c90f9294d.html" title="Allow hard&#45;deletion of unused objects if they are expired." alt="" coords="185,5,361,32"/>
-<area shape="poly" id="edge447_Node000000_Node000001" title=" " alt="" coords="152,16,187,19,182,19,152,21"/>
+<area shape="rect" id="Node000000" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_i_cryptor.html" title="Simple wrapper interface." alt="" coords="5,109,79,137"/>
+<area shape="rect" id="Node000001" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_cryptor_interface.html" title="Just there in order to branch depending on container specialization." alt="" coords="127,57,333,85"/>
+<area shape="poly" id="edge410_Node000000_Node000001" title=" " alt="" coords="92,105,126,95,174,84,170,87,127,100,95,110"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_seal_cryptor.html" title="Use the encryption service provided by the ambient cloud software." alt="" coords="181,109,278,137"/>
+<area shape="poly" id="edge413_Node000000_Node000004" title=" " alt="" coords="94,121,183,121,179,125,95,126"/>
+<area shape="rect" id="Node000005" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_symmetric_cryptor_interface.html" title="Just there in order to branch depending on container specialization." alt="" coords="131,161,329,189"/>
+<area shape="poly" id="edge414_Node000000_Node000005" title=" " alt="" coords="93,136,127,146,174,160,169,162,126,151,94,141"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_halite_asymmetric_cryptor.html" title="Asymmetric encryption using the ParagonIE\Halite library." alt="" coords="400,5,588,33"/>
+<area shape="poly" id="edge411_Node000001_Node000002" title=" " alt="" coords="318,51,422,33,417,35,320,56"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_open_s_s_l_asymmetric_cryptor.html" title="Asymmetric encryption using the OpenSSL extension of PHP." alt="" coords="391,57,597,85"/>
+<area shape="poly" id="edge412_Node000001_Node000003" title=" " alt="" coords="348,69,393,70,388,72,349,74"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_cloud_symmetric_cryptor.html" title="Use the encryption service provided by the ambient cloud software." alt="" coords="406,109,583,137"/>
+<area shape="poly" id="edge415_Node000005_Node000006" title=" " alt="" coords="318,155,422,137,417,138,319,160"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_halite_symmetric_cryptor.html" title="Use libsodium through Halite." alt="" coords="404,161,584,189"/>
+<area shape="poly" id="edge416_Node000005_Node000007" title=" " alt="" coords="344,173,407,175,401,175,345,178"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_halite_symmetric_stream_cryptor.html" title="Like HaliteSymmetricCryptor, but use the stream&#45;versions which work on chunks of 1M and thus scale be..." alt="" coords="381,213,607,241"/>
+<area shape="poly" id="edge417_Node000005_Node000008" title=" " alt="" coords="319,190,423,213,417,213,319,195"/>
 </map>

@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Database\Doctrine\ORM\Entities\TaxationStatutorySource
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -274,7 +273,7 @@ we really do not want this as TS only received initialized entities.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-TaxationStatutorySource.html#property_rate">$rate</a>
     <span>
-                        &nbsp;: <a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalP2S2.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></a>            </span>
+                        &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr>            </span>
 </dt>
 <dd>Tax rate. If 0 then this item refers to a tax exemption, a taxation
 exception. This assumes that governments never issue fractional tax rates
@@ -365,7 +364,7 @@ the entity has not been soft deleted.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-TaxationStatutorySource.html#method_getRate">getRate()</a>
     <span>
-                                &nbsp;: <a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalP2S2.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></a>    </span>
+                                &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr>    </span>
 </dt>
 <dd>Get rate.</dd>
 
@@ -407,7 +406,7 @@ next call to delete.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-TaxationStatutorySource.html#method_jsonSerialize">jsonSerialize()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>{@inheritdoc}</dd>
 
@@ -503,7 +502,7 @@ next call to delete.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Traits-ArrayTrait.html#method_toArray">toArray()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
@@ -680,7 +679,7 @@ may not change the visibility of a property.</p>
     </dl>
                             <dl class="phpdocumentor-argument-list">
     <dt class="phpdocumentor-argument-list__entry">
-        #[<abbr title="\Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
+        #[<abbr title="\OCA\RotDrop\DevScripts\PhpToTypeScript\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
         &#039;number&#039;
@@ -1003,7 +1002,7 @@ exception. This assumes that governments never issue fractional tax rates
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalP2S2.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></a></span>
+            <span class="phpdocumentor-signature__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></span>
     <span class="phpdocumentor-signature__name">$rate</span>
     </code>
 
@@ -1022,7 +1021,7 @@ exception. This assumes that governments never issue fractional tax rates
         #[<abbr title="\OCA\CAFEVDB\Wrapped\Doctrine\ORM\Mapping\Column">Column</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        $type: \OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\DecimalRationalP2S2Type::NAME_BASE . &#039;_&#039; . \OCA\CAFEVDB\Toolkit\Common\DecimalRationalP2S2::PRECISION . &#039;_&#039; . \OCA\CAFEVDB\Toolkit\Common\DecimalRationalP2S2::SCALE
+        $type: \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\DecimalRationalP2S2Type::NAME_BASE . &#039;_&#039; . \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalP2S2::PRECISION . &#039;_&#039; . \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalP2S2::SCALE
     </dd>
         <dd class="phpdocumentor-argument-list__entry">
         $nullable: false
@@ -1540,7 +1539,7 @@ the entity has not been soft deleted.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getRate</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalP2S2.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">getRate</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1553,7 +1552,7 @@ the entity has not been soft deleted.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalP2S2.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></a></span>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></span>
             </section>
 
 </article>
@@ -1780,7 +1779,7 @@ next call to delete.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">jsonSerialize</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">jsonSerialize</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1793,7 +1792,7 @@ next call to delete.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -2314,7 +2313,7 @@ next call to delete.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">setRate</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int|float|string|<a href="classes/OCA-CAFEVDB-Toolkit-Common-RationalNumber.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\RationalNumber">RationalNumber</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$rate</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">self</span></code>
+                    <span class="phpdocumentor-signature__name">setRate</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int|float|string|<abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\RationalNumber">RationalNumber</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$rate</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">self</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2324,7 +2323,7 @@ next call to delete.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$rate</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int|float|string|<a href="classes/OCA-CAFEVDB-Toolkit-Common-RationalNumber.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\RationalNumber">RationalNumber</abbr></a></span>
+                : <span class="phpdocumentor-argument-list__argument__type">int|float|string|<abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\RationalNumber">RationalNumber</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -2462,7 +2461,7 @@ next call to delete.</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">toArray</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">toArray</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2475,7 +2474,7 @@ next call to delete.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>

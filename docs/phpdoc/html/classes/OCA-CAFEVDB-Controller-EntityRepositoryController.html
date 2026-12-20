@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Controller\EntityRepositoryController
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -122,7 +121,7 @@
     
             <span class="phpdocumentor-element__extends">
             uses
-                            <a href="classes/OCA-CAFEVDB-Toolkit-Controller-EntityRepositoryControllerTrait.html"><abbr title="\OCA\CAFEVDB\Toolkit\Controller\EntityRepositoryControllerTrait">EntityRepositoryControllerTrait</abbr></a>                    </span>
+                            <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Controller\EntityRepositoryControllerTrait">EntityRepositoryControllerTrait</abbr>                    </span>
     </h2>
 
 <div class="phpdocumentor-label-line">
@@ -152,7 +151,7 @@
             </h5>
                             <dl class="phpdocumentor-argument-list">
     <dt class="phpdocumentor-argument-list__entry">
-        #[<abbr title="\Spatie\TypeScriptTransformer\Attributes\TypeScript">TypeScript</abbr>]
+        #[<abbr title="\OCA\RotDrop\DevScripts\PhpToTypeScript\Attributes\TypeScript">TypeScript</abbr>]
     </dt>
     </dl>
                     </section>
@@ -169,19 +168,6 @@
 
 
 
-<h4 id="toc-constants">
-    Constants
-    <a href="classes/OCA-CAFEVDB-Controller-EntityRepositoryController.html#toc-constants" class="headerlink"><i class="fas fa-link"></i></a>
-
-</h4>
-<dl class="phpdocumentor-table-of-contents">
-            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Controller-EntityRepositoryControllerTrait.html#constant_END_POINT">END_POINT</a>
-    <span>
-        &nbsp;: mixed&nbsp;= &#039;v1/entities&#039;                            </span>
-</dt>
-
-    </dl>
 
 
 <h4 id="toc-properties">
@@ -205,13 +191,13 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Controller-EntityRepositoryController.html#property_entityManager">$entityManager</a>
     <span>
-                        &nbsp;: <a href="classes/OCA-CAFEVDB-Toolkit-Doctrine-ORM-AbstractEntityManager.html"><abbr title="\OCA\CAFEVDB\Toolkit\Doctrine\ORM\AbstractEntityManager">AbstractEntityManager</abbr></a>            </span>
+                        &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\AbstractEntityManager">AbstractEntityManager</abbr>            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Controller-EntityRepositoryController.html#property_entitySerializer">$entitySerializer</a>
     <span>
-                        &nbsp;: <a href="classes/OCA-CAFEVDB-Toolkit-Doctrine-ORM-EntitySerializer-EntitySerializer.html"><abbr title="\OCA\CAFEVDB\Toolkit\Doctrine\ORM\EntitySerializer\EntitySerializer">EntitySerializer</abbr></a>            </span>
+                        &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EntitySerializer\EntitySerializer">EntitySerializer</abbr>            </span>
 </dt>
 
     </dl>
@@ -228,56 +214,11 @@
                                 &nbsp;: mixed    </span>
 </dt>
 
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Controller-EntityRepositoryControllerTrait.html#method_getEntities">getEntities()</a>
-    <span>
-                                &nbsp;: <abbr title="\OCP\AppFramework\Http\DataResponse">DataResponse</abbr>    </span>
-</dt>
-<dd>Parameters are subemitted via query-string, except for the entity name.</dd>
-
     </dl>
 
 
 
         
-    <section class="phpdocumentor-constants">
-        <h3 class="phpdocumentor-elements__header" id="constants">
-            Constants
-            <a href="classes/OCA-CAFEVDB-Controller-EntityRepositoryController.html#constants" class="headerlink"><i class="fas fa-link"></i></a>
-
-        </h3>
-                    <article class="phpdocumentor-element -constant -public ">
-    <h4 class="phpdocumentor-element__name" id="constant_END_POINT">
-        END_POINT
-        <a href="classes/OCA-CAFEVDB-Toolkit-Controller-EntityRepositoryControllerTrait.html#constant_END_POINT" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Controller/EntityRepositoryControllerTrait.php"><a href="files/lib-toolkit-controller-entityrepositorycontrollertrait.html"><abbr title="lib/Toolkit/Controller/EntityRepositoryControllerTrait.php">EntityRepositoryControllerTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">48</span>
-
-            <a href="classes/OCA-CAFEVDB-Controller-EntityRepositoryController.html#source-view.48" class="phpdocumentor-element-found-in__source" data-line="48" data-modal="source-view" data-src="files/lib/Toolkit/Controller/EntityRepositoryControllerTrait.php.txt"></a>
-    </aside>
-
-    
-    
-    <code class="phpdocumentor-signature phpdocumentor-code ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-        <span class="phpdocumentor-signature__type">mixed</span>
-    <span class="phpdocumentor-signature__name">END_POINT</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;v1/entities&#039;</span>
-</code>
-
-
-    
-    
-    
-
-        
-    </article>
-            </section>
 
         
     <section class="phpdocumentor-properties">
@@ -388,7 +329,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Toolkit-Doctrine-ORM-AbstractEntityManager.html"><abbr title="\OCA\CAFEVDB\Toolkit\Doctrine\ORM\AbstractEntityManager">AbstractEntityManager</abbr></a></span>
+            <span class="phpdocumentor-signature__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\AbstractEntityManager">AbstractEntityManager</abbr></span>
     <span class="phpdocumentor-signature__name">$entityManager</span>
     </code>
 
@@ -426,7 +367,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Toolkit-Doctrine-ORM-EntitySerializer-EntitySerializer.html"><abbr title="\OCA\CAFEVDB\Toolkit\Doctrine\ORM\EntitySerializer\EntitySerializer">EntitySerializer</abbr></a></span>
+            <span class="phpdocumentor-signature__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EntitySerializer\EntitySerializer">EntitySerializer</abbr></span>
     <span class="phpdocumentor-signature__name">$entitySerializer</span>
     </code>
 
@@ -468,7 +409,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$appName</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\IRequest">IRequest</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$request</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Toolkit-Doctrine-ORM-AbstractEntityManager.html"><abbr title="\OCA\CAFEVDB\Toolkit\Doctrine\ORM\AbstractEntityManager">AbstractEntityManager</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityManager</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Toolkit-Doctrine-ORM-EntitySerializer-EntitySerializer.html"><abbr title="\OCA\CAFEVDB\Toolkit\Doctrine\ORM\EntitySerializer\EntitySerializer">EntitySerializer</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entitySerializer</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\IL10N">IL10N</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$l</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$logger</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$appName</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\IRequest">IRequest</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$request</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\AbstractEntityManager">AbstractEntityManager</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityManager</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EntitySerializer\EntitySerializer">EntitySerializer</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entitySerializer</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\IL10N">IL10N</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$l</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$logger</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -492,14 +433,14 @@
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$entityManager</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/OCA-CAFEVDB-Toolkit-Doctrine-ORM-AbstractEntityManager.html"><abbr title="\OCA\CAFEVDB\Toolkit\Doctrine\ORM\AbstractEntityManager">AbstractEntityManager</abbr></a></span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\AbstractEntityManager">AbstractEntityManager</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$entitySerializer</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/OCA-CAFEVDB-Toolkit-Doctrine-ORM-EntitySerializer-EntitySerializer.html"><abbr title="\OCA\CAFEVDB\Toolkit\Doctrine\ORM\EntitySerializer\EntitySerializer">EntitySerializer</abbr></a></span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EntitySerializer\EntitySerializer">EntitySerializer</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -525,139 +466,6 @@
         
     
     
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_getEntities">
-        getEntities()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Controller-EntityRepositoryControllerTrait.html#method_getEntities" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Controller/EntityRepositoryControllerTrait.php"><a href="files/lib-toolkit-controller-entityrepositorycontrollertrait.html"><abbr title="lib/Toolkit/Controller/EntityRepositoryControllerTrait.php">EntityRepositoryControllerTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">85</span>
-
-            <a href="classes/OCA-CAFEVDB-Controller-EntityRepositoryController.html#source-view.85" class="phpdocumentor-element-found-in__source" data-line="85" data-modal="source-view" data-src="files/lib/Toolkit/Controller/EntityRepositoryControllerTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Parameters are subemitted via query-string, except for the entity name.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getEntities</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityName</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$find</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$findBy</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sortBy</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$limit</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$offset</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">0</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$depth</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">0</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCP\AppFramework\Http\DataResponse">DataResponse</abbr></span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$entityName</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$find</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Base64 encoded JSON entity identifier which decodes
-to the an array KEY =&gt; VALUE, passed to
-\OCA\RotDrop\Database\Doctrine\ORM\Repositories\EntityRepository::find(). The
-parameters $find and $findBy are mutually exclusive, but one of $find or
-$findBy has to be given.</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$findBy</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Base64 encoded array of search criteria as
-understood by
-\OCA\RotDrop\Doctrine\ORM\EntityRepository::findBy().
-The parameters $find and $findBy are mutually exclusive, but one of $find
-or $findBy has to be given.</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$sortBy</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Base64 encoded array of sort criteria as
-understood by
-\OCA\RotDrop\Doctrine\ORM\EntityRepository::findBy().</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$limit</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int|null</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$offset</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">0</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$depth</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">0</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-            <section class="phpdocumentor-attributes">
-            <h5 class="phpdocumentor-elements__header" id="method_getEntities_attributes">
-                Attributes <a href="classes/OCA-CAFEVDB-Toolkit-Controller-EntityRepositoryControllerTrait.html#method_getEntities_attributes" class="headerlink"><i class="fas fa-link"></i></a>
-
-            </h5>
-                            <dl class="phpdocumentor-argument-list">
-    <dt class="phpdocumentor-argument-list__entry">
-        #[<abbr title="\OCP\AppFramework\Http\Attribute\ApiRoute">ApiRoute</abbr>]
-    </dt>
-        <dd class="phpdocumentor-argument-list__entry">
-        $verb: &#039;GET&#039;
-    </dd>
-        <dd class="phpdocumentor-argument-list__entry">
-        $url: &#039;/&#039; . self::END_POINT . &#039;/{entityName}/{depth}&#039;
-    </dd>
-        <dd class="phpdocumentor-argument-list__entry">
-        $defaults: [&#039;depth&#039; =&gt; 0]
-    </dd>
-    </dl>
-                            <dl class="phpdocumentor-argument-list">
-    <dt class="phpdocumentor-argument-list__entry">
-        #[<abbr title="\OCP\AppFramework\Http\Attribute\NoAdminRequired">NoAdminRequired</abbr>]
-    </dt>
-    </dl>
-                    </section>
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\OCP\AppFramework\Http\DataResponse">DataResponse</abbr></span>
-            </section>
-
 </article>
             </section>
 
@@ -766,17 +574,10 @@ understood by
             <li class="phpdocumentor-on-this-page-section__title">Table Of Contents</li>
             <li>
                 <ul class="phpdocumentor-list -clean">
-                                        <li><a href="classes/OCA-CAFEVDB-Controller-EntityRepositoryController.html#toc-constants">Constants</a></li>
                                                             <li><a href="classes/OCA-CAFEVDB-Controller-EntityRepositoryController.html#toc-properties">Properties</a></li>
                                                             <li><a href="classes/OCA-CAFEVDB-Controller-EntityRepositoryController.html#toc-methods">Methods</a></li>
                                     </ul>
             </li>
-                            <li class="phpdocumentor-on-this-page-section__title">Constants</li>
-                <li>
-                    <ul class="phpdocumentor-list -clean">
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Controller-EntityRepositoryControllerTrait.html#constant_END_POINT">END_POINT</a></li>
-                                            </ul>
-                </li>
             
                             <li class="phpdocumentor-on-this-page-section__title">Properties</li>
                 <li>
@@ -792,7 +593,6 @@ understood by
             <li>
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/OCA-CAFEVDB-Controller-EntityRepositoryController.html#method___construct">__construct()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Controller-EntityRepositoryControllerTrait.html#method_getEntities">getEntities()</a></li>
                                     </ul>
             </li>
                     </ul>

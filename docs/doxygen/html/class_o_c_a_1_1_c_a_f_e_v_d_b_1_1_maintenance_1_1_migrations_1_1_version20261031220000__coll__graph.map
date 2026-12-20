@@ -1,0 +1,9 @@
+<map id="Version20261031220000" name="Version20261031220000">
+<area shape="rect" id="Node000001" title="Install the default templates for the four payment email flows." alt="" coords="26,232,208,260"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_migrations_1_1_abstract_transactional_migration.html" title="Abstract base class for transactional migrations." alt="" coords="5,157,229,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,198,119,233,115,231,115,202"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_migrations_1_1_abstract_migration.html" title="Abstract base class for migrations in order to make the entity manager available for transactional mi..." alt="" coords="48,81,186,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="118,122,120,157,114,155,116,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="21,5,213,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="118,46,120,81,114,80,116,51"/>
+</map>

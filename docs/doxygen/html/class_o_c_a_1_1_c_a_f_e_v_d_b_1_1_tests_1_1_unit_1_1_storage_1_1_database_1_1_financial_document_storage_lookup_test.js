@@ -1,0 +1,11 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_financial_document_storage_lookup_test =
+[
+    [ "entry", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_financial_document_storage_lookup_test.html#a7306459379663d088dfc64bfb277c936", null ],
+    [ "fileWithEntries", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_financial_document_storage_lookup_test.html#ae6dd02778622bda147d98564f555d997", null ],
+    [ "folder", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_financial_document_storage_lookup_test.html#a89edf54cad49b0ac1c8d4af3a6ec4838", null ],
+    [ "setRoot", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_financial_document_storage_lookup_test.html#a9b8c1b106f7e1e33621183be454517a8", null ],
+    [ "storageWithoutConstructor", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_financial_document_storage_lookup_test.html#a094f42a4408d1cd576d33440c3bee906", null ],
+    [ "testFindsOnlyEntriesInTheCorrectStorageAndYear", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_financial_document_storage_lookup_test.html#a75ea1960368e6b3170695f67d53761ba", null ],
+    [ "testTaxNoticeLookupRequiresADirectChildOfTheRoot", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_financial_document_storage_lookup_test.html#ad1381f8ff2e6439613c46fa6091615dd", null ],
+    [ "yearBasedStorages", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_financial_document_storage_lookup_test.html#a60bf8c641ac587fa68bdcb3104fa3ba8", null ]
+];

@@ -1,8 +1,8 @@
 <map id="createTableLookup" name="createTableLookup">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,136,56"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a99544f0d74c7ffa77e5189056be8c0ac" title="{}" alt="" coords="184,29,311,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,40,170,42,165,43,136,45"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a59a737e766c664731fa838025a01dcd1" title="Switch metadata&#45;decoration on and off." alt="" coords="359,29,518,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="311,40,346,43,341,43,312,45"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="406,28,400,21,404,11,417,5,439,3,462,5,475,15,470,14,460,10,439,8,419,10,408,15,406,20,411,30"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,148,57"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a99544f0d74c7ffa77e5189056be8c0ac" title="{}" alt="" coords="196,29,335,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,41,183,43,178,43,148,46"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a59a737e766c664731fa838025a01dcd1" title="Switch metadata&#45;decoration on and off." alt="" coords="383,29,558,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="335,41,370,43,365,43,335,46"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="435,28,430,20,434,11,448,5,471,3,495,5,509,14,504,14,493,10,471,8,449,10,438,15,435,20,440,30"/>
 </map>

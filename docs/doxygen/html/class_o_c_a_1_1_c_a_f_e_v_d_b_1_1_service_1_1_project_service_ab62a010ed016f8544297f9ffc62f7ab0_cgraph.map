@@ -1,7 +1,9 @@
 <map id="getProjectFolder" name="getProjectFolder">
-<area shape="rect" id="Node000001" title="Get the configured name of the or all or the specified folder." alt="" coords="5,5,122,32"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a5a6b377d5fa6d991e6f34179e04615c1" title="Depending on the type of the project generate the partial project&#45;folder path:" alt="" coords="170,5,311,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,16,156,18,151,19,122,21"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#ae08f5afbcda6c928058fd4e9fc946cf8" title="Depending on the type of the project generate the partial project&#45;folder path:" alt="" coords="359,5,540,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="312,16,346,19,341,19,312,21"/>
+<area shape="rect" id="Node000001" title="Get the configured name of the or all or the specified folder." alt="" coords="5,32,133,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a5a6b377d5fa6d991e6f34179e04615c1" title="Depending on the type of the project generate the partial project&#45;folder path:" alt="" coords="181,5,333,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,34,167,31,162,33,134,39"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a179fe9e45e9f741f57b60884957eb2d3" title=" " alt="" coords="201,57,313,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="133,52,188,61,183,62,133,57"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#ae08f5afbcda6c928058fd4e9fc946cf8" title="Depending on the type of the project generate the partial project&#45;folder path:" alt="" coords="381,5,578,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="333,17,368,19,363,19,334,22"/>
 </map>

@@ -1,0 +1,9 @@
+<map id="setupInvoiceEmail" name="setupInvoiceEmail">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,40,147,68"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_email_form_controller_test.html#a91ac885cf2378289208db05793b99d1e" title=" " alt="" coords="195,5,454,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,41,208,35,203,37,148,47"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice.html#a3690bc5747968043f09240cbcdb88772" title="Set debitor." alt="" coords="234,58,415,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="147,61,221,73,216,74,147,66"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_email_form_controller_test.html#a59cacd3a6afd646ed5f467daab437a4d" title=" " alt="" coords="502,5,716,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="454,17,489,19,484,19,455,22"/>
+</map>

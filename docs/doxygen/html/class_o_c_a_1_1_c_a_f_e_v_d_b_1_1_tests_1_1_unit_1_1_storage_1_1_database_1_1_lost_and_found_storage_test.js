@@ -1,0 +1,9 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_lost_and_found_storage_test =
+[
+    [ "database", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_lost_and_found_storage_test.html#a8f84d74d0c60c6a48d4be43c605fb2c9", null ],
+    [ "storage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_lost_and_found_storage_test.html#addf593e28ee04418358471cfeca9260d", null ],
+    [ "testBlockedFolderDoesNotRemoveEntriesAndNotifiesOperator", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_lost_and_found_storage_test.html#afc668693bf5e969b43db426ced782b7f", null ],
+    [ "testDeletionFailureRollsBackWithoutNotification", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_lost_and_found_storage_test.html#a6369504f2adaf7065997d5293280ac83", null ],
+    [ "testDeletionRequiresTheAuthenticatedAdminAndNeverAllowsTheRoot", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_lost_and_found_storage_test.html#a5a0205b21c48da0f148832f020bb2052", null ],
+    [ "testUnreferencedFolderRemovesLeavesBeforeParent", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_lost_and_found_storage_test.html#a354bc27702aef926b70110664d3f281e", null ]
+];

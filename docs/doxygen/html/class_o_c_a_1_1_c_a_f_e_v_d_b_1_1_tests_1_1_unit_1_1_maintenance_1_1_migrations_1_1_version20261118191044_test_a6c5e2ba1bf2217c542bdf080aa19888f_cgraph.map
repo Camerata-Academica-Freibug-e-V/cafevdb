@@ -1,0 +1,7 @@
+<map id="testDryRunDoesNotCreateOrRemoveConnectorObjects" name="testDryRunDoesNotCreateOrRemoveConnectorObjects">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,24,214,68"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261118191044_test.html#af818b2c79e306e852ec890e1f9282584" title=" " alt="" coords="276,5,360,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,30,263,26,258,27,214,35"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261118191044_test.html#a84fdc0071b78e6437d0e415edc3d76fe" title=" " alt="" coords="262,57,375,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="214,56,249,62,244,63,214,61"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="createLink" name="createLink">
+<area shape="rect" id="Node000001" title="Use SQL only in this isolated fixture; production writers must use the ORM." alt="" coords="255,65,344,93"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_club_member_mandate_reconciler_test.html#a0bc688732d2b3b162ffebaf7812e78da" title="{}" alt="" coords="76,5,136,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="246,60,206,47,136,28,136,23,207,42,251,59"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_club_member_mandate_reconciler_test.html#a11064202f95e0d7bd75b1a2906db65ac" title=" " alt="" coords="5,57,207,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,80,208,82,207,77,242,79"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_club_member_mandate_reconciler_test.html#a9783fdbc2418c713e9907a7a77f14b8d" title=" " alt="" coords="9,126,203,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="249,98,208,116,175,128,173,123,206,111,244,100"/>
+</map>

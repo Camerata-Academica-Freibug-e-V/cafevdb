@@ -1,5 +1,11 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,106,32"/>
-<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_l10_n_1_1_l10_n_factory.html" title="A decorator which strips the encoding suffix from a given locale as Nextcloud L10N stuff cannot deal ..." alt="" coords="154,5,250,32"/>
-<area shape="poly" id="edge500_Node000000_Node000001" title=" " alt="" coords="121,16,156,18,151,19,121,21"/>
+<area shape="rect" id="Node000000" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_i_progress_status.html" title="Simplistic progress&#45;status interface." alt="" coords="5,57,128,85"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_abstract_progress_status.html" title="Simplistic progress&#45;status interface." alt="" coords="176,57,348,85"/>
+<area shape="poly" id="edge458_Node000000_Node000001" title=" " alt="" coords="143,69,178,70,173,72,144,74"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_database_progress_status.html" title="Progress&#45;status via database table." alt="" coords="400,5,580,33"/>
+<area shape="poly" id="edge459_Node000001_Node000002" title=" " alt="" coords="340,51,428,33,423,34,341,56"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_do_nothing_progress_status.html" title="Dummy implementation doing nothing." alt="" coords="396,57,583,85"/>
+<area shape="poly" id="edge460_Node000001_Node000003" title=" " alt="" coords="363,69,398,71,393,71,364,74"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_plain_file_progress_status.html" title="Progress status with a plain local file as storage." alt="" coords="403,109,576,137"/>
+<area shape="poly" id="edge461_Node000001_Node000004" title=" " alt="" coords="341,86,428,109,423,109,340,92"/>
 </map>

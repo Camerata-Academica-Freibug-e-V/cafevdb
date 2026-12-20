@@ -1,0 +1,11 @@
+<map id="updateUserSqlViews" name="updateUserSqlViews">
+<area shape="rect" id="Node000001" title="Update the views interacting with the Nextcloud user_sql backend and update their grants." alt="" coords="5,41,161,69"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#ab25fd66c760dc1619f3842ee273dcab0" title=" " alt="" coords="209,11,346,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,40,196,37,191,39,162,45"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a8f6f0e60183992c01ae7acad097ac598" title=" " alt="" coords="232,67,323,94"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="161,63,219,72,214,73,161,68"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a7fa1c666c8cb55ee351c569bc5e9be3e" title=" " alt="" coords="398,5,558,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="346,20,384,21,379,22,346,25"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_credential_store.html#afd05414810e81c02462d8844cb7b9266" title="Quote a database object name for a qualified SQL reference." alt="" coords="394,58,561,119"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="323,80,381,84,376,85,324,85"/>
+</map>

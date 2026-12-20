@@ -1,6 +1,6 @@
 <map id="getCategories" name="getCategories">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,108,56"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_web_pages_r_p_c.html#aa0b4e744ac9059ae4ac7fdc6d13bbffe" title=" " alt="" coords="156,29,195,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,40,143,42,137,43,108,45"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="154,28,150,20,153,11,162,5,175,3,190,5,199,15,194,14,188,10,175,8,164,10,157,14,156,20,159,30"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,118,57"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_web_pages_r_p_c.html#aa0b4e744ac9059ae4ac7fdc6d13bbffe" title=" " alt="" coords="166,29,207,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,41,153,43,148,43,118,46"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="164,28,160,20,163,11,172,5,186,3,201,5,211,14,205,13,199,10,186,8,174,10,167,14,166,20,169,30"/>
 </map>

@@ -1,0 +1,6 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_dry_run_hooks_test =
+[
+    [ "testInstrumentSeedHookReturnsBeforeChangingLocaleOrPersisting", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_dry_run_hooks_test.html#a3e707399d04f63f35ef9616817c42297", null ],
+    [ "testRegistrationEventHookReturnsBeforeResolvingServicesOrChangingFilters", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_dry_run_hooks_test.html#a50c208c8cc74f7aa4d67691dabd73895", null ],
+    [ "testTestOnlyRollbackDeleteIsSkippedDuringDryRun", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_dry_run_hooks_test.html#aacc77b6343e4fb1aadfd74e648f71cd1", null ]
+];

@@ -1,0 +1,8 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credentials_view_service_test =
+[
+    [ "testDatabaseSwitchUpdatesLocatorBeforeDroppingPreviousView", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credentials_view_service_test.html#ace2f35417a9849ba99dc3cba4f7f3557", null ],
+    [ "testDedicatedCredentialsWorkWithPostgresAndAreCheckedBeforeSaving", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credentials_view_service_test.html#a7b5253d9a73ebf00c7523c5ea6b5e304", null ],
+    [ "testDisablingRemovesTheRecordedViewAndLocator", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credentials_view_service_test.html#a95df314e93d81c11d62286a7ad73fccd", null ],
+    [ "testGrantFailureLeavesPreviousLocatorAndViewUntouched", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credentials_view_service_test.html#a318c9629aa7c1fb180be629876dcd83d", null ],
+    [ "testInaccessibleViewDoesNotReplaceTheActiveLocator", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credentials_view_service_test.html#a67ab08bf44211f124cedbcb75a83de53", null ]
+];

@@ -1,8 +1,13 @@
 var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test =
 [
+    [ "registerBankAccountFixture", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test.html#a9470c55d8229edb5928286b3b32352c9", null ],
     [ "tearDown", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test.html#a80fe3d17e658907fc75346a0ec9d6fc7", null ],
+    [ "testMandateFormPreservesExistingOwner", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test.html#af2abf9de7da9052f5146a1571564d5e8", null ],
     [ "testMandateStoreWithCloudCopyHardCopy", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test.html#acecdfd5c72f010b4b0a7924ea78e00d9", null ],
     [ "testMandateStoreWithCloudLinkHardCopy", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test.html#a04e528624443663b9b8972083f0a315f", null ],
     [ "testMandateStoreWithCloudMoveHardCopy", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test.html#ab8c30d2d9cfc940c659fd9445aabce72", null ],
-    [ "testUnapplyMigrations", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test.html#af37319e2d168dfe0de154e6938af8442", null ]
+    [ "testMissingCanonicalParticipantDoesNotReplaceHardcopy", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test.html#ab4dd17335c14c20ca89906c54a9247c2", null ],
+    [ "testReplaceHardcopyWithSoftDeletedCanonicalParticipant", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test.html#a839716e4133a3b7fcdc4b3ee363d57e2", null ],
+    [ "testUnapplyMigrations", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test.html#af37319e2d168dfe0de154e6938af8442", null ],
+    [ "testUnsupportedCharactersInDefaultOwnerAreRejected", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test.html#a36debe7d520fe38d2c3300cbf384d635", null ]
 ];

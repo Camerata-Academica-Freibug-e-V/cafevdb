@@ -1,14 +1,10 @@
 <map id="getDocumentTemplatesPath" name="getDocumentTemplatesPath">
-<area shape="rect" id="Node000001" title="Return the full path to the document templates folder." alt="" coords="5,29,192,56"/>
-<area shape="poly" id="edge5_Node000001_Node000001" title=" " alt="" coords="62,29,56,21,60,11,75,5,99,3,124,5,139,14,133,14,122,10,98,8,76,10,64,15,61,20,67,29"/>
-<area shape="rect" id="Node000002" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#aa57ee6dad7c7f33cff6983ad79080946" title="Get a possibly encrypted config value." alt="" coords="431,29,540,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,31,240,28,311,26,383,28,418,33,413,34,383,33,311,31,240,33,193,36"/>
-<area shape="rect" id="Node000004" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#adac8fad662663420dc8d9b73e0134673" title=" " alt="" coords="240,67,383,93"/>
-<area shape="poly" id="edge6_Node000001_Node000004" title=" " alt="" coords="178,54,227,65,222,65,178,59"/>
-<area shape="poly" id="edge4_Node000002_Node000002" title=" " alt="" coords="459,28,454,21,458,11,468,5,486,3,504,5,515,15,510,14,502,10,486,8,470,10,462,14,460,20,464,30"/>
-<area shape="rect" id="Node000003" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a4bb87734b0f297c2a6d2095820942c48" title="Return the stored config&#45;service for convenience." alt="" coords="588,29,689,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="541,40,575,43,570,43,541,45"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="612,28,607,21,610,11,621,5,639,3,657,5,668,15,663,13,655,10,638,8,623,10,615,14,613,20,617,30"/>
-<area shape="poly" id="edge7_Node000004_Node000002" title=" " alt="" coords="376,63,413,58,418,57,377,69"/>
-<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="281,65,276,58,280,48,292,42,311,40,332,43,345,52,340,51,331,48,311,45,293,47,284,52,281,57,286,67"/>
+<area shape="rect" id="Node000001" title="Return the full path to the document templates folder." alt="" coords="5,5,210,33"/>
+<area shape="rect" id="Node000002" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#aa57ee6dad7c7f33cff6983ad79080946" title="Get a possibly encrypted config value." alt="" coords="461,5,580,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,17,447,17,444,22,210,22"/>
+<area shape="rect" id="Node000004" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#adac8fad662663420dc8d9b73e0134673" title=" " alt="" coords="258,31,413,58"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="210,28,245,34,239,34,210,33"/>
+<area shape="rect" id="Node000003" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a4bb87734b0f297c2a6d2095820942c48" title="Return the stored config&#45;service for convenience." alt="" coords="628,5,737,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="581,17,615,19,610,19,581,22"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="413,31,443,30,448,29,414,36"/>
 </map>

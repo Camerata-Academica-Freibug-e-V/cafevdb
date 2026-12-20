@@ -1,0 +1,13 @@
+<map id="testAuthenticatedFinanceMountThroughFilesystem" name="testAuthenticatedFinanceMountThroughFilesystem">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,160,193,205"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage_file.html#afde3eaaae24345f64315755759429012" title=" " alt="" coords="241,5,491,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,158,176,117,239,77,253,72,249,75,242,81,179,121,128,162"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_mock_provider.html#a479c2e1632db2a22ee6445debc0f9f42" title=" " alt="" coords="243,91,488,136"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,157,265,139,260,142,189,162"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_mock_provider.html#a1038704d0a304d447214b6a700e7607f" title=" " alt="" coords="243,160,488,205"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="192,180,230,182,225,184,194,185"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_sepa_debit_mandate.html#a9f6baa62c9b3071d9b1a4a7f18da4164" title="Set musician." alt="" coords="250,229,482,291"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="179,203,245,224,240,225,179,208"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_authenticated_debit_mandate_mount_test.html#a78d8cf4d13efbddafeab96b02c7b15cc" title="Keep fixture lifecycle events in core and DAV without invoking ambient app services." alt="" coords="276,316,456,343"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="121,203,173,253,206,279,242,300,264,312,259,311,239,305,203,283,170,257,119,208"/>
+</map>

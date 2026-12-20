@@ -1,0 +1,5 @@
+<map id="apply" name="apply">
+<area shape="rect" id="Node000001" title="{Apply the migration with the given version.void}" alt="" coords="5,5,63,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_doctrine_migrations_service.html#a4a050326ee03b14c12bdba96dc9beb16" title="Invalidate persistent ORM caches for subsequent entity managers." alt="" coords="111,5,239,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="63,17,98,19,93,20,63,22"/>
+</map>

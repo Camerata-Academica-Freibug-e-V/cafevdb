@@ -1,0 +1,14 @@
+<map id="validRoot" name="validRoot">
+<area shape="rect" id="Node000001" title=" " alt="" coords="713,65,797,93"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_reconciler.html#af3e8bd2e895ce35802ffd17100610666" title=" " alt="" coords="531,38,665,66"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="695,69,666,66,666,61,701,69"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_reconciler.html#ab0ba554a8becb274e744a858b42d0940" title=" " alt="" coords="546,90,650,118"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="700,88,650,99,650,93,695,88"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_reconciler.html#aaf31f90a9798171a44de7f91e93fc343" title="Audit, preview or repair links, including hardcopies of revoked mandates." alt="" coords="403,65,483,93"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="519,66,484,75,483,69,513,67"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_club_member_mandate_reconciler_test.html#a11064202f95e0d7bd75b1a2906db65ac" title=" " alt="" coords="5,5,355,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="385,70,355,67,355,62,390,70"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_club_member_mandate_reconciler_test.html#a9783fdbc2418c713e9907a7a77f14b8d" title=" " alt="" coords="37,91,323,152"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="385,88,324,101,323,96,390,87"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="529,93,483,88,483,83,534,93"/>
+</map>

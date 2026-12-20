@@ -1,0 +1,46 @@
+<map id="testFinancialDocumentLifecycle" name="testFinancialDocumentLifecycle">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,271,235,298"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a58e45244872f03628cb4eed29f5ed673" title=" " alt="" coords="295,108,458,136"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,268,341,142,339,147,146,272"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a57c226af235258bfa8dd9c61ec0688c7" title=" " alt="" coords="564,5,762,33"/>
+<area shape="poly" id="edge22_Node000001_Node000004" title=" " alt="" coords="127,269,149,233,183,185,228,136,253,113,281,94,346,63,416,42,485,28,551,21,546,24,485,33,417,47,348,68,284,99,257,118,231,140,187,189,153,236,131,272"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a820ed69e838d22e2ec8e75e792402d44" title=" " alt="" coords="598,159,728,186"/>
+<area shape="poly" id="edge23_Node000001_Node000005" title=" " alt="" coords="190,268,584,186,582,191,192,273"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a80326cef8a9fe08aefa73c518d099d7a" title=" " alt="" coords="283,420,470,448"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="146,296,340,410,335,413,146,301"/>
+<area shape="rect" id="Node000016" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a4aa83f6cb47b406adaacc906eaced1ed" title=" " alt="" coords="312,723,441,750"/>
+<area shape="poly" id="edge19_Node000001_Node000016" title=" " alt="" coords="131,297,362,708,357,710,127,300"/>
+<area shape="rect" id="Node000019" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a0585ff13d33e530dbe2830211adae812" title=" " alt="" coords="310,775,442,802"/>
+<area shape="poly" id="edge24_Node000001_Node000019" title=" " alt="" coords="122,296,130,379,139,437,152,503,173,572,200,640,237,704,284,760,299,772,294,771,281,764,233,707,196,642,168,573,147,504,134,438,125,379,121,301"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#abeb308713e6feb309cf7183233854807" title=" " alt="" coords="928,108,1019,136"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="457,119,914,120,910,124,458,124"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="397,106,451,74,517,43,551,35,547,38,519,48,453,78,401,109"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="457,134,585,157,581,160,459,139"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a1e614af8cd1e783fe836241d649d1d63" title=" " alt="" coords="605,57,721,85"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="457,105,592,82,588,86,459,110"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="761,31,809,43,876,69,936,100,930,101,874,74,808,48,762,36"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="382,418,399,383,428,336,468,287,491,265,517,246,556,226,592,215,626,210,658,210,726,210,764,206,808,195,874,169,936,142,931,145,877,174,809,200,765,211,726,215,658,215,626,215,594,220,558,231,519,251,494,269,471,290,433,339,404,386,386,421"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#aabfc34e2707f9ad109ef4ce93abdf56f" title="Get musician." alt="" coords="862,500,1085,562"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="394,446,448,485,482,505,519,519,602,538,688,546,771,547,849,546,844,547,771,553,688,551,601,543,517,524,480,509,445,490,394,451"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a5cb158509764d3c0103ece1443f4ee12" title="Get project." alt="" coords="869,586,1078,647"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="389,445,442,500,479,529,519,553,603,582,691,601,776,612,856,618,851,619,776,617,690,607,601,588,517,558,476,534,439,504,389,451"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_donation_receipt.html#a9b9ee55e72ce6b5eda8c894ce9e0c7e3" title="Set donation." alt="" coords="555,260,771,322"/>
+<area shape="poly" id="edge11_Node000007_Node000010" title=" " alt="" coords="392,418,445,375,480,352,517,331,543,322,538,325,519,336,483,357,448,380,396,422"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice.html#aec78c4546ef4c8c304ccda4d008c6b62" title="Set project." alt="" coords="572,346,754,407"/>
+<area shape="poly" id="edge12_Node000007_Node000011" title=" " alt="" coords="448,417,560,396,555,399,450,422"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html#a50b40d1e3c4caa0ea5fe7dcca6e3e203" title="Set projectParticipant." alt="" coords="518,636,808,698"/>
+<area shape="poly" id="edge13_Node000007_Node000012" title=" " alt="" coords="385,445,406,481,435,526,474,574,520,616,538,629,533,629,516,620,470,578,431,529,401,484,384,451"/>
+<area shape="rect" id="Node000015" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_taxation_statutory_source.html#a3bca689aff414575bd5f08326f85de5c" title="Set taxType as a fraction between 0 and 1 (not the percentage)." alt="" coords="571,432,755,510"/>
+<area shape="poly" id="edge18_Node000007_Node000015" title=" " alt="" coords="470,443,558,456,553,458,471,449"/>
+<area shape="poly" id="edge14_Node000012_Node000008" title=" " alt="" coords="724,633,855,571,867,569,872,567,857,576,726,638"/>
+<area shape="poly" id="edge15_Node000012_Node000009" title=" " alt="" coords="808,641,856,636,851,637,809,646"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html#af8edf80cab80ad212b3ef897fe7e3cc9" title="Set musician." alt="" coords="856,756,1091,818"/>
+<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="779,696,810,709,834,725,858,742,869,750,864,749,855,747,831,730,807,714,778,701"/>
+<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html#aec78c4546ef4c8c304ccda4d008c6b62" title="Set project." alt="" coords="863,671,1084,733"/>
+<area shape="poly" id="edge17_Node000012_Node000014" title=" " alt="" coords="809,681,850,688,844,688,809,686"/>
+<area shape="rect" id="Node000017" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a0901f9c25ebcda91894b3b5f73d0c623" title=" " alt="" coords="588,723,738,750"/>
+<area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="441,734,575,736,570,737,442,739"/>
+<area shape="rect" id="Node000018" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a97d626b1045826731fa0bdb4b05c7ab8" title=" " alt="" coords="636,775,690,802"/>
+<area shape="poly" id="edge21_Node000016_Node000018" title=" " alt="" coords="442,746,624,781,619,781,441,751"/>
+<area shape="poly" id="edge25_Node000019_Node000018" title=" " alt="" coords="443,786,624,788,618,789,443,791"/>
+</map>

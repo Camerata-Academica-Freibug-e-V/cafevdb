@@ -48,8 +48,8 @@ use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\EntityGeneratorTrait;
 #[Attributes\CoversMethod(Service\Finance\AqBankingBulkTransactionExporter::class, 'identifier')]
 #[Attributes\CoversMethod(Service\Finance\AqBankingBulkTransactionExporter::class, 'mimeType')]
 #[Attributes\UsesClass(\OCA\CAFEVDB\AppInfo\Application::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Common\AbstractDecimalRational::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Common\RationalNumber::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\AbstractDecimalRational::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\RationalNumber::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\CamelCaseString::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\TimeFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\Transliterator::class)]
@@ -71,6 +71,8 @@ use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\EntityGeneratorTrait;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectPayment::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankAccount::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBulkTransaction::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaDebitMandate::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaDebitNote::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EncryptionServiceBound::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\TranslationNotFoundListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\AuthorizationService::class)]
@@ -81,6 +83,7 @@ use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\EntityGeneratorTrait;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\L10N\L10NFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\Registration::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ToolTipsService::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\WordSplitterNotificationService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\WordSplitterService::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\ArrayTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\CreatedAt::class)]
@@ -90,8 +93,8 @@ use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\EntityGeneratorTrait;
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\TranslatableTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\UpdatedAt::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\UuidTrait::class)]
-#[Attributes\UsesTrait(\OCA\CAFEVDB\Toolkit\Traits\BackedEnumTrait::class)]
-#[Attributes\UsesTrait(\OCA\CAFEVDB\Toolkit\Traits\DateTimeTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\BackedEnumTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\DateTimeTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Traits\EntityManagerTrait::class)]
 class AqBankingBulkTransactionExporterTest extends TestCase
 {
@@ -152,10 +155,47 @@ class AqBankingBulkTransactionExporterTest extends TestCase
     $transfer = $this->generateSepaBankTransfer();
 
     $data = $this->exporter->fileData($transfer);
-    $expectedData =<<< EOF
-localBic;localIban;localName;remoteBic;remoteIban;remoteName;executionDate;value/value;value/currency;purpose[0];purpose[1];purpose[2];purpose[3]
-MARKDEFFXXX;DE07123412341234123412;"Örchester e.V.";BYLADEM1001;DE02120300000000202051;"Inhaber:in, Konto";2099/01/01;12.23;EUR;"TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 ümläüteßWeitereÜmläüteß";;;
-EOF;
+    $expectedData = 'localBic;localIban;localName;remoteBic;remoteIban;remoteName;executionDate;value/value;value/currency;'
+      . "purpose[0];purpose[1];purpose[2];purpose[3]\n"
+      . 'MARKDEFFXXX;DE07123412341234123412;"Oerchester e.V.";BYLADEM1001;DE02120300000000202051;"Inhaber:in, Konto";'
+      . '2099/01/01;12.23;EUR;"TestProject / Forderungen: RechnungsNummer RE25/01354 AktenZeichen 25-01258 UemlaeuetessWeitereUemlaeuetess";;;';
     $this->assertEquals($expectedData, $data);
+  }
+
+  /** @return void */
+  public function testDebitNoteFileData(): void
+  {
+    $account = $this->generateSepaBankAccount();
+    $mandate = new Entities\SepaDebitMandate()
+      ->setMusician($this->musician)
+      ->setSepaBankAccount($account)
+      ->setSequence(1)
+      ->setMandateReference('MANDATE-0001')
+      ->setMandateDate('2024-02-29')
+      ->setNonRecurring(true);
+    $payment = new Entities\CompositePayment()
+      ->setProjectParticipant($this->participant)
+      ->setAmount('12.23')
+      ->setSubject('Test debit payment')
+      ->setSepaBankAccount($account)
+      ->setSepaDebitMandate($mandate);
+    $debitNote = new Entities\SepaDebitNote()
+      ->setDueDate('2099-01-01')
+      ->addPayment($payment);
+
+    $lines = explode("\n", $this->exporter->fileData($debitNote));
+    $this->assertCount(2, $lines);
+    $headings = str_getcsv($lines[0], separator: ';', escape: '');
+    $values = str_getcsv($lines[1], separator: ';', escape: '');
+    $this->assertCount(count($headings), $values);
+    $row = array_combine($headings, $values);
+    $this->assertSame('MANDATE-0001', $row['mandateId']);
+    $this->assertSame('2024/02/29', $row['mandateDate/dateString']);
+    $this->assertSame('once', $row['sequence']);
+    $this->assertSame('12.23', $row['value/value']);
+    $this->assertSame('Test debit payment', $row['purpose[0]']);
+    $this->assertSame('', $row['purpose[1]']);
+    $this->assertSame('', $row['purpose[2]']);
+    $this->assertSame('', $row['purpose[3]']);
   }
 }

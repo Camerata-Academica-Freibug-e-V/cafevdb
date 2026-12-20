@@ -1,0 +1,10 @@
+<map id="synchronizeFinancialDocument" name="synchronizeFinancialDocument">
+<area shape="rect" id="Node000001" title="Synchronize a participant&#39;s link to a financial document." alt="" coords="5,61,230,89"/>
+<area shape="rect" id="Node000002" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database.html#ab7a18fb25ead45cd1d5a9972f479b9cc" title="Get the name of the folder containing donation receipts." alt="" coords="287,5,514,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="223,58,274,53,269,54,224,63"/>
+<area shape="rect" id="Node000004" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database.html#a808aaff21cf4660e49445ed2cd0b5dbe" title=" " alt="" coords="278,91,523,136"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="224,87,265,94,260,95,224,92"/>
+<area shape="rect" id="Node000003" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database.html#ac9a30d52a63b1426a994fc3146facfba" title=" " alt="" coords="571,52,740,97"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="514,51,558,60,553,60,514,56"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="523,92,553,90,558,90,524,97"/>
+</map>

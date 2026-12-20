@@ -1,0 +1,13 @@
+<map id="updateCalendarEntry" name="updateCalendarEntry">
+<area shape="rect" id="Node000001" title="Update the calendar entry contained in $object, i.e." alt="" coords="5,22,164,49"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#aa25cdcd89ba57212663eaafec422453d" title=" " alt="" coords="421,9,653,54"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="144,18,211,7,292,3,373,7,408,13,403,13,373,13,292,8,212,13,146,24"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_events_service.html#ad90d209d7a6824d6c13e544ea67389b8" title="Update the event entry contained in $objectData, modify it and write it back to the server." alt="" coords="212,22,373,49"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,33,199,35,193,36,164,38"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_events_service.html#ae2b9243add9da6ded248bdcc10a5b540" title="Update the task entry contained in $objectData, modify it and write it back to the server." alt="" coords="216,74,369,101"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="143,47,222,68,217,70,143,53"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="373,31,408,33,403,34,374,37"/>
+<area shape="poly" id="edge6_Node000004_Node000002" title=" " alt="" coords="356,70,419,58,424,57,357,76"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_events_service.html#a61dac0897a24b4d214d20dc8608d9c17" title=" " alt="" coords="434,78,640,105"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="370,86,421,89,416,90,370,91"/>
+</map>

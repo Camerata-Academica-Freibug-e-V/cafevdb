@@ -25,9 +25,7 @@ var searchData=
   ['gnucashsplit_22',['GnuCashSplit',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_gnu_cash_split.html',1,'OCA::CAFEVDB::Database::Doctrine::ORM::Entities']]],
   ['gnucashtransaction_23',['GnuCashTransaction',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_gnu_cash_transaction.html',1,'OCA::CAFEVDB::Database::Doctrine::ORM::Entities']]],
   ['googlemailsanitizer_24',['GoogleMailSanitizer',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_sanitizers_1_1_google_mail_sanitizer.html',1,'OCA::CAFEVDB::Maintenance::Sanitizers']]],
-  ['groupfoldersservicenc32_25',['GroupFoldersServiceNC32',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_group_folders_service_n_c32.html',1,'GroupFoldersServiceNC32'],['../class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_group_folders_service_n_c32.html',1,'GroupFoldersServiceNC32']]],
-  ['groupfoldersserviceprenc32_26',['GroupFoldersServicePreNC32',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_group_folders_service_pre_n_c32.html',1,'GroupFoldersServicePreNC32'],['../class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_group_folders_service_pre_n_c32.html',1,'GroupFoldersServicePreNC32']]],
-  ['grouplistener_27',['GroupListener',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_group_listener.html',1,'OCA::CAFEVDB::Listener']]],
-  ['groupmembermiddleware_28',['GroupMemberMiddleware',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_group_member_middleware.html',1,'OCA::CAFEVDB::Middleware']]],
-  ['groupmembershiplistener_29',['GroupMembershipListener',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_group_membership_listener.html',1,'OCA::CAFEVDB::Listener']]]
+  ['grouplistener_25',['GroupListener',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_group_listener.html',1,'OCA::CAFEVDB::Listener']]],
+  ['groupmembermiddleware_26',['GroupMemberMiddleware',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_group_member_middleware.html',1,'OCA::CAFEVDB::Middleware']]],
+  ['groupmembershiplistener_27',['GroupMembershipListener',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_group_membership_listener.html',1,'OCA::CAFEVDB::Listener']]]
 ];

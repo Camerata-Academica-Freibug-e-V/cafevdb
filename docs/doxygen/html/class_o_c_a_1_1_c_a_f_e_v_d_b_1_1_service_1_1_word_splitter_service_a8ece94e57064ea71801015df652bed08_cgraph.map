@@ -1,0 +1,32 @@
+<map id="info" name="info">
+<area shape="rect" id="Node000001" title="Get the information of the service in use." alt="" coords="5,212,52,240"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#acce4deb2d6f7782e9474abd5668a265f" title="Make sure the service is running, launching it in the background if necessary and waiting until it ac..." alt="" coords="100,161,212,189"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="51,214,107,193,104,197,53,219"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#ac38993755f6e2150e89a8da87cb58566" title="Get the service information from the given socket without starting anything." alt="" coords="990,237,1069,265"/>
+<area shape="poly" id="edge16_Node000001_Node000013" title=" " alt="" coords="52,226,180,240,266,246,353,249,569,248,977,251,972,251,569,254,353,254,266,251,180,245,52,231"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#ac3cb904a7b9bc5fa305494702d4b8117" title="Remove stale locale notifications after a problem&#45;free start." alt="" coords="260,135,449,162"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="212,165,247,162,242,164,213,170"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a8b855a80ede9678e6fb75ff0f8b7060b" title="Notify the admins about all problems found while starting the service with a single notification." alt="" coords="268,187,441,214"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="212,180,255,187,250,188,212,185"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a9a1cbe1694df928009e12a469965558d" title=" " alt="" coords="305,83,404,110"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="181,158,259,121,293,112,288,114,261,126,184,163"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a64743b44055abe9e57915bbcafc3e636" title="Check whether the given locale is installed on this system." alt="" coords="964,5,1095,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="390,80,440,61,497,45,619,22,742,12,856,9,952,14,946,15,856,15,743,17,620,28,498,50,442,66,392,84"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a6a7d2f9bbded75508e6be2f95d2622d3" title="Check whether the service accepts connections on its socket." alt="" coords="775,135,826,162"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="405,100,762,142,758,145,405,105"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a07655139681ce6dbe094b183c8ac946c" title="Build the command which starts the app&#45;local service." alt="" coords="501,59,635,86"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="404,88,488,81,483,83,405,94"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a3dbe6fee43f22205c135db4432b42c90" title="Check whether the system&#45;wide service is running and knows the app locale." alt="" coords="497,160,639,188"/>
+<area shape="poly" id="edge11_Node000005_Node000011" title=" " alt="" coords="405,106,450,121,525,153,520,153,448,126,405,112"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a8aba87d8b818f50b8b1df128fea6847c" title="Get the real filesystem path of the app&#39;s folder in the Nextcloud app&#45;data directory,..." alt="" coords="753,83,848,110"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="636,77,739,90,734,90,636,82"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a0d521eb1343298c9df31e0c1c2ff12a9" title="Restrict the given locales to those installed on this system." alt="" coords="737,31,864,58"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="635,62,724,53,719,55,636,67"/>
+<area shape="poly" id="edge10_Node000010_Node000006" title=" " alt="" coords="863,35,952,28,946,29,864,40"/>
+<area shape="poly" id="edge12_Node000011_Node000007" title=" " alt="" coords="639,164,763,152,757,153,639,169"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#aac127e34ed1c358c4f92466a521e02a9" title="The locales of a running system&#45;wide service are fixed at its start and cannot be changed from here." alt="" coords="687,187,914,214"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="639,179,674,186,668,186,639,185"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="866,212,977,239,972,239,866,218"/>
+<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a4c65f8165926b6ab9b31011c15e2e0a2" title=" " alt="" coords="962,185,1097,213"/>
+<area shape="poly" id="edge15_Node000012_Node000014" title=" " alt="" coords="914,197,949,200,944,200,914,203"/>
+</map>

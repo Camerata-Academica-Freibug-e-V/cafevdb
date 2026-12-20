@@ -1,0 +1,7 @@
+<map id="CalendarTaskChangeSet" name="CalendarTaskChangeSet">
+<area shape="rect" id="Node000001" title="Partial VTODO update." alt="" coords="8,157,186,184"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_calendar_entry_change_set.html" title="Partial calendar update." alt="" coords="5,81,189,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,123,99,157,95,155,95,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="45,5,149,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="98,46,100,81,94,80,96,51"/>
+</map>

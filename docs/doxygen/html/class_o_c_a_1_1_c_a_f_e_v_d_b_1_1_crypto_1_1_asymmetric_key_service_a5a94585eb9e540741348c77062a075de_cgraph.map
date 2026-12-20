@@ -1,0 +1,5 @@
+<map id="getUnlockedCryptor" name="getUnlockedCryptor">
+<area shape="rect" id="Node000001" title="Unlock an existing key pair without generating keys or modifying user state." alt="" coords="5,22,156,50"/>
+<area shape="rect" id="Node000002" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_cryptor_interface.html#af4b5ea16dfd9778be36d28ebdba0fec8" title=" " alt="" coords="204,5,414,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,34,191,36,185,37,156,39"/>
+</map>

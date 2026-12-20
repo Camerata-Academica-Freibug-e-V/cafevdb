@@ -1,0 +1,9 @@
+<map id="testReportsFailedRename" name="testReportsFailedRename">
+<area shape="rect" id="Node000001" title="A permission failure leaves the upload in place and tells the uploader what to do." alt="" coords="5,57,194,85"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_participant_field_upload_conflict_service_test.html#ae15e81223213e5eb8b0115d324f9d361" title=" " alt="" coords="262,5,373,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,54,249,35,244,37,162,59"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_participant_field_upload_conflict_service_test.html#a9d1add1743615ddf9a2ab83d543c4afd" title="Prepare the expected notification, addressed only to the uploader." alt="" coords="242,57,393,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,69,229,71,224,72,194,74"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_participant_field_upload_conflict_service_test.html#a864c9aaac44e9465b37c1d2081b0a95e" title="Return a service resolving only the uploader&#39;s own file path." alt="" coords="283,109,352,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="161,83,271,111,266,113,160,88"/>
+</map>

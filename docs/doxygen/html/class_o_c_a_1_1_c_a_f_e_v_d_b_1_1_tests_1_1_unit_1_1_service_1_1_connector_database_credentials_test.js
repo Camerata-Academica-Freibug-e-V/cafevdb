@@ -1,0 +1,9 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_connector_database_credentials_test =
+[
+    [ "testCloudSnapshotRestoresEncryptedCredentialsAndAbsentMarker", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_connector_database_credentials_test.html#ac8a1de625413a6415f36c9d59c029839", null ],
+    [ "testConnectionErrorsNeverExposeDriverDetails", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_connector_database_credentials_test.html#ae1e5f789df3a1fbdb60bf10f2a4858da", null ],
+    [ "testCredentialsAreEncryptedBeforeStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_connector_database_credentials_test.html#a808fc6edd69ca5e8eebaa5a4ec6ddeee", null ],
+    [ "testPreparationIdentifiesTheActualAccountAndUsesTheAppServer", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_connector_database_credentials_test.html#a261c6ac73efd46717463c56c980db2f1", null ],
+    [ "testUnixSocketTakesPrecedenceOverHost", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_connector_database_credentials_test.html#aa72288c8c5eee5e195d14e0223bfe71a", null ],
+    [ "testViewAccessIsCheckedOnTheDedicatedConnection", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_connector_database_credentials_test.html#ab0013b3a3c06448ea2aef17bcb6d3fc4", null ]
+];

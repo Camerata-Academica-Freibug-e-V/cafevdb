@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Tests\Unit\Service\EventsServiceTest
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -135,9 +134,9 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/EventsServiceTest.php"><a href="files/tests-phpunit-unit-service-eventsservicetest.html"><abbr title="tests/phpunit/Unit/Service/EventsServiceTest.php">EventsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">60</span>
+    <span class="phpdocumentor-element-found-in__line">59</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.60" class="phpdocumentor-element-found-in__source" data-line="60" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/EventsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.59" class="phpdocumentor-element-found-in__source" data-line="59" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/EventsServiceTest.php.txt"></a>
     </aside>
 
             <p class="phpdocumentor-summary">Test the EventsService class.</p>
@@ -229,7 +228,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\CoversClass">CoversClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\DTO\AbstractDTO::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\DTO\AbstractDTO::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -341,7 +340,15 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Legacy\Calendar\OC_Calendar_Object::class
+        \OCA\CAFEVDB\Service\CalendarObjectFactory::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Service\DTO\CalendarEventData::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -493,7 +500,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesTrait">UsesTrait</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Traits\BackedEnumTrait::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\BackedEnumTrait::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -578,7 +585,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupEventsServiceTrait.html#property_entities">$entities</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -590,7 +597,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupEventsServiceTrait.html#property_entityRepositories">$entityRepositories</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -624,7 +631,6 @@
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>{@inheritdoc}</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#method_setup">setup()</a>
@@ -941,9 +947,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">82</span>
+    <span class="phpdocumentor-element-found-in__line">81</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.82" class="phpdocumentor-element-found-in__source" data-line="82" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.81" class="phpdocumentor-element-found-in__source" data-line="81" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
     
@@ -979,16 +985,16 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">90</span>
+    <span class="phpdocumentor-element-found-in__line">89</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.90" class="phpdocumentor-element-found-in__source" data-line="90" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.89" class="phpdocumentor-element-found-in__source" data-line="89" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
     
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$entities</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1017,9 +1023,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">84</span>
+    <span class="phpdocumentor-element-found-in__line">83</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.84" class="phpdocumentor-element-found-in__source" data-line="84" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.83" class="phpdocumentor-element-found-in__source" data-line="83" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
     
@@ -1055,16 +1061,16 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">88</span>
+    <span class="phpdocumentor-element-found-in__line">87</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.88" class="phpdocumentor-element-found-in__source" data-line="88" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.87" class="phpdocumentor-element-found-in__source" data-line="87" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
     
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$entityRepositories</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1093,9 +1099,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">78</span>
+    <span class="phpdocumentor-element-found-in__line">77</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.78" class="phpdocumentor-element-found-in__source" data-line="78" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.77" class="phpdocumentor-element-found-in__source" data-line="77" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
     
@@ -1131,9 +1137,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">86</span>
+    <span class="phpdocumentor-element-found-in__line">85</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.86" class="phpdocumentor-element-found-in__source" data-line="86" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.85" class="phpdocumentor-element-found-in__source" data-line="85" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
     
@@ -1169,9 +1175,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">80</span>
+    <span class="phpdocumentor-element-found-in__line">79</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.80" class="phpdocumentor-element-found-in__source" data-line="80" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.79" class="phpdocumentor-element-found-in__source" data-line="79" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
     
@@ -1212,22 +1218,33 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">97</span>
+    <span class="phpdocumentor-element-found-in__line">96</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.97" class="phpdocumentor-element-found-in__source" data-line="97" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.96" class="phpdocumentor-element-found-in__source" data-line="96" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
-        <p class="phpdocumentor-summary">{@inheritdoc}</p>
-
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">generateEventsService</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">generateEventsService</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$stubEntityManager</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
     
     
-    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$stubEntityManager</span>
+                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Use a stub when invocation expectations are not needed.</p>
+</section>
+
+            </dd>
+            </dl>
+
     
 
         
@@ -1767,16 +1784,16 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">188</span>
+    <span class="phpdocumentor-element-found-in__line">187</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.188" class="phpdocumentor-element-found-in__source" data-line="188" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-EventsServiceTest.html#source-view.187" class="phpdocumentor-element-found-in__source" data-line="187" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Perform basic tests with the event-matrix output.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">eventMatrixTest</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$matrix</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">eventMatrixTest</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$matrix</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1786,7 +1803,7 @@
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$matrix</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 

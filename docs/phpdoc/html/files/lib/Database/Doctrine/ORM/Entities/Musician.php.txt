@@ -43,7 +43,7 @@ use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Types\Types as DBALTypes;
 use OCA\CAFEVDB\Wrapped\Doctrine\ORM\Event;
 use OCA\CAFEVDB\Wrapped\Doctrine\ORM\Mapping as ORM;
 use OCA\CAFEVDB\Wrapped\Gedmo\Mapping\Annotation as Gedmo;
-use OCA\RotDrop\DevScripts\PhpToTypeScript\LiteralTypeScriptProperty;
+use OCA\RotDrop\DevScripts\PhpToTypeScript\Attributes\LiteralTypeScriptProperty;
 
 /**
  * Musician database entity, representing actually just any natural person,
@@ -1371,14 +1371,21 @@ class Musician implements \ArrayAccess, \JsonSerializable
   public function addEncryptedFile(EncryptedFile $file): Musician
   {
     $fileId = $file->getId();
-    if (empty($fileId)) {
-      throw new RuntimeException('The file does not seem to have an id.');
-    }
-    if (!$this->encryptedFiles->containsKey($fileId)) {
-      $this->encryptedFiles->set($fileId, $file);
-      if ($this->getId() !== null) {
-        $file->addOwner($this);
+    if ($fileId === null || !$this->encryptedFiles->containsKey($fileId)) {
+      $key = $this->encryptedFiles->indexOf($file);
+      if ($fileId === null) {
+        if ($key === false) {
+          $this->encryptedFiles->set('new-' . spl_object_id($file), $file);
+        }
+      } else {
+        if ($key !== false) {
+          $this->encryptedFiles->remove($key);
+        }
+        $this->encryptedFiles->set($fileId, $file);
       }
+    }
+    if ($this->getId() !== null) {
+      $file->addOwner($this);
     }
     return $this;
   }
@@ -1484,7 +1491,6 @@ class Musician implements \ArrayAccess, \JsonSerializable
     if (empty($this->organization)) {
       return $publicName;
     }
-    $result = $this->organization;
     if (!empty($this->jobTitle)) {
       $publicName = $this->jobTitle . ', ';
     }

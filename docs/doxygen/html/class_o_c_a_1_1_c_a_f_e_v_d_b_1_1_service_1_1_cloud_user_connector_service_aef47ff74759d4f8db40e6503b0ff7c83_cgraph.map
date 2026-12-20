@@ -1,0 +1,15 @@
+<map id="updateMusicianPersonalizedViews" name="updateMusicianPersonalizedViews">
+<area shape="rect" id="Node000001" title="Update the personalized one&#45;row views which give individual orchestra members access to just their ow..." alt="" coords="5,28,213,72"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#ab25fd66c760dc1619f3842ee273dcab0" title=" " alt="" coords="302,5,440,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,35,289,28,284,30,214,40"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#af0abb9c413a37d0f971c086c88d52c0c" title="Generate the (My&#45;)SQL statements for defining the personalized single&#45;row musician views." alt="" coords="261,57,481,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="213,59,248,65,242,65,213,64"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a7fa1c666c8cb55ee351c569bc5e9be3e" title=" " alt="" coords="536,5,697,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="440,17,523,19,518,20,440,22"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a891ee9425b9ec2b464cd8d38c8f5bc9a" title=" " alt="" coords="529,65,704,93"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="482,77,516,79,511,79,482,82"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a8f6f0e60183992c01ae7acad097ac598" title=" " alt="" coords="752,65,844,93"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="705,77,739,79,734,79,705,82"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_credential_store.html#afd05414810e81c02462d8844cb7b9266" title="Quote a database object name for a qualified SQL reference." alt="" coords="892,48,1059,110"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="844,77,879,79,873,79,844,82"/>
+</map>

@@ -24,6 +24,7 @@
 
 namespace OCA\CAFEVDB\Service;
 
+use Closure;
 use Exception;
 use InvalidArgumentException;
 use RuntimeException;
@@ -33,8 +34,8 @@ use OCP\IL10N;
 use Psr\Container\ContainerInterface;
 
 use OCA\CAFEVDB\Common;
-use OCA\CAFEVDB\Toolkit\Common\DecimalRationalMonetary as MonetaryNumberType;
-use OCA\CAFEVDB\Toolkit\Common\RationalNumber;
+use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalMonetary as MonetaryNumberType;
+use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\RationalNumber;
 use OCA\CAFEVDB\Common\Util;
 use OCA\CAFEVDB\Common\Uuid;
 use OCA\CAFEVDB\Constants;
@@ -55,12 +56,14 @@ use OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections;
 /**
  * General support service, kind of inconsequent glue between
  * Doctrine\ORM and CAFEVDB\PageRenderer.
+ *
+ * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
  */
 class ProjectParticipantFieldsService
 {
   use \OCA\CAFEVDB\Traits\ConfigTrait;
   use \OCA\CAFEVDB\Traits\EntityManagerTrait;
-  use \OCA\CAFEVDB\Toolkit\Traits\SanitizeFilenameTrait
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\SanitizeFilenameTrait
   {
     sanitizeFilename as private systemSanitizeFilename;
   }
@@ -493,26 +496,57 @@ class ProjectParticipantFieldsService
   }
 
   /**
-   * @param null|string $name Name to sanitize.
+   * Turn user input into a name suitable as file-system entry. White space
+   * is removed by upper camel-casing (PascalCase) the words, everything else is left to the
+   * Nextcloud file-name sanitizer. This is meant to be applied to user input
+   * before it is stored, such that the database-level uniqueness
+   * constraints operate on the names which are actually used in the
+   * file-system.
    *
-   * @return null|string Sanitized file-name, no dots, no slashes, no
-   * spaces. null if the argument was null.
+   * @param string $name User input.
+   *
+   * @return string The normalized name.
+   *
+   * @throws Exceptions\EnduserNotificationException If nothing is left of
+   * the name after normalization.
    */
-  private function sanitizeFileName(?string $name):?string
+  public function normalizeFileSystemName(string $name): string
   {
-    if (empty($name)) {
-      return null;
+    $normalized = Util::normalizeSpaces($name, stripLinebreaks: true);
+    // the camel-caser only splits at blanks, so also turn CR, VT, FF etc. into blanks
+    $normalized = trim(preg_replace('/\s+/u', ' ', $normalized));
+    $normalized = Util::dashesToCamelCase($normalized, capitalizeFirstCharacter: true, dashes: ' ');
+
+    $normalized = $normalized === '' ? '' : $this->systemSanitizeFilename($normalized);
+
+    if ($normalized === '') {
+      throw new Exceptions\EnduserNotificationException(
+        $this->l->t('"%s" is not an acceptable file-name, please choose a different name.', $name));
     }
-    $name = Util::normalizeSpaces($name);
-    $name = preg_replace([ '|\s*/\s*|', '/[.]/', '/\s*/' ], [ '-', '_', '' ], $name);
 
-    $name = $this->systemSanitizeFilename($name);
-
-    return $name;
+    return $normalized;
   }
 
   /**
-   * Sanitize the field name s.t. it is suitable as a file-system entry.
+   * The file-name derived by the former on-the-fly name-sanitizer. Existing
+   * folders carry such names. This is only needed to detect fields where the
+   * stored name differs from the name of the already existing folder.
+   *
+   * @param string $name
+   *
+   * @return string
+   */
+  public function legacyFileSystemName(string $name): string
+  {
+    $name = Util::normalizeSpaces($name);
+    $name = preg_replace([ '|\s*/\s*|', '/[.]/', '/\s*/' ], [ '-', '_', '' ], $name);
+
+    return $this->systemSanitizeFilename($name);
+  }
+
+  /**
+   * Return the field name as file-system entry. Names are normalized on
+   * input, see normalizeFileSystemName().
    *
    * @param Entities\ProjectParticipantField $field
    *
@@ -522,11 +556,12 @@ class ProjectParticipantFieldsService
   {
     assert($field->isFileSystemContext());
 
-    return $this->sanitizeFileName($field->getName());
+    return empty($field->getName()) ? null : $field->getName();
   }
 
   /**
-   * Sanitize the option label s.t. it is suitable as a file-system entry.
+   * Return the option label as file-system entry. Labels are normalized on
+   * input, see normalizeFileSystemName().
    *
    * @param Entities\ProjectParticipantFieldDataOption $option
    *
@@ -536,7 +571,7 @@ class ProjectParticipantFieldsService
   {
     assert($option->isFileSystemContext());
 
-    return self::sanitizeFileName($option->getLabel());
+    return empty($option->getLabel()) ? null : $option->getLabel();
   }
 
   /**
@@ -955,6 +990,56 @@ class ProjectParticipantFieldsService
   }
 
   /**
+   * Make the name of an absence field unique among the fields of the
+   * project, including soft-deleted and not yet flushed fields. The plain
+   * $baseName is used if possible, otherwise " (2)", " (3)", ... is
+   * appended. An already assigned name of that form is kept if it is still
+   * free, such that repeated syncs do not rename the field.
+   *
+   * The soft-deleteable filter has to be disabled by the caller.
+   *
+   * @param Entities\Project $project
+   *
+   * @param Entities\ProjectParticipantField $absenceField
+   *
+   * @param string $baseName
+   *
+   * @return string
+   */
+  private function uniqueAbsenceFieldName(
+    Entities\Project $project,
+    Entities\ProjectParticipantField $absenceField,
+    string $baseName,
+  ):string {
+    $fields = $this->getDatabaseRepository(Entities\ProjectParticipantField::class)
+      ->findBy([ 'project' => $project ]);
+    foreach ($this->entityManager->getUnitOfWork()->getScheduledEntityInsertions() as $entity) {
+      if ($entity instanceof Entities\ProjectParticipantField && $entity->getProject() === $project) {
+        $fields[] = $entity;
+      }
+    }
+
+    $taken = [];
+    foreach ($fields as $field) {
+      if ($field !== $absenceField) {
+        $taken[rtrim((string)$field->getName(), ' ')] = true;
+      }
+    }
+
+    $currentName = (string)$absenceField->getName();
+    if (preg_match('/^' . preg_quote($baseName, '/') . '( \(([2-9]|[1-9][0-9]+)\))?$/u', $currentName)
+        && empty($taken[rtrim($currentName, ' ')])) {
+      return $currentName;
+    }
+
+    $name = $baseName;
+    for ($i = 2; !empty($taken[rtrim($name, ' ')]); ++$i) {
+      $name = $baseName . ' (' . $i . ')';
+    }
+    return $name;
+  }
+
+  /**
    * Generate an "absence" field for the given project event if such a field
    * does not yet exist. Otherwise make sure its title is updated, and
    * soft-delete it if the given project event is also soft-deleted.
@@ -1055,7 +1140,7 @@ class ProjectParticipantFieldsService
       . (!empty($description) ? '<br/>' . $description : '');
     $dateString = $eventsService->briefEventDate($eventData);
 
-    $absenceField->setName($dateString)
+    $absenceField->setName($this->uniqueAbsenceFieldName($project, $absenceField, $dateString))
       ->setTooltip($description)
       ->setDisplayOrder(-$eventData['start']->getTimestamp())
       ->setParticipantAccess(AccessPermission::READ);
@@ -1667,7 +1752,7 @@ class ProjectParticipantFieldsService
         fn(CloudFiles\Node $node) => $node->getName(),
         empty($folderNode) ? [] : $folderNode->getDirectoryListing(),
       ),
-      fn(string $nodeName) => $nodeName != Constants::README_NAME
+      fn(string $nodeName) => !in_array($nodeName, Constants::README_NAMES)
     );
     /** @var Entities\ProjectParticipantFieldDataOption $fieldOption */
     $fieldOption = $field->getDataOption();
@@ -1688,6 +1773,7 @@ class ProjectParticipantFieldsService
     } else {
       /** @var Entities\ProjectParticipantFieldDatum $fieldDatum */
       if ($fieldData->count() !== 1) {
+        $project = $field->getProject();
         foreach ($fieldData as $fieldDatum) {
           $this->remove($fieldDatum, hard: true);
           $field->getFieldData()->removeField($fieldDatum);
@@ -1695,14 +1781,13 @@ class ProjectParticipantFieldsService
           $project->getParticipantFieldsData()->removeField($fieldDatum);
           $musician->getProjectParticipantFieldsData()->removeField($fieldDatum);
         }
-        $project = $field->getProject();
         $fieldDatum = new Entities\ProjectParticipantFieldDatum;
         $fieldDatum->setField($field)
           ->setDataOption($fieldOption)
           ->setMusician($musician)
           ->setProject($project);
         $field->getFieldData()->add($fieldDatum);
-        $fieldOption->getFieldData()->set($musician->getId(), $fieldDatm);
+        $fieldOption->getFieldData()->set($musician->getId(), $fieldDatum);
         $project->getParticipantFieldsData()->add($fieldDatum);
         $musician->getProjectParticipantFieldsData()->set($fieldDatum->getOptionKey()->getBytes(), $fieldDatum);
         $this->persist($fieldDatum);
@@ -1769,7 +1854,7 @@ class ProjectParticipantFieldsService
         fn(CloudFiles\Node $node) => $node->getName(),
         empty($folderNode) ? [] : $folderNode->getDirectoryListing(),
       ),
-      fn(string $nodeName) => $nodeName != Constants::README_NAME
+      fn(string $nodeName) => !in_array($nodeName, Constants::README_NAMES)
     );
     $folderContents = array_combine(
       $folderContents,
@@ -1934,10 +2019,21 @@ class ProjectParticipantFieldsService
       $participantsFolder = $projectService->ensureParticipantFolder($project, $musician, true);
       switch ($type) {
         case FieldDataType::CLOUD_FOLDER:
-          $oldPath = $participantsFolder . UserStorage::PATH_SEP . $oldName;
-          $newPath = $participantsFolder . UserStorage::PATH_SEP . $newName;
+          $resolve = $this->renameResolver(
+            array_map(
+              fn(string $name) => $participantsFolder . UserStorage::PATH_SEP . $name,
+              $this->fileSystemNameCandidates($oldName),
+            ),
+            $participantsFolder . UserStorage::PATH_SEP . $newName,
+            fn(string $path) => $this->di(UserStorage::class)->getFolder($path),
+          );
           $this->entityManager->registerPreCommitAction(
-            new Common\UndoableFolderRename($oldPath, $newPath, gracefully: true, mkdir: $mkdir)
+            new Common\UndoableFolderRename(
+              fn() => $resolve()[0],
+              fn() => $resolve()[1],
+              gracefully: true,
+              mkdir: $mkdir,
+            )
           );
           break;
         case FieldDataType::CLOUD_FILE:
@@ -1947,13 +2043,20 @@ class ProjectParticipantFieldsService
             $datum = $participant->getParticipantFieldsDatum($option->getKey());
             if (!empty($datum)) {
               $extension = pathinfo($datum->getOptionValue(), PATHINFO_EXTENSION);
-              $oldBaseName = $projectService->participantFilename($oldName, $musician) . '.' . $extension;
-              $newBaseName = $projectService->participantFilename($newName, $musician) . '.' . $extension;
-              $oldPath = $participantsFolder . UserStorage::PATH_SEP . $oldBaseName;
-              $newPath = $participantsFolder . UserStorage::PATH_SEP . $newBaseName;
-              $this->entityManager->registerPreCommitAction(
-                new Common\UndoableFileRename($oldPath, $newPath, gracefully: true)
+              $resolve = $this->renameResolver(
+                array_map(
+                  fn(string $name) => $participantsFolder . UserStorage::PATH_SEP
+                    . $projectService->participantFilename($name, $musician, ignoreExtension: true) . '.' . $extension,
+                  $this->fileSystemNameCandidates($oldName),
+                ),
+                $participantsFolder . UserStorage::PATH_SEP
+                  . $projectService->participantFilename($newName, $musician, ignoreExtension: true) . '.' . $extension,
+                fn(string $path) => $this->di(UserStorage::class)->get($path),
               );
+              $this->entityManager->registerPreCommitAction(
+                new Common\UndoableFileRename(generator: $resolve, gracefully: true)
+              );
+              $this->registerCloudFileDatumUpdate($datum, $resolve);
             }
           }
           break;
@@ -1986,6 +2089,123 @@ class ProjectParticipantFieldsService
   }
 
   /**
+   * The names under which a folder or file of the given field name or option
+   * label may exist: the stored name itself, its normalized form and the
+   * name generated by the former sanitizer.
+   *
+   * @param string $name
+   *
+   * @return array<int, string>
+   */
+  private function fileSystemNameCandidates(string $name):array
+  {
+    $candidates = [ $name ];
+    try {
+      $candidates[] = $this->normalizeFileSystemName($name);
+    } catch (Exceptions\EnduserNotificationException $e) {
+      // nothing left of the name, so there is nothing to look for
+    }
+    $candidates[] = $this->legacyFileSystemName($name);
+    return array_values(array_unique($candidates));
+  }
+
+  /**
+   * Pick the first existing source among the candidates and check that the
+   * rename does not clobber an existing target.
+   *
+   * @param array<int, string> $oldPaths Candidate source paths, the first
+   * one is used if none of them exists.
+   *
+   * @param string $newPath
+   *
+   * @param callable $exists Returns a non-empty value if the path exists.
+   *
+   * @return array{0: string, 1: string}
+   *
+   * @throws Exceptions\EnduserNotificationException If source and target exist.
+   */
+  private function resolveRename(array $oldPaths, string $newPath, callable $exists):array
+  {
+    $existing = array_values(array_filter(
+      array_unique($oldPaths),
+      fn(string $path) => $path !== $newPath && !empty($exists($path)),
+    ));
+    $targetExists = !empty($exists($newPath));
+    if (empty($existing)) {
+      if ($targetExists) {
+        // already renamed
+        return [ $newPath, $newPath ];
+      }
+      $this->logWarn('Cannot find any of "' . implode('", "', $oldPaths) . '" to be renamed to "' . $newPath . '".');
+      return [ $oldPaths[0], $newPath ];
+    }
+    if ($targetExists) {
+      throw new Exceptions\EnduserNotificationException(
+        $this->l->t('Cannot rename "%1$s" to "%2$s" as the target already exists.', [ $existing[0], $newPath ])
+      );
+    }
+    return [ $existing[0], $newPath ];
+  }
+
+  /**
+   * Generate a closure which resolves the rename lazily, i.e. when the
+   * pre-commit actions are executed, and only once.
+   *
+   * @param array<int, string> $oldPaths
+   *
+   * @param string $newPath
+   *
+   * @param callable $exists
+   *
+   * @return Closure
+   *
+   * @see resolveRename()
+   */
+  private function renameResolver(array $oldPaths, string $newPath, callable $exists):Closure
+  {
+    $resolved = null;
+    return function() use (&$resolved, $oldPaths, $newPath, $exists):array {
+      return $resolved ??= $this->resolveRename($oldPaths, $newPath, $exists);
+    };
+  }
+
+  /**
+   * Keep the stored base-name of a cloud-file datum in sync with the file
+   * after the file has been moved by the preceding rename action. Must be
+   * registered after the rename action.
+   *
+   * @param Entities\ProjectParticipantFieldDatum $datum
+   *
+   * @param Closure $resolve The resolver returning [ SOURCE, TARGET ] of the
+   * rename.
+   *
+   * @return void
+   */
+  private function registerCloudFileDatumUpdate(Entities\ProjectParticipantFieldDatum $datum, Closure $resolve):void
+  {
+    $this->entityManager->registerPreCommitAction(
+      new Common\GenericUndoable(
+        function() use ($datum, $resolve):?string {
+          [ $source, $target ] = $resolve();
+          $oldValue = $datum->getOptionValue();
+          $newValue = basename($target);
+          if ($source === $target || $oldValue === $newValue || empty($this->di(UserStorage::class)->get($target))) {
+            return null;
+          }
+          $datum->setOptionValue($newValue);
+          $this->flush();
+          return $oldValue;
+        },
+        function(?string $oldValue) use ($datum):void {
+          if ($oldValue !== null) {
+            $datum->setOptionValue($oldValue);
+          }
+        },
+      )
+    );
+  }
+
+  /**
    * @param Entities\ProjectParticipantFieldDataOption $option
    *
    * @param string $oldLabel
@@ -2001,11 +2221,30 @@ class ProjectParticipantFieldsService
     }
 
     $field = $option->getField();
-    if ($field->getDataType() != FieldDataType::CLOUD_FILE) {
-      return;
-    }
     if ($field->getMultiplicity() == FieldMultiplicity::SIMPLE) {
       // name based on field name
+      return;
+    }
+    if ($field->getDataType() == FieldDataType::DB_FILE) {
+      // the directory entries of the documents are named after the option label
+      $this->entityManager->registerPreCommitAction(
+        new Common\GenericUndoable(function() use ($option) {
+          /** @var DatabaseStorageFactory $storageFactory */
+          $storageFactory = $this->di(DatabaseStorageFactory::class);
+          $needsFlush = false;
+          /** @var Entities\ProjectParticipantFieldDatum $fieldDatum */
+          foreach ($option->getFieldData() as $fieldDatum) {
+            $participantsStorage = $storageFactory->getProjectParticipantsStorage($fieldDatum->getProjectParticipant());
+            if ($participantsStorage->updateFieldDatumDocument($fieldDatum, flush: false)) {
+              $needsFlush = true;
+            }
+          }
+          $needsFlush && $this->flush();
+        })
+      );
+      return;
+    }
+    if ($field->getDataType() != FieldDataType::CLOUD_FILE) {
       return;
     }
 
@@ -2018,24 +2257,161 @@ class ProjectParticipantFieldsService
     foreach ($option->getFieldData() as $fieldDatum) {
       $musician = $fieldDatum->getMusician();
       $extension = pathinfo($fieldDatum->getOptionValue(), PATHINFO_EXTENSION);
-      $oldBaseName = $projectService->participantFilename($oldLabel, $musician) . '.' . $extension;
-      $newBaseName = $projectService->participantFilename($newLabel, $musician) . '.' . $extension;
-
-      $this->entityManager->registerPreCommitAction(
-        new Common\UndoableFileRename(
-          generator: function() use ($oldBaseName, $newBaseName, $field, $musician) {
-            // invoke only here s.t. any changes to $field are already there
-            $folderPath = $this->doGetFieldFolderPath($field, $musician);
-            return [
-              $folderPath . UserStorage::PATH_SEP . $oldBaseName,
-              $folderPath . UserStorage::PATH_SEP . $newBaseName,
-            ];
-          },
-          gracefully: true)
+      $newBaseName = $projectService->participantFilename($newLabel, $musician, ignoreExtension: true) . '.' . $extension;
+      $oldBaseNames = array_map(
+        fn(string $label) => $projectService->participantFilename($label, $musician, ignoreExtension: true) . '.' . $extension,
+        $this->fileSystemNameCandidates($oldLabel),
       );
 
+      $resolved = null;
+      $resolve = function() use (&$resolved, $oldBaseNames, $newBaseName, $field, $musician):array {
+        // invoke only here s.t. any changes to $field are already there
+        return $resolved ??= (function() use ($oldBaseNames, $newBaseName, $field, $musician):array {
+          $folderPath = $this->doGetFieldFolderPath($field, $musician);
+          return $this->resolveRename(
+            array_map(fn(string $baseName) => $folderPath . UserStorage::PATH_SEP . $baseName, $oldBaseNames),
+            $folderPath . UserStorage::PATH_SEP . $newBaseName,
+            fn(string $path) => $this->di(UserStorage::class)->get($path),
+          );
+        })();
+      };
+
+      $this->entityManager->registerPreCommitAction(
+        new Common\UndoableFileRename(generator: $resolve, gracefully: true)
+      );
+      $this->registerCloudFileDatumUpdate($fieldDatum, $resolve);
     }
 
     $softDeleteableState && $this->enableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
+  }
+
+  /**
+   * Rename file-system related fields and options to their normalized name.
+   * The names are changed through the ORM, hence the listeners move the
+   * existing folders and files by means of handleRenameField() and
+   * handleRenameOption(), which also find folders and files carrying the
+   * legacy names. Each entry is handled in its own transaction, so the
+   * database and the file-system stay consistent if one of them fails.
+   * Fields are handled before options, as the option files live inside the
+   * folder of the field.
+   *
+   * @param array<int, array{type: string, field_id: int, key: ?string, new: string}> $entries
+   * Entries as generated by ParticipantFieldNameAudit::findFileSystemNameChanges().
+   *
+   * @return int The number of renamed entries.
+   *
+   * @throws Exception If any of the renames fails, the entries before are
+   * already renamed.
+   */
+  public function renameFileSystemEntries(array $entries):int
+  {
+    usort($entries, fn(array $a, array $b) => ($a['type'] === 'field' ? 0 : 1) <=> ($b['type'] === 'field' ? 0 : 1));
+
+    $softDeleteableState = $this->disableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
+    $count = 0;
+    try {
+      foreach ($entries as $entry) {
+        /** @var Entities\ProjectParticipantField $field */
+        $field = $this->getDatabaseRepository(Entities\ProjectParticipantField::class)->find($entry['field_id']);
+        if (empty($field)) {
+          throw new RuntimeException($this->l->t('Unable to find the participant field with id %d.', $entry['field_id']));
+        }
+        $this->entityManager->beginTransaction();
+        try {
+          if ($entry['type'] === 'field') {
+            $field->setName($entry['new']);
+          } else {
+            $option = null;
+            foreach ($field->getDataOptions() as $candidate) {
+              if (strcasecmp(bin2hex($candidate->getKey()->getBytes()), (string)$entry['key']) === 0) {
+                $option = $candidate;
+                break;
+              }
+            }
+            if (empty($option)) {
+              throw new RuntimeException(
+                $this->l->t('Unable to find the option "%s" of the field with id %d.', [ $entry['key'], $entry['field_id'] ]));
+            }
+            $option->setLabel($entry['new']);
+          }
+          $this->entityManager->flush();
+          $this->entityManager->commit();
+          ++$count;
+        } catch (\Throwable $t) {
+          $this->entityManager->rollback();
+          throw $t;
+        }
+      }
+    } finally {
+      $softDeleteableState && $this->enableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
+    }
+
+    return $count;
+  }
+
+  /**
+   * Inspect the actual storage for the given audit entries: for each
+   * participant of the project of a cloud-folder field or of a field with
+   * multiple cloud-files check which of the old, the legacy and the new
+   * folder names exist. Nothing is created or changed. Simple cloud-files and
+   * option files are not inspected.
+   *
+   * @param array<int, array{type: string, field_id: int, project: string, field: string, old: string, new: string, legacy?: string}> $entries
+   * Entries as generated by ParticipantFieldNameAudit::findFileSystemNameChanges().
+   *
+   * @return array<int, array{project: string, field: string, participant: string, existing: string[]}>
+   */
+  public function checkFileSystemStorage(array $entries):array
+  {
+    /** @var ProjectService $projectService */
+    $projectService = $this->di(ProjectService::class);
+    /** @var UserStorage $storage */
+    $storage = $this->di(UserStorage::class);
+
+    $report = [];
+    $softDeleteableState = $this->disableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
+    try {
+      foreach ($entries as $entry) {
+        if ($entry['type'] !== 'field') {
+          continue;
+        }
+        /** @var Entities\ProjectParticipantField $field */
+        $field = $this->getDatabaseRepository(Entities\ProjectParticipantField::class)->find($entry['field_id']);
+        if (empty($field)) {
+          continue;
+        }
+        $dataType = $field->getDataType();
+        $isFolder = $dataType == FieldDataType::CLOUD_FOLDER
+          || ($dataType == FieldDataType::CLOUD_FILE && $field->getMultiplicity() != FieldMultiplicity::SIMPLE);
+        if (!$isFolder) {
+          continue;
+        }
+        $names = array_values(array_unique(array_filter([
+          $entry['old'], $entry['legacy'] ?? null, $entry['new'],
+        ])));
+        /** @var Entities\ProjectParticipant $participant */
+        foreach ($field->getProject()->getParticipants() as $participant) {
+          $musician = $participant->getMusician();
+          $participantFolder = $projectService->getParticipantFolder($field->getProject(), $musician);
+          if (empty($participantFolder)) {
+            continue;
+          }
+          $existing = array_values(array_filter(
+            $names,
+            fn(string $name) => !empty($storage->getFolder($participantFolder . UserStorage::PATH_SEP . $name)),
+          ));
+          $report[] = [
+            'project' => $entry['project'],
+            'field' => $entry['field'],
+            'participant' => $musician->getUserIdSlug() ?? (string)$musician->getId(),
+            'existing' => $existing,
+          ];
+        }
+      }
+    } finally {
+      $softDeleteableState && $this->enableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
+    }
+
+    return $report;
   }
 }

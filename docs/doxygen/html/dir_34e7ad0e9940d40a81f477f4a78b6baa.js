@@ -6,6 +6,7 @@ var dir_34e7ad0e9940d40a81f477f4a78b6baa =
     [ "EncryptedFileTest.php", "_encrypted_file_test_8php_source.html", null ],
     [ "EntityGeneratorTrait.php", "_entity_generator_trait_8php_source.html", null ],
     [ "InstrumentInstrumentFamilyTest.php", "_instrument_instrument_family_test_8php_source.html", null ],
+    [ "InsuranceBrokerTest.php", "_insurance_broker_test_8php_source.html", null ],
     [ "MockEmailTemplatesRepositoryTrait.php", "_mock_email_templates_repository_trait_8php_source.html", null ],
     [ "MockInstrumentsRepositoryTrait.php", "_mock_instruments_repository_trait_8php_source.html", null ],
     [ "MockMusiciansRepositoryTrait.php", "_mock_musicians_repository_trait_8php_source.html", null ],

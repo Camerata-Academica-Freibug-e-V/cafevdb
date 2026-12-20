@@ -1,0 +1,9 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_encryption_service_test =
+[
+    [ "testConnectorDescriptorPublishesEffectiveDatabaseWithoutSecrets", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_encryption_service_test.html#ad523eab18dec9f218f97669cf6e8bbbc", null ],
+    [ "testConnectorMetadataRemainsUnencryptedDuringKeyRotation", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_encryption_service_test.html#a68e41f5fcd1e1bde70cdf43bab77b737", null ],
+    [ "testDatabaseSettingWriteRefreshesConnectorDescriptor", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_encryption_service_test.html#a9036da30ac7e8e7aae87bd4bc1c7201a", null ],
+    [ "testUnavailableLoginCredentialsAreLoggedAtDebugLevel", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_encryption_service_test.html#a37b445670e95f0353026ef6603d9af32", null ],
+    [ "testWopiBindingUnlocksOnlyAppCredentials", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_encryption_service_test.html#a7d5b4d0708d332abaa6c7c1db617ebd2", null ],
+    [ "testWopiBindingWithoutAppKeyUsesUnencryptedMode", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_encryption_service_test.html#a0c9cd3371c91769299b5062eeb8edc05", null ]
+];

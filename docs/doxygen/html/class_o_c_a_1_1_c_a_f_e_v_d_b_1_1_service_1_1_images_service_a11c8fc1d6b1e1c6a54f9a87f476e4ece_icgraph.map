@@ -1,10 +1,10 @@
 <map id="generateDataUri" name="generateDataUri">
-<area shape="rect" id="Node000001" title="Create a data&#45;uri from a data string." alt="" coords="493,5,610,32"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html#a515cd5f88c4e68268985b013cfc8616c" title="Generate a data URI from the given file with caching." alt="" coords="5,5,120,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="478,21,120,21,120,16,478,16"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html#a785550a3227a71309fe9204dedfe6802" title="Return $data unmodified if it is an SVG&#45;image already, otherwise wrap a given image into an SVG eleme..." alt="" coords="309,31,445,57"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="481,29,446,37,445,31,475,30"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html#aa2dddac5588be57828916e7e5b65c816" title="Generate SVG image data from a given file." alt="" coords="168,31,261,57"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="291,44,261,47,261,41,296,44"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="150,34,120,31,120,26,155,33"/>
+<area shape="rect" id="Node000001" title="Create a data&#45;uri from a data string." alt="" coords="524,5,654,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html#a515cd5f88c4e68268985b013cfc8616c" title="Generate a data URI from the given file with caching." alt="" coords="5,5,131,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="509,22,131,22,131,17,509,17"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html#a785550a3227a71309fe9204dedfe6802" title="Return $data unmodified if it is an SVG&#45;image already, otherwise wrap a given image into an SVG eleme..." alt="" coords="327,31,476,58"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="512,30,477,37,477,32,507,30"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html#aa2dddac5588be57828916e7e5b65c816" title="Generate SVG image data from a given file." alt="" coords="179,31,279,58"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="309,45,279,47,279,42,314,44"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="161,34,131,32,131,26,166,34"/>
 </map>

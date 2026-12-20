@@ -1,5 +1,5 @@
 <map id="CspViolationController" name="CspViolationController">
-<area shape="rect" id="Node000001" title="AJAX endpoints for reporting CSP violation errors." alt="" coords="5,80,157,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="42,5,120,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,46,84,81,78,79,79,50"/>
+<area shape="rect" id="Node000001" title="AJAX endpoints for reporting CSP violation errors." alt="" coords="5,81,173,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="46,5,132,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,47,91,82,87,80,87,51"/>
 </map>

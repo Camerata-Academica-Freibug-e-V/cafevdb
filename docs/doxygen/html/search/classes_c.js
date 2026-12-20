@@ -1,11 +1,20 @@
 var searchData=
 [
-  ['oc_5fcalendar_5fobject_0',['OC_Calendar_Object',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_legacy_1_1_calendar_1_1_o_c___calendar___object.html',1,'OCA::CAFEVDB::Legacy::Calendar']]],
+  ['offlineentitymanagertest_0',['OfflineEntityManagerTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_offline_entity_manager_test.html',1,'OCA::CAFEVDB::Tests::Unit::Database']]],
   ['oldsettingskeys_1',['OldSettingsKeys',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_old_settings_keys.html',1,'OCA::CAFEVDB::Settings']]],
   ['opendocumentfiller_2',['OpenDocumentFiller',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_documents_1_1_open_document_filler.html',1,'OCA::CAFEVDB::Documents']]],
   ['opensslasymmetriccryptor_3',['OpenSSLAsymmetricCryptor',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_open_s_s_l_asymmetric_cryptor.html',1,'OCA::CAFEVDB::Crypto']]],
   ['opensslasymmetriccryptortest_4',['OpenSSLAsymmetricCryptorTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_crypto_1_1_open_s_s_l_asymmetric_cryptor_test.html',1,'OCA::CAFEVDB::Tests::Unit::Crypto']]],
   ['opensslasymmetrickeystorage_5',['OpenSSLAsymmetricKeyStorage',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_open_s_s_l_asymmetric_key_storage.html',1,'OCA::CAFEVDB::Crypto']]],
   ['orchestralocaleresponse_6',['OrchestraLocaleResponse',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_orchestra_locale_response.html',1,'OCA::CAFEVDB::Controller::DTO']]],
-  ['organizationalrolesservice_7',['OrganizationalRolesService',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_organizational_roles_service.html',1,'OCA::CAFEVDB::Service']]]
+  ['orchestrasettingsauthorizationtest_7',['OrchestraSettingsAuthorizationTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_authorization_test.html',1,'OCA::CAFEVDB::Tests::Unit::Controller']]],
+  ['orchestrasettingscontroller_8',['OrchestraSettingsController',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_orchestra_settings_controller.html',1,'OCA::CAFEVDB::Controller']]],
+  ['orchestrasettingscontrollertest_9',['OrchestraSettingsControllerTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test.html',1,'OCA::CAFEVDB::Tests::Unit::Controller']]],
+  ['orchestrasettingsinitialstate_10',['OrchestraSettingsInitialState',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_orchestra_settings_initial_state.html',1,'OCA::CAFEVDB::Settings']]],
+  ['orchestrasettingsinitialstatetest_11',['OrchestraSettingsInitialStateTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html',1,'OCA::CAFEVDB::Tests::Unit::Settings']]],
+  ['organizationalrolesservice_12',['OrganizationalRolesService',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_organizational_roles_service.html',1,'OCA::CAFEVDB::Service']]],
+  ['orphantreeservice_13',['OrphanTreeService',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_orphan_tree_service.html',1,'OCA::CAFEVDB::Service']]],
+  ['orphantreeservicetest_14',['OrphanTreeServiceTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_orphan_tree_service_test.html',1,'OCA::CAFEVDB::Tests::Unit::Service']]],
+  ['otherdatetime_15',['OtherDateTime',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits_1_1_other_date_time.html',1,'OtherDateTime'],['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_other_date_time.html',1,'OtherDateTime']]],
+  ['otherdatetimeimmutable_16',['OtherDateTimeImmutable',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits_1_1_other_date_time_immutable.html',1,'OtherDateTimeImmutable'],['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_other_date_time_immutable.html',1,'OtherDateTimeImmutable']]]
 ];

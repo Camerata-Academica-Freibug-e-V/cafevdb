@@ -1,5 +1,5 @@
 <map id="ProgressStatusController" name="ProgressStatusController">
-<area shape="rect" id="Node000001" title="AJAX end&#45;point for progress status." alt="" coords="5,80,173,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="50,5,128,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,46,91,81,87,79,87,50"/>
+<area shape="rect" id="Node000001" title="AJAX end&#45;point for progress status." alt="" coords="5,81,188,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="54,5,139,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,47,99,82,94,80,95,51"/>
 </map>

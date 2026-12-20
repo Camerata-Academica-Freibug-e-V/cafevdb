@@ -1,0 +1,7 @@
+<map id="movableEntries" name="movableEntries">
+<area shape="rect" id="Node000001" title="Only move an orphan when every reference is covered by the same destination." alt="" coords="483,31,606,58"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_repair_service.html#aee4a383d17955d8c33cee428d936a11f" title="Lock the audit inputs before classification and retain the snapshot for all references." alt="" coords="376,31,435,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="465,45,436,47,435,42,470,45"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_file_audit_service_test.html#a9492f560db89add26dc170f8b59559a6" title=" " alt="" coords="5,5,328,84"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="357,45,328,47,328,42,363,44"/>
+</map>

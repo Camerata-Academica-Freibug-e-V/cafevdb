@@ -1,5 +1,5 @@
 <map id="ProjectParticipant" name="ProjectParticipant">
-<area shape="rect" id="Node000001" title="Entity for project participants." alt="" coords="5,80,130,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="19,5,116,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,46,70,80,65,79,66,50"/>
+<area shape="rect" id="Node000001" title="Entity for project participants." alt="" coords="5,81,141,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="22,5,124,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,47,76,81,70,80,71,51"/>
 </map>

@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Service\Finance\IRecurringReceivablesGenerator
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -140,7 +139,7 @@ membership fees and instrument insurances.</p>
             </h5>
                             <dl class="phpdocumentor-argument-list">
     <dt class="phpdocumentor-argument-list__entry">
-        #[<abbr title="\Spatie\TypeScriptTransformer\Attributes\TypeScript">TypeScript</abbr>]
+        #[<abbr title="\OCA\RotDrop\DevScripts\PhpToTypeScript\Attributes\TypeScript">TypeScript</abbr>]
     </dt>
     </dl>
                     </section>
@@ -220,7 +219,7 @@ membership fees and instrument insurances.</p>
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-Finance-IRecurringReceivablesGenerator.html#constant_UI_FLAGS">UI_FLAGS</a>
     <span>
-        &nbsp;: array&nbsp;= [self::UI_EDITABLE_LABEL, self::UI_EDITABLE_VAL...                            </span>
+        &nbsp;: array&lt;string|int, mixed&gt;&nbsp;= [self::UI_EDITABLE_LABEL, self::UI_EDITABLE_VAL...                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
@@ -325,7 +324,7 @@ established by a prior call to $this-&gt;bind($serviceFeeField).</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-Finance-IRecurringReceivablesGenerator.html#method_operationLabels">operationLabels()</a>
     <span>
-                                &nbsp;: null|string|<abbr title="\Closure">Closure</abbr>|(string|<abbr title="\Closure">Closure</abbr>)[]    </span>
+                                &nbsp;: null|string|<abbr title="\Closure">Closure</abbr>|array&lt;string|int, string|<abbr title="\Closure">Closure</abbr>&gt;    </span>
 </dt>
 <dd>Return an array of button-labels (or just one label), indexed by
 operation slug. If a label is literal false the corresponding UI element
@@ -371,7 +370,7 @@ existing receivables. New receivables are not added.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-Finance-IRecurringReceivablesGenerator.html#method_updateStrategyChoices">updateStrategyChoices()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>An array of possible conflict resolutions for conflicting data-items.</dd>
 
@@ -694,7 +693,7 @@ participant-field-option which stores the generator class.</p>
     
     <code class="phpdocumentor-signature phpdocumentor-code ">
     <span class="phpdocumentor-signature__visibility">public</span>
-        <span class="phpdocumentor-signature__type">array</span>
+        <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">UI_FLAGS</span>
     = <span class="phpdocumentor-signature__default-value">[self::UI_EDITABLE_LABEL, self::UI_EDITABLE_VALUE, self::UI_EDITABLE_BALANCING_ACCOUNT, self::UI_PROTECTED_LABEL, self::UI_PROTECTED_VALUE, self::UI_PROTECTED_BALANCING_ACCOUNT, self::UI_VISIBLE_BALANCING_ACCOUNT, self::UI_NO_PROGRESS]</span>
 </code>
@@ -1244,7 +1243,7 @@ labelled control elements a string can be returned.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">operationLabels</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$slug</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string|<abbr title="\Closure">Closure</abbr>|(string|<abbr title="\Closure">Closure</abbr>)[]</span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">operationLabels</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$slug</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string|<abbr title="\Closure">Closure</abbr>|array&lt;string|int, string|<abbr title="\Closure">Closure</abbr>&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1272,7 +1271,7 @@ self::OPERATION_SLUGS then null is returned.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">null|string|<abbr title="\Closure">Closure</abbr>|(string|<abbr title="\Closure">Closure</abbr>)[]</span>
+        <span class="phpdocumentor-signature__response_type">null|string|<abbr title="\Closure">Closure</abbr>|array&lt;string|int, string|<abbr title="\Closure">Closure</abbr>&gt;</span>
             </section>
 
 </article>
@@ -1606,7 +1605,7 @@ field-data for the given option.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">updateStrategyChoices</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">updateStrategyChoices</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1619,7 +1618,7 @@ field-data for the given option.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>

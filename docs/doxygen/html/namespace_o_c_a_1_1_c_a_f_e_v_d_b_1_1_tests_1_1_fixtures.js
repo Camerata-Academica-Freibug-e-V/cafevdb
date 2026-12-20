@@ -1,0 +1,5 @@
+var namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_fixtures =
+[
+    [ "DebitMandatesWorkerProvider", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_fixtures_1_1_debit_mandates_worker_provider.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_fixtures_1_1_debit_mandates_worker_provider" ],
+    [ "DebitMandatesWorkerTestCase", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_fixtures_1_1_debit_mandates_worker_test_case.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_fixtures_1_1_debit_mandates_worker_test_case" ]
+];

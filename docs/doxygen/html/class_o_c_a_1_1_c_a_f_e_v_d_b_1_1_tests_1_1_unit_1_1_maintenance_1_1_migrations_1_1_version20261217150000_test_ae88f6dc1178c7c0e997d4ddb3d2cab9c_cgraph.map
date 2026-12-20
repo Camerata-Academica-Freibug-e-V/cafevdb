@@ -1,0 +1,7 @@
+<map id="testFileSystemNamesAreRenamedAndCollisionsAbort" name="testFileSystemNamesAreRenamedAndCollisionsAbort">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,24,254,68"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test.html#a286c9b3d31400548d3efafb64a3c3e06" title="The audit builds its queries with the query builder, hence provide a connection whose builder hands o..." alt="" coords="302,5,457,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="254,30,289,29,284,30,254,35"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test.html#a59bc206867e4637ad0cf78885d0b2a35" title=" " alt="" coords="337,57,422,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="254,56,325,65,320,66,254,61"/>
+</map>

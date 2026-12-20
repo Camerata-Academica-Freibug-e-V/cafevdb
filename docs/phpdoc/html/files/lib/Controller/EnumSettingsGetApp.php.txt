@@ -24,15 +24,14 @@
 
 namespace OCA\CAFEVDB\Controller;
 
-use Spatie\TypeScriptTransformer\Attributes as TSAttributes;
+use OCA\RotDrop\DevScripts\PhpToTypeScript;
 
-/** Items understood by PersonalSettingsController::getApp() */
-#[TSAttributes\TypeScript(options: ['nativeEnums' => true])]
+/** Items understood by OrchestraSettingsController::getApp() */
+#[PhpToTypeScript\Attributes\TypeScript(options: ['nativeEnums' => true])]
 enum EnumSettingsGetApp: string
 {
-  use \OCA\CAFEVDB\Toolkit\Traits\BackedEnumTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\BackedEnumTrait;
 
-  case LOCALE_INFO = 'locale-info';
   case AUTO_FILL_TEST = 'auto-fill-test';
   case AUTO_FILL_TEST_DATA = 'auto-fill-test-data';
   case TRANSLATION_TEMPLATES = 'translation-templates';

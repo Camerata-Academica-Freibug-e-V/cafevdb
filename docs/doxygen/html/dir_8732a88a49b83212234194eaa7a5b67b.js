@@ -27,6 +27,7 @@ var dir_8732a88a49b83212234194eaa7a5b67b =
     [ "MusicianEntityListener.php", "_musician_entity_listener_8php_source.html", null ],
     [ "MusicianInstrumentEntityListener.php", "_musician_instrument_entity_listener_8php_source.html", null ],
     [ "ParticipantFieldCloudFolderListener.php", "_participant_field_cloud_folder_listener_8php_source.html", null ],
+    [ "ParticipantFieldNodeEventsTrait.php", "_participant_field_node_events_trait_8php_source.html", null ],
     [ "PasswordUpdatedEventListener.php", "_password_updated_event_listener_8php_source.html", null ],
     [ "PreProjectUpdatedEventListener.php", "_pre_project_updated_event_listener_8php_source.html", null ],
     [ "ProjectDeletedEventListener.php", "_project_deleted_event_listener_8php_source.html", null ],

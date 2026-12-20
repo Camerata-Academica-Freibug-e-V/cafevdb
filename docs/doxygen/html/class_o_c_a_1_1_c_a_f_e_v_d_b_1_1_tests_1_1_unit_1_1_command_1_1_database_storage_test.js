@@ -1,0 +1,27 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test =
+[
+    [ "fileNameFormats", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a190845ae74963580cf7aa82d4afae0ac", null ],
+    [ "invalidOptions", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a00796ea5f66c282f95fa92f5ecd55c98", null ],
+    [ "mandateModes", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a4883dd142cfbb431a07683c1a2cf22d0", null ],
+    [ "setUp", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a0bc688732d2b3b162ffebaf7812e78da", null ],
+    [ "testAccessAuditDoesNotReadEncryptionSealData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a42c9c006aaf88284e5a2b41357371887", null ],
+    [ "testAuditUsesConfiguredClubProject", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#ac8451a6c79f5ee49eba1e7318968e2de", null ],
+    [ "testCleanAuditSucceedsWithTextReport", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a4326399914d291a33afedc0bcc35d8db", null ],
+    [ "testCollectionRequiresOrchestraAdminMembership", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a2b02688f96f9fa55cfab704594f6836b", null ],
+    [ "testEmptyOrphanTreeListingSucceeds", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a5a039ebc0601f603aaa29c644d595745", null ],
+    [ "testEncryptionDiagnosticsAreReportedAndCauseFailure", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#adedcacd86399a2db970563dac6c32e39", null ],
+    [ "testFailedLoginDoesNotAudit", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a1276c61629f083cd491806759969019b", null ],
+    [ "testFailedLoginDoesNotListOrphanTrees", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a9456929e9eb124e3ad0d4d048b8f5261", null ],
+    [ "testFieldNamesAreOptionalInBothOutputFormats", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#afde03bfdcdecf0bed6f618ebe5482d1e", null ],
+    [ "testFileNamesAreIncludedOnlyWhenRequested", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a3f6cd56a73386d154031a43ba25699cc", null ],
+    [ "testHealthyEncryptionDiagnosticsAreNotShownAsIssues", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a558db7a8be4a1f15c72bed10727f82b6", null ],
+    [ "testInvalidOptionsDoNotQueryDatabase", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a627be1573d14229cb59b4920cc872a1a", null ],
+    [ "testJsonOutputAndFailureStatusForUnrecognizedGrant", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#aa6b2e988cd1eb3fb9db8a25228dd30df", null ],
+    [ "testMandateModesReportStatusAndHonorDryRun", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a2843a0ec3b27a526ddb3b2969c2aff5a", null ],
+    [ "testOrphanTreeQueryFailureIsNotReportedAsAnEmptyListing", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a3828ed968a342ad31f47f93533981b4c", null ],
+    [ "testOrphanTreesIncludeOnlyStorageLessEntriesWithoutChangingMetadata", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#aa7d01462debadc9b06d5eb4f57de8e46", null ],
+    [ "testRepairCandidatesAppearInBothOutputFormats", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a2c8962cfa061b1c60d90010c1423e95a", null ],
+    [ "testRepairReasonsAppearInBothOutputFormats", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a8482fdce1f5278750df1db1c5a985b5d", null ],
+    [ "testUnconfiguredClubProjectReportsJsonError", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#aacc15092c7a4edf8eb682adcd6d88e43", null ],
+    [ "unconfiguredMandateModes", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html#a555c230593d6e8d68e8d1322eaa4d7d4", null ]
+];

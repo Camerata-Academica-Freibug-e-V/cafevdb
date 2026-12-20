@@ -1,0 +1,7 @@
+<map id="LostAndFoundStorage" name="LostAndFoundStorage">
+<area shape="rect" id="Node000001" title="Inspection and conservative deletion of recovered directory trees." alt="" coords="5,157,168,184"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="51,81,122,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,123,89,157,84,155,85,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="24,5,149,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="88,46,89,81,84,80,85,51"/>
+</map>

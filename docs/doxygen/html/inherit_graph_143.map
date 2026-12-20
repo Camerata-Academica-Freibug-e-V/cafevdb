@@ -1,7 +1,15 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_i_sanitizer.html" title="&quot;Sanitizers&quot; are snippets of code which perform a task on a given single entity (although this may me..." alt="" coords="5,5,82,32"/>
-<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_sanitizers_1_1_abstract_sanitizer.html" title="Add part of shared contents to the interface." alt="" coords="130,5,251,32"/>
-<area shape="poly" id="edge541_Node000000_Node000001" title=" " alt="" coords="97,16,132,18,126,19,97,21"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_sanitizers_1_1_google_mail_sanitizer.html" title="See that we always have both, some@gmail.com as well as some@googlemail.com." alt="" coords="299,5,436,32"/>
-<area shape="poly" id="edge542_Node000001_Node000002" title=" " alt="" coords="267,16,301,19,296,19,267,21"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,136,103,164"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_config_lock_middleware.html" title="Deny all request while config&#45;lock is active." alt="" coords="187,5,355,33"/>
+<area shape="poly" id="edge513_Node000000_Node000001" title=" " alt="" coords="70,122,104,81,125,61,149,43,188,29,185,33,152,48,129,65,108,84,75,125"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_content_security_policy_middleware.html" title="Tweak the CSP header, in particular allow iframe access for &quot;local&quot; iframes if requested by the contr..." alt="" coords="151,57,391,85"/>
+<area shape="poly" id="edge514_Node000000_Node000002" title=" " alt="" coords="89,125,150,95,193,84,189,87,152,100,92,130"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_debug_mode_middleware.html" title="Sends CSP reports to a dedicated addresss for debugging." alt="" coords="183,109,358,137"/>
+<area shape="poly" id="edge515_Node000000_Node000003" title=" " alt="" coords="117,140,185,132,181,136,119,145"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_group_member_middleware.html" title="Verifies whether an user has at least subadmin rights." alt="" coords="176,161,366,189"/>
+<area shape="poly" id="edge516_Node000000_Node000004" title=" " alt="" coords="118,155,177,163,173,165,118,160"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_sub_admin_middleware.html" title="Verifies whether an user has at least sub&#45;admin rights." alt="" coords="189,213,352,241"/>
+<area shape="poly" id="edge517_Node000000_Node000005" title=" " alt="" coords="91,169,152,198,194,212,189,213,150,203,91,174"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_wopi_token_middleware.html" title="Provision database&#45;mount credentials before returning Office tokens." alt="" coords="188,265,354,293"/>
+<area shape="poly" id="edge518_Node000000_Node000006" title=" " alt="" coords="74,174,108,215,129,234,152,250,190,267,184,268,149,255,125,238,104,218,72,179"/>
 </map>

@@ -1,13 +1,7 @@
 <map id="getBankAccountOwner" name="getBankAccountOwner">
-<area shape="rect" id="Node000001" title="Get bankAccountOwner." alt="" coords="1010,45,1165,72"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_sepa_bank_account.html#a9f6baa62c9b3071d9b1a4a7f18da4164" title="Set musician." alt="" coords="870,45,962,72"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="991,59,962,61,962,56,997,59"/>
-<area shape="rect" id="Node000003" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities.html#a7bef87f184170c7616633d9152db74ce" title=" " alt="" coords="591,29,822,88"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="852,59,823,61,823,56,857,59"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="738,14,727,10,707,8,689,10,677,15,671,21,670,31,666,27,666,19,674,10,687,5,707,3,729,5,743,15"/>
-<area shape="rect" id="Node000004" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities.html#ac5282f0e1e55593bdfbdd6dfc6cf3156" title=" " alt="" coords="312,29,543,88"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="573,59,543,61,543,56,578,59"/>
-<area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="471,15,456,11,427,8,403,10,387,15,379,21,378,31,374,27,374,19,384,10,402,5,427,3,457,5,476,15"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entitie7f3a2e7ed3f70d93d24b4d1f4fdef01b.html#a1d04139db3a5ad5713ecbd14d97da879" title="{}" alt="" coords="5,29,264,88"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="294,59,264,61,264,56,299,58"/>
+<area shape="rect" id="Node000001" title="Get bankAccountOwner." alt="" coords="511,22,680,50"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_sepa_bank_account.html#a9f6baa62c9b3071d9b1a4a7f18da4164" title="Set musician." alt="" coords="364,22,463,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="493,36,463,39,463,34,498,36"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_bulk_transactions_controller_test.html#af91f61f4b83e99cd5d678289214bf1a7" title=" " alt="" coords="5,5,316,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="345,36,316,39,316,34,351,36"/>
 </map>

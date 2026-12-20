@@ -1,7 +1,7 @@
 <map id="PhpSpreadsheetValueBinder" name="PhpSpreadsheetValueBinder">
-<area shape="rect" id="Node000001" title="Special value&#45;binder class with tweaks the standard implementation from PHPExcel a little bit." alt="" coords="46,80,233,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,138,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,41,130,79,125,80,93,46"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="162,5,256,32"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="189,42,153,82,150,77,184,44"/>
+<area shape="rect" id="Node000001" title="Special value&#45;binder class with tweaks the standard implementation from PHPExcel a little bit." alt="" coords="52,81,256,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,153,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,42,143,80,138,81,102,47"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="177,5,280,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,43,168,83,165,78,202,45"/>
 </map>

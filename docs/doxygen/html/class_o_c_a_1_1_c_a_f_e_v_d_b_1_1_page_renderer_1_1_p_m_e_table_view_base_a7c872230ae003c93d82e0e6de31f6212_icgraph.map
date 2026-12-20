@@ -1,9 +1,21 @@
 <map id="navigation" name="navigation">
-<area shape="rect" id="Node000001" title="Set table&#45;navigation enable/disable." alt="" coords="451,47,531,73"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_p_m_e_table_view_base.html#aacd3616b156f66da2a7f9fab49c2f1b5" title=" " alt="" coords="259,47,403,73"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="433,60,404,63,403,57,438,60"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_add_musicians.html#ab91557ae1e08e1183c76c9ce39edfe33" title="{Show the underlying template page.This is supposed to echo html code to stdout. This is the default ..." alt="" coords="5,5,211,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="240,47,211,45,211,39,246,47"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_all_musicians.html#ab91557ae1e08e1183c76c9ce39edfe33" title="{Show the underlying template page.This is supposed to echo html code to stdout. This is the default ..." alt="" coords="5,72,211,115"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="240,74,212,81,211,75,246,73"/>
+<area shape="rect" id="Node000001" title="Set table&#45;navigation enable/disable." alt="" coords="453,256,543,284"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_p_m_e_table_view_base.html#aa55b0bcba8682486d2ad67ca15019ab5" title="Run underlying table&#45;manager (phpMyEdit for now)." alt="" coords="333,256,405,284"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="435,271,406,273,405,268,440,270"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_add_musicians.html#ab91557ae1e08e1183c76c9ce39edfe33" title="{Show the underlying template page.This is supposed to echo html code to stdout. This is the default ..." alt="" coords="40,5,250,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="362,240,354,201,340,153,317,105,301,83,283,64,251,45,249,39,286,60,305,80,321,102,345,151,359,200,367,242"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_all_musicians.html#ab91557ae1e08e1183c76c9ce39edfe33" title="{Show the underlying template page.This is supposed to echo html code to stdout. This is the default ..." alt="" coords="40,75,250,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="355,241,329,187,308,158,283,134,251,116,250,111,286,130,312,154,333,184,361,242"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_instrument_families.html#ab91557ae1e08e1183c76c9ce39edfe33" title="{Show the underlying template page.This is supposed to echo html code to stdout. This is the default ..." alt="" coords="40,144,250,189"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="341,246,315,224,283,203,251,189,250,184,286,199,318,220,346,245"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_instrument_insurances.html#ab91557ae1e08e1183c76c9ce39edfe33" title="{Show the underlying template page.This is supposed to echo html code to stdout. This is the default ..." alt="" coords="39,213,251,258"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="315,264,252,255,251,250,320,261"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_instruments.html#ab91557ae1e08e1183c76c9ce39edfe33" title="{Show the underlying template page.This is supposed to echo html code to stdout. This is the default ..." alt="" coords="40,283,250,327"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="315,280,251,291,249,286,320,277"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_insurance_rates.html#ab91557ae1e08e1183c76c9ce39edfe33" title="{Show the underlying template page.This is supposed to echo html code to stdout. This is the default ..." alt="" coords="40,352,250,397"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="346,294,318,321,286,342,251,356,249,351,283,337,315,317,342,297"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_project_instrumentation_numbers.html#ab91557ae1e08e1183c76c9ce39edfe33" title="{Show the underlying template page.This is supposed to echo html code to stdout. This is the default ..." alt="" coords="5,421,285,466"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="360,297,333,357,312,386,286,411,267,423,264,418,283,407,308,383,329,354,356,301"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_taxation_statutory_sources.html#ab91557ae1e08e1183c76c9ce39edfe33" title="{Show the underlying template page.This is supposed to echo html code to stdout. This is the default ..." alt="" coords="26,491,264,535"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="366,298,359,341,345,389,321,438,305,461,286,480,265,495,263,490,283,476,301,457,317,436,340,387,354,339,363,302"/>
 </map>

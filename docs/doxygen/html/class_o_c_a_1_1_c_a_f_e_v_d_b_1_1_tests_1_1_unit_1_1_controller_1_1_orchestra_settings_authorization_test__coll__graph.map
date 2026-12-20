@@ -1,0 +1,5 @@
+<map id="OrchestraSettingsAuthorizationTest" name="OrchestraSettingsAuthorizationTest">
+<area shape="rect" id="Node000001" title="Moving endpoints must not substitute settings delegation for orchestra rights." alt="" coords="5,81,256,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="91,5,170,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,47,133,82,128,79,129,51"/>
+</map>

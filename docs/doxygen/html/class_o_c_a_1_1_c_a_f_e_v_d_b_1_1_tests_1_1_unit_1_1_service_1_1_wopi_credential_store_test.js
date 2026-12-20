@@ -1,0 +1,6 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credential_store_test =
+[
+    [ "testRecoveryClosesConnectionAndSanitizesDatabaseErrors", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credential_store_test.html#a625e1c63f60be6050304099ec89c570c", null ],
+    [ "testRecoveryFallsBackToNextcloudConnectionAndClearsTheToken", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credential_store_test.html#a461e782d004d8e0d60804c7367b4a2c0", null ],
+    [ "testRecoveryUsesDedicatedConnectionAndClosesIt", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credential_store_test.html#abf46fa96ca87f72c28d84a932da95fa4", null ]
+];

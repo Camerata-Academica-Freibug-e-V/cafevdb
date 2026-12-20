@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Common\CamelCaseString
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -119,7 +118,7 @@
     
             <span class="phpdocumentor-element__extends">
             uses
-                            <a href="classes/OCA-CAFEVDB-Toolkit-Traits-CamelCaseToDashesTrait.html"><abbr title="\OCA\CAFEVDB\Toolkit\Traits\CamelCaseToDashesTrait">CamelCaseToDashesTrait</abbr></a>                    </span>
+                            <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\CamelCaseToDashesTrait">CamelCaseToDashesTrait</abbr>                    </span>
     </h2>
 
 <div class="phpdocumentor-label-line">
@@ -190,25 +189,6 @@
 </dt>
 <dd>Shorten the given string by iteratively reducing the size of its
 camel-case components until it fits into the given length.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-CamelCaseToDashesTrait.html#method_camelCaseToDashes">camelCaseToDashes()</a>
-    <span>
-                                &nbsp;: string    </span>
-</dt>
-<dd>Take an camel-case string and convert to lower-case with dashes or
-underscores between the words. First letter may or may not be upper
-case. Sequences of numbers and punctutation characters (different from
-what is passed in the $dashes argument) are considered as words,
-e.g. &#039;Example99!&#039; will be converted to &#039;Example_99_!&#039;</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-CamelCaseToDashesTrait.html#method_dashesToCamelCase">dashesToCamelCase()</a>
-    <span>
-                                &nbsp;: string    </span>
-</dt>
-<dd>Take any dashed or &quot;underscored&quot; lower-case string and convert to
-camel-case.</dd>
 
     </dl>
 
@@ -328,9 +308,9 @@ camel-case.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Common/CamelCaseString.php"><a href="files/lib-common-camelcasestring.html"><abbr title="lib/Common/CamelCaseString.php">CamelCaseString.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">58</span>
+    <span class="phpdocumentor-element-found-in__line">59</span>
 
-            <a href="classes/OCA-CAFEVDB-Common-CamelCaseString.html#source-view.58" class="phpdocumentor-element-found-in__source" data-line="58" data-modal="source-view" data-src="files/lib/Common/CamelCaseString.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Common-CamelCaseString.html#source-view.59" class="phpdocumentor-element-found-in__source" data-line="59" data-modal="source-view" data-src="files/lib/Common/CamelCaseString.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Shorten the given string by iteratively reducing the size of its
@@ -371,143 +351,6 @@ camel-case components until it fits into the given length.</p>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Defaults to 2. Components smaller than this will not
 be shortened. This also means that the target-length may not be reached.</p>
-</section>
-
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">string</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -protected
-                                    -static                    "
->
-    <h4 class="phpdocumentor-element__name" id="method_camelCaseToDashes">
-        camelCaseToDashes()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-CamelCaseToDashesTrait.html#method_camelCaseToDashes" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/CamelCaseToDashesTrait.php"><a href="files/lib-toolkit-traits-camelcasetodashestrait.html"><abbr title="lib/Toolkit/Traits/CamelCaseToDashesTrait.php">CamelCaseToDashesTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">70</span>
-
-            <a href="classes/OCA-CAFEVDB-Common-CamelCaseString.html#source-view.70" class="phpdocumentor-element-found-in__source" data-line="70" data-modal="source-view" data-src="files/lib/Toolkit/Traits/CamelCaseToDashesTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Take an camel-case string and convert to lower-case with dashes or
-underscores between the words. First letter may or may not be upper
-case. Sequences of numbers and punctutation characters (different from
-what is passed in the $dashes argument) are considered as words,
-e.g. &#039;Example99!&#039; will be converted to &#039;Example_99_!&#039;</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">camelCaseToDashes</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$string</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$separator</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'-'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$string</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>String to work on.</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$separator</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">'-'</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Separator to use, defaults to '-'.</p>
-</section>
-
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">string</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -protected
-                                    -static                    "
->
-    <h4 class="phpdocumentor-element__name" id="method_dashesToCamelCase">
-        dashesToCamelCase()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-CamelCaseToDashesTrait.html#method_dashesToCamelCase" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/CamelCaseToDashesTrait.php"><a href="files/lib-toolkit-traits-camelcasetodashestrait.html"><abbr title="lib/Toolkit/Traits/CamelCaseToDashesTrait.php">CamelCaseToDashesTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">43</span>
-
-            <a href="classes/OCA-CAFEVDB-Common-CamelCaseString.html#source-view.43" class="phpdocumentor-element-found-in__source" data-line="43" data-modal="source-view" data-src="files/lib/Toolkit/Traits/CamelCaseToDashesTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Take any dashed or &quot;underscored&quot; lower-case string and convert to
-camel-case.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">dashesToCamelCase</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$string</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$capitalizeFirstCharacter</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dashes</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'_-'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$string</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>the string to convert.</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$capitalizeFirstCharacter</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>self explaining.</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$dashes</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">'_-'</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Characters to replace, defaults to '-_',
-i.e. dashes and underscores are both considered as separators.</p>
 </section>
 
             </dd>
@@ -647,8 +490,6 @@ i.e. dashes and underscores are both considered as separators.</p>
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/OCA-CAFEVDB-Common-CamelCaseString.html#method___construct">__construct()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Common-CamelCaseString.html#method_shorten">shorten()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-CamelCaseToDashesTrait.html#method_camelCaseToDashes">camelCaseToDashes()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-CamelCaseToDashesTrait.html#method_dashesToCamelCase">dashesToCamelCase()</a></li>
                                     </ul>
             </li>
                     </ul>

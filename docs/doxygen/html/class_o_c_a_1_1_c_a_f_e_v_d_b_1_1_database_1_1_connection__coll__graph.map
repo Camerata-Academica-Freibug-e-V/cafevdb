@@ -1,5 +1,5 @@
 <map id="Connection" name="Connection">
-<area shape="rect" id="Node000001" title="DBAL wrapper." alt="" coords="23,80,110,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,128,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,46,69,80,64,79,65,50"/>
+<area shape="rect" id="Node000001" title="DBAL wrapper." alt="" coords="23,81,117,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,135,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,47,73,81,67,80,68,51"/>
 </map>

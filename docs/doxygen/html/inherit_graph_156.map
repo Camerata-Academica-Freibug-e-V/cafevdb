@@ -1,3 +1,9 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_musician_service.html" title="General support service, kind of inconsequent glue between Doctrine\ORM and CAFEVDB\PageRenderer." alt="" coords="5,5,123,32"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,57,118,85"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_encryption_controller.html" title="AJAX end&#45;points in order to support encryption." alt="" coords="185,5,340,33"/>
+<area shape="poly" id="edge521_Node000000_Node000001" title=" " alt="" coords="132,50,208,32,204,35,133,55"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_entity_repository_controller.html" title="Export entities to the frontend." alt="" coords="166,57,359,85"/>
+<area shape="poly" id="edge522_Node000000_Node000002" title=" " alt="" coords="133,69,168,70,163,72,134,74"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_musicians_controller.html" title="Make the stored personal data accessible for the web&#45;interface." alt="" coords="187,109,338,137"/>
+<area shape="poly" id="edge523_Node000000_Node000003" title=" " alt="" coords="133,87,208,108,203,109,132,92"/>
 </map>

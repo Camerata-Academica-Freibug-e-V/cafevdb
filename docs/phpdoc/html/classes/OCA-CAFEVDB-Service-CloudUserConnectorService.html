@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Service\CloudUserConnectorService
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -119,7 +118,7 @@
     
             <span class="phpdocumentor-element__extends">
             uses
-                            <a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html"><abbr title="\OCA\CAFEVDB\Toolkit\Traits\LoggerTrait">LoggerTrait</abbr></a>                    </span>
+                            <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\LoggerTrait">LoggerTrait</abbr>                    </span>
     </h2>
 
 <div class="phpdocumentor-label-line">
@@ -130,9 +129,9 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">57</span>
+    <span class="phpdocumentor-element-found-in__line">65</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.57" class="phpdocumentor-element-found-in__source" data-line="57" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.65" class="phpdocumentor-element-found-in__source" data-line="65" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
             <p class="phpdocumentor-summary">Manage database-views and grants in order to selectively provide only the
@@ -177,27 +176,33 @@ neccessary information to the ambient cloud system.</p>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_CONNECTOR_ACCOUNT_CONFIG">CONNECTOR_ACCOUNT_CONFIG</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;cloudConnectorAccount&#039;                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_GRANT_EXECUTE">GRANT_EXECUTE</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;GRANT EXECUTE ON FUNCTION %1$s TO %2$s@\&#039;local...                            </span>
+        &nbsp;: mixed&nbsp;= &#039;GRANT EXECUTE ON FUNCTION %1$s TO %2$s&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_GRANT_FIELD_UPDATE">GRANT_FIELD_UPDATE</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;GRANT UPDATE (%3$s) ON %1$s TO %2$s@\&#039;localhos...                            </span>
+        &nbsp;: mixed&nbsp;= &#039;GRANT UPDATE (%3$s) ON %1$s TO %2$s&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_GRANT_INSERT">GRANT_INSERT</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;GRANT INSERT ON %1$s TO %2$s@\&#039;localhost\&#039;&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;GRANT INSERT ON %1$s TO %2$s&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_GRANT_SELECT">GRANT_SELECT</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;GRANT SELECT ON %1$s TO %2$s@\&#039;localhost\&#039;&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;GRANT SELECT ON %1$s TO %2$s&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
@@ -245,25 +250,25 @@ neccessary information to the ambient cloud system.</p>
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_REVOKE_EXECUTE">REVOKE_EXECUTE</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;REVOKE EXECUTE ON FUNCTION %1$s FROM %2$s@\&#039;lo...                            </span>
+        &nbsp;: mixed&nbsp;= &#039;REVOKE EXECUTE ON FUNCTION %1$s FROM %2$s&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_REVOKE_FIELD_UPDATE">REVOKE_FIELD_UPDATE</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;REVOKE IF EXISTS UPDATE (%3$s) ON %1$s FROM %2...                            </span>
+        &nbsp;: mixed&nbsp;= &#039;REVOKE IF EXISTS UPDATE (%3$s) ON %1$s FROM %2$s&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_REVOKE_INSERT">REVOKE_INSERT</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;REVOKE INSERT ON %1$s FROM %2$s@\&#039;localhost\&#039;&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;REVOKE INSERT ON %1$s FROM %2$s&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_REVOKE_SELECT">REVOKE_SELECT</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;REVOKE SELECT ON %1$s FROM %2$s@\&#039;localhost\&#039;&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;REVOKE SELECT ON %1$s FROM %2$s&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
@@ -410,7 +415,7 @@ neccessary information to the ambient cloud system.</p>
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#property_requestService">$requestService</a>
     <span>
-                        &nbsp;: <a href="classes/OCA-CAFEVDB-Toolkit-Service-RequestService.html"><abbr title="\OCA\CAFEVDB\Toolkit\Service\RequestService">RequestService</abbr></a>            </span>
+                        &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\RequestService">RequestService</abbr>            </span>
 </dt>
 
     </dl>
@@ -430,7 +435,7 @@ neccessary information to the ambient cloud system.</p>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_checkRequirements">checkRequirements()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Check the requirements for this affair, in particular whether the
 user_sql backend is enabled, and return an error with status and hints.</dd>
@@ -438,12 +443,16 @@ user_sql backend is enabled, and return an error with status and hints.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_configureCloudUserBackend">configureCloudUserBackend()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Hijack the user-sql backend by flushing pre-computed values into its
-config-space. This variant uses the routes of the user_sql app. Hence it
-will only work if the logged-in user is allowed to write to the user-sql
-config space.</dd>
+config-space when the logged-in user may manage its settings.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_getConnectorAccount">getConnectorAccount()</a>
+    <span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
+</dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_getProjectGroupId">getProjectGroupId()</a>
@@ -459,59 +468,10 @@ config space.</dd>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_log">log()</a>
+    <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_normalizeConnectorAccount">normalizeConnectorAccount()</a>
     <span>
-                                &nbsp;: null|array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
-<dd>Log the given message at the specified level.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logDebug">logDebug()</a>
-    <span>
-                                &nbsp;: null|array    </span>
-</dt>
-<dd>Log a debug message.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logError">logError()</a>
-    <span>
-                                &nbsp;: null|array    </span>
-</dt>
-<dd>Log an error.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logException">logException()</a>
-    <span>
-                                &nbsp;: null|array    </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logFatal">logFatal()</a>
-    <span>
-                                &nbsp;: null|array    </span>
-</dt>
-<dd>Log a fatal error message.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logger">logger()</a>
-    <span>
-                                &nbsp;: <abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>    </span>
-</dt>
-<dd>Return the stored logger class</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logInfo">logInfo()</a>
-    <span>
-                                &nbsp;: null|array    </span>
-</dt>
-<dd>Log an informational message.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logWarn">logWarn()</a>
-    <span>
-                                &nbsp;: null|array    </span>
-</dt>
-<dd>Log a warning message.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_removeMusicianPersonalizedViews">removeMusicianPersonalizedViews()</a>
@@ -527,6 +487,18 @@ members access to just their own data.</dd>
                                 &nbsp;: void    </span>
 </dt>
 <dd>Delete the user-sql views.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_requireUserSqlSettingsAccess">requireUserSqlSettingsAccess()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_saveConnectorAccount">saveConnectorAccount()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_setCloudUserSubAdmins">setCloudUserSubAdmins()</a>
@@ -568,25 +540,17 @@ admin-settings actually flush this data to the config space, either
 directly or by using a call to set settings route of the user_sql app.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_appContainer">appContainer()</a>
+    <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_userSqlProperties">userSqlProperties()</a>
     <span>
-                                &nbsp;: <abbr title="\Psr\Container\ContainerInterface">ContainerInterface</abbr>    </span>
+                                &nbsp;: <abbr title="\ArrayAccess">ArrayAccess</abbr>    </span>
 </dt>
-<dd>Return the stored appConmtainer instance.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_mapLogLevels">mapLogLevels()</a>
-    <span>
-                                &nbsp;: mixed    </span>
-</dt>
-<dd>Map PSR log-levels to ILogger log-levels as the PsrLoggerAdapter only
-understands those.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
-    <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_checkAndGetCloudDbUser">checkAndGetCloudDbUser()</a>
+    <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_checkProvisionedViews">checkProvisionedViews()</a>
     <span>
-                                &nbsp;: string    </span>
+                                &nbsp;: void    </span>
 </dt>
+<dd>Check access using the orchestra account; consumer logins must be checked by the consumers.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_clearUserBackendCache">clearUserBackendCache()</a>
@@ -596,25 +560,46 @@ understands those.</dd>
 <dd>Clear the backend cache, for use in controllers, back-reportings messages.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_connectorGrantee">connectorGrantee()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_generateMusicianPersonalizedViewsStatements">generateMusicianPersonalizedViewsStatements()</a>
     <span>
                                 &nbsp;: array&lt;string, string&gt;    </span>
 </dt>
 <dd>Generate the (My-)SQL statements for defining the personalized single-row
-musician views.</dd>
+musician views. Storage views expose only authorized files in the
+musician&#039;s participant storages, their ancestors, and those storages.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_generateUserSqlConfig">generateUserSqlConfig()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Generate a config array for the user_sql app &quot;as of now&quot;.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_grantToRevokeStatement">grantToRevokeStatement()</a>
+    <span>
+                                &nbsp;: null|string    </span>
+</dt>
+<dd>Convert a supported MariaDB GRANT statement into its REVOKE equivalent.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_personalizedViewName">personalizedViewName()</a>
     <span>
                                 &nbsp;: string    </span>
 </dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_userSqlConnectionHost">userSqlConnectionHost()</a>
+    <span>
+                                &nbsp;: null|string    </span>
+</dt>
+<dd>User_sql supplies only a host; ConnectionFactory inherits port/socket from Nextcloud.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_viewName">viewName()</a>
@@ -643,9 +628,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">64</span>
+    <span class="phpdocumentor-element-found-in__line">72</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.64" class="phpdocumentor-element-found-in__source" data-line="64" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.72" class="phpdocumentor-element-found-in__source" data-line="72" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -674,9 +659,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">65</span>
+    <span class="phpdocumentor-element-found-in__line">73</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.65" class="phpdocumentor-element-found-in__source" data-line="65" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.73" class="phpdocumentor-element-found-in__source" data-line="73" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -696,6 +681,37 @@ musician views.</dd>
         
     </article>
                     <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_CONNECTOR_ACCOUNT_CONFIG">
+        CONNECTOR_ACCOUNT_CONFIG
+        <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_CONNECTOR_ACCOUNT_CONFIG" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">74</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.74" class="phpdocumentor-element-found-in__source" data-line="74" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">CONNECTOR_ACCOUNT_CONFIG</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;cloudConnectorAccount&#039;</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -public ">
     <h4 class="phpdocumentor-element__name" id="constant_GRANT_EXECUTE">
         GRANT_EXECUTE
         <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_GRANT_EXECUTE" class="headerlink"><i class="fas fa-link"></i></a>
@@ -705,9 +721,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">176</span>
+    <span class="phpdocumentor-element-found-in__line">185</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.176" class="phpdocumentor-element-found-in__source" data-line="176" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.185" class="phpdocumentor-element-found-in__source" data-line="185" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -716,7 +732,7 @@ musician views.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">GRANT_EXECUTE</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;GRANT EXECUTE ON FUNCTION %1$s TO %2$s@\&#039;localhost\&#039;&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;GRANT EXECUTE ON FUNCTION %1$s TO %2$s&#039;</span>
 </code>
 
 
@@ -736,9 +752,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">182</span>
+    <span class="phpdocumentor-element-found-in__line">191</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.182" class="phpdocumentor-element-found-in__source" data-line="182" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.191" class="phpdocumentor-element-found-in__source" data-line="191" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -747,7 +763,7 @@ musician views.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">GRANT_FIELD_UPDATE</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;GRANT UPDATE (%3$s) ON %1$s TO %2$s@\&#039;localhost\&#039;&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;GRANT UPDATE (%3$s) ON %1$s TO %2$s&#039;</span>
 </code>
 
 
@@ -767,9 +783,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">178</span>
+    <span class="phpdocumentor-element-found-in__line">187</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.178" class="phpdocumentor-element-found-in__source" data-line="178" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.187" class="phpdocumentor-element-found-in__source" data-line="187" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -778,7 +794,7 @@ musician views.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">GRANT_INSERT</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;GRANT INSERT ON %1$s TO %2$s@\&#039;localhost\&#039;&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;GRANT INSERT ON %1$s TO %2$s&#039;</span>
 </code>
 
 
@@ -798,9 +814,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">180</span>
+    <span class="phpdocumentor-element-found-in__line">189</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.180" class="phpdocumentor-element-found-in__source" data-line="180" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.189" class="phpdocumentor-element-found-in__source" data-line="189" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -809,7 +825,7 @@ musician views.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">GRANT_SELECT</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;GRANT SELECT ON %1$s TO %2$s@\&#039;localhost\&#039;&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;GRANT SELECT ON %1$s TO %2$s&#039;</span>
 </code>
 
 
@@ -829,9 +845,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">74</span>
+    <span class="phpdocumentor-element-found-in__line">83</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.74" class="phpdocumentor-element-found-in__source" data-line="74" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.83" class="phpdocumentor-element-found-in__source" data-line="83" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -860,9 +876,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">72</span>
+    <span class="phpdocumentor-element-found-in__line">81</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.72" class="phpdocumentor-element-found-in__source" data-line="72" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.81" class="phpdocumentor-element-found-in__source" data-line="81" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -891,9 +907,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">147</span>
+    <span class="phpdocumentor-element-found-in__line">156</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.147" class="phpdocumentor-element-found-in__source" data-line="147" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.156" class="phpdocumentor-element-found-in__source" data-line="156" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -935,9 +951,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">70</span>
+    <span class="phpdocumentor-element-found-in__line">79</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.70" class="phpdocumentor-element-found-in__source" data-line="70" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.79" class="phpdocumentor-element-found-in__source" data-line="79" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -966,9 +982,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">185</span>
+    <span class="phpdocumentor-element-found-in__line">194</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.185" class="phpdocumentor-element-found-in__source" data-line="185" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.194" class="phpdocumentor-element-found-in__source" data-line="194" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -997,9 +1013,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">62</span>
+    <span class="phpdocumentor-element-found-in__line">70</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.62" class="phpdocumentor-element-found-in__source" data-line="62" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.70" class="phpdocumentor-element-found-in__source" data-line="70" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1028,9 +1044,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">61</span>
+    <span class="phpdocumentor-element-found-in__line">69</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.61" class="phpdocumentor-element-found-in__source" data-line="61" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.69" class="phpdocumentor-element-found-in__source" data-line="69" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1059,9 +1075,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">177</span>
+    <span class="phpdocumentor-element-found-in__line">186</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.177" class="phpdocumentor-element-found-in__source" data-line="177" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.186" class="phpdocumentor-element-found-in__source" data-line="186" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1070,7 +1086,7 @@ musician views.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">REVOKE_EXECUTE</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;REVOKE EXECUTE ON FUNCTION %1$s FROM %2$s@\&#039;localhost\&#039;&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;REVOKE EXECUTE ON FUNCTION %1$s FROM %2$s&#039;</span>
 </code>
 
 
@@ -1090,9 +1106,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">183</span>
+    <span class="phpdocumentor-element-found-in__line">192</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.183" class="phpdocumentor-element-found-in__source" data-line="183" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.192" class="phpdocumentor-element-found-in__source" data-line="192" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1101,7 +1117,7 @@ musician views.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">REVOKE_FIELD_UPDATE</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;REVOKE IF EXISTS UPDATE (%3$s) ON %1$s FROM %2$s@\&#039;localhost\&#039;&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;REVOKE IF EXISTS UPDATE (%3$s) ON %1$s FROM %2$s&#039;</span>
 </code>
 
 
@@ -1121,9 +1137,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">179</span>
+    <span class="phpdocumentor-element-found-in__line">188</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.179" class="phpdocumentor-element-found-in__source" data-line="179" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.188" class="phpdocumentor-element-found-in__source" data-line="188" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1132,7 +1148,7 @@ musician views.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">REVOKE_INSERT</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;REVOKE INSERT ON %1$s FROM %2$s@\&#039;localhost\&#039;&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;REVOKE INSERT ON %1$s FROM %2$s&#039;</span>
 </code>
 
 
@@ -1152,9 +1168,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">181</span>
+    <span class="phpdocumentor-element-found-in__line">190</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.181" class="phpdocumentor-element-found-in__source" data-line="181" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.190" class="phpdocumentor-element-found-in__source" data-line="190" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1163,7 +1179,7 @@ musician views.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">REVOKE_SELECT</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;REVOKE SELECT ON %1$s FROM %2$s@\&#039;localhost\&#039;&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;REVOKE SELECT ON %1$s FROM %2$s&#039;</span>
 </code>
 
 
@@ -1183,9 +1199,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">162</span>
+    <span class="phpdocumentor-element-found-in__line">171</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.162" class="phpdocumentor-element-found-in__source" data-line="162" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.171" class="phpdocumentor-element-found-in__source" data-line="171" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1214,9 +1230,9 @@ musician views.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">93</span>
+    <span class="phpdocumentor-element-found-in__line">102</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.93" class="phpdocumentor-element-found-in__source" data-line="93" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.102" class="phpdocumentor-element-found-in__source" data-line="102" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1258,9 +1274,9 @@ user-backend. Only projects with active users show up.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">69</span>
+    <span class="phpdocumentor-element-found-in__line">78</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.69" class="phpdocumentor-element-found-in__source" data-line="69" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.78" class="phpdocumentor-element-found-in__source" data-line="78" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1289,9 +1305,9 @@ user-backend. Only projects with active users show up.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">103</span>
+    <span class="phpdocumentor-element-found-in__line">112</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.103" class="phpdocumentor-element-found-in__source" data-line="103" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.112" class="phpdocumentor-element-found-in__source" data-line="112" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1329,9 +1345,9 @@ WHERE pp.deleted IS NULL
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">123</span>
+    <span class="phpdocumentor-element-found-in__line">132</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.123" class="phpdocumentor-element-found-in__source" data-line="123" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.132" class="phpdocumentor-element-found-in__source" data-line="132" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1382,9 +1398,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">141</span>
+    <span class="phpdocumentor-element-found-in__line">150</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.141" class="phpdocumentor-element-found-in__source" data-line="141" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.150" class="phpdocumentor-element-found-in__source" data-line="150" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1413,9 +1429,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">67</span>
+    <span class="phpdocumentor-element-found-in__line">76</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.67" class="phpdocumentor-element-found-in__source" data-line="67" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.76" class="phpdocumentor-element-found-in__source" data-line="76" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1444,9 +1460,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">82</span>
+    <span class="phpdocumentor-element-found-in__line">91</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.82" class="phpdocumentor-element-found-in__source" data-line="82" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.91" class="phpdocumentor-element-found-in__source" data-line="91" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1475,9 +1491,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">76</span>
+    <span class="phpdocumentor-element-found-in__line">85</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.76" class="phpdocumentor-element-found-in__source" data-line="76" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.85" class="phpdocumentor-element-found-in__source" data-line="85" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1506,9 +1522,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">78</span>
+    <span class="phpdocumentor-element-found-in__line">87</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.78" class="phpdocumentor-element-found-in__source" data-line="78" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.87" class="phpdocumentor-element-found-in__source" data-line="87" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1537,9 +1553,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">80</span>
+    <span class="phpdocumentor-element-found-in__line">89</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.80" class="phpdocumentor-element-found-in__source" data-line="80" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.89" class="phpdocumentor-element-found-in__source" data-line="89" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1584,9 +1600,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">219</span>
+    <span class="phpdocumentor-element-found-in__line">228</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.219" class="phpdocumentor-element-found-in__source" data-line="219" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.228" class="phpdocumentor-element-found-in__source" data-line="228" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1622,9 +1638,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">220</span>
+    <span class="phpdocumentor-element-found-in__line">229</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.220" class="phpdocumentor-element-found-in__source" data-line="220" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.229" class="phpdocumentor-element-found-in__source" data-line="229" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1660,9 +1676,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">203</span>
+    <span class="phpdocumentor-element-found-in__line">212</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.203" class="phpdocumentor-element-found-in__source" data-line="203" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.212" class="phpdocumentor-element-found-in__source" data-line="212" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1698,9 +1714,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">209</span>
+    <span class="phpdocumentor-element-found-in__line">218</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.209" class="phpdocumentor-element-found-in__source" data-line="209" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.218" class="phpdocumentor-element-found-in__source" data-line="218" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1736,9 +1752,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">206</span>
+    <span class="phpdocumentor-element-found-in__line">215</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.206" class="phpdocumentor-element-found-in__source" data-line="206" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.215" class="phpdocumentor-element-found-in__source" data-line="215" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1774,9 +1790,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">214</span>
+    <span class="phpdocumentor-element-found-in__line">223</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.214" class="phpdocumentor-element-found-in__source" data-line="214" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.223" class="phpdocumentor-element-found-in__source" data-line="223" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1812,9 +1828,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">218</span>
+    <span class="phpdocumentor-element-found-in__line">227</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.218" class="phpdocumentor-element-found-in__source" data-line="218" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.227" class="phpdocumentor-element-found-in__source" data-line="227" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1850,9 +1866,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">215</span>
+    <span class="phpdocumentor-element-found-in__line">224</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.215" class="phpdocumentor-element-found-in__source" data-line="215" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.224" class="phpdocumentor-element-found-in__source" data-line="224" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1888,9 +1904,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">200</span>
+    <span class="phpdocumentor-element-found-in__line">209</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.200" class="phpdocumentor-element-found-in__source" data-line="200" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.209" class="phpdocumentor-element-found-in__source" data-line="209" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1926,9 +1942,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">213</span>
+    <span class="phpdocumentor-element-found-in__line">222</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.213" class="phpdocumentor-element-found-in__source" data-line="213" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.222" class="phpdocumentor-element-found-in__source" data-line="222" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -1964,9 +1980,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">216</span>
+    <span class="phpdocumentor-element-found-in__line">225</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.216" class="phpdocumentor-element-found-in__source" data-line="216" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.225" class="phpdocumentor-element-found-in__source" data-line="225" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -2002,16 +2018,16 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">217</span>
+    <span class="phpdocumentor-element-found-in__line">226</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.217" class="phpdocumentor-element-found-in__source" data-line="217" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.226" class="phpdocumentor-element-found-in__source" data-line="226" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Toolkit-Service-RequestService.html"><abbr title="\OCA\CAFEVDB\Toolkit\Service\RequestService">RequestService</abbr></a></span>
+            <span class="phpdocumentor-signature__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\RequestService">RequestService</abbr></span>
     <span class="phpdocumentor-signature__name">$requestService</span>
     </code>
 
@@ -2045,15 +2061,15 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">212</span>
+    <span class="phpdocumentor-element-found-in__line">221</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.212" class="phpdocumentor-element-found-in__source" data-line="212" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.221" class="phpdocumentor-element-found-in__source" data-line="221" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-EncryptionService.html"><abbr title="\OCA\CAFEVDB\Service\EncryptionService">EncryptionService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$encryptionService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\App\IAppManager">IAppManager</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$appManager</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\IConfig">IConfig</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$cloudConfig</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\IL10N">IL10N</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$l</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Toolkit-Service-RequestService.html"><abbr title="\OCA\CAFEVDB\Toolkit\Service\RequestService">RequestService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$requestService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$appName</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Psr\Container\ContainerInterface">ContainerInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$appContainer</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$logger</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-EncryptionService.html"><abbr title="\OCA\CAFEVDB\Service\EncryptionService">EncryptionService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$encryptionService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\App\IAppManager">IAppManager</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$appManager</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\IConfig">IConfig</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$cloudConfig</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\IL10N">IL10N</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$l</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\RequestService">RequestService</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$requestService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$appName</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Psr\Container\ContainerInterface">ContainerInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$appContainer</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$logger</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2091,7 +2107,7 @@ at all.</p>
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$requestService</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/OCA-CAFEVDB-Toolkit-Service-RequestService.html"><abbr title="\OCA\CAFEVDB\Toolkit\Service\RequestService">RequestService</abbr></a></span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\RequestService">RequestService</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -2139,9 +2155,9 @@ at all.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">294</span>
+    <span class="phpdocumentor-element-found-in__line">382</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.294" class="phpdocumentor-element-found-in__source" data-line="294" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.382" class="phpdocumentor-element-found-in__source" data-line="382" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Check the requirements for this affair, in particular whether the
@@ -2149,7 +2165,7 @@ user_sql backend is enabled, and return an error with status and hints.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">checkRequirements</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dataBaseName</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">checkRequirements</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dataBaseName</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2172,7 +2188,7 @@ user_sql backend is enabled, and return an error with status and hints.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
                     &mdash;
                 <section class="phpdocumentor-description"><pre class="prettyprint"><code class="prettyprint">[
   'status' =&gt; true/false,
@@ -2198,19 +2214,17 @@ user_sql backend is enabled, and return an error with status and hints.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">553</span>
+    <span class="phpdocumentor-element-found-in__line">651</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.553" class="phpdocumentor-element-found-in__source" data-line="553" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.651" class="phpdocumentor-element-found-in__source" data-line="651" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Hijack the user-sql backend by flushing pre-computed values into its
-config-space. This variant uses the routes of the user_sql app. Hence it
-will only work if the logged-in user is allowed to write to the user-sql
-config space.</p>
+config-space when the logged-in user may manage its settings.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">configureCloudUserBackend</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$erase</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">configureCloudUserBackend</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$erase</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2233,7 +2247,50 @@ config space.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getConnectorAccount">
+        getConnectorAccount()
+        <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_getConnectorAccount" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">297</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.297" class="phpdocumentor-element-found-in__source" data-line="297" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">getConnectorAccount</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>The configured MariaDB grantee, or an empty array for the Nextcloud fallback.</p>
+</section>
+
             </section>
 
 </article>
@@ -2251,9 +2308,9 @@ config space.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">334</span>
+    <span class="phpdocumentor-element-found-in__line">422</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.334" class="phpdocumentor-element-found-in__source" data-line="334" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.422" class="phpdocumentor-element-found-in__source" data-line="422" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Export the group-id prefix in order to aid the members app.</p>
@@ -2301,9 +2358,9 @@ config space.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">644</span>
+    <span class="phpdocumentor-element-found-in__line">856</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.644" class="phpdocumentor-element-found-in__source" data-line="644" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.856" class="phpdocumentor-element-found-in__source" data-line="856" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -2336,24 +2393,23 @@ config space.</p>
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_log">
-        log()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_log" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_normalizeConnectorAccount">
+        normalizeConnectorAccount()
+        <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_normalizeConnectorAccount" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/LoggerTrait.php"><a href="files/lib-toolkit-traits-loggertrait.html"><abbr title="lib/Toolkit/Traits/LoggerTrait.php">LoggerTrait.php</abbr></a></abbr>
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">114</span>
+    <span class="phpdocumentor-element-found-in__line">317</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.114" class="phpdocumentor-element-found-in__source" data-line="114" data-modal="source-view" data-src="files/lib/Toolkit/Traits/LoggerTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.317" class="phpdocumentor-element-found-in__source" data-line="317" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
-        <p class="phpdocumentor-summary">Log the given message at the specified level.</p>
-
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">log</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$level</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$message</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$context</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shift</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">0</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$showTrace</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$returnLogEntry</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|array</span></code>
+                    <span class="phpdocumentor-signature__name">normalizeConnectorAccount</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$user</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$host</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2362,124 +2418,22 @@ config space.</p>
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$level</span>
-                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$message</span>
+                <span class="phpdocumentor-argument-list__argument__name">$user</span>
                 : <span class="phpdocumentor-argument-list__argument__type">string</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                
+                    <section class="phpdocumentor-description"><p>MariaDB username.</p>
+</section>
+
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$context</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$shift</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">0</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$showTrace</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$returnLogEntry</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">null|array</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_logDebug">
-        logDebug()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logDebug" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/LoggerTrait.php"><a href="files/lib-toolkit-traits-loggertrait.html"><abbr title="lib/Toolkit/Traits/LoggerTrait.php">LoggerTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">220</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.220" class="phpdocumentor-element-found-in__source" data-line="220" data-modal="source-view" data-src="files/lib/Toolkit/Traits/LoggerTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Log a debug message.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">logDebug</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$message</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$context</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shift</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">0</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$showTrace</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$returnLogEntry</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|array</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$message</span>
+                <span class="phpdocumentor-argument-list__argument__name">$host</span>
                 : <span class="phpdocumentor-argument-list__argument__type">string</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$context</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$shift</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">0</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$showTrace</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$returnLogEntry</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
+                    <section class="phpdocumentor-description"><p>MariaDB account host.</p>
+</section>
+
             </dd>
             </dl>
 
@@ -2489,443 +2443,11 @@ config space.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">null|array</span>
-            </section>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>The normalized account.</p>
+</section>
 
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_logError">
-        logError()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logError" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/LoggerTrait.php"><a href="files/lib-toolkit-traits-loggertrait.html"><abbr title="lib/Toolkit/Traits/LoggerTrait.php">LoggerTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">199</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.199" class="phpdocumentor-element-found-in__source" data-line="199" data-modal="source-view" data-src="files/lib/Toolkit/Traits/LoggerTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Log an error.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">logError</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$message</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$context</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shift</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">0</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$showTrace</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$returnLogEntry</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|array</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$message</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$context</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$shift</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">0</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$showTrace</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$returnLogEntry</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">null|array</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_logException">
-        logException()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logException" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/LoggerTrait.php"><a href="files/lib-toolkit-traits-loggertrait.html"><abbr title="lib/Toolkit/Traits/LoggerTrait.php">LoggerTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">170</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.170" class="phpdocumentor-element-found-in__source" data-line="170" data-modal="source-view" data-src="files/lib/Toolkit/Traits/LoggerTrait.php.txt"></a>
-    </aside>
-
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">logException</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\Throwable">Throwable</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$exception</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$message</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shift</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">0</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$level</span><span> = </span><span class="phpdocumentor-signature__argument__default-value"><abbr title="\Psr\Log\LogLevel::ERROR">LogLevel::ERROR</abbr></span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$context</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$returnLogEntry</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|array</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$exception</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\Throwable">Throwable</abbr></span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$message</span>
-                : <span class="phpdocumentor-argument-list__argument__type">null|string</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$shift</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">0</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$level</span>
-                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value"><abbr title="\Psr\Log\LogLevel::ERROR">LogLevel::ERROR</abbr></span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$context</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$returnLogEntry</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">null|array</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_logFatal">
-        logFatal()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logFatal" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/LoggerTrait.php"><a href="files/lib-toolkit-traits-loggertrait.html"><abbr title="lib/Toolkit/Traits/LoggerTrait.php">LoggerTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">283</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.283" class="phpdocumentor-element-found-in__source" data-line="283" data-modal="source-view" data-src="files/lib/Toolkit/Traits/LoggerTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Log a fatal error message.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">logFatal</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$message</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$context</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shift</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">0</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$showTrace</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$returnLogEntry</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|array</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$message</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$context</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$shift</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">0</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$showTrace</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$returnLogEntry</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">null|array</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_logger">
-        logger()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logger" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/LoggerTrait.php"><a href="files/lib-toolkit-traits-loggertrait.html"><abbr title="lib/Toolkit/Traits/LoggerTrait.php">LoggerTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">52</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.52" class="phpdocumentor-element-found-in__source" data-line="52" data-modal="source-view" data-src="files/lib/Toolkit/Traits/LoggerTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Return the stored logger class</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">logger</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr></span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-    
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr></span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_logInfo">
-        logInfo()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logInfo" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/LoggerTrait.php"><a href="files/lib-toolkit-traits-loggertrait.html"><abbr title="lib/Toolkit/Traits/LoggerTrait.php">LoggerTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">241</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.241" class="phpdocumentor-element-found-in__source" data-line="241" data-modal="source-view" data-src="files/lib/Toolkit/Traits/LoggerTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Log an informational message.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">logInfo</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$message</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$context</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shift</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">0</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$showTrace</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$returnLogEntry</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|array</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$message</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$context</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$shift</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">0</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$showTrace</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$returnLogEntry</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">null|array</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_logWarn">
-        logWarn()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logWarn" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/LoggerTrait.php"><a href="files/lib-toolkit-traits-loggertrait.html"><abbr title="lib/Toolkit/Traits/LoggerTrait.php">LoggerTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">262</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.262" class="phpdocumentor-element-found-in__source" data-line="262" data-modal="source-view" data-src="files/lib/Toolkit/Traits/LoggerTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Log a warning message.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">logWarn</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$message</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$context</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shift</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">0</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$showTrace</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$returnLogEntry</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|array</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$message</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$context</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$shift</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">0</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$showTrace</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$returnLogEntry</span>
-                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">null|array</span>
             </section>
 
 </article>
@@ -2943,9 +2465,9 @@ config space.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1093</span>
+    <span class="phpdocumentor-element-found-in__line">1385</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.1093" class="phpdocumentor-element-found-in__source" data-line="1093" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.1385" class="phpdocumentor-element-found-in__source" data-line="1385" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Delete the personalized one-row views which give individual orchestra
@@ -3008,9 +2530,9 @@ databse. If null the views are created in the standard databse.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">404</span>
+    <span class="phpdocumentor-element-found-in__line">504</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.404" class="phpdocumentor-element-found-in__source" data-line="404" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.504" class="phpdocumentor-element-found-in__source" data-line="504" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Delete the user-sql views.</p>
@@ -3050,6 +2572,88 @@ databse. If null the views are created in the standard database.</p>
             -public
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_requireUserSqlSettingsAccess">
+        requireUserSqlSettingsAccess()
+        <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_requireUserSqlSettingsAccess" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">798</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.798" class="phpdocumentor-element-found-in__source" data-line="798" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">requireUserSqlSettingsAccess</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_saveConnectorAccount">
+        saveConnectorAccount()
+        <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_saveConnectorAccount" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">335</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.335" class="phpdocumentor-element-found-in__source" data-line="335" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">saveConnectorAccount</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$account</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$account</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The grantee, or an empty array for the Nextcloud fallback.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_setCloudUserSubAdmins">
         setCloudUserSubAdmins()
         <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_setCloudUserSubAdmins" class="headerlink"><i class="fas fa-link"></i></a>
@@ -3058,9 +2662,9 @@ databse. If null the views are created in the standard database.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">622</span>
+    <span class="phpdocumentor-element-found-in__line">834</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.622" class="phpdocumentor-element-found-in__source" data-line="622" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.834" class="phpdocumentor-element-found-in__source" data-line="834" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -3103,9 +2707,9 @@ databse. If null the views are created in the standard database.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">612</span>
+    <span class="phpdocumentor-element-found-in__line">824</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.612" class="phpdocumentor-element-found-in__source" data-line="612" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.824" class="phpdocumentor-element-found-in__source" data-line="824" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">In particular flush potential data-caches after changing data of
@@ -3140,9 +2744,9 @@ the orchestra app.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1044</span>
+    <span class="phpdocumentor-element-found-in__line">1309</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.1044" class="phpdocumentor-element-found-in__source" data-line="1044" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.1309" class="phpdocumentor-element-found-in__source" data-line="1309" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Update the personalized one-row views which give individual orchestra
@@ -3150,7 +2754,7 @@ members access to just their own data.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">updateMusicianPersonalizedViews</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dataBaseName</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">updateMusicianPersonalizedViews</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dataBaseName</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$account</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$checkAccess</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3166,6 +2770,24 @@ members access to just their own data.</p>
                     <section class="phpdocumentor-description"><p>The name of the database where the views
 will be created. The cafevdb database user must have GRANT rights on the
 database. If null the views are created in the standard databse.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$account</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|array&lt;string|int, mixed&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Override, or null to use the saved account.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$checkAccess</span>
+                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Whether to verify the view using the orchestra connection.</p>
 </section>
 
             </dd>
@@ -3205,9 +2827,9 @@ database. If null the views are created in the standard databse.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">352</span>
+    <span class="phpdocumentor-element-found-in__line">443</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.352" class="phpdocumentor-element-found-in__source" data-line="352" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.443" class="phpdocumentor-element-found-in__source" data-line="443" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Update the views interacting with the Nextcloud user_sql backend and
@@ -3215,7 +2837,7 @@ update their grants.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">updateUserSqlViews</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dataBaseName</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">updateUserSqlViews</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dataBaseName</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$account</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$checkAccess</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3231,6 +2853,24 @@ update their grants.</p>
                     <section class="phpdocumentor-description"><p>The name of the database where the views
 will be created. The cafevdb database user must have GRANT rights on the
 databse. If null the views are created in the standard database.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$account</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|array&lt;string|int, mixed&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Override, or null to use the saved account.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$checkAccess</span>
+                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Whether to verify the views using the orchestra connection.</p>
 </section>
 
             </dd>
@@ -3270,9 +2910,9 @@ databse. If null the views are created in the standard database.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">529</span>
+    <span class="phpdocumentor-element-found-in__line">629</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.529" class="phpdocumentor-element-found-in__source" data-line="529" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.629" class="phpdocumentor-element-found-in__source" data-line="629" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">For the moment this just fills in our own app-config. Idea is to have the
@@ -3317,24 +2957,23 @@ directly or by using a call to set settings route of the user_sql app.</p>
             -protected
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_appContainer">
-        appContainer()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_appContainer" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_userSqlProperties">
+        userSqlProperties()
+        <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_userSqlProperties" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/LoggerTrait.php"><a href="files/lib-toolkit-traits-loggertrait.html"><abbr title="lib/Toolkit/Traits/LoggerTrait.php">LoggerTrait.php</abbr></a></abbr>
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">62</span>
+    <span class="phpdocumentor-element-found-in__line">792</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.62" class="phpdocumentor-element-found-in__source" data-line="62" data-modal="source-view" data-src="files/lib/Toolkit/Traits/LoggerTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.792" class="phpdocumentor-element-found-in__source" data-line="792" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
-        <p class="phpdocumentor-summary">Return the stored appConmtainer instance.</p>
-
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">appContainer</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Psr\Container\ContainerInterface">ContainerInterface</abbr></span></code>
+                    <span class="phpdocumentor-signature__name">userSqlProperties</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\ArrayAccess">ArrayAccess</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3347,35 +2986,38 @@ directly or by using a call to set settings route of the user_sql app.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\Psr\Container\ContainerInterface">ContainerInterface</abbr></span>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\ArrayAccess">ArrayAccess</abbr></span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>The user_sql app's settings storage.</p>
+</section>
+
             </section>
 
 </article>
                     <article
         class="phpdocumentor-element
             -method
-            -protected
+            -private
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_mapLogLevels">
-        mapLogLevels()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_mapLogLevels" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_checkProvisionedViews">
+        checkProvisionedViews()
+        <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_checkProvisionedViews" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/LoggerTrait.php"><a href="files/lib-toolkit-traits-loggertrait.html"><abbr title="lib/Toolkit/Traits/LoggerTrait.php">LoggerTrait.php</abbr></a></abbr>
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">75</span>
+    <span class="phpdocumentor-element-found-in__line">353</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.75" class="phpdocumentor-element-found-in__source" data-line="75" data-modal="source-view" data-src="files/lib/Toolkit/Traits/LoggerTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.353" class="phpdocumentor-element-found-in__source" data-line="353" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
-        <p class="phpdocumentor-summary">Map PSR log-levels to ILogger log-levels as the PsrLoggerAdapter only
-understands those.</p>
+        <p class="phpdocumentor-summary">Check access using the orchestra account; consumer logins must be checked by the consumers.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">mapLogLevels</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$level</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">checkProvisionedViews</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$database</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$views</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3384,11 +3026,22 @@ understands those.</p>
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$level</span>
-                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                <span class="phpdocumentor-argument-list__argument__name">$database</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
-                
+                    <section class="phpdocumentor-description"><p>Views database.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$views</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>View names.</p>
+</section>
+
             </dd>
             </dl>
 
@@ -3404,59 +3057,6 @@ understands those.</p>
             -private
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_checkAndGetCloudDbUser">
-        checkAndGetCloudDbUser()
-        <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_checkAndGetCloudDbUser" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">266</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.266" class="phpdocumentor-element-found-in__source" data-line="266" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
-    </aside>
-
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">checkAndGetCloudDbUser</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-    
-    
-    <h5 class="phpdocumentor-tag-list__heading" id="method_checkAndGetCloudDbUser_tags">
-        Tags
-        <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_checkAndGetCloudDbUser_tags" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h5>
-    <dl class="phpdocumentor-tag-list">
-                    <dt class="phpdocumentor-tag-list__entry">
-                <span class="phpdocumentor-tag__name">throws</span>
-            </dt>
-                            <dd class="phpdocumentor-tag-list__definition">
-                                                                <span class="phpdocumentor-tag-link"><a href="classes/OCA-CAFEVDB-Exceptions-DatabaseCloudConnectorViewException.html"><abbr title="\OCA\CAFEVDB\Exceptions\DatabaseCloudConnectorViewException">DatabaseCloudConnectorViewException</abbr></a></span>
-                                                                                    
-                                    </dd>
-                        </dl>
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">string</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -private
-                                                        "
->
     <h4 class="phpdocumentor-element__name" id="method_clearUserBackendCache">
         clearUserBackendCache()
         <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_clearUserBackendCache" class="headerlink"><i class="fas fa-link"></i></a>
@@ -3465,9 +3065,9 @@ understands those.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">601</span>
+    <span class="phpdocumentor-element-found-in__line">786</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.601" class="phpdocumentor-element-found-in__source" data-line="601" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.786" class="phpdocumentor-element-found-in__source" data-line="786" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Clear the backend cache, for use in controllers, back-reportings messages.</p>
@@ -3493,6 +3093,75 @@ understands those.</p>
             -private
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_connectorGrantee">
+        connectorGrantee()
+        <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_connectorGrantee" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">277</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.277" class="phpdocumentor-element-found-in__source" data-line="277" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">connectorGrantee</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$account</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$account</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|array&lt;string|int, mixed&gt;</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Override, or null to use the saved account.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_connectorGrantee_tags">
+        Tags
+        <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_connectorGrantee_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><a href="classes/OCA-CAFEVDB-Exceptions-DatabaseCloudConnectorViewException.html"><abbr title="\OCA\CAFEVDB\Exceptions\DatabaseCloudConnectorViewException">DatabaseCloudConnectorViewException</abbr></a></span>
+                                                                                    
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Quoted MariaDB account.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_generateMusicianPersonalizedViewsStatements">
         generateMusicianPersonalizedViewsStatements()
         <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_generateMusicianPersonalizedViewsStatements" class="headerlink"><i class="fas fa-link"></i></a>
@@ -3501,17 +3170,18 @@ understands those.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">666</span>
+    <span class="phpdocumentor-element-found-in__line">880</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.666" class="phpdocumentor-element-found-in__source" data-line="666" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.880" class="phpdocumentor-element-found-in__source" data-line="880" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Generate the (My-)SQL statements for defining the personalized single-row
-musician views.</p>
+musician views. Storage views expose only authorized files in the
+musician&#039;s participant storages, their ancestors, and those storages.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">generateMusicianPersonalizedViewsStatements</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dataBaseName</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string, string&gt;</span></code>
+                    <span class="phpdocumentor-signature__name">generateMusicianPersonalizedViewsStatements</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dataBaseName</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$cloudDbUser</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string, string&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3525,6 +3195,15 @@ musician views.</p>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$cloudDbUser</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Quoted MariaDB account.</p>
+</section>
+
             </dd>
             </dl>
 
@@ -3559,16 +3238,16 @@ musician views.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">437</span>
+    <span class="phpdocumentor-element-found-in__line">537</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.437" class="phpdocumentor-element-found-in__source" data-line="437" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.537" class="phpdocumentor-element-found-in__source" data-line="537" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Generate a config array for the user_sql app &quot;as of now&quot;.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">generateUserSqlConfig</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dataBaseName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$withDbAuth</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">true</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">generateUserSqlConfig</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dataBaseName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$withDbAuth</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">true</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3623,7 +3302,57 @@ control.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_grantToRevokeStatement">
+        grantToRevokeStatement()
+        <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_grantToRevokeStatement" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1360</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.1360" class="phpdocumentor-element-found-in__source" data-line="1360" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+    </aside>
+
+        <p class="phpdocumentor-summary">Convert a supported MariaDB GRANT statement into its REVOKE equivalent.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">grantToRevokeStatement</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sql</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$sql</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">null|string</span>
             </section>
 
 </article>
@@ -3641,9 +3370,9 @@ control.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">256</span>
+    <span class="phpdocumentor-element-found-in__line">265</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.256" class="phpdocumentor-element-found-in__source" data-line="256" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.265" class="phpdocumentor-element-found-in__source" data-line="265" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -3689,6 +3418,62 @@ control.</p>
             -private
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_userSqlConnectionHost">
+        userSqlConnectionHost()
+        <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_userSqlConnectionHost" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">748</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.748" class="phpdocumentor-element-found-in__source" data-line="748" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+    </aside>
+
+        <p class="phpdocumentor-summary">User_sql supplies only a host; ConnectionFactory inherits port/socket from Nextcloud.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">userSqlConnectionHost</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$credentials</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$credentials</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Connector credentials.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">null|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Host, or null if user_sql cannot represent the endpoint.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_viewName">
         viewName()
         <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_viewName" class="headerlink"><i class="fas fa-link"></i></a>
@@ -3697,9 +3482,9 @@ control.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/CloudUserConnectorService.php"><a href="files/lib-service-clouduserconnectorservice.html"><abbr title="lib/Service/CloudUserConnectorService.php">CloudUserConnectorService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">240</span>
+    <span class="phpdocumentor-element-found-in__line">249</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.240" class="phpdocumentor-element-found-in__source" data-line="240" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#source-view.249" class="phpdocumentor-element-found-in__source" data-line="249" data-modal="source-view" data-src="files/lib/Service/CloudUserConnectorService.php.txt"></a>
     </aside>
 
     
@@ -3863,6 +3648,7 @@ control.</p>
                     <ul class="phpdocumentor-list -clean">
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_CLOUD_USER_BACKEND">CLOUD_USER_BACKEND</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_CLOUD_USER_GROUP_ID">CLOUD_USER_GROUP_ID</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_CONNECTOR_ACCOUNT_CONFIG">CONNECTOR_ACCOUNT_CONFIG</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_GRANT_EXECUTE">GRANT_EXECUTE</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_GRANT_FIELD_UPDATE">GRANT_FIELD_UPDATE</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#constant_GRANT_INSERT">GRANT_INSERT</a></li>
@@ -3916,30 +3702,28 @@ control.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method___construct">__construct()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_checkRequirements">checkRequirements()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_configureCloudUserBackend">configureCloudUserBackend()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_getConnectorAccount">getConnectorAccount()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_getProjectGroupId">getProjectGroupId()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_haveCloudUserBackendConfig">haveCloudUserBackendConfig()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_log">log()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logDebug">logDebug()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logError">logError()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logException">logException()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logFatal">logFatal()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logger">logger()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logInfo">logInfo()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_logWarn">logWarn()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_normalizeConnectorAccount">normalizeConnectorAccount()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_removeMusicianPersonalizedViews">removeMusicianPersonalizedViews()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_removeUserSqlViews">removeUserSqlViews()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_requireUserSqlSettingsAccess">requireUserSqlSettingsAccess()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_saveConnectorAccount">saveConnectorAccount()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_setCloudUserSubAdmins">setCloudUserSubAdmins()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_synchronizeCloud">synchronizeCloud()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_updateMusicianPersonalizedViews">updateMusicianPersonalizedViews()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_updateUserSqlViews">updateUserSqlViews()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_writeUserSqlConfig">writeUserSqlConfig()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_appContainer">appContainer()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-LoggerTrait.html#method_mapLogLevels">mapLogLevels()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_checkAndGetCloudDbUser">checkAndGetCloudDbUser()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_userSqlProperties">userSqlProperties()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_checkProvisionedViews">checkProvisionedViews()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_clearUserBackendCache">clearUserBackendCache()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_connectorGrantee">connectorGrantee()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_generateMusicianPersonalizedViewsStatements">generateMusicianPersonalizedViewsStatements()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_generateUserSqlConfig">generateUserSqlConfig()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_grantToRevokeStatement">grantToRevokeStatement()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_personalizedViewName">personalizedViewName()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_userSqlConnectionHost">userSqlConnectionHost()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-CloudUserConnectorService.html#method_viewName">viewName()</a></li>
                                     </ul>
             </li>

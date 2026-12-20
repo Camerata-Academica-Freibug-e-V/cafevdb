@@ -1,0 +1,9 @@
+<map id="linkClubMandate" name="linkClubMandate">
+<area shape="rect" id="Node000001" title="Link a validated club mandate without replacing a different file." alt="" coords="5,57,137,85"/>
+<area shape="rect" id="Node000002" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database.html#a500c86bb6c2ba2499fa7483b57cf0638" title="Get the name of the sub&#45;folder holding hard&#45;copies of debit&#45;mandates." alt="" coords="185,5,396,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,58,172,54,167,56,137,63"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_participants_storage.html#a9668cf1bb903fc979ea691bf8c4b1ff9" title="{}" alt="" coords="234,92,346,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="137,78,221,93,216,95,137,84"/>
+<area shape="rect" id="Node000003" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database.html#ac9a30d52a63b1426a994fc3146facfba" title=" " alt="" coords="444,14,613,58"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="396,34,431,36,426,36,397,39"/>
+</map>

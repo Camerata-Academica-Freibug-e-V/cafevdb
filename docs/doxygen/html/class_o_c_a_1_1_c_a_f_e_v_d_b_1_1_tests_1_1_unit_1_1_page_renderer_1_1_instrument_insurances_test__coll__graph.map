@@ -1,42 +1,42 @@
 <map id="InstrumentInsurancesTest" name="InstrumentInsurancesTest">
-<area shape="rect" id="Node000001" title="Test aspects of the InstrumentInsurances page renderer." alt="" coords="66,475,238,501"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,376,83,403"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="70,411,140,473,135,475,69,416"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_instrument_insurances.html" title="Render the instrument insurances of the club&#45;members." alt="" coords="221,376,368,403"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="277,413,236,453,190,476,188,472,233,448,273,416"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_p_m_e_table_view_base.html" title="Base for phpMyEdit based table&#45;views." alt="" coords="223,277,364,304"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="295,317,297,377,292,375,292,322"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_abstract_page_renderer.html" title="Abstract page&#45;renderer base class." alt="" coords="215,157,369,184"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="293,197,296,278,291,276,291,202"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_renderer.html" title="Abstract base HTML renderer." alt="" coords="230,81,304,108"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="276,120,290,157,285,157,275,125"/>
-<area shape="rect" id="Node000007" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_i_renderer.html" title="HTML Renderer interface." alt="" coords="285,5,363,32"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="304,46,279,82,274,80,307,42"/>
-<area shape="rect" id="Node000008" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_i_page_renderer.html" title="Page&#45;renderer interface." alt="" coords="328,81,437,108"/>
-<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="343,41,375,81,370,81,343,47"/>
-<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="354,120,309,159,305,155,357,116"/>
-<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html" title="Projects." alt="" coords="598,277,660,304"/>
-<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="581,307,339,378,337,373,585,303"/>
-<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_event.html" title="ProjectEvents." alt="" coords="558,376,655,403"/>
-<area shape="poly" id="edge13_Node000011_Node000009" title=" " alt="" coords="596,312,586,329,583,341,586,352,599,377,593,375,581,354,578,341,581,327,592,316"/>
-<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field.html" title="ProjectParticipantFields." alt="" coords="649,475,802,501"/>
-<area shape="poly" id="edge16_Node000012_Node000009" title=" " alt="" coords="676,292,759,302,795,312,818,326,833,342,845,364,846,379,842,398,831,423,813,452,799,467,781,477,779,472,795,462,809,449,827,420,837,397,841,379,840,365,829,345,814,330,793,317,758,307,677,297"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="508,81,604,108"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="601,112,631,129,662,150,689,176,710,207,718,231,710,255,688,275,662,286,660,281,686,270,706,252,713,231,706,209,685,179,658,154,629,133,601,118"/>
-<area shape="poly" id="edge12_Node000011_Node000010" title=" " alt="" coords="518,119,501,137,485,159,461,212,448,258,448,280,452,303,462,326,478,350,494,366,514,376,561,388,556,389,513,381,491,370,474,354,457,328,447,304,442,281,443,258,456,210,480,156,497,133,522,115"/>
-<area shape="poly" id="edge15_Node000012_Node000010" title=" " alt="" coords="491,104,463,113,436,126,417,144,411,156,409,170,409,390,415,407,433,422,459,435,493,447,572,465,651,479,646,479,571,470,492,452,457,440,430,426,411,410,404,391,404,169,406,154,412,141,433,121,461,108,495,101"/>
-<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field_data_option.html" title="ProjectParticipantFieldsDataOptions." alt="" coords="752,573,933,616"/>
-<area shape="poly" id="edge18_Node000013_Node000010" title=" " alt="" coords="619,92,719,95,827,105,875,114,915,127,942,145,949,157,952,169,952,490,946,517,931,540,910,560,886,575,885,570,906,556,926,537,941,515,947,489,947,170,944,159,938,149,912,132,874,119,826,110,718,100,621,98"/>
-<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage.html" title="&quot;Join table&quot; which connects storage names to their root directory entry." alt="" coords="495,157,617,184"/>
-<area shape="poly" id="edge22_Node000014_Node000010" title=" " alt="" coords="557,121,558,158,554,156,555,125"/>
-<area shape="poly" id="edge11_Node000009_Node000011" title=" " alt="" coords="633,363,640,351,643,339,642,327,635,307,637,302,647,326,648,340,645,353,636,367"/>
-<area shape="poly" id="edge20_Node000012_Node000011" title=" " alt="" coords="599,415,599,434,605,449,625,467,651,480,646,480,622,471,600,452,594,435,596,420"/>
-<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="715,459,706,444,694,429,675,415,655,406,656,400,678,411,698,425,711,441,719,461"/>
-<area shape="poly" id="edge19_Node000013_Node000012" title=" " alt="" coords="789,505,815,523,832,547,841,575,836,572,827,550,811,527,788,511"/>
-<area shape="poly" id="edge17_Node000012_Node000013" title=" " alt="" coords="740,564,725,551,719,539,717,525,720,504,724,500,723,525,724,537,730,548,745,566"/>
-<area shape="poly" id="edge21_Node000009_Node000014" title=" " alt="" coords="538,195,534,209,527,232,528,241,533,252,546,265,563,274,601,287,595,287,561,279,543,269,529,255,523,243,522,231,528,207,534,199"/>
-<area shape="rect" id="Node000015" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_legacy_1_1_p_m_e_1_1_p_h_p_my_edit.html" title="Override phpMyEdit to use OCA\CAFEVDB\Wrapped\Doctrine DBAL and some other &quot;sugar&quot;." alt="" coords="107,376,197,403"/>
-<area shape="poly" id="edge23_Node000001_Node000015" title=" " alt="" coords="153,416,155,475,149,474,151,421"/>
-<area shape="rect" id="Node000016" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_legacy_1_1_php_my_edit_1_1_php_my_edit.html" title="@SuppressWarnings(PHPMD.ErrorControlOperator) @SuppressWarnings(PHPMD.Superglobals) @SuppressWarnings..." alt="" coords="109,277,195,304"/>
-<area shape="poly" id="edge24_Node000015_Node000016" title=" " alt="" coords="153,317,155,376,149,375,151,322"/>
+<area shape="rect" id="Node000001" title="Test aspects of the InstrumentInsurances page renderer." alt="" coords="60,484,248,511"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,383,85,411"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,418,142,482,137,484,70,423"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_instrument_insurances.html" title="Render the instrument insurances of the club&#45;members." alt="" coords="225,383,388,411"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="288,421,269,444,246,462,198,485,195,481,244,457,266,440,284,424"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_p_m_e_table_view_base.html" title="Base for phpMyEdit based table&#45;views." alt="" coords="231,282,379,310"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="307,323,309,383,304,381,304,328"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_abstract_page_renderer.html" title="Abstract page&#45;renderer base class." alt="" coords="222,159,388,187"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="306,200,308,282,302,281,304,205"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_renderer.html" title="Abstract base HTML renderer." alt="" coords="240,82,320,110"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="289,122,303,159,298,159,289,127"/>
+<area shape="rect" id="Node000007" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_i_renderer.html" title="HTML Renderer interface." alt="" coords="298,5,382,33"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="318,48,292,84,288,81,321,43"/>
+<area shape="rect" id="Node000008" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_i_page_renderer.html" title="Page&#45;renderer interface." alt="" coords="343,82,459,110"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="360,43,393,82,388,82,360,48"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="371,122,323,161,320,157,374,118"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html" title="Projects." alt="" coords="624,282,690,310"/>
+<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="607,313,354,385,352,380,611,309"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_event.html" title="ProjectEvents." alt="" coords="584,383,687,411"/>
+<area shape="poly" id="edge13_Node000011_Node000009" title=" " alt="" coords="621,318,610,335,608,347,611,359,626,383,620,382,606,361,603,347,606,333,617,321"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field.html" title="ProjectParticipantFields." alt="" coords="682,484,848,511"/>
+<area shape="poly" id="edge16_Node000012_Node000009" title=" " alt="" coords="706,296,800,306,843,316,869,332,885,350,896,373,897,389,892,409,881,433,862,461,847,475,829,486,827,481,844,471,858,458,876,430,887,407,892,389,891,374,881,353,866,336,841,321,800,311,706,302"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="529,82,630,110"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="632,114,665,130,698,151,728,178,751,210,760,235,758,247,751,260,739,273,724,283,691,293,689,288,721,278,736,269,747,257,753,245,754,235,747,212,724,181,695,155,662,135,632,119"/>
+<area shape="poly" id="edge12_Node000011_Node000010" title=" " alt="" coords="538,120,520,138,503,161,478,215,465,263,465,286,469,309,480,332,496,357,509,367,530,375,586,388,581,389,529,380,507,371,492,361,475,335,464,310,459,286,460,262,473,213,499,158,516,135,542,117"/>
+<area shape="poly" id="edge15_Node000012_Node000010" title=" " alt="" coords="512,105,483,114,455,127,435,146,430,158,428,172,428,398,434,415,452,431,481,445,516,457,599,475,684,489,679,489,598,480,515,462,479,450,449,435,430,418,422,399,422,172,425,156,431,143,452,123,481,109,516,102"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field_data_option.html" title="ProjectParticipantFieldsDataOptions." alt="" coords="796,584,993,629"/>
+<area shape="poly" id="edge18_Node000013_Node000010" title=" " alt="" coords="645,100,754,109,873,124,970,144,1000,156,1008,164,1012,171,1012,499,1005,527,989,551,968,571,943,586,941,581,964,566,985,547,1001,525,1006,499,1006,172,1004,167,997,161,968,149,872,130,753,115,646,105"/>
+<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage.html" title="&quot;Join table&quot; which connects storage names to their root directory entry." alt="" coords="513,159,646,187"/>
+<area shape="poly" id="edge22_Node000014_Node000010" title=" " alt="" coords="581,123,582,160,577,158,578,128"/>
+<area shape="poly" id="edge11_Node000009_Node000011" title=" " alt="" coords="664,370,672,358,674,346,673,334,665,313,667,308,678,333,680,347,677,360,668,374"/>
+<area shape="poly" id="edge20_Node000012_Node000011" title=" " alt="" coords="629,423,629,443,634,458,654,470,690,483,684,483,652,475,630,461,623,444,625,427"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="755,468,746,452,734,437,712,422,687,411,688,406,714,417,737,433,751,449,760,470"/>
+<area shape="poly" id="edge19_Node000013_Node000012" title=" " alt="" coords="840,515,867,533,883,557,892,585,888,582,879,560,863,537,839,521"/>
+<area shape="poly" id="edge17_Node000012_Node000013" title=" " alt="" coords="781,576,765,562,759,550,757,536,760,514,763,510,762,536,764,548,769,559,786,577"/>
+<area shape="poly" id="edge21_Node000009_Node000014" title=" " alt="" coords="559,197,554,212,548,236,548,246,554,257,568,271,586,280,626,293,621,293,584,285,565,275,550,260,543,247,542,235,550,210,556,202"/>
+<area shape="rect" id="Node000015" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_legacy_1_1_p_m_e_1_1_p_h_p_my_edit.html" title="Override phpMyEdit to use OCA\CAFEVDB\Wrapped\Doctrine DBAL and some other &quot;sugar&quot;." alt="" coords="108,383,200,411"/>
+<area shape="poly" id="edge23_Node000001_Node000015" title=" " alt="" coords="156,424,157,484,152,482,153,429"/>
+<area shape="rect" id="Node000016" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_legacy_1_1_php_my_edit_1_1_php_my_edit.html" title="@SuppressWarnings(PHPMD.ErrorControlOperator) @SuppressWarnings(PHPMD.Superglobals) @SuppressWarnings..." alt="" coords="109,282,200,310"/>
+<area shape="poly" id="edge24_Node000015_Node000016" title=" " alt="" coords="155,323,157,383,152,382,153,328"/>
 </map>

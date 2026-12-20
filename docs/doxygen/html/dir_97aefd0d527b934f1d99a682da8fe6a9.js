@@ -23,7 +23,6 @@ var dir_97aefd0d527b934f1d99a682da8fe6a9 =
     [ "Service", "dir_4ed0e64677dd45d3c589f9acdb60311d.html", "dir_4ed0e64677dd45d3c589f9acdb60311d" ],
     [ "Settings", "dir_2b4367c4e08f622459fae6a0332f1c5a.html", "dir_2b4367c4e08f622459fae6a0332f1c5a" ],
     [ "Storage", "dir_78b92a7a804459e0674f1757f02a7fd7.html", "dir_78b92a7a804459e0674f1757f02a7fd7" ],
-    [ "Toolkit", "dir_79101494d06ea09aee0350744dacc93b.html", "dir_79101494d06ea09aee0350744dacc93b" ],
     [ "Traits", "dir_b621ee44905c992051223dc1f6640b7b.html", "dir_b621ee44905c992051223dc1f6640b7b" ],
     [ "Constants.php", "lib_2_constants_8php_source.html", null ]
 ];

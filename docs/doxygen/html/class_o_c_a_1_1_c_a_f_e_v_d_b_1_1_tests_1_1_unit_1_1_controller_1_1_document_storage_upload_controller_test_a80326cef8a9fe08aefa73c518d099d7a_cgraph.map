@@ -1,0 +1,23 @@
+<map id="createFinancialDocument" name="createFinancialDocument">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,236,193,263"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#aabfc34e2707f9ad109ef4ce93abdf56f" title="Get musician." alt="" coords="585,5,807,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,234,127,204,157,167,195,130,239,99,279,81,321,66,407,45,492,34,572,31,567,34,493,39,408,51,323,71,281,86,242,104,198,134,161,171,131,207,111,236"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a5cb158509764d3c0103ece1443f4ee12" title="Get project." alt="" coords="592,91,801,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="110,234,162,182,199,156,240,135,325,112,414,101,500,99,579,105,574,107,500,104,414,106,326,117,242,140,202,160,166,187,115,237"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#abeb308713e6feb309cf7183233854807" title=" " alt="" coords="340,236,432,263"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="192,247,327,248,323,251,194,252"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_donation_receipt.html#a9b9ee55e72ce6b5eda8c894ce9e0c7e3" title="Set donation." alt="" coords="278,288,494,350"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="159,261,265,288,260,291,160,267"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice.html#aec78c4546ef4c8c304ccda4d008c6b62" title="Set project." alt="" coords="295,373,476,435"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="114,261,169,309,204,336,242,359,283,378,278,379,239,364,201,340,165,313,114,266"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html#a50b40d1e3c4caa0ea5fe7dcca6e3e203" title="Set projectParticipant." alt="" coords="241,149,531,211"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="158,233,243,213,239,217,161,237"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_taxation_statutory_source.html#a3bca689aff414575bd5f08326f85de5c" title="Set taxType as a fraction between 0 and 1 (not the percentage)." alt="" coords="294,460,478,538"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="107,261,127,299,156,348,195,399,242,445,282,469,277,469,239,449,191,403,152,351,123,301,106,266"/>
+<area shape="poly" id="edge7_Node000007_Node000002" title=" " alt="" coords="441,146,506,111,578,76,594,72,590,75,580,81,508,116,443,151"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="531,150,579,143,574,145,533,155"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html#af8edf80cab80ad212b3ef897fe7e3cc9" title="Set musician." alt="" coords="579,176,813,238"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="531,190,566,195,561,196,532,195"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html#aec78c4546ef4c8c304ccda4d008c6b62" title="Set project." alt="" coords="586,261,807,323"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="497,209,532,222,580,247,594,255,589,255,578,252,530,227,498,214"/>
+</map>

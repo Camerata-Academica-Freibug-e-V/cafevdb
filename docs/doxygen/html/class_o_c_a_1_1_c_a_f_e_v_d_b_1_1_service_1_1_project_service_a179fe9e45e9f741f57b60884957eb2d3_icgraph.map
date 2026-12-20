@@ -1,0 +1,31 @@
+<map id="getRepository" name="getRepository">
+<area shape="rect" id="Node000001" title=" " alt="" coords="242,344,354,372"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a415f729ef2003b48fcbbe28835d4d54f" title="Add the given musicians to the project." alt="" coords="44,5,155,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="293,328,287,270,271,194,258,154,241,116,219,79,192,48,174,36,156,28,154,23,177,31,195,44,223,76,246,113,263,152,276,193,292,269,298,329"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a52d4fc47080c37ce1920cfe57464a005" title="Search through the list of all projects and attach those with a matching name." alt="" coords="5,57,194,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="291,328,282,279,264,217,235,154,215,125,192,100,176,88,174,83,195,96,219,122,240,151,269,215,287,278,296,329"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#aa12038eee638ba2641be398e1bfac394" title="Create and add a new web&#45;page." alt="" coords="16,109,183,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="288,329,276,290,257,242,229,193,192,152,175,140,173,135,195,148,233,190,261,239,281,288,293,330"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#ad1eb8115a68850d3ffb2fd75f91b8fad" title="Fetch some project matching the specified criteria." alt="" coords="72,161,127,189"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="283,330,249,267,223,233,192,204,160,188,128,180,126,175,161,183,195,200,227,229,253,264,288,330"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#af008f367d5ca054454dacc1e8830d7fd" title=" " alt="" coords="64,213,135,241"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="274,332,239,293,192,256,164,243,137,235,134,230,166,238,195,252,243,289,280,331"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#af2c501575c51292fb02182cea0ee00fe" title=" " alt="" coords="53,265,146,293"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="256,337,193,308,148,293,146,288,195,303,261,335"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a01e2a55d103eb4cc20e0b7b402df4f58" title="Fetch fetch the article entities from the database." alt="" coords="17,317,182,345"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="224,350,184,345,181,340,229,347"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#aa6cdadb44bc3e08cdaa7b7f85724d881" title="Find a project by its id." alt="" coords="62,369,137,397"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="225,369,138,381,136,376,228,365"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a20afdd0a7d76a1bf81f11f9490182dfb" title="Find a project by its name." alt="" coords="49,421,150,449"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="255,381,195,411,152,425,149,420,193,406,259,377"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a9b1f5e65feae40b9b322fe75c3111478" title="Find all project ids and return them as flat array." alt="" coords="45,473,154,501"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="275,386,243,425,195,463,156,479,153,474,192,458,239,421,279,382"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#ab62a010ed016f8544297f9ffc62f7ab0" title="Get the configured name of the or all or the specified folder." alt="" coords="36,525,163,553"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="287,384,253,451,227,486,195,515,165,530,162,526,192,510,223,482,248,449,283,388"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#af20cdbd13525d20db3a081f26015124e" title="Set the name of all registered web&#45;pages to the canonical name, project name given." alt="" coords="15,577,184,605"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="292,384,281,427,261,476,233,525,195,567,175,579,172,575,192,562,229,521,257,473,276,425,289,388"/>
+<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#ab83b01c303e73b56a248174b953534d5" title="Generate an selection options array." alt="" coords="41,629,158,657"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="295,385,287,437,269,500,239,563,219,593,195,619,178,630,159,638,157,633,176,626,192,614,215,589,235,561,264,498,282,436,292,389"/>
+<area shape="rect" id="Node000015" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a5119cd5af05d89c9c6024dd2c2ff91b0" title="Fetch all articles known to the system." alt="" coords="33,681,166,709"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="297,385,292,447,276,523,263,563,245,602,223,638,195,671,167,688,165,683,192,666,219,635,241,599,258,561,271,521,287,446,294,390"/>
+</map>

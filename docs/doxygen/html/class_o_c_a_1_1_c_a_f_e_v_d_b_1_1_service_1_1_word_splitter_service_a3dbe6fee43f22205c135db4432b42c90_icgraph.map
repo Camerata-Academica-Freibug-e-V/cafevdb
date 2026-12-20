@@ -1,0 +1,9 @@
+<map id="useSystemService" name="useSystemService">
+<area shape="rect" id="Node000001" title="Check whether the system&#45;wide service is running and knows the app locale." alt="" coords="407,5,549,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a9a1cbe1694df928009e12a469965558d" title=" " alt="" coords="260,5,359,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="389,19,360,22,360,17,395,19"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#acce4deb2d6f7782e9474abd5668a265f" title="Make sure the service is running, launching it in the background if necessary and waiting until it ac..." alt="" coords="100,5,212,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="242,19,213,22,212,17,247,19"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a8ece94e57064ea71801015df652bed08" title="Get the information of the service in use." alt="" coords="5,5,52,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="81,20,52,22,52,17,86,18"/>
+</map>

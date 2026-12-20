@@ -52,6 +52,11 @@ interface ReadMeFactoryInterface
   public function getReadMeFileNames():array;
 
   /**
+   * @return string The name to use for newly generated readme files.
+   */
+  public function getDefaultReadMeFileName():string;
+
+  /**
    * Check whether the given file is a ReadMe.md file.
    *
    * @param string $path

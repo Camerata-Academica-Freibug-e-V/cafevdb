@@ -1,16 +1,16 @@
 <map id="isOnlyAssociated" name="isOnlyAssociated">
-<area shape="rect" id="Node000001" title="Determine if $this is only an associated member or business contact without double&#45;role as musician." alt="" coords="5,104,129,131"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a8468e7235b577417fef77625a966d352" title=" " alt="" coords="178,79,310,105"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,106,165,102,161,105,130,111"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a3f568edcfe4fe4820ff96e69d3e7fcde" title=" " alt="" coords="177,129,312,156"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="128,124,164,130,159,132,129,129"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a578e8c33654a919b7bee8fa4f37323b9" title="Get projectInstruments." alt="" coords="360,104,509,131"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="310,98,347,105,342,106,311,103"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument_family.html#a84e9f3642ab6b2fd223989f118488128" title="Get family." alt="" coords="575,5,762,64"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="474,101,567,70,572,69,476,106"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_instrument.html#a3b3ec75dc4a258baf0bf6e5d1fdc11ec" title="Get instrument." alt="" coords="562,88,775,147"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="509,115,550,117,544,118,510,120"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument_family.html#a75d345793cef1ab09b64fb72df18d8d1" title="Get the untranslated family name." alt="" coords="557,171,780,245"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="472,129,559,165,554,165,471,134"/>
-<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="312,131,348,129,342,130,313,136"/>
+<area shape="rect" id="Node000001" title="Determine if $this is only an associated member or business contact without double&#45;role as musician." alt="" coords="5,108,139,135"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a8468e7235b577417fef77625a966d352" title=" " alt="" coords="188,81,334,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,110,175,106,171,109,140,115"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a3f568edcfe4fe4820ff96e69d3e7fcde" title=" " alt="" coords="187,133,336,161"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="139,128,174,134,169,136,140,133"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a578e8c33654a919b7bee8fa4f37323b9" title="Get projectInstruments." alt="" coords="384,108,549,135"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="334,102,371,108,366,109,335,107"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument_family.html#a84e9f3642ab6b2fd223989f118488128" title="Get family." alt="" coords="618,5,825,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="510,104,611,73,616,72,512,110"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_instrument.html#a3b3ec75dc4a258baf0bf6e5d1fdc11ec" title="Get instrument." alt="" coords="603,91,840,152"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="550,119,590,121,585,122,550,124"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument_family.html#a75d345793cef1ab09b64fb72df18d8d1" title="Get the untranslated family name." alt="" coords="597,177,846,256"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="507,133,603,171,597,171,506,139"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="336,135,371,133,366,134,337,140"/>
 </map>

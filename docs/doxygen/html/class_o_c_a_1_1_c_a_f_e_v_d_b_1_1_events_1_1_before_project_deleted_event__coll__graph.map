@@ -1,23 +1,23 @@
 <map id="BeforeProjectDeletedEvent" name="BeforeProjectDeletedEvent">
-<area shape="rect" id="Node000001" title="Fired before the project is actually deleted or soft&#45;deleted." alt="" coords="313,201,492,228"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_event.html" title="ProjectEvents." alt="" coords="458,81,555,108"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="508,122,504,152,490,179,474,193,455,203,453,198,471,189,486,176,499,151,505,126"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html" title="Projects." alt="" coords="205,201,267,228"/>
-<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="441,104,371,117,340,125,319,134,310,144,306,154,302,166,294,179,262,203,259,199,290,176,298,164,301,153,306,141,316,130,338,120,370,111,446,101"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field.html" title="ProjectParticipantFields." alt="" coords="600,300,752,327"/>
-<area shape="poly" id="edge14_Node000006_Node000002" title=" " alt="" coords="515,121,519,131,523,160,525,182,529,203,542,226,564,250,590,270,644,300,639,299,587,274,560,254,538,230,524,205,520,183,518,160,513,133,513,126"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="458,5,555,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="508,45,509,82,504,80,505,49"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="440,26,332,38,202,58,140,72,86,90,44,110,17,134,8,155,10,165,17,176,29,185,47,192,98,203,206,211,202,215,97,208,46,197,26,189,13,179,5,167,3,155,12,130,41,106,84,85,139,67,201,53,331,33,445,23"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage.html" title="&quot;Join table&quot; which connects storage names to their root directory entry." alt="" coords="167,81,289,108"/>
-<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="442,38,277,83,275,78,446,35"/>
-<area shape="poly" id="edge9_Node000006_Node000003" title=" " alt="" coords="552,36,602,62,657,97,708,144,730,171,748,200,752,215,751,230,739,258,717,283,695,302,693,297,714,279,734,256,746,229,747,216,743,202,726,174,704,147,653,102,599,66,552,41"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field_data_option.html" title="ProjectParticipantFieldsDataOptions." alt="" coords="703,399,883,441"/>
-<area shape="poly" id="edge12_Node000007_Node000003" title=" " alt="" coords="569,18,657,22,751,34,793,43,827,56,850,72,856,82,859,93,859,315,855,339,845,363,816,400,814,396,840,360,850,338,853,314,853,94,851,84,846,76,824,60,791,48,750,39,657,27,571,23"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="226,186,225,158,228,143,236,130,268,118,326,109,461,98,456,101,326,114,269,123,240,134,233,145,230,158,231,187"/>
-<area shape="poly" id="edge10_Node000006_Node000004" title=" " alt="" coords="282,227,468,273,602,300,597,301,467,279,282,232"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="150,102,79,113,50,122,32,134,25,144,23,155,25,165,32,176,43,184,60,191,106,201,206,211,202,214,105,207,58,196,40,189,28,179,20,167,17,155,20,142,28,130,47,117,77,108,153,98"/>
-<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="667,284,653,245,631,203,607,174,579,148,528,111,529,106,582,144,611,170,636,200,658,243,672,286"/>
-<area shape="poly" id="edge13_Node000007_Node000006" title=" " alt="" coords="740,331,766,349,782,373,791,400,787,397,778,375,762,353,738,336"/>
-<area shape="poly" id="edge11_Node000006_Node000007" title=" " alt="" coords="691,389,676,376,670,364,668,351,671,329,675,325,673,350,675,362,680,373,696,391"/>
+<area shape="rect" id="Node000001" title="Fired before the project is actually deleted or soft&#45;deleted." alt="" coords="343,205,541,233"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_event.html" title="ProjectEvents." alt="" coords="504,82,607,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="557,124,553,155,539,183,522,197,503,207,501,202,519,193,534,180,548,154,554,128"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html" title="Projects." alt="" coords="223,205,290,233"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="485,104,406,117,370,126,347,136,338,146,334,157,330,170,321,183,288,207,285,203,317,179,325,168,329,156,333,143,344,132,369,121,405,112,490,102"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field.html" title="ProjectParticipantFields." alt="" coords="649,306,816,334"/>
+<area shape="poly" id="edge14_Node000006_Node000002" title=" " alt="" coords="563,122,567,133,572,163,574,186,578,207,591,231,614,255,641,275,697,306,692,305,638,280,610,259,587,235,573,209,568,187,567,163,562,135,561,127"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="505,5,606,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="556,46,558,83,553,81,554,51"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="486,25,367,36,224,56,155,70,95,88,47,110,30,122,17,136,11,147,8,158,10,169,17,180,31,189,51,197,107,208,169,214,225,217,221,219,169,219,106,214,50,202,28,194,13,183,5,171,3,158,6,145,13,132,26,118,45,105,93,83,154,65,223,51,367,31,491,22"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage.html" title="&quot;Join table&quot; which connects storage names to their root directory entry." alt="" coords="185,82,318,110"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="487,38,306,84,304,79,491,35"/>
+<area shape="poly" id="edge9_Node000006_Node000003" title=" " alt="" coords="605,37,659,62,718,98,773,145,797,173,816,204,821,220,820,235,805,264,781,289,755,308,753,303,777,285,801,261,815,234,816,220,811,206,793,176,770,149,715,103,657,67,605,42"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field_data_option.html" title="ProjectParticipantFieldsDataOptions." alt="" coords="762,407,959,451"/>
+<area shape="poly" id="edge12_Node000007_Node000003" title=" " alt="" coords="621,18,714,22,813,33,857,42,893,55,918,72,925,83,927,95,927,321,923,346,913,370,884,409,882,404,908,367,918,345,922,321,922,95,920,85,914,76,891,60,856,47,812,38,713,27,622,23"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="246,190,244,161,248,146,256,132,269,125,291,119,356,110,505,99,501,102,357,115,292,124,271,130,260,136,253,148,250,161,251,192"/>
+<area shape="poly" id="edge10_Node000006_Node000004" title=" " alt="" coords="305,231,509,279,651,306,646,307,508,285,305,236"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="167,102,86,113,53,123,32,136,25,147,23,158,25,168,32,180,44,189,63,196,115,207,225,216,221,219,114,212,62,201,42,193,28,183,20,170,17,158,20,145,28,132,51,118,85,108,171,98"/>
+<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="725,290,712,250,690,207,665,177,635,151,579,113,580,108,638,146,668,173,695,204,717,248,729,292"/>
+<area shape="poly" id="edge13_Node000007_Node000006" title=" " alt="" coords="806,338,833,356,850,380,859,407,854,405,845,382,829,360,805,343"/>
+<area shape="poly" id="edge11_Node000006_Node000007" title=" " alt="" coords="746,398,731,384,725,372,723,358,727,336,731,332,729,358,730,370,735,381,751,400"/>
 </map>

@@ -1,0 +1,7 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_blog_reply_column_migration_test =
+[
+    [ "copyStatus", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_blog_reply_column_migration_test.html#a52706c85b0d808f09ea1abf5aa861d76", null ],
+    [ "pendingSchemas", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_blog_reply_column_migration_test.html#a609549605bc5d6433f611513d8c0a720", null ],
+    [ "testChecksCopiedRowsBeforeChangingTheSchema", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_blog_reply_column_migration_test.html#a24f459f39d4cc8764a64fccfc31d115a", null ],
+    [ "testSchemaOnlyModeDoesNotQueryOrDropLiveLegacyData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_blog_reply_column_migration_test.html#a914a2c62a992429f6fdf0d1ef15b3b5b", null ]
+];

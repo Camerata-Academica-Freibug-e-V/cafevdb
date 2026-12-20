@@ -1,23 +1,24 @@
 <map id="rollback" name="rollback">
-<area shape="rect" id="Node000001" title="Rollback the currently failed transactions, afterwards executed the undo&#45;queues of the callback&#45;queue..." alt="" coords="5,81,72,108"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a370ba46e41143cf66506ab08d0978d81" title="Return the transaction status of the underlying DBAL connection." alt="" coords="120,56,256,83"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,87,107,82,103,85,73,91"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ac14fbe24da920616c0e5ae6e79172f75" title="Reopen the entity&#45;manager after it has been closed, e.g." alt="" coords="158,107,218,133"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="71,98,145,111,141,114,73,103"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#adbfe2d3a1d0de813eca7f57d95f9b6c1" title="Initialize the wrapper if the EncryptionService has been bound to a user and password." alt="" coords="304,107,349,133"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="218,117,291,119,286,121,219,123"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#aa69c8bf1f1dcf4e72552efff1fe3e87e" title="{}" alt="" coords="451,5,503,32"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="337,104,362,77,396,48,438,30,434,33,399,53,366,80,341,108"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a784e976615f077aeaf77bcdae028c21c" title=" " alt="" coords="605,31,710,57"/>
-<area shape="poly" id="edge10_Node000004_Node000006" title=" " alt="" coords="349,109,397,92,498,68,593,53,587,55,499,73,398,97,351,114"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a166cb1f72761ff7c95d5d24055fe03f5" title="Check for a valid database connection, try to establish a connection if not connected." alt="" coords="436,107,518,133"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="349,117,423,119,418,121,350,123"/>
-<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a59a737e766c664731fa838025a01dcd1" title="Switch metadata&#45;decoration on and off." alt="" coords="397,181,557,208"/>
-<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="350,128,437,174,432,174,349,134"/>
-<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a6f9cd2445e02a75dd6d7992676bd9684" title="Register the needed additional DBAL types." alt="" coords="427,232,527,259"/>
-<area shape="poly" id="edge11_Node000004_Node000010" title=" " alt="" coords="335,131,360,175,378,198,399,218,416,230,410,229,396,222,374,202,355,178,333,136"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="504,20,592,34,587,35,504,25"/>
-<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ab7a0a080d0e721c656eef11cd641638b" title="{}" alt="" coords="605,107,710,133"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="518,117,591,120,586,120,518,123"/>
-<area shape="poly" id="edge9_Node000009_Node000009" title=" " alt="" coords="451,180,446,173,449,163,460,157,477,155,495,157,506,167,501,166,493,162,477,160,462,162,453,166,452,172,456,182"/>
+<area shape="rect" id="Node000001" title="Rollback the currently failed transactions, afterwards executed the undo&#45;queues of the callback&#45;queue..." alt="" coords="5,81,79,109"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a370ba46e41143cf66506ab08d0978d81" title="Return the transaction status of the underlying DBAL connection." alt="" coords="127,55,274,82"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,87,113,82,110,85,80,91"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ac14fbe24da920616c0e5ae6e79172f75" title="Reopen the entity&#45;manager after it has been closed, e.g." alt="" coords="167,107,234,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="79,98,154,111,150,115,80,104"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#adbfe2d3a1d0de813eca7f57d95f9b6c1" title="Initialize the wrapper if the EncryptionService has been bound to a user with either password credent..." alt="" coords="322,107,371,134"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="233,118,309,120,304,121,234,123"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#aa69c8bf1f1dcf4e72552efff1fe3e87e" title="{}" alt="" coords="479,5,535,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="358,104,383,77,418,49,467,29,462,32,421,53,387,81,361,109"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a784e976615f077aeaf77bcdae028c21c" title=" " alt="" coords="644,31,757,58"/>
+<area shape="poly" id="edge10_Node000004_Node000006" title=" " alt="" coords="371,109,419,93,528,68,631,53,626,55,529,73,420,98,372,114"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a166cb1f72761ff7c95d5d24055fe03f5" title="Check for a valid database connection, try to establish a connection if not connected." alt="" coords="463,107,551,134"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="372,118,450,120,445,121,372,123"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a59a737e766c664731fa838025a01dcd1" title="Switch metadata&#45;decoration on and off." alt="" coords="419,183,595,210"/>
+<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="372,129,465,176,460,176,371,135"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a6f9cd2445e02a75dd6d7992676bd9684" title="Register the needed additional DBAL types." alt="" coords="453,235,561,262"/>
+<area shape="poly" id="edge11_Node000004_Node000010" title=" " alt="" coords="356,133,381,176,399,200,421,220,441,233,436,232,418,224,395,203,377,179,353,137"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="535,20,631,35,626,36,535,25"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ab7a0a080d0e721c656eef11cd641638b" title="{}" alt="" coords="643,145,758,173"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="552,127,630,144,624,145,552,132"/>
+<area shape="poly" id="edge9_Node000009_Node000009" title=" " alt="" coords="479,181,474,174,478,164,489,158,507,156,526,159,538,168,533,167,524,164,507,161,491,163,482,168,480,173,484,183"/>
+<area shape="poly" id="edge12_Node000010_Node000008" title=" " alt="" coords="561,232,594,219,663,183,668,181,596,224,562,237"/>
 </map>

@@ -1,11 +1,11 @@
 <map id="TaxExemptionNotice" name="TaxExemptionNotice">
-<area shape="rect" id="Node000001" title="Record notices of tax exemption from the corporate income tax (or other taxes)." alt="" coords="123,180,265,207"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,122,108"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,115,179,178,175,181,92,120"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="146,81,242,108"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="196,122,197,181,192,179,192,125"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage_file.html" title=" " alt="" coords="266,81,410,108"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="309,117,214,182,212,177,304,117"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="253,5,423,32"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="340,45,340,82,336,80,337,49"/>
+<area shape="rect" id="Node000001" title="Record notices of tax exemption from the corporate income tax (or other taxes)." alt="" coords="128,183,282,211"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,82,130,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,117,189,181,184,184,97,122"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="154,82,256,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,124,207,184,202,181,203,127"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage_file.html" title=" " alt="" coords="280,82,436,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="328,118,227,185,224,180,323,119"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="265,5,451,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="360,46,360,83,356,81,357,51"/>
 </map>

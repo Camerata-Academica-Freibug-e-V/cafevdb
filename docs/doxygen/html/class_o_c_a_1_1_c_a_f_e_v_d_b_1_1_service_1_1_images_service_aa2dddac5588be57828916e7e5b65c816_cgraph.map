@@ -1,9 +1,9 @@
 <map id="svgFromFile" name="svgFromFile">
-<area shape="rect" id="Node000001" title="Generate SVG image data from a given file." alt="" coords="5,31,99,57"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html#a785550a3227a71309fe9204dedfe6802" title="Return $data unmodified if it is an SVG&#45;image already, otherwise wrap a given image into an SVG eleme..." alt="" coords="147,5,283,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,34,134,31,129,33,100,39"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html#ae9ae7650f5f90dc8050c267705dee550" title="Optimize a given SVG, cache the result and return the optimzed SVG as string." alt="" coords="175,56,254,83"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="99,49,162,60,157,62,99,54"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html#a11c8fc1d6b1e1c6a54f9a87f476e4ece" title="Create a data&#45;uri from a data string." alt="" coords="331,5,447,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="283,16,318,18,313,19,284,21"/>
+<area shape="rect" id="Node000001" title="Generate SVG image data from a given file." alt="" coords="5,32,106,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html#a785550a3227a71309fe9204dedfe6802" title="Return $data unmodified if it is an SVG&#45;image already, otherwise wrap a given image into an SVG eleme..." alt="" coords="154,5,303,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,36,141,32,136,34,107,41"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html#ae9ae7650f5f90dc8050c267705dee550" title="Optimize a given SVG, cache the result and return the optimzed SVG as string." alt="" coords="187,57,270,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="106,50,175,62,170,64,106,56"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html#a11c8fc1d6b1e1c6a54f9a87f476e4ece" title="Create a data&#45;uri from a data string." alt="" coords="351,5,480,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="303,17,338,19,333,19,303,22"/>
 </map>

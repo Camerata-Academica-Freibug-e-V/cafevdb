@@ -124,7 +124,7 @@ trait SepaAccountsTrait
 
       $this->makeJoinTableField(
         $fdd, DatabaseTables::SEPA_DEBIT_MANDATES_TABLE, 'deleted', [
-          'name' => $this->l->t('SEPA Debit Mandate Deleted'),
+          'name' => $this->l->t('SEPA Debit Mandate Invalidated'),
           'tab' => ['id' => $financeTab],
           'input' => 'H',
           'sql' => 'GROUP_CONCAT(

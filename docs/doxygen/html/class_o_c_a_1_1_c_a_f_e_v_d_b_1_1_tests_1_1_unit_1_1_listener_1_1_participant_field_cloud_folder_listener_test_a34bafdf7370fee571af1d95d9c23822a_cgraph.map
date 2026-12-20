@@ -1,0 +1,5 @@
+<map id="testBeforeCreateDoesNotReadPlaceholderType" name="testBeforeCreateDoesNotReadPlaceholderType">
+<area shape="rect" id="Node000001" title="Files and folders are indistinguishable until the stock create event completes." alt="" coords="5,5,227,50"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_participant_field_cloud_folder_listener_test.html#a5c866ef5cf50819e382c399532d6820d" title="Stop handling after extracting the node information." alt="" coords="275,14,426,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="227,25,262,28,256,28,227,30"/>
+</map>

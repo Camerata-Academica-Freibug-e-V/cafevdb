@@ -1,3 +1,41 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_repository.html" title="A class to extends from pulling in the FindLikeTrait." alt="" coords="5,5,124,32"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,296,64,324"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_after_encryption_key_pair_changed.html" title="Fired before a new key&#45;pair has been generated and saved." alt="" coords="129,5,356,33"/>
+<area shape="poly" id="edge345_Node000000_Node000001" title=" " alt="" coords="32,281,35,230,46,166,55,132,69,100,87,70,110,44,130,31,128,36,113,48,91,73,74,102,60,134,51,167,40,230,38,281"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_before_encryption_key_pair_changed.html" title="Fired before a new key&#45;pair has been generated and saved." alt="" coords="123,57,362,85"/>
+<area shape="poly" id="edge346_Node000000_Node000002" title=" " alt="" coords="35,280,41,239,53,189,75,139,91,116,110,96,131,83,129,88,113,100,95,119,80,141,58,190,46,240,40,281"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_encryption_service_bound.html" title="Emitted after the encryption service has been bound to a specific user or group." alt="" coords="153,109,332,137"/>
+<area shape="poly" id="edge347_Node000000_Node000003" title=" " alt="" coords="39,280,47,249,62,213,82,177,110,148,130,136,154,128,150,132,132,141,113,152,86,181,66,215,53,251,44,281"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_entity_manager_bound_event.html" title="Can be used to regenerate cached entities after an entity&#45;manager shoot&#45;down." alt="" coords="145,161,340,189"/>
+<area shape="poly" id="edge348_Node000000_Node000004" title=" " alt="" coords="45,281,71,238,89,217,110,200,146,184,143,189,113,204,93,221,75,241,50,283"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_entity_manager_closed_event.html" title="Can be used to regenerate cached entities after an entity&#45;manager shoot&#45;down." alt="" coords="144,213,341,241"/>
+<area shape="poly" id="edge349_Node000000_Node000005" title=" " alt="" coords="60,284,84,266,111,251,148,240,145,244,113,256,87,271,65,287"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_musician_email_event.html" title="Base class for musician email events." alt="" coords="166,265,319,293"/>
+<area shape="poly" id="edge350_Node000000_Node000006" title=" " alt="" coords="77,301,167,288,163,293,80,306"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_post_change_composite_payment_notification_message_id.html" title="Event fired by the Musician entity through a life&#45;cycle hook after the bulkTransaction address is cha..." alt="" coords="130,317,355,362"/>
+<area shape="poly" id="edge356_Node000000_Node000012" title=" " alt="" coords="78,314,132,322,127,325,80,318"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_post_change_registration_confirmation.html" title="ORM &#45;&gt; cloud event forwarding." alt="" coords="112,385,373,413"/>
+<area shape="poly" id="edge357_Node000000_Node000013" title=" " alt="" coords="58,332,85,354,113,371,143,383,138,386,110,376,81,358,59,337"/>
+<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_post_change_sepa_bulk_transaction_submit_date.html" title="Event fired by the Musician entity through a life&#45;cycle hook after the bulkTransaction address is cha..." alt="" coords="126,437,359,482"/>
+<area shape="poly" id="edge358_Node000000_Node000014" title=" " alt="" coords="47,335,75,381,92,404,113,422,134,435,129,437,110,427,89,407,70,384,48,341"/>
+<area shape="rect" id="Node000015" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_pre_change_registration_confirmation.html" title="ORM &#45;&gt; cloud event forwarder." alt="" coords="115,505,370,533"/>
+<area shape="poly" id="edge359_Node000000_Node000015" title=" " alt="" coords="39,336,49,374,62,416,83,457,113,492,132,504,126,506,110,496,79,460,57,418,44,376,39,342"/>
+<area shape="rect" id="Node000016" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_event.html" title="Base class for project events." alt="" coords="191,557,294,585"/>
+<area shape="poly" id="edge360_Node000000_Node000016" title=" " alt="" coords="36,336,43,384,55,439,77,495,93,521,113,542,130,554,150,562,193,572,188,573,148,567,128,559,110,547,89,524,72,498,50,441,38,385,36,341"/>
+<area shape="rect" id="Node000017" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_updated_event.html" title="Dispatched after flushing entities to the data&#45;base, but before the final commit." alt="" coords="163,609,322,637"/>
+<area shape="poly" id="edge361_Node000000_Node000017" title=" " alt="" coords="40,336,52,401,68,478,88,550,100,577,114,595,136,610,165,621,160,621,134,615,110,598,96,579,83,551,62,480,47,402,39,342"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_post_change_musician_email.html" title="Event fired by the Musician entity through a life&#45;cycle hook after the email address is changed." alt="" coords="424,161,617,189"/>
+<area shape="poly" id="edge351_Node000006_Node000007" title=" " alt="" coords="333,266,372,250,386,239,395,226,404,213,420,200,450,188,445,191,422,204,408,216,399,229,390,242,374,255,336,270"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_post_persist_musician_email.html" title="Event fired by the Musician entity through a life&#45;cycle hook after a new email address has been persi..." alt="" coords="426,213,614,241"/>
+<area shape="poly" id="edge352_Node000006_Node000008" title=" " alt="" coords="333,260,444,240,440,243,335,264"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_post_remove_musician_email.html" title="Event fired by the Musician entity through a life&#45;cycle hook after the email address is changed." alt="" coords="421,265,619,293"/>
+<area shape="poly" id="edge353_Node000006_Node000009" title=" " alt="" coords="334,277,423,278,418,280,335,282"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_pre_persist_musician_email.html" title="Event fired by the Musician entity through a life&#45;cycle hook after a new email address has been persi..." alt="" coords="430,317,611,345"/>
+<area shape="poly" id="edge354_Node000006_Node000010" title=" " alt="" coords="334,294,445,316,440,318,335,299"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_pre_remove_musician_email.html" title="Event fired by the Musician entity through a life&#45;cycle hook after the email address is changed." alt="" coords="424,369,616,397"/>
+<area shape="poly" id="edge355_Node000006_Node000011" title=" " alt="" coords="334,287,374,302,390,315,399,329,408,342,422,354,450,368,445,369,420,359,404,345,395,332,386,319,372,307,334,292"/>
+<area shape="rect" id="Node000018" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_post_project_updated_event.html" title="Dispatched after flushing entities to the data&#45;base, but before the final commit." alt="" coords="427,583,613,610"/>
+<area shape="poly" id="edge362_Node000017_Node000018" title=" " alt="" coords="337,611,429,605,424,606,338,617"/>
+<area shape="rect" id="Node000019" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_pre_project_updated_event.html" title="Dispatched before flushing entities to the data&#45;base." alt="" coords="430,635,610,662"/>
+<area shape="poly" id="edge363_Node000017_Node000019" title=" " alt="" coords="337,629,433,640,427,640,337,634"/>
 </map>

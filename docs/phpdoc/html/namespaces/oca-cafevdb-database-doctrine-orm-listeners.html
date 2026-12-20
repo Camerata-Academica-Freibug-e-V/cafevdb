@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Database\Doctrine\ORM\Listeners</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -68,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -134,9 +134,11 @@
 
     </h4>
     <dl class="phpdocumentor-table-of-contents">
-                    <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Listeners-DoctrineMigrationsListener.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DoctrineMigrationsListener">DoctrineMigrationsListener</abbr></a></dt><dd>Listener for DoctrineMigrations events.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Listeners-GedmoLoggableListener.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\GedmoLoggableListener">GedmoLoggableListener</abbr></a></dt><dd>Override default for database query logging.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Listeners-GedmoSluggableListener.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\GedmoSluggableListener">GedmoSluggableListener</abbr></a></dt><dd>Sluggable listener wrapper giving access to the app-container.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Listeners-GedmoTranslatableListener.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\GedmoTranslatableListener">GedmoTranslatableListener</abbr></a></dt><dd>Override the default listener to use a modified event subscriber
+                    <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Listeners-DatabaseStorageTimestampListener.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DatabaseStorageTimestampListener">DatabaseStorageTimestampListener</abbr></a></dt><dd>Propagate database-backed file changes to all affected directory ancestors.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Listeners-DoctrineMigrationsListener.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DoctrineMigrationsListener">DoctrineMigrationsListener</abbr></a></dt><dd>Listener for DoctrineMigrations events.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Listeners-GedmoLoggableListener.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\GedmoLoggableListener">GedmoLoggableListener</abbr></a></dt><dd>Override default for database query logging.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Listeners-GedmoSluggableListener.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\GedmoSluggableListener">GedmoSluggableListener</abbr></a></dt><dd>Sluggable listener wrapper giving access to the app-container.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Listeners-GedmoTranslatableListener.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\GedmoTranslatableListener">GedmoTranslatableListener</abbr></a></dt><dd>Override the default listener to use a modified event subscriber
 which also queries other sources of translations if a concrete
-translations has not been persisted yet.</dd>    </dl>
+translations has not been persisted yet.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Listeners-StorageChangeCollector.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\StorageChangeCollector">StorageChangeCollector</abbr></a></dt><dd>Collect the paths of database-backed storages changed by flushes of the
+current transaction. Consumers are called with the collected changes after
+the outermost commit; the changes are dropped on rollback.</dd>    </dl>
 
 
 

@@ -1,7 +1,11 @@
 <map id="isTransactionActive" name="isTransactionActive">
-<area shape="rect" id="Node000001" title="Return the transaction status of the underlying DBAL connection." alt="" coords="120,31,256,57"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af5674c27d4a92f6228565010eacbb9cb" title="Commit the currently pending transaction in the following order:" alt="" coords="6,5,71,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,31,72,27,71,21,107,29"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#afa549adf79e3f8c09fe8f903dd5fbfa7" title="Rollback the currently failed transactions, afterwards executed the undo&#45;queues of the callback&#45;queue..." alt="" coords="5,56,72,83"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="102,59,73,66,72,61,107,58"/>
+<area shape="rect" id="Node000001" title="Return the transaction status of the underlying DBAL connection." alt="" coords="227,32,374,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af5674c27d4a92f6228565010eacbb9cb" title="Commit the currently pending transaction in the following order:" alt="" coords="107,5,178,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,31,178,28,178,22,214,30"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#afa549adf79e3f8c09fe8f903dd5fbfa7" title="Rollback the currently failed transactions, afterwards executed the undo&#45;queues of the callback&#45;queue..." alt="" coords="106,57,179,85"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="214,60,180,68,179,63,209,60"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a7751f77b5263bcf940ece6e824a05b38" title="{}" alt="" coords="5,32,58,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="89,33,59,42,57,37,94,30"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="48,17,43,13,31,11,21,12,15,17,13,23,16,31,11,32,8,23,11,14,19,8,32,5,45,8,53,16"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="89,61,58,54,58,49,93,58"/>
 </map>

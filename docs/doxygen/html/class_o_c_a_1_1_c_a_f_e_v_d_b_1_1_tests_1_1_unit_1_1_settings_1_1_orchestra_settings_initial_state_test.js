@@ -1,0 +1,18 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test =
+[
+    [ "assertFailedConfiguration", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#ad9da0b6e36d4498e576690845d81c2be", null ],
+    [ "configurationFailures", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#a89ce9a5aead09ecf95bf12d41b923706", null ],
+    [ "deniedUsers", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#ac9e5f154df593ed0a62d4add56cb6791", null ],
+    [ "participantFailures", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#a38122a83976d1cdd3447639770354966", null ],
+    [ "preparePublishing", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#ad36ce147bed8b0c77ce709b32fa582c5", null ],
+    [ "setUp", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#a0bc688732d2b3b162ffebaf7812e78da", null ],
+    [ "testConfigurationFailuresAreLoggedWithoutPublishingPartialSettings", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#af9f2a8ec38133c34e4500985b5c66c1f", null ],
+    [ "testGroupFailuresDisableOrchestraSettingsRatherThanPublishingEmptyOptions", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#aeefac69427a0e9be95980fcf7a11903e", null ],
+    [ "testHolidayRegionsUseLocaleAndLocalizedNames", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#a85a9ddef9152c1e865cf3fd1edfcebd3", null ],
+    [ "testLocaleWithoutCountryHasNoHolidayRegions", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#a0688c43d189eb1ad2dd644b64cb597c5", null ],
+    [ "testMissingRegionNamesRetainSelectableRegionCodes", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#a5bf44a3b00181ec66a80011a74196ef1", null ],
+    [ "testOrchestraSectionsAreEnabledOnlyAfterTheirConfigurationIsPublished", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#a14546423b3d0e8d8979854f51c023b74", null ],
+    [ "testOrchestraStateIsNotPublishedWithoutMembershipRightsAndKey", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#a531cea7bb523b8e265bd9923eb65f8c1", null ],
+    [ "testParticipantFailuresAreReportedRatherThanPublishedAsEmptyOptions", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#a173716a9c9d0e75ba461a872105d2849", null ],
+    [ "unavailableGroups", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html#ab0b14a33874fc909ba33a1883df9e3db", null ]
+];

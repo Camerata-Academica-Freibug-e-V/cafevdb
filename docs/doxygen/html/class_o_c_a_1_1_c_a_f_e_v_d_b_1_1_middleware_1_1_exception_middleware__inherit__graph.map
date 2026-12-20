@@ -1,5 +1,5 @@
 <map id="ExceptionMiddleware" name="ExceptionMiddleware">
-<area shape="rect" id="Node000001" title="Turn an exception into a data response which can be parsed by the frontend." alt="" coords="5,80,151,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="34,5,122,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,48,81,80,75,80,75,48"/>
+<area shape="rect" id="Node000001" title="Leave OCS errors to Nextcloud&#39;s OCS middleware." alt="" coords="27,81,188,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,210,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,47,110,82,105,79,106,51"/>
 </map>

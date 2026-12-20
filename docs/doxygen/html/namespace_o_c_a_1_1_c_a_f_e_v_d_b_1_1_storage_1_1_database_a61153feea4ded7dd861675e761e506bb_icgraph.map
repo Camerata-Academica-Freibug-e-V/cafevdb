@@ -1,4 +1,5 @@
 <map id="getDebitMandateFileName" name="getDebitMandateFileName">
-<area shape="rect" id="Node000001" title="Generate a file&#45;name for a hard&#45;copy of the given debit&#45;mandate." alt="" coords="5,29,182,56"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="122,14,113,10,93,8,75,10,65,15,63,20,68,29,63,28,58,21,62,11,74,5,94,3,115,5,127,14"/>
+<area shape="rect" id="Node000001" title="Generate a file&#45;name for a hard&#45;copy of the given debit&#45;mandate." alt="" coords="294,22,490,50"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a4a308bf47558de1c77a9d51ff3b11c3d" title="Reconcile the finance tree with the current written mandates." alt="" coords="5,5,246,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="275,36,246,39,246,34,281,36"/>
 </map>

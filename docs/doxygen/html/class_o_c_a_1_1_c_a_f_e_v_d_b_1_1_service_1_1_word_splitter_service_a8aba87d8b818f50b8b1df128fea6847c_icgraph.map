@@ -1,5 +1,13 @@
 <map id="appDataDir" name="appDataDir">
-<area shape="rect" id="Node000001" title="Get the real filesystem path of the app&#39;s folder in the Nextcloud app&#45;data directory,..." alt="" coords="143,5,230,32"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a08c9f1673b7b57f5dc91427001a091cf" title=" " alt="" coords="5,5,95,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,19,95,21,95,16,130,18"/>
+<area shape="rect" id="Node000001" title="Get the real filesystem path of the app&#39;s folder in the Nextcloud app&#45;data directory,..." alt="" coords="590,32,685,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a055293ff4baf6b8f0b789935db63dc09" title=" " alt="" coords="427,5,522,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="572,36,522,30,523,24,577,36"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a07655139681ce6dbe094b183c8ac946c" title="Build the command which starts the app&#45;local service." alt="" coords="407,57,542,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="577,55,542,63,542,58,572,56"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a9a1cbe1694df928009e12a469965558d" title=" " alt="" coords="260,57,359,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="389,71,360,74,360,69,394,71"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#acce4deb2d6f7782e9474abd5668a265f" title="Make sure the service is running, launching it in the background if necessary and waiting until it ac..." alt="" coords="100,57,212,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="242,71,213,74,212,69,247,71"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a8ece94e57064ea71801015df652bed08" title="Get the information of the service in use." alt="" coords="5,57,52,85"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="81,72,52,74,52,69,86,70"/>
 </map>

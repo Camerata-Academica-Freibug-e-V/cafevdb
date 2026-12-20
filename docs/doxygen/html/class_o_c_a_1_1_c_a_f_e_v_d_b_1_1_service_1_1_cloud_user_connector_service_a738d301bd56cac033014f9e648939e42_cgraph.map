@@ -1,7 +1,9 @@
 <map id="writeUserSqlConfig" name="writeUserSqlConfig">
-<area shape="rect" id="Node000001" title="For the moment this just fills in our own app&#45;config." alt="" coords="5,5,140,32"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a1a19b48267e2ba917d0226da1acdcb25" title="Generate a config array for the user_sql app &quot;as of now&quot;." alt="" coords="188,5,344,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,16,175,18,169,19,140,21"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a8f6f0e60183992c01ae7acad097ac598" title=" " alt="" coords="392,5,475,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="344,16,379,19,374,19,344,21"/>
+<area shape="rect" id="Node000001" title="For the moment this just fills in our own app&#45;config." alt="" coords="5,22,151,50"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a1a19b48267e2ba917d0226da1acdcb25" title="Generate a config array for the user_sql app &quot;as of now&quot;." alt="" coords="199,22,369,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,34,186,36,180,37,151,39"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a8f6f0e60183992c01ae7acad097ac598" title=" " alt="" coords="417,22,508,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="370,34,404,36,399,36,370,39"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_credential_store.html#afd05414810e81c02462d8844cb7b9266" title="Quote a database object name for a qualified SQL reference." alt="" coords="556,5,724,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="509,34,543,36,538,36,509,39"/>
 </map>

@@ -5,5 +5,6 @@ var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version2026
     [ "isTransactional", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819094422.html#a04ac7e398c281c0adc79206c572de75c", null ],
     [ "preDown", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819094422.html#aa71057cd36b98155d40769c0a5d1f722", null ],
     [ "preUp", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819094422.html#a32631affb621273c868475ed4b2a787f", null ],
+    [ "setDryRun", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819094422.html#ab92fe582bd3c4fc1d270bc18f6fd7cd7", null ],
     [ "up", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819094422.html#a23eb1c1428e8ea2ab2cf798fc06ec421", null ]
 ];

@@ -1,0 +1,21 @@
+<map id="OrchestraSettingsInitialStateTest" name="OrchestraSettingsInitialStateTest">
+<area shape="rect" id="Node000001" title="Orchestra Settings Initial State Test." alt="" coords="893,132,1067,176"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="671,111,750,139"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="766,128,895,144,890,145,766,133"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_orchestra_settings_initial_state.html" title="Initial state for the orchestra configuration." alt="" coords="623,162,798,207"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="813,174,868,168,895,168,890,168,869,174,814,180"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html" title="General support service, kind of inconsequent glue between Doctrine\ORM and CAFEVDB\PageRenderer." alt="" coords="263,31,377,59"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="392,30,443,28,498,32,552,46,578,58,601,74,614,92,615,111,616,130,625,148,640,162,635,161,621,152,611,131,610,112,609,94,597,77,575,62,551,51,497,37,443,33,394,35"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_web_pages_r_p_c.html" title="Thin adapter around the RPC client of the Redaxo app." alt="" coords="264,87,377,115"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="392,99,492,108,547,118,600,133,625,148,652,162,646,162,622,152,598,138,546,123,492,113,393,104"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_address_book_1_1_address_book_provider.html" title="Kind of factory for our musicians address book." alt="" coords="240,143,400,171"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="416,161,625,178,620,179,416,166"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="5,143,170,171"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="184,154,242,156,237,158,186,159"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_user_storage.html" title="Some tweaks to for the user&#45;folder stuff." alt="" coords="270,199,371,227"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="386,212,487,212,599,204,626,203,620,204,600,210,487,217,387,217"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html" title="Manage database&#45;views and grants in order to selectively provide only the neccessary information to t..." alt="" coords="219,255,421,283"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="436,267,517,260,599,243,639,226,674,209,679,207,642,231,600,248,518,266,437,273"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_geo_coding_service.html" title="Cache&#45;service which fetches geo&#45;coding information in the background in order to use them in autocomp..." alt="" coords="250,311,390,339"/>
+<area shape="poly" id="edge9_Node000003_Node000010" title=" " alt="" coords="406,329,452,329,501,324,551,314,598,297,628,278,654,254,693,209,697,206,658,258,631,282,601,302,553,319,502,330,452,334,406,335"/>
+</map>

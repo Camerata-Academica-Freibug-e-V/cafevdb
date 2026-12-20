@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Service\ConfigCheckService
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -257,7 +256,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#property_sharingService">$sharingService</a>
     <span>
-                        &nbsp;: <a href="classes/OCA-CAFEVDB-Toolkit-Service-SimpleSharingService.html"><abbr title="\OCA\CAFEVDB\Toolkit\Service\SimpleSharingService">SimpleSharingService</abbr></a>            </span>
+                        &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\SimpleSharingService">SimpleSharingService</abbr>            </span>
 </dt>
 
     </dl>
@@ -291,7 +290,7 @@ not found.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_checkLinkSharedFolder">checkLinkSharedFolder()</a>
     <span>
-                                &nbsp;: bool    </span>
+                                &nbsp;: null|string    </span>
 </dt>
 <dd>Check for the existence of the shared folder and create it when
 not found.</dd>
@@ -367,7 +366,7 @@ container.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_configured">configured()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Return an array with necessary configuration items, being either
 true or false, depending the checks performed. The summary
@@ -411,13 +410,13 @@ data-base server and selecting the configured data-base.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_findAvailableLanguages">findAvailableLanguages()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_findAvailableLocales">findAvailableLocales()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
@@ -456,24 +455,6 @@ data-base server and selecting the configured data-base.</dd>
 orchestra group. Check whether this folder exists.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_groupSharedExists">groupSharedExists()</a>
-    <span>
-                                &nbsp;: bool    </span>
-</dt>
-<dd>Check whether the shared object exists. Note: this function has
-to be executed under the uid of the user the object belongs
-to. See ConfigConstants::sudo().</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_groupShareObject">groupShareObject()</a>
-    <span>
-                                &nbsp;: bool    </span>
-</dt>
-<dd>Share an object between the members of the specified group. Note:
-this function has to be executed under the uid of the user the
-object belongs to. See ConfigConstants::sudo().</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_logger">logger()</a>
     <span>
                                 &nbsp;: <abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>    </span>
@@ -491,6 +472,22 @@ object belongs to. See ConfigConstants::sudo().</dd>
     <span>
                                 &nbsp;: bool    </span>
 </dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_removeLinkShares">removeLinkShares()</a>
+    <span>
+                                &nbsp;: int    </span>
+</dt>
+<dd>Remove all public link shares of an existing folder, e.g. stale shares
+of a folder which became the parent of a write-only upload folder.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_renameFolder">renameFolder()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Rename a folder below the share owner&#039;s home. The node is moved inside
+its storage, so existing shares of the folder survive.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_setConfigValue">setConfigValue()</a>
@@ -699,6 +696,12 @@ using the default time-zone if none is specified.</dd>
 <dd>Get the current timezone</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDebitMandatesPath">getDebitMandatesPath()</a>
+    <span>
+                                &nbsp;: null|string    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDocumentTemplatesPath">getDocumentTemplatesPath()</a>
     <span>
                                 &nbsp;: string    </span>
@@ -738,7 +741,7 @@ using the default time-zone if none is specified.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getGroupSubAdmins">getGroupSubAdmins()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Return all the sub-admins of the given or the configured orchestra group.</dd>
 
@@ -762,13 +765,19 @@ using the default time-zone if none is specified.</dd>
 <dd>Return the locale.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getOutBoxFolderPath">getOutBoxFolderPath()</a>
+    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoBoxFolderPath">getPoBoxFolderPath()</a>
     <span>
                                 &nbsp;: null|string    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPostBoxFolderPath">getPostBoxFolderPath()</a>
+    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoInBoxFolderPath">getPoInBoxFolderPath()</a>
+    <span>
+                                &nbsp;: null|string    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoOutBoxFolderPath">getPoOutBoxFolderPath()</a>
     <span>
                                 &nbsp;: null|string    </span>
 </dt>
@@ -924,13 +933,13 @@ dedicated sub-admin group.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_localeCountryNames">localeCountryNames()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_localeLanguageNames">localeLanguageNames()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
@@ -1651,7 +1660,7 @@ transformations.</dd>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Toolkit-Service-SimpleSharingService.html"><abbr title="\OCA\CAFEVDB\Toolkit\Service\SimpleSharingService">SimpleSharingService</abbr></a></span>
+            <span class="phpdocumentor-signature__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\SimpleSharingService">SimpleSharingService</abbr></span>
     <span class="phpdocumentor-signature__name">$sharingService</span>
     </code>
 
@@ -1693,7 +1702,7 @@ transformations.</dd>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-ConfigService.html"><abbr title="\OCA\CAFEVDB\Service\ConfigService">ConfigService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$configService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Database-EntityManager.html"><abbr title="\OCA\CAFEVDB\Database\EntityManager">EntityManager</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityManager</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\Files\IRootFolder">IRootFolder</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$rootFolder</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\Share\IManager">IManager</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shareManager</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\Calendar\IManager">IManager</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$calendarManager</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\Contacts\IManager">IManager</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$contactsManager</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-CalDavService.html"><abbr title="\OCA\CAFEVDB\Service\CalDavService">CalDavService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$calDavService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-CardDavService.html"><abbr title="\OCA\CAFEVDB\Service\CardDavService">CardDavService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$cardDavService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-EventsService.html"><abbr title="\OCA\CAFEVDB\Service\EventsService">EventsService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$eventsService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-AddressBook-AddressBookProvider.html"><abbr title="\OCA\CAFEVDB\AddressBook\AddressBookProvider">AddressBookProvider</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$addressBookProvider</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-MigrationsServiceInterface.html"><abbr title="\OCA\CAFEVDB\Service\MigrationsServiceInterface">MigrationsServiceInterface</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$migrationsService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Toolkit-Service-SimpleSharingService.html"><abbr title="\OCA\CAFEVDB\Toolkit\Service\SimpleSharingService">SimpleSharingService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sharingService</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-ConfigService.html"><abbr title="\OCA\CAFEVDB\Service\ConfigService">ConfigService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$configService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Database-EntityManager.html"><abbr title="\OCA\CAFEVDB\Database\EntityManager">EntityManager</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityManager</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\Files\IRootFolder">IRootFolder</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$rootFolder</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\Share\IManager">IManager</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shareManager</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\Calendar\IManager">IManager</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$calendarManager</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\Contacts\IManager">IManager</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$contactsManager</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-CalDavService.html"><abbr title="\OCA\CAFEVDB\Service\CalDavService">CalDavService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$calDavService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-CardDavService.html"><abbr title="\OCA\CAFEVDB\Service\CardDavService">CardDavService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$cardDavService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-EventsService.html"><abbr title="\OCA\CAFEVDB\Service\EventsService">EventsService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$eventsService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-AddressBook-AddressBookProvider.html"><abbr title="\OCA\CAFEVDB\AddressBook\AddressBookProvider">AddressBookProvider</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$addressBookProvider</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-MigrationsServiceInterface.html"><abbr title="\OCA\CAFEVDB\Service\MigrationsServiceInterface">MigrationsServiceInterface</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$migrationsService</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\SimpleSharingService">SimpleSharingService</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sharingService</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1780,7 +1789,7 @@ transformations.</dd>
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$sharingService</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/OCA-CAFEVDB-Toolkit-Service-SimpleSharingService.html"><abbr title="\OCA\CAFEVDB\Toolkit\Service\SimpleSharingService">SimpleSharingService</abbr></a></span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\SimpleSharingService">SimpleSharingService</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -1807,9 +1816,9 @@ transformations.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">663</span>
+    <span class="phpdocumentor-element-found-in__line">489</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.663" class="phpdocumentor-element-found-in__source" data-line="663" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.489" class="phpdocumentor-element-found-in__source" data-line="489" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Check for the existence of the shared folder and create it when
@@ -1817,7 +1826,7 @@ not found.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">checkGroupFolder</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sharedFolder</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$postfix</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+                    <span class="phpdocumentor-signature__name">checkGroupFolder</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sharedFolder</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1831,17 +1840,6 @@ not found.</p>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>The name of the folder.</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$postfix</span>
-                : <span class="phpdocumentor-argument-list__argument__type">null|string</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Postfix to append to the folder name. This is
-need in order to implement the migration from the personally shared
-share-holder folder to the anonymously shared group-folder.</p>
 </section>
 
             </dd>
@@ -1952,9 +1950,9 @@ share-holder folder to the anonymously shared group-folder.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">854</span>
+    <span class="phpdocumentor-element-found-in__line">646</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.854" class="phpdocumentor-element-found-in__source" data-line="854" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.646" class="phpdocumentor-element-found-in__source" data-line="646" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Check for the existence of the shared folder and create it when
@@ -1962,7 +1960,7 @@ not found.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">checkLinkSharedFolder</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sharedFolder</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+                    <span class="phpdocumentor-signature__name">checkLinkSharedFolder</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sharedFolder</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2002,9 +2000,10 @@ not found.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">bool</span>
+        <span class="phpdocumentor-signature__response_type">null|string</span>
                     &mdash;
-                <section class="phpdocumentor-description"><p>@c true on success.</p>
+                <section class="phpdocumentor-description"><p>The public share URL of the folder, or @c null on
+failure.</p>
 </section>
 
             </section>
@@ -2024,9 +2023,9 @@ not found.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">926</span>
+    <span class="phpdocumentor-element-found-in__line">723</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.926" class="phpdocumentor-element-found-in__source" data-line="926" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.723" class="phpdocumentor-element-found-in__source" data-line="723" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Check for existence of the project folder and create it when not
@@ -2034,7 +2033,7 @@ found.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">checkProjectFolder</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$projectFolder</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+                    <span class="phpdocumentor-signature__name">checkProjectFolder</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$projectFolder</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$repairPermissions</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">true</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2049,6 +2048,18 @@ found.</p>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>The name of the folder. The name may
 be composed of several path components.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$repairPermissions</span>
+                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">true</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>If @c false then existing folders are
+kept as they are, even if their permissions differ. By default folders
+with unexpected permissions are deleted and re-created, which must not
+be done for folders holding user data.</p>
 </section>
 
             </dd>
@@ -2082,9 +2093,9 @@ be composed of several path components.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1145</span>
+    <span class="phpdocumentor-element-found-in__line">943</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1145" class="phpdocumentor-element-found-in__source" data-line="1145" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.943" class="phpdocumentor-element-found-in__source" data-line="943" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Check for existence of the given addressBook. Create one if it could
@@ -2157,9 +2168,9 @@ not be found. Make sure it is shared between the orchestra group.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1013</span>
+    <span class="phpdocumentor-element-found-in__line">811</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1013" class="phpdocumentor-element-found-in__source" data-line="1013" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.811" class="phpdocumentor-element-found-in__source" data-line="811" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Check for existence of the given calendar. Create one if it could
@@ -2232,9 +2243,9 @@ not be found. Make sure it is shared between the orchestra group.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">748</span>
+    <span class="phpdocumentor-element-found-in__line">560</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.748" class="phpdocumentor-element-found-in__source" data-line="748" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.560" class="phpdocumentor-element-found-in__source" data-line="560" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Check for the existence of the shared folder and create it when
@@ -2289,9 +2300,9 @@ not found.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">449</span>
+    <span class="phpdocumentor-element-found-in__line">349</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.449" class="phpdocumentor-element-found-in__source" data-line="449" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.349" class="phpdocumentor-element-found-in__source" data-line="349" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Make sure the &quot;sharing&quot; user exists, create it when necessary.</p>
@@ -2566,7 +2577,7 @@ component is just the logic and of all other items.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">configured</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">configured</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2579,7 +2590,7 @@ component is just the logic and of all other items.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
                     &mdash;
                 <section class="phpdocumentor-description"><pre class="prettyprint"><code class="prettyprint">[ 'summary',
   ConfigConstants::USER_GROUP_KEY,
@@ -2612,9 +2623,9 @@ status is true.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1021</span>
+    <span class="phpdocumentor-element-found-in__line">1059</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1021" class="phpdocumentor-element-found-in__source" data-line="1021" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1059" class="phpdocumentor-element-found-in__source" data-line="1059" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return the currency code for the locale.</p>
@@ -2662,9 +2673,9 @@ status is true.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1033</span>
+    <span class="phpdocumentor-element-found-in__line">1071</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1033" class="phpdocumentor-element-found-in__source" data-line="1033" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1071" class="phpdocumentor-element-found-in__source" data-line="1071" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return the currency symbol for the locale.</p>
@@ -2712,9 +2723,9 @@ status is true.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1226</span>
+    <span class="phpdocumentor-element-found-in__line">1024</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1226" class="phpdocumentor-element-found-in__source" data-line="1226" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1024" class="phpdocumentor-element-found-in__source" data-line="1024" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Check whether we have data-base access by connecting to the
@@ -2872,15 +2883,15 @@ data-base server and selecting the configured data-base.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">985</span>
+    <span class="phpdocumentor-element-found-in__line">1023</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.985" class="phpdocumentor-element-found-in__source" data-line="985" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1023" class="phpdocumentor-element-found-in__source" data-line="1023" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">findAvailableLanguages</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$app</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'core'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">findAvailableLanguages</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$app</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'core'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2919,7 +2930,7 @@ data-base server and selecting the configured data-base.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -2937,15 +2948,15 @@ data-base server and selecting the configured data-base.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">995</span>
+    <span class="phpdocumentor-element-found-in__line">1033</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.995" class="phpdocumentor-element-found-in__source" data-line="995" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1033" class="phpdocumentor-element-found-in__source" data-line="1033" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">findAvailableLocales</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">findAvailableLocales</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2972,7 +2983,7 @@ data-base server and selecting the configured data-base.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -2990,9 +3001,9 @@ data-base server and selecting the configured data-base.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1063</span>
+    <span class="phpdocumentor-element-found-in__line">1101</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1063" class="phpdocumentor-element-found-in__source" data-line="1063" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1101" class="phpdocumentor-element-found-in__source" data-line="1101" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Convert a float value in the given or default locale.</p>
@@ -3173,9 +3184,9 @@ data-base server and selecting the configured data-base.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">832</span>
+    <span class="phpdocumentor-element-found-in__line">870</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.832" class="phpdocumentor-element-found-in__source" data-line="832" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.870" class="phpdocumentor-element-found-in__source" data-line="870" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -3216,9 +3227,9 @@ data-base server and selecting the configured data-base.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">528</span>
+    <span class="phpdocumentor-element-found-in__line">424</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.528" class="phpdocumentor-element-found-in__source" data-line="528" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.424" class="phpdocumentor-element-found-in__source" data-line="424" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">We require that the share-owner owns a directory shared with the
@@ -3226,7 +3237,7 @@ orchestra group. Check whether this folder exists.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">groupFolderExists</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sharedFolder</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">''</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$postfix</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+                    <span class="phpdocumentor-signature__name">groupFolderExists</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sharedFolder</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">''</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3244,17 +3255,6 @@ from the application configuration options.</p>
 </section>
 
             </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$postfix</span>
-                : <span class="phpdocumentor-argument-list__argument__type">null|string</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Postfix to append to the folder name. This is
-need in order to implement the migration from the personally shared
-share-holder folder to the anonymously shared group-folder.</p>
-</section>
-
-            </dd>
             </dl>
 
     
@@ -3266,176 +3266,6 @@ share-holder folder to the anonymously shared group-folder.</p>
         <span class="phpdocumentor-signature__response_type">bool</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>@c true on success.</p>
-</section>
-
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_groupSharedExists">
-        groupSharedExists()
-        <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_groupSharedExists" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">304</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.304" class="phpdocumentor-element-found-in__source" data-line="304" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Check whether the shared object exists. Note: this function has
-to be executed under the uid of the user the object belongs
-to. See ConfigConstants::sudo().</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">groupSharedExists</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$id</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$group</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$type</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shareOwner</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$id</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>The @b numeric id of the object (not the name).</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$group</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>The group to share the item with.</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$type</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>The type of the item, for exmaple calendar,
-event, folder, file etc.</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$shareOwner</span>
-                : <span class="phpdocumentor-argument-list__argument__type">null|string</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">bool</span>
-                    &mdash;
-                <section class="phpdocumentor-description"><p>@c true for success, @c false on error.</p>
-</section>
-
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_groupShareObject">
-        groupShareObject()
-        <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_groupShareObject" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">344</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.344" class="phpdocumentor-element-found-in__source" data-line="344" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Share an object between the members of the specified group. Note:
-this function has to be executed under the uid of the user the
-object belongs to. See ConfigConstants::sudo().</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">groupShareObject</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$id</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$groupId</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$type</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'calendar'</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shareOwner</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$id</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>The @b numeric id of the object (not the name).</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$groupId</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>The group to share the item with.</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$type</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">'calendar'</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>The type of the item, for exmaple calendar,
-event, folder, file etc.</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$shareOwner</span>
-                : <span class="phpdocumentor-argument-list__argument__type">null|string</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>The user sharing the object.</p>
-</section>
-
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">bool</span>
-                    &mdash;
-                <section class="phpdocumentor-description"><p>@c true for success, @c false on error.</p>
 </section>
 
             </section>
@@ -3494,9 +3324,9 @@ event, folder, file etc.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1047</span>
+    <span class="phpdocumentor-element-found-in__line">1085</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1047" class="phpdocumentor-element-found-in__source" data-line="1047" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1085" class="phpdocumentor-element-found-in__source" data-line="1085" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Convert $value to a currency value in the given or default locale.</p>
@@ -3551,9 +3381,9 @@ event, folder, file etc.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1262</span>
+    <span class="phpdocumentor-element-found-in__line">1060</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1262" class="phpdocumentor-element-found-in__source" data-line="1262" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1060" class="phpdocumentor-element-found-in__source" data-line="1060" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
     
@@ -3573,6 +3403,147 @@ event, folder, file etc.</p>
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
         <span class="phpdocumentor-signature__response_type">bool</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_removeLinkShares">
+        removeLinkShares()
+        <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_removeLinkShares" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">580</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.580" class="phpdocumentor-element-found-in__source" data-line="580" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+    </aside>
+
+        <p class="phpdocumentor-summary">Remove all public link shares of an existing folder, e.g. stale shares
+of a folder which became the parent of a write-only upload folder.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">removeLinkShares</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$folder</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$folder</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Path of the folder relative to the share owner's
+home.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">int</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>The number of removed shares.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_renameFolder">
+        renameFolder()
+        <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_renameFolder" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">618</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.618" class="phpdocumentor-element-found-in__source" data-line="618" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+    </aside>
+
+        <p class="phpdocumentor-summary">Rename a folder below the share owner&#039;s home. The node is moved inside
+its storage, so existing shares of the folder survive.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">renameFolder</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$from</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$to</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$from</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Path of the folder relative to the share owner's home.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$to</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>New path of the folder relative to the share owner's home.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+    <h5 class="phpdocumentor-tag-list__heading" id="method_renameFolder_tags">
+        Tags
+        <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_renameFolder_tags" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h5>
+    <dl class="phpdocumentor-tag-list">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
+                                                                                        <section class="phpdocumentor-description"><p>If the target is already in use.</p>
+</section>
+
+                                    </dd>
+                        </dl>
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>@c true if the folder has been renamed, @c false if the
+source does not exist, i.e. there is nothing to rename.</p>
+</section>
+
             </section>
 
 </article>
@@ -3664,9 +3635,9 @@ event, folder, file etc.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">587</span>
+    <span class="phpdocumentor-element-found-in__line">471</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.587" class="phpdocumentor-element-found-in__source" data-line="587" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.471" class="phpdocumentor-element-found-in__source" data-line="471" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">We require that the share-owner owns a directory shared with the
@@ -3722,9 +3693,9 @@ from the application configuration options.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">394</span>
+    <span class="phpdocumentor-element-found-in__line">294</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.394" class="phpdocumentor-element-found-in__source" data-line="394" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.294" class="phpdocumentor-element-found-in__source" data-line="294" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return @c true if the share-group is set as application
@@ -3763,9 +3734,9 @@ configuration option and exists.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">408</span>
+    <span class="phpdocumentor-element-found-in__line">308</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.408" class="phpdocumentor-element-found-in__source" data-line="408" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.308" class="phpdocumentor-element-found-in__source" data-line="308" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return @c true if the share-owner exists and belongs to the
@@ -3821,9 +3792,9 @@ fetched from the application configuration options.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1009</span>
+    <span class="phpdocumentor-element-found-in__line">1047</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1009" class="phpdocumentor-element-found-in__source" data-line="1009" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1047" class="phpdocumentor-element-found-in__source" data-line="1047" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Transliterate the given string to the given or default locale</p>
@@ -3995,9 +3966,9 @@ fetched from the application configuration options.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">943</span>
+    <span class="phpdocumentor-element-found-in__line">981</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.943" class="phpdocumentor-element-found-in__source" data-line="943" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.981" class="phpdocumentor-element-found-in__source" data-line="981" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -4167,9 +4138,9 @@ fetched from the application configuration options.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1190</span>
+    <span class="phpdocumentor-element-found-in__line">1230</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1190" class="phpdocumentor-element-found-in__source" data-line="1190" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1230" class="phpdocumentor-element-found-in__source" data-line="1230" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -4206,9 +4177,9 @@ fetched from the application configuration options.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">869</span>
+    <span class="phpdocumentor-element-found-in__line">907</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.869" class="phpdocumentor-element-found-in__source" data-line="869" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.907" class="phpdocumentor-element-found-in__source" data-line="907" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -4620,9 +4591,9 @@ key matches our key, then we accept the key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">887</span>
+    <span class="phpdocumentor-element-found-in__line">925</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.887" class="phpdocumentor-element-found-in__source" data-line="887" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.925" class="phpdocumentor-element-found-in__source" data-line="925" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Work around NC annoyingly not accepting \DateTimeInterface</p>
@@ -4691,9 +4662,9 @@ key matches our key, then we accept the key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">916</span>
+    <span class="phpdocumentor-element-found-in__line">954</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.916" class="phpdocumentor-element-found-in__source" data-line="916" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.954" class="phpdocumentor-element-found-in__source" data-line="954" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Work around NC annoyingly not accepting \DateTimeInterface</p>
@@ -4769,9 +4740,9 @@ key matches our key, then we accept the key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1114</span>
+    <span class="phpdocumentor-element-found-in__line">1152</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1114" class="phpdocumentor-element-found-in__source" data-line="1114" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1152" class="phpdocumentor-element-found-in__source" data-line="1152" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Format the given date according to $format and $timeZone to a
@@ -4835,9 +4806,9 @@ using the default time-zone if none is specified.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1136</span>
+    <span class="phpdocumentor-element-found-in__line">1176</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1136" class="phpdocumentor-element-found-in__source" data-line="1136" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1176" class="phpdocumentor-element-found-in__source" data-line="1176" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -5091,9 +5062,9 @@ using the default time-zone if none is specified.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">844</span>
+    <span class="phpdocumentor-element-found-in__line">882</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.844" class="phpdocumentor-element-found-in__source" data-line="844" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.882" class="phpdocumentor-element-found-in__source" data-line="882" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Get the current timezone</p>
@@ -5124,6 +5095,49 @@ using the default time-zone if none is specified.</p>
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
         <span class="phpdocumentor-signature__response_type"><abbr title="\DateTimeZone">DateTimeZone</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getDebitMandatesPath">
+        getDebitMandatesPath()
+        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDebitMandatesPath" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">824</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.824" class="phpdocumentor-element-found-in__source" data-line="824" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">getDebitMandatesPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">null|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>The finance debit-mandates folder path.</p>
+</section>
+
             </section>
 
 </article>
@@ -5209,9 +5223,9 @@ dirname part of the path.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">791</span>
+    <span class="phpdocumentor-element-found-in__line">795</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.791" class="phpdocumentor-element-found-in__source" data-line="791" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.795" class="phpdocumentor-element-found-in__source" data-line="795" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -5426,7 +5440,7 @@ donationreceipts.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">getGroupSubAdmins</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$groupId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">getGroupSubAdmins</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$groupId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -5451,7 +5465,7 @@ donationreceipts.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -5469,9 +5483,9 @@ donationreceipts.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">805</span>
+    <span class="phpdocumentor-element-found-in__line">811</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.805" class="phpdocumentor-element-found-in__source" data-line="805" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.811" class="phpdocumentor-element-found-in__source" data-line="811" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -5513,9 +5527,9 @@ sent-out invoices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">953</span>
+    <span class="phpdocumentor-element-found-in__line">991</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.953" class="phpdocumentor-element-found-in__source" data-line="953" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.991" class="phpdocumentor-element-found-in__source" data-line="991" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -5562,9 +5576,9 @@ sent-out invoices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">937</span>
+    <span class="phpdocumentor-element-found-in__line">975</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.937" class="phpdocumentor-element-found-in__source" data-line="937" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.975" class="phpdocumentor-element-found-in__source" data-line="975" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return the locale.</p>
@@ -5604,23 +5618,23 @@ sent-out invoices.</p>
             -protected
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_getOutBoxFolderPath">
-        getOutBoxFolderPath()
-        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getOutBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_getPoBoxFolderPath">
+        getPoBoxFolderPath()
+        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">826</span>
+    <span class="phpdocumentor-element-found-in__line">840</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.826" class="phpdocumentor-element-found-in__source" data-line="826" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.840" class="phpdocumentor-element-found-in__source" data-line="840" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">getOutBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+                    <span class="phpdocumentor-signature__name">getPoBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -5635,7 +5649,8 @@ sent-out invoices.</p>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
         <span class="phpdocumentor-signature__response_type">null|string</span>
                     &mdash;
-                <section class="phpdocumentor-description"><p>Return the full path to the outgoing postbox folder.</p>
+                <section class="phpdocumentor-description"><p>Return the full path to the post-box folder which
+contains the incoming and outgoing sub-folders.</p>
 </section>
 
             </section>
@@ -5647,23 +5662,23 @@ sent-out invoices.</p>
             -protected
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_getPostBoxFolderPath">
-        getPostBoxFolderPath()
-        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPostBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_getPoInBoxFolderPath">
+        getPoInBoxFolderPath()
+        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoInBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">818</span>
+    <span class="phpdocumentor-element-found-in__line">848</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.818" class="phpdocumentor-element-found-in__source" data-line="818" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.848" class="phpdocumentor-element-found-in__source" data-line="848" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">getPostBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+                    <span class="phpdocumentor-signature__name">getPoInBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -5679,6 +5694,49 @@ sent-out invoices.</p>
         <span class="phpdocumentor-signature__response_type">null|string</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>Return the full path to incoming post-box folder.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getPoOutBoxFolderPath">
+        getPoOutBoxFolderPath()
+        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoOutBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">860</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.860" class="phpdocumentor-element-found-in__source" data-line="860" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">getPoOutBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">null|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Return the full path to the outgoing postbox folder.</p>
 </section>
 
             </section>
@@ -5874,9 +5932,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1208</span>
+    <span class="phpdocumentor-element-found-in__line">1248</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1208" class="phpdocumentor-element-found-in__source" data-line="1208" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1248" class="phpdocumentor-element-found-in__source" data-line="1248" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Forward to OCP\IConfig::getSystemValue().</p>
@@ -5927,9 +5985,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1222</span>
+    <span class="phpdocumentor-element-found-in__line">1262</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1222" class="phpdocumentor-element-found-in__source" data-line="1222" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1262" class="phpdocumentor-element-found-in__source" data-line="1262" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Forward to OCP\IConfig::getSystemValueBool().</p>
@@ -5984,9 +6042,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1236</span>
+    <span class="phpdocumentor-element-found-in__line">1276</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1236" class="phpdocumentor-element-found-in__source" data-line="1236" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1276" class="phpdocumentor-element-found-in__source" data-line="1276" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Forward to OCP\IConfig::getSystemValueInt()</p>
@@ -6041,9 +6099,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1250</span>
+    <span class="phpdocumentor-element-found-in__line">1290</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1250" class="phpdocumentor-element-found-in__source" data-line="1250" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1290" class="phpdocumentor-element-found-in__source" data-line="1290" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Forward to OCP\IConfig::getSystemValueString().</p>
@@ -6141,9 +6199,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">777</span>
+    <span class="phpdocumentor-element-found-in__line">779</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.777" class="phpdocumentor-element-found-in__source" data-line="777" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.779" class="phpdocumentor-element-found-in__source" data-line="779" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -6185,9 +6243,9 @@ exemption notices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1120</span>
+    <span class="phpdocumentor-element-found-in__line">1158</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1120" class="phpdocumentor-element-found-in__source" data-line="1120" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1158" class="phpdocumentor-element-found-in__source" data-line="1158" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -6228,9 +6286,9 @@ exemption notices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">856</span>
+    <span class="phpdocumentor-element-found-in__line">894</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.856" class="phpdocumentor-element-found-in__source" data-line="856" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.894" class="phpdocumentor-element-found-in__source" data-line="894" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return the current time-zone string</p>
@@ -6568,9 +6626,9 @@ exemption notices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1081</span>
+    <span class="phpdocumentor-element-found-in__line">1119</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1081" class="phpdocumentor-element-found-in__source" data-line="1081" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1119" class="phpdocumentor-element-found-in__source" data-line="1119" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Format a bytes value with &quot;readable&quot; postfix.</p>
@@ -6849,15 +6907,15 @@ dedicated sub-admin group.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">963</span>
+    <span class="phpdocumentor-element-found-in__line">1001</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.963" class="phpdocumentor-element-found-in__source" data-line="963" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1001" class="phpdocumentor-element-found-in__source" data-line="1001" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">localeCountryNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$locale</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">localeCountryNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$locale</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -6880,7 +6938,7 @@ dedicated sub-admin group.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -6898,15 +6956,15 @@ dedicated sub-admin group.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">973</span>
+    <span class="phpdocumentor-element-found-in__line">1011</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.973" class="phpdocumentor-element-found-in__source" data-line="973" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1011" class="phpdocumentor-element-found-in__source" data-line="1011" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">localeLanguageNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$locale</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">localeLanguageNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$locale</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -6929,7 +6987,7 @@ dedicated sub-admin group.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -7308,9 +7366,9 @@ dedicated sub-admin group.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1263</span>
+    <span class="phpdocumentor-element-found-in__line">1303</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1263" class="phpdocumentor-element-found-in__source" data-line="1263" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1303" class="phpdocumentor-element-found-in__source" data-line="1303" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Check whether the current config-setting for debug contains the provided
@@ -7359,9 +7417,9 @@ flags.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1130</span>
+    <span class="phpdocumentor-element-found-in__line">1170</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1130" class="phpdocumentor-element-found-in__source" data-line="1130" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1170" class="phpdocumentor-element-found-in__source" data-line="1170" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Finally this is a wrapper around time_sleep_until()</p>
@@ -7596,9 +7654,9 @@ exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1096</span>
+    <span class="phpdocumentor-element-found-in__line">1134</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1096" class="phpdocumentor-element-found-in__source" data-line="1096" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1134" class="phpdocumentor-element-found-in__source" data-line="1134" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Call ConfigConstants::formatTimeStamp() with the current date and time.</p>
@@ -7653,9 +7711,9 @@ exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1172</span>
+    <span class="phpdocumentor-element-found-in__line">1212</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1172" class="phpdocumentor-element-found-in__source" data-line="1172" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1212" class="phpdocumentor-element-found-in__source" data-line="1212" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -7692,9 +7750,9 @@ exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1149</span>
+    <span class="phpdocumentor-element-found-in__line">1189</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1149" class="phpdocumentor-element-found-in__source" data-line="1149" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1189" class="phpdocumentor-element-found-in__source" data-line="1189" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Search for translation variants by trying several camel-case
@@ -7976,9 +8034,9 @@ be verified.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/ConfigCheckService.php"><a href="files/lib-service-configcheckservice.html"><abbr title="lib/Service/ConfigCheckService.php">ConfigCheckService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1092</span>
+    <span class="phpdocumentor-element-found-in__line">890</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.1092" class="phpdocumentor-element-found-in__source" data-line="1092" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#source-view.890" class="phpdocumentor-element-found-in__source" data-line="890" data-modal="source-view" data-src="files/lib/Service/ConfigCheckService.php.txt"></a>
     </aside>
 
     
@@ -8169,11 +8227,11 @@ be verified.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getConfigValue">getConfigValue()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getIcon">getIcon()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_groupFolderExists">groupFolderExists()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_groupSharedExists">groupSharedExists()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_groupShareObject">groupShareObject()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_logger">logger()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_moneyValue">moneyValue()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_noUnappliedMigrations">noUnappliedMigrations()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_removeLinkShares">removeLinkShares()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_renameFolder">renameFolder()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_setConfigValue">setConfigValue()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_sharedFolderExists">sharedFolderExists()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-ConfigCheckService.html#method_shareGroupExists">shareGroupExists()</a></li>
@@ -8205,6 +8263,7 @@ be verified.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getClubMembersProjectId">getClubMembersProjectId()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getClubMembersProjectName">getClubMembersProjectName()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDateTimeZone">getDateTimeZone()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDebitMandatesPath">getDebitMandatesPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDocumentTemplatesPath">getDocumentTemplatesPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDonationReceiptsPath">getDonationReceiptsPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getExcutiveBoardProjectName">getExcutiveBoardProjectName()</a></li>
@@ -8215,8 +8274,9 @@ be verified.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getInvoicesPath">getInvoicesPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getLanguage">getLanguage()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getLocale">getLocale()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getOutBoxFolderPath">getOutBoxFolderPath()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPostBoxFolderPath">getPostBoxFolderPath()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoBoxFolderPath">getPoBoxFolderPath()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoInBoxFolderPath">getPoInBoxFolderPath()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoOutBoxFolderPath">getPoOutBoxFolderPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getProjectBalancesPath">getProjectBalancesPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getProjectsFolderPath">getProjectsFolderPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getSharedFolderPath">getSharedFolderPath()</a></li>

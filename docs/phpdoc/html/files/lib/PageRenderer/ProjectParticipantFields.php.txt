@@ -25,6 +25,7 @@
 namespace OCA\CAFEVDB\PageRenderer;
 
 use Spatie\TypeScriptTransformer\Attributes as TSAttributes;
+use OCA\RotDrop\DevScripts\PhpToTypeScript;
 
 use RuntimeException;
 
@@ -32,7 +33,7 @@ use OCP\IRequest;
 
 use function OCA\CAFEVDB\Common\Functions\strcat as cat;
 
-use OCA\CAFEVDB\Toolkit\Common\DecimalRationalMonetary as MonetaryNumberType;
+use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalMonetary as MonetaryNumberType;
 use OCA\CAFEVDB\Common\Util;
 use OCA\CAFEVDB\Common\Uuid;
 use OCA\CAFEVDB\Constants;
@@ -55,14 +56,14 @@ use OCA\CAFEVDB\Wrapped\Carbon\Carbon as DateTime;
 use OCA\CAFEVDB\Wrapped\Ramsey\Uuid\UuidInterface;
 
 /**Table generator for Instruments table. */
-#[TSAttributes\TypeScript]
+#[PhpToTypeScript\Attributes\TypeScript]
 class ProjectParticipantFields extends PMETableViewBase
 {
   use FieldTraits\ProjectEntityTrait;
   use FieldTraits\ProjectModeNavigationItemTrait;
   use FieldTraits\QueryFieldTrait;
-  use \OCA\CAFEVDB\Toolkit\Traits\DateTimeTrait;
-  use \OCA\CAFEVDB\Toolkit\Traits\ResponseTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\DateTimeTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\ResponseTrait;
 
   public const TEMPLATE = EnumTemplate::PROJECT_PARTICIPANT_FIELDS->value;
 
@@ -1179,15 +1180,33 @@ __EOT__;
 
     $this->debugPrintValues($oldValues, $changed, $newValues, null, 'before');
 
-    if ($newValues['name'] === Constants::README_NAME) {
+    $newMultiplicity = FieldMultiplicity::get($newValues['multiplicity']);
+
+    $fileSystemTypes = [ FieldDataType::CLOUD_FILE, FieldDataType::CLOUD_FOLDER, FieldDataType::DB_FILE ];
+    $isFileSystemField = in_array(FieldDataType::get($newValues['data_type']), $fileSystemTypes, true);
+    if ($isFileSystemField) {
+      // names of file-system related fields are used as file names, so
+      // normalize and validate them before they hit the database.
+      $normalized = $this->participantFieldsService->normalizeFileSystemName($newValues['name']);
+      if ($normalized !== $newValues['name']) {
+        $newValues['name'] = $normalized;
+        Util::unsetValue($changed, 'name');
+        if ($normalized !== ($oldValues['name'] ?? null)) {
+          $changed[] = 'name';
+        }
+      }
+    }
+
+    // Check the stored name; existing fields may keep a name which became
+    // reserved later.
+    if (in_array($newValues['name'], Constants::README_NAMES, true)
+        && $newValues['name'] !== ($oldValues['name'] ?? null)) {
       throw new Exceptions\EnduserNotificationException(
         $this->l->t(
           'The name "%1$s" is reserved by the app in order to provide general help texts in the file-system'
           . ' and may not be used as a field-name.',
-          Constants::README_NAME));
+          $newValues['name']));
     }
-
-    $newMultiplicity = FieldMultiplicity::get($newValues['multiplicity']);
 
     /*-**********************************************************************
      *
@@ -1410,6 +1429,16 @@ __EOT__;
       } else {
         // remove dummy data
         unset($allowed[-1]);
+      }
+    }
+
+    if ($isFileSystemField && $newMultiplicity != FieldMultiplicity::SIMPLE) {
+      foreach ($allowed as $key => $allowedValue) {
+        $label = $allowedValue['label'] ?? null;
+        if ($label === null || $label === '' || ($allowedValue['key'] ?? null) === Uuid::NIL) {
+          continue;
+        }
+        $allowed[$key]['label'] = $this->participantFieldsService->normalizeFileSystemName($label);
       }
     }
 
@@ -1823,7 +1852,7 @@ __EOT__;
                     $date = DateTime::parse($fieldValue, $this->getDateTimeZone());
                     $fieldValue = $this->dateTimeFormatter()->formatDate($date, 'medium');
                     error_reporting($reporting);
-                    } catch (\Throwable $t) {
+                  } catch (\Throwable $t) {
                     error_reporting($reporting);
                     $this->logInfo('IGNORE DATE PARSE ERROR');
                     // ignore
@@ -2124,6 +2153,8 @@ __EOT__;
       FieldDataType::CLOUD_FILE,
       '", "',
       FieldDataType::CLOUD_FOLDER,
+      '", "',
+      FieldDataType::DB_FILE,
       '"), ',
       $ifTrue,
       ', ',

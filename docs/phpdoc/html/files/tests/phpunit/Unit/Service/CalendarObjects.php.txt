@@ -24,6 +24,7 @@
 namespace OCA\CAFEVDB\Tests\Unit\Service;
 
 use OCP\IL10N;
+use RuntimeException;
 
 /**
  * Some database rows in order to have some data to for testing. This is from the oc_calendarobjects table.
@@ -819,7 +820,8 @@ END:VCALENDAR',
   {
     return array_map(
       function(array $row) use ($projectName, $calendars, $l)  {
-        $calendarData = $row['calendardata'];
+        // iCalendar content uses CRLF even though the fixture source uses LF.
+        $calendarData = str_replace("\n", "\r\n", $row['calendardata']);
         $calendarData = str_replace('%PROJECT_NAME%', $projectName, $calendarData);
         $found = false;
         foreach ($calendars as $uri => $calendarId) {
@@ -830,8 +832,7 @@ END:VCALENDAR',
           }
         }
         if (!$found) {
-          print_r($row);
-          exit(1);
+          throw new RuntimeException('No calendar matched the calendar data: ' . var_export($row, true));
         }
         $row['calendardata'] = $calendarData;
         return $row;

@@ -1,8 +1,8 @@
 <map id="InsuranceRate" name="InsuranceRate">
-<area shape="rect" id="Node000001" title="InsuranceRate." alt="" coords="6,180,112,207"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,102,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,47,61,180,56,180,52,48"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_insurance_broker.html" title="InsuranceBroker." alt="" coords="75,81,192,108"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="79,40,123,80,118,82,78,45"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="117,121,70,182,66,178,112,120"/>
+<area shape="rect" id="Node000001" title="InsuranceRate." alt="" coords="5,183,120,211"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="6,5,108,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,48,65,183,59,182,55,49"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_insurance_broker.html" title="InsuranceBroker." alt="" coords="78,82,204,110"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="83,41,129,81,124,83,83,46"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="124,122,75,184,71,181,119,122"/>
 </map>

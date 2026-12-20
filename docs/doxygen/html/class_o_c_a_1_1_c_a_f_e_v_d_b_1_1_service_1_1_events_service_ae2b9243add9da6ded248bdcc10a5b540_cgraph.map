@@ -1,0 +1,7 @@
+<map id="updateCalendarTask" name="updateCalendarTask">
+<area shape="rect" id="Node000001" title="Update the task entry contained in $objectData, modify it and write it back to the server." alt="" coords="5,36,159,64"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_events_service.html#a61dac0897a24b4d214d20dc8608d9c17" title=" " alt="" coords="220,5,426,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,38,207,33,202,35,159,43"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#aa25cdcd89ba57212663eaafec422453d" title=" " alt="" coords="207,57,439,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,56,194,63,188,63,159,62"/>
+</map>

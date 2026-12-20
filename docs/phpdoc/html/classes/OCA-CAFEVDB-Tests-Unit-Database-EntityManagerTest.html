@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Tests\Unit\Database\EntityManagerTest
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -275,6 +274,22 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DatabaseStorageTimestampListener::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\StorageChangeCollector::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
         \OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DoctrineMigrationsListener::class
     </dd>
     </dl>
@@ -371,7 +386,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\AbstractDecimalRationalType::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\AbstractDecimalRationalType::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -379,7 +394,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\ArrayType::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\ArrayType::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -387,7 +402,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -395,7 +410,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\UuidType::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\UuidType::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -403,7 +418,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Service\ExecutableFinder::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\ExecutableFinder::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -515,9 +530,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/EntityManagerTest.php"><a href="files/tests-phpunit-unit-database-entitymanagertest.html"><abbr title="tests/phpunit/Unit/Database/EntityManagerTest.php">EntityManagerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">94</span>
+    <span class="phpdocumentor-element-found-in__line">96</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.94" class="phpdocumentor-element-found-in__source" data-line="94" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.96" class="phpdocumentor-element-found-in__source" data-line="96" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
     </aside>
 
     
@@ -526,7 +541,7 @@
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">EXPECTED_CONNECTION_PARAMETERS</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;{&quot;wrapperClass&quot;:&quot;OCA\\\\CAFEVDB\\\\Database\\\\Connection&quot;,&quot;dbname&quot;:&quot;cafevdb&quot;,&quot;row_format&quot;:&quot;compressed&quot;,&quot;host&quot;:&quot;localhost&quot;,&quot;password&quot;:&quot;nothing&quot;,&quot;driver&quot;:&quot;pdo_mysql&quot;,&quot;user&quot;:&quot;phpunit&quot;,&quot;charset&quot;:&quot;utf8mb4&quot;,&quot;collate&quot;:&quot;utf8mb4_uca1400_ai_ci&quot;}&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;{&quot;wrapperClass&quot;:&quot;OCA\\\\CAFEVDB\\\\Database\\\\Connection&quot;,&quot;dbname&quot;:&quot;cafevdb&quot;,&#039; . &#039;&quot;row_format&quot;:&quot;compressed&quot;,&quot;host&quot;:&quot;localhost&quot;,&quot;password&quot;:&quot;nothing&quot;,&quot;driver&quot;:&quot;pdo_mysql&quot;,&#039; . &#039;&quot;user&quot;:&quot;phpunit&quot;,&quot;charset&quot;:&quot;utf8mb4&quot;,&quot;collate&quot;:&quot;utf8mb4_uca1400_ai_ci&quot;}&#039;</span>
 </code>
 
 
@@ -562,9 +577,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/EntityManagerTest.php"><a href="files/tests-phpunit-unit-database-entitymanagertest.html"><abbr title="tests/phpunit/Unit/Database/EntityManagerTest.php">EntityManagerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">76</span>
+    <span class="phpdocumentor-element-found-in__line">78</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.76" class="phpdocumentor-element-found-in__source" data-line="76" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.78" class="phpdocumentor-element-found-in__source" data-line="78" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
     </aside>
 
     
@@ -605,9 +620,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/EntityManagerTest.php"><a href="files/tests-phpunit-unit-database-entitymanagertest.html"><abbr title="tests/phpunit/Unit/Database/EntityManagerTest.php">EntityManagerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">79</span>
+    <span class="phpdocumentor-element-found-in__line">81</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.79" class="phpdocumentor-element-found-in__source" data-line="79" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.81" class="phpdocumentor-element-found-in__source" data-line="81" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">{@inheritdoc}</p>
@@ -641,9 +656,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/EntityManagerTest.php"><a href="files/tests-phpunit-unit-database-entitymanagertest.html"><abbr title="tests/phpunit/Unit/Database/EntityManagerTest.php">EntityManagerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">108</span>
+    <span class="phpdocumentor-element-found-in__line">112</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.108" class="phpdocumentor-element-found-in__source" data-line="108" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.112" class="phpdocumentor-element-found-in__source" data-line="112" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
     </aside>
 
     
@@ -676,9 +691,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/EntityManagerTest.php"><a href="files/tests-phpunit-unit-database-entitymanagertest.html"><abbr title="tests/phpunit/Unit/Database/EntityManagerTest.php">EntityManagerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">114</span>
+    <span class="phpdocumentor-element-found-in__line">118</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.114" class="phpdocumentor-element-found-in__source" data-line="114" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.118" class="phpdocumentor-element-found-in__source" data-line="118" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
     </aside>
 
     
@@ -711,9 +726,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/EntityManagerTest.php"><a href="files/tests-phpunit-unit-database-entitymanagertest.html"><abbr title="tests/phpunit/Unit/Database/EntityManagerTest.php">EntityManagerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">97</span>
+    <span class="phpdocumentor-element-found-in__line">101</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.97" class="phpdocumentor-element-found-in__source" data-line="97" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.101" class="phpdocumentor-element-found-in__source" data-line="101" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
     </aside>
 
     
@@ -746,9 +761,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/EntityManagerTest.php"><a href="files/tests-phpunit-unit-database-entitymanagertest.html"><abbr title="tests/phpunit/Unit/Database/EntityManagerTest.php">EntityManagerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">120</span>
+    <span class="phpdocumentor-element-found-in__line">124</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.120" class="phpdocumentor-element-found-in__source" data-line="120" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-EntityManagerTest.html#source-view.124" class="phpdocumentor-element-found-in__source" data-line="124" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/EntityManagerTest.php.txt"></a>
     </aside>
 
     

@@ -1,0 +1,11 @@
+<map id="metadataString" name="metadataString">
+<area shape="rect" id="Node000001" title=" " alt="" coords="603,5,725,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#afb5497452f9dbd77a2d15a9e63371239" title="Read only the seal header and recipient trailer, not its encrypted payload." alt="" coords="438,5,555,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="584,19,555,22,555,17,590,19"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#a9ff1b7694b76b5fe2e241950c36004e4" title="Inspect ownership grants and audit&#45;approved missing grants without decrypting data." alt="" coords="224,5,390,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="420,19,391,22,391,17,426,19"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#aad20a1e52394e26259d6838309afad63" title=" " alt="" coords="108,5,176,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="206,19,176,22,176,17,211,19"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#abc8416c7c07d6dfe439fa37cfa65c416" title="Include soft&#45;deleted records: the personalized views do not filter them either." alt="" coords="5,5,60,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="90,20,60,22,60,17,95,18"/>
+</map>

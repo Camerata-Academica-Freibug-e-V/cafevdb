@@ -1,20 +1,20 @@
 <map id="InstrumentInsurance" name="InstrumentInsurance">
-<area shape="rect" id="Node000001" title="InstrumentInsurance." alt="" coords="465,319,606,345"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="419,5,516,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="510,37,538,54,573,81,597,107,615,138,631,179,652,239,652,267,638,296,624,310,606,321,605,315,620,306,633,293,647,265,647,240,626,181,610,140,593,110,570,85,535,58,509,42"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html" title="Musician database entity, representing actually just any natural person, also used for non&#45;musician b..." alt="" coords="250,81,323,108"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="420,40,318,83,316,79,425,37"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician_row_access_token.html" title="MusicianRowAccessToken." alt="" coords="51,200,230,227"/>
-<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="402,33,328,50,244,73,172,101,146,117,130,133,124,149,125,167,136,200,131,199,120,168,119,149,125,131,143,113,170,96,242,68,326,45,406,30"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_insurance_rate.html" title="InsuranceRate." alt="" coords="510,200,617,227"/>
-<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="501,38,523,57,540,80,554,112,562,145,566,201,561,198,557,146,549,114,536,83,519,61,500,44"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_insurance_broker.html" title="InsuranceBroker." alt="" coords="409,81,526,108"/>
-<area shape="poly" id="edge11_Node000007_Node000002" title=" " alt="" coords="469,45,470,82,465,80,466,49"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="329,114,348,130,358,146,364,161,368,189,371,217,376,230,386,245,411,269,440,288,499,318,493,318,437,293,408,273,382,248,372,233,366,218,362,190,359,162,354,148,344,134,328,119"/>
-<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="279,121,271,142,259,158,223,184,184,202,182,197,220,180,255,154,267,139,276,125"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="5,5,122,32"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="116,35,251,80,247,83,116,40"/>
-<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="131,184,130,157,133,143,140,130,158,118,185,109,251,99,247,102,187,114,160,123,144,134,138,145,135,158,136,186"/>
-<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="550,239,539,271,536,296,536,320,532,316,531,296,534,270,546,242"/>
-<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="477,120,496,154,520,179,546,200,540,199,516,183,492,158,475,125"/>
+<area shape="rect" id="Node000001" title="InstrumentInsurance." alt="" coords="491,326,646,353"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="453,5,554,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="549,38,578,55,614,83,640,109,658,140,675,182,688,216,697,245,697,273,682,303,666,318,647,329,646,324,663,314,677,300,691,271,692,245,683,217,670,184,654,142,635,112,611,87,575,59,549,43"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html" title="Musician database entity, representing actually just any natural person, also used for non&#45;musician b..." alt="" coords="258,82,338,110"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="451,40,336,84,333,79,455,37"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician_row_access_token.html" title="MusicianRowAccessToken." alt="" coords="50,204,240,232"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="435,32,354,49,261,71,181,101,152,117,134,135,128,152,129,170,140,204,135,203,124,171,123,151,129,133,149,113,179,96,260,66,353,44,440,29"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_insurance_rate.html" title="InsuranceRate." alt="" coords="546,204,661,232"/>
+<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="540,40,562,58,580,81,595,114,602,148,606,205,602,202,597,149,590,115,576,84,559,62,539,45"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_insurance_broker.html" title="InsuranceBroker." alt="" coords="440,82,567,110"/>
+<area shape="poly" id="edge11_Node000007_Node000002" title=" " alt="" coords="505,46,506,83,501,81,502,51"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="348,115,368,132,379,148,385,164,388,193,391,222,396,236,406,251,432,276,463,295,525,325,520,325,460,300,429,280,402,254,391,238,386,223,382,194,379,165,374,151,364,136,347,120"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="292,122,284,144,271,161,233,188,193,206,191,201,231,183,267,157,279,141,288,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,5,130,33"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="123,36,260,80,256,83,123,41"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="135,189,134,160,137,146,145,132,163,120,192,111,260,100,256,103,193,116,166,125,149,136,142,148,139,161,140,190"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="587,243,573,277,570,302,569,327,565,323,564,302,568,276,583,246"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="512,122,530,157,555,182,583,204,577,203,551,186,526,161,510,127"/>
 </map>

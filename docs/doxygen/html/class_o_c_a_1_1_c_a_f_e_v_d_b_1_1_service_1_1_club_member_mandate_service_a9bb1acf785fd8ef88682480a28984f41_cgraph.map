@@ -1,0 +1,11 @@
+<map id="reconcileClubMandates" name="reconcileClubMandates">
+<area shape="rect" id="Node000001" title="Audit or repair club mandate links, optionally for a newly added participant." alt="" coords="5,65,179,93"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_participants_storage.html#acdda3cbfc62d06d7acfcebbfe23064a9" title="Link a validated club mandate without replacing a different file." alt="" coords="227,48,439,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="179,76,214,78,208,79,180,81"/>
+<area shape="rect" id="Node000003" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database.html#a500c86bb6c2ba2499fa7483b57cf0638" title="Get the name of the sub&#45;folder holding hard&#45;copies of debit&#45;mandates." alt="" coords="488,5,699,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="439,59,475,55,470,56,440,64"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_participants_storage.html#a9668cf1bb903fc979ea691bf8c4b1ff9" title="{}" alt="" coords="487,91,699,152"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="439,94,474,102,469,102,439,99"/>
+<area shape="rect" id="Node000004" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database.html#ac9a30d52a63b1426a994fc3146facfba" title=" " alt="" coords="747,14,917,58"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="699,34,735,36,729,36,700,39"/>
+</map>

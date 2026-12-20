@@ -1,23 +1,23 @@
 <map id="webPagesRPC" name="webPagesRPC">
-<area shape="rect" id="Node000001" title="Lazy getter for WebPagesRPC." alt="" coords="433,198,544,225"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a52d4fc47080c37ce1920cfe57464a005" title="Search through the list of all projects and attach those with a matching name." alt="" coords="5,21,179,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="478,182,466,148,447,107,420,67,403,50,384,37,354,23,323,14,258,8,196,13,144,22,140,18,195,8,258,3,324,9,356,18,386,32,406,46,424,64,452,104,471,146,483,184"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a78d5fc1ea75a8017deebecf23d284daa" title="Attach an existing web page to the project." alt="" coords="229,46,383,73"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="468,185,432,140,409,115,384,94,351,76,351,71,386,89,413,111,436,136,473,186"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#aa12038eee638ba2641be398e1bfac394" title="Create and add a new web&#45;page." alt="" coords="15,72,169,98"/>
-<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="460,188,426,162,384,138,330,119,274,105,171,91,169,86,275,100,331,114,386,133,429,158,465,188"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#aa27212e05f59f92aae34e8503c84f38e" title="Delete a web page." alt="" coords="229,148,382,174"/>
-<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="420,194,357,177,357,172,426,193"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#af20cdbd13525d20db3a081f26015124e" title="Set the name of all registered web&#45;pages to the canonical name, project name given." alt="" coords="227,198,384,225"/>
-<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="415,212,385,214,384,209,420,211"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a4cfe022d53c3e409b1a2593a6c17344f" title=" " alt="" coords="252,249,360,276"/>
-<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="420,231,358,251,356,246,425,229"/>
-<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a5119cd5af05d89c9c6024dd2c2ff91b0" title="Fetch all articles known to the system." alt="" coords="244,300,368,326"/>
-<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="463,234,428,264,386,290,359,301,357,297,384,285,424,260,459,236"/>
-<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#ad15677c28455f3e66d6eb065fc71eec9" title="Restore the web&#45;pages previously deleted by deleteProjectWebPage()." alt="" coords="227,350,385,377"/>
-<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="475,237,439,291,414,317,386,340,364,352,363,347,384,336,411,314,434,287,470,240"/>
-<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#aa1d1a1a30c10f3bc7f2f4cbf7bbbfce3" title=" " alt="" coords="240,401,372,428"/>
-<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="480,238,467,275,447,315,421,356,387,391,367,403,365,398,383,387,416,353,443,313,462,273,476,241"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="211,50,180,47,178,42,215,47"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="211,72,171,78,168,73,215,69"/>
+<area shape="rect" id="Node000001" title="Lazy getter for WebPagesRPC." alt="" coords="461,206,573,234"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a52d4fc47080c37ce1920cfe57464a005" title="Search through the list of all projects and attach those with a matching name." alt="" coords="5,15,194,43"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="506,190,494,156,475,114,447,75,431,58,412,44,382,29,351,19,285,9,221,10,166,17,163,13,221,5,286,4,352,14,384,24,414,39,434,54,452,71,479,112,499,154,511,192"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a78d5fc1ea75a8017deebecf23d284daa" title="Attach an existing web page to the project." alt="" coords="244,53,410,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="496,192,461,147,437,122,412,101,380,84,379,78,414,96,441,118,465,143,501,193"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#aa12038eee638ba2641be398e1bfac394" title="Create and add a new web&#45;page." alt="" coords="16,79,183,107"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="488,196,454,169,412,145,354,125,294,111,183,98,182,93,295,106,356,120,414,140,457,165,494,196"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#aa27212e05f59f92aae34e8503c84f38e" title="Delete a web page." alt="" coords="244,154,410,182"/>
+<area shape="poly" id="edge6_Node000001_Node000005" title=" " alt="" coords="447,202,381,185,380,180,452,201"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#af20cdbd13525d20db3a081f26015124e" title="Set the name of all registered web&#45;pages to the canonical name, project name given." alt="" coords="243,206,412,234"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="443,221,413,223,412,217,448,219"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a4cfe022d53c3e409b1a2593a6c17344f" title=" " alt="" coords="270,258,385,286"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="447,239,381,260,380,255,452,237"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a5119cd5af05d89c9c6024dd2c2ff91b0" title="Fetch all articles known to the system." alt="" coords="261,310,394,338"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="491,243,456,274,414,300,385,312,383,307,412,295,453,269,487,245"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#ad15677c28455f3e66d6eb065fc71eec9" title="Restore the web&#45;pages previously deleted by deleteProjectWebPage()." alt="" coords="242,362,413,390"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="503,246,467,301,442,328,414,351,391,364,389,359,412,347,439,324,463,298,498,249"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#aa1d1a1a30c10f3bc7f2f4cbf7bbbfce3" title=" " alt="" coords="260,414,394,442"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="509,247,496,285,476,326,449,368,415,403,393,416,392,411,411,399,445,364,471,323,491,283,505,250"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="227,52,189,46,187,41,232,49"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="227,80,184,86,182,81,231,76"/>
 </map>

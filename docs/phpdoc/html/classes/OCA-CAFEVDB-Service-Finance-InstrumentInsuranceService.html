@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Service\Finance\InstrumentInsuranceService
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -120,7 +119,7 @@
     
             <span class="phpdocumentor-element__extends">
             uses
-                            <a href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html"><abbr title="\OCA\CAFEVDB\Toolkit\Traits\DateTimeTrait">DateTimeTrait</abbr></a>,                             <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html"><abbr title="\OCA\CAFEVDB\Traits\ConfigTrait">ConfigTrait</abbr></a>,                             <a href="classes/OCA-CAFEVDB-Traits-EnsureEntityTrait.html"><abbr title="\OCA\CAFEVDB\Traits\EnsureEntityTrait">EnsureEntityTrait</abbr></a>,                             <a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html"><abbr title="\OCA\CAFEVDB\Traits\EntityManagerTrait">EntityManagerTrait</abbr></a>                    </span>
+                            <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\DateTimeTrait">DateTimeTrait</abbr>,                             <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html"><abbr title="\OCA\CAFEVDB\Traits\ConfigTrait">ConfigTrait</abbr></a>,                             <a href="classes/OCA-CAFEVDB-Traits-EnsureEntityTrait.html"><abbr title="\OCA\CAFEVDB\Traits\EnsureEntityTrait">EnsureEntityTrait</abbr></a>,                             <a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html"><abbr title="\OCA\CAFEVDB\Traits\EntityManagerTrait">EntityManagerTrait</abbr></a>                    </span>
     </h2>
 
 <div class="phpdocumentor-label-line">
@@ -234,7 +233,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#property_taxRate">$taxRate</a>
     <span>
-                        &nbsp;: <a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalP2S2.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></a>|null            </span>
+                        &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr>|null            </span>
 </dt>
 <dd>The insurance tax rate.</dd>
 
@@ -256,7 +255,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#method_billableInsurances">billableInsurances()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Return all insurance items which are billable to the given musician.</dd>
 
@@ -320,13 +319,13 @@ container.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_findAvailableLanguages">findAvailableLanguages()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_findAvailableLocales">findAvailableLocales()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
@@ -346,7 +345,7 @@ container.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#method_getBrokers">getBrokers()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Fetch all the insurance brokers from the data-base.</dd>
 
@@ -373,7 +372,7 @@ container.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#method_getRates">getRates()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Fetch the insurance rates of the respective brokers. For the time
 being brokers offer different rates, independent from the
@@ -383,14 +382,14 @@ Europe, World).</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#method_getTaxRate">getTaxRate()</a>
     <span>
-                                &nbsp;: <a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalP2S2.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></a>    </span>
+                                &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr>    </span>
 </dt>
 <dd>Fetch the tax rate from the TaxationStatutorySources table.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#method_insuranceFee">insuranceFee()</a>
     <span>
-                                &nbsp;: <a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalMonetary.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr></a>    </span>
+                                &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr>    </span>
 </dt>
 <dd>Compute the annual insurance fee for the respective musician up
 to the year containing the given date.</dd>
@@ -411,7 +410,7 @@ to the year containing the given date.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#method_musicianOverview">musicianOverview()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Generate an overview table to the respective musician. This is
 meant for back-report to the musician, so we do not need all
@@ -487,7 +486,7 @@ returned as string.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_classMetadata">classMetadata()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Obtain the class meta-data for the given or most recently used
 entity class.</dd>
@@ -502,7 +501,7 @@ entity class.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_columnNames">columnNames()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Obtain the column names of the currently used database entity.</dd>
 
@@ -518,22 +517,6 @@ entity class.</dd>
                                 &nbsp;: bool    </span>
 </dt>
 <dd>Forward to EntityManager::contains().</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html#method_convertToDateTime">convertToDateTime()</a>
-    <span>
-                                &nbsp;: <abbr title="\DateTimeImmutable">DateTimeImmutable</abbr>|null    </span>
-</dt>
-<dd>Convert the given argument to a DateTimeImmutable object. allowed are
-timestamps, other DateTimeInterface instances and strings which are
-understood by the constructor or DateTimeImmutable (see PHP manual).</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html#method_convertToTimezoneDate">convertToTimezoneDate()</a>
-    <span>
-                                &nbsp;: <abbr title="\DateTimeImmutable">DateTimeImmutable</abbr>    </span>
-</dt>
-<dd>Reinterprete the date portion of a \DateTimeInterface object at time 00:00:00 in another time-zone.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_count">count()</a>
@@ -652,13 +635,6 @@ key matches our key, then we accept the key.</dd>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html#method_ensureDate">ensureDate()</a>
-    <span>
-                                &nbsp;: <abbr title="\DateTimeInterface">DateTimeInterface</abbr>    </span>
-</dt>
-<dd>Ensure a valid date.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-EnsureEntityTrait.html#method_ensureMusician">ensureMusician()</a>
     <span>
                                 &nbsp;: null|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-Musician.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Musician">Musician</abbr></a>    </span>
@@ -690,14 +666,14 @@ otherwise fetch the project, repectively generate a reference.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_findAll">findAll()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Finds all entities in the repository.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_findBy">findBy()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Finds entities by a set of criteria.</dd>
 
@@ -783,15 +759,6 @@ using the default time-zone if none is specified.</dd>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html#method_getCurrentDate">getCurrentDate()</a>
-    <span>
-                                &nbsp;: <abbr title="\DateTimeImmutable">DateTimeImmutable</abbr>    </span>
-</dt>
-<dd>Return the current date according to the given or the current user&#039;s
-timezone and return it as DateTime object at midnight according to the
-timeozone.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_getDatabaseRepository">getDatabaseRepository()</a>
     <span>
                                 &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\Doctrine\ORM\EntityRepository">EntityRepository</abbr>    </span>
@@ -804,6 +771,12 @@ timeozone.</dd>
                                 &nbsp;: <abbr title="\DateTimeZone">DateTimeZone</abbr>    </span>
 </dt>
 <dd>Get the current timezone</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDebitMandatesPath">getDebitMandatesPath()</a>
+    <span>
+                                &nbsp;: null|string    </span>
+</dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDocumentTemplatesPath">getDocumentTemplatesPath()</a>
@@ -845,7 +818,7 @@ timeozone.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getGroupSubAdmins">getGroupSubAdmins()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Return all the sub-admins of the given or the configured orchestra group.</dd>
 
@@ -869,13 +842,19 @@ timeozone.</dd>
 <dd>Return the locale.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getOutBoxFolderPath">getOutBoxFolderPath()</a>
+    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoBoxFolderPath">getPoBoxFolderPath()</a>
     <span>
                                 &nbsp;: null|string    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPostBoxFolderPath">getPostBoxFolderPath()</a>
+    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoInBoxFolderPath">getPoInBoxFolderPath()</a>
+    <span>
+                                &nbsp;: null|string    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoOutBoxFolderPath">getPoOutBoxFolderPath()</a>
     <span>
                                 &nbsp;: null|string    </span>
 </dt>
@@ -1039,13 +1018,13 @@ dedicated sub-admin group.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_localeCountryNames">localeCountryNames()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_localeLanguageNames">localeLanguageNames()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
@@ -1242,7 +1221,7 @@ transformations.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#method_yearFraction">yearFraction()</a>
     <span>
-                                &nbsp;: <a href="classes/OCA-CAFEVDB-Toolkit-Common-RationalNumber.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\RationalNumber">RationalNumber</abbr></a>    </span>
+                                &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\RationalNumber">RationalNumber</abbr>    </span>
 </dt>
 <dd>Compute the fraction (possibly larger than 1) of the annual insurance
 fees given $startDate and $dueDate. The actual fraction may be
@@ -1668,7 +1647,7 @@ larger than 1 if the distance to $dueDate is larger than a year.</dd>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalP2S2.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></a>|null</span>
+            <span class="phpdocumentor-signature__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr>|null</span>
     <span class="phpdocumentor-signature__name">$taxRate</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -1778,7 +1757,7 @@ larger than 1 if the distance to $dueDate is larger than a year.</dd>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">billableInsurances</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int|string|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-Musician.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Musician">Musician</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$musicianOrId</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">null|string|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-InsuranceBroker.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\InsuranceBroker">InsuranceBroker</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$broker</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">billableInsurances</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int|string|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-Musician.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Musician">Musician</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$musicianOrId</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">null|string|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-InsuranceBroker.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\InsuranceBroker">InsuranceBroker</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$broker</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1812,7 +1791,7 @@ otherwise only for the given one.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -1952,9 +1931,9 @@ container.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1021</span>
+    <span class="phpdocumentor-element-found-in__line">1059</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1021" class="phpdocumentor-element-found-in__source" data-line="1021" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1059" class="phpdocumentor-element-found-in__source" data-line="1059" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return the currency code for the locale.</p>
@@ -2002,9 +1981,9 @@ container.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1033</span>
+    <span class="phpdocumentor-element-found-in__line">1071</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1033" class="phpdocumentor-element-found-in__source" data-line="1033" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1071" class="phpdocumentor-element-found-in__source" data-line="1071" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return the currency symbol for the locale.</p>
@@ -2258,15 +2237,15 @@ insurance-period in the next year.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">985</span>
+    <span class="phpdocumentor-element-found-in__line">1023</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.985" class="phpdocumentor-element-found-in__source" data-line="985" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1023" class="phpdocumentor-element-found-in__source" data-line="1023" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">findAvailableLanguages</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$app</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'core'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">findAvailableLanguages</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$app</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'core'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2305,7 +2284,7 @@ insurance-period in the next year.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -2323,15 +2302,15 @@ insurance-period in the next year.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">995</span>
+    <span class="phpdocumentor-element-found-in__line">1033</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.995" class="phpdocumentor-element-found-in__source" data-line="995" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1033" class="phpdocumentor-element-found-in__source" data-line="1033" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">findAvailableLocales</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">findAvailableLocales</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2358,7 +2337,7 @@ insurance-period in the next year.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -2376,9 +2355,9 @@ insurance-period in the next year.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1063</span>
+    <span class="phpdocumentor-element-found-in__line">1101</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1063" class="phpdocumentor-element-found-in__source" data-line="1063" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1101" class="phpdocumentor-element-found-in__source" data-line="1101" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Convert a float value in the given or default locale.</p>
@@ -2501,7 +2480,7 @@ insurance-period in the next year.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getBrokers</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">getBrokers</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2514,7 +2493,7 @@ insurance-period in the next year.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>An array indexed by the short name of the broker.</p>
 </section>
@@ -2666,9 +2645,9 @@ letter.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">832</span>
+    <span class="phpdocumentor-element-found-in__line">870</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.832" class="phpdocumentor-element-found-in__source" data-line="832" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.870" class="phpdocumentor-element-found-in__source" data-line="870" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -2721,7 +2700,7 @@ Europe, World).</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getRates</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$translate</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$nested</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">getRates</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$translate</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$nested</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2766,7 +2745,7 @@ to return a nested array</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>Depending on argument $nested.</p>
 </section>
@@ -2797,7 +2776,7 @@ to return a nested array</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getTaxRate</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalP2S2.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">getTaxRate</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2810,7 +2789,7 @@ to return a nested array</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalP2S2.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></a></span>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalP2S2">DecimalRationalP2S2</abbr></span>
             </section>
 
 </article>
@@ -2838,7 +2817,7 @@ to the year containing the given date.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">insuranceFee</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-Musician.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Musician">Musician</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$musicianOrId</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">null|string|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-InsuranceBroker.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\InsuranceBroker">InsuranceBroker</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$broker</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|<abbr title="\DateTimeImmutable">DateTimeImmutable</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$date</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|array&nbsp;</span><span class="phpdocumentor-signature__argument__reference-operator">&amp;</span><span class="phpdocumentor-signature__argument__name">$dueInterval</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalMonetary.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">insuranceFee</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-Musician.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Musician">Musician</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$musicianOrId</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">null|string|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-InsuranceBroker.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\InsuranceBroker">InsuranceBroker</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$broker</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|<abbr title="\DateTimeImmutable">DateTimeImmutable</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$date</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__reference-operator">&amp;</span><span class="phpdocumentor-signature__argument__name">$dueInterval</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2882,7 +2861,7 @@ otherwise only for the given one.</p>
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$dueInterval</span>
-                : <span class="phpdocumentor-argument-list__argument__type">null|array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|array&lt;string|int, mixed&gt;</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Return the minimum and maximum due dates
@@ -2898,7 +2877,7 @@ found for the musician.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalMonetary.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr></a></span>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr></span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>Insurance fees computed.</p>
 </section>
@@ -2959,9 +2938,9 @@ found for the musician.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1047</span>
+    <span class="phpdocumentor-element-found-in__line">1085</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1047" class="phpdocumentor-element-found-in__source" data-line="1047" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1085" class="phpdocumentor-element-found-in__source" data-line="1085" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Convert $value to a currency value in the given or default locale.</p>
@@ -3027,7 +3006,7 @@ fields. We include</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">musicianOverview</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-Musician.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Musician">Musician</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$musicianOrId</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|string|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-InsuranceBroker.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\InsuranceBroker">InsuranceBroker</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$broker</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|<abbr title="\DateTimeImmutable">DateTimeImmutable</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$date</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">musicianOverview</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-Musician.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Musician">Musician</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$musicianOrId</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|string|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-InsuranceBroker.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\InsuranceBroker">InsuranceBroker</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$broker</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|<abbr title="\DateTimeImmutable">DateTimeImmutable</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$date</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3089,7 +3068,7 @@ otherwise only for the given one.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -3117,7 +3096,7 @@ file-name for the exported PDFs.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">musicianOverviewFileName</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$overview</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+                    <span class="phpdocumentor-signature__name">musicianOverviewFileName</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$overview</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3127,7 +3106,7 @@ file-name for the exported PDFs.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$overview</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>As computed by musicianOverview().</p>
@@ -3172,7 +3151,7 @@ returned as string.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">musicianOverviewLetter</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$overview</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$format</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'application/pdf'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+                    <span class="phpdocumentor-signature__name">musicianOverviewLetter</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$overview</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$format</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'application/pdf'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3182,7 +3161,7 @@ returned as string.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$overview</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Data returned from InstrumentInsuranceService::musicianOverview().</p>
@@ -3302,9 +3281,9 @@ returned as string.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1009</span>
+    <span class="phpdocumentor-element-found-in__line">1047</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1009" class="phpdocumentor-element-found-in__source" data-line="1009" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1047" class="phpdocumentor-element-found-in__source" data-line="1047" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Transliterate the given string to the given or default locale</p>
@@ -3476,9 +3455,9 @@ returned as string.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">943</span>
+    <span class="phpdocumentor-element-found-in__line">981</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.943" class="phpdocumentor-element-found-in__source" data-line="943" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.981" class="phpdocumentor-element-found-in__source" data-line="981" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -3603,7 +3582,7 @@ entity class.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">classMetadata</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">classMetadata</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3628,7 +3607,7 @@ entity class.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>The class meta-data</p>
 </section>
@@ -3695,7 +3674,7 @@ entity class.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">columnNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">columnNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3720,7 +3699,7 @@ entity class.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>The column names.</p>
 </section>
@@ -3837,130 +3816,6 @@ entity class.</p>
         class="phpdocumentor-element
             -method
             -protected
-                                    -static                    "
->
-    <h4 class="phpdocumentor-element__name" id="method_convertToDateTime">
-        convertToDateTime()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html#method_convertToDateTime" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/DateTimeTrait.php"><a href="files/lib-toolkit-traits-datetimetrait.html"><abbr title="lib/Toolkit/Traits/DateTimeTrait.php">DateTimeTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">60</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.60" class="phpdocumentor-element-found-in__source" data-line="60" data-modal="source-view" data-src="files/lib/Toolkit/Traits/DateTimeTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Convert the given argument to a DateTimeImmutable object. allowed are
-timestamps, other DateTimeInterface instances and strings which are
-understood by the constructor or DateTimeImmutable (see PHP manual).</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">convertToDateTime</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">null|string|int|float|<abbr title="\DateTimeInterface">DateTimeInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dateTime</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\DateTimeImmutable">DateTimeImmutable</abbr>|null</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$dateTime</span>
-                : <span class="phpdocumentor-argument-list__argument__type">null|string|int|float|<abbr title="\DateTimeInterface">DateTimeInterface</abbr></span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\DateTimeImmutable">DateTimeImmutable</abbr>|null</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -protected
-                                    -static                    "
->
-    <h4 class="phpdocumentor-element__name" id="method_convertToTimezoneDate">
-        convertToTimezoneDate()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html#method_convertToTimezoneDate" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/DateTimeTrait.php"><a href="files/lib-toolkit-traits-datetimetrait.html"><abbr title="lib/Toolkit/Traits/DateTimeTrait.php">DateTimeTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">96</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.96" class="phpdocumentor-element-found-in__source" data-line="96" data-modal="source-view" data-src="files/lib/Toolkit/Traits/DateTimeTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Reinterprete the date portion of a \DateTimeInterface object at time 00:00:00 in another time-zone.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">convertToTimezoneDate</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\DateTimeInterface">DateTimeInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$date</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|<abbr title="\DateTimeZone">DateTimeZone</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$timeZone</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\DateTimeImmutable">DateTimeImmutable</abbr></span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$date</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\DateTimeInterface">DateTimeInterface</abbr></span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$timeZone</span>
-                : <span class="phpdocumentor-argument-list__argument__type">null|<abbr title="\DateTimeZone">DateTimeZone</abbr></span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-    <h5 class="phpdocumentor-tag-list__heading" id="method_convertToTimezoneDate_tags">
-        Tags
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html#method_convertToTimezoneDate_tags" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h5>
-    <dl class="phpdocumentor-tag-list">
-                    <dt class="phpdocumentor-tag-list__entry">
-                <span class="phpdocumentor-tag__name">todo</span>
-            </dt>
-                            <dd class="phpdocumentor-tag-list__definition">
-                                                                                                            <section class="phpdocumentor-description"><p>Rework time-zone stuff.</p>
-</section>
-
-                                    </dd>
-                        </dl>
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\DateTimeImmutable">DateTimeImmutable</abbr></span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -protected
                                                         "
 >
     <h4 class="phpdocumentor-element__name" id="method_count">
@@ -3980,7 +3835,7 @@ understood by the constructor or DateTimeImmutable (see PHP manual).</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">count</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criteria</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
+                    <span class="phpdocumentor-signature__name">count</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criteria</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3990,7 +3845,7 @@ understood by the constructor or DateTimeImmutable (see PHP manual).</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$criteria</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -4224,7 +4079,7 @@ understood by the constructor or DateTimeImmutable (see PHP manual).</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">criteriaWhere</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$arrayCriteria</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\Criteria">Criteria</abbr></span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">criteriaWhere</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$arrayCriteria</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\Criteria">Criteria</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -4234,7 +4089,7 @@ understood by the constructor or DateTimeImmutable (see PHP manual).</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$arrayCriteria</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -4279,9 +4134,9 @@ understood by the constructor or DateTimeImmutable (see PHP manual).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1190</span>
+    <span class="phpdocumentor-element-found-in__line">1230</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1190" class="phpdocumentor-element-found-in__source" data-line="1190" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1230" class="phpdocumentor-element-found-in__source" data-line="1230" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -4318,9 +4173,9 @@ understood by the constructor or DateTimeImmutable (see PHP manual).</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">869</span>
+    <span class="phpdocumentor-element-found-in__line">907</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.869" class="phpdocumentor-element-found-in__source" data-line="869" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.907" class="phpdocumentor-element-found-in__source" data-line="907" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -4840,56 +4695,6 @@ key matches our key, then we accept the key.</p>
         class="phpdocumentor-element
             -method
             -protected
-                                    -static                    "
->
-    <h4 class="phpdocumentor-element__name" id="method_ensureDate">
-        ensureDate()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html#method_ensureDate" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/DateTimeTrait.php"><a href="files/lib-toolkit-traits-datetimetrait.html"><abbr title="lib/Toolkit/Traits/DateTimeTrait.php">DateTimeTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">46</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.46" class="phpdocumentor-element-found-in__source" data-line="46" data-modal="source-view" data-src="files/lib/Toolkit/Traits/DateTimeTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Ensure a valid date.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">ensureDate</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">null|<abbr title="\DateTimeInterface">DateTimeInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dateTime</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\DateTimeInterface">DateTimeInterface</abbr></span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$dateTime</span>
-                : <span class="phpdocumentor-argument-list__argument__type">null|<abbr title="\DateTimeInterface">DateTimeInterface</abbr></span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\DateTimeInterface">DateTimeInterface</abbr></span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -protected
                                                         "
 >
     <h4 class="phpdocumentor-element__name" id="method_ensureMusician">
@@ -5120,7 +4925,7 @@ otherwise fetch the project, repectively generate a reference.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">findAll</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">findAll</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -5143,7 +4948,7 @@ otherwise fetch the project, repectively generate a reference.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>The entities.</p>
 </section>
@@ -5174,7 +4979,7 @@ otherwise fetch the project, repectively generate a reference.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">findBy</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criteria</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$orderBy</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$limit</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$offset</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">findBy</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criteria</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$orderBy</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$limit</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$offset</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -5184,14 +4989,14 @@ otherwise fetch the project, repectively generate a reference.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$criteria</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$orderBy</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array|null</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;|null</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -5218,7 +5023,7 @@ otherwise fetch the project, repectively generate a reference.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>The objects.</p>
 </section>
@@ -5330,7 +5135,7 @@ otherwise fetch the project, repectively generate a reference.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">findOneBy</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criteria</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$orderBy</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">object|null</span></code>
+                    <span class="phpdocumentor-signature__name">findOneBy</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criteria</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$orderBy</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">object|null</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -5340,14 +5145,14 @@ otherwise fetch the project, repectively generate a reference.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$criteria</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$orderBy</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array|null</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;|null</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -5391,7 +5196,7 @@ otherwise fetch the project, repectively generate a reference.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">flush</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|object|array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entity</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$useTransaction</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">flush</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|object|array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entity</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$useTransaction</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -5406,7 +5211,7 @@ flush is called.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$entity</span>
-                : <span class="phpdocumentor-argument-list__argument__type">null|object|array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|object|array&lt;string|int, mixed&gt;</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -5463,9 +5268,9 @@ makes use of optimistic locking fails.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">887</span>
+    <span class="phpdocumentor-element-found-in__line">925</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.887" class="phpdocumentor-element-found-in__source" data-line="887" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.925" class="phpdocumentor-element-found-in__source" data-line="925" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Work around NC annoyingly not accepting \DateTimeInterface</p>
@@ -5534,9 +5339,9 @@ makes use of optimistic locking fails.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">916</span>
+    <span class="phpdocumentor-element-found-in__line">954</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.916" class="phpdocumentor-element-found-in__source" data-line="916" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.954" class="phpdocumentor-element-found-in__source" data-line="954" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Work around NC annoyingly not accepting \DateTimeInterface</p>
@@ -5612,9 +5417,9 @@ makes use of optimistic locking fails.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1114</span>
+    <span class="phpdocumentor-element-found-in__line">1152</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1114" class="phpdocumentor-element-found-in__source" data-line="1114" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1152" class="phpdocumentor-element-found-in__source" data-line="1152" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Format the given date according to $format and $timeZone to a
@@ -5678,9 +5483,9 @@ using the default time-zone if none is specified.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1136</span>
+    <span class="phpdocumentor-element-found-in__line">1176</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1136" class="phpdocumentor-element-found-in__source" data-line="1136" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1176" class="phpdocumentor-element-found-in__source" data-line="1176" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -5924,58 +5729,6 @@ using the default time-zone if none is specified.</p>
         class="phpdocumentor-element
             -method
             -protected
-                                    -static                    "
->
-    <h4 class="phpdocumentor-element__name" id="method_getCurrentDate">
-        getCurrentDate()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html#method_getCurrentDate" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/DateTimeTrait.php"><a href="files/lib-toolkit-traits-datetimetrait.html"><abbr title="lib/Toolkit/Traits/DateTimeTrait.php">DateTimeTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">115</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.115" class="phpdocumentor-element-found-in__source" data-line="115" data-modal="source-view" data-src="files/lib/Toolkit/Traits/DateTimeTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Return the current date according to the given or the current user&#039;s
-timezone and return it as DateTime object at midnight according to the
-timeozone.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">getCurrentDate</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type"><abbr title="\DateTimeZone">DateTimeZone</abbr>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$timeZone</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\DateTimeImmutable">DateTimeImmutable</abbr></span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$timeZone</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\DateTimeZone">DateTimeZone</abbr>|null</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\DateTimeImmutable">DateTimeImmutable</abbr></span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -protected
                                                         "
 >
     <h4 class="phpdocumentor-element__name" id="method_getDatabaseRepository">
@@ -6041,9 +5794,9 @@ database entity.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">844</span>
+    <span class="phpdocumentor-element-found-in__line">882</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.844" class="phpdocumentor-element-found-in__source" data-line="844" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.882" class="phpdocumentor-element-found-in__source" data-line="882" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Get the current timezone</p>
@@ -6074,6 +5827,49 @@ database entity.</p>
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
         <span class="phpdocumentor-signature__response_type"><abbr title="\DateTimeZone">DateTimeZone</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getDebitMandatesPath">
+        getDebitMandatesPath()
+        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDebitMandatesPath" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">824</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.824" class="phpdocumentor-element-found-in__source" data-line="824" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">getDebitMandatesPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">null|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>The finance debit-mandates folder path.</p>
+</section>
+
             </section>
 
 </article>
@@ -6159,9 +5955,9 @@ dirname part of the path.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">791</span>
+    <span class="phpdocumentor-element-found-in__line">795</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.791" class="phpdocumentor-element-found-in__source" data-line="791" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.795" class="phpdocumentor-element-found-in__source" data-line="795" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -6376,7 +6172,7 @@ donationreceipts.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">getGroupSubAdmins</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$groupId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">getGroupSubAdmins</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$groupId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -6401,7 +6197,7 @@ donationreceipts.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -6419,9 +6215,9 @@ donationreceipts.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">805</span>
+    <span class="phpdocumentor-element-found-in__line">811</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.805" class="phpdocumentor-element-found-in__source" data-line="805" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.811" class="phpdocumentor-element-found-in__source" data-line="811" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -6463,9 +6259,9 @@ sent-out invoices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">953</span>
+    <span class="phpdocumentor-element-found-in__line">991</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.953" class="phpdocumentor-element-found-in__source" data-line="953" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.991" class="phpdocumentor-element-found-in__source" data-line="991" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -6512,9 +6308,9 @@ sent-out invoices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">937</span>
+    <span class="phpdocumentor-element-found-in__line">975</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.937" class="phpdocumentor-element-found-in__source" data-line="937" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.975" class="phpdocumentor-element-found-in__source" data-line="975" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return the locale.</p>
@@ -6554,23 +6350,23 @@ sent-out invoices.</p>
             -protected
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_getOutBoxFolderPath">
-        getOutBoxFolderPath()
-        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getOutBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_getPoBoxFolderPath">
+        getPoBoxFolderPath()
+        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">826</span>
+    <span class="phpdocumentor-element-found-in__line">840</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.826" class="phpdocumentor-element-found-in__source" data-line="826" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.840" class="phpdocumentor-element-found-in__source" data-line="840" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">getOutBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+                    <span class="phpdocumentor-signature__name">getPoBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -6585,7 +6381,8 @@ sent-out invoices.</p>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
         <span class="phpdocumentor-signature__response_type">null|string</span>
                     &mdash;
-                <section class="phpdocumentor-description"><p>Return the full path to the outgoing postbox folder.</p>
+                <section class="phpdocumentor-description"><p>Return the full path to the post-box folder which
+contains the incoming and outgoing sub-folders.</p>
 </section>
 
             </section>
@@ -6597,23 +6394,23 @@ sent-out invoices.</p>
             -protected
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_getPostBoxFolderPath">
-        getPostBoxFolderPath()
-        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPostBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_getPoInBoxFolderPath">
+        getPoInBoxFolderPath()
+        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoInBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">818</span>
+    <span class="phpdocumentor-element-found-in__line">848</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.818" class="phpdocumentor-element-found-in__source" data-line="818" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.848" class="phpdocumentor-element-found-in__source" data-line="848" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">getPostBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+                    <span class="phpdocumentor-signature__name">getPoInBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -6629,6 +6426,49 @@ sent-out invoices.</p>
         <span class="phpdocumentor-signature__response_type">null|string</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>Return the full path to incoming post-box folder.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getPoOutBoxFolderPath">
+        getPoOutBoxFolderPath()
+        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoOutBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">860</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.860" class="phpdocumentor-element-found-in__source" data-line="860" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">getPoOutBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">null|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Return the full path to the outgoing postbox folder.</p>
 </section>
 
             </section>
@@ -6896,9 +6736,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1208</span>
+    <span class="phpdocumentor-element-found-in__line">1248</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1208" class="phpdocumentor-element-found-in__source" data-line="1208" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1248" class="phpdocumentor-element-found-in__source" data-line="1248" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Forward to OCP\IConfig::getSystemValue().</p>
@@ -6949,9 +6789,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1222</span>
+    <span class="phpdocumentor-element-found-in__line">1262</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1222" class="phpdocumentor-element-found-in__source" data-line="1222" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1262" class="phpdocumentor-element-found-in__source" data-line="1262" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Forward to OCP\IConfig::getSystemValueBool().</p>
@@ -7006,9 +6846,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1236</span>
+    <span class="phpdocumentor-element-found-in__line">1276</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1236" class="phpdocumentor-element-found-in__source" data-line="1236" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1276" class="phpdocumentor-element-found-in__source" data-line="1276" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Forward to OCP\IConfig::getSystemValueInt()</p>
@@ -7063,9 +6903,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1250</span>
+    <span class="phpdocumentor-element-found-in__line">1290</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1250" class="phpdocumentor-element-found-in__source" data-line="1250" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1290" class="phpdocumentor-element-found-in__source" data-line="1290" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Forward to OCP\IConfig::getSystemValueString().</p>
@@ -7163,9 +7003,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">777</span>
+    <span class="phpdocumentor-element-found-in__line">779</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.777" class="phpdocumentor-element-found-in__source" data-line="777" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.779" class="phpdocumentor-element-found-in__source" data-line="779" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -7207,9 +7047,9 @@ exemption notices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1120</span>
+    <span class="phpdocumentor-element-found-in__line">1158</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1120" class="phpdocumentor-element-found-in__source" data-line="1120" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1158" class="phpdocumentor-element-found-in__source" data-line="1158" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -7250,9 +7090,9 @@ exemption notices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">856</span>
+    <span class="phpdocumentor-element-found-in__line">894</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.856" class="phpdocumentor-element-found-in__source" data-line="856" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.894" class="phpdocumentor-element-found-in__source" data-line="894" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return the current time-zone string</p>
@@ -7590,9 +7430,9 @@ exemption notices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1081</span>
+    <span class="phpdocumentor-element-found-in__line">1119</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1081" class="phpdocumentor-element-found-in__source" data-line="1081" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1119" class="phpdocumentor-element-found-in__source" data-line="1119" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Format a bytes value with &quot;readable&quot; postfix.</p>
@@ -7871,15 +7711,15 @@ dedicated sub-admin group.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">963</span>
+    <span class="phpdocumentor-element-found-in__line">1001</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.963" class="phpdocumentor-element-found-in__source" data-line="963" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1001" class="phpdocumentor-element-found-in__source" data-line="1001" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">localeCountryNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$locale</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">localeCountryNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$locale</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -7902,7 +7742,7 @@ dedicated sub-admin group.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -7920,15 +7760,15 @@ dedicated sub-admin group.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">973</span>
+    <span class="phpdocumentor-element-found-in__line">1011</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.973" class="phpdocumentor-element-found-in__source" data-line="973" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1011" class="phpdocumentor-element-found-in__source" data-line="1011" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">localeLanguageNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$locale</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">localeLanguageNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$locale</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -7951,7 +7791,7 @@ dedicated sub-admin group.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -8777,9 +8617,9 @@ or not. This parameter is ignored if $flush is false.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1263</span>
+    <span class="phpdocumentor-element-found-in__line">1303</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1263" class="phpdocumentor-element-found-in__source" data-line="1263" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1303" class="phpdocumentor-element-found-in__source" data-line="1303" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Check whether the current config-setting for debug contains the provided
@@ -8828,9 +8668,9 @@ flags.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1130</span>
+    <span class="phpdocumentor-element-found-in__line">1170</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1130" class="phpdocumentor-element-found-in__source" data-line="1130" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1170" class="phpdocumentor-element-found-in__source" data-line="1170" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Finally this is a wrapper around time_sleep_until()</p>
@@ -9065,9 +8905,9 @@ exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1096</span>
+    <span class="phpdocumentor-element-found-in__line">1134</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1096" class="phpdocumentor-element-found-in__source" data-line="1096" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1134" class="phpdocumentor-element-found-in__source" data-line="1134" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Call ConfigConstants::formatTimeStamp() with the current date and time.</p>
@@ -9122,9 +8962,9 @@ exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1172</span>
+    <span class="phpdocumentor-element-found-in__line">1212</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1172" class="phpdocumentor-element-found-in__source" data-line="1172" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1212" class="phpdocumentor-element-found-in__source" data-line="1212" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -9161,9 +9001,9 @@ exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1149</span>
+    <span class="phpdocumentor-element-found-in__line">1189</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1149" class="phpdocumentor-element-found-in__source" data-line="1149" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-InstrumentInsuranceService.html#source-view.1189" class="phpdocumentor-element-found-in__source" data-line="1189" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Search for translation variants by trying several camel-case
@@ -9456,7 +9296,7 @@ larger than 1 if the distance to $dueDate is larger than a year.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">yearFraction</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\DateTimeInterface">DateTimeInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$insuranceStart</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">null|<abbr title="\DateTimeInterface">DateTimeInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$insuranceEnd</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\DateTimeInterface">DateTimeInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dueDate</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Toolkit-Common-RationalNumber.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\RationalNumber">RationalNumber</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">yearFraction</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\DateTimeInterface">DateTimeInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$insuranceStart</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">null|<abbr title="\DateTimeInterface">DateTimeInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$insuranceEnd</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\DateTimeInterface">DateTimeInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dueDate</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\RationalNumber">RationalNumber</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -9505,7 +9345,7 @@ insurance year for this contract.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Toolkit-Common-RationalNumber.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\RationalNumber">RationalNumber</abbr></a></span>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\RationalNumber">RationalNumber</abbr></span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>Fraction with denominator 12 (full months)</p>
 </section>
@@ -9690,8 +9530,6 @@ insurance year for this contract.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_columnNames">columnNames()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_computeHash">computeHash()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_containsEntity">containsEntity()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html#method_convertToDateTime">convertToDateTime()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html#method_convertToTimezoneDate">convertToTimezoneDate()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_count">count()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_createNamedQuery">createNamedQuery()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_createQuery">createQuery()</a></li>
@@ -9709,7 +9547,6 @@ insurance year for this contract.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_encrypt">encrypt()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_encryptionKeyValid">encryptionKeyValid()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_encryptionService">encryptionService()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html#method_ensureDate">ensureDate()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-EnsureEntityTrait.html#method_ensureMusician">ensureMusician()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-EnsureEntityTrait.html#method_ensureProject">ensureProject()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_expr">expr()</a></li>
@@ -9728,9 +9565,9 @@ insurance year for this contract.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getBankTransactionsPath">getBankTransactionsPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getClubMembersProjectId">getClubMembersProjectId()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getClubMembersProjectName">getClubMembersProjectName()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-DateTimeTrait.html#method_getCurrentDate">getCurrentDate()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_getDatabaseRepository">getDatabaseRepository()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDateTimeZone">getDateTimeZone()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDebitMandatesPath">getDebitMandatesPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDocumentTemplatesPath">getDocumentTemplatesPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDonationReceiptsPath">getDonationReceiptsPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getExcutiveBoardProjectName">getExcutiveBoardProjectName()</a></li>
@@ -9741,8 +9578,9 @@ insurance year for this contract.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getInvoicesPath">getInvoicesPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getLanguage">getLanguage()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getLocale">getLocale()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getOutBoxFolderPath">getOutBoxFolderPath()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPostBoxFolderPath">getPostBoxFolderPath()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoBoxFolderPath">getPoBoxFolderPath()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoInBoxFolderPath">getPoInBoxFolderPath()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoOutBoxFolderPath">getPoOutBoxFolderPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getProjectBalancesPath">getProjectBalancesPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getProjectsFolderPath">getProjectsFolderPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_getReference">getReference()</a></li>

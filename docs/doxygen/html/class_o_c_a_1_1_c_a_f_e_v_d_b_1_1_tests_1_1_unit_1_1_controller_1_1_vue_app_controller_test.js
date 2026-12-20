@@ -1,4 +1,5 @@
 var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_vue_app_controller_test =
 [
-    [ "testConstruction", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_vue_app_controller_test.html#a2fa911896ef15761c0f88db106eb91fb", null ]
+    [ "testConstruction", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_vue_app_controller_test.html#a2fa911896ef15761c0f88db106eb91fb", null ],
+    [ "testTransactionsTooltipContainsAqBankingLink", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_vue_app_controller_test.html#a55f444f4d27970d884d4a18a0d5bf129", null ]
 ];

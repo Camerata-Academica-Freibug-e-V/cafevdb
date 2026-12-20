@@ -1,5 +1,5 @@
 <map id="DatabaseRollbackOnlyException" name="DatabaseRollbackOnlyException">
-<area shape="rect" id="Node000001" title="Maybe thrown if &quot;rollback&#45;only&quot; is detected." alt="" coords="5,80,219,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="44,5,180,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,46,114,81,110,78,110,50"/>
+<area shape="rect" id="Node000001" title="Maybe thrown if &quot;rollback&#45;only&quot; is detected." alt="" coords="5,81,239,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="48,5,196,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,47,124,82,120,79,120,51"/>
 </map>

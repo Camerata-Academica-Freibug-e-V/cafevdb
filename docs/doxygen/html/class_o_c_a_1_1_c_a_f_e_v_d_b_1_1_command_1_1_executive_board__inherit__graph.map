@@ -1,5 +1,5 @@
 <map id="ExecutiveBoard" name="ExecutiveBoard">
-<area shape="rect" id="Node000001" title="Sanitize some stuff for the members of the management board:" alt="" coords="5,80,119,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="21,5,103,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,46,65,80,59,79,60,50"/>
+<area shape="rect" id="Node000001" title="Sanitize some stuff for the members of the management board:" alt="" coords="5,81,128,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="22,5,111,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,47,69,81,64,80,65,51"/>
 </map>

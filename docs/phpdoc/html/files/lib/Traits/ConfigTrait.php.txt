@@ -58,7 +58,7 @@ use OCA\CAFEVDB\Settings\ConfigConstants;
  */
 trait ConfigTrait
 {
-  use \OCA\CAFEVDB\Toolkit\Traits\LoggerTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\LoggerTrait;
 
   /** @var ConfigService */
   protected ConfigService $configService;
@@ -766,6 +766,8 @@ trait ConfigTrait
     if (empty($financeFolder)) {
       return null;
     }
+    // TRANSLATORS: This is the name of the sub-folder inside the
+    // TRANSLATORS: orchestra/finance/ folder containing tax authority data.
     $taxAuthoritiesFolder = $this->appL10n()->t('tax-authorities');
     return $financeFolder . Constants::PATH_SEP . $taxAuthoritiesFolder;
   }
@@ -780,6 +782,8 @@ trait ConfigTrait
     if (empty($taxAuthoritiesFolder)) {
       return null;
     }
+    // TRANSLATORS: This is the name of the sub-folder inside the
+    // TRANSLATORS: tax-authorities/ folder containing tax exemption notices.
     $taxExemptionNoticesFolder = $this->appL10n()->t('exemption-notices');
     return $taxAuthoritiesFolder . Constants::PATH_SEP . $taxExemptionNoticesFolder;
   }
@@ -794,6 +798,8 @@ trait ConfigTrait
     if (empty($taxAuthoritiesFolder)) {
       return null;
     }
+    // TRANSLATORS: This is the name of the sub-folder inside the
+    // TRANSLATORS: tax-authorities/ folder containing sent-out donation receipts.
     $donationReceiptsFolder = $this->appL10n()->t('donation-receipts');
     return $taxAuthoritiesFolder . Constants::PATH_SEP . $donationReceiptsFolder;
   }
@@ -808,24 +814,56 @@ trait ConfigTrait
     if (empty($financeFolder)) {
       return null;
     }
+    // TRANSLATORS: This is the name of the sub-folder inside the
+    // TRANSLATORS: orchestra/finance/ folder containing sent-out invoices.
     $invoicesFolder = $this->appL10n()->t('invoices');
     return $financeFolder . Constants::PATH_SEP . $invoicesFolder;
+  }
+
+  /** @return null|string The finance debit-mandates folder path. */
+  protected function getDebitMandatesPath():?string
+  {
+    $financeFolder = $this->getFinanceFolderPath();
+    if (empty($financeFolder)) {
+      return null;
+    }
+    // TRANSLATORS: This is the name of the sub-folder inside the
+    // TRANSLATORS: orchjestra/finance/ folder which mounts the debit mandates
+    // TRANSLATORS: virtual file system.
+    return $financeFolder . Constants::PATH_SEP . $this->appL10n()->t('debit-mandates');
+  }
+
+  /**
+   * @return null|string Return the full path to the post-box folder which
+   * contains the incoming and outgoing sub-folders.
+   */
+  protected function getPoBoxFolderPath():?string
+  {
+    return $this->getSharedSubFolderPath(ConfigConstants::PO_BOX_FOLDER);
   }
 
   /**
    * @return null|string Return the full path to incoming post-box folder.
    */
-  protected function getPostBoxFolderPath():?string
+  protected function getPoInBoxFolderPath():?string
   {
-    return $this->getSharedSubFolderPath(ConfigConstants::POSTBOX_FOLDER);
+    $poBoxFolder = $this->getPoBoxFolderPath();
+    if (empty($poBoxFolder)) {
+      return null;
+    }
+    return $poBoxFolder . Constants::PATH_SEP . $this->configService->getPoInBoxFolderName();
   }
 
   /**
    * @return null|string Return the full path to the outgoing postbox folder.
    */
-  protected function getOutBoxFolderPath():?string
+  protected function getPoOutBoxFolderPath():?string
   {
-    return $this->getSharedSubFolderPath(ConfigConstants::OUTBOX_FOLDER);
+    $poBoxFolder = $this->getPoBoxFolderPath();
+    if (empty($poBoxFolder)) {
+      return null;
+    }
+    return $poBoxFolder . Constants::PATH_SEP . $this->configService->getPoOutBoxFolderName();
   }
 
   /** @return string Image web-path to the app-icon. */
@@ -1124,6 +1162,8 @@ trait ConfigTrait
 
   /**
    * Finally this is a wrapper around time_sleep_until()
+   *
+   * @param float $timestamp
    *
    * @return bool
    */

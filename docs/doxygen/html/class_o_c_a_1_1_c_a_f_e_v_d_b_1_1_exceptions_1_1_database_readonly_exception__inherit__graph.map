@@ -1,5 +1,5 @@
 <map id="DatabaseReadonlyException" name="DatabaseReadonlyException">
-<area shape="rect" id="Node000001" title="Thrown when trying to mute data which should not be muted." alt="" coords="5,80,196,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="33,5,168,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,46,103,81,98,79,99,50"/>
+<area shape="rect" id="Node000001" title="Thrown when trying to mute data which should not be muted." alt="" coords="5,81,214,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="36,5,183,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,47,112,82,107,79,108,51"/>
 </map>

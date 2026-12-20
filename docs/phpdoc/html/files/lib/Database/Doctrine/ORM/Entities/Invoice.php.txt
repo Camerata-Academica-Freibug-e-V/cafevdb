@@ -28,10 +28,10 @@ use Closure;
 use DateTimeInterface;
 use InvalidArgumentException;
 
-use OCA\CAFEVDB\Toolkit\Common\DecimalRationalMonetary as MonetaryNumberType;
-use OCA\CAFEVDB\Toolkit\Common\RationalNumber;
+use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalMonetary as MonetaryNumberType;
+use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\RationalNumber;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types;
-use OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType as MonetaryDatabaseType;
+use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType as MonetaryDatabaseType;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType as ProjectType;
 use OCA\CAFEVDB\Database\Doctrine\ORM as CAFEVDB;
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
@@ -73,6 +73,8 @@ class Invoice implements \ArrayAccess, \JsonSerializable
    * The fields which are using in order to autogenerate the slug field.
    */
   public const INVOICE_NUMBER_FIELDS = [ 'project', 'balanceDocumentsFolder' ];
+
+  public const NOTIFICATION_EMAIL_TEMPLATE = 'InvoiceNotification';
 
   #[ORM\Column(type: 'string', length: 255, nullable: false)]
   #[Gedmo\Slug(
@@ -745,9 +747,9 @@ class Invoice implements \ArrayAccess, \JsonSerializable
   }
 
   /**
-   * @param TaxationStatutorySource $TaxationStatutorySource
+   * @param TaxationStatutorySource $taxationStatutorySource
    *
-   * @return TaxExemptionNotice
+   * @return Invoice
    */
   public function setTaxationStatutorySource(TaxationStatutorySource $taxationStatutorySource): Invoice
   {
@@ -851,6 +853,8 @@ class Invoice implements \ArrayAccess, \JsonSerializable
   /** {@inheritdoc} */
   public function __toString(): string
   {
-    return 'invoice of ' . $this->amount . ' € due at ' . $this->dueDate->format('Y-m-d') . ' by ' . $this->debitor->getPublicName(true);
+    return 'invoice of ' . $this->amount . ' €'
+      . ($this->dueDate !== null ? ' due at ' . $this->dueDate->format('Y-m-d') : '')
+      . ' by ' . $this->debitor->getPublicName(true);
   }
 }

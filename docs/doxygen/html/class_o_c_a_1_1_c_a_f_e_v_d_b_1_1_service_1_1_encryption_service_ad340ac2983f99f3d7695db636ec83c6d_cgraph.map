@@ -1,7 +1,9 @@
 <map id="initUserKeyPair" name="initUserKeyPair">
-<area shape="rect" id="Node000001" title="Initialize the per&#45;user public/private key pair, which in particular is used to propagate the app&#39;s e..." alt="" coords="5,5,118,32"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a89044dae403670e1950421f9500ab7e4" title=" " alt="" coords="166,5,318,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,16,152,18,147,19,118,21"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#adb19126b250726643c9e37b9a15dc6f2" title="Get and decrypt an personal &#39;user&#39; value encrypted with the public key of key&#45;pair." alt="" coords="366,5,519,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="319,16,353,19,347,19,319,21"/>
+<area shape="rect" id="Node000001" title="Initialize the per&#45;user public/private key pair, which in particular is used to propagate the app&#39;s e..." alt="" coords="5,5,126,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a89044dae403670e1950421f9500ab7e4" title=" " alt="" coords="174,5,339,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,17,161,19,155,19,126,22"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#adb19126b250726643c9e37b9a15dc6f2" title="Get and decrypt an personal &#39;user&#39; value encrypted with the public key of key&#45;pair." alt="" coords="387,5,556,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="339,17,374,19,369,19,339,22"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#ac00a76ffe038ef8a433357bd4114bb52" title="Test if we a bound to a user." alt="" coords="604,5,666,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="557,17,591,19,586,19,557,22"/>
 </map>

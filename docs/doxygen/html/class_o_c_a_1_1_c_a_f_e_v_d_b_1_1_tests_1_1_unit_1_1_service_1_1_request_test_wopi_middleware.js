@@ -1,0 +1,4 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_request_test_wopi_middleware =
+[
+    [ "isWOPIRequest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_request_test_wopi_middleware.html#a04aa2223c813cb59f2ea005769090ff8", null ]
+];

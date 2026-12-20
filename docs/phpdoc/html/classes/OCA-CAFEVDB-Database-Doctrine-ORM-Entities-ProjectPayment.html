@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectPayment
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -215,7 +214,7 @@ we really do not want this as TS only received initialized entities.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-ProjectPayment.html#property_amount">$amount</a>
     <span>
-                        &nbsp;: <a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalMonetary.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr></a>            </span>
+                        &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr>            </span>
 </dt>
 <dd>Project payments are actually also expenses in which case the sign of the
 payment is negative. Receptions are positive.</dd>
@@ -311,7 +310,7 @@ corresponding receivable will be the corresponding certificate.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-ProjectPayment.html#method_getAmount">getAmount()</a>
     <span>
-                                &nbsp;: <a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalMonetary.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr></a>    </span>
+                                &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr>    </span>
 </dt>
 <dd>Get amount.</dd>
 
@@ -388,7 +387,7 @@ corresponding receivable will be the corresponding certificate.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-ProjectPayment.html#method_jsonSerialize">jsonSerialize()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>{@inheritdoc}</dd>
 
@@ -500,7 +499,7 @@ corresponding receivable will be the corresponding certificate.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Traits-ArrayTrait.html#method_toArray">toArray()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
@@ -609,7 +608,7 @@ may not change the visibility of a property.</p>
     </dl>
                             <dl class="phpdocumentor-argument-list">
     <dt class="phpdocumentor-argument-list__entry">
-        #[<abbr title="\Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
+        #[<abbr title="\OCA\RotDrop\DevScripts\PhpToTypeScript\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
         &#039;number&#039;
@@ -647,7 +646,7 @@ payment is negative. Receptions are positive.</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalMonetary.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr></a></span>
+            <span class="phpdocumentor-signature__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr></span>
     <span class="phpdocumentor-signature__name">$amount</span>
     </code>
 
@@ -666,7 +665,7 @@ payment is negative. Receptions are positive.</p>
         #[<abbr title="\OCA\CAFEVDB\Wrapped\Doctrine\ORM\Mapping\Column">Column</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        $type: \OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType::NAME
+        $type: \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType::NAME
     </dd>
         <dd class="phpdocumentor-argument-list__entry">
         $nullable: false
@@ -1478,7 +1477,7 @@ corresponding receivable will be the corresponding certificate.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getAmount</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalMonetary.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">getAmount</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1491,7 +1490,7 @@ corresponding receivable will be the corresponding certificate.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Toolkit-Common-DecimalRationalMonetary.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr></a></span>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\DecimalRationalMonetary">DecimalRationalMonetary</abbr></span>
             </section>
 
 </article>
@@ -1918,7 +1917,7 @@ corresponding receivable will be the corresponding certificate.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">jsonSerialize</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">jsonSerialize</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1931,7 +1930,7 @@ corresponding receivable will be the corresponding certificate.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -2153,7 +2152,7 @@ corresponding receivable will be the corresponding certificate.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">setAmount</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int|float|string|<a href="classes/OCA-CAFEVDB-Toolkit-Common-RationalNumber.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\RationalNumber">RationalNumber</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$amount</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-ProjectPayment.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectPayment">ProjectPayment</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">setAmount</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">int|float|string|<abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\RationalNumber">RationalNumber</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$amount</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-ProjectPayment.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectPayment">ProjectPayment</abbr></a></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2163,7 +2162,7 @@ corresponding receivable will be the corresponding certificate.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$amount</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int|float|string|<a href="classes/OCA-CAFEVDB-Toolkit-Common-RationalNumber.html"><abbr title="\OCA\CAFEVDB\Toolkit\Common\RationalNumber">RationalNumber</abbr></a></span>
+                : <span class="phpdocumentor-argument-list__argument__type">int|float|string|<abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\RationalNumber">RationalNumber</abbr></span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -2702,7 +2701,7 @@ corresponding receivable will be the corresponding certificate.</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">toArray</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">toArray</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2715,7 +2714,7 @@ corresponding receivable will be the corresponding certificate.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>

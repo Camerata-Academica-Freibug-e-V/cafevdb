@@ -1,7 +1,7 @@
 <map id="DeprecationLogger" name="DeprecationLogger">
-<area shape="rect" id="Node000001" title="Doctrine\Deprecations\Deprecation always logs with level &#39;notice&#39;." alt="" coords="5,155,136,181"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_console_logger.html" title="A PSR logger which logs to the console if in CLI mode." alt="" coords="16,80,125,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,121,73,155,68,153,69,124"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="16,5,125,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="71,45,73,80,68,79,70,50"/>
+<area shape="rect" id="Node000001" title="Doctrine\Deprecations\Deprecation always logs with level &#39;notice&#39;." alt="" coords="5,157,150,184"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_console_logger.html" title="A PSR logger which logs to the console if in CLI mode." alt="" coords="19,81,136,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,123,80,157,75,155,76,126"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="18,5,137,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="79,46,80,81,75,80,76,51"/>
 </map>

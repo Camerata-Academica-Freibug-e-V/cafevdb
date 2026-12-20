@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Service\Finance</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -68,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -143,10 +143,10 @@ membership fees and instrument insurances.</dd>    </dl>
 
     </h4>
     <dl class="phpdocumentor-table-of-contents">
-                    <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-AbstractReceivablesGenerator.html"><abbr title="\OCA\CAFEVDB\Service\Finance\AbstractReceivablesGenerator">AbstractReceivablesGenerator</abbr></a></dt><dd>Base class for the specific receivable generators.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-AqBankingBulkTransactionExporter.html"><abbr title="\OCA\CAFEVDB\Service\Finance\AqBankingBulkTransactionExporter">AqBankingBulkTransactionExporter</abbr></a></dt><dd>Generate AqBanking data-sets for submission to the bank.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-BankAccountValidator.html"><abbr title="\OCA\CAFEVDB\Service\Finance\BankAccountValidator">BankAccountValidator</abbr></a></dt><dd>Thin adapter around the German bank account validator of the BAV app. The
-BAV class is only referenced via ::class, which does not trigger
+                    <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-AbstractReceivablesGenerator.html"><abbr title="\OCA\CAFEVDB\Service\Finance\AbstractReceivablesGenerator">AbstractReceivablesGenerator</abbr></a></dt><dd>Base class for the specific receivable generators.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-AqBankingBulkTransactionExporter.html"><abbr title="\OCA\CAFEVDB\Service\Finance\AqBankingBulkTransactionExporter">AqBankingBulkTransactionExporter</abbr></a></dt><dd>Generate AqBanking data-sets for submission to the bank.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-BankAccountValidator.html"><abbr title="\OCA\CAFEVDB\Service\Finance\BankAccountValidator">BankAccountValidator</abbr></a></dt><dd>Thin adapter around the German bank account validator BAV facade. The
+BAV class is only referenced here via ::class, which does not trigger
 autoloading, so that this class can be mocked or stubbed without the BAV
-app being installed.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-BankAgency.html"><abbr title="\OCA\CAFEVDB\Service\Finance\BankAgency">BankAgency</abbr></a></dt><dd>Plain value object describing the main agency of a bank.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-DoNothingReceivablesGenerator.html"><abbr title="\OCA\CAFEVDB\Service\Finance\DoNothingReceivablesGenerator">DoNothingReceivablesGenerator</abbr></a></dt><dd>Do nothing implementation to have something implementing
+library being installed.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-BankAgency.html"><abbr title="\OCA\CAFEVDB\Service\Finance\BankAgency">BankAgency</abbr></a></dt><dd>Plain value object describing the main agency of a bank.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-BAVConfiguration.html"><abbr title="\OCA\CAFEVDB\Service\Finance\BAVConfiguration">BAVConfiguration</abbr></a></dt><dd>Store bank data in the Nextcloud database, sharing the BAV app&#039;s tables.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-DoNothingReceivablesGenerator.html"><abbr title="\OCA\CAFEVDB\Service\Finance\DoNothingReceivablesGenerator">DoNothingReceivablesGenerator</abbr></a></dt><dd>Do nothing implementation to have something implementing
 the interface. Would rather belong to a test-suite.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-FinanceService.html"><abbr title="\OCA\CAFEVDB\Service\Finance\FinanceService">FinanceService</abbr></a></dt><dd>Finance and bank related stuff.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-GnuCashBulkTransactionBalancingItemsExporter.html"><abbr title="\OCA\CAFEVDB\Service\Finance\GnuCashBulkTransactionBalancingItemsExporter">GnuCashBulkTransactionBalancingItemsExporter</abbr></a></dt><dd>Generate balancing items for a bank bulk transactions for use in an
  accounting software.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-GnuCashConnectorService.html"><abbr title="\OCA\CAFEVDB\Service\Finance\GnuCashConnectorService">GnuCashConnectorService</abbr></a></dt><dd>Connect to a GnuCash account book stored in a MariaDB database. This is
 realized by hijacking the accounts, books, commodities, slots, splits and
@@ -162,7 +162,8 @@ the interface. Would rather belong to a test-suite.</dd>            <dt class="p
 nonsense proof-of-concept implementation. It will always generate
 new receivables, and calling updateReceivable() will also always
 just change the amount to pay.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-ReceivablesGeneratorFactory.html"><abbr title="\OCA\CAFEVDB\Service\Finance\ReceivablesGeneratorFactory">ReceivablesGeneratorFactory</abbr></a></dt><dd>Factory for receivables generators.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html"><abbr title="\OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService">SepaBulkTransactionService</abbr></a></dt><dd>Service class for generating bulk-transactions for submittance to the
-respective bank.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-SepaTransliterator.html"><abbr title="\OCA\CAFEVDB\Service\Finance\SepaTransliterator">SepaTransliterator</abbr></a></dt><dd>Special transliterator for SEPA stuff.</dd>    </dl>
+respective bank.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-SepaTransliterator.html"><abbr title="\OCA\CAFEVDB\Service\Finance\SepaTransliterator">SepaTransliterator</abbr></a></dt><dd>Special transliterator for SEPA stuff.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Service-Finance-SepaXmlBulkTransactionExporter.html"><abbr title="\OCA\CAFEVDB\Service\Finance\SepaXmlBulkTransactionExporter">SepaXmlBulkTransactionExporter</abbr></a></dt><dd>Generate SEPA-XML (ISO 20022) data-sets for submission to the bank:
+pain.001.001.03 for credit transfers and pain.008.001.02 for direct debits.</dd>    </dl>
 
 
 

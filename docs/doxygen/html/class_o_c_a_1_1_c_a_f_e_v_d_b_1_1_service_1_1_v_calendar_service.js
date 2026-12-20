@@ -1,6 +1,6 @@
 var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service =
 [
-    [ "__construct", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#adfbe2d1539a4c760a771ceead76daa9b", null ],
+    [ "__construct", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a0638eb8450dcc485cd67bb6002aa5865", null ],
     [ "addParticipants", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#aabb41dada7b7f42283e1fe61bab0a887", null ],
     [ "addRelations", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#ae752a1150511a5891f344e73105d901d", null ],
     [ "addVAlarmsFromRequest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a349505932cfde0b222b7d7ea55fdcf19", null ],
@@ -17,13 +17,10 @@ var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service =
     [ "getVObject", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a7a304fb17fd89d3a9ab0517d50bb7ab3", null ],
     [ "getVObjectType", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a74115b9298d21b9cbf1ef88796d1b1b7", null ],
     [ "isEventRecurring", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a9cf53613b1df4a77e0905d0b2f30a969", null ],
-    [ "legacyEventObject", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a867ef783d0c7b2fad9ad8a2edfcde4a8", null ],
     [ "setCategories", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a72a7419a45e317c5c17d513c0f12fc71", null ],
     [ "setDescription", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a5eadc354fe61d457e2e074427426989e", null ],
     [ "setSummary", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#afc403f39a368a0b656f85737cb75cf71", null ],
     [ "setUid", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a33f3a0a2088e5c9960743a070f5daa15", null ],
-    [ "updateVCalendarFromRequest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#ac2569d679578adca45031aec1cf0e282", null ],
-    [ "updateVEventFromRequest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#af4064e41fe3647594fa8fd8166fb42d2", null ],
     [ "updateVTodoFromRequest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#ac0cf311d5f87c7371ee0860d1e13c0bc", null ],
     [ "validateVTodoRequest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a7878d1bc4f52ee6ec8617caa845e9e71", null ]
 ];

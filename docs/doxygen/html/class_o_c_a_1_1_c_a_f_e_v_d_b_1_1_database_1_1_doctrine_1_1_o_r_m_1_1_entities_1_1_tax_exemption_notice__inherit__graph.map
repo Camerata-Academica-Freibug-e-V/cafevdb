@@ -1,7 +1,7 @@
 <map id="TaxExemptionNotice" name="TaxExemptionNotice">
-<area shape="rect" id="Node000001" title="Record notices of tax exemption from the corporate income tax (or other taxes)." alt="" coords="58,80,200,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,122,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,41,120,79,115,80,84,46"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="146,5,242,32"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,43,142,82,138,77,170,45"/>
+<area shape="rect" id="Node000001" title="Record notices of tax exemption from the corporate income tax (or other taxes)." alt="" coords="58,81,213,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,130,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,42,126,80,121,81,89,47"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="154,5,256,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="184,44,149,83,146,78,179,46"/>
 </map>

@@ -1,9 +1,9 @@
 <map id="exportEvents" name="exportEvents">
-<area shape="rect" id="Node000001" title="Export the given events in ICAL format." alt="" coords="5,80,104,107"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a10e3eb1a49f80a6efd4f4bafc729318d" title="Get all components of a given type from a VCalendar object and return them as flat array." alt="" coords="152,5,373,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,77,151,57,176,52,171,54,153,63,96,82"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#aa25cdcd89ba57212663eaafec422453d" title=" " alt="" coords="156,72,369,115"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="103,91,143,92,138,94,104,96"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_events_service.html#aaf4cca82ea5aeb9494bd819c3822df3b" title="Use the EventIterator to generate all siblings of a recurring event." alt="" coords="198,139,326,165"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="93,105,152,124,186,135,180,135,151,129,93,110"/>
+<area shape="rect" id="Node000001" title="Export the given events in ICAL format." alt="" coords="5,83,113,111"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a10e3eb1a49f80a6efd4f4bafc729318d" title="Get all components of a given type from a VCalendar object and return them as flat array." alt="" coords="161,5,401,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,80,160,60,187,54,182,56,161,65,102,85"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#aa25cdcd89ba57212663eaafec422453d" title=" " alt="" coords="165,75,397,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="112,94,151,96,147,98,113,100"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_events_service.html#aaf4cca82ea5aeb9494bd819c3822df3b" title="Use the EventIterator to generate all siblings of a recurring event." alt="" coords="211,143,350,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="99,109,161,129,198,140,193,141,160,134,98,114"/>
 </map>

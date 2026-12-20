@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Service\IMAP\AddressList
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -186,7 +185,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Service-IMAP-AddressList.html#property_addresses">$addresses</a>
     <span>
-                        &nbsp;: <a href="classes/OCA-CAFEVDB-Service-IMAP-Address.html"><abbr title="\OCA\CAFEVDB\Service\IMAP\Address">Address</abbr></a>[]            </span>
+                        &nbsp;: array&lt;string|int, <a href="classes/OCA-CAFEVDB-Service-IMAP-Address.html"><abbr title="\OCA\CAFEVDB\Service\IMAP\Address">Address</abbr></a>&gt;            </span>
 </dt>
 
     </dl>
@@ -300,7 +299,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Service-IMAP-Address.html"><abbr title="\OCA\CAFEVDB\Service\IMAP\Address">Address</abbr></a>[]</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, <a href="classes/OCA-CAFEVDB-Service-IMAP-Address.html"><abbr title="\OCA\CAFEVDB\Service\IMAP\Address">Address</abbr></a>&gt;</span>
     <span class="phpdocumentor-signature__name">$addresses</span>
     </code>
 
@@ -342,7 +341,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-IMAP-Address.html"><abbr title="\OCA\CAFEVDB\Service\IMAP\Address">Address</abbr></a>[]&nbsp;</span><span class="phpdocumentor-signature__argument__name">$addresses</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, <a href="classes/OCA-CAFEVDB-Service-IMAP-Address.html"><abbr title="\OCA\CAFEVDB\Service\IMAP\Address">Address</abbr></a>&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$addresses</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -352,7 +351,7 @@
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$addresses</span>
-                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/OCA-CAFEVDB-Service-IMAP-Address.html"><abbr title="\OCA\CAFEVDB\Service\IMAP\Address">Address</abbr></a>[]</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, <a href="classes/OCA-CAFEVDB-Service-IMAP-Address.html"><abbr title="\OCA\CAFEVDB\Service\IMAP\Address">Address</abbr></a>&gt;</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -534,7 +533,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">fromRow</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$recipient</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">self</span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">fromRow</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$recipient</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">self</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -544,7 +543,7 @@
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$recipient</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -739,7 +738,7 @@
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">parse</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string|string[]&nbsp;</span><span class="phpdocumentor-signature__argument__name">$str</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Service-IMAP-AddressList.html"><abbr title="\OCA\CAFEVDB\Service\IMAP\AddressList">AddressList</abbr></a></span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">parse</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string|array&lt;string|int, string&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$str</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Service-IMAP-AddressList.html"><abbr title="\OCA\CAFEVDB\Service\IMAP\AddressList">AddressList</abbr></a></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -749,7 +748,7 @@
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$str</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string|string[]</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|array&lt;string|int, string&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>address list string to parse</p>

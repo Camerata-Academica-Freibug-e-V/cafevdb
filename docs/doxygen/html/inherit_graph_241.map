@@ -1,3 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_util.html" title="General static utility routines." alt="" coords="5,5,47,32"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,57,33"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_uuid.html" title="Customize with some defaults, like a random node." alt="" coords="105,5,156,33"/>
+<area shape="poly" id="edge799_Node000000_Node000001" title=" " alt="" coords="72,17,107,19,102,20,73,22"/>
 </map>

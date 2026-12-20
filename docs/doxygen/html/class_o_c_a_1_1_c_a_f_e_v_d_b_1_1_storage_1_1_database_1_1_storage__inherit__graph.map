@@ -1,17 +1,21 @@
 <map id="Storage" name="Storage">
-<area shape="rect" id="Node000001" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="169,136,235,163"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_bank_transactions_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="294,5,466,32"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="215,120,242,80,260,59,282,42,308,31,303,34,284,46,264,63,246,83,219,124"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_donation_receipts_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="295,56,465,83"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="230,124,282,92,316,82,312,85,284,97,233,129"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="322,107,438,133"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="249,139,324,128,320,131,251,144"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_balance_supporting_documents_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="294,157,466,200"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="250,155,297,164,292,165,251,160"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_participants_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="292,224,468,251"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="229,171,255,192,284,210,315,223,309,223,282,214,252,196,228,176"/>
-<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_tax_exemption_notices_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="283,275,477,301"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="217,174,245,220,263,242,285,260,307,275,302,274,281,265,259,246,240,223,214,179"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,136,121,163"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,147,171,148,166,151,137,152"/>
+<area shape="rect" id="Node000001" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="179,188,250,216"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_bank_transactions_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="311,5,496,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="221,172,231,142,247,107,268,73,296,44,321,32,317,35,300,48,272,76,251,110,236,144,225,175"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html" title="Read&#45;only finance storage containing links to written debit mandates." alt="" coords="318,57,489,85"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="228,173,256,133,275,113,297,96,325,84,321,87,299,100,279,117,260,136,232,176"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_donation_receipts_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="310,109,497,137"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="245,177,297,147,336,136,331,139,299,152,248,181"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="341,161,466,189"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="265,192,343,183,338,185,266,197"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_lost_and_found_storage.html" title="Inspection and conservative deletion of recovered directory trees." alt="" coords="322,213,485,241"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="265,206,325,215,320,217,266,211"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_balance_supporting_documents_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="310,265,498,310"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="249,222,299,250,329,264,324,264,297,255,248,227"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_participants_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="308,333,500,361"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="229,227,257,276,277,300,300,320,321,333,316,333,296,324,273,304,253,279,227,232"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_tax_exemption_notices_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="298,385,509,413"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="223,228,234,263,249,301,271,339,300,370,321,385,316,384,296,375,266,342,244,303,229,265,221,233"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,188,131,216"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,199,180,200,176,203,147,204"/>
 </map>

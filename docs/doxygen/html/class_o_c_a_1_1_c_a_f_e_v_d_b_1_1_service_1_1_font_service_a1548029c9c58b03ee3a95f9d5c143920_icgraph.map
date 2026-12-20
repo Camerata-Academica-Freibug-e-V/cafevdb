@@ -1,23 +1,23 @@
 <map id="getFontsFolder" name="getFontsFolder">
-<area shape="rect" id="Node000001" title=" " alt="" coords="908,51,1016,77"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a607337401225854431cb0f7f9605d3d8" title=" " alt="" coords="544,25,669,52"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="890,60,669,46,669,40,895,59"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a6b55501d93b01c9bb65dea8c403db037" title="Populate the true&#45;type fonts folder with font&#45;files from the system or from other sources (download?..." alt="" coords="356,25,495,52"/>
-<area shape="poly" id="edge11_Node000001_Node000003" title=" " alt="" coords="904,46,859,36,772,19,703,10,633,9,545,16,480,27,479,22,544,11,633,4,703,5,773,14,861,31,910,46"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a77513dce29558f6d1474fb786b9ef885" title=" " alt="" coords="717,76,860,103"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="895,74,861,82,860,76,890,75"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a7c3d0f3a25e3212aaf9c467682244f42" title="Delete all files in the app&#39;s font folder and clear all cache entries." alt="" coords="545,177,668,204"/>
-<area shape="poly" id="edge12_Node000001_Node000005" title=" " alt="" coords="925,84,861,117,757,153,664,179,663,174,756,148,859,112,920,86"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="526,39,496,41,495,36,531,38"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="720,71,657,55,657,50,726,71"/>
-<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="699,83,544,67,485,55,485,50,545,61,704,82"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="758,111,670,168,645,179,644,174,667,163,753,113"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a11370c328f78412deb89ea3a113e01dc" title="Scan the app&#39;s fonts folder and return the contents grouped by font family." alt="" coords="547,127,666,153"/>
-<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="726,107,658,129,657,124,720,108"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#ad4a3b7b4eedfc6652afc11bd2f63a89e" title="Obtain the cached contents of the font&#45;folder, grouped by family." alt="" coords="354,127,496,153"/>
-<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="529,140,497,143,497,137,535,140"/>
-<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a4f12fbd8873025e70264e416c3cb9308" title="Check whether the given font." alt="" coords="196,127,306,153"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="336,140,307,143,306,137,341,140"/>
-<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a5e7ba34cff754351f6d70869594408fa" title="Return the chosen font&#45;default if it is available and set, otherwise one of the installed fonts." alt="" coords="5,127,148,153"/>
-<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="178,141,149,143,148,137,183,139"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="969,51,1086,78"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a607337401225854431cb0f7f9605d3d8" title=" " alt="" coords="582,25,717,53"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="951,60,717,46,717,41,956,59"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a6b55501d93b01c9bb65dea8c403db037" title="Populate the true&#45;type fonts folder with font&#45;files from the system or from other sources (download?..." alt="" coords="380,25,533,53"/>
+<area shape="poly" id="edge11_Node000001_Node000003" title=" " alt="" coords="967,46,920,36,826,19,752,10,678,9,583,16,517,27,516,22,582,11,678,4,753,5,827,14,922,31,972,46"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a77513dce29558f6d1474fb786b9ef885" title=" " alt="" coords="765,76,921,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="956,74,922,82,921,76,951,75"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a7c3d0f3a25e3212aaf9c467682244f42" title="Delete all files in the app&#39;s font folder and clear all cache entries." alt="" coords="583,179,716,206"/>
+<area shape="poly" id="edge12_Node000001_Node000005" title=" " alt="" coords="989,85,922,117,812,154,713,181,712,175,810,149,920,113,984,86"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="564,39,534,42,533,36,569,39"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="770,71,705,56,705,51,776,71"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="747,83,582,67,522,56,522,51,583,62,752,83"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="810,112,718,168,690,180,689,175,715,163,805,113"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a11370c328f78412deb89ea3a113e01dc" title="Scan the app&#39;s fonts folder and return the contents grouped by font family." alt="" coords="586,127,713,154"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="776,107,706,129,705,123,770,108"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#ad4a3b7b4eedfc6652afc11bd2f63a89e" title="Obtain the cached contents of the font&#45;folder, grouped by family." alt="" coords="379,127,534,154"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="568,141,535,143,535,138,573,140"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a4f12fbd8873025e70264e416c3cb9308" title="Check whether the given font." alt="" coords="211,127,331,154"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="361,141,331,143,331,138,366,140"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_font_service.html#a5e7ba34cff754351f6d70869594408fa" title="Return the chosen font&#45;default if it is available and set, otherwise one of the installed fonts." alt="" coords="5,127,163,154"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="193,141,164,143,163,138,198,140"/>
 </map>

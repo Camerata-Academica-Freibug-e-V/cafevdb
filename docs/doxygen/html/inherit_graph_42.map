@@ -1,3 +1,39 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html" title="This is the mass&#45;email composer class." alt="" coords="5,5,87,32"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,448,94,476"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_migrate.html" title="Apply all unapplied migrations one by one." alt="" coords="185,5,318,33"/>
+<area shape="poly" id="edge237_Node000000_Node000001" title=" " alt="" coords="51,432,60,343,77,227,103,117,120,74,140,44,160,29,186,21,183,25,163,34,144,48,125,76,109,119,83,228,65,344,56,433"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_sanitizers.html" title="Run various databse sanitizers on request." alt="" coords="178,57,326,85"/>
+<area shape="poly" id="edge238_Node000000_Node000002" title=" " alt="" coords="52,432,63,354,81,253,107,158,122,121,140,96,157,83,180,75,176,79,160,88,144,100,127,124,112,160,86,254,68,354,57,433"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_storage.html" title="Maintenance for the database file&#45;system backend." alt="" coords="185,109,318,137"/>
+<area shape="poly" id="edge239_Node000000_Node000003" title=" " alt="" coords="48,432,51,373,63,296,75,256,91,217,112,180,140,148,160,134,186,126,183,130,163,139,143,152,117,183,96,219,80,258,69,297,56,373,53,433"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_storage_cache_outbox.html" title="List, process or clear the outbox of pending file&#45;cache updates of the database file&#45;system backend." alt="" coords="142,161,362,189"/>
+<area shape="poly" id="edge240_Node000000_Node000004" title=" " alt="" coords="50,432,56,382,71,319,97,255,116,226,140,200,161,187,159,192,143,204,121,229,102,257,76,321,61,383,55,432"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_debit_mandates_synchronize.html" title="Reconcile the global debit&#45;mandate storage." alt="" coords="152,213,352,241"/>
+<area shape="poly" id="edge241_Node000000_Node000005" title=" " alt="" coords="53,433,62,392,78,343,104,294,120,271,140,252,162,239,159,244,143,256,124,275,108,297,83,345,67,393,58,434"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_executive_board.html" title="Sanitize some stuff for the members of the management board:" alt="" coords="191,265,313,293"/>
+<area shape="poly" id="edge242_Node000000_Node000006" title=" " alt="" coords="57,432,87,367,110,333,140,304,164,291,192,283,188,287,166,295,143,308,114,336,91,370,62,434"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_gnu_cash_setup.html" title="GnuCash connectivity." alt="" coords="194,317,310,345"/>
+<area shape="poly" id="edge243_Node000000_Node000007" title=" " alt="" coords="65,434,97,393,117,373,140,356,166,344,195,336,191,340,168,349,143,360,121,377,101,396,70,436"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_participant_field_names.html" title="Report project participant fields with duplicate names and field options with duplicate labels." alt="" coords="168,369,336,397"/>
+<area shape="poly" id="edge244_Node000000_Node000008" title=" " alt="" coords="83,438,141,407,181,396,178,400,143,412,87,441"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_participant_folders.html" title="Create all participant sub&#45;folder for each project." alt="" coords="183,421,320,449"/>
+<area shape="poly" id="edge245_Node000000_Node000009" title=" " alt="" coords="107,452,184,442,181,446,110,456"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_project_events.html" title="Create all participant sub&#45;folder for each project." alt="" coords="197,473,307,501"/>
+<area shape="poly" id="edge246_Node000000_Node000010" title=" " alt="" coords="108,467,198,479,194,482,110,472"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_project_folders.html" title="Create all participant sub&#45;folder for each project." alt="" coords="195,525,308,553"/>
+<area shape="poly" id="edge247_Node000000_Node000011" title=" " alt="" coords="85,482,143,510,197,527,193,530,141,515,86,487"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_recurring_receivables.html" title=" " alt="" coords="171,577,333,605"/>
+<area shape="poly" id="edge248_Node000000_Node000012" title=" " alt="" coords="67,486,101,527,121,546,143,562,173,576,168,579,140,567,117,550,97,530,68,491"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_sent_notifications.html" title="Database (and non&#45;database) migration management." alt="" coords="186,629,318,657"/>
+<area shape="poly" id="edge249_Node000000_Node000013" title=" " alt="" coords="60,488,92,553,114,586,143,614,164,626,188,635,183,637,161,631,140,619,110,590,87,556,60,493"/>
+<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_tooltips_find.html" title="Search for tooltip&#45;tags in PHP code." alt="" coords="203,681,301,709"/>
+<area shape="poly" id="edge250_Node000000_Node000014" title=" " alt="" coords="55,488,67,531,83,578,108,626,124,648,143,666,172,682,205,692,200,694,170,687,140,671,120,651,104,629,79,580,62,532,55,494"/>
+<area shape="rect" id="Node000015" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_tooltips_list.html" title="Command to list all registered tooltips." alt="" coords="205,733,299,761"/>
+<area shape="poly" id="edge251_Node000000_Node000015" title=" " alt="" coords="52,489,61,541,76,602,102,665,121,694,143,718,172,735,207,745,202,747,170,740,140,723,117,697,98,668,71,604,56,542,52,494"/>
+<area shape="rect" id="Node000016" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_update_geo_coding_cache.html" title="Selectively update the GeoCoding cache from various remote sources." alt="" coords="162,785,342,813"/>
+<area shape="poly" id="edge252_Node000000_Node000016" title=" " alt="" coords="50,488,56,550,69,626,80,665,96,704,117,739,143,771,164,786,159,787,140,774,113,742,91,706,75,667,64,627,51,551,50,494"/>
+<area shape="rect" id="Node000017" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_user_recrypt.html" title="Force recryption of encrypted database entries for cloud users." alt="" coords="201,837,302,865"/>
+<area shape="poly" id="edge253_Node000000_Node000017" title=" " alt="" coords="54,488,68,569,86,668,112,762,127,798,144,823,170,839,203,850,198,850,168,844,140,826,122,801,107,764,81,670,63,570,54,494"/>
+<area shape="rect" id="Node000018" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_wiki_overview.html" title="Recreate the wiki overview pages." alt="" coords="196,889,308,917"/>
+<area shape="poly" id="edge254_Node000000_Node000018" title=" " alt="" coords="53,489,65,579,83,694,109,804,125,846,144,875,168,891,198,901,193,901,165,895,140,878,120,849,104,806,77,695,60,580,53,494"/>
 </map>

@@ -1,7 +1,7 @@
 <map id="getUserPermissions" name="getUserPermissions">
-<area shape="rect" id="Node000001" title="Compute the permission mask for the given or the currently logged&#45;on user." alt="" coords="220,55,359,81"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#af217e7f273997c74db37b0f87054c126" title="{}" alt="" coords="5,5,172,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,54,172,51,172,46,207,54"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_authorization_service.html#a59a58baa54c7c125ba10520c48d03116" title="Basic check for authorization." alt="" coords="48,88,129,115"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,82,130,97,129,92,202,83"/>
+<area shape="rect" id="Node000001" title="Compute the permission mask for the given or the currently logged&#45;on user." alt="" coords="221,57,372,85"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a541763b1bb67498154870d45b343f347" title="{}" alt="" coords="5,5,173,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,56,173,53,173,48,208,55"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_authorization_service.html#a59a58baa54c7c125ba10520c48d03116" title="Basic check for authorization." alt="" coords="44,92,134,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="208,86,135,101,134,95,203,86"/>
 </map>

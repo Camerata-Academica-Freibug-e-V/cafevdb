@@ -1,0 +1,15 @@
+<map id="getPoInBoxFolderPath" name="getPoInBoxFolderPath">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,17,169,44"/>
+<area shape="rect" id="Node000002" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a4bb87734b0f297c2a6d2095820942c48" title="Return the stored config&#45;service for convenience." alt="" coords="1014,17,1122,44"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,20,324,9,504,3,722,3,871,9,1001,23,996,23,870,14,722,8,504,8,325,14,170,25"/>
+<area shape="rect" id="Node000003" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a56ce4e6b246b72c7b69cb99d184c9c4c" title=" " alt="" coords="217,42,368,70"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="169,38,204,44,199,45,169,43"/>
+<area shape="rect" id="Node000004" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a1fe279ec39675001095beafdf178b811" title="Create the full&#45;path for the sub&#45;folder corresponding to the given config key." alt="" coords="416,42,595,70"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="368,53,403,56,398,56,369,59"/>
+<area shape="rect" id="Node000005" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#aa57ee6dad7c7f33cff6983ad79080946" title="Get a possibly encrypted config value." alt="" coords="847,42,966,70"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="596,53,834,56,828,56,596,59"/>
+<area shape="rect" id="Node000006" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#adac8fad662663420dc8d9b73e0134673" title=" " alt="" coords="643,93,799,120"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="568,68,647,89,642,89,567,73"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="966,44,996,42,1001,41,967,49"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="774,90,836,75,841,74,775,95"/>
+</map>

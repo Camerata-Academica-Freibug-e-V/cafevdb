@@ -1,0 +1,9 @@
+<map id="renameSimpleCloudFileField" name="renameSimpleCloudFileField">
+<area shape="rect" id="Node000001" title="Run handleRenameField() for a simple cloud&#45;file field with a single participant and an uploaded PDF a..." alt="" coords="259,83,466,111"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#a1587207c1410b922e70ad22506f0b2ad" title="Uploaded files are named with dots replaced instead of treating the last part of the field&#45;name as ex..." alt="" coords="5,5,211,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="292,80,193,53,193,48,297,78"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#a1bb8a2ec331b1eec3ec2b41983b41b71" title=" " alt="" coords="5,75,211,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="241,98,212,100,211,94,246,96"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#a6a3185506bd90267de737b8ca5c1d668" title=" " alt="" coords="5,144,211,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="297,115,193,146,192,141,292,116"/>
+</map>

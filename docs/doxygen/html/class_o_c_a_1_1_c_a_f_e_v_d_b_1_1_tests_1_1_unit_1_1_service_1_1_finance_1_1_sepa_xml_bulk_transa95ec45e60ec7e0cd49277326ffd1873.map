@@ -1,0 +1,5 @@
+<map id="SepaXmlBulkTransactionExporterTest" name="SepaXmlBulkTransactionExporterTest">
+<area shape="rect" id="Node000001" title="Test the SEPA&#45;XML export, including validation against the ISO 20022 schemas." alt="" coords="5,81,269,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="97,5,177,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="139,47,139,82,135,79,135,51"/>
+</map>

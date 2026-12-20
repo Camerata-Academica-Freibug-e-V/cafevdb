@@ -1,3 +1,51 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_error_service.html" title="Generate frontend HTML page with error information." alt="" coords="5,5,99,32"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,292,91,320"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_exception.html" title="General abstraction base&#45;class." alt="" coords="139,292,224,320"/>
+<area shape="poly" id="edge366_Node000000_Node000001" title=" " alt="" coords="105,304,140,304,136,307,108,308"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_calendar_exception.html" title="General abstraction base&#45;class." alt="" coords="322,5,466,33"/>
+<area shape="poly" id="edge367_Node000001_Node000002" title=" " alt="" coords="181,276,187,226,201,163,228,99,247,69,270,44,294,29,324,21,320,24,297,33,274,48,251,73,232,101,206,164,192,227,186,277"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_config_locked_exception.html" title=" " alt="" coords="308,57,480,85"/>
+<area shape="poly" id="edge369_Node000001_Node000004" title=" " alt="" coords="184,276,193,236,209,187,234,138,251,115,270,96,288,84,310,77,306,81,290,89,274,100,255,119,238,140,214,189,198,237,189,278"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_storage_exception.html" title="Exception class tag for the database storage backend." alt="" coords="296,109,493,137"/>
+<area shape="poly" id="edge370_Node000001_Node000005" title=" " alt="" coords="189,276,200,246,217,211,241,176,270,148,297,135,293,139,274,152,245,180,222,213,205,248,194,278"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_decorator_exception.html" title="Base&#45;class for database exceptions." alt="" coords="320,161,469,189"/>
+<area shape="poly" id="edge371_Node000001_Node000006" title=" " alt="" coords="197,277,227,237,248,216,271,200,294,189,321,182,317,185,296,193,273,204,251,220,231,240,201,280"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_encryption_exception.html" title="Base class for other exceptions." alt="" coords="317,213,471,241"/>
+<area shape="poly" id="edge372_Node000001_Node000007" title=" " alt="" coords="214,281,271,251,318,239,314,242,273,256,217,285"/>
+<area shape="rect" id="Node000015" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_migration_exception.html" title="Base&#45;class for database exceptions." alt="" coords="320,265,468,293"/>
+<area shape="poly" id="edge380_Node000001_Node000015" title=" " alt="" coords="238,296,322,287,318,290,240,301"/>
+<area shape="rect" id="Node000016" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_missing_projects_folder_exception.html" title=" " alt="" coords="280,317,508,345"/>
+<area shape="poly" id="edge381_Node000001_Node000016" title=" " alt="" coords="238,310,282,316,277,319,240,315"/>
+<area shape="rect" id="Node000017" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_not_authorized_exception.html" title="Exception thrown if the AuthorizationService denies access." alt="" coords="305,369,483,397"/>
+<area shape="poly" id="edge382_Node000001_Node000017" title=" " alt="" coords="216,326,273,354,314,368,309,370,271,359,217,331"/>
+<area shape="rect" id="Node000018" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_progress_status_not_found_exception.html" title=" " alt="" coords="272,421,516,449"/>
+<area shape="poly" id="edge383_Node000001_Node000018" title=" " alt="" coords="199,330,232,371,251,390,273,406,301,420,296,421,271,411,248,394,228,374,198,335"/>
+<area shape="rect" id="Node000019" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_sanitizer_exception.html" title="Exceptions thrown by the database sanitizers." alt="" coords="323,473,465,501"/>
+<area shape="poly" id="edge384_Node000001_Node000019" title=" " alt="" coords="192,332,205,363,222,397,245,431,274,458,297,471,325,482,320,482,295,476,270,463,241,434,218,400,200,366,191,337"/>
+<area shape="rect" id="Node000023" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_substitution_exception.html" title=" " alt="" coords="312,525,476,553"/>
+<area shape="poly" id="edge388_Node000001_Node000023" title=" " alt="" coords="188,333,198,375,214,423,239,470,255,492,274,510,292,522,315,532,309,532,290,527,270,515,251,495,234,473,209,425,193,376,186,338"/>
+<area shape="rect" id="Node000024" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_translation_exception.html" title="Base&#45;class for database exceptions." alt="" coords="316,577,472,605"/>
+<area shape="poly" id="edge389_Node000001_Node000024" title=" " alt="" coords="185,333,192,385,207,447,233,510,251,538,274,562,294,576,318,587,313,586,291,580,270,567,247,541,228,512,201,448,187,386,183,338"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_calendar_entry_not_found_exception.html" title="General abstraction base&#45;class." alt="" coords="571,5,810,33"/>
+<area shape="poly" id="edge368_Node000002_Node000003" title=" " alt="" coords="480,17,573,18,568,20,482,22"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_cannot_decrypt_exception.html" title=" " alt="" coords="599,57,782,85"/>
+<area shape="poly" id="edge373_Node000007_Node000008" title=" " alt="" coords="485,215,515,198,526,187,532,175,538,149,543,122,550,108,563,96,601,78,597,82,566,100,555,112,548,124,543,150,537,176,530,190,518,203,488,219"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_cannot_encrypt_exception.html" title=" " alt="" coords="600,109,781,137"/>
+<area shape="poly" id="edge374_Node000007_Node000009" title=" " alt="" coords="485,211,515,198,529,186,538,174,547,160,563,148,602,134,598,137,566,152,551,164,543,177,533,190,518,203,487,216"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_decryption_failed_exception.html" title=" " alt="" coords="593,161,788,189"/>
+<area shape="poly" id="edge375_Node000007_Node000010" title=" " alt="" coords="486,208,610,188,605,191,488,213"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_encryption_failed_exception.html" title=" " alt="" coords="594,213,787,241"/>
+<area shape="poly" id="edge376_Node000007_Node000011" title=" " alt="" coords="486,225,596,226,591,228,488,230"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_encryption_key_exception.html" title=" " alt="" coords="601,265,780,293"/>
+<area shape="poly" id="edge377_Node000007_Node000012" title=" " alt="" coords="487,241,610,264,605,266,487,246"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_recryption_failed_exception.html" title=" " alt="" coords="594,317,787,345"/>
+<area shape="poly" id="edge378_Node000007_Node000013" title=" " alt="" coords="486,238,518,252,533,264,543,278,551,291,566,302,596,317,591,317,563,307,547,294,538,281,529,268,515,256,486,244"/>
+<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_recryption_request_not_found_exception.html" title=" " alt="" coords="587,369,794,414"/>
+<area shape="poly" id="edge379_Node000007_Node000014" title=" " alt="" coords="486,235,518,252,530,264,538,278,543,304,549,330,555,343,566,354,590,371,585,371,563,359,551,346,544,332,538,305,533,280,526,268,515,256,486,240"/>
+<area shape="rect" id="Node000020" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_sanitizer_failed_exception.html" title="Exception thrown if the respective sanitizer operation is not implemented." alt="" coords="600,437,781,465"/>
+<area shape="poly" id="edge385_Node000019_Node000020" title=" " alt="" coords="480,474,603,462,597,463,481,479"/>
+<area shape="rect" id="Node000021" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_sanitizer_not_implemented_exception.html" title="Exception thrown if the respective sanitizer operation is not implemented." alt="" coords="564,489,817,517"/>
+<area shape="poly" id="edge386_Node000019_Node000021" title=" " alt="" coords="481,489,566,496,561,497,481,494"/>
+<area shape="rect" id="Node000022" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_sanitizer_not_needed_exception.html" title="Exception thrown if the respective sanitizer operation is not implemented." alt="" coords="583,541,798,569"/>
+<area shape="poly" id="edge387_Node000019_Node000022" title=" " alt="" coords="480,502,517,511,565,526,619,541,614,541,564,531,516,516,480,508"/>
 </map>

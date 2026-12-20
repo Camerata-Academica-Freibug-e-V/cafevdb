@@ -1,0 +1,11 @@
+<map id="generateSubstitutionsReferenceTemplates" name="generateSubstitutionsReferenceTemplates">
+<area shape="rect" id="Node000001" title="Generate two reference templates listing all available substitutions, one with the English and one wi..." alt="" coords="5,24,236,68"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#a53aa2143cd195fc72f36069b9b46be28" title=" " alt="" coords="362,5,437,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="236,32,349,23,343,25,237,37"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#a9718c44578deb3fbf601ae726edfd75e" title=" " alt="" coords="284,57,515,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="236,54,271,59,266,60,236,59"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#a8423e30ac2557282042b4cd4ac322da7" title="Generate a single substitution in the given language." alt="" coords="586,31,684,58"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="515,55,568,52,573,51,516,61"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#aac6e7604dfae7f6a047e5629ce0aa8a3" title="Group all substitutions by namespace and purpose." alt="" coords="563,83,707,110"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="516,81,550,87,545,87,515,86"/>
+</map>

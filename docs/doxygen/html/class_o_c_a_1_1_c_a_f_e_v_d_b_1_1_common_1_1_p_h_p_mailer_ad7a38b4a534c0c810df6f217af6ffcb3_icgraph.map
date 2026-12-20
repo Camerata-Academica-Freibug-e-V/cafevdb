@@ -1,7 +1,7 @@
 <map id="getMailHeaders" name="getMailHeaders">
-<area shape="rect" id="Node000001" title="Returns the complete headers, but not the body." alt="" coords="208,31,320,57"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_p_h_p_mailer.html#a705aa0508caf1e7c3e6ea4443fe1f1c6" title="{}" alt="" coords="5,5,160,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,34,160,32,160,27,195,34"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_p_h_p_mailer.html#a12bcef5130168b80d3d52dc82213f19a" title="Create a message and send it." alt="" coords="58,56,107,83"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="190,54,108,69,107,63,195,53"/>
+<area shape="rect" id="Node000001" title="Returns the complete headers, but not the body." alt="" coords="219,32,343,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_p_h_p_mailer.html#a705aa0508caf1e7c3e6ea4443fe1f1c6" title="{}" alt="" coords="5,5,171,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="201,35,171,33,171,28,206,35"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_p_h_p_mailer.html#a12bcef5130168b80d3d52dc82213f19a" title="Create a message and send it." alt="" coords="62,57,114,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="200,57,115,70,114,65,206,55"/>
 </map>

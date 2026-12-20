@@ -24,6 +24,8 @@
 
 namespace OCA\CAFEVDB\Database\Doctrine\DBAL\Logging;
 
+use Exception;
+
 use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IL10N;
 use Psr\Log\LoggerInterface as ILogger;
@@ -37,7 +39,7 @@ use OCA\CAFEVDB\Wrapped\Firehed\DbalLogger\QueryLogger;
 /** DBAL logger implementation which logs to the cloud log. */
 class CloudLogger implements QueryLogger
 {
-  use \OCA\CAFEVDB\Toolkit\Traits\LoggerTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\LoggerTrait;
 
   /** @var bool */
   private $enabled;
@@ -163,7 +165,7 @@ class CloudLogger implements QueryLogger
     $this->currentQuery['executionMS'] = microtime(true) - $this->start;
 
     $msg = print_r($this->currentQuery, true);
-    $this->logInfo($msg, [ 'exception' => new \Exception($msg) ], 0, true);
+    $this->logInfo($msg, [ 'exception' => new Exception($msg) ], 0, true);
 
     $this->currentQuery = null;
     $this->start = null;

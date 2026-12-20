@@ -1,0 +1,11 @@
+<map id="testGenerateFormWithInvoice" name="testGenerateFormWithInvoice">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,40,222,68"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_email_form_controller_test.html#a83235f0ac4d45cca31da711972b00902" title=" " alt="" coords="270,40,411,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="222,51,257,53,252,54,223,56"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_email_form_controller_test.html#a91ac885cf2378289208db05793b99d1e" title=" " alt="" coords="459,5,718,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="411,41,472,35,467,36,412,47"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice.html#a3690bc5747968043f09240cbcdb88772" title="Set debitor." alt="" coords="498,58,679,119"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="412,61,485,74,480,74,411,66"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_email_form_controller_test.html#a59cacd3a6afd646ed5f467daab437a4d" title=" " alt="" coords="766,5,981,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="719,17,754,19,748,19,719,22"/>
+</map>

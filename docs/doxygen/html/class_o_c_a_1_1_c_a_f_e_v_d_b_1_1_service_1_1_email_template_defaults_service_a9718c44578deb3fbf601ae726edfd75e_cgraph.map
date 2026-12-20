@@ -1,0 +1,7 @@
+<map id="substitutionsReferenceTemplate" name="substitutionsReferenceTemplate">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,32,237,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#a8423e30ac2557282042b4cd4ac322da7" title="Generate a single substitution in the given language." alt="" coords="308,5,406,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="237,30,295,26,290,27,238,35"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#aac6e7604dfae7f6a047e5629ce0aa8a3" title="Group all substitutions by namespace and purpose." alt="" coords="285,57,429,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="237,56,272,62,267,62,237,61"/>
+</map>

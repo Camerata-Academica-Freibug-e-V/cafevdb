@@ -1,0 +1,7 @@
+<map id="hasSurrogateIdentity" name="hasSurrogateIdentity">
+<area shape="rect" id="Node000001" title="Recognize both complete schema states so a failed view refresh can be retried." alt="" coords="110,32,267,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261129220000.html#aa8eb70255a46429d4d6165c778c9e5b9" title="{}" alt="" coords="5,5,62,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,31,63,27,62,21,97,28"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261129220000.html#a23eb1c1428e8ea2ab2cf798fc06ec421" title="{}" alt="" coords="14,57,53,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="92,63,53,71,52,66,97,60"/>
+</map>

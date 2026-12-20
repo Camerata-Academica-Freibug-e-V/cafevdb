@@ -1,0 +1,5 @@
+<map id="testClubMandateReasonIgnoresRevocationWhenCanonicalLinkExists" name="testClubMandateReasonIgnoresRevocationWhenCanonicalLinkExists">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,267,50"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_participant_file_audit_service_test.html#a03ff9e6f8d03a4e92f365f5b7e2d210a" title=" " alt="" coords="315,14,520,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="267,25,302,28,296,28,267,30"/>
+</map>

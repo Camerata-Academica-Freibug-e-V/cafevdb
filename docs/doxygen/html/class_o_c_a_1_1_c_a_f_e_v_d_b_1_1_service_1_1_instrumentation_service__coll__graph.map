@@ -1,0 +1,7 @@
+<map id="InstrumentationService" name="InstrumentationService">
+<area shape="rect" id="Node000001" title="General support service, kind of inconsequent glue between Doctrine\ORM and CAFEVDB\PageRenderer." alt="" coords="5,183,179,211"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_connection.html" title="DBAL wrapper." alt="" coords="45,82,139,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,124,95,183,89,182,90,127"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="27,5,157,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="93,46,95,83,89,81,91,51"/>
+</map>

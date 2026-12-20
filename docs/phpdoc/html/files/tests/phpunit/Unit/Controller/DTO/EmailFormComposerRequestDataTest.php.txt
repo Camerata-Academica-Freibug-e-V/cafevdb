@@ -41,7 +41,7 @@ use OCA\CAFEVDB\EmailForm\ComposerInputNames;
 
 /** Test consistency. */
 #[Attributes\CoversClass(TestedDTO::class)]
-#[Attributes\UsesTrait(\OCA\CAFEVDB\Toolkit\Traits\BackedEnumTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\BackedEnumTrait::class)]
 class EmailFormComposerRequestDataTest extends TestCase
 {
   use TestResponseDTOTrait;
@@ -61,5 +61,20 @@ class EmailFormComposerRequestDataTest extends TestCase
       Controller\EnumEmailFormComposerOperation::UPDATE,
       Controller\EnumEmailFormComposerTopic::UNSPECIFIC,
     );
+  }
+
+  /** @return void */
+  public function testDocumentContextRoundTrip(): void
+  {
+    $dto = TestedDTO::fromArray([
+      'operation' => Controller\EnumEmailFormComposerOperation::LOAD,
+      'topic' => Controller\EnumEmailFormComposerTopic::DRAFT,
+      'invoiceId' => 45,
+      'donationReceiptId' => 0,
+      'formStatus' => null,
+    ]);
+    $this->assertSame(45, $dto->invoiceId);
+    $this->assertSame(0, $dto->donationReceiptId);
+    $this->assertSame(45, $dto->toArray()['invoiceId']);
   }
 }

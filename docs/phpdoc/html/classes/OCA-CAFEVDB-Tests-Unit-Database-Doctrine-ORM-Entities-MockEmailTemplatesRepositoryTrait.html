@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\MockEmailTemplatesRepositoryTrait
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -178,7 +177,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-MockEmailTemplatesRepositoryTrait.html#property_templates">$templates</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
     </dl>
@@ -199,6 +198,12 @@
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-MockEmailTemplatesRepositoryTrait.html#method_generateMailMergeTemplate">generateMailMergeTemplate()</a>
     <span>
                                 &nbsp;: <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EmailTemplate.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\EmailTemplate">EmailTemplate</abbr></a>    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-MockEmailTemplatesRepositoryTrait.html#method_generateNotificationTemplates">generateNotificationTemplates()</a>
+    <span>
+                                &nbsp;: void    </span>
 </dt>
 
     </dl>
@@ -341,7 +346,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">array</span>
+        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$templates</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -375,9 +380,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/MockEmailTemplatesRepositoryTrait.php"><a href="files/tests-phpunit-unit-database-doctrine-orm-entities-mockemailtemplatesrepositorytrait.html"><abbr title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/MockEmailTemplatesRepositoryTrait.php">MockEmailTemplatesRepositoryTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">63</span>
+    <span class="phpdocumentor-element-found-in__line">88</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-MockEmailTemplatesRepositoryTrait.html#source-view.63" class="phpdocumentor-element-found-in__source" data-line="63" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/MockEmailTemplatesRepositoryTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-MockEmailTemplatesRepositoryTrait.html#source-view.88" class="phpdocumentor-element-found-in__source" data-line="88" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/MockEmailTemplatesRepositoryTrait.php.txt"></a>
     </aside>
 
     
@@ -436,6 +441,49 @@
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
         <span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EmailTemplate.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\EmailTemplate">EmailTemplate</abbr></a></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_generateNotificationTemplates">
+        generateNotificationTemplates()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-MockEmailTemplatesRepositoryTrait.html#method_generateNotificationTemplates" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/MockEmailTemplatesRepositoryTrait.php"><a href="files/tests-phpunit-unit-database-doctrine-orm-entities-mockemailtemplatesrepositorytrait.html"><abbr title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/MockEmailTemplatesRepositoryTrait.php">MockEmailTemplatesRepositoryTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">63</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-MockEmailTemplatesRepositoryTrait.html#source-view.63" class="phpdocumentor-element-found-in__source" data-line="63" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/MockEmailTemplatesRepositoryTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">generateNotificationTemplates</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">void</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Register the notification templates for invoices and donation receipts.</p>
+</section>
+
             </section>
 
 </article>
@@ -570,6 +618,7 @@
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-MockEmailTemplatesRepositoryTrait.html#method_getEmailTemplatesRepositoryMock">getEmailTemplatesRepositoryMock()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-MockEmailTemplatesRepositoryTrait.html#method_generateMailMergeTemplate">generateMailMergeTemplate()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-MockEmailTemplatesRepositoryTrait.html#method_generateNotificationTemplates">generateNotificationTemplates()</a></li>
                                     </ul>
             </li>
                     </ul>

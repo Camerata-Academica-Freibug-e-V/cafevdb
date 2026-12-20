@@ -1,0 +1,15 @@
+<map id="setMusician" name="setMusician">
+<area shape="rect" id="Node000001" title="Set musician." alt="" coords="729,224,828,252"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter_test.html#aa1b43628a28ea46aeb31ff9d56073ed3" title=" " alt="" coords="376,56,630,135"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="753,211,721,180,680,150,630,127,630,122,682,145,724,176,758,213"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_authenticated_debit_mandate_mount_test.html#a403fe4a1bfaa97ac94231ac205acd023" title=" " alt="" coords="325,159,681,221"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="711,227,682,224,681,218,716,227"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_aq_banking_bulk_transaction_exporter_test.html#aa8b71db0dc94163f0cfbcf8648dd4a7f" title=" " alt="" coords="367,245,638,324"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="711,249,639,264,638,259,716,248"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_bulk_transactions_controller_test.html#af91f61f4b83e99cd5d678289214bf1a7" title=" " alt="" coords="348,348,658,410"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="761,263,727,304,706,323,682,339,659,350,657,345,680,334,702,319,723,300,756,266"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter_test.html#aa29f1905e0a30ae0d97dfd38e737c007" title=" " alt="" coords="5,5,277,84"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="358,77,278,66,276,61,363,74"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter_test.html#a51050c32c0eb3dc97cd35854ddf12967" title=" " alt="" coords="5,108,277,187"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="358,117,278,130,276,125,363,114"/>
+</map>

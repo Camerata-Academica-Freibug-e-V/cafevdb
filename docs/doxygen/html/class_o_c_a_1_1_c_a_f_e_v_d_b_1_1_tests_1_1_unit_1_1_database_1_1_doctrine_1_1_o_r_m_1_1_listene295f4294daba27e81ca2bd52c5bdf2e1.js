@@ -1,0 +1,7 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listene295f4294daba27e81ca2bd52c5bdf2e1 =
+[
+    [ "testChainOfMovesKeepsOldestPath", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listene295f4294daba27e81ca2bd52c5bdf2e1.html#a2b6fb28910baf195eb9accb8f4393602", null ],
+    [ "testCommitHandsOverAndClearsChanges", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listene295f4294daba27e81ca2bd52c5bdf2e1.html#ac5cb35a9e71a13eaf31ab0a7d147ff27", null ],
+    [ "testDiscardDropsChanges", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listene295f4294daba27e81ca2bd52c5bdf2e1.html#afcb83960cb9f4e85a8704f39be9794aa", null ],
+    [ "testFailingConsumerDoesNotHinderOthers", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listene295f4294daba27e81ca2bd52c5bdf2e1.html#aa64288291caa3495a88dc8156b3e2faa", null ]
+];

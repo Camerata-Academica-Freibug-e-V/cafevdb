@@ -1,0 +1,15 @@
+<map id="WopiTokenServiceTest" name="WopiTokenServiceTest">
+<area shape="rect" id="Node000001" title="Wopi Token Service Test." alt="" coords="312,141,476,169"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="44,5,123,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,17,212,26,251,36,289,51,319,71,346,95,385,141,380,141,342,99,316,75,286,56,250,41,211,31,139,22"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html" title="Handle some encryption tasks:" alt="" coords="14,57,153,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,78,228,89,288,105,331,121,369,141,363,141,328,126,287,110,227,94,169,84"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_credential_store.html" title="Write app keys with the orchestra connection; read only through the connector view." alt="" coords="6,113,161,141"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="176,133,313,146,309,149,176,138"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_authorization_service.html" title="Rudimentary service which just checks if a user belongs to the configured orchestra group and/or is a..." alt="" coords="5,169,162,197"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="177,181,287,174,332,169,326,170,288,179,178,186"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_issued_wopi_token.html" title="Issued token with configurable identity and fixed file and expiry." alt="" coords="17,225,150,253"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="165,233,226,226,287,211,333,190,370,171,375,168,335,195,289,216,227,231,166,239"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_token_service.html" title="Store credentials in the format consumed by WOPI mount authentication." alt="" coords="14,281,153,309"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="168,292,228,283,258,274,286,262,317,241,344,215,381,171,386,168,348,219,321,245,289,267,260,279,229,288,168,297"/>
+</map>

@@ -1,0 +1,10 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261118191044_test =
+[
+    [ "connectorSettings", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261118191044_test.html#a49d22edeb869037742faed612f760d7f", null ],
+    [ "migration", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261118191044_test.html#af818b2c79e306e852ec890e1f9282584", null ],
+    [ "rollbackDatabases", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261118191044_test.html#a2768260cf4eacd687ec0481153cea0c6", null ],
+    [ "startMigration", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261118191044_test.html#a84fdc0071b78e6437d0e415edc3d76fe", null ],
+    [ "testDryRunDoesNotCreateOrRemoveConnectorObjects", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261118191044_test.html#a6c5e2ba1bf2217c542bdf080aa19888f", null ],
+    [ "testProvisioningFollowsExistingConnectorSettings", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261118191044_test.html#a23b09565810097fac89aaa42e6143455", null ],
+    [ "testRollbackDelegatesConnectorCleanupOnlyWhenConfigured", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261118191044_test.html#a12ff0d2617253f53f85fdfd2e850911d", null ]
+];

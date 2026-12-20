@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['yearfraction_0',['yearFraction',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_instrument_insurance_service.html#a9b51a83dede5c3f40cd431e99ab56e4a',1,'OCA::CAFEVDB::Service::Finance::InstrumentInsuranceService']]],
-  ['yearfromname_1',['yearFromName',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a1b821b06262e293620923b69b7133e56',1,'OCA::CAFEVDB::Service::ProjectService']]]
+  ['xpath_0',['xpath',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter_test.html#a8a0debe385aa4959e0e69b0357416e4c',1,'OCA::CAFEVDB::Tests::Unit::Service::Finance::SepaXmlBulkTransactionExporterTest']]]
 ];

@@ -1,0 +1,11 @@
+<map id="ParticipantFileRepairServiceTest" name="ParticipantFileRepairServiceTest">
+<area shape="rect" id="Node000001" title="Execute actual backfill SQL, including rollback and repeat runs." alt="" coords="41,183,270,211"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,82,85,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,118,143,181,138,184,69,123"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_connection.html" title="DBAL wrapper." alt="" coords="108,82,203,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="158,124,158,183,153,181,154,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="91,5,220,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="157,46,158,83,153,81,154,51"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_repair_service.html" title="Explicit metadata backfill; never changes encrypted data or deletes source entries." alt="" coords="227,82,431,110"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="305,119,249,161,196,185,194,180,246,157,300,121"/>
+</map>

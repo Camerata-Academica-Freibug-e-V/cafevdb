@@ -1,0 +1,13 @@
+<map id="RecryptionRequestTest" name="RecryptionRequestTest">
+<area shape="rect" id="Node000001" title="Recryption requests and their OCS error responses." alt="" coords="204,183,374,211"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,82,85,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,114,258,180,255,184,91,119"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_key_service.html" title="Support functions encapsulating the underlying encryption framework (currently openssl)." alt="" coords="108,82,280,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="218,119,279,182,274,182,216,124"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_user_encryption_service.html" title="Helper for managing sealed encrypted columns which should be decodable by the user." alt="" coords="305,82,473,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="376,122,347,161,314,185,312,180,343,157,371,124"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_encryption_controller.html" title="AJAX end&#45;points in order to support encryption." alt="" coords="500,82,654,110"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="566,122,552,145,533,161,505,172,466,181,375,192,374,187,465,176,504,167,530,157,548,141,562,125"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="521,5,633,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="579,46,579,84,575,80,575,50"/>
+</map>

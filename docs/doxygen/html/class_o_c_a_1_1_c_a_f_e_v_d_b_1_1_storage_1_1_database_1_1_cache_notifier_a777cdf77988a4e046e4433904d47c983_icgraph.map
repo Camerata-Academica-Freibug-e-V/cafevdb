@@ -1,0 +1,5 @@
+<map id="refreshFileEntry" name="refreshFileEntry">
+<area shape="rect" id="Node000001" title="Nextcloud&#39;s scanner reuses the cached size and etag of an entry if its storage_mtime is unchanged." alt="" coords="134,5,258,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_cache_notifier.html#a4e8933a22db7e3fd85530ab65c1c7328" title=" " alt="" coords="5,5,86,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,20,86,22,86,17,121,19"/>
+</map>

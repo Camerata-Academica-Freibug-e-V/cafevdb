@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Controller\DTO\EmailFormComposerRequestData
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -110,7 +109,7 @@
     EmailFormComposerRequestData
 
         <span class="phpdocumentor-element__extends">
-        extends <a href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractResponseDTO.html"><abbr title="\OCA\CAFEVDB\Toolkit\DTO\AbstractResponseDTO">AbstractResponseDTO</abbr></a>
+        extends <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\DTO\AbstractResponseDTO">AbstractResponseDTO</abbr>
     </span>
     
             <div class="phpdocumentor-element__package">
@@ -150,7 +149,7 @@
             </h5>
                             <dl class="phpdocumentor-argument-list">
     <dt class="phpdocumentor-argument-list__entry">
-        #[<abbr title="\Spatie\TypeScriptTransformer\Attributes\TemplateParameters">TemplateParameters</abbr>]
+        #[<abbr title="\OCA\RotDrop\DevScripts\PhpToTypeScript\Attributes\TemplateParameters">TemplateParameters</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
         [&#039;Operation extends &#039; . \OCA\CAFEVDB\Controller\EnumEmailFormComposerOperation::class . &#039; = &#039; . \OCA\CAFEVDB\Controller\EnumEmailFormComposerOperation::class, &#039;Topic extends &#039; . \OCA\CAFEVDB\Controller\EnumEmailFormComposerTopic::class . &quot; = &quot; . \OCA\CAFEVDB\Controller\EnumEmailFormComposerTopic::class]
@@ -181,7 +180,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_attachedFiles">$attachedFiles</a>
     <span>
-                        &nbsp;: string[]|null            </span>
+                        &nbsp;: array&lt;string|int, string&gt;|null            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
@@ -205,7 +204,13 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_diagnostics">$diagnostics</a>
     <span>
-                        &nbsp;: array|null            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;|null            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -public">
+    <a class="" href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_donationReceiptId">$donationReceiptId</a>
+    <span>
+                        &nbsp;: int|null            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
@@ -241,7 +246,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
     <a class="" href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_formElements">$formElements</a>
     <span>
-                        &nbsp;: <a href="classes/OCA-CAFEVDB-Controller-EnumEmailFormComposerElement.html"><abbr title="\OCA\CAFEVDB\Controller\EnumEmailFormComposerElement">EnumEmailFormComposerElement</abbr></a>[]|null            </span>
+                        &nbsp;: array&lt;string|int, <a href="classes/OCA-CAFEVDB-Controller-EnumEmailFormComposerElement.html"><abbr title="\OCA\CAFEVDB\Controller\EnumEmailFormComposerElement">EnumEmailFormComposerElement</abbr></a>&gt;|null            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
@@ -260,6 +265,12 @@
     <a class="" href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_header">$header</a>
     <span>
                         &nbsp;: string|null            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -public">
+    <a class="" href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_invoiceId">$invoiceId</a>
+    <span>
+                        &nbsp;: int|null            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -public">
@@ -370,12 +381,6 @@
                         &nbsp;: <a href="classes/OCA-CAFEVDB-Controller-EnumEmailFormComposerTopic.html"><abbr title="\OCA\CAFEVDB\Controller\EnumEmailFormComposerTopic">EnumEmailFormComposerTopic</abbr></a>|null            </span>
 </dt>
 
-            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#property_keys">$keys</a>
-    <span>
-                        &nbsp;: array|null            </span>
-</dt>
-
     </dl>
 
 <h4 id="toc-methods">
@@ -397,40 +402,6 @@
                                 &nbsp;: self    </span>
 </dt>
 <dd>Initialize from the given array.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#method_getKeys">getKeys()</a>
-    <span>
-                                &nbsp;: array    </span>
-</dt>
-<dd>Return the name of all public properties.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#method_jsonSerialize">jsonSerialize()</a>
-    <span>
-                                &nbsp;: mixed    </span>
-</dt>
-<dd>{@inheritdoc}</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractResponseDTO.html#method_response">response()</a>
-    <span>
-                                &nbsp;: <abbr title="\OCA\CAFEVDB\Toolkit\DTO\DataResponse">DataResponse</abbr>    </span>
-</dt>
-<dd>Stuff into a DataResponse.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#method_toArray">toArray()</a>
-    <span>
-                                &nbsp;: array    </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#method_initKeys">initKeys()</a>
-    <span>
-                                &nbsp;: void    </span>
-</dt>
-<dd>Fetch the names of all public properties.</dd>
 
     </dl>
 
@@ -471,7 +442,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">string[]|null</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, string&gt;|null</span>
     <span class="phpdocumentor-signature__name">$attachedFiles</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -623,7 +594,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type">array|null</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;|null</span>
     <span class="phpdocumentor-signature__name">$diagnostics</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -639,13 +610,51 @@
             </h5>
                             <dl class="phpdocumentor-argument-list">
     <dt class="phpdocumentor-argument-list__entry">
-        #[<abbr title="\Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
+        #[<abbr title="\OCA\RotDrop\DevScripts\PhpToTypeScript\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
         &#039;Record&lt;string, unknown&gt;&#039;
     </dd>
     </dl>
                     </section>
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -public
+                                                -read-only                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_donationReceiptId">
+        $donationReceiptId
+        <a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_donationReceiptId" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                        <small class="phpdocumentor-element__modifier">read-only</small>                    </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Controller/DTO/EmailFormComposerRequestData.php"><a href="files/lib-controller-dto-emailformcomposerrequestdata.html"><abbr title="lib/Controller/DTO/EmailFormComposerRequestData.php">EmailFormComposerRequestData.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">88</span>
+
+            <a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#source-view.88" class="phpdocumentor-element-found-in__source" data-line="88" data-modal="source-view" data-src="files/lib/Controller/DTO/EmailFormComposerRequestData.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
+    <span class="phpdocumentor-signature__name">$donationReceiptId</span>
+     = <span class="phpdocumentor-signature__default-value">-1</span></code>
+
+    
+    
+    
+
+        
         
 
 </article>
@@ -767,7 +776,7 @@
             </h5>
                             <dl class="phpdocumentor-argument-list">
     <dt class="phpdocumentor-argument-list__entry">
-        #[<abbr title="\Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
+        #[<abbr title="\OCA\RotDrop\DevScripts\PhpToTypeScript\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
         &quot;Operation extends &#039;&quot; . Operation::UPDATE-&gt;value . &quot;&#039; ? (Topic extends &#039;&quot; . Topic::UNSPECIFIC-&gt;value . &quot;&#039; ? string : (Topic extends &#039;&quot; . Topic::ELEMENT-&gt;value . &quot;&#039; ? &quot; . ElementData::class . &quot; : undefined)) : undefined&quot;
@@ -879,7 +888,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Controller-EnumEmailFormComposerElement.html"><abbr title="\OCA\CAFEVDB\Controller\EnumEmailFormComposerElement">EnumEmailFormComposerElement</abbr></a>[]|null</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, <a href="classes/OCA-CAFEVDB-Controller-EnumEmailFormComposerElement.html"><abbr title="\OCA\CAFEVDB\Controller\EnumEmailFormComposerElement">EnumEmailFormComposerElement</abbr></a>&gt;|null</span>
     <span class="phpdocumentor-signature__name">$formElements</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
 
@@ -996,6 +1005,44 @@
             <span class="phpdocumentor-signature__type">string|null</span>
     <span class="phpdocumentor-signature__name">$header</span>
      = <span class="phpdocumentor-signature__default-value">null</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -public
+                                                -read-only                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_invoiceId">
+        $invoiceId
+        <a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_invoiceId" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                        <small class="phpdocumentor-element__modifier">read-only</small>                    </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Controller/DTO/EmailFormComposerRequestData.php"><a href="files/lib-controller-dto-emailformcomposerrequestdata.html"><abbr title="lib/Controller/DTO/EmailFormComposerRequestData.php">EmailFormComposerRequestData.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">89</span>
+
+            <a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#source-view.89" class="phpdocumentor-element-found-in__source" data-line="89" data-modal="source-view" data-src="files/lib/Controller/DTO/EmailFormComposerRequestData.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__type">int|null</span>
+    <span class="phpdocumentor-signature__name">$invoiceId</span>
+     = <span class="phpdocumentor-signature__default-value">-1</span></code>
 
     
     
@@ -1161,7 +1208,7 @@
             </h5>
                             <dl class="phpdocumentor-argument-list">
     <dt class="phpdocumentor-argument-list__entry">
-        #[<abbr title="\Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
+        #[<abbr title="\OCA\RotDrop\DevScripts\PhpToTypeScript\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
         &#039;Operation&#039;
@@ -1707,51 +1754,13 @@
             </h5>
                             <dl class="phpdocumentor-argument-list">
     <dt class="phpdocumentor-argument-list__entry">
-        #[<abbr title="\Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
+        #[<abbr title="\OCA\RotDrop\DevScripts\PhpToTypeScript\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
         &#039;Topic&#039;
     </dd>
     </dl>
                     </section>
-        
-
-</article>
-                    <article
-        class="
-            phpdocumentor-element
-            -property
-            -protected
-            -static                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="property_keys">
-        $keys
-        <a href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#property_keys" class="headerlink"><i class="fas fa-link"></i></a>
-
-        <span class="phpdocumentor-element__modifiers">
-                                            </span>
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/DTO/AbstractDTO.php"><a href="files/lib-toolkit-dto-abstractdto.html"><abbr title="lib/Toolkit/DTO/AbstractDTO.php">AbstractDTO.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">38</span>
-
-            <a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#source-view.38" class="phpdocumentor-element-found-in__source" data-line="38" data-modal="source-view" data-src="files/lib/Toolkit/DTO/AbstractDTO.php.txt"></a>
-    </aside>
-
-    
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-        <span class="phpdocumentor-signature__visibility">protected</span>
-        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">array|null</span>
-    <span class="phpdocumentor-signature__name">$keys</span>
-     = <span class="phpdocumentor-signature__default-value">[]</span></code>
-
-    
-    
-    
-
-        
         
 
 </article>
@@ -1786,7 +1795,7 @@
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Controller-EnumEmailFormComposerOperation.html"><abbr title="\OCA\CAFEVDB\Controller\EnumEmailFormComposerOperation">EnumEmailFormComposerOperation</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$operation</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Controller-EnumEmailFormComposerTopic.html"><abbr title="\OCA\CAFEVDB\Controller\EnumEmailFormComposerTopic">EnumEmailFormComposerTopic</abbr></a>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$topic</span><span> = </span><span class="phpdocumentor-signature__argument__default-value"><a href="classes/OCA-CAFEVDB-Controller-EnumEmailFormComposerTopic.html#enumcase_UNSPECIFIC"><abbr title="\OCA\CAFEVDB\Controller\EnumEmailFormComposerTopic::UNSPECIFIC">EnumEmailFormComposerTopic::UNSPECIFIC</abbr></a></span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$projectName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$projectId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$bulkTransactionId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">-1</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$errorStatus</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$diagnostics</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$templateEmailOptions</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$draftEmailOptions</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sentEmailOptions</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$previewData</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$formElements</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|string|<a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestDataTypes-ElementData.html"><abbr title="\OCA\CAFEVDB\Controller\DTO\EmailFormComposerRequestDataTypes\ElementData">ElementData</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$elementData</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$messageText</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$messageTextReplacements</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$subject</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$composerForm</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$recipientsForm</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$messageDraftId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$header</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$recipients</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$singleItem</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$submitAll</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$progressToken</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-EmailForm-EnumFormStatus.html"><abbr title="\OCA\CAFEVDB\EmailForm\EnumFormStatus">EnumFormStatus</abbr></a>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$formStatus</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$fileAttachments</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$attachedFiles</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$autoSave</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-EmailForm-EnumFromTag.html"><abbr title="\OCA\CAFEVDB\EmailForm\EnumFromTag">EnumFromTag</abbr></a>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$fromTag</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$templateMessagesSelector</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$draftMessagesSelector</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sentMessagesSelector</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
+                    <span class="phpdocumentor-signature__name">__construct</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Controller-EnumEmailFormComposerOperation.html"><abbr title="\OCA\CAFEVDB\Controller\EnumEmailFormComposerOperation">EnumEmailFormComposerOperation</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$operation</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Controller-EnumEmailFormComposerTopic.html"><abbr title="\OCA\CAFEVDB\Controller\EnumEmailFormComposerTopic">EnumEmailFormComposerTopic</abbr></a>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$topic</span><span> = </span><span class="phpdocumentor-signature__argument__default-value"><a href="classes/OCA-CAFEVDB-Controller-EnumEmailFormComposerTopic.html#enumcase_UNSPECIFIC"><abbr title="\OCA\CAFEVDB\Controller\EnumEmailFormComposerTopic::UNSPECIFIC">EnumEmailFormComposerTopic::UNSPECIFIC</abbr></a></span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$projectName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$projectId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$bulkTransactionId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">-1</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$errorStatus</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$diagnostics</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$templateEmailOptions</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$draftEmailOptions</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sentEmailOptions</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$previewData</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$formElements</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|string|<a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestDataTypes-ElementData.html"><abbr title="\OCA\CAFEVDB\Controller\DTO\EmailFormComposerRequestDataTypes\ElementData">ElementData</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$elementData</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$messageText</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$messageTextReplacements</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$subject</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$composerForm</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$recipientsForm</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$messageDraftId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$header</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$recipients</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$singleItem</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$submitAll</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$progressToken</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-EmailForm-EnumFormStatus.html"><abbr title="\OCA\CAFEVDB\EmailForm\EnumFormStatus">EnumFormStatus</abbr></a>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$formStatus</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$fileAttachments</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$attachedFiles</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$autoSave</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-EmailForm-EnumFromTag.html"><abbr title="\OCA\CAFEVDB\EmailForm\EnumFromTag">EnumFromTag</abbr></a>|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$fromTag</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$templateMessagesSelector</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$draftMessagesSelector</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$sentMessagesSelector</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$donationReceiptId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">-1</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$invoiceId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">-1</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1838,7 +1847,7 @@
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$diagnostics</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array|null</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;|null</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -1873,7 +1882,7 @@
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$formElements</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array|null</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;|null</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -1894,7 +1903,7 @@
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$messageTextReplacements</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array|null</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;|null</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -1978,7 +1987,7 @@
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$attachedFiles</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array|null</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;|null</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -2018,6 +2027,20 @@
             <dd class="phpdocumentor-argument-list__definition">
                 
             </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$donationReceiptId</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">-1</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$invoiceId</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">-1</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
             </dl>
 
     
@@ -2040,16 +2063,16 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Controller/DTO/EmailFormComposerRequestData.php"><a href="files/lib-controller-dto-emailformcomposerrequestdata.html"><abbr title="lib/Controller/DTO/EmailFormComposerRequestData.php">EmailFormComposerRequestData.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">101</span>
+    <span class="phpdocumentor-element-found-in__line">103</span>
 
-            <a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#source-view.101" class="phpdocumentor-element-found-in__source" data-line="101" data-modal="source-view" data-src="files/lib/Controller/DTO/EmailFormComposerRequestData.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#source-view.103" class="phpdocumentor-element-found-in__source" data-line="103" data-modal="source-view" data-src="files/lib/Controller/DTO/EmailFormComposerRequestData.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Initialize from the given array.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">fromArray</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$data</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">self</span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">fromArray</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$data</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">self</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2059,7 +2082,7 @@
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$data</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -2095,209 +2118,6 @@
         <span class="phpdocumentor-signature__response_type">self</span>
             </section>
 
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                    -static                    "
->
-    <h4 class="phpdocumentor-element__name" id="method_getKeys">
-        getKeys()
-        <a href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#method_getKeys" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/DTO/AbstractDTO.php"><a href="files/lib-toolkit-dto-abstractdto.html"><abbr title="lib/Toolkit/DTO/AbstractDTO.php">AbstractDTO.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">78</span>
-
-            <a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#source-view.78" class="phpdocumentor-element-found-in__source" data-line="78" data-modal="source-view" data-src="files/lib/Toolkit/DTO/AbstractDTO.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Return the name of all public properties.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">getKeys</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-    
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_jsonSerialize">
-        jsonSerialize()
-        <a href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#method_jsonSerialize" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/DTO/AbstractDTO.php"><a href="files/lib-toolkit-dto-abstractdto.html"><abbr title="lib/Toolkit/DTO/AbstractDTO.php">AbstractDTO.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">56</span>
-
-            <a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#source-view.56" class="phpdocumentor-element-found-in__source" data-line="56" data-modal="source-view" data-src="files/lib/Toolkit/DTO/AbstractDTO.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">{@inheritdoc}</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">jsonSerialize</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">mixed</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-    
-    
-
-        
-    
-    
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_response">
-        response()
-        <a href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractResponseDTO.html#method_response" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/DTO/AbstractResponseDTO.php"><a href="files/lib-toolkit-dto-abstractresponsedto.html"><abbr title="lib/Toolkit/DTO/AbstractResponseDTO.php">AbstractResponseDTO.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">42</span>
-
-            <a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#source-view.42" class="phpdocumentor-element-found-in__source" data-line="42" data-modal="source-view" data-src="files/lib/Toolkit/DTO/AbstractResponseDTO.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Stuff into a DataResponse.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">response</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$httpStatusCode</span><span> = </span><span class="phpdocumentor-signature__argument__default-value"><abbr title="\OCP\AppFramework\Http::STATUS_OK">Http::STATUS_OK</abbr></span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Toolkit\DTO\DataResponse">DataResponse</abbr></span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$httpStatusCode</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value"><abbr title="\OCP\AppFramework\Http::STATUS_OK">Http::STATUS_OK</abbr></span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Defaults to HTTP::STATUS_OK.</p>
-</section>
-
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Toolkit\DTO\DataResponse">DataResponse</abbr></span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_toArray">
-        toArray()
-        <a href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#method_toArray" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/DTO/AbstractDTO.php"><a href="files/lib-toolkit-dto-abstractdto.html"><abbr title="lib/Toolkit/DTO/AbstractDTO.php">AbstractDTO.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">85</span>
-
-            <a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#source-view.85" class="phpdocumentor-element-found-in__source" data-line="85" data-modal="source-view" data-src="files/lib/Toolkit/DTO/AbstractDTO.php.txt"></a>
-    </aside>
-
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">toArray</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-    
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -protected
-                                    -static                    "
->
-    <h4 class="phpdocumentor-element__name" id="method_initKeys">
-        initKeys()
-        <a href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#method_initKeys" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/DTO/AbstractDTO.php"><a href="files/lib-toolkit-dto-abstractdto.html"><abbr title="lib/Toolkit/DTO/AbstractDTO.php">AbstractDTO.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">45</span>
-
-            <a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#source-view.45" class="phpdocumentor-element-found-in__source" data-line="45" data-modal="source-view" data-src="files/lib/Toolkit/DTO/AbstractDTO.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Fetch the names of all public properties.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">initKeys</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-    
-    
-
-        
-    
-    
 </article>
             </section>
 
@@ -2419,6 +2239,7 @@
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_bulkTransactionId">$bulkTransactionId</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_composerForm">$composerForm</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_diagnostics">$diagnostics</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_donationReceiptId">$donationReceiptId</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_draftEmailOptions">$draftEmailOptions</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_draftMessagesSelector">$draftMessagesSelector</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_elementData">$elementData</a></li>
@@ -2428,6 +2249,7 @@
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_formStatus">$formStatus</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_fromTag">$fromTag</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_header">$header</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_invoiceId">$invoiceId</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_messageDraftId">$messageDraftId</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_messageText">$messageText</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_messageTextReplacements">$messageTextReplacements</a></li>
@@ -2446,7 +2268,6 @@
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_templateEmailOptions">$templateEmailOptions</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_templateMessagesSelector">$templateMessagesSelector</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#property_topic">$topic</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#property_keys">$keys</a></li>
                                             </ul>
                 </li>
             
@@ -2455,11 +2276,6 @@
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#method___construct">__construct()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Controller-DTO-EmailFormComposerRequestData.html#method_fromArray">fromArray()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#method_getKeys">getKeys()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#method_jsonSerialize">jsonSerialize()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractResponseDTO.html#method_response">response()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#method_toArray">toArray()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-DTO-AbstractDTO.html#method_initKeys">initKeys()</a></li>
                                     </ul>
             </li>
                     </ul>

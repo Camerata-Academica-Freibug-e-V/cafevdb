@@ -1,5 +1,8 @@
 <map id="executePreCommitActions" name="executePreCommitActions">
-<area shape="rect" id="Node000001" title="Explicitly execute the registered actions in case that the order of execution matters." alt="" coords="118,5,295,32"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af5674c27d4a92f6228565010eacbb9cb" title="Commit the currently pending transaction in the following order:" alt="" coords="5,5,70,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,19,70,21,70,16,104,18"/>
+<area shape="rect" id="Node000001" title="Explicitly execute the registered actions in case that the order of execution matters." alt="" coords="225,29,418,57"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af5674c27d4a92f6228565010eacbb9cb" title="Commit the currently pending transaction in the following order:" alt="" coords="106,29,177,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,43,178,46,177,41,212,43"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a7751f77b5263bcf940ece6e824a05b38" title="{}" alt="" coords="5,29,58,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="88,44,58,46,58,41,93,42"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="48,14,43,10,31,8,21,10,15,14,14,20,16,28,11,29,8,20,11,11,19,5,32,3,45,5,53,13"/>
 </map>

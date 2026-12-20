@@ -1,7 +1,9 @@
 var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service =
 [
-    [ "__construct", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#af217e7f273997c74db37b0f87054c126", null ],
+    [ "__construct", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a541763b1bb67498154870d45b343f347", null ],
+    [ "appBound", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a50147f6d310e998ba08f8a452e307768", null ],
     [ "bind", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a4efe39e6059783c9439d484de8bf2590", null ],
+    [ "bindWithAppKey", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a88d82c130b195265334a570b1146e621", null ],
     [ "bound", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#ac00a76ffe038ef8a433357bd4114bb52", null ],
     [ "computeHash", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a8ba7d099001824ef56f56c7ddcaa9d74", null ],
     [ "deleteUserKeyPair", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#ad86a584d53e31a592468681ca46dc200", null ],
@@ -16,6 +18,7 @@ var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service =
     [ "initAppEncryptionKey", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#ae0e6a2643a679ae23f2975018436da50", null ],
     [ "initAppKeyPair", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a830652bacd2fe88b917967c2db01e092", null ],
     [ "initUserKeyPair", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#ad340ac2983f99f3d7695db636ec83c6d", null ],
+    [ "publishConnectorDescriptor", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a271d21ec367dade4a9112f1d175cefdf", null ],
     [ "restoreAppKeyPair", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a1f48aaa908602738d288b9d217083719", null ],
     [ "setAppEncryptionKey", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#ada8f3852ce65f00f5309bf81a9e17b95", null ],
     [ "setConfigValue", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a792774c92dc1796e545ee29374a96402", null ],

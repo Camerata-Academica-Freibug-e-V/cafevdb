@@ -24,7 +24,7 @@
 
 namespace OCA\CAFEVDB\Controller;
 
-use Spatie\TypeScriptTransformer\Attributes as TSAttributes;
+use OCA\RotDrop\DevScripts\PhpToTypeScript;
 
 use InvalidArgumentException;
 use RuntimeException;
@@ -55,15 +55,19 @@ use OCA\CAFEVDB\Service\ProjectService;
 use OCA\CAFEVDB\Storage\Database\Factory as StorageFactory;
 use OCA\CAFEVDB\Storage\UserStorage;
 
-/** AJAX end-points for project participants */
-#[TSAttributes\TypeScript]
+/**
+ * AJAX end-points for project participants.
+ *
+ * @SuppressWarnings(PHPMD.CouplingBetweenObjects)
+ */
+#[PhpToTypeScript\Attributes\TypeScript]
 class ProjectParticipantsController extends Controller
 {
   use \OCA\CAFEVDB\Traits\ConfigTrait;
-  use \OCA\CAFEVDB\Toolkit\Traits\ResponseTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\ResponseTrait;
   use \OCA\CAFEVDB\Traits\EntityManagerTrait;
   use \OCA\CAFEVDB\Controller\FileUploadRowTrait;
-  use \OCA\CAFEVDB\Toolkit\Traits\FakeTranslationTrait;
+  use \OCA\CAFEVDB\Traits\FakeTranslationTrait;
 
   public const BASE_PATH = 'projects/participants';
   public const END_POINT_ADD_MUSICIANS = 'add-musicians';

@@ -1,5 +1,5 @@
 <map id="MigrationsTest" name="MigrationsTest">
-<area shape="rect" id="Node000001" title="Test aspects of all migrations." alt="" coords="5,80,112,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="20,5,97,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,46,61,80,56,79,57,50"/>
+<area shape="rect" id="Node000001" title="Test aspects of all migrations." alt="" coords="5,81,122,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="24,5,103,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,47,66,81,61,80,62,51"/>
 </map>

@@ -24,7 +24,7 @@
 
 namespace OCA\CAFEVDB\Service;
 
-use Spatie\TypeScriptTransformer\Attributes as TSAttributes;
+use OCA\RotDrop\DevScripts\PhpToTypeScript;
 
 use Psr\Log\LoggerInterface as ILogger;
 
@@ -40,11 +40,11 @@ use OCP\IRequest;
  * been persisted to the database. This already can be done explicitly, but as
  * of now not automatically.
  */
-#[TSAttributes\TypeScript]
+#[PhpToTypeScript\Attributes\TypeScript]
 class HistoryService
 {
   use \OCA\CAFEVDB\Traits\SessionTrait;
-  use \OCA\CAFEVDB\Toolkit\Traits\LoggerTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\LoggerTrait;
 
   const HASH_KEY = '__post_data_hash__';
   const FRONTEND_URL_PATH_KEY = '__frontend_url_path__';

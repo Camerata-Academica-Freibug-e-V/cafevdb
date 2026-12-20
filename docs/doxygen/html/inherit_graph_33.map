@@ -1,3 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cal_dav_service.html" title="Service class in order to interface to the dav app of Nextcloud." alt="" coords="5,5,115,32"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,32,73,60"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits_1_1_other_date_time.html" title="A non&#45;Carbon mutable date subclass." alt="" coords="121,5,242,33"/>
+<area shape="poly" id="edge231_Node000000_Node000001" title=" " alt="" coords="87,34,122,29,118,32,89,39"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_other_date_time.html" title="A non&#45;Carbon mutable date subclass." alt="" coords="121,57,242,85"/>
+<area shape="poly" id="edge232_Node000000_Node000002" title=" " alt="" coords="88,52,123,60,117,61,88,57"/>
 </map>

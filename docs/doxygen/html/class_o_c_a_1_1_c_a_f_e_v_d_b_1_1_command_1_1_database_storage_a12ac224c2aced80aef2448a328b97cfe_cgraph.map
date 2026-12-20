@@ -1,0 +1,9 @@
+<map id="auditAccess" name="auditAccess">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,22,105,50"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_storage.html#a188a9cee93e7b3539590c9b1460fad31" title=" " alt="" coords="153,22,283,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,34,140,36,135,37,106,39"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a5a6b377d5fa6d991e6f34179e04615c1" title="Depending on the type of the project generate the partial project&#45;folder path:" alt="" coords="331,5,519,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="283,34,318,36,313,36,283,39"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#ae08f5afbcda6c928058fd4e9fc946cf8" title="Depending on the type of the project generate the partial project&#45;folder path:" alt="" coords="567,5,756,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="520,34,555,36,549,36,520,39"/>
+</map>

@@ -8,6 +8,7 @@ var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1
     [ "testGenerateSepaMandateReference", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_finance_service_test.html#a8e9cd468b588c68a3725df654d2b2e10", null ],
     [ "testGetIbanInfo", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_finance_service_test.html#ae9b08dc75f9b6a92d5c40d1312dbdebb", null ],
     [ "testMakeIban", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_finance_service_test.html#a6ee756c07d076bf7aef737e9e58eb56a", null ],
+    [ "testTargetDeadlineSkipsHolidaysAndHonorsCalendarOffset", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_finance_service_test.html#ad54b70d52a8d489b36a6c3f6156590ea", null ],
     [ "testValidateSepaAccount", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_finance_service_test.html#a915a8a75f779ea73a19df7d0a0dcf301", null ],
     [ "testValidateSWIFT", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_finance_service_test.html#a1aafb7e64193e311502f84a4fb03e564", null ]
 ];

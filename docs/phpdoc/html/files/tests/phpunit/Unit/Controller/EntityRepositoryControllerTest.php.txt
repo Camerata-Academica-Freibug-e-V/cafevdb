@@ -35,16 +35,16 @@ use OCP\AppFramework\OCS;
 use OCP\IRequest;
 use OC\AppFramework\Middleware\OCSMiddleware;
 
-use OCA\RotDrop\Tests\DatabaseProvider;
-
 use OCA\CAFEVDB\Controller\EntityRepositoryController;
+use OCA\CAFEVDB\Database\Doctrine\DBAL\Logging\CloudLogger;
+use OCA\CAFEVDB\Database\Doctrine\DeprecationLogger;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\EntityRepository;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Tests\MockProvider;
 use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Entities\EntityGeneratorTrait;
-use OCA\CAFEVDB\Toolkit\Doctrine\ORM\EntitySerializer\EntitySerializer;
-use OCA\CAFEVDB\Toolkit\Exceptions;
+use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EntitySerializer\EntitySerializer;
+use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions;
 
 /** Test the EntityRepositoryController. */
 #[Attributes\CoversClass(EntityRepositoryController::class)]
@@ -66,6 +66,8 @@ use OCA\CAFEVDB\Toolkit\Exceptions;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Project::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipant::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankAccount::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DatabaseStorageTimestampListener::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\StorageChangeCollector::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DoctrineMigrationsListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\GedmoLoggableListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\GedmoSluggableListener::class)]
@@ -86,18 +88,18 @@ use OCA\CAFEVDB\Toolkit\Exceptions;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\L10N\L10NFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\Registration::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ToolTipsService::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\DTO\AbstractResponseDTO::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\AbstractDecimalRationalType::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\ArrayType::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\UuidType::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\ORM\EntitySerializer\CollectionEntityReference::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\ORM\EntitySerializer\EntityReference::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\ORM\EntitySerializer\EntityReferenceCollection::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\ORM\EntitySerializer\EntityResponse::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\ORM\EntitySerializer\EntitySerializer::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Exceptions\DatabaseEntityException::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Service\ExecutableFinder::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\DTO\AbstractResponseDTO::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\AbstractDecimalRationalType::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\ArrayType::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\UuidType::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EntitySerializer\CollectionEntityReference::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EntitySerializer\EntityReference::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EntitySerializer\EntityReferenceCollection::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EntitySerializer\EntityResponse::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EntitySerializer\EntitySerializer::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\DatabaseEntityException::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\ExecutableFinder::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\ArrayTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\CreatedAt::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\DateTimeTrait::class)]
@@ -105,8 +107,8 @@ use OCA\CAFEVDB\Toolkit\Exceptions;
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\SoftDeleteableEntity::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\UpdatedAt::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\UuidTrait::class)]
-#[Attributes\UsesTrait(\OCA\CAFEVDB\Toolkit\Traits\BackedEnumTrait::class)]
-#[Attributes\UsesTrait(\OCA\CAFEVDB\Toolkit\Traits\DateTimeTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\BackedEnumTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\DateTimeTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Traits\AppConfigTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Traits\ConfigTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Traits\EntityManagerTrait::class)]
@@ -136,6 +138,8 @@ class EntityRepositoryControllerTest extends TestCase
   private IRequest $request;
 
   private OCSMiddleware $ocsMiddleware;
+
+  private EntityManager $metadataEntityManager;
 
   /** {@inheritdoc} */
   public function setup(): void
@@ -220,19 +224,28 @@ class EntityRepositoryControllerTest extends TestCase
 
      $this->entityManager->expects($this->never())->method('recryptEncryptedProperties');
 
-    /** @var DatabaseProvider $databaseProvider */
-    $databaseProvider = \OCP\Server::get(DatabaseProvider::class);
-
-    if (!$databaseProvider->getDatabaseConfig()) {
-      $databaseProvider->startServer();
-    }
-
-    // Meta-data ATM does not work without database connection
-    $realEntityManager = $mockProvider->getEntityManager();
-    // $realEntityManager->persist($this->project);
+    // As in php-to-typescript.php, a fixed platform avoids database discovery.
+    $this->metadataEntityManager = new EntityManager(
+      deprecationLogger: $this->appContainer->get(DeprecationLogger::class),
+      sqlLogger: new CloudLogger(
+        encryptionService: $mockProvider->getEncryptionService(),
+        eventDispatcher: $mockProvider->getEventDispatcher(),
+        logger: $mockProvider->getLoggerInterface(),
+        l: $mockProvider->getL10N(),
+      ),
+      encryptionService: $mockProvider->getEncryptionService(),
+      l: $mockProvider->getL10N(),
+      request: $this->request,
+      appContainer: $this->appContainer,
+      logger: $mockProvider->getLoggerInterface(),
+      appName: $mockProvider->appName,
+      cloudConfig: $mockProvider->getCloudConfig(),
+      cloudUserConfig: $mockProvider->getCloudUserConfig(),
+      databaseServerVersion: '11.7.0-MariaDB',
+    );
 
     $entitySerializer = new EntitySerializer(
-      entityManager: $realEntityManager,
+      entityManager: $this->metadataEntityManager,
       l: $mockProvider->getL10N(),
       logger: $mockProvider->getLoggerInterface(),
     );
@@ -300,6 +313,8 @@ class EntityRepositoryControllerTest extends TestCase
         throw $e;
       }
       $response = $this->ocsMiddleware->afterException($this->entityRepositoryController, 'getEntities', $e);
+    } finally {
+      $this->assertFalse($this->metadataEntityManager->getConnection()->isConnected());
     }
     return json_decode($response->render(), associative: true);
   }

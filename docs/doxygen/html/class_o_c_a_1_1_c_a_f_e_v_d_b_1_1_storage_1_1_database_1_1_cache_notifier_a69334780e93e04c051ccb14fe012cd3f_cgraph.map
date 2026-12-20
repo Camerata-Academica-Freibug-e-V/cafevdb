@@ -1,0 +1,5 @@
+<map id="notifyStorage" name="notifyStorage">
+<area shape="rect" id="Node000001" title="Retry durable cache changes when an authorized storage is accessed." alt="" coords="5,5,114,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_cache_notifier.html#ad30a822cc3a5d064d61dc669f4b5b026" title="Apply pending changes and delete their outbox rows only after all cache operations succeed." alt="" coords="162,5,341,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,17,149,19,143,19,114,22"/>
+</map>

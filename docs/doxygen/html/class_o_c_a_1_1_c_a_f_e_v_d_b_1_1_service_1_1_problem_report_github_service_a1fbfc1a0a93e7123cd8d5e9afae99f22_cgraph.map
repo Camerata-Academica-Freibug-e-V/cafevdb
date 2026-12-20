@@ -1,0 +1,5 @@
+<map id="verify" name="verify">
+<area shape="rect" id="Node000001" title="Check that the given token grants access to the given repository." alt="" coords="5,5,64,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_problem_report_github_service.html#a83eee448ecfa1d1eba352bfacfd18d19" title=" " alt="" coords="112,5,182,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,17,99,19,93,20,64,22"/>
+</map>

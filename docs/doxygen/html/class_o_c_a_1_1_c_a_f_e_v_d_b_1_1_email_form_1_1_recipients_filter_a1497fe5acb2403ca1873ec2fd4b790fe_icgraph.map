@@ -1,33 +1,33 @@
 <map id="cgiValue" name="cgiValue">
-<area shape="rect" id="Node000001" title="Fetch a CGI&#45;variable out of the form&#45;select name&#45;space." alt="" coords="707,234,777,261"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#aa9fbb471eda80cea3b104b21bbdb3b66" title=" " alt="" coords="5,133,51,159"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="734,218,726,184,711,143,689,104,674,86,657,72,599,38,547,18,497,9,447,10,397,17,342,30,215,62,167,76,122,96,52,134,48,131,120,91,165,71,213,57,341,25,396,12,447,4,497,4,548,13,602,34,660,68,678,83,693,100,716,141,731,183,739,220"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a91325e5bf1c1dafd989c072cdd289f7e" title="Decode the check&#45;boxes which select the set of users we consider basically." alt="" coords="509,82,646,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="725,219,698,174,679,150,657,129,627,112,627,107,660,125,683,147,702,171,730,221"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a1909f4b7f8129c7790cb75de2ffbe1e4" title="Parse the CGI stuff and compute the list of selected musicians, either for the initial form setup as ..." alt="" coords="99,209,166,235"/>
-<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="719,221,692,196,658,174,615,165,558,163,490,167,417,175,273,197,168,217,165,213,273,192,416,169,489,161,558,158,616,160,660,169,696,191,724,222"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a87e968763c59bd64b366af7d5a17598f" title=" " alt="" coords="496,183,659,210"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="689,232,623,213,623,208,694,232"/>
-<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#aa88d3b6470fc695c0e977cf6652e03ae" title="Fetch the instruments filter from the CGI parameters." alt="" coords="257,285,405,311"/>
-<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="724,272,696,303,660,326,622,337,582,343,502,342,429,330,372,315,372,309,431,325,503,337,582,338,620,332,658,321,692,299,719,275"/>
-<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a48c6c4eaef21561d782425ccdb23730f" title="Get the current filter." alt="" coords="246,347,416,374"/>
-<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="729,273,701,316,682,335,660,350,629,363,597,372,531,381,467,382,410,377,410,372,467,377,531,376,596,367,628,358,657,345,679,331,697,312,725,276"/>
-<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a2765950b3322c101496bb711b89709ed" title=" " alt="" coords="518,285,637,311"/>
-<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="694,262,624,287,622,282,689,263"/>
-<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#adc12d97d4d6b670014369f82669309c1" title="Push the current filter selection onto the undo&#45;history stack." alt="" coords="286,423,377,450"/>
-<area shape="poly" id="edge16_Node000001_Node000011" title=" " alt="" coords="734,274,708,333,687,363,660,387,626,406,589,421,511,439,438,445,377,444,377,438,437,439,511,434,587,416,623,402,657,383,683,359,703,331,730,277"/>
-<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a85f86aca4c8ab5404203209c76241c7e" title=" " alt="" coords="511,234,644,261"/>
-<area shape="poly" id="edge18_Node000001_Node000012" title=" " alt="" coords="689,248,644,250,643,245,694,247"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="510,79,447,69,370,64,330,65,290,71,252,82,215,98,186,121,165,152,149,183,140,209,135,207,144,181,160,149,183,118,213,93,250,77,289,66,329,60,370,58,448,64,515,77"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a663723b25bb16f0aa79658c5111c8af9" title="Programmatically set the user base, e.g." alt="" coords="282,107,380,134"/>
-<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="491,105,381,118,379,113,496,103"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="98,200,48,163,47,157,103,198"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a29389bb5db716e59f8a94e5083f8b58e" title="Substitute the recipients by the announcements mailing list if possible." alt="" coords="214,234,448,261"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="492,215,400,236,399,231,497,213"/>
-<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="239,283,213,275,178,257,151,238,151,233,181,253,215,270,244,281"/>
-<area shape="poly" id="edge12_Node000009_Node000004" title=" " alt="" coords="247,342,213,326,188,305,167,281,141,239,142,233,172,277,192,301,215,321,253,342"/>
-<area shape="poly" id="edge15_Node000010_Node000007" title=" " alt="" coords="501,283,399,264,399,259,506,282"/>
-<area shape="poly" id="edge14_Node000010_Node000008" title=" " alt="" coords="500,299,406,301,405,295,505,297"/>
-<area shape="poly" id="edge17_Node000011_Node000004" title=" " alt="" coords="268,420,239,408,212,388,182,350,159,307,136,238,138,233,164,305,186,347,216,384,242,403,273,420"/>
-<area shape="poly" id="edge19_Node000012_Node000007" title=" " alt="" coords="493,248,449,250,448,245,498,247"/>
+<area shape="rect" id="Node000001" title="Fetch a CGI&#45;variable out of the form&#45;select name&#45;space." alt="" coords="759,243,835,271"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#aa9fbb471eda80cea3b104b21bbdb3b66" title=" " alt="" coords="5,154,55,182"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="789,227,780,193,765,152,741,112,727,95,709,81,646,43,587,20,533,10,478,9,423,17,363,31,224,68,173,85,124,109,52,155,48,152,122,105,171,81,222,63,362,25,422,12,478,4,533,4,589,15,648,39,712,76,730,91,746,109,769,150,785,191,793,229"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a91325e5bf1c1dafd989c072cdd289f7e" title="Decode the check&#45;boxes which select the set of users we consider basically." alt="" coords="547,90,697,118"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="780,228,751,183,732,159,709,138,678,121,679,116,712,134,736,155,756,180,785,230"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a1909f4b7f8129c7790cb75de2ffbe1e4" title="Parse the CGI stuff and compute the list of selected musicians, either for the initial form setup as ..." alt="" coords="103,230,175,258"/>
+<area shape="poly" id="edge8_Node000001_Node000004" title=" " alt="" coords="773,231,746,205,710,182,663,173,601,172,527,177,447,187,291,214,176,238,174,233,290,209,446,182,526,172,601,166,664,168,712,177,749,201,779,232"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a87e968763c59bd64b366af7d5a17598f" title=" " alt="" coords="533,191,711,219"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="741,242,671,222,671,217,746,241"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#aa88d3b6470fc695c0e977cf6652e03ae" title="Fetch the instruments filter from the CGI parameters." alt="" coords="272,295,437,323"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="778,282,749,314,712,337,670,349,627,356,583,357,540,355,460,343,398,326,398,321,462,337,541,350,583,352,626,350,669,344,710,332,746,310,774,284"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a48c6c4eaef21561d782425ccdb23730f" title="Get the current filter." alt="" coords="260,359,449,387"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="784,283,755,327,735,347,712,362,677,376,641,387,567,397,495,396,432,390,432,385,495,391,567,391,640,381,676,371,709,358,732,343,751,324,779,286"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a2765950b3322c101496bb711b89709ed" title=" " alt="" coords="556,295,688,323"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="746,272,672,297,670,292,741,274"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#adc12d97d4d6b670014369f82669309c1" title="Push the current filter selection onto the undo&#45;history stack." alt="" coords="304,435,404,463"/>
+<area shape="poly" id="edge16_Node000001_Node000011" title=" " alt="" coords="789,284,762,347,740,377,712,402,675,423,634,438,592,449,550,456,470,460,404,458,404,452,470,455,549,451,591,444,633,433,672,418,709,398,736,374,757,344,785,287"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a85f86aca4c8ab5404203209c76241c7e" title=" " alt="" coords="550,243,694,271"/>
+<area shape="poly" id="edge18_Node000001_Node000012" title=" " alt="" coords="740,258,695,260,694,255,746,257"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="555,87,485,74,398,68,353,69,308,76,265,88,224,106,193,133,171,167,155,202,146,230,141,228,150,200,166,164,189,129,222,102,263,83,307,70,353,64,398,62,485,69,560,85"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a663723b25bb16f0aa79658c5111c8af9" title="Programmatically set the user base, e.g." alt="" coords="302,115,406,143"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="529,114,407,127,405,122,534,111"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="103,222,52,185,51,180,108,220"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_recipients_filter.html#a29389bb5db716e59f8a94e5083f8b58e" title="Substitute the recipients by the announcements mailing list if possible." alt="" coords="223,243,485,271"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="529,224,430,245,429,240,534,222"/>
+<area shape="poly" id="edge10_Node000008_Node000004" title=" " alt="" coords="254,293,222,285,167,261,167,256,224,280,259,291"/>
+<area shape="poly" id="edge12_Node000009_Node000004" title=" " alt="" coords="262,354,222,337,198,319,177,298,149,261,150,255,181,294,202,315,224,332,267,354"/>
+<area shape="poly" id="edge15_Node000010_Node000007" title=" " alt="" coords="538,294,429,274,429,269,543,293"/>
+<area shape="poly" id="edge14_Node000010_Node000008" title=" " alt="" coords="538,310,437,312,437,307,543,309"/>
+<area shape="poly" id="edge17_Node000011_Node000004" title=" " alt="" coords="287,434,254,422,221,401,191,365,168,326,143,260,145,256,172,323,195,362,225,397,256,418,293,435"/>
+<area shape="poly" id="edge19_Node000012_Node000007" title=" " alt="" coords="532,258,486,260,485,255,537,257"/>
 </map>

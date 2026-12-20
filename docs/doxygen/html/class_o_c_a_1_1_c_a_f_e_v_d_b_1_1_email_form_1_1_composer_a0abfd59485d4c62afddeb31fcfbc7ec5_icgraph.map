@@ -1,10 +1,10 @@
 <map id="catchAllEmail" name="catchAllEmail">
-<area shape="rect" id="Node000001" title=" " alt="" coords="286,31,387,57"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="360,15,353,12,337,9,322,11,314,16,312,22,316,31,311,29,307,22,310,12,320,6,337,4,355,7,365,16"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#a80959c344dc74db4311fc8d62bf56cd5" title=" " alt="" coords="143,5,238,32"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="268,33,238,30,239,24,273,32"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#a24e7fbb14ed9dce86eee44d9f81c2e06" title="Set the catch&#45;all email address." alt="" coords="146,56,235,83"/>
-<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="273,55,236,64,235,59,268,56"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#af17e2f25baabbd278a7aa90a66a4879f" title="{}" alt="" coords="5,56,95,83"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="127,70,95,72,95,67,133,69"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="301,32,411,60"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="381,16,373,13,356,11,340,13,332,17,330,23,334,33,329,30,324,23,328,14,339,8,356,5,374,8,386,17"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#a80959c344dc74db4311fc8d62bf56cd5" title=" " alt="" coords="149,5,253,33"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="283,34,253,31,253,25,288,34"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#a24e7fbb14ed9dce86eee44d9f81c2e06" title="Set the catch&#45;all email address." alt="" coords="153,57,248,85"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="288,57,250,66,249,61,283,58"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#af17e2f25baabbd278a7aa90a66a4879f" title="{}" alt="" coords="5,57,101,85"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="135,71,101,74,101,69,140,71"/>
 </map>

@@ -45,6 +45,8 @@ use OCP\AppFramework\Bootstrap\IRegistrationContext;
 use OCP\Settings\IManager as ISettingsManager;
 
 use OCA\CAFEVDB\Service\AuthorizationService;
+use OCA\CAFEVDB\Service\IProjectGroupService;
+use OCA\CAFEVDB\Service\ProjectGroupServiceAdapter;
 use OCA\CAFEVDB\Settings\Personal;
 use OCA\CAFEVDB\Settings\PersonalSection;
 
@@ -64,8 +66,8 @@ use OCA\CAFEVDB\Listener\Registration as ListenerRegistration;
 use OCA\CAFEVDB\PageRenderer\Registration as PageRendererRegistration;
 use OCA\CAFEVDB\Service\Registration as ServiceRegistration;
 use OCA\CAFEVDB\Storage\Database\Registration as StorageRegistration;
-use OCA\CAFEVDB\Toolkit\AppInfo\AbstractApplication;
-use OCA\CAFEVDB\Toolkit\Middleware\ExceptionMiddleware;
+use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\AppInfo\AbstractApplication;
+use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Middleware\ExceptionMiddleware;
 use OCP\AppFramework\Http;
 use OC\AppFramework\Utility\QueryNotFoundException;
 
@@ -100,12 +102,17 @@ use OCA\CAFEVDB\Storage\Database\MountProvider as DatabaseMountProvider;
 use OCA\CAFeVDBMembers;
 
 // phpcs:disable PSR1.Files.SideEffects
-include_once __DIR__ . '/../Toolkit/AppInfo/AbstractApplication.php';
+// The app-toolkit lives in the wrapped vendor tree and must be autoloadable
+// before the base class can be resolved.
+include_once __DIR__ . '/../../vendor/autoload.php';
+include_once __DIR__ . '/../../vendor-wrapped/autoload.php';
 // phpcs:enable PSR1.Files.SideEffects
 
 /** {@inheritdoc} */
 class Application extends AbstractApplication
 {
+  private const DEFAULT_MEMBERS_APP_NAME = 'cafevdbmembers';
+
   public const APP_ROOT_FOLDER = 'appRootFolder';
 
   public const MEMBERS_APP_NAME = 'membersAppName';
@@ -119,7 +126,10 @@ class Application extends AbstractApplication
    */
   public static function getMembersAppName(): string
   {
-    return self::$membersAppName ?? (self::$membersAppName = CAFeVDBMembers\AppInfo\Application::getAppName());
+    // fall back to the default name if the companion app is not installed
+    return self::$membersAppName ??= class_exists(CAFeVDBMembers\AppInfo\Application::class)
+      ? CAFeVDBMembers\AppInfo\Application::getAppName()
+      : self::DEFAULT_MEMBERS_APP_NAME;
   }
 
   /**
@@ -156,7 +166,7 @@ class Application extends AbstractApplication
     });
 
     $context->injectFn(function(IMountProviderCollection $mountProviderCollection, DatabaseMountProvider $mountProvider) {
-      $mountProviderCollection->registerProvider($mountProvider, PHP_INT_MAX);
+      $mountProviderCollection->registerProvider($mountProvider);
     });
   }
 
@@ -168,6 +178,7 @@ class Application extends AbstractApplication
    */
   public function register(IRegistrationContext $context): void
   {
+    $context->registerServiceAlias(ExceptionMiddleware::class, Middleware\ExceptionMiddleware::class);
     $context->registerService(AbstractApplication::MIDDLEWARE_OPTIONS, fn() => [
       ExceptionMiddleware::class => [
         'catchAll' => true,
@@ -180,6 +191,7 @@ class Application extends AbstractApplication
     parent::register($context);
 
     $context->registerService(self::MEMBERS_APP_NAME, fn($c) => self::getMembersAppName());
+    $context->registerServiceAlias(IProjectGroupService::class, ProjectGroupServiceAdapter::class);
 
     // Register Middleware
     // $context->registerMiddleWare(Middleware\ExceptionMiddleware::class); // must come first
@@ -188,6 +200,7 @@ class Application extends AbstractApplication
     $context->registerMiddleWare(Middleware\DebugModeMiddleware::class);
     $context->registerMiddleware(Middleware\ConfigLockMiddleware::class);
     $context->registerMiddleware(Middleware\ContentSecurityPolicyMiddleware::class);
+    $context->registerMiddleware(Middleware\WopiTokenMiddleware::class, global: true);
 
     AddressBookRegistration::register($context);
     CryptoRegistration::register($context);

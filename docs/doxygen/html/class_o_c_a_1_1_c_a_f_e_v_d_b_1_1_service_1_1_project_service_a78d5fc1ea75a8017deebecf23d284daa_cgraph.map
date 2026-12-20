@@ -1,5 +1,5 @@
 <map id="attachProjectWebPage" name="attachProjectWebPage">
-<area shape="rect" id="Node000001" title="Attach an existing web page to the project." alt="" coords="5,5,160,32"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a5bc5d043588dd30488680d5e78bf67eb" title="Lazy getter for WebPagesRPC." alt="" coords="208,5,319,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,16,195,19,189,19,160,21"/>
+<area shape="rect" id="Node000001" title="Attach an existing web page to the project." alt="" coords="5,5,172,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a5bc5d043588dd30488680d5e78bf67eb" title="Lazy getter for WebPagesRPC." alt="" coords="220,5,332,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,17,207,19,201,19,172,22"/>
 </map>

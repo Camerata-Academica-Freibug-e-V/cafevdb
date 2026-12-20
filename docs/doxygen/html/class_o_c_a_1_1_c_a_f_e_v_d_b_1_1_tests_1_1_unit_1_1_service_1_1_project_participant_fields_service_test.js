@@ -1,7 +1,19 @@
 var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test =
 [
+    [ "renameCloudFolderField", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#aab6c4958e1deffad5c9046ebce735d9d", null ],
+    [ "renameSimpleCloudFileField", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#abb818bac8d36b448f695a9492c0ed321", null ],
+    [ "testAbsenceFieldNamesAreUnique", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#a2690c5d988fb22167acd2a52f22b5934", null ],
     [ "testCreateField", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#af45a7ee50d5b6c46bf190de3d3118e25", null ],
     [ "testIsSupportedType", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#abec62061b8123a620e4fd70f343f0a10", null ],
+    [ "testLegacyFileSystemName", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#aabc120ddbe63f8bd64db6a7f94b7fae7", null ],
+    [ "testNormalizeFileSystemName", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#a39775e903580694ac5b4f8a6a7f49c77", null ],
+    [ "testRenameCloudFolderFieldFixesCaseOnlyLegacyName", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#a06e89a41ed43b12f2cd6f7c167a422b1", null ],
+    [ "testRenameCloudFolderFieldMovesExistingFolder", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#a5cf20a4edbb879b7a72012d7a00ba568", null ],
+    [ "testRenameCloudFolderFieldMovesLegacyFolder", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#ab41ac12c07474f9b6590eabdfe54a385", null ],
+    [ "testRenameCloudFolderFieldReportsExistingTarget", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#a3e5209c9a4877df6ca2f22c830e19971", null ],
+    [ "testRenameSimpleCloudFileFieldIgnoresDotsInName", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#a1587207c1410b922e70ad22506f0b2ad", null ],
+    [ "testRenameSimpleCloudFileFieldMovesExistingFile", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#a1bb8a2ec331b1eec3ec2b41983b41b71", null ],
+    [ "testRenameSimpleCloudFileFieldMovesLegacyFile", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#a6a3185506bd90267de737b8ca5c1d668", null ],
     [ "testSetup", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#a3629a7f4e674b2398c13277cc37342b8", null ],
     [ "testUnapplyMigrations", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#af37319e2d168dfe0de154e6938af8442", null ]
 ];

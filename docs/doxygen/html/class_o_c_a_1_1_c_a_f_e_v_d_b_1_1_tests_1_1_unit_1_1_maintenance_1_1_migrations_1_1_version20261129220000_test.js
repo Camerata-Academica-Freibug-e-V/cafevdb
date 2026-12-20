@@ -1,0 +1,10 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261129220000_test =
+[
+    [ "connectorSettings", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261129220000_test.html#a49d22edeb869037742faed612f760d7f", null ],
+    [ "migration", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261129220000_test.html#af818b2c79e306e852ec890e1f9282584", null ],
+    [ "testAlreadyAppliedSchemaDoesNotQueueDdlOnRetry", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261129220000_test.html#ac998e3b2d1027e9e71e503a40cc812f5", null ],
+    [ "testDryRunDoesNotResolveConnectorServices", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261129220000_test.html#aee9b01131557d1a5c4413d0d209f6121", null ],
+    [ "testRefreshFailureReportsRetryAndPreservesCause", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261129220000_test.html#a18a95ab04872778bf6306ba82a5c10c3", null ],
+    [ "testRefreshFollowsConnectorSettings", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261129220000_test.html#a29531d7aabdaa92d536ed211b340940f", null ],
+    [ "testUnexpectedSchemaIsNotSilentlyAccepted", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261129220000_test.html#a285aee91e3aa29e655cb7317f49feb81", null ]
+];

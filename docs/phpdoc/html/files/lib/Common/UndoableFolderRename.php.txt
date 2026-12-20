@@ -126,11 +126,9 @@ class UndoableFolderRename extends AbstractFileSystemUndoable
         $this->userStorage->rename($this->oldName, $this->newName);
         $this->undoAction = self::UNDO_RENAME;
       } catch (\Throwable $t) {
-        if ($this->gracefully) {
-          $this->logException($t);
-        } else {
-          throw $t;
-        }
+        // "gracefully" only covers a missing source folder, a failed move
+        // must not go unnoticed
+        throw $t;
       }
     } elseif ($this->mkdir) {
       // otherwise just create the new folder.

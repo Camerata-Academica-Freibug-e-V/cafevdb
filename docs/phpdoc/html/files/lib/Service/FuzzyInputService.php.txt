@@ -27,11 +27,11 @@ namespace OCA\CAFEVDB\Service;
 use InvalidArgumentException;
 use NumberFormatter;
 
-use Carbon\CarbonInterval as DateInterval;
 use tidy;
 use HTMLPurifier;
 
 use OCA\CAFEVDB\Common\Util;
+use OCA\CAFEVDB\Wrapped\Carbon\CarbonInterval as DateInterval;
 use Spatie\TemporaryDirectory\TemporaryDirectory;
 
 /**

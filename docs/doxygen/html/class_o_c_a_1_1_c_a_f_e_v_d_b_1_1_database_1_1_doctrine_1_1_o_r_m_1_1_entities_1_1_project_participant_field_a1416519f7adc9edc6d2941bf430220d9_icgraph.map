@@ -1,5 +1,13 @@
 <map id="setProject" name="setProject">
-<area shape="rect" id="Node000001" title="Set project." alt="" coords="235,21,315,48"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html#a4d2989bdd0f13d4f3ec607f841d08aab" title=" " alt="" coords="5,5,187,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,35,187,37,187,32,222,34"/>
+<area shape="rect" id="Node000001" title="Set project." alt="" coords="717,65,803,93"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html#a4d2989bdd0f13d4f3ec607f841d08aab" title=" " alt="" coords="438,5,636,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="699,68,636,58,636,52,705,68"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_field_names_command_test.html#a0fa5d171879c91dd4c2ffb298824358f" title=" " alt="" coords="405,91,669,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="699,90,670,99,669,94,705,89"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_field_names_command_test.html#aa3b716e65b82bb5c1a445006c89138fc" title=" " alt="" coords="5,5,357,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="388,87,313,70,313,65,393,86"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_field_names_command_test.html#a89218335fff6bab4bb62abcc966cfbde" title=" " alt="" coords="40,91,322,152"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="387,122,322,124,322,119,392,121"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_field_names_command_test.html#af566df58d9c544fe21839c312ecb6a58" title=" " alt="" coords="28,177,334,256"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="406,156,332,179,331,174,401,157"/>
 </map>

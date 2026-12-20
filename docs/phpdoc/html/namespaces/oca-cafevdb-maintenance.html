@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Maintenance</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -68,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -141,7 +141,11 @@ matters if it comes to mailing list membership).</dd>    </dl>
 
     </h4>
     <dl class="phpdocumentor-table-of-contents">
-                    <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Maintenance-SanitizerRegistration.html"><abbr title="\OCA\CAFEVDB\Maintenance\SanitizerRegistration">SanitizerRegistration</abbr></a></dt><dd>Simplistic registration interface which gives access to a hard-coded list
+                    <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Maintenance-ParticipantFieldNameAudit.html"><abbr title="\OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit">ParticipantFieldNameAudit</abbr></a></dt><dd>Find participant fields with duplicate names inside the same project and
+field data options with duplicate labels inside the same field. Soft-deleted
+rows are included as they take part in the unique indices, too. Names are
+compared case-sensitively (utf8mb4_bin), as the file-system does and as the
+columns are compared after the migration which creates the unique indices.</dd>            <dt class="phpdocumentor-table-of-contents__entry -class"><a href="classes/OCA-CAFEVDB-Maintenance-SanitizerRegistration.html"><abbr title="\OCA\CAFEVDB\Maintenance\SanitizerRegistration">SanitizerRegistration</abbr></a></dt><dd>Simplistic registration interface which gives access to a hard-coded list
 of sanitizers.</dd>    </dl>
 
 

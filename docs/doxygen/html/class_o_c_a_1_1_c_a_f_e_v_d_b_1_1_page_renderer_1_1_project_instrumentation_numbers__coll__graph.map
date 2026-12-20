@@ -1,14 +1,14 @@
 <map id="ProjectInstrumentationNumbers" name="ProjectInstrumentationNumbers">
-<area shape="rect" id="Node000001" title="Table generator for Instruments table." alt="" coords="5,304,211,331"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_p_m_e_table_view_base.html" title="Base for phpMyEdit based table&#45;views." alt="" coords="38,229,178,256"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,270,110,305,106,303,106,274"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_abstract_page_renderer.html" title="Abstract page&#45;renderer base class." alt="" coords="31,155,185,181"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,195,111,230,105,228,107,200"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_renderer.html" title="Abstract base HTML renderer." alt="" coords="14,80,88,107"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="70,116,101,154,96,155,70,122"/>
-<area shape="rect" id="Node000005" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_i_renderer.html" title="HTML Renderer interface." alt="" coords="69,5,147,32"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="88,47,63,81,58,78,90,42"/>
-<area shape="rect" id="Node000006" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_i_page_renderer.html" title="Page&#45;renderer interface." alt="" coords="112,80,221,107"/>
-<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="128,42,159,79,154,80,128,47"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="145,121,120,156,116,153,148,117"/>
+<area shape="rect" id="Node000001" title="Table generator for Instruments table." alt="" coords="5,308,235,336"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_p_m_e_table_view_base.html" title="Base for phpMyEdit based table&#45;views." alt="" coords="46,232,194,260"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,274,122,309,118,306,118,278"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_abstract_page_renderer.html" title="Abstract page&#45;renderer base class." alt="" coords="37,157,203,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="121,198,123,233,117,231,119,202"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_renderer.html" title="Abstract base HTML renderer." alt="" coords="20,81,100,109"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="81,118,112,156,107,157,80,124"/>
+<area shape="rect" id="Node000005" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_i_renderer.html" title="HTML Renderer interface." alt="" coords="78,5,162,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="98,48,73,82,68,79,101,43"/>
+<area shape="rect" id="Node000006" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_i_page_renderer.html" title="Page&#45;renderer interface." alt="" coords="124,81,239,109"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="141,42,173,80,168,81,141,48"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="159,123,133,158,129,155,162,119"/>
 </map>

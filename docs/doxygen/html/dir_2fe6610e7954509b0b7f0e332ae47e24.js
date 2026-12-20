@@ -1,6 +1,7 @@
 var dir_2fe6610e7954509b0b7f0e332ae47e24 =
 [
     [ "AppInfo", "dir_9468a6fa13b56d738be38206005360ae.html", "dir_9468a6fa13b56d738be38206005360ae" ],
+    [ "Command", "dir_85f48077387e5b0fa71cd3c8c19ded0a.html", "dir_85f48077387e5b0fa71cd3c8c19ded0a" ],
     [ "Common", "dir_02ebf863472712b20804876455fec446.html", "dir_02ebf863472712b20804876455fec446" ],
     [ "Controller", "dir_34e30f046b94a4b9822bae85db70490a.html", "dir_34e30f046b94a4b9822bae85db70490a" ],
     [ "Crypto", "dir_db36ced6601ce09fd2656b067c7a8380.html", "dir_db36ced6601ce09fd2656b067c7a8380" ],
@@ -15,5 +16,6 @@ var dir_2fe6610e7954509b0b7f0e332ae47e24 =
     [ "Storage", "dir_b3465be6547c2f26091dcc14b834986e.html", "dir_b3465be6547c2f26091dcc14b834986e" ],
     [ "Toolkit", "dir_ae8b6569279e89a260464e21a3c27c1d.html", "dir_ae8b6569279e89a260464e21a3c27c1d" ],
     [ "Traits", "dir_38175a4c54ca6cf91480e88aee65aced.html", "dir_38175a4c54ca6cf91480e88aee65aced" ],
-    [ "ArtifactsTest.php", "_artifacts_test_8php_source.html", null ]
+    [ "ArtifactsTest.php", "_artifacts_test_8php_source.html", null ],
+    [ "MockProviderTest.php", "_mock_provider_test_8php_source.html", null ]
 ];

@@ -1,7 +1,5 @@
 <map id="isSubAdminOfGroup" name="isSubAdminOfGroup">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,146,56"/>
-<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="46,29,41,21,45,11,57,5,76,3,96,5,108,14,103,14,94,10,75,8,58,10,49,15,47,20,51,29"/>
-<area shape="rect" id="Node000002" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a4bb87734b0f297c2a6d2095820942c48" title="Return the stored config&#45;service for convenience." alt="" coords="194,29,294,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,40,181,43,175,43,146,45"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="215,28,210,21,213,11,225,5,244,3,264,5,276,15,271,14,262,10,244,8,226,10,217,15,215,20,220,30"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,158,33"/>
+<area shape="rect" id="Node000002" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a4bb87734b0f297c2a6d2095820942c48" title="Return the stored config&#45;service for convenience." alt="" coords="206,5,314,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,17,193,19,188,19,158,22"/>
 </map>

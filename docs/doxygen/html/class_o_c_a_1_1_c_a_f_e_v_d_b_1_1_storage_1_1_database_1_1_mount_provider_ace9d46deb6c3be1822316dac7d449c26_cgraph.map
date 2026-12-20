@@ -1,0 +1,7 @@
+<map id="getUnavailableMounts" name="getUnavailableMounts">
+<area shape="rect" id="Node000001" title="Retain only this user&#39;s previously registered CafeVDB mounts while the application database is unavai..." alt="" coords="5,32,174,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_mount_provider.html#af54a63030838eb5a2bd45f0b8aa20662" title="Verify the cached root and return the storage&#39;s registered string ID." alt="" coords="222,5,374,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,32,209,30,204,31,174,38"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_mount_provider.html#afbe65f208e7b50afdda4a8995e936a39" title=" " alt="" coords="222,57,374,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="174,53,209,60,204,60,174,59"/>
+</map>

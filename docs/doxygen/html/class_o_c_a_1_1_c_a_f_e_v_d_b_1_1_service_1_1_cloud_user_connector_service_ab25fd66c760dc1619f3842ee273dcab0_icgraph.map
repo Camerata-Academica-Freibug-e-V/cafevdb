@@ -1,0 +1,9 @@
+<map id="connectorGrantee" name="connectorGrantee">
+<area shape="rect" id="Node000001" title=" " alt="" coords="266,83,403,111"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a10e78d362d26b66ba16cfd97a46499da" title="Delete the personalized one&#45;row views which give individual orchestra members access to just their ow..." alt="" coords="5,5,218,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="270,79,186,53,186,48,275,77"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#aef47ff74759d4f8db40e6503b0ff7c83" title="Update the personalized one&#45;row views which give individual orchestra members access to just their ow..." alt="" coords="8,75,215,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="247,98,216,100,215,94,253,96"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#ab0308ecde492d2ab50464345bc3a5995" title="Update the views interacting with the Nextcloud user_sql backend and update their grants." alt="" coords="34,143,189,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="275,115,218,134,176,145,174,140,217,129,270,116"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="DebitMandatesStorage" name="DebitMandatesStorage">
+<area shape="rect" id="Node000001" title="Read&#45;only finance storage containing links to written debit mandates." alt="" coords="5,337,176,365"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="55,260,126,288"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,301,93,338,88,336,89,305"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="6,159,132,187"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="76,200,90,259,85,259,74,204"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_read_me_factory.html" title="Generate in&#45;memory README nodes." alt="" coords="156,159,278,187"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="187,199,109,261,106,257,190,195"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_abstract_read_me_factory.html" title="Abstract factory baseclass." alt="" coords="130,82,305,110"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="218,123,220,160,215,158,216,128"/>
+<area shape="rect" id="Node000006" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_read_me_factory_interface.html" title="Factory interface for generating in&#45;memory README nodes." alt="" coords="128,5,307,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="218,46,220,83,215,81,216,51"/>
+</map>

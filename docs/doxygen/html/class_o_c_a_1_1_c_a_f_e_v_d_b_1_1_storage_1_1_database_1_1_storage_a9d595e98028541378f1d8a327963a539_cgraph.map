@@ -1,16 +1,16 @@
 <map id="is_file" name="is_file">
-<area shape="rect" id="Node000001" title="{}" alt="" coords="5,31,61,57"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#ad22e004288b7149fe24fb166f4cff9ee" title="{}" alt="" coords="109,31,171,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,41,95,43,90,45,62,47"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#a7ec90cd17ef214d5fe4280b13d7c144a" title="Fetch the file entity corresponding to file&#45;name." alt="" coords="319,31,444,57"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="171,41,307,43,302,45,172,47"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#a5f42b9146bcd5e088f0fbcde2f30ca07" title="{}" alt="" coords="219,56,271,83"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="172,49,207,59,201,60,171,54"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#ab721841df814a2337039d39cc03da82a" title=" " alt="" coords="492,5,567,32"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="444,31,474,28,479,27,444,36"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#aa8e4fc68bcf28c10413b664b7d89ae81" title="Slightly modified pathinfo() function which also normalized directories before computing the componen..." alt="" coords="495,56,564,83"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="444,52,482,61,477,61,444,57"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#ac5c1b62ecc9eb2ebe08f1e8c7ee2b283" title="Attach self\PATH_SEPARATOR to the dirname if it is not the root directory." alt="" coords="615,56,780,83"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="564,67,602,69,597,69,564,72"/>
-<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="271,62,301,59,307,58,272,67"/>
+<area shape="rect" id="Node000001" title="{}" alt="" coords="5,32,65,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#ad22e004288b7149fe24fb166f4cff9ee" title="{}" alt="" coords="113,32,180,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="64,43,99,45,95,47,65,48"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#a7ec90cd17ef214d5fe4280b13d7c144a" title="Fetch the file entity corresponding to file&#45;name." alt="" coords="332,32,469,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="180,43,319,45,314,47,181,48"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#a5f42b9146bcd5e088f0fbcde2f30ca07" title="{}" alt="" coords="228,57,284,85"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="181,51,215,61,210,61,180,56"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#ab721841df814a2337039d39cc03da82a" title=" " alt="" coords="517,5,598,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="469,32,499,29,504,28,469,37"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#aa8e4fc68bcf28c10413b664b7d89ae81" title="Slightly modified pathinfo() function which also normalized directories before computing the componen..." alt="" coords="520,57,595,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="469,54,507,63,502,63,469,60"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#ac5c1b62ecc9eb2ebe08f1e8c7ee2b283" title="Attach self\PATH_SEPARATOR to the dirname if it is not the root directory." alt="" coords="646,57,831,85"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="595,69,633,71,627,71,595,74"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="284,64,314,61,320,60,285,69"/>
 </map>

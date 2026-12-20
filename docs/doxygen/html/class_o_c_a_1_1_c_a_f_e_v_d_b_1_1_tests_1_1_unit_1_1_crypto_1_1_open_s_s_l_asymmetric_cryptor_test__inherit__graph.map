@@ -1,5 +1,5 @@
 <map id="OpenSSLAsymmetricCryptorTest" name="OpenSSLAsymmetricCryptorTest">
-<area shape="rect" id="Node000001" title="Test the OpenSSLAsymmetricCryptor class." alt="" coords="5,80,221,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="74,5,152,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,46,115,81,111,78,111,50"/>
+<area shape="rect" id="Node000001" title="Test the OpenSSLAsymmetricCryptor class." alt="" coords="5,81,238,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="82,5,161,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,47,124,82,119,79,120,51"/>
 </map>

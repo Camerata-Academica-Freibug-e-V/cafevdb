@@ -1,5 +1,5 @@
 <map id="GedmoLoggableListener" name="GedmoLoggableListener">
-<area shape="rect" id="Node000001" title="Override default for database query logging." alt="" coords="5,80,167,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="11,5,161,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,46,88,81,84,79,84,50"/>
+<area shape="rect" id="Node000001" title="Override default for database query logging." alt="" coords="5,81,185,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="13,5,177,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,47,97,82,93,80,93,51"/>
 </map>

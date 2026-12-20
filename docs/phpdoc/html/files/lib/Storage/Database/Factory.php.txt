@@ -49,12 +49,6 @@ class Factory
   ) {
   }
 
-  /** @return Storage */
-  public function getBaseStorage():Storage
-  {
-    return $this->di(Storage::class);
-  }
-
   /** @return BankTransactionsStorage */
   public function getBankTransactionsStorage():BankTransactionsStorage
   {
@@ -77,6 +71,18 @@ class Factory
   public function getInvoicesStorage():InvoicesStorage
   {
     return $this->di(InvoicesStorage::class);
+  }
+
+  /** @return DebitMandatesStorage */
+  public function getDebitMandatesStorage():DebitMandatesStorage
+  {
+    return $this->di(DebitMandatesStorage::class);
+  }
+
+  /** @return LostAndFoundStorage */
+  public function getLostAndFoundStorage():LostAndFoundStorage
+  {
+    return $this->di(LostAndFoundStorage::class);
   }
 
   /**

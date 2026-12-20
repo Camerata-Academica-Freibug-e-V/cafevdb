@@ -1,0 +1,5 @@
+<map id="sealRecipients" name="sealRecipients">
+<area shape="rect" id="Node000001" title="Read only the seal header and recipient trailer, not its encrypted payload." alt="" coords="5,5,122,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#a4b96ccf65461829c60bdc80e44de1e21" title=" " alt="" coords="170,5,292,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,17,157,19,151,19,122,22"/>
+</map>

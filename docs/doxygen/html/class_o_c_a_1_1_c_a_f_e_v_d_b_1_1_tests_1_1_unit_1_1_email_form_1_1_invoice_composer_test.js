@@ -1,0 +1,6 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_email_form_1_1_invoice_composer_test =
+[
+    [ "testDonationReceiptPaymentResolutionIsPreserved", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_email_form_1_1_invoice_composer_test.html#aee83e43c17ddce38e8a45f12589f5255", null ],
+    [ "testInvoiceForcesPersonalAttachmentHandling", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_email_form_1_1_invoice_composer_test.html#afa71bb2cc1394424a5d891f5b9d6ef66", null ],
+    [ "testInvoiceIsOnlyResolvedForItsDebitor", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_email_form_1_1_invoice_composer_test.html#a58b053a1b2c77cfbce1524639c5b46f4", null ]
+];

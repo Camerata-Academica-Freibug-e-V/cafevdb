@@ -1,12 +1,20 @@
 <map id="getAppEncryptionKey" name="getAppEncryptionKey">
-<area shape="rect" id="Node000001" title=" " alt="" coords="476,31,624,57"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a830652bacd2fe88b917967c2db01e092" title=" " alt="" coords="321,5,428,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="458,31,429,29,429,24,464,31"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a1f48aaa908602738d288b9d217083719" title="Restore a potential backup e.g." alt="" coords="143,56,273,83"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="463,50,273,67,273,62,458,51"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a4efe39e6059783c9439d484de8bf2590" title="Bind $this to the given userId and password, for instance during listeners for password&#45;change etc." alt="" coords="185,5,230,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="303,19,231,21,231,16,308,18"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="316,37,255,58,254,53,311,38"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#af217e7f273997c74db37b0f87054c126" title="{}" alt="" coords="5,5,95,32"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="168,20,95,21,95,16,172,17"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="539,109,700,137"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a50147f6d310e998ba08f8a452e307768" title=" " alt="" coords="390,57,477,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="550,105,477,86,477,80,555,105"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a830652bacd2fe88b917967c2db01e092" title=" " alt="" coords="376,109,491,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="521,123,492,126,492,121,526,123"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a1f48aaa908602738d288b9d217083719" title="Restore a potential backup e.g." alt="" coords="185,161,325,189"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="539,140,492,151,326,172,325,166,491,146,534,141"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#abe6eb1d9123c44415874b24b087452e5" title="Check the validity of the encryption key." alt="" coords="182,5,328,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="373,55,305,36,305,31,378,54"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a05f6aa1ffae6295260d9f1cca016bf33" title=" " alt="" coords="213,57,297,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="372,72,298,74,297,69,378,71"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a88d82c130b195265334a570b1146e621" title="Bind app services only, without unlocking user&#45;private keys or logging in." alt="" coords="5,57,134,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="194,73,135,74,133,69,199,70"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a4efe39e6059783c9439d484de8bf2590" title="Bind $this to the given userId and password, for instance during listeners for password&#45;change etc." alt="" coords="230,109,280,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="358,124,280,126,280,121,363,123"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="372,141,306,163,304,158,366,142"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a541763b1bb67498154870d45b343f347" title="{}" alt="" coords="22,109,117,137"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="213,125,118,126,117,121,217,122"/>
 </map>

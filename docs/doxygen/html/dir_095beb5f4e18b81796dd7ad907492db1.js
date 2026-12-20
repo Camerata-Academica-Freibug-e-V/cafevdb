@@ -5,6 +5,7 @@ var dir_095beb5f4e18b81796dd7ad907492db1 =
     [ "AqBankingBulkTransactionExporter.php", "_aq_banking_bulk_transaction_exporter_8php_source.html", null ],
     [ "BankAccountValidator.php", "_bank_account_validator_8php_source.html", null ],
     [ "BankAgency.php", "_bank_agency_8php_source.html", null ],
+    [ "BAVConfiguration.php", "_b_a_v_configuration_8php_source.html", null ],
     [ "DoNothingReceivablesGenerator.php", "_do_nothing_receivables_generator_8php_source.html", null ],
     [ "FinanceService.php", "_finance_service_8php_source.html", null ],
     [ "GnuCashBulkTransactionBalancingItemsExporter.php", "_gnu_cash_bulk_transaction_balancing_items_exporter_8php_source.html", null ],
@@ -18,5 +19,6 @@ var dir_095beb5f4e18b81796dd7ad907492db1 =
     [ "PeriodicReceivablesGenerator.php", "_periodic_receivables_generator_8php_source.html", null ],
     [ "ReceivablesGeneratorFactory.php", "_receivables_generator_factory_8php_source.html", null ],
     [ "SepaBulkTransactionService.php", "_sepa_bulk_transaction_service_8php_source.html", null ],
-    [ "SepaTransliterator.php", "_sepa_transliterator_8php_source.html", null ]
+    [ "SepaTransliterator.php", "_sepa_transliterator_8php_source.html", null ],
+    [ "SepaXmlBulkTransactionExporter.php", "_sepa_xml_bulk_transaction_exporter_8php_source.html", null ]
 ];

@@ -1,20 +1,20 @@
 <map id="metaData" name="metaData">
-<area shape="rect" id="Node000001" title="Return new&#45;line formatted meta&#45;data for the current or the given number and region." alt="" coords="5,31,84,57"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#a1f54caac71fbe16692d752e9648eaaf5" title=" " alt="" coords="325,5,415,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,28,131,16,225,9,312,13,307,15,225,15,132,21,85,33"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#ade7ba38e074b59322ecaed159bbccdb4" title="Lazy initializer for the number&#45;type&#45;to&#45;locale conversion." alt="" coords="132,31,277,57"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="84,41,118,43,114,45,85,47"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#a8c950d27bc55749ec38cd0ade17222f5" title=" " alt="" coords="171,81,238,108"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="85,54,159,78,154,81,84,59"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#a08a954d92f510f5df4e347a7557ba5e8" title=" " alt="" coords="634,56,751,83"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="416,20,495,28,586,41,626,52,621,52,585,47,495,33,416,25"/>
-<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="237,82,276,67,330,41,335,39,278,72,239,87"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#a17afded57ab95f68179da65bde0e5f0c" title=" " alt="" coords="463,56,586,83"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="238,89,450,74,445,77,238,95"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#a5e70683882a307d0d4c7ef1b3e546747" title="Add the default area code if the number does not start with + or 0, and do some other normalization,..." alt="" coords="332,107,409,133"/>
-<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="238,97,319,112,313,112,238,102"/>
-<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="586,67,621,69,616,69,586,72"/>
-<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#a97eaa8dc5677e033634c7b612474b521" title=" " alt="" coords="467,107,582,133"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="409,117,454,120,449,120,409,123"/>
-<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="571,103,628,88,634,87,572,109"/>
+<area shape="rect" id="Node000001" title="Return new&#45;line formatted meta&#45;data for the current or the given number and region." alt="" coords="5,29,92,57"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#a1f54caac71fbe16692d752e9648eaaf5" title=" " alt="" coords="349,5,446,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,26,139,15,242,9,336,13,331,15,242,14,140,20,93,31"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#ade7ba38e074b59322ecaed159bbccdb4" title="Lazy initializer for the number&#45;type&#45;to&#45;locale conversion." alt="" coords="140,29,301,57"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="91,41,126,42,122,44,93,46"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#a8c950d27bc55749ec38cd0ade17222f5" title=" " alt="" coords="183,81,258,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="92,53,171,78,166,81,92,59"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#a08a954d92f510f5df4e347a7557ba5e8" title=" " alt="" coords="678,56,810,84"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="447,20,533,29,630,42,672,52,667,52,629,47,532,34,447,26"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="257,82,300,66,355,42,360,40,302,71,259,87"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#a17afded57ab95f68179da65bde0e5f0c" title=" " alt="" coords="494,56,630,84"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="258,90,481,75,476,77,258,95"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#a5e70683882a307d0d4c7ef1b3e546747" title="Add the default area code if the number does not start with + or 0, and do some other normalization,..." alt="" coords="354,107,441,134"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="258,98,342,112,336,112,258,103"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="630,67,665,70,660,70,630,72"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html#a97eaa8dc5677e033634c7b612474b521" title=" " alt="" coords="498,108,626,136"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="441,118,485,121,480,121,442,124"/>
+<area shape="poly" id="edge10_Node000008_Node000003" title=" " alt="" coords="613,105,676,89,681,88,614,110"/>
 </map>

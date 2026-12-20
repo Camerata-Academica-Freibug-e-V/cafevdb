@@ -1,7 +1,7 @@
 <map id="getNonDonationAmount" name="getNonDonationAmount">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,63,166,89"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a4097b54f79b8353b00e8b6712f845562" title="Get amount." alt="" coords="223,5,408,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,59,210,53,205,55,164,65"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a9a46e274c06a1980ef17c92189666fcd" title="Get isDonation." alt="" coords="214,88,417,147"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,87,201,96,196,97,164,93"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,65,184,93"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a4097b54f79b8353b00e8b6712f845562" title="Get amount." alt="" coords="241,5,444,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,62,228,55,223,57,180,67"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a9a46e274c06a1980ef17c92189666fcd" title="Get isDonation." alt="" coords="232,91,454,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="179,91,219,99,214,100,179,96"/>
 </map>

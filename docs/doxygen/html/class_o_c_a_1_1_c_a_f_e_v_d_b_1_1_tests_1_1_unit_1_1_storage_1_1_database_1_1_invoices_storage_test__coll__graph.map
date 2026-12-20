@@ -1,0 +1,9 @@
+<map id="InvoicesStorageTest" name="InvoicesStorageTest">
+<area shape="rect" id="Node000001" title="Test aspects of the invoices storage." alt="" coords="5,183,157,211"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="20,82,99,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,123,81,183,75,182,64,127"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage.html" title="&quot;Join table&quot; which connects storage names to their root directory entry." alt="" coords="124,82,257,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="168,120,97,184,94,180,162,120"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="140,5,241,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="192,46,193,83,188,81,189,51"/>
+</map>

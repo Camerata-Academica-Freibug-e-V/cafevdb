@@ -1,17 +1,17 @@
 <map id="MusicianInstrument" name="MusicianInstrument">
-<area shape="rect" id="Node000001" title="MusicianInstruments." alt="" coords="310,180,445,207"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="304,5,400,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="358,46,378,181,373,179,354,49"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html" title="Musician database entity, representing actually just any natural person, also used for non&#45;musician b..." alt="" coords="130,81,204,108"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="304,40,200,83,197,78,309,37"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician_row_access_token.html" title="MusicianRowAccessToken." alt="" coords="5,180,185,207"/>
-<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="353,46,351,74,343,104,330,133,310,158,289,169,259,178,186,189,185,183,258,173,287,164,307,154,326,131,338,102,345,73,350,50"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument.html" title="Instrumente." alt="" coords="415,81,498,108"/>
-<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="383,39,441,81,436,81,382,44"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="206,113,293,154,349,179,344,179,291,158,205,118"/>
-<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="113,104,57,116,34,124,19,134,15,144,20,155,32,168,49,178,44,181,28,172,15,157,10,144,15,130,31,119,56,111,116,100"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="109,5,225,32"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="168,45,170,82,164,80,166,49"/>
-<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="87,163,88,147,94,131,109,114,132,105,128,108,112,119,98,133,93,148,92,166"/>
-<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="439,119,389,182,386,178,434,121"/>
+<area shape="rect" id="Node000001" title="MusicianInstruments." alt="" coords="324,183,474,211"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="323,5,424,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="379,47,399,184,394,182,375,50"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html" title="Musician database entity, representing actually just any natural person, also used for non&#45;musician b..." alt="" coords="136,82,216,110"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="322,40,212,84,209,79,327,37"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician_row_access_token.html" title="MusicianRowAccessToken." alt="" coords="5,183,195,211"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="374,47,372,76,365,106,352,136,331,161,308,173,275,182,195,193,195,188,274,177,306,168,328,157,347,133,360,105,367,75,371,51"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument.html" title="Instrumente." alt="" coords="436,82,529,110"/>
+<area shape="poly" id="edge9_Node000006_Node000002" title=" " alt="" coords="405,39,466,82,461,82,404,44"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="216,115,306,157,366,183,361,182,304,161,215,120"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="120,105,58,117,32,125,16,136,12,146,17,158,29,171,46,181,41,184,26,175,12,160,7,146,12,132,30,120,57,111,123,100"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="114,5,238,33"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="177,46,178,83,174,81,175,51"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="93,166,93,150,100,133,115,117,138,107,134,110,119,121,104,135,99,151,97,169"/>
+<area shape="poly" id="edge8_Node000001_Node000006" title=" " alt="" coords="464,121,411,185,408,180,459,123"/>
 </map>

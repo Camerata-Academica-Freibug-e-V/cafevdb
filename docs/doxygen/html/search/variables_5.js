@@ -1,8 +1,8 @@
 var searchData=
 [
-  ['encryptioncontexttrait_0',['EncryptionContextTrait',['../namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits.html#ac12e80b98738774296aa36645a47c05e',1,'OCA::CAFEVDB::Database::Doctrine::ORM::Traits']]],
-  ['entitygeneratortrait_1',['EntityGeneratorTrait',['../namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities.html#a6cf1b7380ebd907687a5a4cc3d329e2c',1,'OCA::CAFEVDB::Tests::Unit::Database::Doctrine::ORM::Entities']]],
-  ['entitymanagertrait_2',['EntityManagerTrait',['../namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a9b99d2384e026ecef5de65d7da843879',1,'OCA::CAFEVDB::Traits']]],
-  ['entityrepositorycontrollertrait_3',['EntityRepositoryControllerTrait',['../namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_controller.html#a7a428e4bbc5a46cd5c8233d642503e22',1,'OCA\\CAFEVDB\\Toolkit\\Controller\\EntityRepositoryControllerTrait'],['../namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_controller.html#a7a428e4bbc5a46cd5c8233d642503e22',1,'OCA\\RotDrop\\Toolkit\\Controller\\EntityRepositoryControllerTrait']]],
-  ['entitytranslationtrait_4',['EntityTranslationTrait',['../namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#abe128c546d139b271a8a47b739d8401d',1,'OCA::CAFEVDB::Traits']]]
+  ['databasestoragenodenametrait_0',['DatabaseStorageNodeNameTrait',['../namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database.html#a82cd89a7d8dc5e07c5f2ba61a68fac41',1,'OCA::CAFEVDB::Storage::Database']]],
+  ['debit_5fnote_5fannouncement_1',['DEBIT_NOTE_ANNOUNCEMENT',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#a74879beec16256aa56ac68b542085cd7',1,'OCA::CAFEVDB::Service::EmailTemplateDefaultsService']]],
+  ['default_5ffile_5fname_2',['DEFAULT_FILE_NAME',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_abstract_read_me_factory.html#a2d759c7546160e2199148e1dfe9aad56',1,'OCA::CAFEVDB::Storage::Database::AbstractReadMeFactory']]],
+  ['delegatable_5fpost_5frequests_3',['DELEGATABLE_POST_REQUESTS',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_admin_settings_controller.html#ae8f56c1ada306a09062ba7b23ab23391',1,'OCA::CAFEVDB::Controller::AdminSettingsController']]],
+  ['donation_5freceipt_5fnotification_4',['DONATION_RECEIPT_NOTIFICATION',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#a2739dd6d67bb8f07738a813ab8084d2d',1,'OCA::CAFEVDB::Service::EmailTemplateDefaultsService']]]
 ];

@@ -1,14 +1,12 @@
 <map id="updateParticipant" name="updateParticipant">
-<area shape="rect" id="Node000001" title="{Update the amount to invoice for the bound service&#45;fee field.array&lt;string, int&gt; [ &#160;&#39;added&#39; =&gt; #ADDED..." alt="" coords="5,145,128,172"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_abstract_receivables_generator.html#ae1e12fb52aa27bf77c5e6ef753f99782" title="Update just the given receivable and participant." alt="" coords="176,145,260,172"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,156,162,157,158,160,129,161"/>
-<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="191,144,187,137,190,127,201,121,218,119,236,121,247,130,242,130,234,126,218,124,202,126,194,130,192,136,196,145"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#aabfc34e2707f9ad109ef4ce93abdf56f" title="Get musician." alt="" coords="318,5,520,64"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="229,143,262,109,306,74,318,70,314,73,310,78,265,113,232,147"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#a2289734c2bdef623da274cd90a2b33f1" title="Get the cooked display&#45;name, taking nick&#45;name into account and just using $displayName if that set." alt="" coords="330,88,508,147"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="259,148,317,138,312,140,261,153"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a2289734c2bdef623da274cd90a2b33f1" title="Get the cooked display&#45;name, taking nick&#45;name into account and just using $displayName if that set." alt="" coords="308,171,529,229"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="260,165,295,173,290,175,260,170"/>
-<area shape="rect" id="Node000006" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_i_recurring_receivables_generator.html#af89110e6f20a634ea7ba8b32cae2ad32" title="Update the amount to invoice for bound service&#45;fee field." alt="" coords="315,253,522,312"/>
-<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="231,170,265,204,310,239,318,246,313,246,306,244,262,208,230,175"/>
+<area shape="rect" id="Node000001" title="{Update the amount to invoice for the bound service&#45;fee field.array&lt;string, int&gt; [ &#160;&#39;added&#39; =&gt; #ADDED..." alt="" coords="5,108,141,135"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_abstract_receivables_generator.html#ae1e12fb52aa27bf77c5e6ef753f99782" title="Update just the given receivable and participant." alt="" coords="189,108,281,135"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,119,176,120,171,123,142,124"/>
+<area shape="poly" id="edge5_Node000002_Node000002" title=" " alt="" coords="206,107,202,99,205,89,217,83,235,81,254,84,266,92,261,92,252,89,235,86,218,88,209,93,207,98,211,108"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#aabfc34e2707f9ad109ef4ce93abdf56f" title="Get musician." alt="" coords="339,5,561,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="264,105,328,76,346,72,341,74,330,81,267,110"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#a2289734c2bdef623da274cd90a2b33f1" title="Get the cooked display&#45;name, taking nick&#45;name into account and just using $displayName if that set." alt="" coords="357,91,543,152"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="281,119,344,121,339,122,282,124"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a2289734c2bdef623da274cd90a2b33f1" title="Get the cooked display&#45;name, taking nick&#45;name into account and just using $displayName if that set." alt="" coords="329,176,571,238"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="266,133,330,162,347,170,341,170,328,167,265,138"/>
 </map>

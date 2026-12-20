@@ -1,4 +1,5 @@
 <map id="getDonationReceiptsFolderName" name="getDonationReceiptsFolderName">
-<area shape="rect" id="Node000001" title="Get the name of the folder containing tax exemption notices." alt="" coords="5,29,220,56"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="148,14,137,10,112,8,90,10,78,15,75,20,81,29,76,28,70,21,74,11,89,5,113,3,138,5,153,14"/>
+<area shape="rect" id="Node000001" title="Get the name of the folder containing donation receipts." alt="" coords="332,22,568,50"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_participants_storage.html#afeace27fc54726af78428cee753baee0" title="Synchronize a participant&#39;s link to a financial document." alt="" coords="5,5,284,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="313,36,284,39,284,34,318,36"/>
 </map>

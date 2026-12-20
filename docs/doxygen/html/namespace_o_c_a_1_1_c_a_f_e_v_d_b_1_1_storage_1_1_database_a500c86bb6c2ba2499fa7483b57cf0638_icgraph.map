@@ -1,4 +1,7 @@
 <map id="getDebitMandatesFolderName" name="getDebitMandatesFolderName">
-<area shape="rect" id="Node000001" title="Get the name of the sub&#45;folder holding hard&#45;copies of debit&#45;mandates." alt="" coords="5,29,204,56"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="137,14,127,10,104,8,84,10,73,15,70,20,76,29,70,28,65,21,69,11,82,5,105,3,128,5,142,14"/>
+<area shape="rect" id="Node000001" title="Get the name of the sub&#45;folder holding hard&#45;copies of debit&#45;mandates." alt="" coords="527,22,747,50"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_participants_storage.html#acdda3cbfc62d06d7acfcebbfe23064a9" title="Link a validated club mandate without replacing a different file." alt="" coords="267,5,479,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="509,36,479,39,479,34,514,36"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_service.html#a9bb1acf785fd8ef88682480a28984f41" title="Audit or repair club mandate links, optionally for a newly added participant." alt="" coords="5,5,219,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="248,36,219,39,219,34,254,36"/>
 </map>

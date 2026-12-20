@@ -1,7 +1,7 @@
 <map id="getAddress" name="getAddress">
-<area shape="rect" id="Node000001" title=" " alt="" coords="284,63,371,89"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#a9704bd69d117172f3a7a9a7ce6331f11" title="Set email." alt="" coords="31,5,210,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="266,65,210,55,210,50,271,64"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#a4ecba685bc5be4068e1c24e871b2f2b5" title="Set the principal email address as address&#45;entity." alt="" coords="5,88,236,147"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="266,88,237,97,236,92,271,87"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="306,65,400,93"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#a9704bd69d117172f3a7a9a7ce6331f11" title="Set email." alt="" coords="41,5,222,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="288,68,222,56,222,51,293,66"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#a4ecba685bc5be4068e1c24e871b2f2b5" title="Set the principal email address as address&#45;entity." alt="" coords="5,91,258,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="288,91,259,100,258,94,293,90"/>
 </map>

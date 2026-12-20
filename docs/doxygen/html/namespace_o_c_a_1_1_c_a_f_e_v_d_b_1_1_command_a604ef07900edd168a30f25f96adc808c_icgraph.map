@@ -1,0 +1,9 @@
+<map id="authenticate" name="authenticate">
+<area shape="rect" id="Node000001" title="{}" alt="" coords="257,108,360,135"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_sanitizers.html#ab31c72b72ddaf7116db5d84c055d3c0b" title="{}" alt="" coords="14,5,200,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="258,102,208,81,183,70,182,65,210,76,263,100"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_debit_mandates_synchronize.html#ab31c72b72ddaf7116db5d84c055d3c0b" title="{}" alt="" coords="5,91,209,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="239,122,210,124,209,119,244,121"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_participant_field_names.html#ab31c72b72ddaf7116db5d84c055d3c0b" title="{}" alt="" coords="14,176,200,238"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="263,141,210,167,183,178,181,173,208,162,258,143"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="getShortId" name="getShortId">
+<area shape="rect" id="Node000001" title="{string The short storage id without the base prefix. }" alt="" coords="319,5,407,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a2e66fb3ddde3285ebab8f5f92d740b91" title="Serialize initialization as well as reconciliation on the storage row." alt="" coords="153,5,271,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="301,19,271,22,271,17,306,19"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a4a308bf47558de1c77a9d51ff3b11c3d" title="Reconcile the finance tree with the current written mandates." alt="" coords="5,5,105,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="134,19,105,22,105,17,140,19"/>
+</map>

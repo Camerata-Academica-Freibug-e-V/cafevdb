@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Tests\Unit\Controller\ProjectsControllerTest
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -365,7 +364,15 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Legacy\Calendar\OC_Calendar_Object::class
+        \OCA\CAFEVDB\Service\CalendarObjectFactory::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Service\DTO\CalendarEventData::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -477,7 +484,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\DTO\AbstractResponseDTO::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\DTO\AbstractResponseDTO::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -485,7 +492,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Exceptions\EnduserNotificationException::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -549,7 +556,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesTrait">UsesTrait</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Traits\BackedEnumTrait::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\BackedEnumTrait::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -557,7 +564,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesTrait">UsesTrait</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Traits\UserRootFolderTrait::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\UserRootFolderTrait::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -636,13 +643,13 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_databaseDirEntries">$databaseDirEntries</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupEventsServiceTrait.html#property_entities">$entities</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -654,7 +661,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupEventsServiceTrait.html#property_entityRepositories">$entityRepositories</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -666,19 +673,19 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_fileSystemNodes">$fileSystemNodes</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#property_linkShares">$linkShares</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#property_linkSharesByPath">$linkSharesByPath</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -702,7 +709,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_nodePermissions">$nodePermissions</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -714,7 +721,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#property_postData">$postData</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -738,7 +745,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#property_simpleSharingService">$simpleSharingService</a>
     <span>
-                        &nbsp;: <a href="classes/OCA-CAFEVDB-Toolkit-Service-SimpleSharingService.html"><abbr title="\OCA\CAFEVDB\Toolkit\Service\SimpleSharingService">SimpleSharingService</abbr></a>            </span>
+                        &nbsp;: <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\SimpleSharingService">SimpleSharingService</abbr>            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -750,7 +757,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_storages">$storages</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -778,7 +785,6 @@
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>{@inheritdoc}</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#method_setup">setup()</a>
@@ -918,9 +924,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">124</span>
+    <span class="phpdocumentor-element-found-in__line">125</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.124" class="phpdocumentor-element-found-in__source" data-line="124" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.125" class="phpdocumentor-element-found-in__source" data-line="125" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
@@ -949,9 +955,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">125</span>
+    <span class="phpdocumentor-element-found-in__line">126</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.125" class="phpdocumentor-element-found-in__source" data-line="125" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.126" class="phpdocumentor-element-found-in__source" data-line="126" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
@@ -980,9 +986,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">256</span>
+    <span class="phpdocumentor-element-found-in__line">257</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.256" class="phpdocumentor-element-found-in__source" data-line="256" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.257" class="phpdocumentor-element-found-in__source" data-line="257" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
@@ -991,7 +997,7 @@
     <span class="phpdocumentor-signature__visibility">private</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">NAME_VALIDATION</span>
-    = <span class="phpdocumentor-signature__default-value">[[&#039;control&#039; =&gt; &#039;name&#039;, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; true], [&#039;control&#039; =&gt; &#039;submit&#039;, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; true], [&#039;control&#039; =&gt; &#039;year&#039;, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; true], [&#039;control&#039; =&gt; null, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; true], [&#039;control&#039; =&gt; null, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::PERMANENT-&gt;value], &#039;result&#039; =&gt; true], [&#039;control&#039; =&gt; null, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; [&#039;output&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR]]], [&#039;control&#039; =&gt; null, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; &#039;project name &#039; . self::PROJECT_YEAR, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; [&#039;output&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR]]], [&#039;control&#039; =&gt; &#039;name&#039;, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR, &#039;year&#039; =&gt; 84, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; true], [&#039;control&#039; =&gt; &#039;submit&#039;, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR, &#039;year&#039; =&gt; 84, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; [&#039;exception&#039; =&gt; \OCA\CAFEVDB\Toolkit\Exceptions\EnduserNotificationException::class]]]</span>
+    = <span class="phpdocumentor-signature__default-value">[[&#039;control&#039; =&gt; &#039;name&#039;, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; true], [&#039;control&#039; =&gt; &#039;submit&#039;, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; true], [&#039;control&#039; =&gt; &#039;year&#039;, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; true], [&#039;control&#039; =&gt; null, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; true], [&#039;control&#039; =&gt; null, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::PERMANENT-&gt;value], &#039;result&#039; =&gt; true], [&#039;control&#039; =&gt; null, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; [&#039;output&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR]]], [&#039;control&#039; =&gt; null, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; &#039;project name &#039; . self::PROJECT_YEAR, &#039;year&#039; =&gt; self::PROJECT_YEAR, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; [&#039;output&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR]]], [&#039;control&#039; =&gt; &#039;name&#039;, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR, &#039;year&#039; =&gt; 84, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; true], [&#039;control&#039; =&gt; &#039;submit&#039;, &#039;input&#039; =&gt; [&#039;name&#039; =&gt; self::PROJECT_NAME . self::PROJECT_YEAR, &#039;year&#039; =&gt; 84, &#039;type&#039; =&gt; \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumProjectTemporalType::TEMPORARY-&gt;value], &#039;result&#039; =&gt; [&#039;exception&#039; =&gt; \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class]]]</span>
 </code>
 
 
@@ -1011,9 +1017,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">254</span>
+    <span class="phpdocumentor-element-found-in__line">255</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.254" class="phpdocumentor-element-found-in__source" data-line="254" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.255" class="phpdocumentor-element-found-in__source" data-line="255" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
@@ -1042,9 +1048,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">253</span>
+    <span class="phpdocumentor-element-found-in__line">254</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.253" class="phpdocumentor-element-found-in__source" data-line="253" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.254" class="phpdocumentor-element-found-in__source" data-line="254" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
@@ -1136,7 +1142,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$databaseDirEntries</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1165,16 +1171,16 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">90</span>
+    <span class="phpdocumentor-element-found-in__line">89</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.90" class="phpdocumentor-element-found-in__source" data-line="90" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.89" class="phpdocumentor-element-found-in__source" data-line="89" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
     
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$entities</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1203,9 +1209,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">84</span>
+    <span class="phpdocumentor-element-found-in__line">83</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.84" class="phpdocumentor-element-found-in__source" data-line="84" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.83" class="phpdocumentor-element-found-in__source" data-line="83" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
     
@@ -1241,16 +1247,16 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">88</span>
+    <span class="phpdocumentor-element-found-in__line">87</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.88" class="phpdocumentor-element-found-in__source" data-line="88" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.87" class="phpdocumentor-element-found-in__source" data-line="87" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
     
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$entityRepositories</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1279,9 +1285,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">78</span>
+    <span class="phpdocumentor-element-found-in__line">77</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.78" class="phpdocumentor-element-found-in__source" data-line="78" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.77" class="phpdocumentor-element-found-in__source" data-line="77" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
     
@@ -1326,7 +1332,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$fileSystemNodes</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1355,16 +1361,16 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">143</span>
+    <span class="phpdocumentor-element-found-in__line">144</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.143" class="phpdocumentor-element-found-in__source" data-line="143" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.144" class="phpdocumentor-element-found-in__source" data-line="144" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$linkShares</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1393,16 +1399,16 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">145</span>
+    <span class="phpdocumentor-element-found-in__line">146</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.145" class="phpdocumentor-element-found-in__source" data-line="145" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.146" class="phpdocumentor-element-found-in__source" data-line="146" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$linkSharesByPath</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1554,7 +1560,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$nodePermissions</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1621,16 +1627,16 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">141</span>
+    <span class="phpdocumentor-element-found-in__line">142</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.141" class="phpdocumentor-element-found-in__source" data-line="141" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.142" class="phpdocumentor-element-found-in__source" data-line="142" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$postData</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1659,9 +1665,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">135</span>
+    <span class="phpdocumentor-element-found-in__line">136</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.135" class="phpdocumentor-element-found-in__source" data-line="135" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.136" class="phpdocumentor-element-found-in__source" data-line="136" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
@@ -1697,9 +1703,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">80</span>
+    <span class="phpdocumentor-element-found-in__line">79</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.80" class="phpdocumentor-element-found-in__source" data-line="80" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.79" class="phpdocumentor-element-found-in__source" data-line="79" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
     
@@ -1735,9 +1741,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">147</span>
+    <span class="phpdocumentor-element-found-in__line">148</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.147" class="phpdocumentor-element-found-in__source" data-line="147" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.148" class="phpdocumentor-element-found-in__source" data-line="148" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
@@ -1773,16 +1779,16 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">139</span>
+    <span class="phpdocumentor-element-found-in__line">140</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.139" class="phpdocumentor-element-found-in__source" data-line="139" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.140" class="phpdocumentor-element-found-in__source" data-line="140" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Toolkit-Service-SimpleSharingService.html"><abbr title="\OCA\CAFEVDB\Toolkit\Service\SimpleSharingService">SimpleSharingService</abbr></a></span>
+            <span class="phpdocumentor-signature__type"><abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\SimpleSharingService">SimpleSharingService</abbr></span>
     <span class="phpdocumentor-signature__name">$simpleSharingService</span>
     </code>
 
@@ -1858,7 +1864,7 @@
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$storages</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1887,9 +1893,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">137</span>
+    <span class="phpdocumentor-element-found-in__line">138</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.137" class="phpdocumentor-element-found-in__source" data-line="137" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.138" class="phpdocumentor-element-found-in__source" data-line="138" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
@@ -1968,22 +1974,33 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">97</span>
+    <span class="phpdocumentor-element-found-in__line">96</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.97" class="phpdocumentor-element-found-in__source" data-line="97" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.96" class="phpdocumentor-element-found-in__source" data-line="96" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
-        <p class="phpdocumentor-summary">{@inheritdoc}</p>
-
+    
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">generateEventsService</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">generateEventsService</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$stubEntityManager</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
     
     
-    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$stubEntityManager</span>
+                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Use a stub when invocation expectations are not needed.</p>
+</section>
+
+            </dd>
+            </dl>
+
     
 
         
@@ -2004,9 +2021,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">150</span>
+    <span class="phpdocumentor-element-found-in__line">151</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.150" class="phpdocumentor-element-found-in__source" data-line="150" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.151" class="phpdocumentor-element-found-in__source" data-line="151" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">{@inheritdoc}</p>
@@ -2075,9 +2092,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">433</span>
+    <span class="phpdocumentor-element-found-in__line">434</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.433" class="phpdocumentor-element-found-in__source" data-line="433" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.434" class="phpdocumentor-element-found-in__source" data-line="434" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
@@ -2110,9 +2127,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">389</span>
+    <span class="phpdocumentor-element-found-in__line">390</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.389" class="phpdocumentor-element-found-in__source" data-line="389" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.390" class="phpdocumentor-element-found-in__source" data-line="390" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
@@ -2145,9 +2162,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">422</span>
+    <span class="phpdocumentor-element-found-in__line">423</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.422" class="phpdocumentor-element-found-in__source" data-line="422" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.423" class="phpdocumentor-element-found-in__source" data-line="423" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
@@ -2180,9 +2197,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/TestRoutesAreDefinedTrait.php"><a href="files/tests-phpunit-unit-controller-testroutesaredefinedtrait.html"><abbr title="tests/phpunit/Unit/Controller/TestRoutesAreDefinedTrait.php">TestRoutesAreDefinedTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">49</span>
+    <span class="phpdocumentor-element-found-in__line">46</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.49" class="phpdocumentor-element-found-in__source" data-line="49" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/TestRoutesAreDefinedTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.46" class="phpdocumentor-element-found-in__source" data-line="46" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/TestRoutesAreDefinedTrait.php.txt"></a>
     </aside>
 
     
@@ -2215,9 +2232,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">351</span>
+    <span class="phpdocumentor-element-found-in__line">352</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.351" class="phpdocumentor-element-found-in__source" data-line="351" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.352" class="phpdocumentor-element-found-in__source" data-line="352" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
@@ -2250,9 +2267,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php"><a href="files/tests-phpunit-unit-controller-projectscontrollertest.html"><abbr title="tests/phpunit/Unit/Controller/ProjectsControllerTest.php">ProjectsControllerTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">246</span>
+    <span class="phpdocumentor-element-found-in__line">247</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.246" class="phpdocumentor-element-found-in__source" data-line="246" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.247" class="phpdocumentor-element-found-in__source" data-line="247" data-modal="source-view" data-src="files/tests/phpunit/Unit/Controller/ProjectsControllerTest.php.txt"></a>
     </aside>
 
     
@@ -2331,16 +2348,16 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php"><a href="files/tests-phpunit-unit-service-setupeventsservicetrait.html"><abbr title="tests/phpunit/Unit/Service/SetupEventsServiceTrait.php">SetupEventsServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">188</span>
+    <span class="phpdocumentor-element-found-in__line">187</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.188" class="phpdocumentor-element-found-in__source" data-line="188" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.187" class="phpdocumentor-element-found-in__source" data-line="187" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/SetupEventsServiceTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Perform basic tests with the event-matrix output.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">eventMatrixTest</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$matrix</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">eventMatrixTest</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$matrix</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2350,7 +2367,7 @@
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$matrix</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -2377,9 +2394,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">196</span>
+    <span class="phpdocumentor-element-found-in__line">195</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.196" class="phpdocumentor-element-found-in__source" data-line="196" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.195" class="phpdocumentor-element-found-in__source" data-line="195" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
     </aside>
 
     
@@ -2440,9 +2457,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">121</span>
+    <span class="phpdocumentor-element-found-in__line">120</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.121" class="phpdocumentor-element-found-in__source" data-line="121" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.120" class="phpdocumentor-element-found-in__source" data-line="120" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
     </aside>
 
     
@@ -2524,9 +2541,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">237</span>
+    <span class="phpdocumentor-element-found-in__line">236</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.237" class="phpdocumentor-element-found-in__source" data-line="237" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.236" class="phpdocumentor-element-found-in__source" data-line="236" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
     </aside>
 
     
@@ -2563,9 +2580,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">96</span>
+    <span class="phpdocumentor-element-found-in__line">95</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.96" class="phpdocumentor-element-found-in__source" data-line="96" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.95" class="phpdocumentor-element-found-in__source" data-line="95" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
     </aside>
 
     
@@ -2602,9 +2619,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">261</span>
+    <span class="phpdocumentor-element-found-in__line">260</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.261" class="phpdocumentor-element-found-in__source" data-line="261" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.260" class="phpdocumentor-element-found-in__source" data-line="260" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
     </aside>
 
     
@@ -2641,9 +2658,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">108</span>
+    <span class="phpdocumentor-element-found-in__line">107</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.108" class="phpdocumentor-element-found-in__source" data-line="108" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.107" class="phpdocumentor-element-found-in__source" data-line="107" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
     </aside>
 
     
@@ -2697,9 +2714,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">283</span>
+    <span class="phpdocumentor-element-found-in__line">282</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.283" class="phpdocumentor-element-found-in__source" data-line="283" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.282" class="phpdocumentor-element-found-in__source" data-line="282" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
     </aside>
 
     
@@ -2753,9 +2770,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">86</span>
+    <span class="phpdocumentor-element-found-in__line">85</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.86" class="phpdocumentor-element-found-in__source" data-line="86" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Controller-ProjectsControllerTest.html#source-view.85" class="phpdocumentor-element-found-in__source" data-line="85" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
     </aside>
 
     

@@ -1,0 +1,14 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test =
+[
+    [ "mismatchedIdentities", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test.html#a956f1276835da0ad3c0a595c763d462e", null ],
+    [ "query", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test.html#a203fac6d198b597d01b15fc09b62cd4c", null ],
+    [ "setUp", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test.html#a0bc688732d2b3b162ffebaf7812e78da", null ],
+    [ "testEmptyRegistryCanBeDropped", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test.html#a05571b3cc6eb0c956b5a12bf24a427a7", null ],
+    [ "testFailedRevocationIsSanitizedAndCanBeRetriedAfterPartialProgress", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test.html#a750db2712430ee976abc32c19005a65a", null ],
+    [ "testMismatchedIdentityPreservesCredentialAndRegistry", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test.html#a5b0381a6ad6637a4264124ea33148e43", null ],
+    [ "testMissingCredentialsAndConcurrentRemovalDoNotBlockUpgrade", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test.html#a3079382356b1f9cb60662ef739a1f060", null ],
+    [ "testMissingTableStillRemovesPersistedJob", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test.html#affefb94dfb140069882ddda7eadbfc90", null ],
+    [ "testProviderLookupFailureDoesNotDropRegistryOrLeakCredentials", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test.html#a85cfff26dd1bcc87121fe8ef1f300fd4", null ],
+    [ "testRevokesEveryRegisteredCredentialBeforeDroppingTableAndRemovingJob", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test.html#a556ec0219c2eef14e4fc40a63208d9ca", null ],
+    [ "testScansBeyondOneBatchWithoutOffsetOrExpiryFiltering", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test.html#a657bb4fabfdda7b8a35d608147ce0197", null ]
+];

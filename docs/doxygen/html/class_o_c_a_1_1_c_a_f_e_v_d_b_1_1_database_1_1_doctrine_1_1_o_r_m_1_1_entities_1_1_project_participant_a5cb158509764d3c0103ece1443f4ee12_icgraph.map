@@ -1,13 +1,37 @@
 <map id="getProject" name="getProject">
-<area shape="rect" id="Node000001" title="Get project." alt="" coords="766,104,847,131"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#a032dfc1126aae81c173ce3406e12e018" title="Return the project&#45;participant entity for the given project or null if $this is not a participant." alt="" coords="474,5,690,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="762,96,717,78,687,67,687,62,719,74,768,97"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_factory.html#a3df5723330e609e2d7ddc739ea401154" title=" " alt="" coords="486,88,678,147"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="748,118,679,120,679,115,754,117"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_manually_generated_receivables_generator.html#a8bca53a2af70bfebfeb37d633141e0c2" title="Subscribe the given participant to the given option, that is, generate an empty data&#45;item for this op..." alt="" coords="446,171,718,229"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="768,137,719,161,687,173,686,167,717,156,762,139"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#a729f32af155bcf63c4e80edea2d70fe0" title="Check whether the given project is contained in projectParticipation." alt="" coords="220,5,398,64"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="456,35,399,37,398,32,461,34"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html#ae809dbb59cfa8d3f1af03e18b145e1db" title=" " alt="" coords="5,5,172,64"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="202,36,173,37,171,32,207,33"/>
+<area shape="rect" id="Node000001" title="Get project." alt="" coords="1035,317,1123,345"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a80326cef8a9fe08aefa73c518d099d7a" title=" " alt="" coords="358,151,639,212"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1064,302,1035,251,1013,225,986,205,945,186,902,172,857,162,812,156,722,153,640,159,638,154,722,148,812,151,858,157,903,167,947,181,989,201,1016,221,1039,248,1069,303"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#a032dfc1126aae81c173ce3406e12e018" title="Return the project&#45;participant entity for the given project or null if $this is not a participant." alt="" coords="718,44,956,106"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="1066,301,1036,234,1013,195,985,161,951,132,913,109,913,104,954,127,989,157,1018,192,1041,231,1071,303"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_factory.html#a3df5723330e609e2d7ddc739ea401154" title=" " alt="" coords="733,215,941,276"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1034,309,986,291,942,275,942,270,988,286,1039,310"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html#a50b40d1e3c4caa0ea5fe7dcca6e3e203" title="Set projectParticipant." alt="" coords="692,300,982,362"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1017,331,983,333,982,328,1023,330"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_invoices_storage_test.html#a1c2128c35cef4aa2f7c32a0aae3909e7" title=" " alt="" coords="363,392,634,454"/>
+<area shape="poly" id="edge18_Node000001_Node000013" title=" " alt="" coords="1042,352,988,376,897,397,804,411,634,424,634,419,804,406,896,391,987,371,1037,353"/>
+<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a8413454e6ddfb601e6585d9b45fc121b" title="Set projectParticipant." alt="" coords="704,436,970,498"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="1059,355,1027,390,989,420,952,438,951,433,986,415,1024,386,1054,358"/>
+<area shape="rect" id="Node000017" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_manually_generated_receivables_generator.html#a8bca53a2af70bfebfeb37d633141e0c2" title="Subscribe the given participant to the given option, that is, generate an empty data&#45;item for this op..." alt="" coords="687,521,987,583"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="1073,357,1063,395,1045,436,1021,476,989,512,972,523,970,518,986,507,1017,473,1041,433,1058,393,1069,361"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#ab6dbd94d860196813119710e62486c3c" title=" " alt="" coords="25,194,290,273"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="340,207,292,216,289,211,344,204"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a37af5171afe56e2d88187902c2edb229" title=" " alt="" coords="5,297,310,376"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="364,222,359,228,344,242,336,256,327,271,311,286,292,298,288,294,308,282,323,268,331,253,340,238,356,223,368,218"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a39d5ce7b4f20d19510f6654869fea2f9" title=" " alt="" coords="25,92,290,170"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="340,159,291,153,290,148,344,157"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#a729f32af155bcf63c4e80edea2d70fe0" title="Check whether the given project is contained in projectParticipation." alt="" coords="408,9,589,71"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="701,62,590,52,589,47,706,60"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html#ae809dbb59cfa8d3f1af03e18b145e1db" title=" " alt="" coords="69,5,246,67"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="390,41,248,40,246,35,394,37"/>
+<area shape="poly" id="edge11_Node000010_Node000002" title=" " alt="" coords="691,292,685,290,669,274,661,258,652,243,637,228,618,216,618,210,641,223,657,239,665,256,673,271,689,286,696,293"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a589b447a3d75a0e24d4be05656eec2e8" title="Add a payment and make sure the owning side is also updated." alt="" coords="447,237,550,265"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="709,296,638,279,550,261,549,256,640,274,714,295"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_aq_banking_bulk_transaction_exporter_test.html#aa8b71db0dc94163f0cfbcf8648dd4a7f" title=" " alt="" coords="363,289,634,368"/>
+<area shape="poly" id="edge12_Node000010_Node000012" title=" " alt="" coords="674,330,635,332,634,327,679,329"/>
+<area shape="poly" id="edge13_Node000010_Node000013" title=" " alt="" coords="704,367,615,394,614,389,709,366"/>
+<area shape="rect" id="Node000015" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a2d19d53b87c2858af94e5caffe240a7e" title="Set receivable." alt="" coords="387,477,610,539"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="686,485,611,497,610,492,692,485"/>
+<area shape="rect" id="Node000016" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field_datum.html#aba8c128ee2d0a2c38c42721e06774428" title="Add a project payment and make sure the owning side is also updated." alt="" coords="50,469,265,548"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="368,509,265,511,265,506,374,508"/>
 </map>

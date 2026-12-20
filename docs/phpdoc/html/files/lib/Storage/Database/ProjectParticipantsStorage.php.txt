@@ -24,7 +24,6 @@
 
 namespace OCA\CAFEVDB\Storage\Database;
 
-use DateTimeInterface;
 use UnexpectedValueException;
 
 use OCP\EventDispatcher\IEventDispatcher;
@@ -45,7 +44,7 @@ use OCA\CAFEVDB\Service\ProjectService;
  */
 class ProjectParticipantsStorage extends Storage
 {
-  use \OCA\CAFEVDB\Toolkit\Traits\DateTimeTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\DateTimeTrait;
   use DatabaseStorageNodeNameTrait;
 
   /** @var Entities\Musician */
@@ -123,14 +122,6 @@ class ProjectParticipantsStorage extends Storage
     return $this->readMeFactory;
   }
 
-  /**
-   * {@inheritdoc}
-   */
-  protected function getStorageModificationDateTime():DateTimeInterface
-  {
-    return self::ensureDate(empty($this->rootFolder) ? null : $this->rootFolder->getUpdated());
-  }
-
   /** {@inheritdoc} */
   public function getShortId():string
   {
@@ -162,6 +153,101 @@ class ProjectParticipantsStorage extends Storage
     }
 
     return $this->rootFolder;
+  }
+
+  /**
+   * Synchronize a participant's link to a financial document.
+   *
+   * The original directory entry remains in the dedicated finance storage.
+   * The previous file and name must be captured before replacing that entry.
+   *
+   * @param Entities\Invoice|Entities\DonationReceipt $entity
+   * @param null|Entities\DatabaseStorageFile $document New dedicated entry, or null when deleting.
+   * @param null|Entities\EncryptedFile $previousFile
+   * @param null|string $previousName
+   *
+   * @return void
+   */
+  public function synchronizeFinancialDocument(
+    Entities\Invoice|Entities\DonationReceipt $entity,
+    ?Entities\DatabaseStorageFile $document,
+    ?Entities\EncryptedFile $previousFile = null,
+    ?string $previousName = null,
+  ):void {
+    $folderName = $entity instanceof Entities\Invoice
+      ? $this->getInvoicesFolderName()
+      : $this->getDonationReceiptsFolderName();
+    $root = $this->getRootFolder(create: $document !== null);
+    if ($root === null) {
+      if ($document !== null) {
+        throw new UnexpectedValueException('Unable to create the participant storage root.');
+      }
+      return;
+    }
+
+    $folder = $root->getFolderByName($folderName);
+    if ($folder === null) {
+      if ($document === null) {
+        return;
+      }
+      $folder = $root->addSubFolder($folderName);
+      $this->persist($folder);
+    }
+
+    $previous = $previousName !== null ? $folder->getFileByName($previousName) : null;
+    if ($previous !== null && $previous->getFile() !== $previousFile) {
+      $previous = null;
+    }
+
+    if ($document !== null) {
+      $file = $document->getFile();
+      $name = $document->getName();
+      if ($file === null || $name === null) {
+        throw new UnexpectedValueException('The financial document has no file or name.');
+      }
+      $existing = $folder->getFileByName($name);
+      if ($existing !== null && $existing !== $previous && $existing->getFile() !== $file) {
+        throw new UnexpectedValueException('A different participant document already exists with the name "' . $name . '".');
+      }
+      if ($existing === $previous && $existing !== null) {
+        $existing->setFile($file);
+        $previous = null;
+      } elseif ($existing === null) {
+        $this->persist($folder->addDocument($file, $name));
+      }
+    }
+
+    if ($previous !== null) {
+      $previous->setFile(null);
+      $previous->setParent(null);
+      $this->entityManager->remove($previous);
+    }
+  }
+
+  /**
+   * Link a validated club mandate without replacing a different file.
+   *
+   * @param Entities\EncryptedFile $file
+   * @param string $name
+   * @param null|int $expectedRootId
+   *
+   * @return Entities\DatabaseStorageFile
+   */
+  public function linkClubMandate(Entities\EncryptedFile $file, string $name, ?int $expectedRootId): Entities\DatabaseStorageFile
+  {
+    if ($expectedRootId === null && $this->getRootFolder(create: false) !== null) {
+      throw new UnexpectedValueException('An unattached participant storage already exists.');
+    }
+    $root = $this->getRootFolder(create: true);
+    if ($root === null || ($expectedRootId !== null && $root->getId() !== $expectedRootId)) {
+      throw new UnexpectedValueException('The participant mandate storage root changed during reconciliation.');
+    }
+    $folder = $root->addSubFolder($this->getDebitMandatesFolderName());
+    $this->persist($folder);
+    $entry = $folder->addDocument($file, $name);
+    $this->persist($entry);
+    $this->flush();
+    return $entry;
   }
 
   /**
@@ -515,6 +601,10 @@ class ProjectParticipantsStorage extends Storage
   {
     // fetch the current file information based on the existing directory structure
     $currentFileInfo = $this->projectService->participantFileInfo($fieldDatum, newFile: null, includeDeleted: true);
+    if (empty($currentFileInfo)) {
+      // there is no document attached to this datum, hence nothing to rename.
+      return false;
+    }
 
     // fetch the target file information pretending it would be a new file
     $targetFileInfo = $this->projectService->participantFileInfo($fieldDatum, newFile: $currentFileInfo['file'], includeDeleted: true);

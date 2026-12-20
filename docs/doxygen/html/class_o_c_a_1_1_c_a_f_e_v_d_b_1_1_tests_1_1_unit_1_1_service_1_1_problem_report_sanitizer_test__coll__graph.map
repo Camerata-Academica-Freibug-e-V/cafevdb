@@ -1,0 +1,7 @@
+<map id="ProblemReportSanitizerTest" name="ProblemReportSanitizerTest">
+<area shape="rect" id="Node000001" title="Test the scrubbing of problem reports." alt="" coords="20,106,222,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,85,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="66,43,113,105,108,106,63,48"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_problem_report_sanitizer.html" title="Remove personal and security relevant data from problem reports before they are published,..." alt="" coords="109,5,285,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="180,45,133,107,129,103,175,46"/>
+</map>

@@ -24,17 +24,17 @@
 
 namespace OCA\CAFEVDB\Settings;
 
-use Spatie\TypeScriptTransformer\Attributes as TSAttributes;
+use OCA\RotDrop\DevScripts\PhpToTypeScript;
 
 /**
  * Configuration constants. Ideally all settings keys and some other stuff
  * should be collected in this class. The idea is to not have to fetch the
  * ConfigService just in order to access some constants.
  */
-#[TSAttributes\TypeScript]
+#[PhpToTypeScript\Attributes\TypeScript]
 class ConfigConstants
 {
-  use \OCA\CAFEVDB\Toolkit\Traits\FakeTranslationTrait;
+  use \OCA\CAFEVDB\Traits\FakeTranslationTrait;
 
   public const DEBUG_GENERAL   = (1 << 0);
   public const DEBUG_QUERY     = (1 << 1);
@@ -71,7 +71,6 @@ class ConfigConstants
    */
   public const SHARE_OWNER_KEY = 'shareOwner';
   public const SHARE_OWNER_PASSWORD_KEY = self::SHARE_OWNER_KEY . 'Password';
-  public const SHARE_OWNER_FOLDER_SERVICE_KEY = 'shareowner_folder';
   public const SHARE_OWNER_CALENDAR_SERVICE_KEY = 'shareowner_calendar';
   public const SHARE_OWNER_ADDRESSBOOK_SERVICE_KEY = 'shareowner_addressbook';
 
@@ -95,8 +94,12 @@ class ConfigConstants
   public const BALANCES_FOLDER = 'balances' . self::FOLDER_PREFIX;
   public const TRANSACTIONS_FOLDER = 'transactions' . self::FOLDER_PREFIX;
   public const DOCUMENT_TEMPLATES_FOLDER = 'documentTemplates' . self::FOLDER_PREFIX;
+  public const PO_BOX_FOLDER = 'poBox' . self::FOLDER_PREFIX;
+  /** @deprecated Only kept for migrating to PO_BOX_FOLDER, the sub-folders are fixed now. */
   public const POSTBOX_FOLDER = 'postbox' . self::FOLDER_PREFIX;
+  /** @deprecated Only kept for migrating to PO_BOX_FOLDER, the sub-folders are fixed now. */
   public const OUTBOX_FOLDER = 'outbox' . self::FOLDER_PREFIX;
+  public const POSTBOX_SHARE_LINK = self::POSTBOX_FOLDER . 'ShareLink';
   public const PROJECT_SKELETON_FOLDER = 'skeleton';
   public const PROJECT_PARTICIPANTS_SKELETON_FOLDER = 'forename.surname';
   public const PROJECT_MANAGEMENT_SKELETON_FOLDER = 'management';
@@ -111,11 +114,35 @@ class ConfigConstants
     self::BALANCES_FOLDER,
     self::TRANSACTIONS_FOLDER,
     self::DOCUMENT_TEMPLATES_FOLDER,
-    self::POSTBOX_FOLDER,
-    self::OUTBOX_FOLDER,
+    self::PO_BOX_FOLDER,
     self::PROJECT_SKELETON_FOLDER,
     self::PROJECT_PARTICIPANTS_SKELETON_FOLDER,
     self::PROJECT_MANAGEMENT_SKELETON_FOLDER,
+  ];
+
+  /**
+   * Groups of configurable folder names which live inside the same parent
+   * folder and thus must be pairwise distinct.
+   */
+  public const SIBLING_FOLDER_GROUPS = [
+    // inside the shared folder
+    'shared' => [
+      self::PROJECTS_FOLDER,
+      self::FINANCE_FOLDER,
+      self::DOCUMENT_TEMPLATES_FOLDER,
+      self::PO_BOX_FOLDER,
+    ],
+    // inside the finance folder
+    'finance' => [
+      self::BALANCES_FOLDER,
+      self::TRANSACTIONS_FOLDER,
+    ],
+    // inside the dedicated per-project folder
+    'project' => [
+      self::PROJECT_PARTICIPANTS_FOLDER,
+      self::PROJECT_POSTERS_FOLDER,
+      self::PROJECT_PUBLIC_DOWNLOADS_FOLDER,
+    ],
   ];
 
   public const CMS_PREFIX = 'redaxo';
@@ -407,6 +434,7 @@ class ConfigConstants
 
   /** @var string */
   public const APP_DB_NAME = 'dbname';
+  public const CONNECTOR_DESCRIPTOR_KEY = 'cloudConnectorDescriptor';
 
   /** @var string */
   public const APP_DB_USER = 'dbuser';

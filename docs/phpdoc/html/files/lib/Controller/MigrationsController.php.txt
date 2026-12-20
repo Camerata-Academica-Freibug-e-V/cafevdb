@@ -24,7 +24,7 @@
 
 namespace OCA\CAFEVDB\Controller;
 
-use Spatie\TypeScriptTransformer\Attributes as TSAttributes;
+use OCA\RotDrop\DevScripts\PhpToTypeScript;
 
 use Throwable;
 
@@ -40,10 +40,10 @@ use OCA\CAFEVDB\Service\MigrationsServiceInterface;
 use OCA\CAFEVDB\Settings\ConfigConstants;
 
 /** AJAX end-points for database migrations. */
-#[TSAttributes\TypeScript]
+#[PhpToTypeScript\Attributes\TypeScript]
 class MigrationsController extends Controller
 {
-  use \OCA\CAFEVDB\Toolkit\Traits\ResponseTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\ResponseTrait;
   use \OCA\CAFEVDB\Traits\ConfigTrait;
 
   public const BASE_PATH = 'maintenance/migrations';
@@ -72,10 +72,6 @@ class MigrationsController extends Controller
   }
 
   /**
-   * @param string $topic
-   *
-   * @param string $subTopic
-   *
    * @return DataResponse
    */
   #[CoreAttributes\NoAdminRequired]
@@ -85,6 +81,8 @@ class MigrationsController extends Controller
     $unapplied = $this->migrationsService->getUnapplied();
     $applied = [];
     foreach (array_keys($unapplied) as $version) {
+      // numeric version strings are turned into integer array keys
+      $version = (string)$version;
       try {
         $this->migrationsService->apply($version);
         $applied[] = $version;
@@ -99,12 +97,18 @@ class MigrationsController extends Controller
         $message = $this->l->t('Migration step "%1$s" ("%2$s") failed.', [
           $version, $unapplied[$version],
         ]);
+        // The reason (e.g. conflicting names and the occ command to resolve
+        // them) must reach the user, otherwise the migration block cannot be
+        // lifted.
+        if ($t->getMessage() !== '') {
+          $message .= ' ' . $t->getMessage();
+        }
         if (count($applied) > 0) {
           $message .= ' ' . $this->l->n(
             'The following migration has successfully been applied: "%1$s".',
             'The following migrations have successfully been applied: "%1$s".',
             count($applied),
-            join(', ', $applied),
+            [ join(', ', $applied) ],
           );
         }
         $remaining = array_diff(array_keys($unapplied), [ $version, ...$applied ]);
@@ -117,7 +121,7 @@ class MigrationsController extends Controller
     return new DTO\ApplyMigrationsResponse(
       payload: $unapplied,
       handled: $applied,
-      failing: [],
+      failing: null,
     )->response();
   }
 }

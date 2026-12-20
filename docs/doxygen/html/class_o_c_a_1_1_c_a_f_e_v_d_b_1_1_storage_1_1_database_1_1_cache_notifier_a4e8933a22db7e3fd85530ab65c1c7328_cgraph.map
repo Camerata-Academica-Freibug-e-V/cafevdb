@@ -1,0 +1,7 @@
+<map id="reconcile" name="reconcile">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,32,86,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_cache_notifier.html#a048f63e29763ba8d79eb748fad4b1704" title="Make sure scans start below a known cache entry." alt="" coords="134,5,299,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,37,121,33,116,36,87,42"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_cache_notifier.html#a777cdf77988a4e046e4433904d47c983" title="Nextcloud&#39;s scanner reuses the cached size and etag of an entry if its storage_mtime is unchanged." alt="" coords="154,57,278,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="86,49,141,59,137,61,86,54"/>
+</map>

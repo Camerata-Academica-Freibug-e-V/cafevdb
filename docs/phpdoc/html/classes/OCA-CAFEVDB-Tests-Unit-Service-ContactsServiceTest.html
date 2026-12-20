@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Tests\Unit\Service\ContactsServiceTest
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -341,7 +340,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\AppInfo\AbstractApplication::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\AppInfo\AbstractApplication::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -413,7 +412,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesTrait">UsesTrait</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Traits\BackedEnumTrait::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\BackedEnumTrait::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -590,6 +589,12 @@ of the way of real entities generated in the test database.</dd>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#property_avatarData">$avatarData</a>
+    <span>
+                        &nbsp;: string|null            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#property_avatarManager">$avatarManager</a>
     <span>
                         &nbsp;: <abbr title="\OCP\IAvatarManager">IAvatarManager</abbr>            </span>
@@ -598,7 +603,7 @@ of the way of real entities generated in the test database.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-EntityGeneratorTrait.html#property_entities">$entities</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -610,7 +615,7 @@ of the way of real entities generated in the test database.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Database-MockEntityManagerTrait.html#property_entityRepositories">$entityRepositories</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -640,7 +645,7 @@ of the way of real entities generated in the test database.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Database-MockEntityManagerTrait.html#property_transactionExceptions">$transactionExceptions</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -726,6 +731,12 @@ persist, flush, contains.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#method_testExport">testExport()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#method_testExportWithoutAvatarData">testExportWithoutAvatarData()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
@@ -860,9 +871,9 @@ of the way of real entities generated in the test database.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php"><a href="files/tests-phpunit-unit-database-doctrine-orm-entities-entitygeneratortrait.html"><abbr title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php">EntityGeneratorTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">959</span>
+    <span class="phpdocumentor-element-found-in__line">962</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.959" class="phpdocumentor-element-found-in__source" data-line="959" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.962" class="phpdocumentor-element-found-in__source" data-line="962" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
     </aside>
 
     
@@ -1139,9 +1150,9 @@ of the way of real entities generated in the test database.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">182</span>
+    <span class="phpdocumentor-element-found-in__line">184</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.182" class="phpdocumentor-element-found-in__source" data-line="182" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.184" class="phpdocumentor-element-found-in__source" data-line="184" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -1170,9 +1181,9 @@ of the way of real entities generated in the test database.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">107</span>
+    <span class="phpdocumentor-element-found-in__line">109</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.107" class="phpdocumentor-element-found-in__source" data-line="107" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.109" class="phpdocumentor-element-found-in__source" data-line="109" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -1232,9 +1243,9 @@ of the way of real entities generated in the test database.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">265</span>
+    <span class="phpdocumentor-element-found-in__line">267</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.265" class="phpdocumentor-element-found-in__source" data-line="265" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.267" class="phpdocumentor-element-found-in__source" data-line="267" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -1263,9 +1274,9 @@ of the way of real entities generated in the test database.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">325</span>
+    <span class="phpdocumentor-element-found-in__line">327</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.325" class="phpdocumentor-element-found-in__source" data-line="325" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.327" class="phpdocumentor-element-found-in__source" data-line="327" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -1325,9 +1336,9 @@ of the way of real entities generated in the test database.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">185</span>
+    <span class="phpdocumentor-element-found-in__line">187</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.185" class="phpdocumentor-element-found-in__source" data-line="185" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.187" class="phpdocumentor-element-found-in__source" data-line="187" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -1553,6 +1564,44 @@ END:VCARD
             -private
                                                                     "
 >
+    <h4 class="phpdocumentor-element__name" id="property_avatarData">
+        $avatarData
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#property_avatarData" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">107</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.107" class="phpdocumentor-element-found-in__source" data-line="107" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type">string|null</span>
+    <span class="phpdocumentor-signature__name">$avatarData</span>
+     = <span class="phpdocumentor-signature__default-value">&#039;a data string&#039;</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
     <h4 class="phpdocumentor-element__name" id="property_avatarManager">
         $avatarManager
         <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#property_avatarManager" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1610,7 +1659,7 @@ END:VCARD
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$entities</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1686,7 +1735,7 @@ END:VCARD
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$entityRepositories</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1876,7 +1925,7 @@ END:VCARD
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$transactionExceptions</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1948,9 +1997,9 @@ END:VCARD
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php"><a href="files/tests-phpunit-unit-database-doctrine-orm-entities-entitygeneratortrait.html"><abbr title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php">EntityGeneratorTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1272</span>
+    <span class="phpdocumentor-element-found-in__line">1275</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.1272" class="phpdocumentor-element-found-in__source" data-line="1272" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.1275" class="phpdocumentor-element-found-in__source" data-line="1275" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Augment the given project by a couple of project events. The data is
@@ -1958,7 +2007,7 @@ compatible with OCA\CAFEVDB\Tests\Unit\Service\CalendarObjects.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">addProjectEvents</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-Project.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Project">Project</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$project</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$calendars</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">addProjectEvents</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-Project.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Project">Project</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$project</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$calendars</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1975,7 +2024,7 @@ compatible with OCA\CAFEVDB\Tests\Unit\Service\CalendarObjects.</p>
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$calendars</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>List of calendar ids, indexed by uri.</p>
@@ -2076,9 +2125,9 @@ compatible with OCA\CAFEVDB\Tests\Unit\Service\CalendarObjects.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php"><a href="files/tests-phpunit-unit-database-doctrine-orm-entities-entitygeneratortrait.html"><abbr title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php">EntityGeneratorTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">578</span>
+    <span class="phpdocumentor-element-found-in__line">581</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.578" class="phpdocumentor-element-found-in__source" data-line="578" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.581" class="phpdocumentor-element-found-in__source" data-line="581" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Generate a CompositePayment with many items s.t. automatic subject
@@ -2176,9 +2225,9 @@ generation with length restrictions becomes a challenge.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/MockEntityManagerTrait.php"><a href="files/tests-phpunit-unit-database-mockentitymanagertrait.html"><abbr title="tests/phpunit/Unit/Database/MockEntityManagerTrait.php">MockEntityManagerTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">53</span>
+    <span class="phpdocumentor-element-found-in__line">55</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.53" class="phpdocumentor-element-found-in__source" data-line="53" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/MockEntityManagerTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.55" class="phpdocumentor-element-found-in__source" data-line="55" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/MockEntityManagerTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Generate a mock for the EntityManager class with limited support for
@@ -2186,13 +2235,25 @@ persist, flush, contains.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getEntityManagerMock</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Database-EntityManager.html"><abbr title="\OCA\CAFEVDB\Database\EntityManager">EntityManager</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">getEntityManagerMock</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$stub</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Database-EntityManager.html"><abbr title="\OCA\CAFEVDB\Database\EntityManager">EntityManager</abbr></a></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
     
     
-    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$stub</span>
+                : <span class="phpdocumentor-argument-list__argument__type">bool</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Use a stub when invocation expectations are not needed.</p>
+</section>
+
+            </dd>
+            </dl>
+
     
 
         
@@ -2295,9 +2356,9 @@ persist, flush, contains.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">119</span>
+    <span class="phpdocumentor-element-found-in__line">121</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.119" class="phpdocumentor-element-found-in__source" data-line="119" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.121" class="phpdocumentor-element-found-in__source" data-line="121" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">{@inheritdoc}</p>
@@ -2331,9 +2392,9 @@ persist, flush, contains.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">172</span>
+    <span class="phpdocumentor-element-found-in__line">174</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.172" class="phpdocumentor-element-found-in__source" data-line="172" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.174" class="phpdocumentor-element-found-in__source" data-line="174" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -2366,9 +2427,9 @@ persist, flush, contains.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">178</span>
+    <span class="phpdocumentor-element-found-in__line">180</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.178" class="phpdocumentor-element-found-in__source" data-line="178" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.180" class="phpdocumentor-element-found-in__source" data-line="180" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -2401,15 +2462,50 @@ persist, flush, contains.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">423</span>
+    <span class="phpdocumentor-element-found-in__line">425</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.423" class="phpdocumentor-element-found-in__source" data-line="423" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.425" class="phpdocumentor-element-found-in__source" data-line="425" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
                     <span class="phpdocumentor-signature__name">testExport</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testExportWithoutAvatarData">
+        testExportWithoutAvatarData()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#method_testExportWithoutAvatarData" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">454</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.454" class="phpdocumentor-element-found-in__source" data-line="454" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testExportWithoutAvatarData</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2436,9 +2532,9 @@ persist, flush, contains.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">249</span>
+    <span class="phpdocumentor-element-found-in__line">251</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.249" class="phpdocumentor-element-found-in__source" data-line="249" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.251" class="phpdocumentor-element-found-in__source" data-line="251" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -2471,9 +2567,9 @@ persist, flush, contains.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">373</span>
+    <span class="phpdocumentor-element-found-in__line">375</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.373" class="phpdocumentor-element-found-in__source" data-line="373" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.375" class="phpdocumentor-element-found-in__source" data-line="375" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -2506,9 +2602,9 @@ persist, flush, contains.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">334</span>
+    <span class="phpdocumentor-element-found-in__line">336</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.334" class="phpdocumentor-element-found-in__source" data-line="334" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.336" class="phpdocumentor-element-found-in__source" data-line="336" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -2541,9 +2637,9 @@ persist, flush, contains.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">391</span>
+    <span class="phpdocumentor-element-found-in__line">393</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.391" class="phpdocumentor-element-found-in__source" data-line="391" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.393" class="phpdocumentor-element-found-in__source" data-line="393" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -2576,9 +2672,9 @@ persist, flush, contains.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ContactsServiceTest.php"><a href="files/tests-phpunit-unit-service-contactsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ContactsServiceTest.php">ContactsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">451</span>
+    <span class="phpdocumentor-element-found-in__line">468</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.451" class="phpdocumentor-element-found-in__source" data-line="451" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.468" class="phpdocumentor-element-found-in__source" data-line="468" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ContactsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -2611,9 +2707,9 @@ persist, flush, contains.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php"><a href="files/tests-phpunit-unit-database-doctrine-orm-entities-entitygeneratortrait.html"><abbr title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php">EntityGeneratorTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">477</span>
+    <span class="phpdocumentor-element-found-in__line">480</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.477" class="phpdocumentor-element-found-in__source" data-line="477" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.480" class="phpdocumentor-element-found-in__source" data-line="480" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
     </aside>
 
     
@@ -2678,7 +2774,7 @@ persist, flush, contains.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">generateInstruments</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$persist</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$instrumentNames</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">['violin', 'double bass']</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$voices</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">2</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$familyNames</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">['string', 'strings']</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">generateInstruments</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$persist</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$instrumentNames</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">['violin', 'double bass']</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$voices</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">2</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$familyNames</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">['string', 'strings']</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2697,7 +2793,7 @@ persist, flush, contains.</p>
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$instrumentNames</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">['violin', 'double bass']</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Musician instruments, first one also added as project instrument.</p>
@@ -2715,7 +2811,7 @@ persist, flush, contains.</p>
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$familyNames</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">['string', 'strings']</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>If not null the family names for the instruments. Ignored if $persist is \true.</p>
@@ -2744,15 +2840,15 @@ persist, flush, contains.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php"><a href="files/tests-phpunit-unit-database-doctrine-orm-entities-entitygeneratortrait.html"><abbr title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php">EntityGeneratorTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">402</span>
+    <span class="phpdocumentor-element-found-in__line">404</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.402" class="phpdocumentor-element-found-in__source" data-line="402" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.404" class="phpdocumentor-element-found-in__source" data-line="404" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">generateReceivable</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$persist</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$generatorClass</span><span> = </span><span class="phpdocumentor-signature__argument__default-value"><abbr title="\OCA\CAFEVDB\Service\Finance\ManuallyGeneratedReceivablesGenerator::class">ManuallyGeneratedReceivablesGenerator::class</abbr></span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-ProjectParticipantFieldDatum.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantFieldDatum">ProjectParticipantFieldDatum</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">generateReceivable</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$persist</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$generatorClass</span><span> = </span><span class="phpdocumentor-signature__argument__default-value"><abbr title="\OCA\CAFEVDB\Service\Finance\ManuallyGeneratedReceivablesGenerator::class">ManuallyGeneratedReceivablesGenerator::class</abbr></span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$name</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'Forderungen'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-ProjectParticipantFieldDatum.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantFieldDatum">ProjectParticipantFieldDatum</abbr></a></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -2776,6 +2872,15 @@ persist, flush, contains.</p>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Receivables generator, defaults to
 ManuallyGeneratedReceivablesGenerator::class.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$name</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">'Forderungen'</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Field name, must be unique per project.</p>
 </section>
 
             </dd>
@@ -2805,9 +2910,9 @@ ManuallyGeneratedReceivablesGenerator::class.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php"><a href="files/tests-phpunit-unit-database-doctrine-orm-entities-entitygeneratortrait.html"><abbr title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php">EntityGeneratorTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">529</span>
+    <span class="phpdocumentor-element-found-in__line">532</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.529" class="phpdocumentor-element-found-in__source" data-line="529" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.532" class="phpdocumentor-element-found-in__source" data-line="532" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
     </aside>
 
     
@@ -2844,9 +2949,9 @@ ManuallyGeneratedReceivablesGenerator::class.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php"><a href="files/tests-phpunit-unit-database-doctrine-orm-entities-entitygeneratortrait.html"><abbr title="tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php">EntityGeneratorTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">552</span>
+    <span class="phpdocumentor-element-found-in__line">555</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.552" class="phpdocumentor-element-found-in__source" data-line="552" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#source-view.555" class="phpdocumentor-element-found-in__source" data-line="555" data-modal="source-view" data-src="files/tests/phpunit/Unit/Database/Doctrine/ORM/Entities/EntityGeneratorTrait.php.txt"></a>
     </aside>
 
     
@@ -3102,6 +3207,7 @@ data set.</p>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-EntityGeneratorTrait.html#property_participant">$participant</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-EntityGeneratorTrait.html#property_project">$project</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#property_appContainer">$appContainer</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#property_avatarData">$avatarData</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#property_avatarManager">$avatarManager</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-EntityGeneratorTrait.html#property_entities">$entities</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Database-Doctrine-ORM-Entities-EntityGeneratorTrait.html#property_entityManager">$entityManager</a></li>
@@ -3129,6 +3235,7 @@ data set.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#method_tearDown">tearDown()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#method_testConstruction">testConstruction()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#method_testExport">testExport()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#method_testExportWithoutAvatarData">testExportWithoutAvatarData()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#method_testFlattenVCard">testFlattenVCard()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#method_testImportCardDataMergeInstruments">testImportCardDataMergeInstruments()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ContactsServiceTest.html#method_testImportCardDataNew">testImportCardDataNew()</a></li>

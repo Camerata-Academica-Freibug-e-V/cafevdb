@@ -1,24 +1,27 @@
 <map id="decorateClassMetadata" name="decorateClassMetadata">
-<area shape="rect" id="Node000001" title="Switch metadata&#45;decoration on and off." alt="" coords="607,107,767,133"/>
-<area shape="poly" id="edge6_Node000001_Node000001" title=" " alt="" coords="718,91,708,88,687,85,667,87,656,92,654,97,659,107,654,105,649,98,653,88,666,82,687,80,710,83,723,92"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#adbfe2d3a1d0de813eca7f57d95f9b6c1" title="Initialize the wrapper if the EncryptionService has been bound to a user and password." alt="" coords="473,56,518,83"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="616,102,519,78,519,73,622,102"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a99544f0d74c7ffa77e5189056be8c0ac" title="{}" alt="" coords="432,132,559,159"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="589,133,560,140,559,134,594,132"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a029f7c37dd91406644988fb6c7632190" title="{}" alt="" coords="261,5,350,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="455,60,351,33,351,28,460,59"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ac14fbe24da920616c0e5ae6e79172f75" title="Reopen the entity&#45;manager after it has been closed, e.g." alt="" coords="276,56,336,83"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="455,70,337,72,336,67,460,68"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ad5c19dc6ba7e3526e72b701af4cda0df" title=" " alt="" coords="5,5,180,32"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="244,20,181,21,179,16,248,17"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#afa549adf79e3f8c09fe8f903dd5fbfa7" title="Rollback the currently failed transactions, afterwards executed the undo&#45;queues of the callback&#45;queue..." alt="" coords="59,56,126,83"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="259,71,127,72,126,67,262,67"/>
-<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ad23f37a23cc029f7b498083d25416c79" title=" " alt="" coords="241,107,371,133"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="414,135,372,131,371,126,419,135"/>
-<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a347f7969fc2cda724268072078f990b0" title="Persist an entity after performing some special tweaks:" alt="" coords="276,157,336,184"/>
-<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="414,156,337,169,336,164,419,155"/>
-<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a3869b9ab2e448a89dfa025daa9c058f1" title="Return a list of properties tagged by the given annotation." alt="" coords="228,208,384,235"/>
-<area shape="poly" id="edge11_Node000007_Node000011" title=" " alt="" coords="456,165,385,198,353,210,352,205,383,194,451,166"/>
-<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a971bec12b879112940673a9ae114599f" title=" " alt="" coords="43,107,142,133"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="223,121,143,123,142,117,227,119"/>
+<area shape="rect" id="Node000001" title="Switch metadata&#45;decoration on and off." alt="" coords="765,109,940,137"/>
+<area shape="poly" id="edge8_Node000001_Node000001" title=" " alt="" coords="886,94,875,90,853,88,831,90,820,95,817,100,822,110,817,108,811,100,816,91,830,85,853,83,877,85,891,94"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#adbfe2d3a1d0de813eca7f57d95f9b6c1" title="Initialize the wrapper if the EncryptionService has been bound to a user with either password credent..." alt="" coords="623,57,672,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="778,105,672,80,673,75,783,105"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a99544f0d74c7ffa77e5189056be8c0ac" title="{}" alt="" coords="578,135,717,162"/>
+<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="747,136,717,143,717,137,752,136"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af0a93f7211c59100c5b3962aaca55bcc" title="{}" alt="" coords="394,5,490,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="605,62,490,34,490,29,610,61"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ac14fbe24da920616c0e5ae6e79172f75" title="Reopen the entity&#45;manager after it has been closed, e.g." alt="" coords="409,57,475,85"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="605,72,476,74,475,69,610,71"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ad5c19dc6ba7e3526e72b701af4cda0df" title=" " alt="" coords="112,5,306,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="377,20,307,22,306,17,382,18"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#afa549adf79e3f8c09fe8f903dd5fbfa7" title="Rollback the currently failed transactions, afterwards executed the undo&#45;queues of the callback&#45;queue..." alt="" coords="172,57,246,85"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="391,73,247,74,246,69,395,70"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a7751f77b5263bcf940ece6e824a05b38" title="{}" alt="" coords="12,57,64,85"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="155,73,65,74,64,69,158,69"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="66,44,57,38,38,36,20,38,10,43,8,49,14,57,8,58,3,49,6,39,18,33,38,31,59,34,71,42"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ad23f37a23cc029f7b498083d25416c79" title=" " alt="" coords="371,109,513,137"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="560,138,514,135,513,129,565,138"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a347f7969fc2cda724268072078f990b0" title="Persist an entity after performing some special tweaks:" alt="" coords="409,161,475,189"/>
+<area shape="poly" id="edge12_Node000008_Node000011" title=" " alt="" coords="560,160,475,174,475,168,565,159"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a3869b9ab2e448a89dfa025daa9c058f1" title="Return a list of properties tagged by the given annotation." alt="" coords="354,213,530,241"/>
+<area shape="poly" id="edge13_Node000008_Node000012" title=" " alt="" coords="605,169,531,203,494,215,493,210,529,198,600,170"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a971bec12b879112940673a9ae114599f" title=" " alt="" coords="155,109,263,137"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="353,124,264,126,264,121,358,122"/>
 </map>

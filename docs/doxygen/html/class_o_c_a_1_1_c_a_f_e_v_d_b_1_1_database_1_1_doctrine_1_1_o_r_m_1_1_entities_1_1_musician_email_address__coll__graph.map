@@ -1,14 +1,14 @@
 <map id="MusicianEmailAddress" name="MusicianEmailAddress">
-<area shape="rect" id="Node000001" title="Email address for persons." alt="" coords="291,180,446,207"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="292,5,389,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="356,43,362,55,369,90,372,125,371,181,367,178,367,125,363,91,357,57,354,48"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html" title="Musician database entity, representing actually just any natural person, also used for non&#45;musician b..." alt="" coords="146,81,220,108"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="297,40,211,83,209,79,302,38"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician_row_access_token.html" title="MusicianRowAccessToken." alt="" coords="67,180,246,207"/>
-<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="347,45,349,73,347,103,340,132,324,158,311,167,293,174,247,184,246,179,292,169,309,162,320,154,335,130,342,102,344,73,344,49"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="221,113,347,179,342,180,220,118"/>
-<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="165,119,160,133,156,157,157,181,152,178,151,157,155,131,161,122"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="125,5,241,32"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="184,45,186,82,181,80,182,49"/>
-<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="50,180,28,173,10,163,3,148,10,130,33,116,68,106,148,96,144,101,69,112,35,121,14,134,8,148,14,159,30,168,54,177"/>
+<area shape="rect" id="Node000001" title="Email address for persons." alt="" coords="306,183,475,211"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="313,5,414,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="380,45,385,56,392,92,395,127,394,184,389,181,389,127,387,92,380,58,378,49"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html" title="Musician database entity, representing actually just any natural person, also used for non&#45;musician b..." alt="" coords="155,82,234,110"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="318,41,225,84,223,79,322,38"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician_row_access_token.html" title="MusicianRowAccessToken." alt="" coords="69,183,258,211"/>
+<area shape="poly" id="edge6_Node000005_Node000002" title=" " alt="" coords="370,47,373,75,371,105,363,135,347,161,333,170,312,178,259,189,258,184,310,173,330,166,343,157,359,133,366,104,368,75,367,51"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="235,115,367,182,362,183,233,120"/>
+<area shape="poly" id="edge7_Node000005_Node000003" title=" " alt="" coords="173,120,167,135,163,160,164,184,159,181,158,159,162,133,169,124"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="132,5,257,33"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="196,46,197,83,192,81,193,51"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="52,184,29,177,10,166,3,151,10,132,34,118,71,108,156,98,153,102,72,113,36,123,14,136,8,150,14,162,31,172,56,181"/>
 </map>

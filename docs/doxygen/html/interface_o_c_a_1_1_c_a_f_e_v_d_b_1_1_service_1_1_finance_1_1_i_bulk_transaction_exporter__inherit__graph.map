@@ -1,7 +1,9 @@
 <map id="IBulkTransactionExporter" name="IBulkTransactionExporter">
-<area shape="rect" id="Node000001" title="Extremely generic debit&#45;note exporter." alt="" coords="124,5,292,32"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_aq_banking_bulk_transaction_exporter.html" title="Generate AqBanking data&#45;sets for submission to the bank." alt="" coords="5,80,184,123"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,40,125,82,122,77,175,42"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_gnu_cash_bulk_transaction_balancing_items_exporter.html" title="Generate balancing items for a bank bulk transactions for use in an accounting software." alt="" coords="208,80,435,123"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="239,39,295,80,289,79,237,44"/>
+<area shape="rect" id="Node000001" title="Extremely generic debit&#45;note exporter." alt="" coords="5,83,189,111"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_aq_banking_bulk_transaction_exporter.html" title="Generate AqBanking data&#45;sets for submission to the bank." alt="" coords="263,5,457,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,76,275,49,270,52,168,81"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_gnu_cash_bulk_transaction_balancing_items_exporter.html" title="Generate balancing items for a bank bulk transactions for use in an accounting software." alt="" coords="237,75,483,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="204,94,239,96,233,98,205,100"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter.html" title="Generate SEPA&#45;XML (ISO 20022) data&#45;sets for submission to the bank: pain.001.001.03 for credit transf..." alt="" coords="241,143,478,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="169,112,237,129,290,143,284,143,236,134,168,118"/>
 </map>

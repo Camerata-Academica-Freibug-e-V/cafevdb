@@ -1,17 +1,29 @@
 <map id="bound" name="bound">
-<area shape="rect" id="Node000001" title="Test if we a bound to a user." alt="" coords="544,81,601,108"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#abe6eb1d9123c44415874b24b087452e5" title="Check the validity of the encryption key." alt="" coords="354,5,486,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="539,71,495,46,469,35,469,30,498,42,544,72"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a05f6aa1ffae6295260d9f1cca016bf33" title=" " alt="" coords="380,56,459,83"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="526,88,459,78,459,73,532,87"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#ae0e6a2643a679ae23f2975018436da50" title="Initialize the global symmetric app encryption key used to encrypt shared data." alt="" coords="346,107,493,133"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="532,101,494,110,493,105,526,102"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a7b0aa8b8719a53937db5141fbfe039b3" title="Encrypt the given value with the user&#39;s public key." alt="" coords="343,157,496,184"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="544,117,498,148,469,159,468,154,495,143,539,118"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a4efe39e6059783c9439d484de8bf2590" title="Bind $this to the given userId and password, for instance during listeners for password&#45;change etc." alt="" coords="196,107,242,133"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="329,121,242,123,242,117,334,119"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#af217e7f273997c74db37b0f87054c126" title="{}" alt="" coords="5,107,95,133"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="179,122,96,123,95,117,183,118"/>
-<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a9c5f710d18ae121852e4bdeffe4a6c3d" title="Set the encryption key for the current or the given user." alt="" coords="143,157,295,184"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="325,171,295,173,295,168,330,171"/>
+<area shape="rect" id="Node000001" title="Test if we a bound to a user." alt="" coords="885,135,946,162"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a50147f6d310e998ba08f8a452e307768" title=" " alt="" coords="709,57,796,85"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="881,125,836,100,796,85,796,80,838,95,886,126"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#adb19126b250726643c9e37b9a15dc6f2" title="Get and decrypt an personal &#39;user&#39; value encrypted with the public key of key&#45;pair." alt="" coords="668,109,837,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="867,141,838,139,838,134,872,141"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#ae0e6a2643a679ae23f2975018436da50" title="Initialize the global symmetric app encryption key used to encrypt shared data." alt="" coords="246,161,406,189"/>
+<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="868,153,407,174,407,169,870,148"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a7b0aa8b8719a53937db5141fbfe039b3" title="Encrypt the given value with the user&#39;s public key." alt="" coords="668,211,836,238"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="881,170,838,195,795,213,794,207,836,190,876,171"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#abe6eb1d9123c44415874b24b087452e5" title="Check the validity of the encryption key." alt="" coords="464,5,610,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="692,58,598,36,598,31,697,57"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a05f6aa1ffae6295260d9f1cca016bf33" title=" " alt="" coords="495,57,579,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="691,72,580,74,579,69,696,71"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a88d82c130b195265334a570b1146e621" title="Bind app services only, without unlocking user&#45;private keys or logging in." alt="" coords="262,57,390,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="477,72,391,74,390,69,482,70"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a89044dae403670e1950421f9500ab7e4" title=" " alt="" coords="454,109,620,137"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="650,123,620,126,620,121,655,123"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="466,141,386,163,385,158,461,142"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#ad340ac2983f99f3d7695db636ec83c6d" title="Initialize the per&#45;user public/private key pair, which in particular is used to propagate the app&#39;s e..." alt="" coords="266,109,386,137"/>
+<area shape="poly" id="edge10_Node000007_Node000011" title=" " alt="" coords="436,124,387,126,386,121,442,123"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a4efe39e6059783c9439d484de8bf2590" title="Bind $this to the given userId and password, for instance during listeners for password&#45;change etc." alt="" coords="149,136,198,164"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="228,160,199,156,198,151,233,159"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a541763b1bb67498154870d45b343f347" title="{}" alt="" coords="5,136,101,164"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="131,151,102,152,100,147,135,149"/>
+<area shape="poly" id="edge11_Node000011_Node000009" title=" " alt="" coords="248,137,199,148,198,143,253,135"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a9c5f710d18ae121852e4bdeffe4a6c3d" title="Set the encryption key for the current or the given user." alt="" coords="455,211,619,238"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="650,225,620,227,620,222,655,224"/>
 </map>

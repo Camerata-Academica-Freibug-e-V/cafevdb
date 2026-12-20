@@ -1,0 +1,23 @@
+<map id="reconcile" name="reconcile">
+<area shape="rect" id="Node000001" title="Audit, preview or repair links, including hardcopies of revoked mandates." alt="" coords="5,114,86,141"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_reconciler.html#ad3c4c5fe14febc753629fcc423211dac" title=" " alt="" coords="395,24,487,52"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,113,133,99,265,70,382,48,377,51,266,75,134,105,87,118"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_reconciler.html#a655e5a01d06d45f531e4d22fac56f57d" title=" " alt="" coords="535,75,623,103"/>
+<area shape="poly" id="edge13_Node000001_Node000003" title=" " alt="" coords="59,112,91,84,132,58,203,32,260,20,395,10,442,3,463,4,488,10,528,33,559,64,554,63,524,37,486,15,462,9,442,9,395,15,261,25,204,37,135,63,94,88,63,115"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_reconciler.html#af3e8bd2e895ce35802ffd17100610666" title=" " alt="" coords="173,166,308,193"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="86,137,134,150,168,160,163,162,133,155,86,142"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_reconciler.html#ab0ba554a8becb274e744a858b42d0940" title=" " alt="" coords="189,114,292,141"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="85,125,175,125,171,129,87,130"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_service.html#a5cdc92f04e34ced6561521b9b306403d" title="Serialize participant reconciliation and mandate uploads for a musician." alt="" coords="134,218,347,280"/>
+<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="60,139,94,171,135,203,146,210,140,210,132,207,90,175,60,144"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="481,50,528,69,522,69,481,55"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="298,191,396,214,443,223,463,223,486,214,513,195,535,169,565,118,569,115,540,172,517,199,489,219,464,228,443,228,394,219,298,196"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_reconciler.html#a380f5cfe13eaedc4fd9570bfcc1bcc04" title=" " alt="" coords="395,126,487,153"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="307,164,383,151,378,152,308,169"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_reconciler.html#a5c40a04031e9c79242718550f13ad070" title=" " alt="" coords="400,178,483,205"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="307,181,386,188,381,188,308,186"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="467,175,486,163,549,114,554,112,489,167,469,180"/>
+<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="292,119,522,94,518,97,293,124"/>
+<area shape="poly" id="edge10_Node000007_Node000005" title=" " alt="" coords="292,128,382,135,377,137,292,133"/>
+<area shape="poly" id="edge11_Node000007_Node000006" title=" " alt="" coords="292,136,348,152,396,171,391,171,346,157,292,141"/>
+</map>

@@ -1,7 +1,7 @@
 <map id="InvoiceItem" name="InvoiceItem">
-<area shape="rect" id="Node000001" title="InvoiceItems &#45; very similar to ProjectPayment." alt="" coords="74,80,164,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,102,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,41,110,79,105,80,74,46"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="126,5,242,32"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="165,43,132,82,128,77,160,45"/>
+<area shape="rect" id="Node000001" title="InvoiceItems &#45; very similar to ProjectPayment." alt="" coords="75,81,173,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,107,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,42,115,80,109,81,77,47"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="131,5,256,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="173,44,138,83,135,78,168,46"/>
 </map>

@@ -8,6 +8,19 @@ var searchData=
   ['webpagesrpc_5',['WebPagesRPC',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_web_pages_r_p_c.html',1,'OCA::CAFEVDB::Service']]],
   ['wikioverview_6',['WikiOverview',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_wiki_overview.html',1,'OCA::CAFEVDB::Command']]],
   ['wikirpc_7',['WikiRPC',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wiki_r_p_c.html',1,'OCA::CAFEVDB::Service']]],
-  ['wordsplitterservice_8',['WordSplitterService',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html',1,'OCA::CAFEVDB::Service']]],
-  ['wordsplitterservicetest_9',['WordSplitterServiceTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_word_splitter_service_test.html',1,'OCA::CAFEVDB::Tests::Unit::Service']]]
+  ['wopicredential_8',['WopiCredential',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_wopi_credential.html',1,'OCA::CAFEVDB::Database::Doctrine::ORM::Entities']]],
+  ['wopicredentialmigrationtest_9',['WopiCredentialMigrationTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credential_migration_test.html',1,'OCA::CAFEVDB::Tests::Unit::Service']]],
+  ['wopicredentialstore_10',['WopiCredentialStore',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_credential_store.html',1,'OCA::CAFEVDB::Service']]],
+  ['wopicredentialstoretest_11',['WopiCredentialStoreTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credential_store_test.html',1,'OCA::CAFEVDB::Tests::Unit::Service']]],
+  ['wopicredentialsviewservice_12',['WopiCredentialsViewService',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_credentials_view_service.html',1,'OCA::CAFEVDB::Service']]],
+  ['wopicredentialsviewservicetest_13',['WopiCredentialsViewServiceTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credentials_view_service_test.html',1,'OCA::CAFEVDB::Tests::Unit::Service']]],
+  ['wopirequestservice_14',['WopiRequestService',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_request_service.html',1,'OCA::CAFEVDB::Service']]],
+  ['wopirequestservicetest_15',['WopiRequestServiceTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_request_service_test.html',1,'OCA::CAFEVDB::Tests::Unit::Service']]],
+  ['wopitokenmiddleware_16',['WopiTokenMiddleware',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_wopi_token_middleware.html',1,'OCA::CAFEVDB::Middleware']]],
+  ['wopitokenmiddlewaretest_17',['WopiTokenMiddlewareTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_token_middleware_test.html',1,'OCA::CAFEVDB::Tests::Unit::Service']]],
+  ['wopitokenservice_18',['WopiTokenService',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_token_service.html',1,'OCA::CAFEVDB::Service']]],
+  ['wopitokenservicetest_19',['WopiTokenServiceTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_token_service_test.html',1,'OCA::CAFEVDB::Tests::Unit::Service']]],
+  ['wordsplitternotificationservice_20',['WordSplitterNotificationService',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_notification_service.html',1,'OCA::CAFEVDB::Service']]],
+  ['wordsplitterservice_21',['WordSplitterService',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html',1,'OCA::CAFEVDB::Service']]],
+  ['wordsplitterservicetest_22',['WordSplitterServiceTest',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_word_splitter_service_test.html',1,'OCA::CAFEVDB::Tests::Unit::Service']]]
 ];

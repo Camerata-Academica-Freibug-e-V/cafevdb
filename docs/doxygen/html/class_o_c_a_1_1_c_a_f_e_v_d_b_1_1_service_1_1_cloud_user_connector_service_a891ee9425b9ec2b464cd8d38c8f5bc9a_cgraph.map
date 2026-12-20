@@ -1,5 +1,7 @@
 <map id="personalizedViewName" name="personalizedViewName">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,164,32"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a8f6f0e60183992c01ae7acad097ac598" title=" " alt="" coords="212,5,295,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,16,199,19,194,19,164,21"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,22,181,50"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a8f6f0e60183992c01ae7acad097ac598" title=" " alt="" coords="229,22,320,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="181,34,216,36,211,36,181,39"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_credential_store.html#afd05414810e81c02462d8844cb7b9266" title="Quote a database object name for a qualified SQL reference." alt="" coords="368,5,535,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="321,34,355,36,350,36,321,39"/>
 </map>

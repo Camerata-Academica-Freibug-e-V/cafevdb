@@ -26,6 +26,8 @@ namespace OCA\CAFEVDB\Tests\Unit\Controller;
 
 use DateTimeImmutable;
 use DOMDocument;
+use InvalidArgumentException;
+use ReflectionMethod;
 use Throwable;
 
 use PHPUnit\Framework\Attributes;
@@ -36,6 +38,7 @@ use OCP\AppFramework\Http;
 use Psr\Container\ContainerInterface;
 use OCP\IDateTimeFormatter;
 use OCP\ITempManager;
+use Symfony\Component\DomCrawler\Crawler;
 
 use OCA\CAFEVDB\Common\TimeFactory;
 use OCA\CAFEVDB\Controller\DTO;
@@ -47,10 +50,12 @@ use OCA\CAFEVDB\Controller\SepaDebitMandatesController;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\EntityRepository;
 use OCA\CAFEVDB\Database\EntityManager;
+use OCA\CAFEVDB\Exceptions;
 use OCA\CAFEVDB\Service\Finance\FinanceService;
 use OCA\CAFEVDB\Service\Finance\SepaTransliterator;
 use OCA\CAFEVDB\Service\FuzzyInputService;
 use OCA\CAFEVDB\Service\ProjectService;
+use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\AppStorage;
 use OCA\CAFEVDB\Storage\Database as DatabaseStorage;
 use OCA\CAFEVDB\Storage\Database\Factory as StorageFactory;
@@ -112,6 +117,11 @@ use OCA\CAFEVDB\Tests\Unit\Storage\RootFolderStubTrait;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipant::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankAccount::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaDebitMandate::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DatabaseStorageTimestampListener::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\StorageChangeCollector::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\DatabaseStorageCacheChange::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Storage\Database\Registration::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Storage\Database\CacheNotifier::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DoctrineMigrationsListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\GedmoLoggableListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\GedmoSluggableListener::class)]
@@ -134,12 +144,16 @@ use OCA\CAFEVDB\Tests\Unit\Storage\RootFolderStubTrait;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EntityManagerBoundEvent::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EntityManagerClosedEvent::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\MusicianEmailEvent::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Legacy\Calendar\OC_Calendar_Object::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\CalendarObjectFactory::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\DTO\CalendarEventData::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\ContactsCardEventListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\DatabaseStorageFileEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\MusicianEmailAddressEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\MusicianEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\ProjectEntityListener::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\ClubMemberMandateService::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\ClubMemberMandateReconciler::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Storage\Database\DatabaseStorageNodeNameTrait::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\ProjectParticipantEntityListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version19700101000001::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version19700101000002::class)]
@@ -154,6 +168,20 @@ use OCA\CAFEVDB\Tests\Unit\Storage\RootFolderStubTrait;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20260819094422::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20260819105948::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261009150233::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261031220000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261101120000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261118191044::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261125155000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261125161000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261127091000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261129220000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261201014543::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261202140000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261217150000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261219140000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\WopiCredentialsViewService::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\EmailTemplateDefaultsService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\CalDavService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ConfigService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ContactsService::class)]
@@ -183,16 +211,16 @@ use OCA\CAFEVDB\Tests\Unit\Storage\RootFolderStubTrait;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Storage\Database\ProjectParticipantsStorage::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Storage\Database\Storage::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Storage\UserStorage::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\DTO\AbstractDTO::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\DTO\AbstractResponseDTO::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\AbstractDecimalRationalType::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\ArrayType::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\UuidType::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\ORM\AbstractEntityManager::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\ORM\EnumOrderByOptions::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Exceptions\EnduserNotificationException::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Response\PreRenderedTemplateResponse::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\DTO\AbstractDTO::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\DTO\AbstractResponseDTO::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\AbstractDecimalRationalType::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\ArrayType::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\UuidType::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\AbstractEntityManager::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EnumOrderByOptions::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Response\PreRenderedTemplateResponse::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\ArrayTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\AutoIncrementTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\CreatedAt::class)]
@@ -203,12 +231,15 @@ use OCA\CAFEVDB\Tests\Unit\Storage\RootFolderStubTrait;
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\UnusedTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\UpdatedAt::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\UuidTrait::class)]
-#[Attributes\UsesTrait(\OCA\CAFEVDB\Toolkit\Doctrine\ORM\FindLikeTrait::class)]
-#[Attributes\UsesTrait(\OCA\CAFEVDB\Toolkit\Traits\BackedEnumTrait::class)]
-#[Attributes\UsesTrait(\OCA\CAFEVDB\Toolkit\Traits\UserRootFolderTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\FindLikeTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\BackedEnumTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\CamelCaseToDashesTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\TranslatableEnumTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\UserRootFolderTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Traits\AppConfigTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Traits\EnsureEntityTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Traits\UserPreferencesTrait::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\DoctrineMigrationsVersion::class)]
 class SepaDebitMandatesControllerTest extends TestCase
 {
   use EnableDeprecationsTrait;
@@ -250,6 +281,8 @@ class SepaDebitMandatesControllerTest extends TestCase
   private static int $projectId;
 
   private static int $musicianId;
+
+  private static int $bankAccountSequence;
 
   private DateTimeImmutable $now;
 
@@ -321,28 +354,43 @@ class SepaDebitMandatesControllerTest extends TestCase
     restore_error_handler();
   }
 
+  /** @return void */
+  private function registerBankAccountFixture(): void
+  {
+    MockProvider::$ibanInfo[self::MUSICIAN_IBAN] = [
+      'iban' => self::MUSICIAN_IBAN,
+      'country' => 'Deutschland (DE)',
+      'bic' => self::MUSICIAN_BIC,
+      'blz' => self::MUSICIAN_BLZ,
+      'account' => self::MUSICIAN_BANK_ACCOUNT,
+      'bank' => 'Blah Bank',
+      'city' => 'Neustadt',
+    ];
+  }
+
   private const INITIAL_FORM_VALUES = [
-    'mandateProjectName' => '',
-    'projectId' => '1',
-    'projectName' => 'TestProject2099',
-    'musicianId' => '1',
-    'musicianName' => 'Musterperson, Max',
-    'bankAccountSequence' => '0',
-    'mandateSequence' => '0',
-    'mandateReference' => '',
-    'mandateNonRecurring' => '0',
-    'writtenMandateId' => '',
-    'memberProjectId' => '0',
-    'bankAccountOwner' => 'Max Musterperson',
+    'bankAccountBIC' => '',
     'bankAccountBLZ' => '',
     'bankAccountIBAN' => '',
-    'bankAccountBIC' => '',
-    'sepa-validation-toggle' => 'on',
-    'mandateProjectId' => '1',
+    'bankAccountOwner' => 'Max Musterperson',
+    'bankAccountSequence' => '0',
+    'mandateBinding' => EnumSepaDebitMandateBinding::ONLY_FOR_PROJECT->value,
     'mandateDate' => '01.01.2099',
     'mandateLastUsedDate' => '',
+    'mandateNonRecurring' => '0',
+    'mandateProjectId' => '1',
+    'mandateProjectName' => '',
+    'mandateReference' => '',
+    'mandateSequence' => '0',
+    'memberProjectId' => '0',
+    'musicianId' => '1',
+    'musicianName' => 'Musterperson, Max',
+    'projectId' => '1',
+    'projectName' => 'TestProject2099',
+    'sepa-validation-toggle' => 'on',
     'uploadPlaceholder' => '',
     'writtenMandateFileUpload' => '',
+    'writtenMandateId' => '',
   ];
 
   /** @return void */
@@ -376,15 +424,28 @@ class SepaDebitMandatesControllerTest extends TestCase
   #[Attributes\Depends('testMandateFormBlank')]
   public function testMandateStore(): void
   {
-    MockProvider::$ibanInfo[self::MUSICIAN_IBAN] = [
-      'iban' => self::MUSICIAN_IBAN,
-      'country' => 'Deutschland (DE)',
-      'bic' => self::MUSICIAN_BIC,
-      'blz' => self::MUSICIAN_BLZ,
-      'account' => self::MUSICIAN_BANK_ACCOUNT,
-      'bank' => 'Blah Bank',
-      'city' => 'Neustadt',
-    ];
+    $firstName = $this->musician->getFirstName();
+    $this->musician->setFirstName("Mäx O'Neil");
+    try {
+      $form = $this->controller->mandateForm(
+        musicianId: $this->musician->getId(),
+        projectId: self::$projectId,
+        bankAccountSequence: 0,
+        mandateSequence: 0,
+      )->getData();
+    } finally {
+      $this->musician->setFirstName($firstName);
+    }
+    $formValues = $this->getFormValues($form->contents, '#sepa-debit-mandate-form');
+    $this->assertSame("Maex O'Neil Musterperson", $formValues['bankAccountOwner']);
+    $this->assertSame("Musterperson, Mäx O'Neil", $formValues['musicianName']);
+    $crawler = new Crawler($form->contents);
+    $this->assertSame(
+      ["Maex O'Neil Musterperson"],
+      json_decode($crawler->filter('#bankAccountOwner')->attr('data-autocomplete'), true),
+    );
+
+    $this->registerBankAccountFixture();
     $numBankAccounts = count($this->entityManager->getRepository(Entities\SepaBankAccount::class)->findAll());
     $numDebitMandates = count($this->entityManager->getRepository(Entities\SepaDebitMandate::class)->findAll());
     $result = $this->controller->mandateStore(
@@ -397,7 +458,7 @@ class SepaDebitMandatesControllerTest extends TestCase
       bankAccountIBAN: self::MUSICIAN_IBAN,
       bankAccountBIC: self::MUSICIAN_BIC,
       bankAccountBLZ: self::MUSICIAN_BLZ,
-      bankAccountOwner: self::MUSICIAN_BANK_ACCOUNT_OWNER,
+      bankAccountOwner: $formValues['bankAccountOwner'],
       // debit-mandate data
       mandateRegistration: 'on',
       mandateBinding: EnumSepaDebitMandateBinding::FOR_ALL_RECEIVABLES->value,
@@ -417,11 +478,92 @@ class SepaDebitMandatesControllerTest extends TestCase
 
     $data = $result->getData();
     $this->assertInstanceOf(DTO\SepaDebitMandate::class, $data);
+    self::$bankAccountSequence = $data->bankAccountSequence;
 
     $bankAccounts = $this->entityManager->getRepository(Entities\SepaBankAccount::class)->findAll();
     $debitMandates = $this->entityManager->getRepository(Entities\SepaDebitMandate::class)->findAll();
     $this->assertEquals($numBankAccounts + 1, count($bankAccounts));
     $this->assertEquals($numDebitMandates + 1, count($debitMandates));
+    $account = $this->entityManager->getRepository(Entities\SepaBankAccount::class)->find([
+      'musician' => self::$musicianId,
+      'sequence' => self::$bankAccountSequence,
+    ]);
+    $this->assertSame("Maex O'Neil Musterperson", $account->getBankAccountOwner());
+  }
+
+  /** @return void */
+  #[Attributes\Depends('testMandateStore')]
+  public function testMandateFormPreservesExistingOwner(): void
+  {
+    $account = $this->entityManager->getRepository(Entities\SepaBankAccount::class)->find([
+      'musician' => self::$musicianId,
+      'sequence' => self::$bankAccountSequence,
+    ]);
+    $owner = $account->getBankAccountOwner();
+    $account->setBankAccountOwner("Müller O'Neil");
+    try {
+      $form = $this->controller->mandateForm(
+        musicianId: $this->musician->getId(),
+        projectId: self::$projectId,
+        bankAccountSequence: $account->getSequence(),
+        mandateSequence: 0,
+      )->getData();
+      $formValues = $this->getFormValues($form->contents, '#sepa-debit-mandate-form');
+      $this->assertSame("Müller O'Neil", $formValues['bankAccountOwner']);
+    } finally {
+      $account->setBankAccountOwner($owner);
+    }
+  }
+
+  /** @return void */
+  public function testUnsupportedCharactersInDefaultOwnerAreRejected(): void
+  {
+    $firstName = $this->musician->getFirstName();
+    $this->musician->setFirstName('Mäx#');
+    try {
+      $form = $this->controller->mandateForm(
+        musicianId: $this->musician->getId(),
+        projectId: self::$projectId,
+        bankAccountSequence: 0,
+        mandateSequence: 0,
+      )->getData();
+    } finally {
+      $this->musician->setFirstName($firstName);
+    }
+    $formValues = $this->getFormValues($form->contents, '#sepa-debit-mandate-form');
+    $this->assertSame('Maex# Musterperson', $formValues['bankAccountOwner']);
+    $this->registerBankAccountFixture();
+
+    try {
+      $this->controller->mandateStore(
+        projectId: self::$projectId,
+        musicianId: self::$musicianId,
+        bankAccountSequence: 0,
+        mandateSequence: 0,
+        bankAccountIBAN: self::MUSICIAN_IBAN,
+        bankAccountBIC: self::MUSICIAN_BIC,
+        bankAccountBLZ: self::MUSICIAN_BLZ,
+        bankAccountOwner: $formValues['bankAccountOwner'],
+        mandateRegistration: null,
+        mandateBinding: null,
+        mandateProjectId: 0,
+        mandateNonRecurring: 0,
+        mandateDate: '',
+        mandateLastUsedDate: null,
+        writtenMandateId: 0,
+        writtenMandateFileUpload: '',
+        mandateUploadLater: null,
+        uploadPlaceholder: '',
+      );
+      $this->fail('An account owner with unsupported characters must be rejected.');
+    } catch (Exceptions\EnduserNotificationException $exception) {
+      $previous = $exception->getPrevious();
+      $this->assertInstanceOf(InvalidArgumentException::class, $previous);
+      $this->assertSame(
+        $this->mockProvider->getConfigService()->getL10n()->t('Illegal characters in bank account owner field.'),
+        $previous->getMessage(),
+      );
+    }
   }
 
   /**
@@ -445,15 +587,7 @@ class SepaDebitMandatesControllerTest extends TestCase
     ?EnumFileUploadMode $uploadMode,
     int|string $originalName = self::FILE_NAME,
   ): void {
-    MockProvider::$ibanInfo[self::MUSICIAN_IBAN] = [
-      'iban' => self::MUSICIAN_IBAN,
-      'country' => 'Deutschland (DE)',
-      'bic' => self::MUSICIAN_BIC,
-      'blz' => self::MUSICIAN_BLZ,
-      'account' => self::MUSICIAN_BANK_ACCOUNT,
-      'bank' => 'Blah Bank',
-      'city' => 'Neustadt',
-    ];
+    $this->registerBankAccountFixture();
 
     // The expected uploads file data is a JSON encoded DTO\UploadFileData instance
     $uploadFileData = new DTO\UploadFileData(
@@ -641,18 +775,129 @@ class SepaDebitMandatesControllerTest extends TestCase
   }
 
   /**
+   * @return void
+   */
+  #[Attributes\Depends('testMandateStoreWithCloudLinkHardCopy')]
+  public function testReplaceHardcopyWithSoftDeletedCanonicalParticipant(): void
+  {
+    $config = $this->mockProvider->getConfigService();
+    $previousClubProject = $config->getConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, 0);
+    $connection = $this->entityManager->getConnection();
+    $file = new Entities\EncryptedFile('replacement.pdf', 'replacement mandate', 'text/plain', $this->musician);
+    $this->entityManager->persist($file);
+    $this->entityManager->flush();
+    $replacementId = $file->getId();
+    try {
+      self::assertTrue($config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, self::$projectId));
+      $connection->executeStatement(
+        'UPDATE ProjectParticipants SET deleted = ? WHERE project_id = ? AND musician_id = ?',
+        ['2000-01-01 00:00:00', self::$projectId, self::$musicianId],
+      );
+      $this->entityManager->clear();
+      $mandates = $this->entityManager->getRepository(Entities\SepaDebitMandate::class)->findAll();
+      $mandate = array_pop($mandates);
+      $method = new ReflectionMethod(SepaDebitMandatesController::class, 'storeMandateHardCopy');
+      $result = $method->invoke($this->controller, [[
+        'name' => self::FILE_NAME,
+        'error' => UPLOAD_ERR_OK,
+        'tmp_name' => null,
+        'type' => 'text/plain',
+        'size' => strlen('replacement mandate'),
+        'original_name' => (string)$replacementId,
+        'upload_max_file_size' => 1 << 16,
+        'max_human_file_size' => '64 kiB',
+        'origin' => EnumFileUploadOrigin::CLOUD->value,
+        'upload_mode' => EnumFileUploadMode::LINK->value,
+      ]], $mandate);
+      self::assertInstanceOf(Http\DataResponse::class, $result);
+      $writtenMandate = $mandate->getWrittenMandate();
+      self::assertNotNull($writtenMandate);
+      self::assertSame('replacement mandate', $writtenMandate->getData());
+      self::assertSame($replacementId, $writtenMandate->getFile()->getId());
+      self::assertSame($writtenMandate->getId(), (int)$connection->fetchOne(
+        'SELECT written_mandate_id FROM SepaDebitMandates WHERE musician_id = ? AND sequence = ?',
+        [self::$musicianId, $mandate->getSequence()],
+      ));
+    } finally {
+      $connection->executeStatement(
+        'UPDATE ProjectParticipants SET deleted = NULL WHERE project_id = ? AND musician_id = ?',
+        [self::$projectId, self::$musicianId],
+      );
+      $config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $previousClubProject);
+      $this->entityManager->clear();
+    }
+  }
+
+  /** @return void */
+  #[Attributes\Depends('testReplaceHardcopyWithSoftDeletedCanonicalParticipant')]
+  public function testMissingCanonicalParticipantDoesNotReplaceHardcopy(): void
+  {
+    $connection = $this->entityManager->getConnection();
+    $config = $this->mockProvider->getConfigService();
+    $previousClubProject = $config->getConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, 0);
+    $mandates = $this->entityManager->getRepository(Entities\SepaDebitMandate::class)->findAll();
+    $mandate = array_pop($mandates);
+    $sequence = $mandate->getSequence();
+    $writtenId = $mandate->getWrittenMandate()->getId();
+    $fileId = $mandate->getWrittenMandate()->getFile()->getId();
+    $project = (new Entities\Project)->setId(2147483002)->setName('MissingMandateParticipant2099')->setYear(2099);
+    $this->entityManager->beginTransaction();
+    $this->entityManager->persist($project);
+    $this->entityManager->flush();
+    $this->entityManager->commit();
+    try {
+      self::assertTrue($config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $project->getId()));
+      $connection->executeStatement(
+        'UPDATE SepaDebitMandates SET project_id = ? WHERE musician_id = ? AND sequence = ?',
+        [$project->getId(), self::$musicianId, $sequence],
+      );
+      $method = new ReflectionMethod(SepaDebitMandatesController::class, 'storeMandateHardCopy');
+      try {
+        $method->invoke($this->controller, [[
+          'name' => self::FILE_NAME,
+          'error' => UPLOAD_ERR_OK,
+          'original_name' => self::FILE_NAME,
+          'upload_mode' => EnumFileUploadMode::COPY->value,
+        ]], $mandate);
+        self::fail('Replacement must fail when the canonical participant is missing.');
+      } catch (Exceptions\EnduserNotificationException $exception) {
+        self::assertStringContainsString('canonical mandate participant is missing', $exception->getPrevious()->getMessage());
+      }
+      self::assertSame($writtenId, (int)$connection->fetchOne(
+        'SELECT written_mandate_id FROM SepaDebitMandates WHERE musician_id = ? AND sequence = ?',
+        [self::$musicianId, $sequence],
+      ));
+      self::assertSame($fileId, (int)$connection->fetchOne(
+        'SELECT file_id FROM DatabaseStorageDirEntries WHERE id = ?',
+        [$writtenId],
+      ));
+    } finally {
+      $connection->executeStatement(
+        'UPDATE SepaDebitMandates SET project_id = ? WHERE musician_id = ? AND sequence = ?',
+        [self::$projectId, self::$musicianId, $sequence],
+      );
+      $config->setConfigValue(ConfigConstants::CLUB_MEMBER_PROJECT_ID_KEY, $previousClubProject);
+      $this->entityManager->clear();
+    }
+  }
+
+  /**
    * This is quas a tearDownAfterClass() but we need some mocked / stubbed
    * classes for the entity-manager.
    *
    * @return void
    */
   #[Attributes\Depends('testMandateFormBlank')]
+  #[Attributes\Depends('testMandateFormPreservesExistingOwner')]
   #[Attributes\Depends('testMandateStore')]
   #[Attributes\Depends('testMandateStoreWithCloudCopyHardCopy')]
   #[Attributes\Depends('testMandateStoreWithCloudLinkHardCopy')]
   #[Attributes\Depends('testMandateStoreWithCloudMoveHardCopy')]
   #[Attributes\Depends('testMandateStoreWithUploadHardCopy')]
+  #[Attributes\Depends('testReplaceHardcopyWithSoftDeletedCanonicalParticipant')]
+  #[Attributes\Depends('testMissingCanonicalParticipantDoesNotReplaceHardcopy')]
   #[Attributes\Depends('testRoutesAreDefined')]
+  #[Attributes\Depends('testUnsupportedCharactersInDefaultOwnerAreRejected')]
   public function testUnapplyMigrations(): void
   {
     $this->unapplyMigrations();

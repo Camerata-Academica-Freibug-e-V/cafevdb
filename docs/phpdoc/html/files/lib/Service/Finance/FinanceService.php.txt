@@ -30,7 +30,6 @@ use InvalidArgumentException;
 use RuntimeException;
 use UnexpectedValueException;
 
-use Cmixin\BusinessDay;
 use PHP_IBAN;
 
 use OCA\CAFEVDB\Common\NumberFormatter;
@@ -43,18 +42,21 @@ use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Documents\OpenDocumentFiller;
 use OCA\CAFEVDB\Documents\PDFFormFiller;
 use OCA\CAFEVDB\Service\ConfigService;
+use OCA\CAFEVDB\Service\DTO\CalendarEntryChangeSet;
 use OCA\CAFEVDB\Service\EventsService;
+use OCA\CAFEVDB\Service\ImagesService;
 use OCA\CAFEVDB\Service\OrganizationalRolesService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
 use OCA\CAFEVDB\Storage\UserStorage;
-use OCA\CAFEVDB\Toolkit\Doctrine\ORM\EntitySerializer\EntityArrayAdapter;
+use OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EntitySerializer\EntityArrayAdapter;
 use OCA\CAFEVDB\Wrapped\Carbon\Carbon;
 use OCA\CAFEVDB\Wrapped\Carbon\CarbonImmutable;
+use OCA\CAFEVDB\Wrapped\Cmixin\BusinessDay;
 
 /** Finance and bank related stuff. */
 class FinanceService
 {
-  use \OCA\CAFEVDB\Toolkit\Traits\DateTimeTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\DateTimeTrait;
   use \OCA\CAFEVDB\Traits\ConfigTrait;
   use \OCA\CAFEVDB\Traits\EnsureEntityTrait;
   use \OCA\CAFEVDB\Traits\EntityManagerTrait;
@@ -87,9 +89,6 @@ class FinanceService
     'christmas-next-day'      => '12-26',
   ];
 
-  /** @var Repositories\SepaDebitMandatesRepository */
-  private $mandatesRepository;
-
   /** {@inheritdoc} */
   public function __construct(
     private EventsService $eventsService,
@@ -99,8 +98,6 @@ class FinanceService
     protected EntityManager $entityManager,
   ) {
     $this->l = $this->l10n();
-
-    $this->mandatesRepository = $this->getDatabaseRepository(self::ENTITY);
 
     BusinessDay::enable([
       Carbon::class,
@@ -473,6 +470,53 @@ class FinanceService
   }
 
   /**
+   * Generate the standard invoice PDF for an email attachment.
+   *
+   * @param Entities\Invoice $invoice
+   *
+   * @return array [FILE_DATA, MIME_TYPE, FILE_NAME]
+   */
+  public function invoiceDocument(Entities\Invoice $invoice): array
+  {
+    $templateFileName = $this->getDocumentTemplatesPath(ConfigConstants::DOCUMENT_TEMPLATE_INVOICE);
+    if (empty($templateFileName)) {
+      throw new RuntimeException($this->l->t('The invoice document template is not configured.'));
+    }
+
+    $templateData = $this->generateInvoiceMailMergeData($invoice);
+    $templateData['project'] = EntityArrayAdapter::create($invoice->getProject(), depth: 1);
+    $sender = $invoice->getOriginator();
+    $blocks = [];
+    foreach (OrganizationalRolesService::BOARD_MEMBERS as $role) {
+      if ($this->rolesService->isDedicatedBoardMember($role, $sender->getUserIdSlug())) {
+        $blocks['sender'] = 'org.' . $role;
+        break;
+      }
+    }
+    if (empty($blocks['sender'])) {
+      $templateData['sender'] = EntityArrayAdapter::create($sender, depth: 0);
+      $signature = $this->rolesService->dedicatedBoardMemberSignature(
+        OrganizationalRolesService::BOARD_MEMBER_ROLE, $sender->getId(),
+      );
+      if (!empty($signature)) {
+        /** @var ImagesService $imagesService */
+        $imagesService = $this->di(ImagesService::class);
+        $signature = $imagesService->generateDataUri($signature->data(), $signature->dataMimeType());
+      }
+      $templateData['sender']['signature'] = $signature;
+    }
+
+    /** @var OpenDocumentFiller $documentFiller */
+    $documentFiller = $this->di(OpenDocumentFiller::class);
+    return $documentFiller->fill(
+      templateFileName: $templateFileName,
+      templateData: $templateData,
+      blocks: $blocks,
+      asPdf: true,
+    );
+  }
+
+  /**
    * Generate mail-merge data for donation receipts. The actual merging has
    * then to be performed by the MailMergeController.
    *
@@ -812,7 +856,6 @@ class FinanceService
       'location' => 'Cyber-Space',
       'categories' => $categories,
       'description' => $description,
-      'repeat' => 'doesnotrepeat',
       'calendar' => $calendarId,
       'alarm' => $alarm,
     ];
@@ -941,14 +984,14 @@ class FinanceService
   /**
    * @param array $object Event data previously obtained by findCalendarEntry().
    *
-   * @param array $changeSet Array of changes to apply.
+   * @param CalendarEntryChangeSet $changeSet Changes matching the calendar component type.
    *
    * @return void
    *
    * @see EventsService::updateCalendarEvent()
    * @see EventsService::updateCalendarTask()
    */
-  public function patchFinanceCalendarEntry(array $object, array $changeSet):void
+  public function patchFinanceCalendarEntry(array $object, CalendarEntryChangeSet $changeSet):void
   {
     $this->logInfo('PATCH ' . print_r(array_keys($object), true) . ' ' . print_r($changeSet, true));
     $this->eventsService->updateCalendarEntry($object, $changeSet);
@@ -1065,7 +1108,7 @@ class FinanceService
   {
     $mandate = null;
 
-    $mandate = $this->mandatesRepository->findNewest($projectId, $musicianId);
+    $mandate = $this->getDatabaseRepository(self::ENTITY)->findNewest($projectId, $musicianId);
 
     if (!empty($mandate) && !$expired
         && $this->mandateIsExpired($mandate['mandateReference'])) {
@@ -1210,7 +1253,7 @@ class FinanceService
    */
   public function mandateReferenceUsage(string $reference, bool $brief = false):array
   {
-    return $this->mandatesRepository->usage($reference, $brief);
+    return $this->getDatabaseRepository(self::ENTITY)->usage($reference, $brief);
   }
 
   /**
@@ -1260,7 +1303,7 @@ class FinanceService
    */
   public function deactivateSepaMandate(string $mandateReference):?Entities\SepaDebitMandate
   {
-    return !empty($this->mandatesRepository->ban($mandateReference));
+    return !empty($this->getDatabaseRepository(self::ENTITY)->ban($mandateReference));
   }
 
   /**
@@ -1273,7 +1316,7 @@ class FinanceService
    */
   public function deleteSepaMandate(string $mandateReference):bool
   {
-    return !empty($this->mandatesRepository->remove($mandateReference));
+    return !empty($this->getDatabaseRepository(self::ENTITY)->remove($mandateReference));
   }
 
 

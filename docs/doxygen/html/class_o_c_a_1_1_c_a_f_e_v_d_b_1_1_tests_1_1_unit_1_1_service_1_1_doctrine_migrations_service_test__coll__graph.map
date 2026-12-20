@@ -1,22 +1,20 @@
 <map id="DoctrineMigrationsServiceTest" name="DoctrineMigrationsServiceTest">
-<area shape="rect" id="Node000001" title="Test aspects of the DoctrineMigrationsService class." alt="" coords="368,279,568,305"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="313,180,390,207"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="380,214,455,278,450,278,378,219"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html" title="Use this as the actual EntityManager in order to be able to construct it without a Factory and to def..." alt="" coords="415,180,520,207"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="470,221,470,280,466,277,466,224"/>
-<area shape="poly" id="edge8_Node000003_Node000003" title=" " alt="" coords="536,184,547,193,539,202,521,205,520,200,537,197,542,193,535,189"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_abstract_entity_manager.html" title="Abstract base class with functionality needed by the classes in this namespace." alt="" coords="220,81,374,108"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="333,113,448,179,443,180,332,118"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="5,5,168,32"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="137,35,263,79,259,82,137,40"/>
-<area shape="rect" id="Node000006" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_single_entity_namespace_manager.html" title="Simplify acces to a single entity namespace is nothing more is managed." alt="" coords="192,5,403,32"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="298,45,300,82,295,80,296,49"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_gedmo_translatable_listener.html" title="Override the default listener to use a modified event subscriber which also queries other sources of ..." alt="" coords="403,81,583,108"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="488,121,473,181,469,178,484,125"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="427,5,565,32"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="496,45,496,82,491,80,493,49"/>
-<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_doctrine_migrations_service.html" title="Manage doctrine database migrations." alt="" coords="633,180,807,207"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="678,213,571,257,506,281,504,275,570,252,673,214"/>
-<area shape="rect" id="Node000010" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_migrations_service_interface.html" title="Interface for database migration services." alt="" coords="632,81,808,108"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="722,122,722,181,718,178,718,126"/>
+<area shape="rect" id="Node000001" title="Test aspects of the DoctrineMigrationsService class." alt="" coords="951,107,1170,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="632,5,712,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="727,31,1007,106,1002,107,726,36"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html" title="Use this as the actual EntityManager in order to be able to construct it without a Factory and to def..." alt="" coords="614,107,730,134"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="746,118,953,120,948,121,746,123"/>
+<area shape="poly" id="edge7_Node000003_Node000003" title=" " alt="" coords="639,89,650,83,672,80,692,82,705,88,709,98,703,108,700,104,703,97,701,92,691,87,672,85,652,88,641,94"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="222,51,392,78"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="407,67,479,74,552,85,629,106,624,106,551,90,478,79,408,72"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_gedmo_translatable_listener.html" title="Override the default listener to use a modified event subscriber which also queries other sources of ..." alt="" coords="207,103,406,130"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="421,115,616,119,611,121,422,120"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,103,158,130"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="173,114,209,116,204,117,174,119"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_storage_change_collector.html" title="Collect the paths of database&#45;backed storages changed by flushes of the current transaction." alt="" coords="218,156,396,184"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="411,162,551,147,616,135,621,134,552,152,412,167"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_doctrine_migrations_service.html" title="Manage doctrine database migrations." alt="" coords="575,183,769,210"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="774,177,926,148,996,135,1001,135,927,153,774,182"/>
+<area shape="rect" id="Node000009" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_migrations_service_interface.html" title="Interface for database migration services." alt="" coords="208,208,405,236"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="420,211,572,203,578,203,420,217"/>
 </map>

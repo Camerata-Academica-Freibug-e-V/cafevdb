@@ -1,9 +1,12 @@
 <map id="getOwnTransactionNestingLevel" name="getOwnTransactionNestingLevel">
-<area shape="rect" id="Node000001" title="Return the transaction nesting level of transactions starting from this decorator." alt="" coords="343,23,522,65"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a1c95b7d310f140b648d46b4e7905f57b" title="Explicitly execute the registered actions in case that the order of execution matters." alt="" coords="118,5,295,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="325,32,295,31,295,26,330,32"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ad7721cdc28e9f5c47447a875fdf155a8" title="Register a pre&#45;commit action and optionally an associated undo&#45;action." alt="" coords="123,56,290,83"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="330,55,291,63,290,57,325,56"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af5674c27d4a92f6228565010eacbb9cb" title="Commit the currently pending transaction in the following order:" alt="" coords="5,5,70,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="100,20,71,21,70,16,104,17"/>
+<area shape="rect" id="Node000001" title="Return the transaction nesting level of transactions starting from this decorator." alt="" coords="466,48,662,92"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a1c95b7d310f140b648d46b4e7905f57b" title="Explicitly execute the registered actions in case that the order of execution matters." alt="" coords="225,29,418,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="448,57,419,57,419,51,454,57"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ad7721cdc28e9f5c47447a875fdf155a8" title="Register a pre&#45;commit action and optionally an associated undo&#45;action." alt="" coords="229,81,414,109"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="453,81,415,88,414,83,448,82"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af5674c27d4a92f6228565010eacbb9cb" title="Commit the currently pending transaction in the following order:" alt="" coords="106,29,177,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="207,44,178,46,177,41,212,43"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a7751f77b5263bcf940ece6e824a05b38" title="{}" alt="" coords="5,29,58,57"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="88,45,59,46,57,41,93,42"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="48,14,43,10,31,8,21,10,15,14,14,20,16,28,11,29,8,20,11,11,19,5,32,3,45,5,53,13"/>
 </map>

@@ -45,5 +45,8 @@ var namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener =
     [ "SubAdminEventListener", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_sub_admin_event_listener.html", null ],
     [ "TranslationNotFoundListener", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_translation_not_found_listener.html", null ],
     [ "UserLoggedInEventListener", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_user_logged_in_event_listener.html", null ],
-    [ "UserLoggedOutEventListener", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_user_logged_out_event_listener.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_user_logged_out_event_listener" ]
+    [ "UserLoggedOutEventListener", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_user_logged_out_event_listener.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_user_logged_out_event_listener" ],
+    [ "eventVeto", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener.html#af58b431ba2892cd2a4f9f63c989a9eae", null ],
+    [ "$ignoreCreatedPaths", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener.html#a35091a4d68dcad3cfbad70840a95e923", null ],
+    [ "ParticipantFieldNodeEventsTrait", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener.html#aaf49dae4de6537e032b9511637cf9ded", null ]
 ];

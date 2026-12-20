@@ -1,11 +1,11 @@
 <map id="GeoStateProvince" name="GeoStateProvince">
-<area shape="rect" id="Node000001" title="GeoStatesProvinces, localized first&#45;level administrative regions, states, provinces etc." alt="" coords="5,279,133,305"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="50,5,146,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,46,76,180,72,279,66,278,70,180,91,49"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_geo_country.html" title="GeoCountries." alt="" coords="85,180,176,207"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="105,45,131,180,125,180,102,49"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_geo_continent.html" title="GeoContinents." alt="" coords="136,81,237,108"/>
-<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="125,39,174,80,169,82,125,45"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="117,219,79,280,75,277,112,220"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="173,120,140,181,135,178,170,123"/>
+<area shape="rect" id="Node000001" title="GeoStatesProvinces, localized first&#45;level administrative regions, states, provinces etc." alt="" coords="5,284,143,311"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="53,5,154,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,47,81,183,77,284,71,283,75,183,96,50"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_geo_country.html" title="GeoCountries." alt="" coords="90,183,188,211"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="111,47,139,183,134,183,107,51"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_geo_continent.html" title="GeoContinents." alt="" coords="140,82,250,110"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="131,40,182,81,177,83,131,46"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="125,223,85,285,81,281,120,224"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="182,121,149,184,145,181,179,125"/>
 </map>

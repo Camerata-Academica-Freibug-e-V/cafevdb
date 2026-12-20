@@ -1,29 +1,35 @@
 <map id="getConnection" name="getConnection">
-<area shape="rect" id="Node000001" title="{}" alt="" coords="792,115,897,142"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a1eebdeaf111ea004e0139f41eabacdb0" title=" " alt="" coords="590,53,744,79"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="787,110,707,83,707,77,793,110"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a166cb1f72761ff7c95d5d24055fe03f5" title="Check for a valid database connection, try to establish a connection if not connected." alt="" coords="626,115,708,142"/>
-<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="774,129,708,131,708,126,779,129"/>
-<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#accec9beff2ce6cd137d37f5f902a42b1" title="{}" alt="" coords="623,166,711,193"/>
-<area shape="poly" id="edge14_Node000001_Node000013" title=" " alt="" coords="783,146,712,169,711,164,778,147"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af5674c27d4a92f6228565010eacbb9cb" title="Commit the currently pending transaction in the following order:" alt="" coords="240,27,304,54"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="624,45,586,31,542,18,493,10,454,8,365,18,306,32,304,27,365,13,454,3,493,5,543,13,587,26,629,45"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a1c95b7d310f140b648d46b4e7905f57b" title="Explicitly execute the registered actions in case that the order of execution matters." alt="" coords="365,27,542,54"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="573,55,543,54,543,49,578,55"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af9c47b05a584660bef61bc1fd8743583" title="Explicitly execute the registered actions in case that the order of execution matters." alt="" coords="372,78,535,105"/>
-<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="573,77,536,84,536,79,578,76"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="347,41,306,43,304,38,352,40"/>
-<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="386,74,305,52,305,47,391,73"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a7751f77b5263bcf940ece6e824a05b38" title="{}" alt="" coords="248,78,297,105"/>
-<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="354,92,298,94,297,89,359,91"/>
-<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#adbfe2d3a1d0de813eca7f57d95f9b6c1" title="Initialize the wrapper if the EncryptionService has been bound to a user and password." alt="" coords="431,129,476,155"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="608,132,477,143,477,138,613,132"/>
-<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a029f7c37dd91406644988fb6c7632190" title="{}" alt="" coords="228,129,317,155"/>
-<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="412,142,318,145,317,139,418,142"/>
-<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ac14fbe24da920616c0e5ae6e79172f75" title="Reopen the entity&#45;manager after it has been closed, e.g." alt="" coords="242,179,302,206"/>
-<area shape="poly" id="edge12_Node000008_Node000011" title=" " alt="" coords="419,152,303,187,302,182,413,153"/>
-<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ad5c19dc6ba7e3526e72b701af4cda0df" title=" " alt="" coords="5,129,180,155"/>
-<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="210,143,180,145,180,139,215,141"/>
-<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#afa549adf79e3f8c09fe8f903dd5fbfa7" title="Rollback the currently failed transactions, afterwards executed the undo&#45;queues of the callback&#45;queue..." alt="" coords="59,179,126,206"/>
-<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="224,193,126,195,126,190,229,192"/>
+<area shape="rect" id="Node000001" title="{}" alt="" coords="965,100,1081,128"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a1eebdeaf111ea004e0139f41eabacdb0" title=" " alt="" coords="596,23,761,51"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="983,92,952,78,917,65,837,48,761,41,761,36,838,43,918,60,954,73,988,93"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a166cb1f72761ff7c95d5d24055fe03f5" title="Check for a valid database connection, try to establish a connection if not connected." alt="" coords="819,74,907,101"/>
+<area shape="poly" id="edge10_Node000001_Node000007" title=" " alt="" coords="947,102,908,97,908,92,953,102"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#accec9beff2ce6cd137d37f5f902a42b1" title="{}" alt="" coords="814,126,912,153"/>
+<area shape="poly" id="edge17_Node000001_Node000013" title=" " alt="" coords="952,125,913,134,912,129,947,126"/>
+<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a6f9cd2445e02a75dd6d7992676bd9684" title="Register the needed additional DBAL types." alt="" coords="809,178,917,205"/>
+<area shape="poly" id="edge18_Node000001_Node000014" title=" " alt="" coords="982,134,894,180,893,175,976,136"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af5674c27d4a92f6228565010eacbb9cb" title="Commit the currently pending transaction in the following order:" alt="" coords="173,24,245,52"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="598,20,547,14,451,8,355,14,297,22,246,32,244,27,296,17,354,9,451,3,548,9,604,19"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a1c95b7d310f140b648d46b4e7905f57b" title="Explicitly execute the registered actions in case that the order of execution matters." alt="" coords="354,23,548,51"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="577,37,548,39,548,34,583,36"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af9c47b05a584660bef61bc1fd8743583" title="Explicitly execute the registered actions in case that the order of execution matters." alt="" coords="363,75,539,103"/>
+<area shape="poly" id="edge7_Node000002_Node000006" title=" " alt="" coords="597,55,516,77,514,72,602,54"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a7751f77b5263bcf940ece6e824a05b38" title="{}" alt="" coords="12,75,64,103"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="157,55,65,84,63,79,160,51"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="66,61,57,56,38,54,20,56,10,60,8,66,14,74,8,76,3,67,6,57,18,51,38,48,59,51,71,59"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="336,39,245,41,244,35,341,36"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="364,72,245,48,245,43,369,70"/>
+<area shape="poly" id="edge9_Node000006_Node000004" title=" " alt="" coords="347,91,65,91,64,86,348,86"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#adbfe2d3a1d0de813eca7f57d95f9b6c1" title="Initialize the wrapper if the EncryptionService has been bound to a user with either password credent..." alt="" coords="654,152,703,180"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="817,107,704,158,703,153,812,108"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af0a93f7211c59100c5b3962aaca55bcc" title="{}" alt="" coords="403,127,499,155"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="635,162,499,149,499,143,641,162"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ac14fbe24da920616c0e5ae6e79172f75" title="Reopen the entity&#45;manager after it has been closed, e.g." alt="" coords="418,179,484,207"/>
+<area shape="poly" id="edge14_Node000008_Node000011" title=" " alt="" coords="641,171,485,192,484,186,636,171"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ad5c19dc6ba7e3526e72b701af4cda0df" title=" " alt="" coords="112,127,306,155"/>
+<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="385,141,307,143,306,138,390,140"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#afa549adf79e3f8c09fe8f903dd5fbfa7" title="Rollback the currently failed transactions, afterwards executed the undo&#45;queues of the callback&#45;queue..." alt="" coords="172,179,246,207"/>
+<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="399,193,246,195,246,190,405,193"/>
+<area shape="poly" id="edge16_Node000012_Node000004" title=" " alt="" coords="154,185,111,168,73,137,48,106,49,100,77,133,113,164,160,184"/>
+<area shape="poly" id="edge19_Node000014_Node000008" title=" " alt="" coords="791,182,703,172,703,167,796,182"/>
 </map>

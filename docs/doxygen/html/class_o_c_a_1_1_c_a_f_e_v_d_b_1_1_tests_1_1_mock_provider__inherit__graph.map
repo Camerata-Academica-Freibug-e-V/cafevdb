@@ -1,5 +1,9 @@
 <map id="MockProvider" name="MockProvider">
-<area shape="rect" id="Node000001" title="Provide a couple of important services, partially using mocked classes." alt="" coords="30,80,131,107"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_rot_drop_1_1_tests_1_1_abstract_mock_provider.html" title="Provide a couple of important services, partially using mocked classes." alt="" coords="5,5,156,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,46,83,81,78,79,79,50"/>
+<area shape="rect" id="Node000001" title="Provide a couple of important services, partially using mocked classes." alt="" coords="186,81,297,109"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_fixtures_1_1_debit_mandates_worker_provider.html" title="Provides database settings for the concurrent worker." alt="" coords="5,157,225,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="209,116,139,159,136,154,204,117"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_authenticated_mount_mock_provider.html" title="Provides the authenticated mount test&#39;s key service." alt="" coords="248,157,491,184"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="278,114,350,156,344,156,277,119"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="160,5,324,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="243,47,244,82,239,79,240,51"/>
 </map>

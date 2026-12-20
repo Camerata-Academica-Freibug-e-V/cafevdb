@@ -1,0 +1,5 @@
+<map id="testRenameCloudFolderFieldFixesCaseOnlyLegacyName" name="testRenameCloudFolderFieldFixesCaseOnlyLegacyName">
+<area shape="rect" id="Node000001" title="The audit&#45;fix renames a field &quot;files&quot; to &quot;Files&quot; by changing the stored name, the folder on disk is c..." alt="" coords="5,5,214,50"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html#aab6c4958e1deffad5c9046ebce735d9d" title="Run handleRenameField() for a cloud&#45;folder field with a single participant against a storage double w..." alt="" coords="262,14,441,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,25,248,27,243,28,214,30"/>
+</map>

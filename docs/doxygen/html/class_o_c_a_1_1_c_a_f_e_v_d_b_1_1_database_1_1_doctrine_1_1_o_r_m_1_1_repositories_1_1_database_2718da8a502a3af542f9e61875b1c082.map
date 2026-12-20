@@ -1,9 +1,9 @@
 <map id="DatabaseStorageFilesRepository" name="DatabaseStorageFilesRepository">
-<area shape="rect" id="Node000001" title="Database repository for DatabaseStorageDirEntry entities." alt="" coords="5,245,219,272"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_database_storage_dir_entries_repository.html" title="Database repository for DatabaseStorageDirEntry entities." alt="" coords="22,155,202,197"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,211,114,246,110,244,110,215"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_entity_repository.html" title="Base class for all of our repositories." alt="" coords="53,80,171,107"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="113,120,115,155,109,154,111,125"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_repository.html" title="A class to extends from pulling in the FindLikeTrait." alt="" coords="53,5,171,32"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="113,45,115,80,109,79,111,50"/>
+<area shape="rect" id="Node000001" title="Database repository for DatabaseStorageDirEntry entities." alt="" coords="5,249,239,277"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_database_storage_dir_entries_repository.html" title="Database repository for DatabaseStorageDirEntry entities." alt="" coords="23,157,221,201"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,215,124,250,120,248,120,219"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_entity_repository.html" title="Base class for all of our repositories." alt="" coords="57,81,187,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="123,122,125,157,119,155,121,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="57,5,187,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="123,46,125,81,119,80,121,51"/>
 </map>

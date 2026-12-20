@@ -135,13 +135,20 @@ trait DatabaseStorageNodeNameTrait
   }
 
   /**
-   * Get the name of the folder containing tax exemption notices.
+   * Get the name of the folder containing donation receipts.
    *
    * @return string
    */
   protected function getDonationReceiptsFolderName():string
   {
     return $this->getAppL10n()->t('DonationReceipts');
+  }
+
+  /** @return string The name of the folder containing invoices. */
+  protected function getInvoicesFolderName():string
+  {
+    // TRANSLATORS: folder-name
+    return $this->getAppL10n()->t('Invoices');
   }
 
   /**
@@ -200,7 +207,23 @@ trait DatabaseStorageNodeNameTrait
   }
 
   /**
+   * Get the name of the sub-folder holding hard-copies of no longer valid
+   * debit-mandates.
+   *
+   * @return string
+   */
+  protected function getInvalidatedDebitMandatesFolderName():string
+  {
+    // TRANSLATORS: The name of a sub-folder in the debit-mandates
+    // TRANSLATORS: storage which holds the hard-copies of no longer
+    // TRANSLATORS: valid debit mandates.
+    return $this->getAppL10n()->t('Invalidated');
+  }
+
+  /**
    * PME-legacy.
+   *
+   * Preserve the mandate reference and normalize only the extension.
    *
    * @param string $debitMandateReference
    *
@@ -211,7 +234,7 @@ trait DatabaseStorageNodeNameTrait
   protected function getLegacyDebitMandateFileName(string $debitMandateReference, ?string $extension = null):string
   {
     if (!empty($extension)) {
-      $debitMandateReference .= '.' . $extension;
+      $debitMandateReference .= '.' . strtolower($extension);
     }
     return $debitMandateReference;
   }
@@ -294,9 +317,9 @@ trait DatabaseStorageNodeNameTrait
    *
    * @param int $paymentId
    *
-   * @param string $projectName
-   *
    * @param string $musicianName
+   *
+   * @param string $projectName
    *
    * @param null|string $extension
    *
@@ -327,9 +350,9 @@ trait DatabaseStorageNodeNameTrait
    *
    * @param null|string $organization
    *
-   * @param string $projectName
-   *
    * @param string $musicianName
+   *
+   * @param string $projectName
    *
    * @return string
    */
@@ -357,9 +380,9 @@ trait DatabaseStorageNodeNameTrait
    *
    * @param null|string $organization
    *
-   * @param string $projectName
-   *
    * @param string $musicianName
+   *
+   * @param string $projectName
    *
    * @param null|string $extension
    *
@@ -406,8 +429,6 @@ trait DatabaseStorageNodeNameTrait
    * Generate the folder-name for the given invoice.
    *
    * @param Entities\Invoice $invoice
-   *
-   * @param null|string $extension
    *
    * @return string
    */

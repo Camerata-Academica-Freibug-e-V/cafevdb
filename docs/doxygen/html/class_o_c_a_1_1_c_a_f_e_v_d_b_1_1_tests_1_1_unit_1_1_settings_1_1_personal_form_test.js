@@ -1,0 +1,4 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_personal_form_test =
+[
+    [ "testAboutInitialStateIncludesAppMetadataAndNormalizesSingleCredit", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_personal_form_test.html#a6c1edea72360d8e4799776189b0b27c3", null ]
+];

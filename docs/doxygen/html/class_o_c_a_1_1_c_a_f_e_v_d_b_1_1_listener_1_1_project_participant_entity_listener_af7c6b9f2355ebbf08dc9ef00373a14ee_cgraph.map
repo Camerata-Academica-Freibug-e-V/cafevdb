@@ -1,5 +1,7 @@
 <map id="postUpdate" name="postUpdate">
-<area shape="rect" id="Node000001" title="{}" alt="" coords="5,5,94,32"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_project_participant_entity_listener.html#aed220d611a8993a57d426a4ed9620451" title="Generate a flattened id for the purpose of indexing PHP arrays." alt="" coords="142,5,206,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,16,129,18,123,19,94,21"/>
+<area shape="rect" id="Node000001" title="{}" alt="" coords="5,32,102,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_project_participant_entity_listener.html#aed220d611a8993a57d426a4ed9620451" title="Generate a flattened id for the purpose of indexing PHP arrays." alt="" coords="199,5,270,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,36,186,25,182,28,103,41"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_project_participant_entity_listener.html#a3ea4e06985e3060e3aab35baab153347" title="Run after flush, inside the participant transaction, including project copies." alt="" coords="150,57,320,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="102,50,137,57,131,58,102,55"/>
 </map>

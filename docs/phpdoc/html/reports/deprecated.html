@@ -69,7 +69,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -111,13 +111,10 @@
                         <td class="phpdocumentor-cell"><a href="reports/deprecated.html#lib/Service/IMAP/IMAPMessage.php">lib/Service/IMAP/IMAPMessage.php</a></td>
                     </tr>
                                     <tr>
+                        <td class="phpdocumentor-cell"><a href="reports/deprecated.html#lib/Settings/ConfigConstants.php">lib/Settings/ConfigConstants.php</a></td>
+                    </tr>
+                                    <tr>
                         <td class="phpdocumentor-cell"><a href="reports/deprecated.html#lib/Storage/UserStorage.php">lib/Storage/UserStorage.php</a></td>
-                    </tr>
-                                    <tr>
-                        <td class="phpdocumentor-cell"><a href="reports/deprecated.html#lib/Toolkit/Traits/ResponseTrait.php">lib/Toolkit/Traits/ResponseTrait.php</a></td>
-                    </tr>
-                                    <tr>
-                        <td class="phpdocumentor-cell"><a href="reports/deprecated.html#php-toolkit/Traits/ResponseTrait.php">php-toolkit/Traits/ResponseTrait.php</a></td>
                     </tr>
                             </table>
             
@@ -142,6 +139,27 @@
 </td>
                             </tr>
                                                             </table>
+                            <a id="lib/Settings/ConfigConstants.php"></a>
+                <h3><abbr title="lib/Settings/ConfigConstants.php">ConfigConstants.php</abbr></h3>
+                <table>
+                    <tr>
+                        <th class="phpdocumentor-heading">Line</th>
+                        <th class="phpdocumentor-heading">Element</th>
+                        <th class="phpdocumentor-heading">Reason</th>
+                    </tr>
+                                                                        <tr>
+                                <td class="phpdocumentor-cell">99</td>
+                                <td class="phpdocumentor-cell"><a href="classes/OCA-CAFEVDB-Settings-ConfigConstants.html#constant_POSTBOX_FOLDER"><abbr title="\OCA\CAFEVDB\Settings\ConfigConstants::POSTBOX_FOLDER">ConfigConstants::POSTBOX_FOLDER</abbr></a></td>
+                                <td class="phpdocumentor-cell"><p>Only kept for migrating to PO_BOX_FOLDER, the sub-folders are fixed now.</p>
+</td>
+                            </tr>
+                                                                                                <tr>
+                                <td class="phpdocumentor-cell">101</td>
+                                <td class="phpdocumentor-cell"><a href="classes/OCA-CAFEVDB-Settings-ConfigConstants.html#constant_OUTBOX_FOLDER"><abbr title="\OCA\CAFEVDB\Settings\ConfigConstants::OUTBOX_FOLDER">ConfigConstants::OUTBOX_FOLDER</abbr></a></td>
+                                <td class="phpdocumentor-cell"><p>Only kept for migrating to PO_BOX_FOLDER, the sub-folders are fixed now.</p>
+</td>
+                            </tr>
+                                                            </table>
                             <a id="lib/Storage/UserStorage.php"></a>
                 <h3><abbr title="lib/Storage/UserStorage.php">UserStorage.php</abbr></h3>
                 <table>
@@ -160,52 +178,6 @@
                                 <td class="phpdocumentor-cell">126</td>
                                 <td class="phpdocumentor-cell"><a href="classes/OCA-CAFEVDB-Storage-UserStorage.html#method_userId"><abbr title="\OCA\CAFEVDB\Storage\UserStorage::userId()">UserStorage::userId()</abbr></a></td>
                                 <td class="phpdocumentor-cell"><p>Please use getUserId() instead</p>
-</td>
-                            </tr>
-                                                            </table>
-                            <a id="lib/Toolkit/Traits/ResponseTrait.php"></a>
-                <h3><abbr title="lib/Toolkit/Traits/ResponseTrait.php">ResponseTrait.php</abbr></h3>
-                <table>
-                    <tr>
-                        <th class="phpdocumentor-heading">Line</th>
-                        <th class="phpdocumentor-heading">Element</th>
-                        <th class="phpdocumentor-heading">Reason</th>
-                    </tr>
-                                                                        <tr>
-                                <td class="phpdocumentor-cell">226</td>
-                                <td class="phpdocumentor-cell"><a href="classes/OCA-CAFEVDB-Toolkit-Traits-ResponseTrait.html#method_grumble"><abbr title="\OCA\CAFEVDB\Toolkit\Traits\ResponseTrait::grumble()">ResponseTrait::grumble()</abbr></a></td>
-                                <td class="phpdocumentor-cell"><p>Controller code should rather throw exceptions and generate
-error responses by means of
-OCA\CAFEVDB\Toolkit\Middleware\ExceptionMiddleware.</p>
-</td>
-                            </tr>
-                                                    <tr>
-                                <td class="phpdocumentor-cell">226</td>
-                                <td class="phpdocumentor-cell"><a href="classes/OCA-CAFEVDB-Toolkit-Traits-ResponseTrait.html#method_grumble"><abbr title="\OCA\CAFEVDB\Toolkit\Traits\ResponseTrait::grumble()">ResponseTrait::grumble()</abbr></a></td>
-                                <td class="phpdocumentor-cell"><p>controller code should rather throw exceptions and generate error responses by means of ' . ExceptionMiddleware::class</p>
-</td>
-                            </tr>
-                                                            </table>
-                            <a id="php-toolkit/Traits/ResponseTrait.php"></a>
-                <h3><abbr title="php-toolkit/Traits/ResponseTrait.php">ResponseTrait.php</abbr></h3>
-                <table>
-                    <tr>
-                        <th class="phpdocumentor-heading">Line</th>
-                        <th class="phpdocumentor-heading">Element</th>
-                        <th class="phpdocumentor-heading">Reason</th>
-                    </tr>
-                                                                        <tr>
-                                <td class="phpdocumentor-cell">226</td>
-                                <td class="phpdocumentor-cell"><a href="classes/OCA-RotDrop-Toolkit-Traits-ResponseTrait.html#method_grumble"><abbr title="\OCA\RotDrop\Toolkit\Traits\ResponseTrait::grumble()">ResponseTrait::grumble()</abbr></a></td>
-                                <td class="phpdocumentor-cell"><p>Controller code should rather throw exceptions and generate
-error responses by means of
-OCA\RotDrop\Toolkit\Middleware\ExceptionMiddleware.</p>
-</td>
-                            </tr>
-                                                    <tr>
-                                <td class="phpdocumentor-cell">226</td>
-                                <td class="phpdocumentor-cell"><a href="classes/OCA-RotDrop-Toolkit-Traits-ResponseTrait.html#method_grumble"><abbr title="\OCA\RotDrop\Toolkit\Traits\ResponseTrait::grumble()">ResponseTrait::grumble()</abbr></a></td>
-                                <td class="phpdocumentor-cell"><p>controller code should rather throw exceptions and generate error responses by means of ' . ExceptionMiddleware::class</p>
 </td>
                             </tr>
                                                             </table>

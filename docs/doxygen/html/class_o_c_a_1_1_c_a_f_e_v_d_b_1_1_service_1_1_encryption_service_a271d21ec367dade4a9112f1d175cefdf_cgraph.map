@@ -1,0 +1,5 @@
+<map id="publishConnectorDescriptor" name="publishConnectorDescriptor">
+<area shape="rect" id="Node000001" title="Publish non&#45;secret connector metadata for consumers without the app key." alt="" coords="5,5,207,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a7f3eb9937785e05b6d3e638fc187072c" title="Fetch the value for the given key and possibly decrypt it." alt="" coords="255,5,374,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,17,242,19,236,19,207,22"/>
+</map>

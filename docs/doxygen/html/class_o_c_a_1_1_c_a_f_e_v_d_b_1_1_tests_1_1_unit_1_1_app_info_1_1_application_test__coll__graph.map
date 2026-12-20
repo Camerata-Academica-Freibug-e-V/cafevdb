@@ -1,0 +1,9 @@
+<map id="ApplicationTest" name="ApplicationTest">
+<area shape="rect" id="Node000001" title="Test aspects of the application class, in particular service registrations." alt="" coords="25,183,145,211"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,82,85,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,123,82,182,77,183,54,126"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_mock_provider.html" title="Provide a couple of important services, partially using mocked classes." alt="" coords="108,82,219,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="146,122,97,184,94,180,141,123"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="82,5,246,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="165,46,166,83,161,81,162,51"/>
+</map>

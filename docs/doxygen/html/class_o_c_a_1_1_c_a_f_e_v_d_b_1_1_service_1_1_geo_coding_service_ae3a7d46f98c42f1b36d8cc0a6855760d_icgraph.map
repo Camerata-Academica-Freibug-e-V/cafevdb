@@ -1,4 +1,4 @@
 <map id="countryContinents" name="countryContinents">
-<area shape="rect" id="Node000001" title="Export the table of known countries w.r.t." alt="" coords="5,29,133,56"/>
-<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="89,14,83,10,69,8,56,10,50,14,48,20,51,29,46,28,43,21,45,11,54,5,69,3,85,5,94,14"/>
+<area shape="rect" id="Node000001" title="Export the table of known countries w.r.t." alt="" coords="5,29,146,57"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="97,14,90,10,75,8,61,10,54,14,52,20,56,29,50,28,47,20,50,11,60,5,76,3,92,5,103,14"/>
 </map>

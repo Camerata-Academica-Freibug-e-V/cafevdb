@@ -63,7 +63,7 @@ trait ParticipantFieldsTrait
   use \OCA\CAFEVDB\Traits\ConfigTrait;
   use \OCA\CAFEVDB\Traits\EntityManagerTrait;
   use \OCA\CAFEVDB\Storage\Database\DatabaseStorageNodeNameTrait;
-  use \OCA\CAFEVDB\Toolkit\Traits\ResponseTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\ResponseTrait;
   use ParticipantFileFieldsTrait;
   use ParticipantFieldsCgiNameTrait;
   use SubstituteSQLFragmentTrait;
@@ -1235,8 +1235,8 @@ trait ParticipantFieldsTrait
 
                 // TODO: try selectize with sort options for a better user
                 // experience
-                $keyFdd['css']['postfix'][] = 'no-chosen';
-                $keyFdd['css']['postfix'][] = 'selectize';
+                $keyFdd['css']['postfix'][] = 'no-vue-select';
+                $keyFdd['css']['postfix'][] = $this->appName() . '-vue-select--ordered';
                 $keyFdd['css']['postfix'][] = 'select-wide';
 
                 if (!empty($defaultValue)) {
@@ -2685,7 +2685,9 @@ GROUP BY " . $fdAlias . ".option_key",
    * @param Entities\ProjectParticipantField $field
    *
    * @param array $values
-   * ```[ OPTOIN_KEY => VALUE, ... ]```
+   * ```
+   * [ OPTION_KEY => VALUE, ... ]
+   * ```
    *
    * @param null|bool $labelled
    *

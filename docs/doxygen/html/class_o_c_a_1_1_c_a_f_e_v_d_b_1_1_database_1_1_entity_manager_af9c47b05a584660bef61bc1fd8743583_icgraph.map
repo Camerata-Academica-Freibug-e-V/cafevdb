@@ -1,7 +1,9 @@
 <map id="executePreFlushActions" name="executePreFlushActions">
-<area shape="rect" id="Node000001" title="Explicitly execute the registered actions in case that the order of execution matters." alt="" coords="118,31,281,57"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af5674c27d4a92f6228565010eacbb9cb" title="Commit the currently pending transaction in the following order:" alt="" coords="5,5,70,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,30,70,26,70,21,105,28"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a7751f77b5263bcf940ece6e824a05b38" title="{}" alt="" coords="13,56,62,83"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="100,60,63,68,62,63,105,58"/>
+<area shape="rect" id="Node000001" title="Explicitly execute the registered actions in case that the order of execution matters." alt="" coords="225,31,401,58"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af5674c27d4a92f6228565010eacbb9cb" title="Commit the currently pending transaction in the following order:" alt="" coords="106,5,177,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,29,177,27,177,22,213,29"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a7751f77b5263bcf940ece6e824a05b38" title="{}" alt="" coords="5,31,58,58"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="209,47,58,47,58,42,210,42"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="88,32,59,41,57,36,93,30"/>
+<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="48,15,43,11,31,9,21,11,15,16,14,22,16,30,11,30,8,22,11,13,19,6,32,4,45,7,53,14"/>
 </map>

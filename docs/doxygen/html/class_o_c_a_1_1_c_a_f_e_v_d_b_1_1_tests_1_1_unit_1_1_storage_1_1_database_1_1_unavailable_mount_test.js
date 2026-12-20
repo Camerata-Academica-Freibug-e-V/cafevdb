@@ -1,0 +1,7 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_unavailable_mount_test =
+[
+    [ "createMount", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_unavailable_mount_test.html#a14912c31d1a3781fd7016cb7b2e3403c", null ],
+    [ "testCacheListingsFailInsteadOfAppearingEmpty", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_unavailable_mount_test.html#aa59f0fdbf9a56864190279e2e24dfaa2", null ],
+    [ "testCannotMoveMount", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_unavailable_mount_test.html#a4e8e0ee5efcbe0044f86b082691164b7", null ],
+    [ "testPreservesCachedIdentityAndDeniesFilesystemAccess", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_unavailable_mount_test.html#a5f3b30a4f383ccfef5054144a4cbdd38", null ]
+];

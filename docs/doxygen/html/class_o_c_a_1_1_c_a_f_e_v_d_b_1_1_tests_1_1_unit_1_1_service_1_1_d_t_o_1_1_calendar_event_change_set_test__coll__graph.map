@@ -1,0 +1,5 @@
+<map id="CalendarEventChangeSetTest" name="CalendarEventChangeSetTest">
+<area shape="rect" id="Node000001" title="Verify the distinction between calendar values and serialized dates." alt="" coords="5,81,218,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="72,5,151,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="113,47,114,82,109,79,110,51"/>
+</map>

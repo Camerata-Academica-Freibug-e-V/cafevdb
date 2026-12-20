@@ -1,7 +1,7 @@
 <map id="deleteProjectWebPage" name="deleteProjectWebPage">
-<area shape="rect" id="Node000001" title="Delete a web page." alt="" coords="5,31,159,57"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a1d68a2e76c4f526ca4323ec6c866d4a3" title="Detach a web page, but do not delete it." alt="" coords="207,5,364,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="159,32,194,30,188,31,160,37"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a5bc5d043588dd30488680d5e78bf67eb" title="Lazy getter for WebPagesRPC." alt="" coords="230,56,341,83"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="159,51,217,60,211,61,159,56"/>
+<area shape="rect" id="Node000001" title="Delete a web page." alt="" coords="5,32,172,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a1d68a2e76c4f526ca4323ec6c866d4a3" title="Detach a web page, but do not delete it." alt="" coords="220,5,389,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,33,207,31,201,32,173,38"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a5bc5d043588dd30488680d5e78bf67eb" title="Lazy getter for WebPagesRPC." alt="" coords="248,57,360,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,53,235,63,230,63,172,58"/>
 </map>

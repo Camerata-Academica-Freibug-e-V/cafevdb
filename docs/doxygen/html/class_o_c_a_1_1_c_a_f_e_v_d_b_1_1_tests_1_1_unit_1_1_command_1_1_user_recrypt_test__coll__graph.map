@@ -1,0 +1,18 @@
+<map id="UserRecryptTest" name="UserRecryptTest">
+<area shape="rect" id="Node000001" title="CLI selection, previews and entity&#45;only verbose output." alt="" coords="129,284,257,311"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,183,85,211"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,217,175,282,171,284,76,222"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_user_encryption_service.html" title="Helper for managing sealed encrypted columns which should be decodable by the user." alt="" coords="109,183,277,211"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,225,195,284,191,282,191,228"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html" title="Use this as the actual EntityManager in order to be able to construct it without a Factory and to def..." alt="" coords="302,183,418,211"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="329,219,262,262,219,286,217,281,260,257,324,220"/>
+<area shape="poly" id="edge8_Node000004_Node000004" title=" " alt="" coords="434,187,444,197,436,206,419,209,418,203,434,201,439,197,433,193"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="65,82,236,110"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="192,114,334,181,329,184,191,120"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_gedmo_translatable_listener.html" title="Override the default listener to use a modified event subscriber which also queries other sources of ..." alt="" coords="260,82,459,110"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="361,124,362,184,357,181,358,128"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="284,5,436,33"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="361,46,362,83,357,81,358,51"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_storage_change_collector.html" title="Collect the paths of database&#45;backed storages changed by flushes of the current transaction." alt="" coords="484,82,662,110"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="541,117,461,161,401,185,399,180,459,157,536,119"/>
+</map>

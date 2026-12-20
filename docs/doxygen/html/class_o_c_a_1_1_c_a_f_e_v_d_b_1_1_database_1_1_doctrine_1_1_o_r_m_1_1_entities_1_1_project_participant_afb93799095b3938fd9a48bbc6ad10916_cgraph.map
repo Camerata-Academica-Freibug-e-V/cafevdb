@@ -1,15 +1,15 @@
 <map id="removeProjectInstrument" name="removeProjectInstrument">
-<area shape="rect" id="Node000001" title="Remove the given instrument." alt="" coords="5,128,173,155"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_instrument.html#a6caae56e91c2a7d40e0dd8537095c22a" title="Get instrumentationNumber." alt="" coords="221,5,461,80"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,125,231,84,228,88,127,130"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_instrument.html#a235d6d4fc3b7d3b4bb372e0c9abcee3e" title="Get musicianInstrument." alt="" coords="240,104,442,179"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,139,226,140,222,143,174,144"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a578e8c33654a919b7bee8fa4f37323b9" title="Get projectInstruments." alt="" coords="266,203,416,229"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="123,153,221,188,253,198,248,199,220,193,123,158"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument_family.html#a84e9f3642ab6b2fd223989f118488128" title="Get family." alt="" coords="526,104,714,163"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="415,199,460,188,523,169,528,168,462,193,416,205"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_instrument.html#a3b3ec75dc4a258baf0bf6e5d1fdc11ec" title="Get instrument." alt="" coords="514,187,726,245"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="416,213,501,216,496,216,416,219"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument_family.html#a75d345793cef1ab09b64fb72df18d8d1" title="Get the untranslated family name." alt="" coords="509,269,731,344"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="385,227,497,266,492,266,384,233"/>
+<area shape="rect" id="Node000001" title="Remove the given instrument." alt="" coords="5,134,193,161"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_instrument.html#a6caae56e91c2a7d40e0dd8537095c22a" title="Get instrumentationNumber." alt="" coords="241,5,511,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,131,256,88,252,92,140,135"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_instrument.html#a235d6d4fc3b7d3b4bb372e0c9abcee3e" title="Get musicianInstrument." alt="" coords="264,108,488,187"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="192,145,251,146,246,149,194,150"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a578e8c33654a919b7bee8fa4f37323b9" title="Get projectInstruments." alt="" coords="293,211,458,238"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="136,159,241,195,281,207,275,208,240,201,136,164"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument_family.html#a84e9f3642ab6b2fd223989f118488128" title="Get family." alt="" coords="580,108,787,170"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="458,208,510,195,574,176,579,175,512,201,460,213"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_instrument.html#a3b3ec75dc4a258baf0bf6e5d1fdc11ec" title="Get instrument." alt="" coords="564,194,802,256"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="459,222,552,224,546,225,459,227"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument_family.html#a75d345793cef1ab09b64fb72df18d8d1" title="Get the untranslated family name." alt="" coords="559,280,807,359"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="424,236,547,276,541,277,423,242"/>
 </map>

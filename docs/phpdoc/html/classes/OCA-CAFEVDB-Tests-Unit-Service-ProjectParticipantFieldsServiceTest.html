@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Tests\Unit\Service\ProjectParticipantFieldsServiceTest
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -124,7 +123,7 @@
     
             <span class="phpdocumentor-element__extends">
             uses
-                            <a href="classes/OCA-CAFEVDB-Tests-Unit-Maintenance-Migrations-SetupMigrationTrait.html"><abbr title="\OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations\SetupMigrationTrait">SetupMigrationTrait</abbr></a>,                             <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupCalendarBackendTrait.html"><abbr title="\OCA\CAFEVDB\Tests\Unit\Service\SetupCalendarBackendTrait">SetupCalendarBackendTrait</abbr></a>                    </span>
+                            <a href="classes/OCA-CAFEVDB-Tests-Unit-Maintenance-Migrations-SetupMigrationTrait.html"><abbr title="\OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations\SetupMigrationTrait">SetupMigrationTrait</abbr></a>,                             <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupCalendarBackendTrait.html"><abbr title="\OCA\CAFEVDB\Tests\Unit\Service\SetupCalendarBackendTrait">SetupCalendarBackendTrait</abbr></a>,                             <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html"><abbr title="\OCA\CAFEVDB\Tests\Unit\Storage\RootFolderStubTrait">RootFolderStubTrait</abbr></a>                    </span>
     </h2>
 
 <div class="phpdocumentor-label-line">
@@ -135,9 +134,9 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">37</span>
+    <span class="phpdocumentor-element-found-in__line">42</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.37" class="phpdocumentor-element-found-in__source" data-line="37" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.42" class="phpdocumentor-element-found-in__source" data-line="42" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
     </aside>
 
             <p class="phpdocumentor-summary">Test aspects of the ProjectParticipantFieldsService class.</p>
@@ -166,6 +165,94 @@
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
         \OCA\CAFEVDB\AppInfo\Application::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Common\AbstractFileSystemUndoable::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Common\AbstractUndoable::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Common\UndoableFolderRename::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Common\GenericUndoable::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Project::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\Sluggable\HashHandler::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\Sluggable\InvoiceNumberHandler::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\Sluggable\LoginNameSlugHandler::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Events\EntityManagerClosedEvent::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Listener\ProjectEntityListener::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Listener\ProjectParticipantFieldEntityListener::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -205,6 +292,14 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Exceptions\UndoableRunQueueException::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
         \OCA\CAFEVDB\Common\Util::class
     </dd>
     </dl>
@@ -214,6 +309,14 @@
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
         \OCA\CAFEVDB\Common\Uuid::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Exceptions\EnduserNotificationException::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -333,6 +436,22 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DatabaseStorageTimestampListener::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\StorageChangeCollector::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
         \OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DoctrineMigrationsListener::class
     </dd>
     </dl>
@@ -437,7 +556,15 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Legacy\Calendar\OC_Calendar_Object::class
+        \OCA\CAFEVDB\Service\CalendarObjectFactory::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Service\DTO\CalendarEventData::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -549,6 +676,110 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Maintenance\Migrations\Version20261031220000::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Maintenance\Migrations\Version20261101120000::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Maintenance\Migrations\Version20261118191044::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Maintenance\Migrations\Version20261125155000::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Maintenance\Migrations\Version20261125161000::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Maintenance\Migrations\Version20261127091000::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Maintenance\Migrations\Version20261129220000::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Maintenance\Migrations\Version20261201014543::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Maintenance\Migrations\Version20261202140000::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Maintenance\Migrations\Version20261217150000::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Maintenance\Migrations\Version20261219140000::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Service\WopiCredentialsViewService::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
         \OCA\CAFEVDB\Service\CalDavService::class
     </dd>
     </dl>
@@ -574,6 +805,14 @@
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
         \OCA\CAFEVDB\Service\EncryptionService::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Service\EmailTemplateDefaultsService::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -613,7 +852,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Service\MusicianService::class
+        \OCA\CAFEVDB\Service\ProjectService::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -621,7 +860,15 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Service\ProjectService::class
+        \OCA\CAFEVDB\Common\UndoableFileRename::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Service\MusicianService::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -645,7 +892,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\AbstractDecimalRationalType::class
+        \OCA\CAFEVDB\Storage\UserStorage::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -653,7 +900,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\ArrayType::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\AbstractDecimalRationalType::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -661,7 +908,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\ArrayType::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -669,7 +916,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\UuidType::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -677,7 +924,31 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Doctrine\ORM\EnumOrderByOptions::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\UuidType::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EnumOrderByOptions::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesClass">UsesClass</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Database\Doctrine\ORM\Entities\DoctrineMigrationsVersion::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesTrait">UsesTrait</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\UserRootFolderTrait::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -701,7 +972,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesTrait">UsesTrait</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Doctrine\ORM\FindLikeTrait::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\FindLikeTrait::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -709,7 +980,7 @@
         #[<abbr title="\PHPUnit\Framework\Attributes\UsesTrait">UsesTrait</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
-        \OCA\CAFEVDB\Toolkit\Traits\BackedEnumTrait::class
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\BackedEnumTrait::class
     </dd>
     </dl>
                             <dl class="phpdocumentor-argument-list">
@@ -726,6 +997,22 @@
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
         \OCA\CAFEVDB\Traits\UserPreferencesTrait::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesTrait">UsesTrait</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\CamelCaseToDashesTrait::class
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\UsesTrait">UsesTrait</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\TranslatableEnumTrait::class
     </dd>
     </dl>
                     </section>
@@ -763,7 +1050,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#constant_TYPE_MULTIPLICITY_SUPPORT_MATRIX">TYPE_MULTIPLICITY_SUPPORT_MATRIX</a>
     <span>
-        &nbsp;: array&nbsp;= [&#039;simple&#039; =&gt; [&#039;boolean&#039; =&gt; false, &#039;cloud-file&#039;...                            </span>
+        &nbsp;: array&lt;string|int, mixed&gt;&nbsp;= [&#039;simple&#039; =&gt; [&#039;boolean&#039; =&gt; false, &#039;cloud-file&#039;...                            </span>
 </dt>
 
     </dl>
@@ -776,9 +1063,15 @@
 </h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_appContainer">$appContainer</a>
+    <span>
+                        &nbsp;: <abbr title="\Psr\Container\ContainerInterface">ContainerInterface</abbr>            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Maintenance-Migrations-SetupMigrationTrait.html#property_appliedVersions">$appliedVersions</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -808,7 +1101,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupCalendarBackendTrait.html#property_calendarObjects">$calendarObjects</a>
     <span>
-                        &nbsp;: array&lt;string, array&gt;            </span>
+                        &nbsp;: array&lt;string, array&lt;string|int, mixed&gt;&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -818,9 +1111,15 @@
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_databaseDirEntries">$databaseDirEntries</a>
+    <span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Maintenance-Migrations-SetupMigrationTrait.html#property_databaseProvider">$databaseProvider</a>
     <span>
-                        &nbsp;: <a href="classes/OCA-RotDrop-Tests-DatabaseProvider.html"><abbr title="\OCA\RotDrop\Tests\DatabaseProvider">DatabaseProvider</abbr></a>            </span>
+                        &nbsp;: <abbr title="\OCA\RotDrop\Tests\DatabaseProvider">DatabaseProvider</abbr>            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -836,6 +1135,12 @@
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_fileSystemNodes">$fileSystemNodes</a>
+    <span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#property_migrationsApplied">$migrationsApplied</a>
     <span>
                         &nbsp;: bool            </span>
@@ -848,9 +1153,27 @@
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_mimeTypeDetector">$mimeTypeDetector</a>
+    <span>
+                        &nbsp;: <abbr title="\OCP\Files\IMimeTypeDetector">IMimeTypeDetector</abbr>            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Maintenance-Migrations-SetupMigrationTrait.html#property_mockProvider">$mockProvider</a>
     <span>
                         &nbsp;: <a href="classes/OCA-CAFEVDB-Tests-MockProvider.html"><abbr title="\OCA\CAFEVDB\Tests\MockProvider">MockProvider</abbr></a>            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_nodeId">$nodeId</a>
+    <span>
+                        &nbsp;: int            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_nodePermissions">$nodePermissions</a>
+    <span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -862,7 +1185,31 @@
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupCalendarBackendTrait.html#property_sharedCalendarRows">$sharedCalendarRows</a>
     <span>
-                        &nbsp;: array            </span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_storage">$storage</a>
+    <span>
+                        &nbsp;: <abbr title="\OCP\Files\Storage\IStorage">IStorage</abbr>            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_storages">$storages</a>
+    <span>
+                        &nbsp;: array&lt;string|int, mixed&gt;            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_urlGenerator">$urlGenerator</a>
+    <span>
+                        &nbsp;: <abbr title="\OCP\IURLGenerator">IURLGenerator</abbr>            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -property -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_userStorage">$userStorage</a>
+    <span>
+                        &nbsp;: <a href="classes/OCA-CAFEVDB-Storage-UserStorage.html"><abbr title="\OCA\CAFEVDB\Storage\UserStorage">UserStorage</abbr></a>            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -910,6 +1257,12 @@ VCalendarService and CalDavService.</dd>
 <dd>{@inheritdoc}</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testAbsenceFieldNamesAreUnique">testAbsenceFieldNamesAreUnique()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testCreateField">testCreateField()</a>
     <span>
                                 &nbsp;: void    </span>
@@ -917,6 +1270,69 @@ VCalendarService and CalDavService.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testIsSupportedType">testIsSupportedType()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testLegacyFileSystemName">testLegacyFileSystemName()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testNormalizeFileSystemName">testNormalizeFileSystemName()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameCloudFolderFieldFixesCaseOnlyLegacyName">testRenameCloudFolderFieldFixesCaseOnlyLegacyName()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>The audit-fix renames a field &quot;files&quot; to &quot;Files&quot; by changing the stored
+name, the folder on disk is called &quot;files&quot; and must be moved.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameCloudFolderFieldMovesExistingFolder">testRenameCloudFolderFieldMovesExistingFolder()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameCloudFolderFieldMovesLegacyFolder">testRenameCloudFolderFieldMovesLegacyFolder()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Folders were historically created from a sanitized version of the field
+name, so the stored name may differ from the name of the folder on
+disk. A rename must still move that folder.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameCloudFolderFieldReportsExistingTarget">testRenameCloudFolderFieldReportsExistingTarget()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>An existing target must be reported instead of silently skipping or
+overwriting.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameSimpleCloudFileFieldIgnoresDotsInName">testRenameSimpleCloudFileFieldIgnoresDotsInName()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Uploaded files are named with dots replaced instead of treating the
+last part of the field-name as extension, the rename must do the same.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameSimpleCloudFileFieldMovesExistingFile">testRenameSimpleCloudFileFieldMovesExistingFile()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameSimpleCloudFileFieldMovesLegacyFile">testRenameSimpleCloudFileFieldMovesLegacyFile()</a>
     <span>
                                 &nbsp;: void    </span>
 </dt>
@@ -940,6 +1356,72 @@ VCalendarService and CalDavService.</dd>
 </dt>
 <dd>Undo applying migrations, i.e. go down to an empty database.</dd>
 
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_generateFileStub">generateFileStub()</a>
+    <span>
+                                &nbsp;: <abbr title="\OCP\Files\File">File</abbr>    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_generateFolderStub">generateFolderStub()</a>
+    <span>
+                                &nbsp;: <abbr title="\OCP\Files\Folder">Folder</abbr>    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_getRootFolderStub">getRootFolderStub()</a>
+    <span>
+                                &nbsp;: <abbr title="\OCP\Files\IRootFolder">IRootFolder</abbr>    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_getStorage">getStorage()</a>
+    <span>
+                                &nbsp;: <abbr title="\OCP\Files\Storage\IStorage">IStorage</abbr>    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_getUserStorage">getUserStorage()</a>
+    <span>
+                                &nbsp;: <a href="classes/OCA-CAFEVDB-Storage-UserStorage.html"><abbr title="\OCA\CAFEVDB\Storage\UserStorage">UserStorage</abbr></a>    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_pathCat">pathCat()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_renameCloudFolderField">renameCloudFolderField()</a>
+    <span>
+                                &nbsp;: array&lt;int, array{0: string, 1: string}&gt;    </span>
+</dt>
+<dd>Run handleRenameField() for a cloud-folder field with a single
+participant against a storage double which only knows the given existing
+folders.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_renameSimpleCloudFileField">renameSimpleCloudFileField()</a>
+    <span>
+                                &nbsp;: array&lt;int, array{0: string, 1: string}&gt;    </span>
+</dt>
+<dd>Run handleRenameField() for a simple cloud-file field with a single
+participant and an uploaded PDF against a storage double which only knows
+the given existing files.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_setDatabaseDirEntry">setDatabaseDirEntry()</a>
+    <span>
+                                &nbsp;: <abbr title="\OCP\Files\Node">Node</abbr>    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_setNodePermissions">setNodePermissions()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
     </dl>
 
 
@@ -961,9 +1443,9 @@ VCalendarService and CalDavService.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php"><a href="files/tests-phpunit-unit-maintenance-migrations-setupmigrationtrait.html"><abbr title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php">SetupMigrationTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">54</span>
+    <span class="phpdocumentor-element-found-in__line">56</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.54" class="phpdocumentor-element-found-in__source" data-line="54" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.56" class="phpdocumentor-element-found-in__source" data-line="56" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
     </aside>
 
     
@@ -992,9 +1474,9 @@ VCalendarService and CalDavService.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php"><a href="files/tests-phpunit-unit-maintenance-migrations-setupmigrationtrait.html"><abbr title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php">SetupMigrationTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">53</span>
+    <span class="phpdocumentor-element-found-in__line">55</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.53" class="phpdocumentor-element-found-in__source" data-line="53" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.55" class="phpdocumentor-element-found-in__source" data-line="55" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
     </aside>
 
     
@@ -1023,16 +1505,16 @@ VCalendarService and CalDavService.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">175</span>
+    <span class="phpdocumentor-element-found-in__line">287</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.175" class="phpdocumentor-element-found-in__source" data-line="175" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.287" class="phpdocumentor-element-found-in__source" data-line="287" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
     </aside>
 
     
     
     <code class="phpdocumentor-signature phpdocumentor-code ">
     <span class="phpdocumentor-signature__visibility">private</span>
-        <span class="phpdocumentor-signature__type">array</span>
+        <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">TYPE_MULTIPLICITY_SUPPORT_MATRIX</span>
     = <span class="phpdocumentor-signature__default-value">[&#039;simple&#039; =&gt; [&#039;boolean&#039; =&gt; false, &#039;cloud-file&#039; =&gt; true, &#039;cloud-folder&#039; =&gt; true, &#039;date&#039; =&gt; true, &#039;datetime&#039; =&gt; true, &#039;db-file&#039; =&gt; true, &#039;float&#039; =&gt; true, &#039;html&#039; =&gt; true, &#039;integer&#039; =&gt; true, &#039;liabilities&#039; =&gt; true, &#039;receivables&#039; =&gt; true, &#039;text&#039; =&gt; true], &#039;single&#039; =&gt; [&#039;boolean&#039; =&gt; true, &#039;cloud-file&#039; =&gt; false, &#039;cloud-folder&#039; =&gt; false, &#039;date&#039; =&gt; true, &#039;datetime&#039; =&gt; true, &#039;db-file&#039; =&gt; false, &#039;float&#039; =&gt; true, &#039;html&#039; =&gt; true, &#039;integer&#039; =&gt; true, &#039;liabilities&#039; =&gt; true, &#039;receivables&#039; =&gt; true, &#039;text&#039; =&gt; true], &#039;multiple&#039; =&gt; [&#039;boolean&#039; =&gt; false, &#039;cloud-file&#039; =&gt; false, &#039;cloud-folder&#039; =&gt; false, &#039;date&#039; =&gt; true, &#039;datetime&#039; =&gt; true, &#039;db-file&#039; =&gt; false, &#039;float&#039; =&gt; true, &#039;html&#039; =&gt; true, &#039;integer&#039; =&gt; true, &#039;liabilities&#039; =&gt; true, &#039;receivables&#039; =&gt; true, &#039;text&#039; =&gt; true], &#039;parallel&#039; =&gt; [&#039;boolean&#039; =&gt; false, &#039;cloud-file&#039; =&gt; true, &#039;cloud-folder&#039; =&gt; false, &#039;date&#039; =&gt; true, &#039;datetime&#039; =&gt; true, &#039;db-file&#039; =&gt; true, &#039;float&#039; =&gt; true, &#039;html&#039; =&gt; true, &#039;integer&#039; =&gt; true, &#039;liabilities&#039; =&gt; true, &#039;receivables&#039; =&gt; true, &#039;text&#039; =&gt; true], &#039;recurring&#039; =&gt; [&#039;boolean&#039; =&gt; false, &#039;cloud-file&#039; =&gt; false, &#039;cloud-folder&#039; =&gt; false, &#039;date&#039; =&gt; true, &#039;datetime&#039; =&gt; true, &#039;db-file&#039; =&gt; true, &#039;float&#039; =&gt; false, &#039;html&#039; =&gt; false, &#039;integer&#039; =&gt; false, &#039;liabilities&#039; =&gt; true, &#039;receivables&#039; =&gt; true, &#039;text&#039; =&gt; true], &#039;groupofpeople&#039; =&gt; [&#039;boolean&#039; =&gt; false, &#039;cloud-file&#039; =&gt; false, &#039;cloud-folder&#039; =&gt; false, &#039;date&#039; =&gt; true, &#039;datetime&#039; =&gt; true, &#039;db-file&#039; =&gt; false, &#039;float&#039; =&gt; true, &#039;html&#039; =&gt; true, &#039;integer&#039; =&gt; true, &#039;liabilities&#039; =&gt; true, &#039;receivables&#039; =&gt; true, &#039;text&#039; =&gt; true], &#039;groupsofpeople&#039; =&gt; [&#039;boolean&#039; =&gt; false, &#039;cloud-file&#039; =&gt; false, &#039;cloud-folder&#039; =&gt; false, &#039;date&#039; =&gt; true, &#039;datetime&#039; =&gt; true, &#039;db-file&#039; =&gt; false, &#039;float&#039; =&gt; true, &#039;html&#039; =&gt; true, &#039;integer&#039; =&gt; true, &#039;liabilities&#039; =&gt; true, &#039;receivables&#039; =&gt; true, &#039;text&#039; =&gt; true]]</span>
 </code>
@@ -1061,6 +1543,44 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
             phpdocumentor-element
             -property
             -private
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_appContainer">
+        $appContainer
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_appContainer" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">65</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.65" class="phpdocumentor-element-found-in__source" data-line="65" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type"><abbr title="\Psr\Container\ContainerInterface">ContainerInterface</abbr></span>
+    <span class="phpdocumentor-signature__name">$appContainer</span>
+    </code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
             -static                                                        "
 >
     <h4 class="phpdocumentor-element__name" id="property_appliedVersions">
@@ -1073,16 +1593,16 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php"><a href="files/tests-phpunit-unit-maintenance-migrations-setupmigrationtrait.html"><abbr title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php">SetupMigrationTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">64</span>
+    <span class="phpdocumentor-element-found-in__line">66</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.64" class="phpdocumentor-element-found-in__source" data-line="64" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.66" class="phpdocumentor-element-found-in__source" data-line="66" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
     </aside>
 
     
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">array</span>
+        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$appliedVersions</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1272,7 +1792,7 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">array&lt;string, array&gt;</span>
+        <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type">array&lt;string, array&lt;string|int, mixed&gt;&gt;</span>
     <span class="phpdocumentor-signature__name">$calendarObjects</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
@@ -1331,6 +1851,44 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
             -private
                                                                     "
 >
+    <h4 class="phpdocumentor-element__name" id="property_databaseDirEntries">
+        $databaseDirEntries
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_databaseDirEntries" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">75</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.75" class="phpdocumentor-element-found-in__source" data-line="75" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
+    <span class="phpdocumentor-signature__name">$databaseDirEntries</span>
+     = <span class="phpdocumentor-signature__default-value">[]</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
     <h4 class="phpdocumentor-element__name" id="property_databaseProvider">
         $databaseProvider
         <a href="classes/OCA-CAFEVDB-Tests-Unit-Maintenance-Migrations-SetupMigrationTrait.html#property_databaseProvider" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1341,16 +1899,16 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php"><a href="files/tests-phpunit-unit-maintenance-migrations-setupmigrationtrait.html"><abbr title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php">SetupMigrationTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">62</span>
+    <span class="phpdocumentor-element-found-in__line">64</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.62" class="phpdocumentor-element-found-in__source" data-line="62" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.64" class="phpdocumentor-element-found-in__source" data-line="64" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
     </aside>
 
     
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type"><a href="classes/OCA-RotDrop-Tests-DatabaseProvider.html"><abbr title="\OCA\RotDrop\Tests\DatabaseProvider">DatabaseProvider</abbr></a></span>
+            <span class="phpdocumentor-signature__type"><abbr title="\OCA\RotDrop\Tests\DatabaseProvider">DatabaseProvider</abbr></span>
     <span class="phpdocumentor-signature__name">$databaseProvider</span>
     </code>
 
@@ -1417,9 +1975,9 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php"><a href="files/tests-phpunit-unit-maintenance-migrations-setupmigrationtrait.html"><abbr title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php">SetupMigrationTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">56</span>
+    <span class="phpdocumentor-element-found-in__line">58</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.56" class="phpdocumentor-element-found-in__source" data-line="56" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.58" class="phpdocumentor-element-found-in__source" data-line="58" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
     </aside>
 
     
@@ -1429,6 +1987,44 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
             <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Database-EntityManager.html"><abbr title="\OCA\CAFEVDB\Database\EntityManager">EntityManager</abbr></a></span>
     <span class="phpdocumentor-signature__name">$entityManager</span>
     </code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_fileSystemNodes">
+        $fileSystemNodes
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_fileSystemNodes" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">71</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.71" class="phpdocumentor-element-found-in__source" data-line="71" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
+    <span class="phpdocumentor-signature__name">$fileSystemNodes</span>
+     = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
     
     
@@ -1455,9 +2051,9 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">116</span>
+    <span class="phpdocumentor-element-found-in__line">158</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.116" class="phpdocumentor-element-found-in__source" data-line="116" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.158" class="phpdocumentor-element-found-in__source" data-line="158" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -1493,9 +2089,9 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php"><a href="files/tests-phpunit-unit-maintenance-migrations-setupmigrationtrait.html"><abbr title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php">SetupMigrationTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">58</span>
+    <span class="phpdocumentor-element-found-in__line">60</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.58" class="phpdocumentor-element-found-in__source" data-line="58" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.60" class="phpdocumentor-element-found-in__source" data-line="60" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
     </aside>
 
     
@@ -1504,6 +2100,44 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
         <span class="phpdocumentor-signature__visibility">private</span>
         <span class="phpdocumentor-signature__static">static</span>    <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Service-DoctrineMigrationsService.html"><abbr title="\OCA\CAFEVDB\Service\DoctrineMigrationsService">DoctrineMigrationsService</abbr></a></span>
     <span class="phpdocumentor-signature__name">$migrationsService</span>
+    </code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_mimeTypeDetector">
+        $mimeTypeDetector
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_mimeTypeDetector" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">69</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.69" class="phpdocumentor-element-found-in__source" data-line="69" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type"><abbr title="\OCP\Files\IMimeTypeDetector">IMimeTypeDetector</abbr></span>
+    <span class="phpdocumentor-signature__name">$mimeTypeDetector</span>
     </code>
 
     
@@ -1531,9 +2165,9 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php"><a href="files/tests-phpunit-unit-maintenance-migrations-setupmigrationtrait.html"><abbr title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php">SetupMigrationTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">60</span>
+    <span class="phpdocumentor-element-found-in__line">62</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.60" class="phpdocumentor-element-found-in__source" data-line="60" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.62" class="phpdocumentor-element-found-in__source" data-line="62" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
     </aside>
 
     
@@ -1543,6 +2177,82 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
             <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Tests-MockProvider.html"><abbr title="\OCA\CAFEVDB\Tests\MockProvider">MockProvider</abbr></a></span>
     <span class="phpdocumentor-signature__name">$mockProvider</span>
     </code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_nodeId">
+        $nodeId
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_nodeId" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">77</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.77" class="phpdocumentor-element-found-in__source" data-line="77" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type">int</span>
+    <span class="phpdocumentor-signature__name">$nodeId</span>
+     = <span class="phpdocumentor-signature__default-value">1</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_nodePermissions">
+        $nodePermissions
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_nodePermissions" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">73</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.73" class="phpdocumentor-element-found-in__source" data-line="73" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
+    <span class="phpdocumentor-signature__name">$nodePermissions</span>
+     = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
     
     
@@ -1569,9 +2279,9 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">114</span>
+    <span class="phpdocumentor-element-found-in__line">156</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.114" class="phpdocumentor-element-found-in__source" data-line="114" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.156" class="phpdocumentor-element-found-in__source" data-line="156" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -1616,9 +2326,161 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">array</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
     <span class="phpdocumentor-signature__name">$sharedCalendarRows</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_storage">
+        $storage
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_storage" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">57</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.57" class="phpdocumentor-element-found-in__source" data-line="57" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type"><abbr title="\OCP\Files\Storage\IStorage">IStorage</abbr></span>
+    <span class="phpdocumentor-signature__name">$storage</span>
+    </code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_storages">
+        $storages
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_storages" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">61</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.61" class="phpdocumentor-element-found-in__source" data-line="61" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type">array&lt;string|int, mixed&gt;</span>
+    <span class="phpdocumentor-signature__name">$storages</span>
+     = <span class="phpdocumentor-signature__default-value">[]</span></code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_urlGenerator">
+        $urlGenerator
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_urlGenerator" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">67</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.67" class="phpdocumentor-element-found-in__source" data-line="67" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type"><abbr title="\OCP\IURLGenerator">IURLGenerator</abbr></span>
+    <span class="phpdocumentor-signature__name">$urlGenerator</span>
+    </code>
+
+    
+    
+    
+
+        
+        
+
+</article>
+                    <article
+        class="
+            phpdocumentor-element
+            -property
+            -private
+                                                                    "
+>
+    <h4 class="phpdocumentor-element__name" id="property_userStorage">
+        $userStorage
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_userStorage" class="headerlink"><i class="fas fa-link"></i></a>
+
+        <span class="phpdocumentor-element__modifiers">
+                                            </span>
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">59</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.59" class="phpdocumentor-element-found-in__source" data-line="59" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+        <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__type"><a href="classes/OCA-CAFEVDB-Storage-UserStorage.html"><abbr title="\OCA\CAFEVDB\Storage\UserStorage">UserStorage</abbr></a></span>
+    <span class="phpdocumentor-signature__name">$userStorage</span>
+    </code>
 
     
     
@@ -1688,9 +2550,9 @@ force to think twice of it. Also, this instantiates some lines of code.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php"><a href="files/tests-phpunit-unit-maintenance-migrations-setupmigrationtrait.html"><abbr title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php">SetupMigrationTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">75</span>
+    <span class="phpdocumentor-element-found-in__line">77</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.75" class="phpdocumentor-element-found-in__source" data-line="75" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.77" class="phpdocumentor-element-found-in__source" data-line="77" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Setup the migrations service and apply all migrations up to the given
@@ -1773,9 +2635,9 @@ VCalendarService and CalDavService.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php"><a href="files/tests-phpunit-unit-maintenance-migrations-setupmigrationtrait.html"><abbr title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php">SetupMigrationTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">137</span>
+    <span class="phpdocumentor-element-found-in__line">177</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.137" class="phpdocumentor-element-found-in__source" data-line="137" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.177" class="phpdocumentor-element-found-in__source" data-line="177" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
     </aside>
 
     
@@ -1812,9 +2674,9 @@ VCalendarService and CalDavService.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">119</span>
+    <span class="phpdocumentor-element-found-in__line">161</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.119" class="phpdocumentor-element-found-in__source" data-line="119" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.161" class="phpdocumentor-element-found-in__source" data-line="161" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">{@inheritdoc}</p>
@@ -1822,6 +2684,41 @@ VCalendarService and CalDavService.</p>
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
                     <span class="phpdocumentor-signature__name">setup</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testAbsenceFieldNamesAreUnique">
+        testAbsenceFieldNamesAreUnique()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testAbsenceFieldNamesAreUnique" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">214</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.214" class="phpdocumentor-element-found-in__source" data-line="214" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testAbsenceFieldNamesAreUnique</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1848,9 +2745,9 @@ VCalendarService and CalDavService.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">158</span>
+    <span class="phpdocumentor-element-found-in__line">270</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.158" class="phpdocumentor-element-found-in__source" data-line="158" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.270" class="phpdocumentor-element-found-in__source" data-line="270" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -1883,15 +2780,339 @@ VCalendarService and CalDavService.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">277</span>
+    <span class="phpdocumentor-element-found-in__line">599</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.277" class="phpdocumentor-element-found-in__source" data-line="277" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.599" class="phpdocumentor-element-found-in__source" data-line="599" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
                     <span class="phpdocumentor-signature__name">testIsSupportedType</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testLegacyFileSystemName">
+        testLegacyFileSystemName()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testLegacyFileSystemName" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">207</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.207" class="phpdocumentor-element-found-in__source" data-line="207" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testLegacyFileSystemName</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testNormalizeFileSystemName">
+        testNormalizeFileSystemName()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testNormalizeFileSystemName" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">194</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.194" class="phpdocumentor-element-found-in__source" data-line="194" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testNormalizeFileSystemName</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testRenameCloudFolderFieldFixesCaseOnlyLegacyName">
+        testRenameCloudFolderFieldFixesCaseOnlyLegacyName()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameCloudFolderFieldFixesCaseOnlyLegacyName" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">591</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.591" class="phpdocumentor-element-found-in__source" data-line="591" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+    </aside>
+
+        <p class="phpdocumentor-summary">The audit-fix renames a field &quot;files&quot; to &quot;Files&quot; by changing the stored
+name, the folder on disk is called &quot;files&quot; and must be moved.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testRenameCloudFolderFieldFixesCaseOnlyLegacyName</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testRenameCloudFolderFieldMovesExistingFolder">
+        testRenameCloudFolderFieldMovesExistingFolder()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameCloudFolderFieldMovesExistingFolder" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">544</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.544" class="phpdocumentor-element-found-in__source" data-line="544" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testRenameCloudFolderFieldMovesExistingFolder</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testRenameCloudFolderFieldMovesLegacyFolder">
+        testRenameCloudFolderFieldMovesLegacyFolder()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameCloudFolderFieldMovesLegacyFolder" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">558</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.558" class="phpdocumentor-element-found-in__source" data-line="558" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+    </aside>
+
+        <p class="phpdocumentor-summary">Folders were historically created from a sanitized version of the field
+name, so the stored name may differ from the name of the folder on
+disk. A rename must still move that folder.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testRenameCloudFolderFieldMovesLegacyFolder</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testRenameCloudFolderFieldReportsExistingTarget">
+        testRenameCloudFolderFieldReportsExistingTarget()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameCloudFolderFieldReportsExistingTarget" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">571</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.571" class="phpdocumentor-element-found-in__source" data-line="571" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+    </aside>
+
+        <p class="phpdocumentor-summary">An existing target must be reported instead of silently skipping or
+overwriting.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testRenameCloudFolderFieldReportsExistingTarget</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testRenameSimpleCloudFileFieldIgnoresDotsInName">
+        testRenameSimpleCloudFileFieldIgnoresDotsInName()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameSimpleCloudFileFieldIgnoresDotsInName" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">522</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.522" class="phpdocumentor-element-found-in__source" data-line="522" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+    </aside>
+
+        <p class="phpdocumentor-summary">Uploaded files are named with dots replaced instead of treating the
+last part of the field-name as extension, the rename must do the same.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testRenameSimpleCloudFileFieldIgnoresDotsInName</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testRenameSimpleCloudFileFieldMovesExistingFile">
+        testRenameSimpleCloudFileFieldMovesExistingFile()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameSimpleCloudFileFieldMovesExistingFile" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">507</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.507" class="phpdocumentor-element-found-in__source" data-line="507" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testRenameSimpleCloudFileFieldMovesExistingFile</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testRenameSimpleCloudFileFieldMovesLegacyFile">
+        testRenameSimpleCloudFileFieldMovesLegacyFile()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameSimpleCloudFileFieldMovesLegacyFile" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">534</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.534" class="phpdocumentor-element-found-in__source" data-line="534" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testRenameSimpleCloudFileFieldMovesLegacyFile</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -1918,9 +3139,9 @@ VCalendarService and CalDavService.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">143</span>
+    <span class="phpdocumentor-element-found-in__line">189</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.143" class="phpdocumentor-element-found-in__source" data-line="143" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.189" class="phpdocumentor-element-found-in__source" data-line="189" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -1953,9 +3174,9 @@ VCalendarService and CalDavService.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">148</span>
+    <span class="phpdocumentor-element-found-in__line">250</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.148" class="phpdocumentor-element-found-in__source" data-line="148" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.250" class="phpdocumentor-element-found-in__source" data-line="250" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
     </aside>
 
     
@@ -2000,6 +3221,86 @@ VCalendarService and CalDavService.</p>
         &#039;testIsSupportedType&#039;
     </dd>
     </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\Depends">Depends</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        &#039;testNormalizeFileSystemName&#039;
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\Depends">Depends</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        &#039;testLegacyFileSystemName&#039;
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\Depends">Depends</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        &#039;testAbsenceFieldNamesAreUnique&#039;
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\Depends">Depends</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        &#039;testRenameCloudFolderFieldMovesExistingFolder&#039;
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\Depends">Depends</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        &#039;testRenameCloudFolderFieldMovesLegacyFolder&#039;
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\Depends">Depends</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        &#039;testRenameCloudFolderFieldReportsExistingTarget&#039;
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\Depends">Depends</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        &#039;testRenameCloudFolderFieldFixesCaseOnlyLegacyName&#039;
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\Depends">Depends</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        &#039;testRenameSimpleCloudFileFieldMovesExistingFile&#039;
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\Depends">Depends</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        &#039;testRenameSimpleCloudFileFieldIgnoresDotsInName&#039;
+    </dd>
+    </dl>
+                            <dl class="phpdocumentor-argument-list">
+    <dt class="phpdocumentor-argument-list__entry">
+        #[<abbr title="\PHPUnit\Framework\Attributes\Depends">Depends</abbr>]
+    </dt>
+        <dd class="phpdocumentor-argument-list__entry">
+        &#039;testRenameSimpleCloudFileFieldMovesLegacyFile&#039;
+    </dd>
+    </dl>
                     </section>
     
     
@@ -2018,9 +3319,9 @@ VCalendarService and CalDavService.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php"><a href="files/tests-phpunit-unit-maintenance-migrations-setupmigrationtrait.html"><abbr title="tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php">SetupMigrationTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">151</span>
+    <span class="phpdocumentor-element-found-in__line">193</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.151" class="phpdocumentor-element-found-in__source" data-line="151" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.193" class="phpdocumentor-element-found-in__source" data-line="193" data-modal="source-view" data-src="files/tests/phpunit/Unit/Maintenance/Migrations/SetupMigrationTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Undo applying migrations, i.e. go down to an empty database.</p>
@@ -2039,6 +3340,539 @@ VCalendarService and CalDavService.</p>
                 <span class="phpdocumentor-argument-list__argument__name">$downBelow</span>
                 : <span class="phpdocumentor-argument-list__argument__type">string</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value"><abbr title="\self::FIRST_VERSION">self::FIRST_VERSION</abbr></span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_generateFileStub">
+        generateFileStub()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_generateFileStub" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">195</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.195" class="phpdocumentor-element-found-in__source" data-line="195" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">generateFileStub</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\Files\Folder">Folder</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$parent</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$childPath</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$content</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\File">File</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$parent</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\OCP\Files\Folder">Folder</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$childPath</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$content</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\File">File</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_generateFolderStub">
+        generateFolderStub()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_generateFolderStub" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">120</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.120" class="phpdocumentor-element-found-in__source" data-line="120" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">generateFolderStub</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$path</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Folder">Folder</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$path</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Folder">Folder</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getRootFolderStub">
+        getRootFolderStub()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_getRootFolderStub" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">236</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.236" class="phpdocumentor-element-found-in__source" data-line="236" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">getRootFolderStub</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\IRootFolder">IRootFolder</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\IRootFolder">IRootFolder</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getStorage">
+        getStorage()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_getStorage" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">95</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.95" class="phpdocumentor-element-found-in__source" data-line="95" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">getStorage</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Storage\IStorage">IStorage</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Storage\IStorage">IStorage</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getUserStorage">
+        getUserStorage()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_getUserStorage" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">260</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.260" class="phpdocumentor-element-found-in__source" data-line="260" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">getUserStorage</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Storage-UserStorage.html"><abbr title="\OCA\CAFEVDB\Storage\UserStorage">UserStorage</abbr></a></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Storage-UserStorage.html"><abbr title="\OCA\CAFEVDB\Storage\UserStorage">UserStorage</abbr></a></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_pathCat">
+        pathCat()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_pathCat" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">107</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.107" class="phpdocumentor-element-found-in__source" data-line="107" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">pathCat</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$parent</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$child</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$parent</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$child</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_renameCloudFolderField">
+        renameCloudFolderField()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_renameCloudFolderField" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">401</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.401" class="phpdocumentor-element-found-in__source" data-line="401" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+    </aside>
+
+        <p class="phpdocumentor-summary">Run handleRenameField() for a cloud-folder field with a single
+participant against a storage double which only knows the given existing
+folders.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">renameCloudFolderField</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$oldName</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$newName</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;int, string&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$existingFolders</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;int, array{0: string, 1: string}&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$oldName</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$newName</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$existingFolders</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, string&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;int, array{0: string, 1: string}&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>The performed renames.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_renameSimpleCloudFileField">
+        renameSimpleCloudFileField()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_renameSimpleCloudFileField" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php"><a href="files/tests-phpunit-unit-service-projectparticipantfieldsservicetest.html"><abbr title="tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php">ProjectParticipantFieldsServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">455</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.455" class="phpdocumentor-element-found-in__source" data-line="455" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/ProjectParticipantFieldsServiceTest.php.txt"></a>
+    </aside>
+
+        <p class="phpdocumentor-summary">Run handleRenameField() for a simple cloud-file field with a single
+participant and an uploaded PDF against a storage double which only knows
+the given existing files.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">renameSimpleCloudFileField</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$oldName</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$newName</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;int, string&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$existingFiles</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;int, array{0: string, 1: string}&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$oldName</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$newName</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$existingFiles</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, string&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;int, array{0: string, 1: string}&gt;</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>The performed renames.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_setDatabaseDirEntry">
+        setDatabaseDirEntry()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_setDatabaseDirEntry" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">282</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.282" class="phpdocumentor-element-found-in__source" data-line="282" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">setDatabaseDirEntry</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-DatabaseStorageDirEntry.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\DatabaseStorageDirEntry">DatabaseStorageDirEntry</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$dirEntry</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$mountPointPath</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Node">Node</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$dirEntry</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-DatabaseStorageDirEntry.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\DatabaseStorageDirEntry">DatabaseStorageDirEntry</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$mountPointPath</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Node">Node</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_setNodePermissions">
+        setNodePermissions()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_setNodePermissions" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php"><a href="files/tests-phpunit-unit-storage-rootfolderstubtrait.html"><abbr title="tests/phpunit/Unit/Storage/RootFolderStubTrait.php">RootFolderStubTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">85</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#source-view.85" class="phpdocumentor-element-found-in__source" data-line="85" data-modal="source-view" data-src="files/tests/phpunit/Unit/Storage/RootFolderStubTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">setNodePermissions</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\Files\Node">Node</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$node</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$permissions</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$node</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\OCP\Files\Node">Node</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$permissions</span>
+                : <span class="phpdocumentor-argument-list__argument__type">int</span>
+                            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
             </dd>
@@ -2174,6 +4008,7 @@ VCalendarService and CalDavService.</p>
                             <li class="phpdocumentor-on-this-page-section__title">Properties</li>
                 <li>
                     <ul class="phpdocumentor-list -clean">
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_appContainer">$appContainer</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Maintenance-Migrations-SetupMigrationTrait.html#property_appliedVersions">$appliedVersions</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupCalendarBackendTrait.html#property_calDavBackend">$calDavBackend</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupCalendarBackendTrait.html#property_calDavService">$calDavService</a></li>
@@ -2181,14 +4016,23 @@ VCalendarService and CalDavService.</p>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupCalendarBackendTrait.html#property_calendarObjectId">$calendarObjectId</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupCalendarBackendTrait.html#property_calendarObjects">$calendarObjects</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupCalendarBackendTrait.html#property_configService">$configService</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_databaseDirEntries">$databaseDirEntries</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Maintenance-Migrations-SetupMigrationTrait.html#property_databaseProvider">$databaseProvider</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupCalendarBackendTrait.html#property_defaultCalendars">$defaultCalendars</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Maintenance-Migrations-SetupMigrationTrait.html#property_entityManager">$entityManager</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_fileSystemNodes">$fileSystemNodes</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#property_migrationsApplied">$migrationsApplied</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Maintenance-Migrations-SetupMigrationTrait.html#property_migrationsService">$migrationsService</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_mimeTypeDetector">$mimeTypeDetector</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Maintenance-Migrations-SetupMigrationTrait.html#property_mockProvider">$mockProvider</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_nodeId">$nodeId</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_nodePermissions">$nodePermissions</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#property_service">$service</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupCalendarBackendTrait.html#property_sharedCalendarRows">$sharedCalendarRows</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_storage">$storage</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_storages">$storages</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_urlGenerator">$urlGenerator</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#property_userStorage">$userStorage</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupCalendarBackendTrait.html#property_vCalendarService">$vCalendarService</a></li>
                                             </ul>
                 </li>
@@ -2200,11 +4044,31 @@ VCalendarService and CalDavService.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-SetupCalendarBackendTrait.html#method_generateCalendarBackend">generateCalendarBackend()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Maintenance-Migrations-SetupMigrationTrait.html#method_getEntityManager">getEntityManager()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_setup">setup()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testAbsenceFieldNamesAreUnique">testAbsenceFieldNamesAreUnique()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testCreateField">testCreateField()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testIsSupportedType">testIsSupportedType()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testLegacyFileSystemName">testLegacyFileSystemName()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testNormalizeFileSystemName">testNormalizeFileSystemName()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameCloudFolderFieldFixesCaseOnlyLegacyName">testRenameCloudFolderFieldFixesCaseOnlyLegacyName()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameCloudFolderFieldMovesExistingFolder">testRenameCloudFolderFieldMovesExistingFolder()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameCloudFolderFieldMovesLegacyFolder">testRenameCloudFolderFieldMovesLegacyFolder()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameCloudFolderFieldReportsExistingTarget">testRenameCloudFolderFieldReportsExistingTarget()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameSimpleCloudFileFieldIgnoresDotsInName">testRenameSimpleCloudFileFieldIgnoresDotsInName()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameSimpleCloudFileFieldMovesExistingFile">testRenameSimpleCloudFileFieldMovesExistingFile()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testRenameSimpleCloudFileFieldMovesLegacyFile">testRenameSimpleCloudFileFieldMovesLegacyFile()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testSetup">testSetup()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_testUnapplyMigrations">testUnapplyMigrations()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Maintenance-Migrations-SetupMigrationTrait.html#method_unapplyMigrations">unapplyMigrations()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_generateFileStub">generateFileStub()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_generateFolderStub">generateFolderStub()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_getRootFolderStub">getRootFolderStub()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_getStorage">getStorage()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_getUserStorage">getUserStorage()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_pathCat">pathCat()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_renameCloudFolderField">renameCloudFolderField()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-ProjectParticipantFieldsServiceTest.html#method_renameSimpleCloudFileField">renameSimpleCloudFileField()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_setDatabaseDirEntry">setDatabaseDirEntry()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Storage-RootFolderStubTrait.html#method_setNodePermissions">setNodePermissions()</a></li>
                                     </ul>
             </li>
                     </ul>

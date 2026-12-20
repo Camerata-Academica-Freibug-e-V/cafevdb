@@ -1,0 +1,5 @@
+<map id="ProjectGroupServiceAdapter" name="ProjectGroupServiceAdapter">
+<area shape="rect" id="Node000001" title="Adapter for the project&#45;group service of the cafevdbmembers app." alt="" coords="5,81,210,109"/>
+<area shape="rect" id="Node000002" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_project_group_service.html" title="Subset of the project&#45;group service of the cafevdbmembers companion app which is needed by this app." alt="" coords="29,5,186,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,47,110,82,105,79,106,51"/>
+</map>

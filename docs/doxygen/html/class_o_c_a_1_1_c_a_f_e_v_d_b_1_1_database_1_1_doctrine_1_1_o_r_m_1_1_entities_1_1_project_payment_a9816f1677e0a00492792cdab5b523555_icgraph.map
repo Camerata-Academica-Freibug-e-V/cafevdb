@@ -1,10 +1,7 @@
 <map id="getReceivable" name="getReceivable">
-<area shape="rect" id="Node000001" title="Get receivable." alt="" coords="440,79,544,105"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field_datum.html#aba8c128ee2d0a2c38c42721e06774428" title="Add a project payment and make sure the owning side is also updated." alt="" coords="177,5,372,80"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="422,77,373,68,373,62,427,77"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html#a093be5e60d25d1dc7b624f67b1ed40c7" title="Return the maximum due&#45;date of all underlying receivables." alt="" coords="158,104,392,179"/>
-<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="427,107,393,117,392,112,422,108"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a2d19d53b87c2858af94e5caffe240a7e" title="Set receivable." alt="" coords="5,29,110,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="159,53,110,53,109,48,164,50"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="124,32,179,32,175,35,126,37"/>
+<area shape="rect" id="Node000001" title="Get receivable." alt="" coords="310,83,424,110"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field_datum.html#aba8c128ee2d0a2c38c42721e06774428" title="Add a project payment and make sure the owning side is also updated." alt="" coords="26,5,241,84"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="292,81,241,71,241,66,297,80"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html#a093be5e60d25d1dc7b624f67b1ed40c7" title="Return the maximum due&#45;date of all underlying receivables." alt="" coords="5,108,262,187"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="292,113,263,122,262,117,297,112"/>
 </map>

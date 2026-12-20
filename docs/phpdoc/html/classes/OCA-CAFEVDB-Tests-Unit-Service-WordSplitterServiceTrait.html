@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Tests\Unit\Service\WordSplitterServiceTrait
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -152,7 +151,7 @@ service believe that the splitter is already running.</p>
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTrait.html#constant_WORD_SPLITTER_FAKE_SPLITS">WORD_SPLITTER_FAKE_SPLITS</a>
     <span>
-        &nbsp;: array&lt;string, string[]&gt;&nbsp;= [&#039;sommerkonzertreise&#039; =&gt; [&#039;sommer&#039;, &#039;konzert&#039;,...                            </span>
+        &nbsp;: array&lt;string, array&lt;string|int, string&gt;&gt;&nbsp;= [&#039;sommerkonzertreise&#039; =&gt; [&#039;sommer&#039;, &#039;konzert&#039;,...                            </span>
 </dt>
 
     </dl>
@@ -212,7 +211,7 @@ service believe that the splitter is already running.</p>
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTrait.html#method_getWordSplitterServiceMock">getWordSplitterServiceMock()</a>
     <span>
-                                &nbsp;: <a href="classes/OCA-CAFEVDB-Service-WordSplitterService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterService">WordSplitterService</abbr></a>    </span>
+                                &nbsp;: <abbr title="(\OCA\CAFEVDB\Service\WordSplitterService&\PHPUnit\Framework\MockObject\MockObject)">MockObject)</abbr>|<abbr title="(\OCA\CAFEVDB\Service\WordSplitterService&\PHPUnit\Framework\MockObject\Stub)">Stub)</abbr>    </span>
 </dt>
 <dd>Generate a mock of WordSplitterService which splits words using the fake
 dictionary, without any socket or HTTP client involved.</dd>
@@ -263,7 +262,7 @@ real service.</dd>
     
     <code class="phpdocumentor-signature phpdocumentor-code ">
     <span class="phpdocumentor-signature__visibility">private</span>
-        <span class="phpdocumentor-signature__type">array&lt;string, string[]&gt;</span>
+        <span class="phpdocumentor-signature__type">array&lt;string, array&lt;string|int, string&gt;&gt;</span>
     <span class="phpdocumentor-signature__name">WORD_SPLITTER_FAKE_SPLITS</span>
     = <span class="phpdocumentor-signature__default-value">[&#039;sommerkonzertreise&#039; =&gt; [&#039;sommer&#039;, &#039;konzert&#039;, &#039;reise&#039;], &#039;herbstkonzert&#039; =&gt; [&#039;herbst&#039;, &#039;konzert&#039;], &#039;probenwochenende&#039; =&gt; [&#039;proben&#039;, &#039;wochenende&#039;], &#039;teilnehmergebuehr&#039; =&gt; [&#039;teilnehmer&#039;, &#039;gebuehr&#039;], &#039;unkostenbeitrag&#039; =&gt; [&#039;Unkosten&#039;, &#039;Beitrag&#039;], &#039;unkostenerstattungen&#039; =&gt; [&#039;Unkosten&#039;, &#039;Erstattungen&#039;], &#039;unkostenerstattung&#039; =&gt; [&#039;Unkosten&#039;, &#039;Erstattung&#039;]]</span>
 </code>
@@ -422,9 +421,9 @@ real service.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTrait.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetrait.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTrait.php">WordSplitterServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">181</span>
+    <span class="phpdocumentor-element-found-in__line">184</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTrait.html#source-view.181" class="phpdocumentor-element-found-in__source" data-line="181" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTrait.html#source-view.184" class="phpdocumentor-element-found-in__source" data-line="184" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTrait.php.txt"></a>
     </aside>
 
     
@@ -476,7 +475,7 @@ real service.</dd>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">getWordSplitterEndPointStub</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;string, string[]&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$splits</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Http\Client\IClientService">IClientService</abbr></span></code>
+                    <span class="phpdocumentor-signature__name">getWordSplitterEndPointStub</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;string, array&lt;string|int, string&gt;&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$splits</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Http\Client\IClientService">IClientService</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -486,7 +485,7 @@ real service.</dd>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$splits</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, string[]&gt;</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, array&lt;string|int, string&gt;&gt;</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Additional fake splits, keys are
@@ -529,7 +528,7 @@ lower-case words.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">getWordSplitterService</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;string, string[]&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$splits</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Service-WordSplitterService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterService">WordSplitterService</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">getWordSplitterService</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;string, array&lt;string|int, string&gt;&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$splits</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Service-WordSplitterService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterService">WordSplitterService</abbr></a></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -539,7 +538,7 @@ lower-case words.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$splits</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, string[]&gt;</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, array&lt;string|int, string&gt;&gt;</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Additional fake splits, keys are
@@ -573,9 +572,9 @@ lower-case words.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTrait.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetrait.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTrait.php">WordSplitterServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">133</span>
+    <span class="phpdocumentor-element-found-in__line">136</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTrait.html#source-view.133" class="phpdocumentor-element-found-in__source" data-line="133" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTrait.html#source-view.136" class="phpdocumentor-element-found-in__source" data-line="136" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Generate a mock of WordSplitterService which splits words using the fake
@@ -583,7 +582,7 @@ dictionary, without any socket or HTTP client involved.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">getWordSplitterServiceMock</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;string, string[]&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$splits</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|<abbr title="\PHPUnit\Framework\MockObject\Rule\InvocationOrder">InvocationOrder</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$expectation</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Service-WordSplitterService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterService">WordSplitterService</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">getWordSplitterServiceMock</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;string, array&lt;string|int, string&gt;&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$splits</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|<abbr title="\PHPUnit\Framework\MockObject\Rule\InvocationOrder">InvocationOrder</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$expectation</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="(\OCA\CAFEVDB\Service\WordSplitterService&\PHPUnit\Framework\MockObject\MockObject)">MockObject)</abbr>|<abbr title="(\OCA\CAFEVDB\Service\WordSplitterService&\PHPUnit\Framework\MockObject\Stub)">Stub)</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -593,7 +592,7 @@ dictionary, without any socket or HTTP client involved.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$splits</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, string[]&gt;</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, array&lt;string|int, string&gt;&gt;</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Additional fake splits, keys are
@@ -616,27 +615,12 @@ given matcher attached to split().</p>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="method_getWordSplitterServiceMock_tags">
-        Tags
-        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTrait.html#method_getWordSplitterServiceMock_tags" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h5>
-    <dl class="phpdocumentor-tag-list">
-                    <dt class="phpdocumentor-tag-list__entry">
-                <span class="phpdocumentor-tag__name">@return</span>
-            </dt>
-                            <dd class="phpdocumentor-tag-list__definition">
-                                                                                                            <section class="phpdocumentor-description"><p>WordSplitterService&amp;\PHPUnit\Framework\MockObject\MockObject|WordSplitterService&amp;\PHPUnit\Framework\MockObject\Stub</p>
-</section>
-
-                                    </dd>
-                        </dl>
 
         
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Service-WordSplitterService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterService">WordSplitterService</abbr></a></span>
+        <span class="phpdocumentor-signature__response_type"><abbr title="(\OCA\CAFEVDB\Service\WordSplitterService&\PHPUnit\Framework\MockObject\MockObject)">MockObject)</abbr>|<abbr title="(\OCA\CAFEVDB\Service\WordSplitterService&\PHPUnit\Framework\MockObject\Stub)">Stub)</abbr></span>
             </section>
 
 </article>
@@ -654,9 +638,9 @@ given matcher attached to split().</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTrait.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetrait.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTrait.php">WordSplitterServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">170</span>
+    <span class="phpdocumentor-element-found-in__line">173</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTrait.html#source-view.170" class="phpdocumentor-element-found-in__source" data-line="170" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTrait.html#source-view.173" class="phpdocumentor-element-found-in__source" data-line="173" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTrait.php.txt"></a>
     </aside>
 
     
@@ -689,9 +673,9 @@ given matcher attached to split().</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTrait.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetrait.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTrait.php">WordSplitterServiceTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">161</span>
+    <span class="phpdocumentor-element-found-in__line">164</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTrait.html#source-view.161" class="phpdocumentor-element-found-in__source" data-line="161" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTrait.html#source-view.164" class="phpdocumentor-element-found-in__source" data-line="164" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Install the faked word-splitter into the app- and server containers such
@@ -700,7 +684,7 @@ real service.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">registerWordSplitterService</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;string, string[]&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$splits</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Service-WordSplitterService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterService">WordSplitterService</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">registerWordSplitterService</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;string, array&lt;string|int, string&gt;&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$splits</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Service-WordSplitterService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterService">WordSplitterService</abbr></a></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -710,7 +694,7 @@ real service.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$splits</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, string[]&gt;</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, array&lt;string|int, string&gt;&gt;</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Additional fake splits, keys are

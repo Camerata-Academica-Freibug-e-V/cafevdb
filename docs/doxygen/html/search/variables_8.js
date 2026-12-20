@@ -1,4 +1,10 @@
 var searchData=
 [
-  ['hasannotationorattributetrait_0',['HasAnnotationOrAttributeTrait',['../namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_traits.html#a8145445ae34c0c84d600b47ce31fa3a9',1,'OCA\\CAFEVDB\\Toolkit\\Traits\\HasAnnotationOrAttributeTrait'],['../namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_traits.html#a8145445ae34c0c84d600b47ce31fa3a9',1,'OCA\\RotDrop\\Toolkit\\Traits\\HasAnnotationOrAttributeTrait']]]
+  ['get_5fevent_5fmatrix_0',['GET_EVENT_MATRIX',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_projects_controller.html#a11bd8a8c43f09ede9d08c683f6e8f903',1,'OCA::CAFEVDB::Controller::ProjectsController']]],
+  ['getappstoragetrait_1',['GetAppStorageTrait',['../namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage.html#a5143b88c18117a4d6578922e36d13823',1,'OCA::CAFEVDB::Tests::Unit::Storage']]],
+  ['getpmestubtrait_2',['GetPMEStubTrait',['../namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_legacy_1_1_p_m_e.html#a96b995e97c1405c82cfea558671a791c',1,'OCA::CAFEVDB::Tests::Unit::Database::Legacy::PME']]],
+  ['getprefixparamstrait_3',['GetPrefixParamsTrait',['../namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller.html#a5f57ade957f0c3555e525c9f18bf7e4d',1,'OCA::CAFEVDB::Controller']]],
+  ['getusertrait_4',['GetUserTrait',['../namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#ab0635b5baa780274effca9539886e53e',1,'OCA::CAFEVDB::Traits']]],
+  ['github_5fbody_5flimit_5',['GITHUB_BODY_LIMIT',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_problem_report_service.html#a6bc3bd65464095afeafee87ee3e01ace',1,'OCA::CAFEVDB::Service::ProblemReportService']]],
+  ['github_5frate_5flimit_6',['GITHUB_RATE_LIMIT',['../class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_problem_report_service.html#aa960e782e390b36585349071051ff97d',1,'OCA::CAFEVDB::Service::ProblemReportService']]]
 ];

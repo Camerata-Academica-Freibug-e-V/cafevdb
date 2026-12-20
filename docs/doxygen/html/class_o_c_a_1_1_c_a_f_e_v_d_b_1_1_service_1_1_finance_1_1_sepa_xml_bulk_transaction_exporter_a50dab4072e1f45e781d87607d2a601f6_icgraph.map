@@ -1,0 +1,7 @@
+<map id="text" name="text">
+<area shape="rect" id="Node000001" title="Transliterate to the SEPA character set, strip control characters and truncate." alt="" coords="175,32,222,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter.html#a74dbcf6e4e2646e11839e964123e4c30" title=" " alt="" coords="5,5,127,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,39,127,34,127,29,162,38"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter.html#ae34fa2e3e55dea9554018c20085764f1" title="{Generate the actual file&#45;data for the given bulk&#45;transaction.string}" alt="" coords="30,57,102,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="157,54,103,67,102,62,162,53"/>
+</map>

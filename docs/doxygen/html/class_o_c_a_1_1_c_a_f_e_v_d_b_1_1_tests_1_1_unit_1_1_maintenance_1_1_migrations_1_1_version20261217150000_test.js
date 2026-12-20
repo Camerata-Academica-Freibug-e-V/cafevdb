@@ -1,0 +1,12 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test =
+[
+    [ "connectionReturning", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test.html#a286c9b3d31400548d3efafb64a3c3e06", null ],
+    [ "migration", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test.html#a59bc206867e4637ad0cf78885d0b2a35", null ],
+    [ "testCollationIsChangedBeforeIndicesAreCreated", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test.html#a34186389e456b59e72d3935dde4af074", null ],
+    [ "testDownRestoresCollation", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test.html#a2b4168efe55ce7037cb9b15d49622527", null ],
+    [ "testDuplicatesAbortMigrationAndAreListed", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test.html#a01990f76b5ca83a5fc33f77e6ff39134", null ],
+    [ "testFileSystemNamesAreRenamedAndCollisionsAbort", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test.html#ae88f6dc1178c7c0e997d4ddb3d2cab9c", null ],
+    [ "testLegacyNamesAreReportedAsFixable", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test.html#ad91c9763310cbfdb091a98b13d368bf1", null ],
+    [ "testNamesDifferingFromLegacyFolderNamesAbort", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test.html#a0e3e5dbf22686bd95170bfc6d19234db", null ],
+    [ "testPendingTranslationBecomesFieldNameWithoutFolderRename", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test.html#a8963b42ada68f6b448f2fb55374f4b10", null ]
+];

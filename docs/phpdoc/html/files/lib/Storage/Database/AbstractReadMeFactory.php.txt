@@ -29,6 +29,7 @@ use Throwable;
 use Psr\Container\ContainerInterface;
 use OCP\IL10N;
 
+use OCA\CAFEVDB\Constants;
 use OCA\CAFEVDB\Service\L10N\AppL10N;
 use OCA\CAFEVDB\Storage\StorageUtil;
 use OCA\Text\Service\WorkspaceService;
@@ -41,10 +42,16 @@ abstract class AbstractReadMeFactory implements ReadMeFactoryInterface
   public const MIME_TYPE = 'text/plain'; // markdown';
 
   /**
+   * Name used for newly generated readme files. It is found by the text app
+   * in every locale, in contrast to the localized variants.
+   */
+  public const DEFAULT_FILE_NAME = Constants::README_NAME;
+
+  /**
    * @var array
    *
-   * A cache for possible names of the Readme.md. The first element is the
-   * preferred localized name.
+   * A cache for possible names of the Readme.md. Existing files may use any
+   * of them, new ones are created as DEFAULT_FILE_NAME.
    */
   protected ?array $readMeFileNames = null;
 
@@ -77,17 +84,24 @@ abstract class AbstractReadMeFactory implements ReadMeFactoryInterface
         $workspaceService = $this->appContainer->get(WorkspaceService::class);
         $this->readMeFileNames = $workspaceService->getSupportedFilenames();
       } catch (Throwable/* $t */) {
-        $this->readMeFileNames = array_map(
-          fn($value) => $value . '.md', [
-            $this->l->t('Readme'),
-            $this->appL10n->t('Readme'),
-            'Readme.md',
-            'README.md',
-            'readme.md'
-          ]);
+        $this->readMeFileNames = array_values(array_unique([
+          $this->l->t('Readme') . '.md',
+          $this->appL10n->t('Readme') . '.md',
+          self::DEFAULT_FILE_NAME,
+          Constants::LEGACY_README_NAME,
+          'readme.md',
+        ]));
       }
     }
     return $this->readMeFileNames;
+  }
+
+  /**
+   * @return string The name to use for newly generated readme files.
+   */
+  public function getDefaultReadMeFileName():string
+  {
+    return self::DEFAULT_FILE_NAME;
   }
 
   /**

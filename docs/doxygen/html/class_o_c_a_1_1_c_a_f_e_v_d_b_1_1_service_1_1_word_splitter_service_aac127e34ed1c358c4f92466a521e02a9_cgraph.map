@@ -1,0 +1,7 @@
+<map id="systemServiceKnowsAppLocale" name="systemServiceKnowsAppLocale">
+<area shape="rect" id="Node000001" title="The locales of a running system&#45;wide service are fixed at its start and cannot be changed from here." alt="" coords="5,32,233,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#ac38993755f6e2150e89a8da87cb58566" title="Get the service information from the given socket without starting anything." alt="" coords="309,5,388,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,30,296,25,291,26,233,35"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a4c65f8165926b6ab9b31011c15e2e0a2" title=" " alt="" coords="281,57,416,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="233,56,268,62,263,62,233,61"/>
+</map>

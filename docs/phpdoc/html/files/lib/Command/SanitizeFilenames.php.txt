@@ -38,7 +38,6 @@ use OCP\IL10N;
 use OCP\IUserManager;
 use OCP\IUserSession;
 use OCP\L10N\IFactory as IL10NFactory;
-use OC\Files\FilenameValidator;
 use Psr\Container\ContainerInterface;
 
 use OCA\Files\Service\SettingsService;
@@ -55,7 +54,7 @@ use OCA\CAFEVDB\Exceptions;
 class SanitizeFilenames
 {
   use AuthenticatedCommandTrait;
-  use \OCA\CAFEVDB\Toolkit\Traits\SanitizeFilenameTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\SanitizeFilenameTrait;
 
   // phpcs:disable Squiz.Commenting.FunctionComment.Missing
   public function __construct(
@@ -91,9 +90,8 @@ class SanitizeFilenames
     ?string $charReplacement = null,
   ): ExitCode {
 
-    $result = $this->authenticate($input, $output);
-    if ($result != ExitCode::Success) {
-      return $result;
+    if ($this->authenticate($input, $output) !== ExitCode::Success->value) {
+      return ExitCode::Failure;
     }
 
     $this->entityManager->beginTransaction();

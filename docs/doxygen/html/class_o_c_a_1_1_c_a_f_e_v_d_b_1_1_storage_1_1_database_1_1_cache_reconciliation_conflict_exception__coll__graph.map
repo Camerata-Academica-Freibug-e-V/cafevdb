@@ -1,0 +1,5 @@
+<map id="CacheReconciliationConflictException" name="CacheReconciliationConflictException">
+<area shape="rect" id="Node000001" title="An outbox batch cannot be reconciled safely in its current form." alt="" coords="5,81,208,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="36,5,177,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,47,109,81,104,79,105,51"/>
+</map>

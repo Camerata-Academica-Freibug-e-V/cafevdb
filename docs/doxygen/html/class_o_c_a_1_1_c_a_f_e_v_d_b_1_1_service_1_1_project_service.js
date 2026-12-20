@@ -25,6 +25,7 @@ var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service =
     [ "getProjectPathComponents", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#ae08f5afbcda6c928058fd4e9fc946cf8", null ],
     [ "getProjectPathPrefix", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a5a6b377d5fa6d991e6f34179e04615c1", null ],
     [ "getProjectSkeletonPaths", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#aadf7c1bda362fc10205005dc176a343a", null ],
+    [ "getRepository", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a179fe9e45e9f741f57b60884957eb2d3", null ],
     [ "instrumentationBalance", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#af53decf05e9d3bb3a3b5f8a908614b90", null ],
     [ "nameProjectWebPages", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#af20cdbd13525d20db3a081f26015124e", null ],
     [ "participantFilename", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a4d2f0d701bacfd21d282006c86785ba3", null ],

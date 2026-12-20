@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=9"/>
 <link rel="shortcut icon" type="image/png" href="/nextcloud-git/apps/cafevdb/img/logo-greyf32x32.png" />
-<title>CamerataDB: /var/www/dev3/htdocs/nextcloud-git-32/apps/cafevdb/lib/Exceptions/EntitySerializationException.php Source File</title>
+<title>CamerataDB: /home/runner/work/cafevdb/cafevdb/server/apps/cafevdb/lib/Exceptions/EntitySerializationException.php Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -95,32 +95,10 @@ $(function(){initNavTree('_entity_serialization_exception_8php_source.html','','
 <div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span>&lt;?php</div>
 <div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span><span class="keyword">namespace </span>OCA\CAFEVDB\Exceptions;</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span></div>
-<div class="foldopen" id="foldopen00030" data-start="{" data-end="};">
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno"><a class="line" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_entity_serialization_exception.html">   30</a></span><span class="keyword">class </span><a class="code hl_class" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_entity_serialization_exception.html">EntitySerializationException</a> <span class="keyword">extends</span> <a class="code hl_class" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_exception.html">DatabaseException</a></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>{</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>  <span class="comment">// phpcs:disable Squiz.Commenting.FunctionComment.Missing</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  <span class="keyword">public</span> <span class="keyword">function</span> __construct(</div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordtype">string</span> $message,</div>
-<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="keyword">protected</span> mixed $entity,</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">int</span> $code = 0,</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    $previous = <span class="keyword">null</span>,</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>  ) {</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    parent::__construct($message, $code, $previous);</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  }</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="comment">// phpcs:enable</span></div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span></div>
-<div class="foldopen" id="foldopen00044" data-start="{" data-end="}">
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_entity_serialization_exception.html#a0848c661e55b6027e3794d16cad5d501">   44</a></span>  <span class="keyword">public</span> <span class="keyword">function</span> <a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_entity_serialization_exception.html#a0848c661e55b6027e3794d16cad5d501">getEntity</a>():mixed</div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>  {</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">return</span> $this-&gt;entity;</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>  }</div>
-</div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>}</div>
-</div>
-<div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_exception_html"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_exception.html">OCA\CAFEVDB\Exceptions\DatabaseException</a></div><div class="ttdoc">Base-class for database exceptions.</div><div class="ttdef"><b>Definition</b> <a href="_database_exception_8php_source.html#l00028">DatabaseException.php:29</a></div></div>
-<div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_entity_serialization_exception_html"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_entity_serialization_exception.html">OCA\CAFEVDB\Exceptions\EntitySerializationException</a></div><div class="ttdoc">Exception thrown by OCA\CAFEVDB\Database\Doctrine\ORM\Util\EntitySerializer.</div><div class="ttdef"><b>Definition</b> <a href="#l00030">EntitySerializationException.php:31</a></div></div>
-<div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_entity_serialization_exception_html_a0848c661e55b6027e3794d16cad5d501"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_entity_serialization_exception.html#a0848c661e55b6027e3794d16cad5d501">OCA\CAFEVDB\Exceptions\EntitySerializationException\getEntity</a></div><div class="ttdeci">getEntity()</div><div class="ttdef"><b>Definition</b> <a href="#l00044">EntitySerializationException.php:44</a></div></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">// @codeCoverageIgnoreStart</span></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>include_once(__DIR__ . <span class="stringliteral">&#39;/ToolkitExceptionAliases.php&#39;</span>);</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">// @codeCoverageIgnoreEnd</span></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

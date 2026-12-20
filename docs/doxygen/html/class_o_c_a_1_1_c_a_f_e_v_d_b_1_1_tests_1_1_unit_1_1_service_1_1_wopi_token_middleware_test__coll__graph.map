@@ -1,0 +1,11 @@
+<map id="WopiTokenMiddlewareTest" name="WopiTokenMiddlewareTest">
+<area shape="rect" id="Node000001" title="Wopi Token Middleware Test." alt="" coords="96,183,288,211"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,82,85,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,116,174,181,170,184,76,121"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_wopi_token_middleware.html" title="Provision database&#45;mount credentials before returning Office tokens." alt="" coords="108,82,275,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="194,124,194,184,189,181,190,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="143,5,240,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="193,46,194,83,189,81,190,51"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_token_service.html" title="Store credentials in the format consumed by WOPI mount authentication." alt="" coords="298,82,437,110"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="345,120,292,161,237,185,235,180,289,157,340,121"/>
+</map>

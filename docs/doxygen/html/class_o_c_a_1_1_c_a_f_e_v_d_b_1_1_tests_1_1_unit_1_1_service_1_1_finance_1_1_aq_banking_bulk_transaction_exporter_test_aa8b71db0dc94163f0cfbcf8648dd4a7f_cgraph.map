@@ -1,0 +1,15 @@
+<map id="testDebitNoteFileData" name="testDebitNoteFileData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,108,172,135"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_sepa_debit_mandate.html#a9f6baa62c9b3071d9b1a4a7f18da4164" title="Set musician." alt="" coords="249,48,480,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,106,236,98,232,101,173,111"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html#a50b40d1e3c4caa0ea5fe7dcca6e3e203" title="Set projectParticipant." alt="" coords="220,133,510,195"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,132,207,138,202,140,173,137"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#aabfc34e2707f9ad109ef4ce93abdf56f" title="Get musician." alt="" coords="564,5,786,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="486,130,509,119,523,109,532,99,542,88,557,77,563,76,568,73,559,81,545,92,536,102,526,113,511,124,488,135"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a5cb158509764d3c0103ece1443f4ee12" title="Get project." alt="" coords="570,91,780,152"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="510,142,558,137,553,139,511,147"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html#af8edf80cab80ad212b3ef897fe7e3cc9" title="Set musician." alt="" coords="558,176,792,238"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="510,182,545,188,540,189,511,187"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html#aec78c4546ef4c8c304ccda4d008c6b62" title="Set project." alt="" coords="564,261,786,323"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="434,193,559,247,575,256,570,255,557,252,433,198"/>
+</map>

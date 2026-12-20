@@ -1,13 +1,13 @@
 <map id="IRecurringReceivablesGenerator" name="IRecurringReceivablesGenerator">
-<area shape="rect" id="Node000001" title="Generate recurring receivables and manifest them as recurring Entities\ProjectParticipantField entity..." alt="" coords="5,97,216,124"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_abstract_receivables_generator.html" title="Base class for the specific receivable generators." alt="" coords="264,97,463,124"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,108,266,110,261,111,232,113"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_do_nothing_receivables_generator.html" title="Do nothing implementation to have something implementing the interface." alt="" coords="511,5,723,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="404,87,454,64,510,41,552,32,547,33,512,47,456,69,406,92"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_instrument_insurance_receivables_generator.html" title="Do nothing implementation to have something implementing the interface." alt="" coords="511,56,723,99"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="478,93,513,91,508,92,479,98"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_manually_generated_receivables_generator.html" title="Do nothing implementation to have something implementing the interface." alt="" coords="514,123,720,165"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="478,123,517,130,511,131,479,128"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_periodic_receivables_generator.html" title="Always generate a new payment request." alt="" coords="518,189,716,216"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="405,129,456,153,512,175,553,189,547,189,510,180,454,157,404,134"/>
+<area shape="rect" id="Node000001" title="Generate recurring receivables and manifest them as recurring Entities\ProjectParticipantField entity..." alt="" coords="5,100,237,128"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_abstract_receivables_generator.html" title="Base class for the specific receivable generators." alt="" coords="285,100,504,128"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="252,111,287,113,281,114,253,116"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_do_nothing_receivables_generator.html" title="Do nothing implementation to have something implementing the interface." alt="" coords="552,5,786,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="436,90,490,65,551,42,594,33,589,34,553,47,492,70,438,95"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_instrument_insurance_receivables_generator.html" title="Do nothing implementation to have something implementing the interface." alt="" coords="552,57,786,102"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="519,95,554,93,549,94,520,101"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_manually_generated_receivables_generator.html" title="Do nothing implementation to have something implementing the interface." alt="" coords="555,126,783,171"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="520,127,557,134,552,134,520,132"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_periodic_receivables_generator.html" title="Always generate a new payment request." alt="" coords="560,195,778,222"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="437,132,492,157,553,181,594,194,589,194,551,186,490,162,436,138"/>
 </map>

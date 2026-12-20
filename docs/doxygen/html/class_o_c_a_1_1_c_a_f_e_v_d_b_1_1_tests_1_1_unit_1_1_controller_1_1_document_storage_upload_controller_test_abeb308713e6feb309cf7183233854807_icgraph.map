@@ -1,0 +1,22 @@
+<map id="participant" name="participant">
+<area shape="rect" id="Node000001" title=" " alt="" coords="789,92,881,120"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a58e45244872f03628cb4eed29f5ed673" title=" " alt="" coords="320,65,482,93"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="771,101,741,102,483,86,483,81,742,97,777,101"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a37af5171afe56e2d88187902c2edb229" title=" " alt="" coords="5,126,260,171"/>
+<area shape="poly" id="edge13_Node000001_Node000004" title=" " alt="" coords="777,120,742,130,621,149,526,159,430,161,308,159,260,158,260,152,308,154,430,156,525,153,620,144,741,125,771,121"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a80326cef8a9fe08aefa73c518d099d7a" title=" " alt="" coords="308,117,495,145"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="771,110,495,128,495,123,776,109"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a57c226af235258bfa8dd9c61ec0688c7" title=" " alt="" coords="543,16,741,44"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="790,84,740,64,691,47,692,42,742,59,795,85"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#ab6dbd94d860196813119710e62486c3c" title=" " alt="" coords="18,5,247,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="326,62,259,47,209,36,208,31,260,42,332,60"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="333,97,223,128,221,123,328,98"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a39d5ce7b4f20d19510f6654869fea2f9" title=" " alt="" coords="47,57,218,102"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="302,80,219,82,218,77,307,78"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="315,110,306,107,290,91,282,75,273,60,258,47,237,36,237,31,261,42,278,57,286,73,294,88,309,102,320,111"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="289,138,260,143,260,138,295,138"/>
+<area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="308,114,218,98,219,93,314,113"/>
+<area shape="poly" id="edge10_Node000007_Node000002" title=" " alt="" coords="554,48,473,67,472,62,559,47"/>
+<area shape="poly" id="edge11_Node000007_Node000003" title=" " alt="" coords="532,14,495,12,367,9,248,13,247,8,367,4,495,7,537,13"/>
+<area shape="poly" id="edge12_Node000007_Node000005" title=" " alt="" coords="525,37,308,56,219,68,218,63,307,51,530,35"/>
+</map>

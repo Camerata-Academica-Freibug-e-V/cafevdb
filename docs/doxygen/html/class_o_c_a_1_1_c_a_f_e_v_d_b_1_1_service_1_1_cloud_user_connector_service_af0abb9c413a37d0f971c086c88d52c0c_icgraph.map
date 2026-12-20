@@ -1,0 +1,7 @@
+<map id="generateMusicianPersonalizedViewsStatements" name="generateMusicianPersonalizedViewsStatements">
+<area shape="rect" id="Node000001" title="Generate the (My&#45;)SQL statements for defining the personalized single&#45;row musician views." alt="" coords="266,40,486,85"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a10e78d362d26b66ba16cfd97a46499da" title="Delete the personalized one&#45;row views which give individual orchestra members access to just their ow..." alt="" coords="5,5,218,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,46,218,44,218,39,253,45"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#aef47ff74759d4f8db40e6503b0ff7c83" title="Update the personalized one&#45;row views which give individual orchestra members access to just their ow..." alt="" coords="8,75,215,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="247,79,216,86,215,81,253,78"/>
+</map>

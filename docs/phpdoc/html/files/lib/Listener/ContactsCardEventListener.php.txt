@@ -58,7 +58,7 @@ use OCA\CAFEVDB\Settings\ConfigConstants;
 class ContactsCardEventListener implements IEventListener
 {
   use \OCA\CAFEVDB\Traits\EntityManagerTrait;
-  use \OCA\CAFEVDB\Toolkit\Traits\LoggerTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\LoggerTrait;
 
   const EVENT = [
     CardCreatedEvent::class,
@@ -338,12 +338,11 @@ class ContactsCardEventListener implements IEventListener
                   if (empty($project)) {
                     continue;
                   }
-                  $status = $projectService->addMusicians(
+                  $projectService->addMusicians(
                     [ $musician->getId() ],
                     $project,
                     $organization ? ParticipationContext::ASSOCIATES : ParticipationContext::PARTICIPANTS,
                   );
-                  // $this->logInfo('Add Musician Status ' . print_r($status, true));
                 }
               }
               $mergeBack = true;
@@ -396,12 +395,11 @@ class ContactsCardEventListener implements IEventListener
                   if (empty($project)) {
                     continue;
                   }
-                  $status = $projectService->addMusicians(
+                  $projectService->addMusicians(
                     [ $musician->getId() ],
                     $project,
                     $organization ? ParticipationContext::ASSOCIATES : ParticipationContext::PARTICIPANTS,
                   );
-                  // $this->logInfo('Add Musician Status ' . print_r($status, true));
                 }
               }
 

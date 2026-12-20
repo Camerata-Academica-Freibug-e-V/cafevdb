@@ -1,0 +1,5 @@
+<map id="getToSExceptions" name="getToSExceptions">
+<area shape="rect" id="Node000001" title="Return the configured ToS exceptions for the share token, if any." alt="" coords="207,5,342,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_cloud_1_1_mapper_1_1_t_o_s_exception_mapper.html#a97e2002bcfe94799914b50596f2e0439" title="Delete all entities referring to the given share&#45;token." alt="" coords="5,5,159,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,19,159,22,159,17,194,19"/>
+</map>

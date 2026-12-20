@@ -1,0 +1,13 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test =
+[
+    [ "testConnectorAccountRejectsWrongAuthenticatedHost", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test.html#a2ae8c84fb89e6ef3d8314090d7fec434", null ],
+    [ "testConnectorAccountStoresValidatedCredentialsWithoutReturningPassword", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test.html#ae4ec6b82dde8b8f8794edfb21df748a5", null ],
+    [ "testFailedAccountSaveRestoresCredentialsAndAccount", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test.html#a2b2666404c4c243e482a3c6149941de0", null ],
+    [ "testRecreateViewsReportsConfigurationFailureAsWarning", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test.html#a2c40a084ac3d45f193eb8214b0dd2548", null ],
+    [ "testRecreateViewsReportsEndpointWarning", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test.html#ab7a5f25adc3ea7fac4554ccfe202a01c", null ],
+    [ "testRecreateViewsStillReportsDatabaseErrors", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test.html#aef37ca0ac6eac80a5bf7c665d3bfe697", null ],
+    [ "testResetClearsSharedCredentialsAndMarksAccountManaged", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test.html#a48fc53bbdbfb664bf24a146acf94f488", null ],
+    [ "testWopiAccountKeepsPasswordAndValidatesHost", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test.html#aedfca483f68753323db59f1b9c2148fe", null ],
+    [ "testWopiAccountRejectsWrongAuthenticatedHost", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test.html#a5bd406b16a792ebcddd634fe794c6de5", null ],
+    [ "userSqlConfigurationResults", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test.html#ab5693ee57c12753146cfc42c742563e3", null ]
+];

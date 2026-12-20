@@ -1,5 +1,5 @@
 <map id="GenericUndoableTest" name="GenericUndoableTest">
-<area shape="rect" id="Node000001" title="Test the LoginNameSlug\generate() function." alt="" coords="5,80,152,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="40,5,117,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,46,81,80,76,79,77,50"/>
+<area shape="rect" id="Node000001" title="Test the LoginNameSlug\generate() function." alt="" coords="5,81,165,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="45,5,125,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,47,87,81,83,80,83,51"/>
 </map>

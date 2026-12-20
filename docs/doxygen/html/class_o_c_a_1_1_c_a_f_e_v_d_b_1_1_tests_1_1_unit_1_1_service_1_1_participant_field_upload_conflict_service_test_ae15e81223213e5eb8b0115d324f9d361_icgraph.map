@@ -1,0 +1,9 @@
+<map id="conflictingFile" name="conflictingFile">
+<area shape="rect" id="Node000001" title=" " alt="" coords="302,65,413,93"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_participant_field_upload_conflict_service_test.html#a2aa329dc86f872d9629efc0ff4fb6972" title="An independently replaced item must not be moved or generate a notification." alt="" coords="5,5,254,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="300,60,253,47,208,36,208,31,254,42,305,59"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_participant_field_upload_conflict_service_test.html#a60af5daf90233276f699928f220e4ec7" title="A successful move reports the new path, not just the reserved name." alt="" coords="15,57,244,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="284,80,244,82,244,77,289,79"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_participant_field_upload_conflict_service_test.html#aca9ee5db03f0d2e9c1da266ff1391815" title="A permission failure leaves the upload in place and tells the uploader what to do." alt="" coords="35,125,224,153"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="305,98,254,116,208,127,207,122,253,111,300,99"/>
+</map>

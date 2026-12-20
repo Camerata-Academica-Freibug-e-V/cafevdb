@@ -1,0 +1,25 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test =
+[
+    [ "advanceClock", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a7e3cd28f8135781b19c0afc2cd095768", null ],
+    [ "assertFoldersUpdated", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a47dbb970ff6a5726eaac36b34d24cb0b", null ],
+    [ "createScanStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a7463ad91f53a174819c211a034fb0316", null ],
+    [ "flushTransaction", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#ab298fe3a30ed53fcb8b120be368706c8", null ],
+    [ "folder", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a06df85625f495cf39823a1e13a1dae31", null ],
+    [ "testCacheChangeMigrationPreservesLegacyRows", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#aa2ca9f7e28bb642645957f9eb978a538", null ],
+    [ "testCacheNotificationWaitsForOutermostCommitAndDiscardsRollback", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a777376e211a7c90585fc4f96e4ba22f3", null ],
+    [ "testDeferredInterleavedRenamesPreserveFileIds", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#afa8b4652ff53c37c55bb5b9a8ef35851", null ],
+    [ "testDeferredRenameConflictPreservesOriginalFileId", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#ad7d2d1038ed5a54a10fc63cd31ba0667", null ],
+    [ "testFailedNotificationIsRetriedOnLaterStorageAccess", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a85dfbe91fc5881c06aeaff342fc56718", null ],
+    [ "testFilenameCollationMigrationPreservesEntriesAndAllowsCaseVariants", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a183b050a5e4426e7f2385913507a27ac", null ],
+    [ "testNotifyStorageIdsProcessesOnlyMountedStorages", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a6aa971dbe38be61340c9138fb02a0341", null ],
+    [ "testOutboxCreationTimeIsGeneratedByDatabase", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a4143004c70de9877ae6df6523016db1b", null ],
+    [ "testOutboxRecordsListenerIdentityAndUnknownFallback", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a09a46be453ef0eec04cbfc4a86dc8901", null ],
+    [ "testPropagationAndRollback", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a65080a7c0538aa44f95b1017bfb1e5f9", null ],
+    [ "testReconciliationFailuresLogOutboxRowIds", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a92b7ebafd452dfd74feacfef71d37cf7", null ],
+    [ "testSameFlushDeleteAndRecreatePathIsRejected", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a3900b2f9996d03dea7a0f666c9d35bbf", null ],
+    [ "testSameSecondChangesRefreshEveryLinkedFile", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#af392136099d2c7c18259cb1206a15ba9", null ],
+    [ "testSameSecondChangeThroughShallowScans", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a8c1709a6b5c876bf9d530020ffd954eb", null ],
+    [ "testSameSecondCreateFolderMoveRenameAndDelete", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a0bc84fcb8bc25a5db2ca667b54e740a1", null ],
+    [ "testStorageAccessRetriesAfterPartialCacheFailure", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a2e5f2e726975434cb91f527c7d4819a5", null ],
+    [ "testStorageAccessRetriesPersistentPlannerFailure", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#adc5473f4b7df0c4aee5bcd6a1402a4c1", null ]
+];

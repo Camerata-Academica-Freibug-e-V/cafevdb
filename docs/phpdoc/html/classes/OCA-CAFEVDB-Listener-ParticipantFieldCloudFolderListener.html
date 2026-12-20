@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Listener\ParticipantFieldCloudFolderListener
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -122,7 +121,7 @@
     
             <span class="phpdocumentor-element__extends">
             uses
-                            <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html"><abbr title="\OCA\CAFEVDB\Traits\ConfigTrait">ConfigTrait</abbr></a>,                             <a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html"><abbr title="\OCA\CAFEVDB\Traits\EntityManagerTrait">EntityManagerTrait</abbr></a>,                             <a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html"><abbr title="\OCA\CAFEVDB\Toolkit\Traits\UserRootFolderTrait">UserRootFolderTrait</abbr></a>                    </span>
+                            <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html"><abbr title="\OCA\CAFEVDB\Traits\ConfigTrait">ConfigTrait</abbr></a>,                             <a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html"><abbr title="\OCA\CAFEVDB\Traits\EntityManagerTrait">EntityManagerTrait</abbr></a>,                             <abbr title="\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\UserRootFolderTrait">UserRootFolderTrait</abbr>,                             <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html"><abbr title="\OCA\CAFEVDB\Listener\ParticipantFieldNodeEventsTrait">ParticipantFieldNodeEventsTrait</abbr></a>                    </span>
     </h2>
 
 <div class="phpdocumentor-label-line">
@@ -133,9 +132,9 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">82</span>
+    <span class="phpdocumentor-element-found-in__line">69</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.82" class="phpdocumentor-element-found-in__source" data-line="82" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.69" class="phpdocumentor-element-found-in__source" data-line="69" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
             <p class="phpdocumentor-summary">Listen to changes to the configured participant-field cloud-folder
@@ -153,22 +152,6 @@ field-value (file) is set for the respective musician</li>
 </section>
 
 
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
-        Tags
-        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#tags" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h5>
-    <dl class="phpdocumentor-tag-list">
-                    <dt class="phpdocumentor-tag-list__entry">
-                <span class="phpdocumentor-tag__name">todo</span>
-            </dt>
-                            <dd class="phpdocumentor-tag-list__definition">
-                                                                                                            <section class="phpdocumentor-description"><p>To make this work BeforeFolderCreatedEvents are needed, and the
-trashbin restore must emit a BeforeNodeRenamedEvent.</p>
-</section>
-
-                                    </dd>
-                        </dl>
 
     
     
@@ -198,13 +181,13 @@ trashbin restore must emit a BeforeNodeRenamedEvent.</p>
 </h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
-    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_EVENT">EVENT</a>
+    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_EVENT">EVENT</a>
     <span>
         &nbsp;: mixed&nbsp;= [\OCP\Files\Events\Node\NodeRenamedEvent::class...                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
-    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_ADD_KEY">ADD_KEY</a>
+    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_ADD_KEY">ADD_KEY</a>
     <span>
         &nbsp;: mixed&nbsp;= &#039;add&#039;                            </span>
 </dt>
@@ -216,7 +199,7 @@ trashbin restore must emit a BeforeNodeRenamedEvent.</p>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
-    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_DEL_KEY">DEL_KEY</a>
+    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_DEL_KEY">DEL_KEY</a>
     <span>
         &nbsp;: mixed&nbsp;= &#039;remove&#039;                            </span>
 </dt>
@@ -234,7 +217,7 @@ trashbin restore must emit a BeforeNodeRenamedEvent.</p>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
-    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_NODE_FULL_PATH">NODE_FULL_PATH</a>
+    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_NODE_FULL_PATH">NODE_FULL_PATH</a>
     <span>
         &nbsp;: mixed&nbsp;= &#039;fullPath&#039;                            </span>
 </dt>
@@ -246,7 +229,7 @@ trashbin restore must emit a BeforeNodeRenamedEvent.</p>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
-    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_NODE_TYPE">NODE_TYPE</a>
+    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_NODE_TYPE">NODE_TYPE</a>
     <span>
         &nbsp;: mixed&nbsp;= &#039;type&#039;                            </span>
 </dt>
@@ -321,33 +304,9 @@ trashbin restore must emit a BeforeNodeRenamedEvent.</p>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#property_rootFolder">$rootFolder</a>
-    <span>
-                        &nbsp;: <abbr title="\OCP\Files\IRootFolder">IRootFolder</abbr>            </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#property_toolTipsService">$toolTipsService</a>
     <span>
                         &nbsp;: <a href="classes/OCA-CAFEVDB-Service-ToolTipsService.html"><abbr title="\OCA\CAFEVDB\Service\ToolTipsService">ToolTipsService</abbr></a>            </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#property_userFolder">$userFolder</a>
-    <span>
-                        &nbsp;: null|<abbr title="\OCP\Files\Folder">Folder</abbr>            </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#property_userId">$userId</a>
-    <span>
-                        &nbsp;: string            </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -property -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#property_userRootFolder">$userRootFolder</a>
-    <span>
-                        &nbsp;: null|<abbr title="\OCP\Files\Folder">Folder</abbr>            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -381,9 +340,9 @@ trashbin restore must emit a BeforeNodeRenamedEvent.</p>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
-    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#property_ignoreCreatedPaths">$ignoreCreatedPaths</a>
+    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#property_ignoreCreatedPaths">$ignoreCreatedPaths</a>
     <span>
-                        &nbsp;: string            </span>
+                        &nbsp;: array&lt;string, int&gt;            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -property -private">
@@ -471,13 +430,13 @@ container.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_findAvailableLanguages">findAvailableLanguages()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_findAvailableLocales">findAvailableLocales()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
@@ -486,13 +445,6 @@ container.</dd>
                                 &nbsp;: string    </span>
 </dt>
 <dd>Convert a float value in the given or default locale.</dd>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_folderWalk">folderWalk()</a>
-    <span>
-                                &nbsp;: int    </span>
-</dt>
-<dd>Walk the given $pathOrFolder and apply the callable to each found node.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_generateRandomBytes">generateRandomBytes()</a>
@@ -513,38 +465,6 @@ container.</dd>
     <span>
                                 &nbsp;: string    </span>
 </dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserAppFolder">getUserAppFolder()</a>
-    <span>
-                                &nbsp;: <abbr title="\OCP\Files\Folder">Folder</abbr>    </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserFolder">getUserFolder()</a>
-    <span>
-                                &nbsp;: <abbr title="\OCP\Files\Folder">Folder</abbr>    </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserFolderPath">getUserFolderPath()</a>
-    <span>
-                                &nbsp;: string    </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserRootFolder">getUserRootFolder()</a>
-    <span>
-                                &nbsp;: <abbr title="\OCP\Files\Folder">Folder</abbr>    </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -method -public">
-    <a class="" href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserTopLevelFolder">getUserTopLevelFolder()</a>
-    <span>
-                                &nbsp;: <abbr title="\OCP\Files\Folder">Folder</abbr>    </span>
-</dt>
-<dd>Return the name top-level folder as Folder instance. The folder is
-created if it does not exist.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#method_handle">handle()</a>
@@ -618,7 +538,7 @@ created if it does not exist.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_classMetadata">classMetadata()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Obtain the class meta-data for the given or most recently used
 entity class.</dd>
@@ -633,7 +553,7 @@ entity class.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_columnNames">columnNames()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Obtain the column names of the currently used database entity.</dd>
 
@@ -782,14 +702,14 @@ key matches our key, then we accept the key.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_findAll">findAll()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Finds all entities in the repository.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_findBy">findBy()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Finds entities by a set of criteria.</dd>
 
@@ -889,6 +809,12 @@ using the default time-zone if none is specified.</dd>
 <dd>Get the current timezone</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDebitMandatesPath">getDebitMandatesPath()</a>
+    <span>
+                                &nbsp;: null|string    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDocumentTemplatesPath">getDocumentTemplatesPath()</a>
     <span>
                                 &nbsp;: string    </span>
@@ -928,7 +854,7 @@ using the default time-zone if none is specified.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getGroupSubAdmins">getGroupSubAdmins()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 <dd>Return all the sub-admins of the given or the configured orchestra group.</dd>
 
@@ -952,13 +878,19 @@ using the default time-zone if none is specified.</dd>
 <dd>Return the locale.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getOutBoxFolderPath">getOutBoxFolderPath()</a>
+    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoBoxFolderPath">getPoBoxFolderPath()</a>
     <span>
                                 &nbsp;: null|string    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
-    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPostBoxFolderPath">getPostBoxFolderPath()</a>
+    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoInBoxFolderPath">getPoInBoxFolderPath()</a>
+    <span>
+                                &nbsp;: null|string    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoOutBoxFolderPath">getPoOutBoxFolderPath()</a>
     <span>
                                 &nbsp;: null|string    </span>
 </dt>
@@ -1122,13 +1054,13 @@ dedicated sub-admin group.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_localeCountryNames">localeCountryNames()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_localeLanguageNames">localeLanguageNames()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
@@ -1323,6 +1255,18 @@ transformations.</dd>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#method_describeNodeEvent">describeNodeEvent()</a>
+    <span>
+                                &nbsp;: null|<abbr title="array{array, bool, ?\OCP\Files\Node}">Node}</abbr>    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#method_eventVeto">eventVeto()</a>
+    <span>
+                                &nbsp;: <abbr title="\OCP\HintException">HintException</abbr>|<abbr title="\OCP\Exceptions\AbortedEventException">AbortedEventException</abbr>    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#method_flattenCriterion">flattenCriterion()</a>
     <span>
                                 &nbsp;: string    </span>
@@ -1393,16 +1337,16 @@ format LABEL-JohnDoe.EXT.</dd>
                     <article class="phpdocumentor-element -constant -public ">
     <h4 class="phpdocumentor-element__name" id="constant_EVENT">
         EVENT
-        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_EVENT" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_EVENT" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldNodeEventsTrait.php"><a href="files/lib-listener-participantfieldnodeeventstrait.html"><abbr title="lib/Listener/ParticipantFieldNodeEventsTrait.php">ParticipantFieldNodeEventsTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">88</span>
+    <span class="phpdocumentor-element-found-in__line">30</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.88" class="phpdocumentor-element-found-in__source" data-line="88" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.30" class="phpdocumentor-element-found-in__source" data-line="30" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldNodeEventsTrait.php.txt"></a>
     </aside>
 
     
@@ -1411,7 +1355,7 @@ format LABEL-JohnDoe.EXT.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">EVENT</span>
-    = <span class="phpdocumentor-signature__default-value">[\OCP\Files\Events\Node\NodeRenamedEvent::class, \OCP\Files\Events\Node\NodeCopiedEvent::class, \OCP\Files\Events\Node\NodeDeletedEvent::class, \OCP\Files\Events\Node\NodeCreatedEvent::class, \OCP\Files\Events\Node\FolderCreatedEvent::class, \OCP\Files\Events\Node\BeforeNodeRenamedEvent::class, \OCP\Files\Events\Node\BeforeNodeCopiedEvent::class, \OCP\Files\Events\Node\BeforeNodeDeletedEvent::class, \OCP\Files\Events\Node\BeforeNodeCreatedEvent::class, \OCP\Files\Events\Node\BeforeFolderCreatedEvent::class]</span>
+    = <span class="phpdocumentor-signature__default-value">[\OCP\Files\Events\Node\NodeRenamedEvent::class, \OCP\Files\Events\Node\NodeCopiedEvent::class, \OCP\Files\Events\Node\NodeDeletedEvent::class, \OCP\Files\Events\Node\NodeCreatedEvent::class, \OCP\Files\Events\Node\BeforeNodeRenamedEvent::class, \OCP\Files\Events\Node\BeforeNodeCopiedEvent::class, \OCP\Files\Events\Node\BeforeNodeDeletedEvent::class, \OCP\Files\Events\Node\BeforeNodeCreatedEvent::class, \OCA\Files_Trashbin\Events\BeforeNodeRestoredEvent::class, \OCA\Files_Trashbin\Events\NodeRestoredEvent::class]</span>
 </code>
 
 
@@ -1424,16 +1368,16 @@ format LABEL-JohnDoe.EXT.</dd>
                     <article class="phpdocumentor-element -constant -private ">
     <h4 class="phpdocumentor-element__name" id="constant_ADD_KEY">
         ADD_KEY
-        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_ADD_KEY" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_ADD_KEY" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldNodeEventsTrait.php"><a href="files/lib-listener-participantfieldnodeeventstrait.html"><abbr title="lib/Listener/ParticipantFieldNodeEventsTrait.php">ParticipantFieldNodeEventsTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">101</span>
+    <span class="phpdocumentor-element-found-in__line">43</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.101" class="phpdocumentor-element-found-in__source" data-line="101" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.43" class="phpdocumentor-element-found-in__source" data-line="43" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldNodeEventsTrait.php.txt"></a>
     </aside>
 
     
@@ -1462,9 +1406,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">113</span>
+    <span class="phpdocumentor-element-found-in__line">83</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.113" class="phpdocumentor-element-found-in__source" data-line="113" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.83" class="phpdocumentor-element-found-in__source" data-line="83" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -1486,16 +1430,16 @@ format LABEL-JohnDoe.EXT.</dd>
                     <article class="phpdocumentor-element -constant -private ">
     <h4 class="phpdocumentor-element__name" id="constant_DEL_KEY">
         DEL_KEY
-        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_DEL_KEY" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_DEL_KEY" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldNodeEventsTrait.php"><a href="files/lib-listener-participantfieldnodeeventstrait.html"><abbr title="lib/Listener/ParticipantFieldNodeEventsTrait.php">ParticipantFieldNodeEventsTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">102</span>
+    <span class="phpdocumentor-element-found-in__line">44</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.102" class="phpdocumentor-element-found-in__source" data-line="102" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.44" class="phpdocumentor-element-found-in__source" data-line="44" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldNodeEventsTrait.php.txt"></a>
     </aside>
 
     
@@ -1524,9 +1468,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">112</span>
+    <span class="phpdocumentor-element-found-in__line">82</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.112" class="phpdocumentor-element-found-in__source" data-line="112" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.82" class="phpdocumentor-element-found-in__source" data-line="82" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -1555,9 +1499,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">107</span>
+    <span class="phpdocumentor-element-found-in__line">77</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.107" class="phpdocumentor-element-found-in__source" data-line="107" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.77" class="phpdocumentor-element-found-in__source" data-line="77" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -1579,16 +1523,16 @@ format LABEL-JohnDoe.EXT.</dd>
                     <article class="phpdocumentor-element -constant -private ">
     <h4 class="phpdocumentor-element__name" id="constant_NODE_FULL_PATH">
         NODE_FULL_PATH
-        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_NODE_FULL_PATH" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_NODE_FULL_PATH" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldNodeEventsTrait.php"><a href="files/lib-listener-participantfieldnodeeventstrait.html"><abbr title="lib/Listener/ParticipantFieldNodeEventsTrait.php">ParticipantFieldNodeEventsTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">104</span>
+    <span class="phpdocumentor-element-found-in__line">45</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.104" class="phpdocumentor-element-found-in__source" data-line="104" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.45" class="phpdocumentor-element-found-in__source" data-line="45" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldNodeEventsTrait.php.txt"></a>
     </aside>
 
     
@@ -1617,9 +1561,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">105</span>
+    <span class="phpdocumentor-element-found-in__line">76</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.105" class="phpdocumentor-element-found-in__source" data-line="105" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.76" class="phpdocumentor-element-found-in__source" data-line="76" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -1641,16 +1585,16 @@ format LABEL-JohnDoe.EXT.</dd>
                     <article class="phpdocumentor-element -constant -private ">
     <h4 class="phpdocumentor-element__name" id="constant_NODE_TYPE">
         NODE_TYPE
-        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_NODE_TYPE" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_NODE_TYPE" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldNodeEventsTrait.php"><a href="files/lib-listener-participantfieldnodeeventstrait.html"><abbr title="lib/Listener/ParticipantFieldNodeEventsTrait.php">ParticipantFieldNodeEventsTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">106</span>
+    <span class="phpdocumentor-element-found-in__line">46</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.106" class="phpdocumentor-element-found-in__source" data-line="106" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.46" class="phpdocumentor-element-found-in__source" data-line="46" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldNodeEventsTrait.php.txt"></a>
     </aside>
 
     
@@ -1679,9 +1623,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">110</span>
+    <span class="phpdocumentor-element-found-in__line">80</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.110" class="phpdocumentor-element-found-in__source" data-line="110" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.80" class="phpdocumentor-element-found-in__source" data-line="80" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -1710,9 +1654,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">109</span>
+    <span class="phpdocumentor-element-found-in__line">79</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.109" class="phpdocumentor-element-found-in__source" data-line="109" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.79" class="phpdocumentor-element-found-in__source" data-line="79" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -1741,9 +1685,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">111</span>
+    <span class="phpdocumentor-element-found-in__line">81</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.111" class="phpdocumentor-element-found-in__source" data-line="111" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.81" class="phpdocumentor-element-found-in__source" data-line="81" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -1788,9 +1732,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">168</span>
+    <span class="phpdocumentor-element-found-in__line">130</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.168" class="phpdocumentor-element-found-in__source" data-line="168" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.130" class="phpdocumentor-element-found-in__source" data-line="130" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -1826,9 +1770,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">123</span>
+    <span class="phpdocumentor-element-found-in__line">93</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.123" class="phpdocumentor-element-found-in__source" data-line="123" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.93" class="phpdocumentor-element-found-in__source" data-line="93" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -2046,44 +1990,6 @@ format LABEL-JohnDoe.EXT.</dd>
             -protected
                                                                     "
 >
-    <h4 class="phpdocumentor-element__name" id="property_rootFolder">
-        $rootFolder
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#property_rootFolder" class="headerlink"><i class="fas fa-link"></i></a>
-
-        <span class="phpdocumentor-element__modifiers">
-                                            </span>
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/UserRootFolderTrait.php"><a href="files/lib-toolkit-traits-userrootfoldertrait.html"><abbr title="lib/Toolkit/Traits/UserRootFolderTrait.php">UserRootFolderTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">52</span>
-
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.52" class="phpdocumentor-element-found-in__source" data-line="52" data-modal="source-view" data-src="files/lib/Toolkit/Traits/UserRootFolderTrait.php.txt"></a>
-    </aside>
-
-    
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-        <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__type"><abbr title="\OCP\Files\IRootFolder">IRootFolder</abbr></span>
-    <span class="phpdocumentor-signature__name">$rootFolder</span>
-    </code>
-
-    
-    
-    
-
-        
-        
-
-</article>
-                    <article
-        class="
-            phpdocumentor-element
-            -property
-            -protected
-                                                                    "
->
     <h4 class="phpdocumentor-element__name" id="property_toolTipsService">
         $toolTipsService
         <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#property_toolTipsService" class="headerlink"><i class="fas fa-link"></i></a>
@@ -2119,120 +2025,6 @@ format LABEL-JohnDoe.EXT.</dd>
         class="
             phpdocumentor-element
             -property
-            -protected
-                                                                    "
->
-    <h4 class="phpdocumentor-element__name" id="property_userFolder">
-        $userFolder
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#property_userFolder" class="headerlink"><i class="fas fa-link"></i></a>
-
-        <span class="phpdocumentor-element__modifiers">
-                                            </span>
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/UserRootFolderTrait.php"><a href="files/lib-toolkit-traits-userrootfoldertrait.html"><abbr title="lib/Toolkit/Traits/UserRootFolderTrait.php">UserRootFolderTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">58</span>
-
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.58" class="phpdocumentor-element-found-in__source" data-line="58" data-modal="source-view" data-src="files/lib/Toolkit/Traits/UserRootFolderTrait.php.txt"></a>
-    </aside>
-
-    
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-        <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__type">null|<abbr title="\OCP\Files\Folder">Folder</abbr></span>
-    <span class="phpdocumentor-signature__name">$userFolder</span>
-    </code>
-
-    
-    
-    
-
-        
-        
-
-</article>
-                    <article
-        class="
-            phpdocumentor-element
-            -property
-            -protected
-                                                                    "
->
-    <h4 class="phpdocumentor-element__name" id="property_userId">
-        $userId
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#property_userId" class="headerlink"><i class="fas fa-link"></i></a>
-
-        <span class="phpdocumentor-element__modifiers">
-                                            </span>
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/UserRootFolderTrait.php"><a href="files/lib-toolkit-traits-userrootfoldertrait.html"><abbr title="lib/Toolkit/Traits/UserRootFolderTrait.php">UserRootFolderTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">49</span>
-
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.49" class="phpdocumentor-element-found-in__source" data-line="49" data-modal="source-view" data-src="files/lib/Toolkit/Traits/UserRootFolderTrait.php.txt"></a>
-    </aside>
-
-    
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-        <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__type">string</span>
-    <span class="phpdocumentor-signature__name">$userId</span>
-    </code>
-
-    
-    
-    
-
-        
-        
-
-</article>
-                    <article
-        class="
-            phpdocumentor-element
-            -property
-            -protected
-                                                                    "
->
-    <h4 class="phpdocumentor-element__name" id="property_userRootFolder">
-        $userRootFolder
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#property_userRootFolder" class="headerlink"><i class="fas fa-link"></i></a>
-
-        <span class="phpdocumentor-element__modifiers">
-                                            </span>
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/UserRootFolderTrait.php"><a href="files/lib-toolkit-traits-userrootfoldertrait.html"><abbr title="lib/Toolkit/Traits/UserRootFolderTrait.php">UserRootFolderTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">55</span>
-
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.55" class="phpdocumentor-element-found-in__source" data-line="55" data-modal="source-view" data-src="files/lib/Toolkit/Traits/UserRootFolderTrait.php.txt"></a>
-    </aside>
-
-    
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-        <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__type">null|<abbr title="\OCP\Files\Folder">Folder</abbr></span>
-    <span class="phpdocumentor-signature__name">$userRootFolder</span>
-    </code>
-
-    
-    
-    
-
-        
-        
-
-</article>
-                    <article
-        class="
-            phpdocumentor-element
-            -property
             -private
                                                                     "
 >
@@ -2246,9 +2038,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">144</span>
+    <span class="phpdocumentor-element-found-in__line">114</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.144" class="phpdocumentor-element-found-in__source" data-line="144" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.114" class="phpdocumentor-element-found-in__source" data-line="114" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -2286,9 +2078,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">129</span>
+    <span class="phpdocumentor-element-found-in__line">99</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.129" class="phpdocumentor-element-found-in__source" data-line="129" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.99" class="phpdocumentor-element-found-in__source" data-line="99" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -2324,9 +2116,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">150</span>
+    <span class="phpdocumentor-element-found-in__line">120</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.150" class="phpdocumentor-element-found-in__source" data-line="150" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.120" class="phpdocumentor-element-found-in__source" data-line="120" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -2364,9 +2156,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">138</span>
+    <span class="phpdocumentor-element-found-in__line">108</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.138" class="phpdocumentor-element-found-in__source" data-line="138" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.108" class="phpdocumentor-element-found-in__source" data-line="108" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -2404,9 +2196,9 @@ format LABEL-JohnDoe.EXT.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">126</span>
+    <span class="phpdocumentor-element-found-in__line">96</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.126" class="phpdocumentor-element-found-in__source" data-line="126" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.96" class="phpdocumentor-element-found-in__source" data-line="96" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -2434,30 +2226,29 @@ format LABEL-JohnDoe.EXT.</dd>
 >
     <h4 class="phpdocumentor-element__name" id="property_ignoreCreatedPaths">
         $ignoreCreatedPaths
-        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#property_ignoreCreatedPaths" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#property_ignoreCreatedPaths" class="headerlink"><i class="fas fa-link"></i></a>
 
         <span class="phpdocumentor-element__modifiers">
                                             </span>
     </h4>
     <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldNodeEventsTrait.php"><a href="files/lib-listener-participantfieldnodeeventstrait.html"><abbr title="lib/Listener/ParticipantFieldNodeEventsTrait.php">ParticipantFieldNodeEventsTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">164</span>
+    <span class="phpdocumentor-element-found-in__line">49</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.164" class="phpdocumentor-element-found-in__source" data-line="164" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.49" class="phpdocumentor-element-found-in__source" data-line="49" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldNodeEventsTrait.php.txt"></a>
     </aside>
 
     
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
         <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__type">string</span>
+            <span class="phpdocumentor-signature__type">array&lt;string, int&gt;</span>
     <span class="phpdocumentor-signature__name">$ignoreCreatedPaths</span>
      = <span class="phpdocumentor-signature__default-value">[]</span></code>
 
     
-        <section class="phpdocumentor-description"><p>To distinguish mkdir from file creation we listen on FolderCreated
-events, remember the path and ignore the subsequent Created event.</p>
+        <section class="phpdocumentor-description"><p>Copy targets whose generic create event is redundant.</p>
 </section>
 
     
@@ -2483,9 +2274,9 @@ events, remember the path and ignore the subsequent Created event.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">156</span>
+    <span class="phpdocumentor-element-found-in__line">126</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.156" class="phpdocumentor-element-found-in__source" data-line="156" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.126" class="phpdocumentor-element-found-in__source" data-line="126" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -2523,9 +2314,9 @@ events, remember the path and ignore the subsequent Created event.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">132</span>
+    <span class="phpdocumentor-element-found-in__line">102</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.132" class="phpdocumentor-element-found-in__source" data-line="132" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.102" class="phpdocumentor-element-found-in__source" data-line="102" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -2561,9 +2352,9 @@ events, remember the path and ignore the subsequent Created event.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">116</span>
+    <span class="phpdocumentor-element-found-in__line">86</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.116" class="phpdocumentor-element-found-in__source" data-line="116" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.86" class="phpdocumentor-element-found-in__source" data-line="86" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -2604,9 +2395,9 @@ events, remember the path and ignore the subsequent Created event.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">167</span>
+    <span class="phpdocumentor-element-found-in__line">129</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.167" class="phpdocumentor-element-found-in__source" data-line="167" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.129" class="phpdocumentor-element-found-in__source" data-line="129" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -2771,9 +2562,9 @@ container.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1021</span>
+    <span class="phpdocumentor-element-found-in__line">1059</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1021" class="phpdocumentor-element-found-in__source" data-line="1021" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1059" class="phpdocumentor-element-found-in__source" data-line="1059" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return the currency code for the locale.</p>
@@ -2821,9 +2612,9 @@ container.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1033</span>
+    <span class="phpdocumentor-element-found-in__line">1071</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1033" class="phpdocumentor-element-found-in__source" data-line="1033" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1071" class="phpdocumentor-element-found-in__source" data-line="1071" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return the currency symbol for the locale.</p>
@@ -2986,15 +2777,15 @@ container.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">985</span>
+    <span class="phpdocumentor-element-found-in__line">1023</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.985" class="phpdocumentor-element-found-in__source" data-line="985" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1023" class="phpdocumentor-element-found-in__source" data-line="1023" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">findAvailableLanguages</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$app</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'core'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">findAvailableLanguages</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$app</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'core'</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3033,7 +2824,7 @@ container.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -3051,15 +2842,15 @@ container.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">995</span>
+    <span class="phpdocumentor-element-found-in__line">1033</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.995" class="phpdocumentor-element-found-in__source" data-line="995" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1033" class="phpdocumentor-element-found-in__source" data-line="1033" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">findAvailableLocales</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">findAvailableLocales</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3086,7 +2877,7 @@ container.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -3104,9 +2895,9 @@ container.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1063</span>
+    <span class="phpdocumentor-element-found-in__line">1101</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1063" class="phpdocumentor-element-found-in__source" data-line="1063" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1101" class="phpdocumentor-element-found-in__source" data-line="1101" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Convert a float value in the given or default locale.</p>
@@ -3151,85 +2942,6 @@ container.</p>
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
         <span class="phpdocumentor-signature__response_type">string</span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_folderWalk">
-        folderWalk()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_folderWalk" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/UserRootFolderTrait.php"><a href="files/lib-toolkit-traits-userrootfoldertrait.html"><abbr title="lib/Toolkit/Traits/UserRootFolderTrait.php">UserRootFolderTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">132</span>
-
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.132" class="phpdocumentor-element-found-in__source" data-line="132" data-modal="source-view" data-src="files/lib/Toolkit/Traits/UserRootFolderTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Walk the given $pathOrFolder and apply the callable to each found node.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">folderWalk</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string|<abbr title="\OCP\Files\Folder">Folder</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$pathOrFolder</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|callable&nbsp;</span><span class="phpdocumentor-signature__argument__name">$callback</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$depth</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">0</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$pathOrFolder</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string|<abbr title="\OCP\Files\Folder">Folder</abbr></span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Folder-path or Folder instance. If a
-path then it must be relative to the user folder.</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$callback</span>
-                : <span class="phpdocumentor-argument-list__argument__type">null|callable</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>The callback receives two arguments, the
-current file system node and the recursion depth. If the current node is
-a folder then the callback is invoked before traversing its directory
-entries.</p>
-</section>
-
-            </dd>
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$depth</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">0</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>Internal recursion depth parameters. The $callback
-receives it as second argument.</p>
-</section>
-
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">int</span>
-                    &mdash;
-                <section class="phpdocumentor-description"><p>The number of files found during the walk.</p>
-</section>
-
             </section>
 
 </article>
@@ -3366,9 +3078,9 @@ receives it as second argument.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">832</span>
+    <span class="phpdocumentor-element-found-in__line">870</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.832" class="phpdocumentor-element-found-in__source" data-line="832" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.870" class="phpdocumentor-element-found-in__source" data-line="870" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -3401,244 +3113,6 @@ receives it as second argument.</p>
             -public
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_getUserAppFolder">
-        getUserAppFolder()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserAppFolder" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/UserRootFolderTrait.php"><a href="files/lib-toolkit-traits-userrootfoldertrait.html"><abbr title="lib/Toolkit/Traits/UserRootFolderTrait.php">UserRootFolderTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">79</span>
-
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.79" class="phpdocumentor-element-found-in__source" data-line="79" data-modal="source-view" data-src="files/lib/Toolkit/Traits/UserRootFolderTrait.php.txt"></a>
-    </aside>
-
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getUserAppFolder</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Folder">Folder</abbr></span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-    
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Folder">Folder</abbr></span>
-                    &mdash;
-                <section class="phpdocumentor-description"><p>The app folder in the user's root-storage</p>
-</section>
-
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_getUserFolder">
-        getUserFolder()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserFolder" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/UserRootFolderTrait.php"><a href="files/lib-toolkit-traits-userrootfoldertrait.html"><abbr title="lib/Toolkit/Traits/UserRootFolderTrait.php">UserRootFolderTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">61</span>
-
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.61" class="phpdocumentor-element-found-in__source" data-line="61" data-modal="source-view" data-src="files/lib/Toolkit/Traits/UserRootFolderTrait.php.txt"></a>
-    </aside>
-
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getUserFolder</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Folder">Folder</abbr></span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-    
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Folder">Folder</abbr></span>
-                    &mdash;
-                <section class="phpdocumentor-description"><p>The user-folder</p>
-</section>
-
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_getUserFolderPath">
-        getUserFolderPath()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/UserRootFolderTrait.php"><a href="files/lib-toolkit-traits-userrootfoldertrait.html"><abbr title="lib/Toolkit/Traits/UserRootFolderTrait.php">UserRootFolderTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">111</span>
-
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.111" class="phpdocumentor-element-found-in__source" data-line="111" data-modal="source-view" data-src="files/lib/Toolkit/Traits/UserRootFolderTrait.php.txt"></a>
-    </aside>
-
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getUserFolderPath</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$userId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$userId</span>
-                : <span class="phpdocumentor-argument-list__argument__type">null|string</span>
-                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                    <section class="phpdocumentor-description"><p>The user-id. If null then $this-&gt;userId is used.</p>
-</section>
-
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">string</span>
-                    &mdash;
-                <section class="phpdocumentor-description"><p>Just the name of the user folder without recursing to the
-file system. Thus the returned folder-name does not neccessarily point to
-an existing folder. The returned path is relative to the root-folder
-without a leading slash, e.g. &quot;jane.doe/files&quot;.</p>
-</section>
-
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_getUserRootFolder">
-        getUserRootFolder()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserRootFolder" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/UserRootFolderTrait.php"><a href="files/lib-toolkit-traits-userrootfoldertrait.html"><abbr title="lib/Toolkit/Traits/UserRootFolderTrait.php">UserRootFolderTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">70</span>
-
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.70" class="phpdocumentor-element-found-in__source" data-line="70" data-modal="source-view" data-src="files/lib/Toolkit/Traits/UserRootFolderTrait.php.txt"></a>
-    </aside>
-
-    
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getUserRootFolder</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Folder">Folder</abbr></span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-    
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Folder">Folder</abbr></span>
-                    &mdash;
-                <section class="phpdocumentor-description"><p>The parent of the user-folder.</p>
-</section>
-
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
-    <h4 class="phpdocumentor-element__name" id="method_getUserTopLevelFolder">
-        getUserTopLevelFolder()
-        <a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserTopLevelFolder" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Toolkit/Traits/UserRootFolderTrait.php"><a href="files/lib-toolkit-traits-userrootfoldertrait.html"><abbr title="lib/Toolkit/Traits/UserRootFolderTrait.php">UserRootFolderTrait.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">92</span>
-
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.92" class="phpdocumentor-element-found-in__source" data-line="92" data-modal="source-view" data-src="files/lib/Toolkit/Traits/UserRootFolderTrait.php.txt"></a>
-    </aside>
-
-        <p class="phpdocumentor-summary">Return the name top-level folder as Folder instance. The folder is
-created if it does not exist.</p>
-
-    <code class="phpdocumentor-code phpdocumentor-signature ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">getUserTopLevelFolder</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$name</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Folder">Folder</abbr></span></code>
-
-    <div class="phpdocumentor-label-line">
-        </div>
-    
-    
-        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
-    <dl class="phpdocumentor-argument-list">
-                    <dt class="phpdocumentor-argument-list__entry">
-                <span class="phpdocumentor-argument-list__argument__name">$name</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string</span>
-                            </dt>
-            <dd class="phpdocumentor-argument-list__definition">
-                
-            </dd>
-            </dl>
-
-    
-
-        
-    
-            <section>
-        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><abbr title="\OCP\Files\Folder">Folder</abbr></span>
-            </section>
-
-</article>
-                    <article
-        class="phpdocumentor-element
-            -method
-            -public
-                                                        "
->
     <h4 class="phpdocumentor-element__name" id="method_handle">
         handle()
         <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#method_handle" class="headerlink"><i class="fas fa-link"></i></a>
@@ -3647,9 +3121,9 @@ created if it does not exist.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">174</span>
+    <span class="phpdocumentor-element-found-in__line">136</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.174" class="phpdocumentor-element-found-in__source" data-line="174" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.136" class="phpdocumentor-element-found-in__source" data-line="136" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">{@inheritdoc}</p>
@@ -3732,9 +3206,9 @@ created if it does not exist.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1047</span>
+    <span class="phpdocumentor-element-found-in__line">1085</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1047" class="phpdocumentor-element-found-in__source" data-line="1047" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1085" class="phpdocumentor-element-found-in__source" data-line="1085" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Convert $value to a currency value in the given or default locale.</p>
@@ -3863,9 +3337,9 @@ created if it does not exist.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1009</span>
+    <span class="phpdocumentor-element-found-in__line">1047</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1009" class="phpdocumentor-element-found-in__source" data-line="1009" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1047" class="phpdocumentor-element-found-in__source" data-line="1047" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Transliterate the given string to the given or default locale</p>
@@ -4037,9 +3511,9 @@ created if it does not exist.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">943</span>
+    <span class="phpdocumentor-element-found-in__line">981</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.943" class="phpdocumentor-element-found-in__source" data-line="943" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.981" class="phpdocumentor-element-found-in__source" data-line="981" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -4164,7 +3638,7 @@ entity class.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">classMetadata</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">classMetadata</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -4189,7 +3663,7 @@ entity class.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>The class meta-data</p>
 </section>
@@ -4256,7 +3730,7 @@ entity class.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">columnNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">columnNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -4281,7 +3755,7 @@ entity class.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>The column names.</p>
 </section>
@@ -4417,7 +3891,7 @@ entity class.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">count</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criteria</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
+                    <span class="phpdocumentor-signature__name">count</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criteria</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -4427,7 +3901,7 @@ entity class.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$criteria</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -4661,7 +4135,7 @@ entity class.</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">criteriaWhere</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$arrayCriteria</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\Criteria">Criteria</abbr></span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">criteriaWhere</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$arrayCriteria</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCA\CAFEVDB\Wrapped\Doctrine\Common\Collections\Criteria">Criteria</abbr></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -4671,7 +4145,7 @@ entity class.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$arrayCriteria</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -4716,9 +4190,9 @@ entity class.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1190</span>
+    <span class="phpdocumentor-element-found-in__line">1230</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1190" class="phpdocumentor-element-found-in__source" data-line="1190" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1230" class="phpdocumentor-element-found-in__source" data-line="1230" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -4755,9 +4229,9 @@ entity class.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">869</span>
+    <span class="phpdocumentor-element-found-in__line">907</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.869" class="phpdocumentor-element-found-in__source" data-line="869" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.907" class="phpdocumentor-element-found-in__source" data-line="907" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -5405,7 +4879,7 @@ key matches our key, then we accept the key.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">findAll</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">findAll</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entityClassName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -5428,7 +4902,7 @@ key matches our key, then we accept the key.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>The entities.</p>
 </section>
@@ -5459,7 +4933,7 @@ key matches our key, then we accept the key.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">findBy</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criteria</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$orderBy</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$limit</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$offset</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">findBy</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criteria</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$orderBy</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$limit</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$offset</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -5469,14 +4943,14 @@ key matches our key, then we accept the key.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$criteria</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$orderBy</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array|null</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;|null</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -5503,7 +4977,7 @@ key matches our key, then we accept the key.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>The objects.</p>
 </section>
@@ -5615,7 +5089,7 @@ key matches our key, then we accept the key.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">findOneBy</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criteria</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$orderBy</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">object|null</span></code>
+                    <span class="phpdocumentor-signature__name">findOneBy</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criteria</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$orderBy</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">object|null</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -5625,14 +5099,14 @@ key matches our key, then we accept the key.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$criteria</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$orderBy</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array|null</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;|null</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -5676,7 +5150,7 @@ key matches our key, then we accept the key.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">flush</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|object|array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entity</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$useTransaction</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">flush</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|object|array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$entity</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$useTransaction</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -5691,7 +5165,7 @@ flush is called.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$entity</span>
-                : <span class="phpdocumentor-argument-list__argument__type">null|object|array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|object|array&lt;string|int, mixed&gt;</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -5748,9 +5222,9 @@ makes use of optimistic locking fails.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">887</span>
+    <span class="phpdocumentor-element-found-in__line">925</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.887" class="phpdocumentor-element-found-in__source" data-line="887" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.925" class="phpdocumentor-element-found-in__source" data-line="925" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Work around NC annoyingly not accepting \DateTimeInterface</p>
@@ -5819,9 +5293,9 @@ makes use of optimistic locking fails.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">916</span>
+    <span class="phpdocumentor-element-found-in__line">954</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.916" class="phpdocumentor-element-found-in__source" data-line="916" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.954" class="phpdocumentor-element-found-in__source" data-line="954" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Work around NC annoyingly not accepting \DateTimeInterface</p>
@@ -5897,9 +5371,9 @@ makes use of optimistic locking fails.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1114</span>
+    <span class="phpdocumentor-element-found-in__line">1152</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1114" class="phpdocumentor-element-found-in__source" data-line="1114" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1152" class="phpdocumentor-element-found-in__source" data-line="1152" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Format the given date according to $format and $timeZone to a
@@ -5963,9 +5437,9 @@ using the default time-zone if none is specified.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1136</span>
+    <span class="phpdocumentor-element-found-in__line">1176</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1136" class="phpdocumentor-element-found-in__source" data-line="1136" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1176" class="phpdocumentor-element-found-in__source" data-line="1176" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -6274,9 +5748,9 @@ database entity.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">844</span>
+    <span class="phpdocumentor-element-found-in__line">882</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.844" class="phpdocumentor-element-found-in__source" data-line="844" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.882" class="phpdocumentor-element-found-in__source" data-line="882" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Get the current timezone</p>
@@ -6307,6 +5781,49 @@ database entity.</p>
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
         <span class="phpdocumentor-signature__response_type"><abbr title="\DateTimeZone">DateTimeZone</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getDebitMandatesPath">
+        getDebitMandatesPath()
+        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDebitMandatesPath" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">824</span>
+
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.824" class="phpdocumentor-element-found-in__source" data-line="824" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">getDebitMandatesPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">null|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>The finance debit-mandates folder path.</p>
+</section>
+
             </section>
 
 </article>
@@ -6392,9 +5909,9 @@ dirname part of the path.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">791</span>
+    <span class="phpdocumentor-element-found-in__line">795</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.791" class="phpdocumentor-element-found-in__source" data-line="791" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.795" class="phpdocumentor-element-found-in__source" data-line="795" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -6609,7 +6126,7 @@ donationreceipts.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">getGroupSubAdmins</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$groupId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">getGroupSubAdmins</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$groupId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -6634,7 +6151,7 @@ donationreceipts.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -6652,9 +6169,9 @@ donationreceipts.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">805</span>
+    <span class="phpdocumentor-element-found-in__line">811</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.805" class="phpdocumentor-element-found-in__source" data-line="805" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.811" class="phpdocumentor-element-found-in__source" data-line="811" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -6696,9 +6213,9 @@ sent-out invoices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">953</span>
+    <span class="phpdocumentor-element-found-in__line">991</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.953" class="phpdocumentor-element-found-in__source" data-line="953" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.991" class="phpdocumentor-element-found-in__source" data-line="991" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -6745,9 +6262,9 @@ sent-out invoices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">937</span>
+    <span class="phpdocumentor-element-found-in__line">975</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.937" class="phpdocumentor-element-found-in__source" data-line="937" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.975" class="phpdocumentor-element-found-in__source" data-line="975" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return the locale.</p>
@@ -6787,23 +6304,23 @@ sent-out invoices.</p>
             -protected
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_getOutBoxFolderPath">
-        getOutBoxFolderPath()
-        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getOutBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_getPoBoxFolderPath">
+        getPoBoxFolderPath()
+        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">826</span>
+    <span class="phpdocumentor-element-found-in__line">840</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.826" class="phpdocumentor-element-found-in__source" data-line="826" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.840" class="phpdocumentor-element-found-in__source" data-line="840" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">getOutBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+                    <span class="phpdocumentor-signature__name">getPoBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -6818,7 +6335,8 @@ sent-out invoices.</p>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
         <span class="phpdocumentor-signature__response_type">null|string</span>
                     &mdash;
-                <section class="phpdocumentor-description"><p>Return the full path to the outgoing postbox folder.</p>
+                <section class="phpdocumentor-description"><p>Return the full path to the post-box folder which
+contains the incoming and outgoing sub-folders.</p>
 </section>
 
             </section>
@@ -6830,23 +6348,23 @@ sent-out invoices.</p>
             -protected
                                                         "
 >
-    <h4 class="phpdocumentor-element__name" id="method_getPostBoxFolderPath">
-        getPostBoxFolderPath()
-        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPostBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="method_getPoInBoxFolderPath">
+        getPoInBoxFolderPath()
+        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoInBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">818</span>
+    <span class="phpdocumentor-element-found-in__line">848</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.818" class="phpdocumentor-element-found-in__source" data-line="818" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.848" class="phpdocumentor-element-found-in__source" data-line="848" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">getPostBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+                    <span class="phpdocumentor-signature__name">getPoInBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -6862,6 +6380,49 @@ sent-out invoices.</p>
         <span class="phpdocumentor-signature__response_type">null|string</span>
                     &mdash;
                 <section class="phpdocumentor-description"><p>Return the full path to incoming post-box folder.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_getPoOutBoxFolderPath">
+        getPoOutBoxFolderPath()
+        <a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoOutBoxFolderPath" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">860</span>
+
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.860" class="phpdocumentor-element-found-in__source" data-line="860" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">getPoOutBoxFolderPath</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">null|string</span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Return the full path to the outgoing postbox folder.</p>
 </section>
 
             </section>
@@ -7129,9 +6690,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1208</span>
+    <span class="phpdocumentor-element-found-in__line">1248</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1208" class="phpdocumentor-element-found-in__source" data-line="1208" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1248" class="phpdocumentor-element-found-in__source" data-line="1248" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Forward to OCP\IConfig::getSystemValue().</p>
@@ -7182,9 +6743,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1222</span>
+    <span class="phpdocumentor-element-found-in__line">1262</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1222" class="phpdocumentor-element-found-in__source" data-line="1222" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1262" class="phpdocumentor-element-found-in__source" data-line="1262" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Forward to OCP\IConfig::getSystemValueBool().</p>
@@ -7239,9 +6800,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1236</span>
+    <span class="phpdocumentor-element-found-in__line">1276</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1236" class="phpdocumentor-element-found-in__source" data-line="1236" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1276" class="phpdocumentor-element-found-in__source" data-line="1276" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Forward to OCP\IConfig::getSystemValueInt()</p>
@@ -7296,9 +6857,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1250</span>
+    <span class="phpdocumentor-element-found-in__line">1290</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1250" class="phpdocumentor-element-found-in__source" data-line="1250" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1290" class="phpdocumentor-element-found-in__source" data-line="1290" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Forward to OCP\IConfig::getSystemValueString().</p>
@@ -7396,9 +6957,9 @@ key.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">777</span>
+    <span class="phpdocumentor-element-found-in__line">779</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.777" class="phpdocumentor-element-found-in__source" data-line="777" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.779" class="phpdocumentor-element-found-in__source" data-line="779" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -7440,9 +7001,9 @@ exemption notices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1120</span>
+    <span class="phpdocumentor-element-found-in__line">1158</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1120" class="phpdocumentor-element-found-in__source" data-line="1120" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1158" class="phpdocumentor-element-found-in__source" data-line="1158" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -7483,9 +7044,9 @@ exemption notices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">856</span>
+    <span class="phpdocumentor-element-found-in__line">894</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.856" class="phpdocumentor-element-found-in__source" data-line="856" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.894" class="phpdocumentor-element-found-in__source" data-line="894" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return the current time-zone string</p>
@@ -7823,9 +7384,9 @@ exemption notices.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1081</span>
+    <span class="phpdocumentor-element-found-in__line">1119</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1081" class="phpdocumentor-element-found-in__source" data-line="1081" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1119" class="phpdocumentor-element-found-in__source" data-line="1119" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Format a bytes value with &quot;readable&quot; postfix.</p>
@@ -8104,15 +7665,15 @@ dedicated sub-admin group.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">963</span>
+    <span class="phpdocumentor-element-found-in__line">1001</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.963" class="phpdocumentor-element-found-in__source" data-line="963" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1001" class="phpdocumentor-element-found-in__source" data-line="1001" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">localeCountryNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$locale</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">localeCountryNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$locale</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -8135,7 +7696,7 @@ dedicated sub-admin group.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -8153,15 +7714,15 @@ dedicated sub-admin group.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">973</span>
+    <span class="phpdocumentor-element-found-in__line">1011</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.973" class="phpdocumentor-element-found-in__source" data-line="973" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1011" class="phpdocumentor-element-found-in__source" data-line="1011" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">protected</span>
-                    <span class="phpdocumentor-signature__name">localeLanguageNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$locale</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">localeLanguageNames</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$locale</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -8184,7 +7745,7 @@ dedicated sub-admin group.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>
@@ -9010,9 +8571,9 @@ or not. This parameter is ignored if $flush is false.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1263</span>
+    <span class="phpdocumentor-element-found-in__line">1303</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1263" class="phpdocumentor-element-found-in__source" data-line="1263" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1303" class="phpdocumentor-element-found-in__source" data-line="1303" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Check whether the current config-setting for debug contains the provided
@@ -9061,9 +8622,9 @@ flags.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1130</span>
+    <span class="phpdocumentor-element-found-in__line">1170</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1130" class="phpdocumentor-element-found-in__source" data-line="1130" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1170" class="phpdocumentor-element-found-in__source" data-line="1170" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Finally this is a wrapper around time_sleep_until()</p>
@@ -9298,9 +8859,9 @@ exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1096</span>
+    <span class="phpdocumentor-element-found-in__line">1134</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1096" class="phpdocumentor-element-found-in__source" data-line="1096" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1134" class="phpdocumentor-element-found-in__source" data-line="1134" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Call ConfigConstants::formatTimeStamp() with the current date and time.</p>
@@ -9355,9 +8916,9 @@ exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1172</span>
+    <span class="phpdocumentor-element-found-in__line">1212</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1172" class="phpdocumentor-element-found-in__source" data-line="1172" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1212" class="phpdocumentor-element-found-in__source" data-line="1212" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
     
@@ -9394,9 +8955,9 @@ exception.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Traits/ConfigTrait.php"><a href="files/lib-traits-configtrait.html"><abbr title="lib/Traits/ConfigTrait.php">ConfigTrait.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1149</span>
+    <span class="phpdocumentor-element-found-in__line">1189</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1149" class="phpdocumentor-element-found-in__source" data-line="1149" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.1189" class="phpdocumentor-element-found-in__source" data-line="1189" data-modal="source-view" data-src="files/lib/Traits/ConfigTrait.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Search for translation variants by trying several camel-case
@@ -9668,6 +9229,115 @@ be verified.</p>
         class="phpdocumentor-element
             -method
             -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_describeNodeEvent">
+        describeNodeEvent()
+        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#method_describeNodeEvent" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldNodeEventsTrait.php"><a href="files/lib-listener-participantfieldnodeeventstrait.html"><abbr title="lib/Listener/ParticipantFieldNodeEventsTrait.php">ParticipantFieldNodeEventsTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">56</span>
+
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.56" class="phpdocumentor-element-found-in__source" data-line="56" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldNodeEventsTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">describeNodeEvent</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\EventDispatcher\Event">Event</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$event</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|<abbr title="array{array, bool, ?\OCP\Files\Node}">Node}</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$event</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\OCP\EventDispatcher\Event">Event</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">null|<abbr title="array{array, bool, ?\OCP\Files\Node}">Node}</abbr></span>
+                    &mdash;
+                <section class="phpdocumentor-description"><p>Changes, whether to validate only, and the newly created node.</p>
+</section>
+
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_eventVeto">
+        eventVeto()
+        <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#method_eventVeto" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldNodeEventsTrait.php"><a href="files/lib-listener-participantfieldnodeeventstrait.html"><abbr title="lib/Listener/ParticipantFieldNodeEventsTrait.php">ParticipantFieldNodeEventsTrait.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">156</span>
+
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.156" class="phpdocumentor-element-found-in__source" data-line="156" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldNodeEventsTrait.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">eventVeto</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\EventDispatcher\Event">Event</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$event</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\HintException">HintException</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$exception</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\OCP\HintException">HintException</abbr>|<abbr title="\OCP\Exceptions\AbortedEventException">AbortedEventException</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$event</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\OCP\EventDispatcher\Event">Event</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$exception</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><abbr title="\OCP\HintException">HintException</abbr></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\OCP\HintException">HintException</abbr>|<abbr title="\OCP\Exceptions\AbortedEventException">AbortedEventException</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
                                     -static                    "
 >
     <h4 class="phpdocumentor-element__name" id="method_flattenCriterion">
@@ -9678,15 +9348,15 @@ be verified.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">623</span>
+    <span class="phpdocumentor-element-found-in__line">517</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.623" class="phpdocumentor-element-found-in__source" data-line="623" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.517" class="phpdocumentor-element-found-in__source" data-line="517" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">flattenCriterion</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criterion</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">flattenCriterion</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criterion</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -9696,7 +9366,7 @@ be verified.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$criterion</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -9727,15 +9397,15 @@ be verified.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">659</span>
+    <span class="phpdocumentor-element-found-in__line">553</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.659" class="phpdocumentor-element-found-in__source" data-line="659" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.553" class="phpdocumentor-element-found-in__source" data-line="553" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">getField</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criterion</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-ProjectParticipantField.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantField">ProjectParticipantField</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">getField</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criterion</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-ProjectParticipantField.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantField">ProjectParticipantField</abbr></a></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -9745,7 +9415,7 @@ be verified.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$criterion</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -9776,15 +9446,15 @@ be verified.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">633</span>
+    <span class="phpdocumentor-element-found-in__line">527</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.633" class="phpdocumentor-element-found-in__source" data-line="633" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.527" class="phpdocumentor-element-found-in__source" data-line="527" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">getFieldDatum</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criterion</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-ProjectParticipantFieldDatum.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantFieldDatum">ProjectParticipantFieldDatum</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">getFieldDatum</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criterion</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-ProjectParticipantFieldDatum.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\ProjectParticipantFieldDatum">ProjectParticipantFieldDatum</abbr></a></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -9794,7 +9464,7 @@ be verified.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$criterion</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -9825,15 +9495,15 @@ be verified.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">607</span>
+    <span class="phpdocumentor-element-found-in__line">501</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.607" class="phpdocumentor-element-found-in__source" data-line="607" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.501" class="phpdocumentor-element-found-in__source" data-line="501" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">getMusician</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criterion</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-Musician.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Musician">Musician</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">getMusician</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$criterion</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">null|<a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-Musician.html"><abbr title="\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Musician">Musician</abbr></a></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -9843,7 +9513,7 @@ be verified.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$criterion</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -9874,9 +9544,9 @@ be verified.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">762</span>
+    <span class="phpdocumentor-element-found-in__line">656</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.762" class="phpdocumentor-element-found-in__source" data-line="762" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.656" class="phpdocumentor-element-found-in__source" data-line="656" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Reconstruct the field from the label, assuming the file-name has the
@@ -9939,9 +9609,9 @@ format LABEL-JohnDoe.EXT.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">695</span>
+    <span class="phpdocumentor-element-found-in__line">589</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.695" class="phpdocumentor-element-found-in__source" data-line="695" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.589" class="phpdocumentor-element-found-in__source" data-line="589" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Do some lazy initialization in order to have a leight-weight constructor.</p>
@@ -9986,9 +9656,9 @@ if \false is returned.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">736</span>
+    <span class="phpdocumentor-element-found-in__line">630</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.736" class="phpdocumentor-element-found-in__source" data-line="736" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.630" class="phpdocumentor-element-found-in__source" data-line="630" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -10035,9 +9705,9 @@ if \false is returned.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">649</span>
+    <span class="phpdocumentor-element-found-in__line">543</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.649" class="phpdocumentor-element-found-in__source" data-line="649" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.543" class="phpdocumentor-element-found-in__source" data-line="543" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -10084,9 +9754,9 @@ if \false is returned.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Listener/ParticipantFieldCloudFolderListener.php"><a href="files/lib-listener-participantfieldcloudfolderlistener.html"><abbr title="lib/Listener/ParticipantFieldCloudFolderListener.php">ParticipantFieldCloudFolderListener.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">591</span>
+    <span class="phpdocumentor-element-found-in__line">485</span>
 
-            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.591" class="phpdocumentor-element-found-in__source" data-line="591" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#source-view.485" class="phpdocumentor-element-found-in__source" data-line="485" data-modal="source-view" data-src="files/lib/Listener/ParticipantFieldCloudFolderListener.php.txt"></a>
     </aside>
 
     
@@ -10251,15 +9921,15 @@ or null if $folderPrefix is not the first part of the string.</p>
                             <li class="phpdocumentor-on-this-page-section__title">Constants</li>
                 <li>
                     <ul class="phpdocumentor-list -clean">
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_EVENT">EVENT</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_ADD_KEY">ADD_KEY</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_EVENT">EVENT</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_ADD_KEY">ADD_KEY</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_BASE_NAME_PART">BASE_NAME_PART</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_DEL_KEY">DEL_KEY</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_DEL_KEY">DEL_KEY</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_FIELD_NAME_PART">FIELD_NAME_PART</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_NODE_BASE_NAME">NODE_BASE_NAME</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_NODE_FULL_PATH">NODE_FULL_PATH</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_NODE_FULL_PATH">NODE_FULL_PATH</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_NODE_PARTIAL_PATH">NODE_PARTIAL_PATH</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_NODE_TYPE">NODE_TYPE</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#constant_NODE_TYPE">NODE_TYPE</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_PROJECT_NAME_PART">PROJECT_NAME_PART</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_PROJECT_YEAR_PART">PROJECT_YEAR_PART</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#constant_USER_ID_PART">USER_ID_PART</a></li>
@@ -10276,17 +9946,13 @@ or null if $folderPrefix is not the first part of the string.</p>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#property_entityClassName">$entityClassName</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#property_entityManager">$entityManager</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#property_l">$l</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#property_rootFolder">$rootFolder</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#property_toolTipsService">$toolTipsService</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#property_userFolder">$userFolder</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#property_userId">$userId</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#property_userRootFolder">$userRootFolder</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#property_fieldData">$fieldData</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#property_fieldDataRepository">$fieldDataRepository</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#property_fieldOptionsByFileName">$fieldOptionsByFileName</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#property_fields">$fields</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#property_fieldsRepository">$fieldsRepository</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#property_ignoreCreatedPaths">$ignoreCreatedPaths</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#property_ignoreCreatedPaths">$ignoreCreatedPaths</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#property_musicians">$musicians</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#property_musiciansRepository">$musiciansRepository</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#property_user">$user</a></li>
@@ -10307,15 +9973,9 @@ or null if $folderPrefix is not the first part of the string.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_findAvailableLanguages">findAvailableLanguages()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_findAvailableLocales">findAvailableLocales()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_floatValue">floatValue()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_folderWalk">folderWalk()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_generateRandomBytes">generateRandomBytes()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getConfigValue">getConfigValue()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getIcon">getIcon()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserAppFolder">getUserAppFolder()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserFolder">getUserFolder()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserFolderPath">getUserFolderPath()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserRootFolder">getUserRootFolder()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Toolkit-Traits-UserRootFolderTrait.html#method_getUserTopLevelFolder">getUserTopLevelFolder()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#method_handle">handle()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_logger">logger()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_moneyValue">moneyValue()</a></li>
@@ -10367,6 +10027,7 @@ or null if $folderPrefix is not the first part of the string.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getClubMembersProjectName">getClubMembersProjectName()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_getDatabaseRepository">getDatabaseRepository()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDateTimeZone">getDateTimeZone()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDebitMandatesPath">getDebitMandatesPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDocumentTemplatesPath">getDocumentTemplatesPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getDonationReceiptsPath">getDonationReceiptsPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getExcutiveBoardProjectName">getExcutiveBoardProjectName()</a></li>
@@ -10377,8 +10038,9 @@ or null if $folderPrefix is not the first part of the string.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getInvoicesPath">getInvoicesPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getLanguage">getLanguage()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getLocale">getLocale()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getOutBoxFolderPath">getOutBoxFolderPath()</a></li>
-                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPostBoxFolderPath">getPostBoxFolderPath()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoBoxFolderPath">getPoBoxFolderPath()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoInBoxFolderPath">getPoInBoxFolderPath()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getPoOutBoxFolderPath">getPoOutBoxFolderPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getProjectBalancesPath">getProjectBalancesPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_getProjectsFolderPath">getProjectsFolderPath()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-EntityManagerTrait.html#method_getReference">getReference()</a></li>
@@ -10433,6 +10095,8 @@ or null if $folderPrefix is not the first part of the string.</p>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_userId">userId()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_userManager">userManager()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Traits-ConfigTrait.html#method_verifyHash">verifyHash()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#method_describeNodeEvent">describeNodeEvent()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldNodeEventsTrait.html#method_eventVeto">eventVeto()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#method_flattenCriterion">flattenCriterion()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#method_getField">getField()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Listener-ParticipantFieldCloudFolderListener.html#method_getFieldDatum">getFieldDatum()</a></li>

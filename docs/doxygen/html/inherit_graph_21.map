@@ -1,3 +1,11 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_app_storage_disclosure.html" title="Disclose the app&#45;storage folder as ordinary file&#45;system Folder instance instead of only as \OCP\Files..." alt="" coords="5,5,157,32"/>
+<area shape="rect" id="Node000000" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_key_storage_interface.html" title="Key&#45;storage interface." alt="" coords="5,32,238,60"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_abstract_asymmetric_key_storage.html" title="Abstract base providing default implementations." alt="" coords="286,32,514,60"/>
+<area shape="poly" id="edge226_Node000000_Node000001" title=" " alt="" coords="253,43,288,46,283,46,253,48"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_cloud_asymmetric_key_storage.html" title="Key&#45;storage base&#45;class." alt="" coords="562,32,773,60"/>
+<area shape="poly" id="edge227_Node000001_Node000002" title=" " alt="" coords="529,43,564,46,559,46,530,48"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_halite_asymmetric_key_storage.html" title="Key&#45;storage for Halite." alt="" coords="831,5,1044,33"/>
+<area shape="poly" id="edge228_Node000002_Node000003" title=" " alt="" coords="789,31,828,30,833,30,789,37"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_open_s_s_l_asymmetric_key_storage.html" title="Key&#45;storage for OpenSSL backend." alt="" coords="821,57,1054,85"/>
+<area shape="poly" id="edge229_Node000002_Node000004" title=" " alt="" coords="789,55,824,60,818,60,789,60"/>
 </map>

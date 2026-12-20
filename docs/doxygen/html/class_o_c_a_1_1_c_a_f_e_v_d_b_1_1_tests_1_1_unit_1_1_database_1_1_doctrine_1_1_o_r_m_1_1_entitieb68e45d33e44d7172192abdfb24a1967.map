@@ -1,9 +1,9 @@
 <map id="CompositePaymentTest" name="CompositePaymentTest">
-<area shape="rect" id="Node000001" title="Test the Entities\CompositePayment entity." alt="" coords="82,104,243,131"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,83,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,40,150,102,145,105,70,45"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html" title="Finance and bank related stuff." alt="" coords="107,5,218,32"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="165,46,165,105,160,103,161,49"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_transliterator.html" title="Special transliterator for SEPA stuff." alt="" coords="243,5,370,32"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="298,45,286,66,271,82,249,96,224,106,223,101,246,91,268,78,282,62,293,48"/>
+<area shape="rect" id="Node000001" title="Test the Entities\CompositePayment entity." alt="" coords="82,106,256,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,85,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,40,155,104,150,107,72,45"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html" title="Finance and bank related stuff." alt="" coords="109,5,229,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="171,47,171,106,167,104,167,50"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_transliterator.html" title="Special transliterator for SEPA stuff." alt="" coords="253,5,392,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="314,45,302,67,287,84,264,98,239,108,238,103,262,93,283,80,298,64,309,48"/>
 </map>

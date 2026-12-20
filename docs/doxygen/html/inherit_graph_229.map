@@ -1,3 +1,17 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_tool_tips_data_service.html" title="Data provider for the ToolTipsService in order to make loading of that class and constructing it more..." alt="" coords="5,5,148,32"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,136,88,164"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_background_job_1_1_cleanup_expired_downloads.html" title="Cleanup temporary file downloads where the share&#45;link has expired." alt="" coords="136,5,331,33"/>
+<area shape="poly" id="edge790_Node000000_Node000001" title=" " alt="" coords="62,121,92,81,112,61,134,44,163,32,159,35,137,48,116,65,96,84,67,124"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_background_job_1_1_cleanup_files_cache.html" title="Cleanup the files cache in the app&#45;storage." alt="" coords="161,57,306,85"/>
+<area shape="poly" id="edge791_Node000000_Node000002" title=" " alt="" coords="79,125,135,95,173,84,169,87,137,100,83,129"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_background_job_1_1_cleanup_project_events.html" title="Repeating project events may be split into sevaral series." alt="" coords="152,109,315,137"/>
+<area shape="poly" id="edge792_Node000000_Node000003" title=" " alt="" coords="102,139,153,133,149,137,104,144"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_background_job_1_1_cleanup_temporary_files.html" title="Cleanup left&#45;over temporary files from the app&#45;storage." alt="" coords="147,161,320,189"/>
+<area shape="poly" id="edge793_Node000000_Node000004" title=" " alt="" coords="102,155,149,162,144,165,104,160"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_background_job_1_1_lazy_update_geo_coding.html" title="This cannot work ATM as it needs an authenticated user." alt="" coords="149,213,318,241"/>
+<area shape="poly" id="edge794_Node000000_Node000005" title=" " alt="" coords="82,170,137,198,173,212,168,213,135,203,82,175"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_background_job_1_1_update_app_m_times.html" title="Cleanup temporary file downloads where the share&#45;link has expired." alt="" coords="161,265,306,293"/>
+<area shape="poly" id="edge796_Node000000_Node000007" title=" " alt="" coords="65,174,96,214,116,234,137,250,164,265,158,265,134,255,112,238,92,218,63,179"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_background_job_1_1_bulk_update_geo_coding.html" title="Gradually sync with remote geo&#45;coding providers." alt="" coords="379,213,547,241"/>
+<area shape="poly" id="edge795_Node000005_Node000006" title=" " alt="" coords="333,225,381,227,376,227,334,230"/>
 </map>

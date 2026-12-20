@@ -113,6 +113,9 @@ trait WordSplitterServiceTrait
       config: $config,
       clientService: $this->getWordSplitterEndPointStub($splits),
       appName: $this->mockProvider->appName,
+      appLocale: 'de_DE.UTF-8',
+      logger: $this->createStub(\Psr\Log\LoggerInterface::class),
+      notifications: $this->createStub(\OCA\CAFEVDB\Service\WordSplitterNotificationService::class),
     );
   }
 
@@ -128,7 +131,7 @@ trait WordSplitterServiceTrait
    * stub without any expectation is generated, otherwise a mock with the
    * given matcher attached to split().
    *
-   * @return WordSplitterService&\PHPUnit\Framework\MockObject\MockObject|WordSplitterService&\PHPUnit\Framework\MockObject\Stub
+   * @return (WordSplitterService&\PHPUnit\Framework\MockObject\MockObject)|(WordSplitterService&\PHPUnit\Framework\MockObject\Stub)
    */
   private function getWordSplitterServiceMock(
     array $splits = [],

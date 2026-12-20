@@ -1,7 +1,9 @@
 var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_insurance_brokers_test =
 [
+    [ "shortNameFormCases", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_insurance_brokers_test.html#a99c0adee82542237a58e20af34e306b7", null ],
     [ "tearDown", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_insurance_brokers_test.html#a80fe3d17e658907fc75346a0ec9d6fc7", null ],
     [ "testApplyMigrations", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_insurance_brokers_test.html#af8faf4bca12f287ddbffdd4057f4c0f9", null ],
     [ "testRenderList", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_insurance_brokers_test.html#ae9c22f55ccb795ebe220ddcb26b0731e", null ],
+    [ "testShortNameForm", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_insurance_brokers_test.html#a4f26d89e81fc9c678654e77b73650f6b", null ],
     [ "testUnapplyMigrations", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_insurance_brokers_test.html#af37319e2d168dfe0de154e6938af8442", null ]
 ];

@@ -1,5 +1,7 @@
 <map id="fetchName" name="fetchName">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,21,91,48"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html#a3d0963e68bb313b163a73f2803c64600" title="Get name." alt="" coords="139,5,317,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,32,125,34,120,35,92,37"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,57,99,85"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html#a3d0963e68bb313b163a73f2803c64600" title="Get name." alt="" coords="147,5,328,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,60,134,55,129,57,100,65"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html#a179fe9e45e9f741f57b60884957eb2d3" title=" " alt="" coords="181,92,294,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="99,77,168,91,164,93,99,82"/>
 </map>

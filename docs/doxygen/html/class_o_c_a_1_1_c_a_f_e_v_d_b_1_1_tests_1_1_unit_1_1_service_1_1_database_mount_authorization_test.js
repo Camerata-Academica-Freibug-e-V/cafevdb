@@ -1,0 +1,8 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_database_mount_authorization_test =
+[
+    [ "testAuthenticatedMountLookupResolvesEntityManagerFromAppContainer", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_database_mount_authorization_test.html#aeb8cd18bba24ed32aee44e4c363a6305", null ],
+    [ "testAuthorizationPrecedesCredentialRecovery", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_database_mount_authorization_test.html#a7851f4e4b552c3826e044e64031766f4", null ],
+    [ "testFinanceMountDoesNotSynchronizeMandates", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_database_mount_authorization_test.html#a787251baf3903c8aeb1b64bffc669ea1", null ],
+    [ "testMountAuthenticationPrecedesUnavailableMountLookup", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_database_mount_authorization_test.html#a07aca84fa5a4f15befed37640289d607", null ],
+    [ "testOrchestraAdminCanAuthenticateWithoutGeneralFilesystemPermission", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_database_mount_authorization_test.html#a5caf7a4bd2cf218565843603db23ccd0", null ]
+];

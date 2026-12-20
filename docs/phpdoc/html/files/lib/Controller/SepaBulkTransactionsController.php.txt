@@ -24,7 +24,7 @@
 
 namespace OCA\CAFEVDB\Controller;
 
-use Spatie\TypeScriptTransformer\Attributes as TSAttributes;
+use OCA\RotDrop\DevScripts\PhpToTypeScript;
 
 use DateTimeImmutable;
 use InvalidArgumentException;
@@ -47,15 +47,18 @@ use OCA\CAFEVDB\Exceptions;
 use OCA\CAFEVDB\PageRenderer\PMETableViewBase;
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
 use OCA\CAFEVDB\Service\ConfigService;
+use OCA\CAFEVDB\Service\DTO\CalendarEventChangeSet;
+use OCA\CAFEVDB\Service\DTO\CalendarTaskChangeSet;
 use OCA\CAFEVDB\Service\Finance\FinanceService;
 use OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService;
 use OCA\CAFEVDB\Service\ProjectService;
+use OCA\CAFEVDB\Service\VCalendarService;
 
 /** AJAX backend for managing bank bulk transactions. */
-#[TSAttributes\TypeScript]
+#[PhpToTypeScript\Attributes\TypeScript]
 class SepaBulkTransactionsController extends Controller
 {
-  use \OCA\CAFEVDB\Toolkit\Traits\ResponseTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\ResponseTrait;
   use \OCA\CAFEVDB\Traits\ConfigTrait;
   use \OCA\CAFEVDB\Traits\EntityManagerTrait;
 
@@ -432,7 +435,7 @@ class SepaBulkTransactionsController extends Controller
         // In general we do not use non-recurring, but play
         // safe. Mixing recurring and non-recurring debit-notes may
         // lead to errors when submitting the data to the bank.
-        if ($nonRecurring !== ngull && $debitMandate->getNonRecurring() != $nonRecurring) {
+        if ($nonRecurring !== null && $debitMandate->getNonRecurring() != $nonRecurring) {
           throw new Exceptions\EnduserNotificationException(
             $this->l->t(
               'The debit-mandate for a bulk-transaction must either be all recurring or all one-time-only.'
@@ -540,6 +543,8 @@ class SepaBulkTransactionsController extends Controller
         continue;
       }
 
+      // Each transaction's deferred callbacks must share only its own objects.
+      unset($calendarObjects);
       $calendarObjects = [];
 
       $eventData = $this->bulkTransactionService->createSubmissionEventData($bulkTransaction);
@@ -681,9 +686,9 @@ class SepaBulkTransactionsController extends Controller
           ->registerPreCommitAction(
             function() use (
               $bulkTransaction,
+              $summary,
               $description,
               $project,
-              $title,
               &$calendarObjects,
             ) {
               list(
@@ -691,7 +696,7 @@ class SepaBulkTransactionsController extends Controller
               ) = $this->financeService->financeEvent(
                 title: $summary,
                 description: $description,
-                procted: $project,
+                project: $project,
                 start: $bulkTransaction->getPreNotificationDeadline(),
                 alarm: SepaBulkTransactionService::BULK_TRANSACTION_REMINDER_SECONDS,
                 payments: $bulkTransaction->getPayments(),
@@ -759,9 +764,12 @@ class SepaBulkTransactionsController extends Controller
             $related[] = $bulkTransaction->getPreNotificationTaskUid();
           }
           $related = array_filter($related);
-          $changeSet = [ 'related' => [ 'SIBLING' => $related ] ];
           $this->logInfo('RELATIONS ' . print_r($related, true));
           foreach ($calendarObjects as $calendarObject) {
+            $vCalendar = VCalendarService::getVCalendar($calendarObject);
+            $changeSet = isset($vCalendar->VEVENT)
+              ? new CalendarEventChangeSet(related: ['SIBLING' => $related])
+              : new CalendarTaskChangeSet(related: ['SIBLING' => $related]);
             $this->financeService->patchFinanceCalendarEntry($calendarObject, $changeSet);
           }
         });

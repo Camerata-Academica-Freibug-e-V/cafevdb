@@ -37,10 +37,13 @@ var annotated_dup =
           [ "DatabaseMigrate", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_migrate.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_migrate" ],
           [ "DatabaseSanitizers", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_sanitizers.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_sanitizers" ],
           [ "DatabaseStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_storage" ],
+          [ "DatabaseStorageCacheOutbox", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_storage_cache_outbox.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_storage_cache_outbox" ],
+          [ "DebitMandatesSynchronize", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_debit_mandates_synchronize.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_debit_mandates_synchronize" ],
           [ "ExecutiveBoard", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_executive_board.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_executive_board" ],
           [ "FilesScan", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_files_scan.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_files_scan" ],
           [ "GnuCashSetup", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_gnu_cash_setup.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_gnu_cash_setup" ],
           [ "HelloWorld", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_hello_world.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_hello_world" ],
+          [ "ParticipantFieldNames", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_participant_field_names.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_participant_field_names" ],
           [ "ParticipantFolders", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_participant_folders.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_participant_folders" ],
           [ "ProjectEvents", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_project_events.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_project_events" ],
           [ "ProjectFolders", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_project_folders.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_project_folders" ],
@@ -50,6 +53,7 @@ var annotated_dup =
           [ "TooltipsFind", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_tooltips_find.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_tooltips_find" ],
           [ "TooltipsList", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_tooltips_list.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_tooltips_list" ],
           [ "UpdateGeoCodingCache", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_update_geo_coding_cache.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_update_geo_coding_cache" ],
+          [ "UserRecrypt", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_user_recrypt.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_user_recrypt" ],
           [ "WikiOverview", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_wiki_overview.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_wiki_overview" ]
         ] ],
         [ "Common", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common.html", [
@@ -105,7 +109,7 @@ var annotated_dup =
             ] ],
             [ "AddMusiciansResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_add_musicians_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_add_musicians_response" ],
             [ "AddressBook", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_address_book.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_address_book" ],
-            [ "AdminSettingsResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_admin_settings_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_admin_settings_response" ],
+            [ "AdminSettingsResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_admin_settings_response.html", null ],
             [ "AmountResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_amount_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_amount_response" ],
             [ "ApplyMigrationsResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_apply_migrations_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_apply_migrations_response" ],
             [ "AutocompleteGnuCashAccountsResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_autocomplete_gnu_cash_accounts_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_autocomplete_gnu_cash_accounts_response" ],
@@ -119,7 +123,7 @@ var annotated_dup =
             [ "ConfirmFeedback", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_confirm_feedback.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_confirm_feedback" ],
             [ "DownloadsShareResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_downloads_share_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_downloads_share_response" ],
             [ "DuplicateMusiciansResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_duplicate_musicians_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_duplicate_musicians_response" ],
-            [ "EmailFormComposerRequestData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_email_form_composer_request_data.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_email_form_composer_request_data" ],
+            [ "EmailFormComposerRequestData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_email_form_composer_request_data.html", null ],
             [ "EmailFormComposerResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_email_form_composer_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_email_form_composer_response" ],
             [ "EmailFormListContactsResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_email_form_list_contacts_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_email_form_list_contacts_response" ],
             [ "EmailFormRecipientsFilterHistory", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_email_form_recipients_filter_history.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_email_form_recipients_filter_history" ],
@@ -137,7 +141,7 @@ var annotated_dup =
             [ "InstrumentInsuranceValidationResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_instrument_insurance_validation_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_instrument_insurance_validation_response" ],
             [ "InsuranceBrokerValidationResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_insurance_broker_validation_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_insurance_broker_validation_response" ],
             [ "InsuranceRateValidationResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_insurance_rate_validation_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_insurance_rate_validation_response" ],
-            [ "LegacyPageLoaderResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_legacy_page_loader_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_legacy_page_loader_response" ],
+            [ "LegacyPageLoaderResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_legacy_page_loader_response.html", null ],
             [ "MailingListSubscriptionsResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_mailing_list_subscriptions_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_mailing_list_subscriptions_response" ],
             [ "MailMergeResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_mail_merge_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_mail_merge_response" ],
             [ "MessagesResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_messages_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_messages_response" ],
@@ -159,7 +163,9 @@ var annotated_dup =
             [ "ProjectFoldersResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_project_folders_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_project_folders_response" ],
             [ "ProjectOption", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_project_option.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_project_option" ],
             [ "ProjectValidationResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_project_validation_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_project_validation_response" ],
-            [ "ReceivablesStatistics", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_receivables_statistics.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_receivables_statistics" ],
+            [ "ReceivablesStatistics", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_receivables_statistics.html", null ],
+            [ "RecryptionRequest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_recryption_request.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_recryption_request" ],
+            [ "RecryptionRequestsResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_recryption_requests_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_recryption_requests_response" ],
             [ "SepaBankAccount", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_sepa_bank_account.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_sepa_bank_account" ],
             [ "SepaBulkTransactionResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_sepa_bulk_transaction_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_sepa_bulk_transaction_response" ],
             [ "SepaDebitMandate", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_sepa_debit_mandate.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_sepa_debit_mandate" ],
@@ -167,7 +173,7 @@ var annotated_dup =
             [ "SidebarNavigationItem", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_sidebar_navigation_item.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_sidebar_navigation_item" ],
             [ "SimpleSetValueResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_simple_set_value_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_simple_set_value_response" ],
             [ "SpecialProjectsResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_special_projects_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_special_projects_response" ],
-            [ "UnsealedData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_unsealed_data.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_unsealed_data" ],
+            [ "UnsealedData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_unsealed_data.html", null ],
             [ "UploadFileData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_upload_file_data.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_upload_file_data" ],
             [ "UploadFileMetaData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_upload_file_meta_data.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_upload_file_meta_data" ],
             [ "UploadModeTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_upload_mode_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_upload_mode_test" ],
@@ -178,6 +184,7 @@ var annotated_dup =
           [ "AdminSettingsController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_admin_settings_controller.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_admin_settings_controller" ],
           [ "BackgroundJobController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_background_job_controller.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_background_job_controller" ],
           [ "BlogController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_blog_controller.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_blog_controller" ],
+          [ "CloudGroupsController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_cloud_groups_controller.html", null ],
           [ "ConfigCheckController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_config_check_controller.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_config_check_controller" ],
           [ "ContactsController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_contacts_controller.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_contacts_controller" ],
           [ "CryptoController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_crypto_controller.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_crypto_controller" ],
@@ -195,6 +202,7 @@ var annotated_dup =
           [ "MigrationsController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_migrations_controller.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_migrations_controller" ],
           [ "MusiciansController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_musicians_controller.html", null ],
           [ "MusicianValidationController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_musician_validation_controller.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_musician_validation_controller" ],
+          [ "OrchestraSettingsController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_orchestra_settings_controller.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_orchestra_settings_controller" ],
           [ "PersonalSettingsController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_personal_settings_controller.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_personal_settings_controller" ],
           [ "PmeTableController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_pme_table_controller.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_pme_table_controller" ],
           [ "ProblemReportController", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_problem_report_controller.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_problem_report_controller" ],
@@ -269,6 +277,7 @@ var annotated_dup =
                 [ "ChangeLog", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_change_log.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_change_log" ],
                 [ "CompositePayment", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment" ],
                 [ "DatabaseStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage" ],
+                [ "DatabaseStorageCacheChange", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage_cache_change.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage_cache_change" ],
                 [ "DatabaseStorageFile", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage_file.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage_file" ],
                 [ "DatabaseStorageFolder", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage_folder.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage_folder" ],
                 [ "DoctrineMigrationsVersion", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_doctrine_migrations_version.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_doctrine_migrations_version" ],
@@ -298,7 +307,6 @@ var annotated_dup =
                 [ "InsuranceRate", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_insurance_rate.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_insurance_rate" ],
                 [ "Invoice", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice" ],
                 [ "InvoiceItem", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice_item.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice_item" ],
-                [ "LogEntry", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_log_entry.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_log_entry" ],
                 [ "Migration", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_migration.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_migration" ],
                 [ "MissingTranslation", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_missing_translation.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_missing_translation" ],
                 [ "Musician", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician" ],
@@ -329,7 +337,8 @@ var annotated_dup =
                 [ "TranslationLocation", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_translation_location.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_translation_location" ],
                 [ "WebBrowserHistoryData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_web_browser_history_data.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_web_browser_history_data" ],
                 [ "WebBrowserHistoryEntry", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_web_browser_history_entry.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_web_browser_history_entry" ],
-                [ "WebBrowserHistoryState", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_web_browser_history_state.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_web_browser_history_state" ]
+                [ "WebBrowserHistoryState", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_web_browser_history_state.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_web_browser_history_state" ],
+                [ "WopiCredential", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_wopi_credential.html", null ]
               ] ],
               [ "Functions", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_functions.html", [
                 [ "BinToUuid", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_functions_1_1_bin_to_uuid.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_functions_1_1_bin_to_uuid" ],
@@ -353,10 +362,12 @@ var annotated_dup =
                 [ "Transformable", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_transformable.html", [
                   [ "Encryption", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_transformable_1_1_encryption.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_transformable_1_1_encryption" ]
                 ] ],
+                [ "DatabaseStorageTimestampListener", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_database_storage_timestamp_listener.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_database_storage_timestamp_listener" ],
                 [ "DoctrineMigrationsListener", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_doctrine_migrations_listener.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_doctrine_migrations_listener" ],
                 [ "GedmoLoggableListener", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_gedmo_loggable_listener.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_gedmo_loggable_listener" ],
                 [ "GedmoSluggableListener", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_gedmo_sluggable_listener.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_gedmo_sluggable_listener" ],
-                [ "GedmoTranslatableListener", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_gedmo_translatable_listener.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_gedmo_translatable_listener" ]
+                [ "GedmoTranslatableListener", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_gedmo_translatable_listener.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_gedmo_translatable_listener" ],
+                [ "StorageChangeCollector", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_storage_change_collector.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_storage_change_collector" ]
               ] ],
               [ "Mapping", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_mapping.html", [
                 [ "ClassMetadataDecorator", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_mapping_1_1_class_metadata_decorator.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_mapping_1_1_class_metadata_decorator" ],
@@ -466,7 +477,7 @@ var annotated_dup =
           [ "DatabaseEntityExistsException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_entity_exists_exception.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_entity_exists_exception" ],
           [ "DatabaseEntityNotUniqueException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_entity_not_unique_exception.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_entity_not_unique_exception" ],
           [ "DatabaseInconsistentValueException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_inconsistent_value_exception.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_inconsistent_value_exception" ],
-          [ "DatabaseLegacyException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_legacy_exception.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_legacy_exception" ],
+          [ "DatabaseLegacyException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_legacy_exception.html", null ],
           [ "DatabaseMigrationException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_migration_exception.html", null ],
           [ "DatabaseNotConnectedException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_not_connected_exception.html", null ],
           [ "DatabaseReadonlyException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_readonly_exception.html", null ],
@@ -495,9 +506,6 @@ var annotated_dup =
           [ "UndoableRunQueueException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_undoable_run_queue_exception.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_undoable_run_queue_exception" ]
         ] ],
         [ "Legacy", null, [
-          [ "Calendar", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_legacy_1_1_calendar.html", [
-            [ "OC_Calendar_Object", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_legacy_1_1_calendar_1_1_o_c___calendar___object.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_legacy_1_1_calendar_1_1_o_c___calendar___object" ]
-          ] ],
           [ "PhpMyEdit", null, [
             [ "PhpMyEdit", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_legacy_1_1_php_my_edit_1_1_php_my_edit.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_legacy_1_1_php_my_edit_1_1_php_my_edit" ],
             [ "PhpMyEditTimer", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_legacy_1_1_php_my_edit_1_1_php_my_edit_timer.html", null ]
@@ -565,7 +573,18 @@ var annotated_dup =
             [ "Version20260819094146", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819094146.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819094146" ],
             [ "Version20260819094422", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819094422.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819094422" ],
             [ "Version20260819105948", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819105948.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819105948" ],
-            [ "Version20261009150233", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261009150233.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261009150233" ]
+            [ "Version20261009150233", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261009150233.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261009150233" ],
+            [ "Version20261031220000", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261031220000.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261031220000" ],
+            [ "Version20261101120000", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261101120000.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261101120000" ],
+            [ "Version20261118191044", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261118191044.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261118191044" ],
+            [ "Version20261125155000", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261125155000.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261125155000" ],
+            [ "Version20261125161000", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261125161000.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261125161000" ],
+            [ "Version20261127091000", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261127091000.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261127091000" ],
+            [ "Version20261129220000", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261129220000.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261129220000" ],
+            [ "Version20261201014543", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261201014543.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261201014543" ],
+            [ "Version20261202140000", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261202140000.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261202140000" ],
+            [ "Version20261217150000", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261217150000.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261217150000" ],
+            [ "Version20261219140000", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261219140000.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261219140000" ]
           ] ],
           [ "Sanitizers", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_sanitizers.html", [
             [ "AbstractSanitizer", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_sanitizers_1_1_abstract_sanitizer.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_sanitizers_1_1_abstract_sanitizer" ],
@@ -573,14 +592,17 @@ var annotated_dup =
           ] ],
           [ "IMigration", "interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_i_migration.html", "interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_i_migration" ],
           [ "ISanitizer", "interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_i_sanitizer.html", "interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_i_sanitizer" ],
+          [ "ParticipantFieldNameAudit", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_participant_field_name_audit.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_participant_field_name_audit" ],
           [ "SanitizerRegistration", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_sanitizer_registration.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_sanitizer_registration" ]
         ] ],
         [ "Middleware", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware.html", [
           [ "ConfigLockMiddleware", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_config_lock_middleware.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_config_lock_middleware" ],
           [ "ContentSecurityPolicyMiddleware", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_content_security_policy_middleware.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_content_security_policy_middleware" ],
           [ "DebugModeMiddleware", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_debug_mode_middleware.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_debug_mode_middleware" ],
+          [ "ExceptionMiddleware", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_exception_middleware.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_exception_middleware" ],
           [ "GroupMemberMiddleware", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_group_member_middleware.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_group_member_middleware" ],
-          [ "SubAdminMiddleware", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_sub_admin_middleware.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_sub_admin_middleware" ]
+          [ "SubAdminMiddleware", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_sub_admin_middleware.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_sub_admin_middleware" ],
+          [ "WopiTokenMiddleware", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_wopi_token_middleware.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_wopi_token_middleware" ]
         ] ],
         [ "Migration", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration.html", [
           [ "RecordModificationTimes", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_record_modification_times.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_record_modification_times" ],
@@ -588,7 +610,11 @@ var annotated_dup =
           [ "Version060000Date20201001210735", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version060000_date20201001210735.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version060000_date20201001210735" ],
           [ "Version060000Date20201022230000", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version060000_date20201022230000.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version060000_date20201022230000" ],
           [ "Version070000Date20211120104235", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version070000_date20211120104235.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version070000_date20211120104235" ],
-          [ "Version100000Date20260211224447", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version100000_date20260211224447.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version100000_date20260211224447" ]
+          [ "Version100000Date20260211224447", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version100000_date20260211224447.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version100000_date20260211224447" ],
+          [ "Version100100Date20261108223000", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version100100_date20261108223000.html", null ],
+          [ "Version100201Date20261114001000", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version100201_date20261114001000.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version100201_date20261114001000" ],
+          [ "Version100201Date20261118215646", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version100201_date20261118215646.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version100201_date20261118215646" ],
+          [ "Version100202Date20261119091520", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version100202_date20261119091520.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_migration_1_1_version100202_date20261119091520" ]
         ] ],
         [ "Notifications", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_notifications.html", [
           [ "Notifier", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_notifications_1_1_notifier.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_notifications_1_1_notifier" ]
@@ -645,6 +671,10 @@ var annotated_dup =
         ] ],
         [ "Service", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service.html", [
           [ "DTO", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o.html", [
+            [ "CalendarEntryChangeSet", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_calendar_entry_change_set.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_calendar_entry_change_set" ],
+            [ "CalendarEventChangeSet", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_calendar_event_change_set.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_calendar_event_change_set" ],
+            [ "CalendarEventData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_calendar_event_data.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_calendar_event_data" ],
+            [ "CalendarTaskChangeSet", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_calendar_task_change_set.html", null ],
             [ "EventMatrixEvent", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_event_matrix_event.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_event_matrix_event" ],
             [ "EventMatrixRow", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_event_matrix_row.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_event_matrix_row" ],
             [ "EventTimes", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_event_times.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_event_times" ],
@@ -652,13 +682,11 @@ var annotated_dup =
             [ "HumanDateTime", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_human_date_time.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_human_date_time" ]
           ] ],
           [ "Finance", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance.html", [
-            [ "SepaBulkTransactionService", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html", [
-              [ "EventDataDTO", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_1_1_event_data_d_t_o.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_1_1_event_data_d_t_o" ]
-            ] ],
             [ "AbstractReceivablesGenerator", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_abstract_receivables_generator.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_abstract_receivables_generator" ],
             [ "AqBankingBulkTransactionExporter", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_aq_banking_bulk_transaction_exporter.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_aq_banking_bulk_transaction_exporter" ],
             [ "BankAccountValidator", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_bank_account_validator.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_bank_account_validator" ],
             [ "BankAgency", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_bank_agency.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_bank_agency" ],
+            [ "BAVConfiguration", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_b_a_v_configuration.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_b_a_v_configuration" ],
             [ "DoNothingReceivablesGenerator", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_do_nothing_receivables_generator.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_do_nothing_receivables_generator" ],
             [ "FinanceService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service" ],
             [ "GnuCashBulkTransactionBalancingItemsExporter", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_gnu_cash_bulk_transaction_balancing_items_exporter.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_gnu_cash_bulk_transaction_balancing_items_exporter" ],
@@ -672,9 +700,10 @@ var annotated_dup =
             [ "PeriodicReceivablesGenerator", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_periodic_receivables_generator.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_periodic_receivables_generator" ],
             [ "ReceivablesGeneratorFactory", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_receivables_generator_factory.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_receivables_generator_factory" ],
             [ "SepaBulkTransactionService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service" ],
-            [ "SepaTransliterator", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_transliterator.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_transliterator" ]
+            [ "SepaTransliterator", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_transliterator.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_transliterator" ],
+            [ "SepaXmlBulkTransactionExporter", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter" ]
           ] ],
-          [ "IMAP", null, [
+          [ "IMAP", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_m_a_p.html", [
             [ "Address", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_m_a_p_1_1_address.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_m_a_p_1_1_address" ],
             [ "AddressList", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_m_a_p_1_1_address_list.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_m_a_p_1_1_address_list" ],
             [ "IMAPMessage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_m_a_p_1_1_i_m_a_p_message.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_m_a_p_1_1_i_m_a_p_message" ],
@@ -691,15 +720,21 @@ var annotated_dup =
           [ "AuthorizationService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_authorization_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_authorization_service" ],
           [ "ByPassToSService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_by_pass_to_s_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_by_pass_to_s_service" ],
           [ "CalDavService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cal_dav_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cal_dav_service" ],
+          [ "CalendarObjectFactory", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_calendar_object_factory.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_calendar_object_factory" ],
           [ "CardDavService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_card_dav_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_card_dav_service" ],
           [ "CloudAccountsService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_accounts_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_accounts_service" ],
           [ "CloudUserConnectorService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service" ],
+          [ "ClubMemberMandateReconciler", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_reconciler.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_reconciler" ],
+          [ "ClubMemberMandateService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_club_member_mandate_service" ],
           [ "ConfigCheckService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_config_check_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_config_check_service" ],
           [ "ConfigService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_config_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_config_service" ],
+          [ "ConnectorDatabaseCredentials", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_connector_database_credentials.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_connector_database_credentials" ],
           [ "ContactsService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_contacts_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_contacts_service" ],
+          [ "DebitMandatesRefreshService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_debit_mandates_refresh_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_debit_mandates_refresh_service" ],
           [ "DoctrineMigrationsService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_doctrine_migrations_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_doctrine_migrations_service" ],
           [ "DomainNameService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_domain_name_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_domain_name_service" ],
           [ "EmailAddressService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_address_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_address_service" ],
+          [ "EmailTemplateDefaultsService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service" ],
           [ "EncryptionService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service" ],
           [ "ErrorService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_error_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_error_service" ],
           [ "EventsService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_events_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_events_service" ],
@@ -711,31 +746,48 @@ var annotated_dup =
           [ "ImagesService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service" ],
           [ "IMAPService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_m_a_p_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_m_a_p_service" ],
           [ "InstrumentationService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_instrumentation_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_instrumentation_service" ],
+          [ "IProjectGroupService", "interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_project_group_service.html", "interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_project_group_service" ],
+          [ "LostAndFoundDeletionGuard", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_lost_and_found_deletion_guard.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_lost_and_found_deletion_guard" ],
+          [ "LostAndFoundNotificationService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_lost_and_found_notification_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_lost_and_found_notification_service" ],
           [ "MailingListsService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_mailing_lists_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_mailing_lists_service" ],
           [ "MigrationsServiceInterface", "interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_migrations_service_interface.html", "interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_migrations_service_interface" ],
+          [ "MountAuthenticationService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_mount_authentication_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_mount_authentication_service" ],
           [ "MusicianService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_musician_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_musician_service" ],
           [ "OrganizationalRolesService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_organizational_roles_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_organizational_roles_service" ],
+          [ "OrphanTreeService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_orphan_tree_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_orphan_tree_service" ],
+          [ "ParticipantFieldUploadConflictService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_field_upload_conflict_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_field_upload_conflict_service" ],
+          [ "ParticipantFileAuditService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service" ],
+          [ "ParticipantFileRepairService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_repair_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_repair_service" ],
           [ "PhoneNumberService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_phone_number_service" ],
+          [ "ProblemReportGithubService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_problem_report_github_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_problem_report_github_service" ],
+          [ "ProblemReportSanitizer", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_problem_report_sanitizer.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_problem_report_sanitizer" ],
           [ "ProblemReportService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_problem_report_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_problem_report_service" ],
           [ "ProgressStatusService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_progress_status_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_progress_status_service" ],
+          [ "ProjectGroupServiceAdapter", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_group_service_adapter.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_group_service_adapter" ],
           [ "ProjectParticipantFieldsService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_participant_fields_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_participant_fields_service" ],
           [ "ProjectService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service" ],
           [ "Registration", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_registration.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_registration" ],
           [ "SentEmailsService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_sent_emails_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_sent_emails_service" ],
           [ "ToolTipsDataService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_tool_tips_data_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_tool_tips_data_service" ],
           [ "ToolTipsService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_tool_tips_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_tool_tips_service" ],
-          [ "UserEncryptionService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_user_encryption_service.html", null ],
+          [ "UserEncryptionService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_user_encryption_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_user_encryption_service" ],
           [ "VCalendarService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service" ],
           [ "WebPagesRPC", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_web_pages_r_p_c.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_web_pages_r_p_c" ],
           [ "WikiRPC", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wiki_r_p_c.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wiki_r_p_c" ],
+          [ "WopiCredentialStore", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_credential_store.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_credential_store" ],
+          [ "WopiCredentialsViewService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_credentials_view_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_credentials_view_service" ],
+          [ "WopiRequestService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_request_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_request_service" ],
+          [ "WopiTokenService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_token_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_token_service" ],
+          [ "WordSplitterNotificationService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_notification_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_notification_service" ],
           [ "WordSplitterService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service" ]
         ] ],
         [ "Settings", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings.html", [
           [ "Admin", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin" ],
-          [ "AdminInitialState", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin_initial_state.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin_initial_state" ],
+          [ "AdminInitialState", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin_initial_state.html", null ],
           [ "AdminSection", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin_section.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin_section" ],
           [ "ConfigConstants", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_config_constants.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_config_constants" ],
           [ "OldSettingsKeys", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_old_settings_keys.html", null ],
+          [ "OrchestraSettingsInitialState", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_orchestra_settings_initial_state.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_orchestra_settings_initial_state" ],
           [ "Personal", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_personal.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_personal" ],
           [ "PersonalForm", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_personal_form.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_personal_form" ],
           [ "PersonalSection", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_personal_section.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_personal_section" ]
@@ -744,11 +796,15 @@ var annotated_dup =
           [ "Database", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database.html", [
             [ "AbstractReadMeFactory", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_abstract_read_me_factory.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_abstract_read_me_factory" ],
             [ "BankTransactionsStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_bank_transactions_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_bank_transactions_storage" ],
+            [ "CacheNotifier", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_cache_notifier.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_cache_notifier" ],
+            [ "CacheReconciliationConflictException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_cache_reconciliation_conflict_exception.html", null ],
+            [ "DebitMandatesStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage" ],
             [ "DonationReceiptsStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_donation_receipts_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_donation_receipts_storage" ],
             [ "EmptyDirectoryNode", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_empty_directory_node.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_empty_directory_node" ],
             [ "Factory", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_factory.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_factory" ],
             [ "InMemoryFileNode", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node" ],
             [ "InvoicesStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage" ],
+            [ "LostAndFoundStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_lost_and_found_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_lost_and_found_storage" ],
             [ "MountProvider", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_mount_provider.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_mount_provider" ],
             [ "ProjectBalanceSupportingDocumentsStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_balance_supporting_documents_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_balance_supporting_documents_storage" ],
             [ "ProjectParticipantsStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_participants_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_participants_storage" ],
@@ -757,7 +813,9 @@ var annotated_dup =
             [ "Registration", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_registration.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_registration" ],
             [ "SkeletonReadMeFactory", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_skeleton_read_me_factory.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_skeleton_read_me_factory" ],
             [ "Storage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage" ],
-            [ "TaxExemptionNoticesStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_tax_exemption_notices_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_tax_exemption_notices_storage" ]
+            [ "TaxExemptionNoticesStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_tax_exemption_notices_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_tax_exemption_notices_storage" ],
+            [ "UnavailableCache", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_unavailable_cache.html", null ],
+            [ "UnavailableMount", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_unavailable_mount.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_unavailable_mount" ]
           ] ],
           [ "AppStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_app_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_app_storage" ],
           [ "DatabaseStorageUtil", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_storage_util.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_storage_util" ],
@@ -765,7 +823,30 @@ var annotated_dup =
           [ "UserStorage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_user_storage.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_user_storage" ]
         ] ],
         [ "Tests", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests.html", [
+          [ "Fixtures", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_fixtures.html", [
+            [ "DebitMandatesWorkerProvider", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_fixtures_1_1_debit_mandates_worker_provider.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_fixtures_1_1_debit_mandates_worker_provider" ],
+            [ "DebitMandatesWorkerTestCase", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_fixtures_1_1_debit_mandates_worker_test_case.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_fixtures_1_1_debit_mandates_worker_test_case" ]
+          ] ],
+          [ "ScopedDoctrine", null, [
+            [ "ScopedDoctrineEntity", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_scoped_doctrine_1_1_scoped_doctrine_entity.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_scoped_doctrine_1_1_scoped_doctrine_entity" ]
+          ] ],
+          [ "Integration", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration.html", [
+            [ "AuthenticatedDebitMandateMountTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_authenticated_debit_mandate_mount_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_authenticated_debit_mandate_mount_test" ],
+            [ "AuthenticatedMountMockProvider", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_authenticated_mount_mock_provider.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_authenticated_mount_mock_provider" ],
+            [ "DatabaseStorageTimestampTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test" ],
+            [ "FileDataTimestampTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_file_data_timestamp_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_file_data_timestamp_test" ],
+            [ "ParticipantFieldNamesCommandTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_field_names_command_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_field_names_command_test" ],
+            [ "ParticipantFileAuditServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_file_audit_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_file_audit_service_test" ]
+          ] ],
           [ "Unit", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit.html", [
+            [ "AppInfo", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_app_info.html", [
+              [ "ApplicationTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_app_info_1_1_application_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_app_info_1_1_application_test" ]
+            ] ],
+            [ "Command", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command.html", [
+              [ "DatabaseStorageTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_database_storage_test" ],
+              [ "DebitMandatesSynchronizeTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_debit_mandates_synchronize_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_debit_mandates_synchronize_test" ],
+              [ "UserRecryptTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_user_recrypt_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_command_1_1_user_recrypt_test" ]
+            ] ],
             [ "Common", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common.html", [
               [ "AbstractUndoableTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_abstract_undoable_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_abstract_undoable_test" ],
               [ "CamelCaseStringTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_camel_case_string_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_camel_case_string_test" ],
@@ -774,7 +855,6 @@ var annotated_dup =
               [ "GenericUndoableTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_generic_undoable_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_generic_undoable_test" ],
               [ "Html2TextTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_html2_text_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_html2_text_test" ],
               [ "NumberFormatterTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_number_formatter_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_number_formatter_test" ],
-              [ "RationalNumberTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_rational_number_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_rational_number_test" ],
               [ "TransliteratorTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_transliterator_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_transliterator_test" ],
               [ "UndoableRunQueueTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_undoable_run_queue_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_undoable_run_queue_test" ],
               [ "UtilTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_util_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_common_1_1_util_test" ]
@@ -824,6 +904,7 @@ var annotated_dup =
               [ "AdminSettingsControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_admin_settings_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_admin_settings_controller_test" ],
               [ "BackgroundJobControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_background_job_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_background_job_controller_test" ],
               [ "BlogControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_blog_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_blog_controller_test" ],
+              [ "CloudGroupsControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_cloud_groups_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_cloud_groups_controller_test" ],
               [ "ConfigCheckControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_config_check_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_config_check_controller_test" ],
               [ "ContactsControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_contacts_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_contacts_controller_test" ],
               [ "CryptoControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_crypto_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_crypto_controller_test" ],
@@ -836,8 +917,11 @@ var annotated_dup =
               [ "EnumSharedCalendarUriTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_enum_shared_calendar_uri_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_enum_shared_calendar_uri_test" ],
               [ "InstrumentInsuranceControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_instrument_insurance_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_instrument_insurance_controller_test" ],
               [ "MailingListsControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_mailing_lists_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_mailing_lists_controller_test" ],
+              [ "MigrationsControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_migrations_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_migrations_controller_test" ],
               [ "MusiciansControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_musicians_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_musicians_controller_test" ],
               [ "MusicianValidationControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_musician_validation_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_musician_validation_controller_test" ],
+              [ "OrchestraSettingsAuthorizationTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_authorization_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_authorization_test" ],
+              [ "OrchestraSettingsControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_controller_test" ],
               [ "PersonalSettingsControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_personal_settings_controller_test.html", null ],
               [ "ProblemReportControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_problem_report_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_problem_report_controller_test" ],
               [ "ProgressStatusControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_progress_status_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_progress_status_controller_test" ],
@@ -846,6 +930,7 @@ var annotated_dup =
               [ "ProjectParticipantsControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_project_participants_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_project_participants_controller_test" ],
               [ "ProjectsControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_projects_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_projects_controller_test" ],
               [ "ProjectWebPagesControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_project_web_pages_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_project_web_pages_controller_test" ],
+              [ "RecryptionRequestTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_recryption_request_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_recryption_request_test" ],
               [ "SepaBulkTransactionsControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_bulk_transactions_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_bulk_transactions_controller_test" ],
               [ "SepaDebitMandatesControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_debit_mandates_controller_test" ],
               [ "ToolTipsControllerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_tool_tips_controller_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_tool_tips_controller_test" ],
@@ -874,34 +959,54 @@ var annotated_dup =
                     [ "DatabaseStorageFolderTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entitie085b4780c66daaff97a37602acf273d9.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entitie085b4780c66daaff97a37602acf273d9" ],
                     [ "EncryptedFileTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_encrypted_file_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_encrypted_file_test" ],
                     [ "InstrumentInstrumentFamilyTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entitiec1f6382cf8c718ba18d518f75948d91f.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entitiec1f6382cf8c718ba18d518f75948d91f" ],
+                    [ "InsuranceBrokerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_insurance_broker_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_insurance_broker_test" ],
                     [ "ProjectParticipantFieldDatumTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entitiedcb14ed77267e2e196739be35c28a3b1.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entitiedcb14ed77267e2e196739be35c28a3b1" ],
                     [ "SepaBulkTransactionTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entitie7f3a2e7ed3f70d93d24b4d1f4fdef01b.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entitie7f3a2e7ed3f70d93d24b4d1f4fdef01b" ]
+                  ] ],
+                  [ "Listeners", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners.html", [
+                    [ "StorageChangeCollectorTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listene295f4294daba27e81ca2bd52c5bdf2e1.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listene295f4294daba27e81ca2bd52c5bdf2e1" ]
                   ] ],
                   [ "Repositories", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories.html", [
                     [ "InstrumentsRepositoryTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_reposit1132fabd1af78cd2270adb58bfea5b80.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_reposit1132fabd1af78cd2270adb58bfea5b80" ]
                   ] ],
                   [ "Traits", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits.html", [
                     [ "AutoIncrementTraitTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits_1_1_auto_increment_trait_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits_1_1_auto_increment_trait_test" ],
-                    [ "DateTimeTraitTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits_1_1_date_time_trait_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits_1_1_date_time_trait_test" ],
-                    [ "TestClass", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits_1_1_test_class.html", null ]
+                    [ "TestClass", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits_1_1_test_class.html", null ],
+                    [ "OtherDateTime", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits_1_1_other_date_time.html", null ],
+                    [ "OtherDateTimeImmutable", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits_1_1_other_date_time_immutable.html", null ],
+                    [ "DateTimeTraitTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits_1_1_date_time_trait_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_traits_1_1_date_time_trait_test" ]
                   ] ]
                 ] ]
               ] ],
-              [ "EntityManagerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_entity_manager_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_entity_manager_test" ]
+              [ "EntityManagerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_entity_manager_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_entity_manager_test" ],
+              [ "OfflineEntityManagerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_offline_entity_manager_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_offline_entity_manager_test" ]
+            ] ],
+            [ "EmailForm", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_email_form.html", [
+              [ "EnumGlobalSubstitutionKeyTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_email_form_1_1_enum_global_substitution_key_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_email_form_1_1_enum_global_substitution_key_test" ],
+              [ "EnumMemberSubstitutionKeyTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_email_form_1_1_enum_member_substitution_key_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_email_form_1_1_enum_member_substitution_key_test" ],
+              [ "InvoiceComposerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_email_form_1_1_invoice_composer_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_email_form_1_1_invoice_composer_test" ],
+              [ "StatusPageTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_email_form_1_1_status_page_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_email_form_1_1_status_page_test" ]
             ] ],
             [ "Exceptions", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_exceptions.html", [
               [ "UndoableRunQueueExceptionTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_exceptions_1_1_undoable_run_queue_exception_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_exceptions_1_1_undoable_run_queue_exception_test" ]
             ] ],
             [ "Listener", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener.html", [
-              [ "ContactsCardEventListenerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_contacts_card_event_listener_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_contacts_card_event_listener_test" ]
+              [ "ContactsCardEventListenerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_contacts_card_event_listener_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_contacts_card_event_listener_test" ],
+              [ "DatabaseStorageFileEntityListenerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_database_storage_file_entity_listener_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_database_storage_file_entity_listener_test" ],
+              [ "ParticipantFieldCloudFolderListenerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_participant_field_cloud_folder_listener_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_participant_field_cloud_folder_listener_test" ],
+              [ "SubAdminEventListenerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_sub_admin_event_listener_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_sub_admin_event_listener_test" ]
             ] ],
             [ "Maintenance", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance.html", [
               [ "Migrations", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations.html", [
-                [ "EventsServicePersistenceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_events_service_persistence_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_events_service_persistence_test" ],
+                [ "BlogReplyColumnMigrationTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_blog_reply_column_migration_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_blog_reply_column_migration_test" ],
+                [ "DryRunHooksTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_dry_run_hooks_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_dry_run_hooks_test" ],
                 [ "Version20260131090857Test", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20260131090857_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20260131090857_test" ],
-                [ "Version20260206193722Test", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20260206193722_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20260206193722_test" ]
+                [ "Version20260206193722Test", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20260206193722_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20260206193722_test" ],
+                [ "Version20261118191044Test", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261118191044_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261118191044_test" ],
+                [ "Version20261129220000Test", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261129220000_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261129220000_test" ],
+                [ "Version20261217150000Test", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261217150000_test" ],
+                [ "Version20261219140000Test", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261219140000_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_1_1_version20261219140000_test" ]
               ] ],
-              [ "ApplicationTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_application_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_application_test" ],
               [ "MigrationsTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_maintenance_1_1_migrations_test" ]
             ] ],
             [ "PageRenderer", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer.html", [
@@ -911,6 +1016,7 @@ var annotated_dup =
               [ "InstrumentFamiliesTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_instrument_families_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_instrument_families_test" ],
               [ "InstrumentInsurancesTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_instrument_insurances_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_instrument_insurances_test" ],
               [ "InstrumentsTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_instruments_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_instruments_test" ],
+              [ "InstrumentsTraitTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_instruments_trait_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_instruments_trait_test" ],
               [ "InsuranceBrokersTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_insurance_brokers_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_insurance_brokers_test" ],
               [ "InsuranceRatesTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_insurance_rates_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_insurance_rates_test" ],
               [ "InvoicesTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_invoices_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_invoices_test" ],
@@ -926,40 +1032,82 @@ var annotated_dup =
               [ "TaxExemptionNoticesTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_tax_exemption_notices_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_page_renderer_1_1_tax_exemption_notices_test" ]
             ] ],
             [ "Service", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service.html", [
+              [ "DTO", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_d_t_o.html", [
+                [ "CalendarEventChangeSetTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_d_t_o_1_1_calendar_event_change_set_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_d_t_o_1_1_calendar_event_change_set_test" ]
+              ] ],
               [ "Finance", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance.html", [
-                [ "SepaBulkTransactionService", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html", [
-                  [ "EventDataDTOTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_bulk_transacti3005891a2a5438e9904ea5e5a51f67ea.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_bulk_transacti3005891a2a5438e9904ea5e5a51f67ea" ]
-                ] ],
                 [ "AqBankingBulkTransactionExporterTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_aq_banking_bulk_transaction_exporter_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_aq_banking_bulk_transaction_exporter_test" ],
+                [ "BankAccountValidatorTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_bank_account_validator_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_bank_account_validator_test" ],
+                [ "BAVConfigurationTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_b_a_v_configuration_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_b_a_v_configuration_test" ],
                 [ "FinanceServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_finance_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_finance_service_test" ],
                 [ "GnuCashConnectorServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_gnu_cash_connector_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_gnu_cash_connector_service_test" ],
                 [ "SepaBulkTransactionServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_test" ],
-                [ "SepaTransliteratorTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_transliterator_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_transliterator_test" ]
+                [ "SepaTransliteratorTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_transliterator_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_transliterator_test" ],
+                [ "SepaXmlBulkTransactionExporterTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter_test" ]
               ] ],
               [ "L10N", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_l10_n.html", [
                 [ "BiDirectionalL10NTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_l10_n_1_1_bi_directional_l10_n_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_l10_n_1_1_bi_directional_l10_n_test" ]
               ] ],
               [ "ByPassToSServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_by_pass_to_s_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_by_pass_to_s_service_test" ],
+              [ "CalendarObjectFactoryTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_calendar_object_factory_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_calendar_object_factory_test" ],
               [ "CalendarObjects", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_calendar_objects.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_calendar_objects" ],
               [ "CloudAccountsServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_cloud_accounts_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_cloud_accounts_service_test" ],
               [ "CloudUserConnectorServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_cloud_user_connector_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_cloud_user_connector_service_test" ],
+              [ "ClubMemberMandateReconcilerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_club_member_mandate_reconciler_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_club_member_mandate_reconciler_test" ],
               [ "ConfigServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_config_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_config_service_test" ],
+              [ "ConnectorDatabaseCredentialsTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_connector_database_credentials_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_connector_database_credentials_test" ],
               [ "ContactsServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_contacts_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_contacts_service_test" ],
+              [ "DatabaseMountAuthorizationTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_database_mount_authorization_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_database_mount_authorization_test" ],
+              [ "DebitMandatesRefreshServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_debit_mandates_refresh_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_debit_mandates_refresh_service_test" ],
               [ "DoctrineMigrationsServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_doctrine_migrations_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_doctrine_migrations_service_test" ],
               [ "DomainNameServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_domain_name_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_domain_name_service_test" ],
+              [ "EncryptionServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_encryption_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_encryption_service_test" ],
+              [ "EventsServiceCalendarChangeSetTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_events_service_calendar_change_set_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_events_service_calendar_change_set_test" ],
               [ "EventsServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_events_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_events_service_test" ],
               [ "HistoryServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_history_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_history_service_test" ],
               [ "InstrumentationServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_instrumentation_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_instrumentation_service_test" ],
+              [ "IssuedWopiMapper", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_issued_wopi_mapper.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_issued_wopi_mapper" ],
+              [ "IssuedWopiToken", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_issued_wopi_token.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_issued_wopi_token" ],
+              [ "LegacyWopiCredentialMigrationTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_legacy_wopi_credential_migration_test" ],
+              [ "LostAndFoundDeletionGuardTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_lost_and_found_deletion_guard_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_lost_and_found_deletion_guard_test" ],
+              [ "LostAndFoundNotificationServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_lost_and_found_notification_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_lost_and_found_notification_service_test" ],
               [ "MailingListsServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_mailing_lists_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_mailing_lists_service_test" ],
+              [ "MountAuthenticationServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_mount_authentication_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_mount_authentication_service_test" ],
+              [ "MountTestWopi", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_mount_test_wopi.html", null ],
+              [ "MountTestWopiMapper", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_mount_test_wopi_mapper.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_mount_test_wopi_mapper" ],
+              [ "OrphanTreeServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_orphan_tree_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_orphan_tree_service_test" ],
+              [ "ParticipantFieldUploadConflictServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_participant_field_upload_conflict_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_participant_field_upload_conflict_service_test" ],
+              [ "ParticipantFileAuditServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_participant_file_audit_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_participant_file_audit_service_test" ],
+              [ "ParticipantFileRepairServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_participant_file_repair_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_participant_file_repair_service_test" ],
+              [ "ProblemReportGithubServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_problem_report_github_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_problem_report_github_service_test" ],
+              [ "ProblemReportSanitizerTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_problem_report_sanitizer_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_problem_report_sanitizer_test" ],
               [ "ProgressStatusServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_progress_status_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_progress_status_service_test" ],
               [ "ProjectParticipantFieldsServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_participant_fields_service_test" ],
               [ "ProjectServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_project_service_test" ],
+              [ "RequestTestWopiMiddleware", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_request_test_wopi_middleware.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_request_test_wopi_middleware" ],
+              [ "TokenDocumentControllerFixture", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_token_document_controller_fixture.html", null ],
+              [ "UserEncryptionServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_user_encryption_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_user_encryption_service_test" ],
+              [ "UserSqlSettingsAuthorizationTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_user_sql_settings_authorization_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_user_sql_settings_authorization_test" ],
+              [ "WopiCredentialMigrationTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credential_migration_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credential_migration_test" ],
+              [ "WopiCredentialStoreTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credential_store_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credential_store_test" ],
+              [ "WopiCredentialsViewServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credentials_view_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_credentials_view_service_test" ],
+              [ "WopiRequestServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_request_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_request_service_test" ],
+              [ "WopiTokenMiddlewareTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_token_middleware_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_token_middleware_test" ],
+              [ "WopiTokenServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_token_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_wopi_token_service_test" ],
               [ "WordSplitterServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_word_splitter_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_word_splitter_service_test" ]
             ] ],
             [ "Settings", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings.html", [
-              [ "AdminInitialStateTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_admin_initial_state_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_admin_initial_state_test" ]
+              [ "AdminInitialStateTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_admin_initial_state_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_admin_initial_state_test" ],
+              [ "OrchestraSettingsInitialStateTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_orchestra_settings_initial_state_test" ],
+              [ "PersonalFormTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_personal_form_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_settings_1_1_personal_form_test" ]
             ] ],
             [ "Storage", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage.html", [
+              [ "Database", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database.html", [
+                [ "FinancialDocumentStorageLookupTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_financial_document_storage_lookup_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_financial_document_storage_lookup_test" ],
+                [ "InvoicesStorageTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_invoices_storage_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_invoices_storage_test" ],
+                [ "LostAndFoundStorageTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_lost_and_found_storage_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_lost_and_found_storage_test" ],
+                [ "UnavailableMountTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_unavailable_mount_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_unavailable_mount_test" ]
+              ] ],
               [ "UserStorageTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_user_storage_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_user_storage_test" ]
             ] ],
             [ "Toolkit", null, [
@@ -967,8 +1115,9 @@ var annotated_dup =
                 [ "DecimalRationalMonetaryTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_common_1_1_decimal_rational_monetary_test.html", null ],
                 [ "DecimalRationalP2S2Test", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_common_1_1_decimal_rational_p2_s2_test.html", null ],
                 [ "DecimalRationalP4S4Test", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_common_1_1_decimal_rational_p4_s4_test.html", null ],
+                [ "DecimalRationalTestClass", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_common_1_1_decimal_rational_test_class.html", null ],
                 [ "DecimalRationalTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_common_1_1_decimal_rational_test.html", null ],
-                [ "DecimalRationalTestClass", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_common_1_1_decimal_rational_test_class.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_common_1_1_decimal_rational_test_class" ]
+                [ "RationalNumberTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_common_1_1_rational_number_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_common_1_1_rational_number_test" ]
               ] ],
               [ "Doctrine", null, [
                 [ "DBAL", null, [
@@ -976,9 +1125,9 @@ var annotated_dup =
                     [ "DecimalRationalMonetaryTypeTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_68e75e785239919efbd499688c4755ef.html", null ],
                     [ "DecimalRationalP2S2TypeTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_0451d1ee3c87a2e31d22a7f6e5014634.html", null ],
                     [ "DecimalRationalP4S4TypeTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_7000cc897e10fb7c7143dd86cf235fe1.html", null ],
-                    [ "DecimalRationalTestClass", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_test_class.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_test_class" ],
-                    [ "DecimalRationalTypeTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_type_test.html", null ],
-                    [ "DecimalRationalTypeTestClass", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_96c6acf187b90b01956b24a60558851c.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_96c6acf187b90b01956b24a60558851c" ]
+                    [ "DecimalRationalTestClass", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_test_class.html", null ],
+                    [ "DecimalRationalTypeTestClass", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_96c6acf187b90b01956b24a60558851c.html", null ],
+                    [ "DecimalRationalTypeTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_type_test.html", null ]
                   ] ]
                 ] ],
                 [ "ORM", null, [
@@ -1001,231 +1150,31 @@ var annotated_dup =
                 [ "AppInfoServiceTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_service_1_1_app_info_service_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_service_1_1_app_info_service_test" ]
               ] ],
               [ "Traits", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits.html", [
+                [ "TestAppNameTraitClass", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_test_app_name_trait_class.html", null ],
                 [ "AppNameTraitTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_app_name_trait_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_app_name_trait_test" ],
                 [ "BackedEnumTraitTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_backed_enum_trait_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_backed_enum_trait_test" ],
-                [ "DateTimeTraitTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_date_time_trait_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_date_time_trait_test" ],
-                [ "EnumGlobalSubstitutionKeyTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_enum_global_substitution_key_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_enum_global_substitution_key_test" ],
-                [ "EnumMemberSubstitutionKeyTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_enum_member_substitution_key_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_enum_member_substitution_key_test" ],
-                [ "TestAppNameTraitClass", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_test_app_name_trait_class.html", null ],
                 [ "TestClass", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_test_class.html", null ],
+                [ "OtherDateTime", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_other_date_time.html", null ],
+                [ "OtherDateTimeImmutable", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_other_date_time_immutable.html", null ],
+                [ "DateTimeTraitTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_date_time_trait_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_date_time_trait_test" ],
                 [ "TranslatableEnumTraitTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_translatable_enum_trait_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_toolkit_1_1_traits_1_1_translatable_enum_trait_test" ]
               ] ]
             ] ],
             [ "Traits", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_traits.html", [
               [ "AppConfigTraitTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_traits_1_1_app_config_trait_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_traits_1_1_app_config_trait_test" ],
-              [ "ContactsTraitTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_traits_1_1_contacts_trait_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_traits_1_1_contacts_trait_test" ],
-              [ "Instance", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_traits_1_1_instance.html", null ]
+              [ "Instance", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_traits_1_1_instance.html", null ],
+              [ "ContactsTraitTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_traits_1_1_contacts_trait_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_traits_1_1_contacts_trait_test" ]
             ] ],
             [ "ArtifactsTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_artifacts_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_artifacts_test" ],
-            [ "InvoicesStorageTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_invoices_storage_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_invoices_storage_test" ]
+            [ "MockProviderTest", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_mock_provider_test.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_mock_provider_test" ]
           ] ],
           [ "MockProvider", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_mock_provider.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_mock_provider" ]
         ] ],
-        [ "Toolkit", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit.html", [
-          [ "AppInfo", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_app_info.html", [
-            [ "AbstractApplication", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_app_info_1_1_abstract_application.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_app_info_1_1_abstract_application" ]
-          ] ],
-          [ "Attributes", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_attributes.html", [
-            [ "DoNotCatchExceptions", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_attributes_1_1_do_not_catch_exceptions.html", null ]
-          ] ],
-          [ "Backend", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_backend.html", [
-            [ "ArchiveBackend", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_backend_1_1_archive_backend.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_backend_1_1_archive_backend" ],
-            [ "ArchiveFormats", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_backend_1_1_archive_formats.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_backend_1_1_archive_formats" ]
-          ] ],
-          [ "Common", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_common.html", [
-            [ "AbstractDecimalRational", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_common_1_1_abstract_decimal_rational.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_common_1_1_abstract_decimal_rational" ],
-            [ "DecimalRationalMonetary", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_common_1_1_decimal_rational_monetary.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_common_1_1_decimal_rational_monetary" ],
-            [ "DecimalRationalP2S2", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_common_1_1_decimal_rational_p2_s2.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_common_1_1_decimal_rational_p2_s2" ],
-            [ "DecimalRationalP4S4", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_common_1_1_decimal_rational_p4_s4.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_common_1_1_decimal_rational_p4_s4" ],
-            [ "RationalNumber", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_common_1_1_rational_number.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_common_1_1_rational_number" ]
-          ] ],
-          [ "Console", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_console.html", [
-            [ "ConsoleOutput", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_console_1_1_console_output.html", null ]
-          ] ],
-          [ "Doctrine", null, [
-            [ "DBAL", null, [
-              [ "Types", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types.html", [
-                [ "AbstractDecimalRationalType", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_abstract_decimal_rational_type.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_abstract_decimal_rational_type" ],
-                [ "ArrayType", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_array_type.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_array_type" ],
-                [ "DecimalRationalMonetaryType", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_monetary_type.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_monetary_type" ],
-                [ "DecimalRationalP2S2Type", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_p2_s2_type.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_p2_s2_type" ],
-                [ "DecimalRationalP4S4Type", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_p4_s4_type.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_p4_s4_type" ],
-                [ "UuidType", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_uuid_type.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_uuid_type" ]
-              ] ]
-            ] ],
-            [ "ORM", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m.html", [
-              [ "EntitySerializer", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer.html", [
-                [ "CollectionEntityReference", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_collection_entity_reference.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_collection_entity_reference" ],
-                [ "EntityArrayAdapter", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_array_adapter.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_array_adapter" ],
-                [ "EntityReference", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_reference.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_reference" ],
-                [ "EntityReferenceCollection", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_reference_collection.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_reference_collection" ],
-                [ "EntityReferenceIdentifier", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_reference_identifier.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_reference_identifier" ],
-                [ "EntityResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_response" ],
-                [ "EntitySerializer", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_serializer.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_serializer" ]
-              ] ],
-              [ "AbstractEntityManager", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_abstract_entity_manager.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_abstract_entity_manager" ],
-              [ "Constants", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_constants.html", null ],
-              [ "EntityRepository", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_repository.html", null ],
-              [ "SingleEntityNamespaceManager", "interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_single_entity_namespace_manager.html", "interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_single_entity_namespace_manager" ]
-            ] ]
-          ] ],
-          [ "DTO", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_d_t_o.html", [
-            [ "AbstractDTO", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_d_t_o_1_1_abstract_d_t_o.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_d_t_o_1_1_abstract_d_t_o" ],
-            [ "AbstractResponseDTO", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_d_t_o_1_1_abstract_response_d_t_o.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_d_t_o_1_1_abstract_response_d_t_o" ],
-            [ "LegacyFileInfo", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_d_t_o_1_1_legacy_file_info.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_d_t_o_1_1_legacy_file_info" ]
-          ] ],
-          [ "Exceptions", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions.html", [
-            [ "ArchiveCannotOpenException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_archive_cannot_open_exception.html", null ],
-            [ "ArchiveException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_archive_exception.html", null ],
-            [ "ArchiveNotOpenException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_archive_not_open_exception.html", null ],
-            [ "ArchiveTooLargeException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_archive_too_large_exception.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_archive_too_large_exception" ],
-            [ "AuthorizationException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_authorization_exception.html", null ],
-            [ "DatabaseEntityException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_database_entity_exception.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_database_entity_exception" ],
-            [ "DatabaseEntityNotFoundException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_database_entity_not_found_exception.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_database_entity_not_found_exception" ],
-            [ "DatabaseException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_database_exception.html", null ],
-            [ "DatabaseMissingIdentifierException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_database_missing_identifier_exception.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_database_missing_identifier_exception" ],
-            [ "EnduserNotificationException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_enduser_notification_exception.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_enduser_notification_exception" ],
-            [ "EntitySerializationException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_entity_serialization_exception.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_entity_serialization_exception" ],
-            [ "Exception", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_exception.html", null ],
-            [ "PhpSessionException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_php_session_exception.html", null ],
-            [ "SessionStillOpenException", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_session_still_open_exception.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_exceptions_1_1_session_still_open_exception" ]
-          ] ],
-          [ "Listener", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_listener.html", [
-            [ "BeforeMessageLoggedEventListener", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_listener_1_1_before_message_logged_event_listener.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_listener_1_1_before_message_logged_event_listener" ]
-          ] ],
-          [ "Middleware", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_middleware.html", [
-            [ "ExceptionMiddleware", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_middleware_1_1_exception_middleware.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_middleware_1_1_exception_middleware" ]
-          ] ],
-          [ "Response", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_response.html", [
-            [ "HttpStatus", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_response_1_1_http_status.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_response_1_1_http_status" ],
-            [ "PreRenderedTemplateResponse", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_response_1_1_pre_rendered_template_response.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_response_1_1_pre_rendered_template_response" ]
-          ] ],
-          [ "Service", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service.html", [
-            [ "ArchiveService", "namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_archive_service.html", [
-              [ "ArchiveInfo", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_archive_service_1_1_archive_info.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_archive_service_1_1_archive_info" ]
-            ] ],
-            [ "AnyToPdf", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_any_to_pdf.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_any_to_pdf" ],
-            [ "AppInfoService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_app_info_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_app_info_service" ],
-            [ "AppPasswordService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_app_password_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_app_password_service" ],
-            [ "AppStorageDisclosure", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_app_storage_disclosure.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_app_storage_disclosure" ],
-            [ "ArchiveService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_archive_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_archive_service" ],
-            [ "ExecutableFinder", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_executable_finder.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_executable_finder" ],
-            [ "GroupFoldersServiceNC32", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_group_folders_service_n_c32.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_group_folders_service_n_c32" ],
-            [ "GroupFoldersServicePreNC32", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_group_folders_service_pre_n_c32.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_group_folders_service_pre_n_c32" ],
-            [ "MimeTypeService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_mime_type_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_mime_type_service" ],
-            [ "RequestService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_request_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_request_service" ],
-            [ "SimpleSharingService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_simple_sharing_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_simple_sharing_service" ],
-            [ "UserScopeService", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_user_scope_service.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_user_scope_service" ]
-          ] ],
-          [ "Constants", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_constants.html", null ]
-        ] ],
-        [ "Constants", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_constants.html", null ]
+        [ "Constants", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_constants.html", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_constants" ]
       ] ],
-      [ "RotDrop", null, [
-        [ "Tests", "namespace_o_c_a_1_1_rot_drop_1_1_tests.html", [
-          [ "AbstractMockProvider", "class_o_c_a_1_1_rot_drop_1_1_tests_1_1_abstract_mock_provider.html", "class_o_c_a_1_1_rot_drop_1_1_tests_1_1_abstract_mock_provider" ],
-          [ "DatabaseConfig", "class_o_c_a_1_1_rot_drop_1_1_tests_1_1_database_config.html", "class_o_c_a_1_1_rot_drop_1_1_tests_1_1_database_config" ],
-          [ "DatabaseProvider", "class_o_c_a_1_1_rot_drop_1_1_tests_1_1_database_provider.html", "class_o_c_a_1_1_rot_drop_1_1_tests_1_1_database_provider" ],
-          [ "DeprecationException", "class_o_c_a_1_1_rot_drop_1_1_tests_1_1_deprecation_exception.html", "class_o_c_a_1_1_rot_drop_1_1_tests_1_1_deprecation_exception" ],
-          [ "Logger", "class_o_c_a_1_1_rot_drop_1_1_tests_1_1_logger.html", "class_o_c_a_1_1_rot_drop_1_1_tests_1_1_logger" ]
-        ] ],
-        [ "Toolkit", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit.html", [
-          [ "AppInfo", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_app_info.html", [
-            [ "AbstractApplication", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_app_info_1_1_abstract_application.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_app_info_1_1_abstract_application" ]
-          ] ],
-          [ "Attributes", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_attributes.html", [
-            [ "DoNotCatchExceptions", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_attributes_1_1_do_not_catch_exceptions.html", null ]
-          ] ],
-          [ "Backend", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_backend.html", [
-            [ "ArchiveBackend", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_backend_1_1_archive_backend.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_backend_1_1_archive_backend" ],
-            [ "ArchiveFormats", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_backend_1_1_archive_formats.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_backend_1_1_archive_formats" ]
-          ] ],
-          [ "Common", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_common.html", [
-            [ "AbstractDecimalRational", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_common_1_1_abstract_decimal_rational.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_common_1_1_abstract_decimal_rational" ],
-            [ "DecimalRationalMonetary", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_common_1_1_decimal_rational_monetary.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_common_1_1_decimal_rational_monetary" ],
-            [ "DecimalRationalP2S2", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_common_1_1_decimal_rational_p2_s2.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_common_1_1_decimal_rational_p2_s2" ],
-            [ "DecimalRationalP4S4", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_common_1_1_decimal_rational_p4_s4.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_common_1_1_decimal_rational_p4_s4" ],
-            [ "RationalNumber", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_common_1_1_rational_number.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_common_1_1_rational_number" ]
-          ] ],
-          [ "Console", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_console.html", [
-            [ "ConsoleOutput", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_console_1_1_console_output.html", null ]
-          ] ],
-          [ "Doctrine", null, [
-            [ "DBAL", null, [
-              [ "Types", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types.html", [
-                [ "AbstractDecimalRationalType", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_abstract_decimal_rational_type.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_abstract_decimal_rational_type" ],
-                [ "ArrayType", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_array_type.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_array_type" ],
-                [ "DecimalRationalMonetaryType", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_monetary_type.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_monetary_type" ],
-                [ "DecimalRationalP2S2Type", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_p2_s2_type.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_p2_s2_type" ],
-                [ "DecimalRationalP4S4Type", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_p4_s4_type.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_decimal_rational_p4_s4_type" ],
-                [ "UuidType", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_uuid_type.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_d_b_a_l_1_1_types_1_1_uuid_type" ]
-              ] ]
-            ] ],
-            [ "ORM", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m.html", [
-              [ "EntitySerializer", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer.html", [
-                [ "CollectionEntityReference", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_collection_entity_reference.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_collection_entity_reference" ],
-                [ "EntityArrayAdapter", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_array_adapter.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_array_adapter" ],
-                [ "EntityReference", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_reference.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_reference" ],
-                [ "EntityReferenceCollection", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_reference_collection.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_reference_collection" ],
-                [ "EntityReferenceIdentifier", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_reference_identifier.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_reference_identifier" ],
-                [ "EntityResponse", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_response.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_response" ],
-                [ "EntitySerializer", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_serializer.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_serializer_1_1_entity_serializer" ]
-              ] ],
-              [ "AbstractEntityManager", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_abstract_entity_manager.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_abstract_entity_manager" ],
-              [ "Constants", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_constants.html", null ],
-              [ "EntityRepository", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_entity_repository.html", null ],
-              [ "SingleEntityNamespaceManager", "interface_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_single_entity_namespace_manager.html", "interface_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_doctrine_1_1_o_r_m_1_1_single_entity_namespace_manager" ]
-            ] ]
-          ] ],
-          [ "DTO", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_d_t_o.html", [
-            [ "AbstractDTO", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_d_t_o_1_1_abstract_d_t_o.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_d_t_o_1_1_abstract_d_t_o" ],
-            [ "AbstractResponseDTO", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_d_t_o_1_1_abstract_response_d_t_o.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_d_t_o_1_1_abstract_response_d_t_o" ],
-            [ "LegacyFileInfo", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_d_t_o_1_1_legacy_file_info.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_d_t_o_1_1_legacy_file_info" ]
-          ] ],
-          [ "Exceptions", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions.html", [
-            [ "ArchiveCannotOpenException", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_archive_cannot_open_exception.html", null ],
-            [ "ArchiveException", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_archive_exception.html", null ],
-            [ "ArchiveNotOpenException", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_archive_not_open_exception.html", null ],
-            [ "ArchiveTooLargeException", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_archive_too_large_exception.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_archive_too_large_exception" ],
-            [ "AuthorizationException", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_authorization_exception.html", null ],
-            [ "DatabaseEntityException", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_database_entity_exception.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_database_entity_exception" ],
-            [ "DatabaseEntityNotFoundException", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_database_entity_not_found_exception.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_database_entity_not_found_exception" ],
-            [ "DatabaseException", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_database_exception.html", null ],
-            [ "DatabaseMissingIdentifierException", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_database_missing_identifier_exception.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_database_missing_identifier_exception" ],
-            [ "EnduserNotificationException", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_enduser_notification_exception.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_enduser_notification_exception" ],
-            [ "EntitySerializationException", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_entity_serialization_exception.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_entity_serialization_exception" ],
-            [ "Exception", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_exception.html", null ],
-            [ "PhpSessionException", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_php_session_exception.html", null ],
-            [ "SessionStillOpenException", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_session_still_open_exception.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_exceptions_1_1_session_still_open_exception" ]
-          ] ],
-          [ "Listener", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_listener.html", [
-            [ "BeforeMessageLoggedEventListener", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_listener_1_1_before_message_logged_event_listener.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_listener_1_1_before_message_logged_event_listener" ]
-          ] ],
-          [ "Middleware", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_middleware.html", [
-            [ "ExceptionMiddleware", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_middleware_1_1_exception_middleware.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_middleware_1_1_exception_middleware" ]
-          ] ],
-          [ "Response", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_response.html", [
-            [ "HttpStatus", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_response_1_1_http_status.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_response_1_1_http_status" ],
-            [ "PreRenderedTemplateResponse", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_response_1_1_pre_rendered_template_response.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_response_1_1_pre_rendered_template_response" ]
-          ] ],
-          [ "Service", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service.html", [
-            [ "ArchiveService", "namespace_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_archive_service.html", [
-              [ "ArchiveInfo", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_archive_service_1_1_archive_info.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_archive_service_1_1_archive_info" ]
-            ] ],
-            [ "AnyToPdf", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_any_to_pdf.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_any_to_pdf" ],
-            [ "AppInfoService", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_app_info_service.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_app_info_service" ],
-            [ "AppPasswordService", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_app_password_service.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_app_password_service" ],
-            [ "AppStorageDisclosure", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_app_storage_disclosure.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_app_storage_disclosure" ],
-            [ "ArchiveService", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_archive_service.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_archive_service" ],
-            [ "ExecutableFinder", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_executable_finder.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_executable_finder" ],
-            [ "GroupFoldersServiceNC32", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_group_folders_service_n_c32.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_group_folders_service_n_c32" ],
-            [ "GroupFoldersServicePreNC32", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_group_folders_service_pre_n_c32.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_group_folders_service_pre_n_c32" ],
-            [ "MimeTypeService", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_mime_type_service.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_mime_type_service" ],
-            [ "RequestService", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_request_service.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_request_service" ],
-            [ "SimpleSharingService", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_simple_sharing_service.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_simple_sharing_service" ],
-            [ "UserScopeService", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_user_scope_service.html", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_service_1_1_user_scope_service" ]
-          ] ],
-          [ "Constants", "class_o_c_a_1_1_rot_drop_1_1_toolkit_1_1_constants.html", null ]
+      [ "UserSQL", null, [
+        [ "Settings", "namespace_o_c_a_1_1_user_s_q_l_1_1_settings.html", [
+          [ "Admin", "class_o_c_a_1_1_user_s_q_l_1_1_settings_1_1_admin.html", "class_o_c_a_1_1_user_s_q_l_1_1_settings_1_1_admin" ]
         ] ]
       ] ]
     ] ]

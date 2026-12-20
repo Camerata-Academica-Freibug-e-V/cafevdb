@@ -1,23 +1,23 @@
 <map id="onProjectUpdated" name="onProjectUpdated">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,357,131,384"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a10e3eb1a49f80a6efd4f4bafc729318d" title="Get all components of a given type from a VCalendar object and return them as flat array." alt="" coords="179,5,400,48"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="67,357,73,302,89,222,103,178,122,135,146,94,177,58,183,55,180,59,181,62,151,97,127,137,108,180,94,224,78,303,73,358"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#ab280ff38a117e881c18075805c4dd50f" title="Return the category list for the given object." alt="" coords="182,72,397,115"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="69,356,78,312,98,249,130,183,151,152,177,125,184,121,181,126,180,129,155,155,134,185,103,251,83,313,74,357"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_updated_event.html#af21741991f3f923a2c6932f3545629bf" title=" " alt="" coords="208,139,371,197"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="73,356,110,286,140,244,177,207,195,197,192,201,180,211,144,247,114,289,78,358"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_updated_event.html#a56d8b5b6d841cbdb23634f7a6e19fd64" title=" " alt="" coords="208,221,371,280"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="83,355,125,323,177,290,196,283,192,286,180,294,128,327,88,359"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_updated_event.html#aa36d0ad33bee7c190d64f0bfcb4ecb79" title=" " alt="" coords="208,304,371,363"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="129,358,194,348,190,352,132,362"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a3f6ea1f79e76a9712fe0dd4dd221e680" title=" " alt="" coords="185,387,394,429"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="130,379,172,386,168,389,132,384"/>
-<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#aa25cdcd89ba57212663eaafec422453d" title=" " alt="" coords="183,453,396,496"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="87,382,129,411,180,439,196,447,190,448,177,444,127,415,88,387"/>
-<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_events_service.html#ad13d1d67b2cf64476789ff3e3bf2a802" title=" " alt="" coords="239,520,340,547"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="76,382,116,443,145,477,180,506,201,516,226,525,221,527,199,521,177,510,142,481,112,446,76,387"/>
-<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a72a7419a45e317c5c17d513c0f12fc71" title=" " alt="" coords="182,571,397,613"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="73,382,88,418,110,465,140,514,159,537,180,557,186,562,181,562,177,561,155,541,136,518,105,468,83,420,73,387"/>
-<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#afc403f39a368a0b656f85737cb75cf71" title=" " alt="" coords="185,637,394,680"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="71,382,83,430,101,495,133,564,155,596,181,623,185,629,180,628,177,627,150,599,128,566,96,496,77,431,71,387"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,370,143,398"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a10e3eb1a49f80a6efd4f4bafc729318d" title="Get all components of a given type from a VCalendar object and return them as flat array." alt="" coords="191,5,431,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,369,80,312,97,229,112,184,131,139,157,97,189,60,196,57,193,61,193,64,161,100,136,142,117,186,102,231,85,313,79,370"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#ab280ff38a117e881c18075805c4dd50f" title="Return the category list for the given object." alt="" coords="193,75,428,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="75,369,85,323,106,258,139,189,162,157,189,130,197,126,194,130,192,134,166,161,144,192,111,260,90,324,80,370"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_updated_event.html#af21741991f3f923a2c6932f3545629bf" title=" " alt="" coords="229,144,392,205"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="79,368,118,296,150,253,189,215,217,200,213,204,192,219,154,256,123,299,84,370"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_updated_event.html#a56d8b5b6d841cbdb23634f7a6e19fd64" title=" " alt="" coords="229,229,392,290"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="90,368,134,334,189,300,217,289,213,293,192,305,137,339,94,371"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_updated_event.html#aa36d0ad33bee7c190d64f0bfcb4ecb79" title=" " alt="" coords="229,314,392,376"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="142,370,216,359,212,363,144,375"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a3f6ea1f79e76a9712fe0dd4dd221e680" title=" " alt="" coords="197,400,425,445"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="142,392,183,400,179,403,144,397"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#aa25cdcd89ba57212663eaafec422453d" title=" " alt="" coords="195,469,427,514"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="94,395,138,425,192,455,209,463,204,465,190,459,136,430,94,401"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_events_service.html#ad13d1d67b2cf64476789ff3e3bf2a802" title=" " alt="" coords="256,538,366,566"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="83,395,125,459,155,495,192,524,216,535,243,544,238,546,214,540,189,529,152,499,120,463,82,401"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#a72a7419a45e317c5c17d513c0f12fc71" title=" " alt="" coords="194,589,428,634"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="80,395,96,433,118,481,150,532,170,555,192,575,199,581,194,581,189,579,166,559,146,535,113,484,91,435,80,400"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#afc403f39a368a0b656f85737cb75cf71" title=" " alt="" coords="197,659,424,703"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="78,395,89,445,109,512,124,548,143,583,165,616,192,644,198,651,193,650,189,648,161,619,138,586,119,550,104,514,84,446,77,401"/>
 </map>

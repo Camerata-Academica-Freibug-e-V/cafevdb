@@ -1,0 +1,9 @@
+<map id="generateMusicianPersonalizedViewsStatements" name="generateMusicianPersonalizedViewsStatements">
+<area shape="rect" id="Node000001" title="Generate the (My&#45;)SQL statements for defining the personalized single&#45;row musician views." alt="" coords="5,14,226,58"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a891ee9425b9ec2b464cd8d38c8f5bc9a" title=" " alt="" coords="274,22,449,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="226,34,261,36,255,36,226,39"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a8f6f0e60183992c01ae7acad097ac598" title=" " alt="" coords="497,22,588,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="449,34,484,36,479,36,449,39"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_wopi_credential_store.html#afd05414810e81c02462d8844cb7b9266" title="Quote a database object name for a qualified SQL reference." alt="" coords="636,5,804,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="589,34,623,36,618,36,589,39"/>
+</map>

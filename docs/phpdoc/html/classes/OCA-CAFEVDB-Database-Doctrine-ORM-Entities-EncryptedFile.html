@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Database\Doctrine\ORM\Entities\EncryptedFile
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -133,9 +132,9 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">37</span>
+    <span class="phpdocumentor-element-found-in__line">36</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.37" class="phpdocumentor-element-found-in__source" data-line="37" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.36" class="phpdocumentor-element-found-in__source" data-line="36" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
             <p class="phpdocumentor-summary">File with encrypted data.</p>
@@ -440,8 +439,7 @@ we really do not want this as TS only received initialized entities.</dd>
     <span>
                                 &nbsp;: void    </span>
 </dt>
-<dd>The id of this entity is note available before it has been persisted. So
-update any needed file-ownership updates after being persisted.</dd>
+<dd>Replace temporary collection keys with the generated file id.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#method_removeDatabaseStorageDirEntry">removeDatabaseStorageDirEntry()</a>
@@ -544,7 +542,7 @@ update any needed file-ownership updates after being persisted.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Traits-ArrayTrait.html#method_toArray">toArray()</a>
     <span>
-                                &nbsp;: array    </span>
+                                &nbsp;: array&lt;string|int, mixed&gt;    </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
@@ -588,9 +586,9 @@ automatically called on post-load if the entity used lifecycle-callbacks.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/File.php"><a href="files/lib-database-doctrine-orm-entities-file.html"><abbr title="lib/Database/Doctrine/ORM/Entities/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">66</span>
+    <span class="phpdocumentor-element-found-in__line">65</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.66" class="phpdocumentor-element-found-in__source" data-line="66" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.65" class="phpdocumentor-element-found-in__source" data-line="65" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
     </aside>
 
     
@@ -778,7 +776,8 @@ automatically called on post-load if the entity used lifecycle-callbacks.</dd>
     
         <section class="phpdocumentor-description"><p>As ORM still does not support lazy one-to-one associations from the
 inverse side we use a OneToMany - ManyToOne trick which inserts a lazy
-association in between.</p>
+association in between. The unique file_id in FileData limits it to
+at most one element.</p>
 </section>
 
     
@@ -830,9 +829,9 @@ association in between.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/File.php"><a href="files/lib-database-doctrine-orm-entities-file.html"><abbr title="lib/Database/Doctrine/ORM/Entities/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">68</span>
+    <span class="phpdocumentor-element-found-in__line">67</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.68" class="phpdocumentor-element-found-in__source" data-line="68" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.67" class="phpdocumentor-element-found-in__source" data-line="67" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
     </aside>
 
     
@@ -944,7 +943,7 @@ may not change the visibility of a property.</p>
     </dl>
                             <dl class="phpdocumentor-argument-list">
     <dt class="phpdocumentor-argument-list__entry">
-        #[<abbr title="\Spatie\TypeScriptTransformer\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
+        #[<abbr title="\OCA\RotDrop\DevScripts\PhpToTypeScript\Attributes\LiteralTypeScriptType">LiteralTypeScriptType</abbr>]
     </dt>
         <dd class="phpdocumentor-argument-list__entry">
         &#039;number&#039;
@@ -971,9 +970,9 @@ may not change the visibility of a property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/File.php"><a href="files/lib-database-doctrine-orm-entities-file.html"><abbr title="lib/Database/Doctrine/ORM/Entities/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">71</span>
+    <span class="phpdocumentor-element-found-in__line">70</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.71" class="phpdocumentor-element-found-in__source" data-line="71" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.70" class="phpdocumentor-element-found-in__source" data-line="70" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
     </aside>
 
     
@@ -1029,9 +1028,9 @@ may not change the visibility of a property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/File.php"><a href="files/lib-database-doctrine-orm-entities-file.html"><abbr title="lib/Database/Doctrine/ORM/Entities/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">74</span>
+    <span class="phpdocumentor-element-found-in__line">73</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.74" class="phpdocumentor-element-found-in__source" data-line="74" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.73" class="phpdocumentor-element-found-in__source" data-line="73" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
     </aside>
 
     
@@ -1153,9 +1152,9 @@ may not change the visibility of a property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">50</span>
+    <span class="phpdocumentor-element-found-in__line">49</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.50" class="phpdocumentor-element-found-in__source" data-line="50" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.49" class="phpdocumentor-element-found-in__source" data-line="49" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
     
@@ -1188,17 +1187,6 @@ may not change the visibility of a property.</p>
     </dd>
         <dd class="phpdocumentor-argument-list__entry">
         $cascade: [&#039;persist&#039;]
-    </dd>
-    </dl>
-                            <dl class="phpdocumentor-argument-list">
-    <dt class="phpdocumentor-argument-list__entry">
-        #[<abbr title="\OCA\CAFEVDB\Wrapped\Gedmo\Mapping\Annotation\Timestampable">Timestampable</abbr>]
-    </dt>
-        <dd class="phpdocumentor-argument-list__entry">
-        $on: [&#039;update&#039;, &#039;create&#039;, &#039;delete&#039;]
-    </dd>
-        <dd class="phpdocumentor-argument-list__entry">
-        $timestampField: &#039;updated&#039;
     </dd>
     </dl>
                     </section>
@@ -1271,9 +1259,9 @@ may not change the visibility of a property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">44</span>
+    <span class="phpdocumentor-element-found-in__line">43</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.44" class="phpdocumentor-element-found-in__source" data-line="44" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.43" class="phpdocumentor-element-found-in__source" data-line="43" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
     
@@ -1337,9 +1325,9 @@ may not change the visibility of a property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">55</span>
+    <span class="phpdocumentor-element-found-in__line">53</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.55" class="phpdocumentor-element-found-in__source" data-line="55" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.53" class="phpdocumentor-element-found-in__source" data-line="53" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">{@inheritdoc}</p>
@@ -1440,9 +1428,9 @@ may not change the visibility of a property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">177</span>
+    <span class="phpdocumentor-element-found-in__line">172</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.177" class="phpdocumentor-element-found-in__source" data-line="177" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.172" class="phpdocumentor-element-found-in__source" data-line="172" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Add one document container.</p>
@@ -1490,9 +1478,9 @@ may not change the visibility of a property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">103</span>
+    <span class="phpdocumentor-element-found-in__line">101</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.103" class="phpdocumentor-element-found-in__source" data-line="103" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.101" class="phpdocumentor-element-found-in__source" data-line="101" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Add the given musician to the list of owners.</p>
@@ -1629,9 +1617,9 @@ may not change the visibility of a property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/File.php"><a href="files/lib-database-doctrine-orm-entities-file.html"><abbr title="lib/Database/Doctrine/ORM/Entities/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">322</span>
+    <span class="phpdocumentor-element-found-in__line">324</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.322" class="phpdocumentor-element-found-in__source" data-line="322" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.324" class="phpdocumentor-element-found-in__source" data-line="324" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Get data.</p>
@@ -1675,9 +1663,9 @@ may not change the visibility of a property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">165</span>
+    <span class="phpdocumentor-element-found-in__line">160</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.165" class="phpdocumentor-element-found-in__source" data-line="165" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.160" class="phpdocumentor-element-found-in__source" data-line="160" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Get databaseStorageDirEntries.</p>
@@ -1845,9 +1833,9 @@ may not change the visibility of a property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/File.php"><a href="files/lib-database-doctrine-orm-entities-file.html"><abbr title="lib/Database/Doctrine/ORM/Entities/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">310</span>
+    <span class="phpdocumentor-element-found-in__line">312</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.310" class="phpdocumentor-element-found-in__source" data-line="310" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.312" class="phpdocumentor-element-found-in__source" data-line="312" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Get FileData.</p>
@@ -2005,9 +1993,9 @@ may not change the visibility of a property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">205</span>
+    <span class="phpdocumentor-element-found-in__line">200</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.205" class="phpdocumentor-element-found-in__source" data-line="205" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.200" class="phpdocumentor-element-found-in__source" data-line="200" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Get numberOfLinks.</p>
@@ -2045,9 +2033,9 @@ may not change the visibility of a property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">91</span>
+    <span class="phpdocumentor-element-found-in__line">89</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.91" class="phpdocumentor-element-found-in__source" data-line="91" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.89" class="phpdocumentor-element-found-in__source" data-line="89" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Get Owners.</p>
@@ -2360,13 +2348,12 @@ may not change the visibility of a property.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">124</span>
+    <span class="phpdocumentor-element-found-in__line">119</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.124" class="phpdocumentor-element-found-in__source" data-line="124" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.119" class="phpdocumentor-element-found-in__source" data-line="119" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
-        <p class="phpdocumentor-summary">The id of this entity is note available before it has been persisted. So
-update any needed file-ownership updates after being persisted.</p>
+        <p class="phpdocumentor-summary">Replace temporary collection keys with the generated file id.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
@@ -2408,9 +2395,9 @@ update any needed file-ownership updates after being persisted.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">192</span>
+    <span class="phpdocumentor-element-found-in__line">187</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.192" class="phpdocumentor-element-found-in__source" data-line="192" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.187" class="phpdocumentor-element-found-in__source" data-line="187" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Remove one document container.</p>
@@ -2458,9 +2445,9 @@ update any needed file-ownership updates after being persisted.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">140</span>
+    <span class="phpdocumentor-element-found-in__line">135</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.140" class="phpdocumentor-element-found-in__source" data-line="140" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.135" class="phpdocumentor-element-found-in__source" data-line="135" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Remove the given musician from the list of owners</p>
@@ -2558,9 +2545,9 @@ update any needed file-ownership updates after being persisted.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">154</span>
+    <span class="phpdocumentor-element-found-in__line">149</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.154" class="phpdocumentor-element-found-in__source" data-line="154" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.149" class="phpdocumentor-element-found-in__source" data-line="149" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Set databaseStorageDirEntries.</p>
@@ -2758,9 +2745,9 @@ update any needed file-ownership updates after being persisted.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/File.php"><a href="files/lib-database-doctrine-orm-entities-file.html"><abbr title="lib/Database/Doctrine/ORM/Entities/File.php">File.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">298</span>
+    <span class="phpdocumentor-element-found-in__line">300</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.298" class="phpdocumentor-element-found-in__source" data-line="298" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.300" class="phpdocumentor-element-found-in__source" data-line="300" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/File.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Set FileData.</p>
@@ -2772,7 +2759,10 @@ update any needed file-ownership updates after being persisted.</p>
     <div class="phpdocumentor-label-line">
         </div>
     
-    
+        <section class="phpdocumentor-description"><p>For a persisted file, update the existing data instead of replacing its
+entity: Doctrine may insert the replacement before deleting the orphan.</p>
+</section>
+
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
@@ -2958,9 +2948,9 @@ update any needed file-ownership updates after being persisted.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php"><a href="files/lib-database-doctrine-orm-entities-encryptedfile.html"><abbr title="lib/Database/Doctrine/ORM/Entities/EncryptedFile.php">EncryptedFile.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">79</span>
+    <span class="phpdocumentor-element-found-in__line">77</span>
 
-            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.79" class="phpdocumentor-element-found-in__source" data-line="79" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Database-Doctrine-ORM-Entities-EncryptedFile.html#source-view.77" class="phpdocumentor-element-found-in__source" data-line="77" data-modal="source-view" data-src="files/lib/Database/Doctrine/ORM/Entities/EncryptedFile.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Set Owners.</p>
@@ -3116,7 +3106,7 @@ update any needed file-ownership updates after being persisted.</p>
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">toArray</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array</span></code>
+                    <span class="phpdocumentor-signature__name">toArray</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -3129,7 +3119,7 @@ update any needed file-ownership updates after being persisted.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, mixed&gt;</span>
             </section>
 
 </article>

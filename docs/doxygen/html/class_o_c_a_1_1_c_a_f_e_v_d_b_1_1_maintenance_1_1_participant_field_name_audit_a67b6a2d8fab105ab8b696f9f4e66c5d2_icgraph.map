@@ -1,0 +1,7 @@
+<map id="findTranslatedDatabaseFileNames" name="findTranslatedDatabaseFileNames">
+<area shape="rect" id="Node000001" title="Find database&#45;file fields which carry a translation of their name in the given locale differing from ..." alt="" coords="332,52,529,97"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_participant_field_names.html#ab31c72b72ddaf7116db5d84c055d3c0b" title="{}" alt="" coords="51,5,238,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="313,60,238,51,238,46,319,59"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261217150000.html#a23eb1c1428e8ea2ab2cf798fc06ec421" title="{}" alt="" coords="5,91,284,136"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="313,91,285,97,284,92,319,90"/>
+</map>

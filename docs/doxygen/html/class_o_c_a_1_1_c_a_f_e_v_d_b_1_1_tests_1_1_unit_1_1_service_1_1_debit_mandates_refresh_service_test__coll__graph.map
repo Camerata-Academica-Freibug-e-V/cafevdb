@@ -1,0 +1,19 @@
+<map id="DebitMandatesRefreshServiceTest" name="DebitMandatesRefreshServiceTest">
+<area shape="rect" id="Node000001" title="Test authenticated, throttled mandate refreshes." alt="" coords="64,438,308,465"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,337,85,365"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,371,170,436,165,438,75,376"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_authorization_service.html" title="Rudimentary service which just checks if a user belongs to the configured orchestra group and/or is a..." alt="" coords="108,337,264,365"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,379,189,438,184,436,184,382"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html" title="Read&#45;only finance storage containing links to written debit mandates." alt="" coords="289,337,460,365"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="351,374,324,397,294,416,236,440,234,435,292,411,321,393,346,376"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="339,260,410,288"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="376,301,377,338,372,335,373,305"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="290,159,416,187"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="360,200,374,260,369,259,358,204"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_read_me_factory.html" title="Generate in&#45;memory README nodes." alt="" coords="440,159,562,187"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="475,195,393,262,390,257,470,198"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_abstract_read_me_factory.html" title="Abstract factory baseclass." alt="" coords="413,82,589,110"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="502,123,503,160,499,158,500,128"/>
+<area shape="rect" id="Node000009" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_read_me_factory_interface.html" title="Factory interface for generating in&#45;memory README nodes." alt="" coords="411,5,591,33"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="502,46,503,83,499,81,500,51"/>
+</map>

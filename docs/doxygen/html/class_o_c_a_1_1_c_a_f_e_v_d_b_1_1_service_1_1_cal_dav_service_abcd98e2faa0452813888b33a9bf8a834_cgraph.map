@@ -1,13 +1,13 @@
 <map id="getCalendarObject" name="getCalendarObject">
-<area shape="rect" id="Node000001" title="Fetch an event object by its local URI." alt="" coords="5,81,135,108"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cal_dav_service.html#a4c3fe95c05e0336bd680f99f5c5dd013" title="Adds the given calendar data to the cache." alt="" coords="242,5,336,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,78,182,41,229,30,225,33,184,47,100,83"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cal_dav_service.html#a066227513f488f5afb478d0b30576d2a" title="Fetch an object from the calendar object cache." alt="" coords="236,56,343,83"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="134,85,222,76,218,79,136,90"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cal_dav_service.html#ab2479c65f5ff410c3580f54e5ba6ee88" title="Convert an object UID to its local URI." alt="" coords="242,107,336,133"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="135,99,229,111,225,114,135,105"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#aa25cdcd89ba57212663eaafec422453d" title=" " alt="" coords="183,157,396,200"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="100,106,184,143,203,152,198,152,182,148,99,111"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cal_dav_service.html#afd08da0f2d0c21a2bc9d5d5ae56f7907" title="Get the uri of the original calendar." alt="" coords="444,107,581,133"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="337,117,431,120,425,120,337,123"/>
+<area shape="rect" id="Node000001" title="Fetch an event object by its local URI." alt="" coords="5,84,148,112"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cal_dav_service.html#a4c3fe95c05e0336bd680f99f5c5dd013" title="Adds the given calendar data to the cache." alt="" coords="262,5,362,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,81,195,43,250,30,245,33,197,48,108,86"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cal_dav_service.html#a066227513f488f5afb478d0b30576d2a" title="Fetch an object from the calendar object cache." alt="" coords="254,57,370,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="148,87,241,78,236,81,149,92"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cal_dav_service.html#ab2479c65f5ff410c3580f54e5ba6ee88" title="Convert an object UID to its local URI." alt="" coords="260,109,364,137"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="148,103,247,115,242,117,148,108"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_v_calendar_service.html#aa25cdcd89ba57212663eaafec422453d" title=" " alt="" coords="196,161,428,206"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="109,110,197,146,219,156,213,156,195,151,108,115"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cal_dav_service.html#afd08da0f2d0c21a2bc9d5d5ae56f7907" title="Get the uri of the original calendar." alt="" coords="476,109,628,137"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="364,121,463,123,458,124,364,126"/>
 </map>

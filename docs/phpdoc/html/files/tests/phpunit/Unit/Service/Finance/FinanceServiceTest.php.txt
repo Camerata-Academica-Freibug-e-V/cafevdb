@@ -55,7 +55,7 @@ use OCA\CAFEVDB\Tests\Unit\Service\SetupEventsServiceTrait;
 #[Attributes\CoversClass(FinanceService::class)]
 #[Attributes\CoversClass(VCalendarService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\AppInfo\Application::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Common\RationalNumber::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Common\RationalNumber::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\CamelCaseString::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\TimeFactory::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Common\Transliterator::class)]
@@ -76,7 +76,8 @@ use OCA\CAFEVDB\Tests\Unit\Service\SetupEventsServiceTrait;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaBankAccount::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\SepaDebitMandate::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EncryptionServiceBound::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Legacy\Calendar\OC_Calendar_Object::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\CalendarObjectFactory::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\DTO\CalendarEventData::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Listener\CalendarObjectCreatedEventListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ConfigService::Class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\EncryptionService::class)]
@@ -95,7 +96,7 @@ use OCA\CAFEVDB\Tests\Unit\Service\SetupEventsServiceTrait;
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\TranslatableTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\UpdatedAt::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\UuidTrait::class)]
-#[Attributes\UsesTrait(\OCA\CAFEVDB\Toolkit\Traits\BackedEnumTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\BackedEnumTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Traits\AppConfigTrait::class)]
 class FinanceServiceTest extends TestCase
 {
@@ -109,7 +110,7 @@ class FinanceServiceTest extends TestCase
   {
     self::enableDeprecations();
 
-    $this->generateEventsService();
+    $this->generateEventsService(stubEntityManager: true);
 
     $this->mockProvider = $this->mockProvider ?? MockProvider::create($this);
 
@@ -158,8 +159,6 @@ class FinanceServiceTest extends TestCase
         },
       );
 
-    $this->entityManager->expects($this->atLeastOnce())->method('getRepository');
-
     $appContainer = $this->mockProvider->getAppContainer();
 
     $this->financeService = new FinanceService(
@@ -174,7 +173,18 @@ class FinanceServiceTest extends TestCase
   /** @return void */
   public function testConstruction(): void
   {
-    // $this->expectNotToPerformAssertions();
+  }
+
+  /** @return void */
+  public function testTargetDeadlineSkipsHolidaysAndHonorsCalendarOffset(): void
+  {
+    $start = new DateTimeImmutable('2026-04-02 12:00:00');
+    $deadline = $this->financeService->targetDeadline(1, null, $start);
+    $this->assertSame('2026-04-07', $deadline->format('Y-m-d'));
+
+    $start = new DateTimeImmutable('2026-04-07 12:00:00');
+    $deadline = $this->financeService->targetDeadline(1, 4, $start);
+    $this->assertSame('2026-04-13', $deadline->format('Y-m-d'));
   }
 
   /** @return void */
@@ -271,6 +281,9 @@ class FinanceServiceTest extends TestCase
   /** @return void */
   public function testGenerateInvoiceNumber(): void
   {
+    $repository = $this->createMock(EntityRepository::class);
+    $repository->expects($this->once())->method('findLike')->willReturn([]);
+    $this->entityRepositories[Entities\Invoice::class] = $repository;
     $yearMonth = '2030-12';
     $date = DateTimeImmutable::createFromFormat('Y-m', $yearMonth);
     $invoiceNumber = $this->financeService->generateInvoiceNumber($this->musician, $this->project, $date);

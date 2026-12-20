@@ -1,0 +1,13 @@
+<map id="bindWithAppKey" name="bindWithAppKey">
+<area shape="rect" id="Node000001" title="Bind app services only, without unlocking user&#45;private keys or logging in." alt="" coords="5,59,134,86"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a05f6aa1ffae6295260d9f1cca016bf33" title=" " alt="" coords="219,32,304,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,61,207,53,202,55,134,66"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#ada8f3852ce65f00f5309bf81a9e17b95" title=" " alt="" coords="182,84,341,112"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="134,78,169,85,164,86,134,84"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#a50147f6d310e998ba08f8a452e307768" title=" " alt="" coords="389,32,475,60"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="304,43,376,45,370,46,304,48"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#ac00a76ffe038ef8a433357bd4114bb52" title="Test if we a bound to a user." alt="" coords="573,5,634,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="475,37,555,27,560,26,476,42"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html#aef02d325583d49207e4852023acf572d" title=" " alt="" coords="523,57,684,85"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="476,49,511,57,505,57,476,55"/>
+</map>

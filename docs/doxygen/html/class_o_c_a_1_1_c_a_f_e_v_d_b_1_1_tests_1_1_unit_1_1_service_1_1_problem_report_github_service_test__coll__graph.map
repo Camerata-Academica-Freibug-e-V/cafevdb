@@ -1,0 +1,7 @@
+<map id="ProblemReportGithubServiceTest" name="ProblemReportGithubServiceTest">
+<area shape="rect" id="Node000001" title="Test the GitHub channel of the problem reports." alt="" coords="5,106,241,134"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="17,5,96,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,44,117,105,111,106,72,48"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_encryption_service.html" title="Handle some encryption tasks:" alt="" coords="120,5,259,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,45,134,107,130,104,170,47"/>
+</map>

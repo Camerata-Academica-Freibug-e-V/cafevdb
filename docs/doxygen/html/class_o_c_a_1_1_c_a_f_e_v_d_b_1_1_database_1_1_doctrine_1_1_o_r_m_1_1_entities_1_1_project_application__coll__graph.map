@@ -1,33 +1,33 @@
 <map id="ProjectApplication" name="ProjectApplication">
-<area shape="rect" id="Node000001" title="Store a project application submitted via the project application form of the cafevdbmembers app." alt="" coords="449,300,575,327"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="401,5,498,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="457,45,512,300,507,299,454,50"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html" title="Projects." alt="" coords="274,201,336,228"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="450,45,449,78,442,113,428,148,407,179,392,192,374,201,338,212,336,207,372,197,389,188,403,176,424,146,436,111,443,77,448,50"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_event.html" title="ProjectEvents." alt="" coords="72,300,168,327"/>
-<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="383,25,343,32,295,43,248,59,204,84,159,120,130,155,109,197,91,253,88,264,90,275,107,299,102,300,86,277,83,264,85,251,104,195,125,152,155,116,201,79,246,55,294,38,342,27,388,22"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field.html" title="ProjectParticipantFields." alt="" coords="166,399,319,425"/>
-<area shape="poly" id="edge8_Node000005_Node000002" title=" " alt="" coords="383,26,275,36,150,50,48,70,18,82,10,88,8,94,8,314,12,338,23,357,40,372,61,385,112,401,169,409,164,412,111,406,59,390,36,377,19,360,7,340,3,315,3,93,6,85,15,77,47,65,149,45,274,30,388,22"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field_data_option.html" title="ProjectParticipantFieldsDataOptions." alt="" coords="222,497,402,540"/>
-<area shape="poly" id="edge11_Node000006_Node000002" title=" " alt="" coords="512,16,612,18,721,28,769,38,809,51,836,69,844,80,847,93,847,414,843,430,833,445,818,458,797,469,745,488,680,501,535,516,402,521,402,515,535,511,680,496,744,483,795,465,815,454,829,442,838,428,841,413,841,94,839,83,832,73,807,56,768,43,720,34,612,24,514,21"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage.html" title="&quot;Join table&quot; which connects storage names to their root directory entry." alt="" coords="215,81,337,108"/>
-<area shape="poly" id="edge15_Node000007_Node000002" title=" " alt="" coords="404,40,307,83,304,79,407,37"/>
-<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html" title="Musician database entity, representing actually just any natural person, also used for non&#45;musician b..." alt="" coords="575,81,649,108"/>
-<area shape="poly" id="edge17_Node000008_Node000002" title=" " alt="" coords="499,35,545,54,594,80,588,81,543,58,500,40"/>
-<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician_row_access_token.html" title="MusicianRowAccessToken." alt="" coords="628,201,807,228"/>
-<area shape="poly" id="edge20_Node000010_Node000002" title=" " alt="" coords="478,39,495,54,524,89,542,119,562,147,595,175,620,189,650,201,645,201,618,193,592,180,558,151,538,122,519,92,491,58,478,45"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="351,232,387,250,418,274,474,299,468,300,415,278,384,254,351,237"/>
-<area shape="poly" id="edge6_Node000004_Node000003" title=" " alt="" coords="257,219,166,229,125,239,100,254,96,264,98,275,112,299,106,300,93,277,91,263,96,250,123,234,165,224,261,216"/>
-<area shape="poly" id="edge9_Node000005_Node000003" title=" " alt="" coords="342,235,354,251,362,280,360,313,347,345,326,376,310,391,291,400,288,396,307,386,322,373,343,343,355,311,357,281,350,253,341,241"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="141,287,186,250,230,231,276,220,272,223,232,236,188,254,145,291"/>
-<area shape="poly" id="edge13_Node000005_Node000004" title=" " alt="" coords="182,329,215,349,233,373,242,399,237,398,228,376,212,353,183,334"/>
-<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="149,398,133,390,119,376,113,364,111,351,115,330,117,325,116,351,118,363,123,373,137,386,154,397"/>
-<area shape="poly" id="edge12_Node000006_Node000005" title=" " alt="" coords="236,439,236,457,241,472,250,484,264,497,259,496,247,488,236,475,231,458,233,443"/>
-<area shape="poly" id="edge10_Node000005_Node000006" title=" " alt="" coords="298,482,281,451,259,429,261,423,285,448,303,484"/>
-<area shape="poly" id="edge14_Node000003_Node000007" title=" " alt="" coords="238,120,231,133,224,155,231,176,250,194,276,206,271,208,247,198,226,179,218,155,226,131,241,115"/>
-<area shape="poly" id="edge16_Node000001_Node000008" title=" " alt="" coords="597,119,574,160,551,202,531,256,517,301,513,298,526,255,547,200,569,157,593,123"/>
-<area shape="poly" id="edge21_Node000010_Node000008" title=" " alt="" coords="604,121,602,151,604,164,610,176,623,189,641,201,635,201,620,193,605,179,599,166,597,151,601,125"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="819,5,936,32"/>
-<area shape="poly" id="edge18_Node000008_Node000009" title=" " alt="" coords="815,38,650,85,648,81,819,35"/>
-<area shape="poly" id="edge19_Node000008_Node000010" title=" " alt="" coords="707,186,696,160,678,134,662,121,646,111,646,106,665,117,682,130,701,157,713,188"/>
+<area shape="rect" id="Node000001" title="Store a project application submitted via the project application form of the cafevdbmembers app." alt="" coords="484,306,623,334"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="433,5,535,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="492,46,553,306,548,305,489,50"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html" title="Projects." alt="" coords="294,205,360,233"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="485,46,484,79,477,115,464,151,442,183,424,198,403,208,362,218,359,213,401,203,421,193,438,180,459,149,472,114,479,79,483,51"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_event.html" title="ProjectEvents." alt="" coords="72,306,176,334"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="416,25,372,32,320,43,268,60,220,85,170,121,137,157,113,200,92,258,89,270,92,281,109,305,104,306,87,283,84,270,87,256,109,197,133,154,167,117,217,80,266,55,319,37,371,27,420,22"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field.html" title="ProjectParticipantFields." alt="" coords="173,407,339,434"/>
+<area shape="poly" id="edge8_Node000005_Node000002" title=" " alt="" coords="415,26,298,35,162,50,52,70,19,83,11,89,8,95,8,321,12,334,25,346,69,370,127,389,189,405,184,407,126,394,67,375,22,351,8,337,3,322,3,94,6,86,16,78,51,65,162,44,297,30,420,22"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field_data_option.html" title="ProjectParticipantFieldsDataOptions." alt="" coords="232,507,429,552"/>
+<area shape="poly" id="edge11_Node000006_Node000002" title=" " alt="" coords="549,23,653,33,767,48,859,68,887,80,896,87,899,94,899,422,895,432,884,441,847,457,792,472,724,485,571,507,430,522,430,517,571,502,723,480,791,467,845,452,881,437,890,429,893,421,893,95,891,90,885,85,857,73,766,54,653,39,551,28"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage.html" title="&quot;Join table&quot; which connects storage names to their root directory entry." alt="" coords="231,82,364,110"/>
+<area shape="poly" id="edge15_Node000007_Node000002" title=" " alt="" coords="435,41,331,84,328,80,439,37"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html" title="Musician database entity, representing actually just any natural person, also used for non&#45;musician b..." alt="" coords="608,82,688,110"/>
+<area shape="poly" id="edge17_Node000008_Node000002" title=" " alt="" coords="535,36,580,55,629,81,623,82,578,59,536,42"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician_row_access_token.html" title="MusicianRowAccessToken." alt="" coords="669,205,859,233"/>
+<area shape="poly" id="edge20_Node000010_Node000002" title=" " alt="" coords="513,41,530,55,559,91,577,122,597,151,631,179,657,193,686,204,681,205,654,197,628,184,593,154,573,125,554,94,526,59,513,46"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="374,235,415,255,430,268,446,280,504,305,499,306,443,284,427,272,412,259,375,240"/>
+<area shape="poly" id="edge6_Node000004_Node000003" title=" " alt="" coords="276,223,175,233,129,243,112,250,101,259,97,269,99,281,114,305,109,306,94,282,92,268,97,255,109,246,127,238,174,227,280,219"/>
+<area shape="poly" id="edge9_Node000005_Node000003" title=" " alt="" coords="369,240,382,256,391,287,387,320,372,354,349,385,331,399,311,409,309,404,328,394,345,381,367,351,382,319,385,287,378,258,368,245"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="147,294,193,255,244,234,295,224,291,227,246,239,195,259,151,298"/>
+<area shape="poly" id="edge13_Node000005_Node000004" title=" " alt="" coords="190,334,211,343,229,356,246,380,256,407,250,405,241,383,225,360,208,348,191,339"/>
+<area shape="poly" id="edge7_Node000004_Node000005" title=" " alt="" coords="156,408,139,399,124,384,117,372,115,358,119,336,121,331,120,358,122,370,128,381,142,395,161,406"/>
+<area shape="poly" id="edge12_Node000006_Node000005" title=" " alt="" coords="249,447,250,466,254,482,264,494,278,507,273,506,260,498,250,485,244,467,246,452"/>
+<area shape="poly" id="edge10_Node000005_Node000006" title=" " alt="" coords="317,491,299,460,276,437,277,432,303,457,322,493"/>
+<area shape="poly" id="edge14_Node000003_Node000007" title=" " alt="" coords="254,121,245,135,238,158,245,180,267,199,296,211,291,213,264,204,241,183,232,158,241,133,257,117"/>
+<area shape="poly" id="edge16_Node000001_Node000008" title=" " alt="" coords="632,121,608,162,585,206,567,261,558,307,553,304,562,260,580,204,603,159,628,124"/>
+<area shape="poly" id="edge21_Node000010_Node000008" title=" " alt="" coords="640,123,638,154,640,167,646,180,659,193,677,205,671,205,656,197,642,183,635,169,632,154,637,127"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="867,5,992,33"/>
+<area shape="poly" id="edge18_Node000008_Node000009" title=" " alt="" coords="863,39,689,87,687,82,867,36"/>
+<area shape="poly" id="edge19_Node000008_Node000010" title=" " alt="" coords="754,190,741,163,722,136,706,123,688,113,688,108,708,118,726,132,746,160,759,192"/>
 </map>

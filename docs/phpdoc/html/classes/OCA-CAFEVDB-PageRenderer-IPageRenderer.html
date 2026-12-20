@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\PageRenderer\IPageRenderer
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -198,7 +197,7 @@
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-PageRenderer-IPageRenderer.html#method_navigationItems">navigationItems()</a>
     <span>
-                                &nbsp;: <a href="classes/OCA-CAFEVDB-PageRenderer-DTO-SidebarNavigationItem.html"><abbr title="\OCA\CAFEVDB\PageRenderer\DTO\SidebarNavigationItem">SidebarNavigationItem</abbr></a>[]    </span>
+                                &nbsp;: array&lt;string|int, <a href="classes/OCA-CAFEVDB-PageRenderer-DTO-SidebarNavigationItem.html"><abbr title="\OCA\CAFEVDB\PageRenderer\DTO\SidebarNavigationItem">SidebarNavigationItem</abbr></a>&gt;    </span>
 </dt>
 <dd>Return a list of navigation items:
 ```
@@ -336,16 +335,16 @@ is the bitwise &#039;or&#039; of the cases of the
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/PageRenderer/IPageRenderer.php"><a href="files/lib-pagerenderer-ipagerenderer.html"><abbr title="lib/PageRenderer/IPageRenderer.php">IPageRenderer.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">89</span>
+    <span class="phpdocumentor-element-found-in__line">93</span>
 
-            <a href="classes/OCA-CAFEVDB-PageRenderer-IPageRenderer.html#source-view.89" class="phpdocumentor-element-found-in__source" data-line="89" data-modal="source-view" data-src="files/lib/PageRenderer/IPageRenderer.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-PageRenderer-IPageRenderer.html#source-view.93" class="phpdocumentor-element-found-in__source" data-line="93" data-modal="source-view" data-src="files/lib/PageRenderer/IPageRenderer.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Run underlying table-manager (phpMyEdit for now).</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">execute</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&nbsp;</span><span class="phpdocumentor-signature__argument__name">$options</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+                    <span class="phpdocumentor-signature__name">execute</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$options</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">[]</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -355,7 +354,7 @@ is the bitwise &#039;or&#039; of the cases of the
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$options</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">[]</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                     <section class="phpdocumentor-description"><p>Override options. Otherwise the state
@@ -471,16 +470,16 @@ set by render(false) are used.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/PageRenderer/IPageRenderer.php"><a href="files/lib-pagerenderer-ipagerenderer.html"><abbr title="lib/PageRenderer/IPageRenderer.php">IPageRenderer.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">70</span>
+    <span class="phpdocumentor-element-found-in__line">74</span>
 
-            <a href="classes/OCA-CAFEVDB-PageRenderer-IPageRenderer.html#source-view.70" class="phpdocumentor-element-found-in__source" data-line="70" data-modal="source-view" data-src="files/lib/PageRenderer/IPageRenderer.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-PageRenderer-IPageRenderer.html#source-view.74" class="phpdocumentor-element-found-in__source" data-line="74" data-modal="source-view" data-src="files/lib/PageRenderer/IPageRenderer.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Return the navigation item for this renderer.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">navigationItem</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">int|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$projectId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string|null&nbsp;</span><span class="phpdocumentor-signature__argument__name">$projectName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-PageRenderer-DTO-SidebarNavigationItem.html"><abbr title="\OCA\CAFEVDB\PageRenderer\DTO\SidebarNavigationItem">SidebarNavigationItem</abbr></a></span></code>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">navigationItem</span><span>(</span><span class="phpdocumentor-signature__argument"><span>[</span><span class="phpdocumentor-signature__argument__type">null|int&nbsp;</span><span class="phpdocumentor-signature__argument__name">$projectId</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$projectName</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-PageRenderer-DTO-SidebarNavigationItem.html"><abbr title="\OCA\CAFEVDB\PageRenderer\DTO\SidebarNavigationItem">SidebarNavigationItem</abbr></a></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -490,14 +489,14 @@ set by render(false) are used.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$projectId</span>
-                : <span class="phpdocumentor-argument-list__argument__type">int|null</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|int</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
             </dd>
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$projectName</span>
-                : <span class="phpdocumentor-argument-list__argument__type">string|null</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|string</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -540,7 +539,7 @@ set by render(false) are used.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
-                    <span class="phpdocumentor-signature__name">navigationItems</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-PageRenderer-DTO-SidebarNavigationItem.html"><abbr title="\OCA\CAFEVDB\PageRenderer\DTO\SidebarNavigationItem">SidebarNavigationItem</abbr></a>[]</span></code>
+                    <span class="phpdocumentor-signature__name">navigationItems</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string|int, <a href="classes/OCA-CAFEVDB-PageRenderer-DTO-SidebarNavigationItem.html"><abbr title="\OCA\CAFEVDB\PageRenderer\DTO\SidebarNavigationItem">SidebarNavigationItem</abbr></a>&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -553,7 +552,7 @@ set by render(false) are used.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-PageRenderer-DTO-SidebarNavigationItem.html"><abbr title="\OCA\CAFEVDB\PageRenderer\DTO\SidebarNavigationItem">SidebarNavigationItem</abbr></a>[]</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;string|int, <a href="classes/OCA-CAFEVDB-PageRenderer-DTO-SidebarNavigationItem.html"><abbr title="\OCA\CAFEVDB\PageRenderer\DTO\SidebarNavigationItem">SidebarNavigationItem</abbr></a>&gt;</span>
             </section>
 
 </article>
@@ -620,9 +619,9 @@ html code to stdout.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/PageRenderer/IPageRenderer.php"><a href="files/lib-pagerenderer-ipagerenderer.html"><abbr title="lib/PageRenderer/IPageRenderer.php">IPageRenderer.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">79</span>
+    <span class="phpdocumentor-element-found-in__line">83</span>
 
-            <a href="classes/OCA-CAFEVDB-PageRenderer-IPageRenderer.html#source-view.79" class="phpdocumentor-element-found-in__source" data-line="79" data-modal="source-view" data-src="files/lib/PageRenderer/IPageRenderer.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-PageRenderer-IPageRenderer.html#source-view.83" class="phpdocumentor-element-found-in__source" data-line="83" data-modal="source-view" data-src="files/lib/PageRenderer/IPageRenderer.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">A bitwise or of the flags defined in the AuthorizationService class. This

@@ -1,9 +1,9 @@
 <map id="InvoiceNumberHandler" name="InvoiceNumberHandler">
-<area shape="rect" id="Node000001" title="Gedmo slug&#45;handler which converts." alt="" coords="54,180,209,207"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,149,108"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,119,127,180,122,180,90,124"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_gedmo_sluggable_listener.html" title="Sluggable listener wrapper giving access to the app&#45;container." alt="" coords="172,81,339,108"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="230,118,149,182,146,177,225,118"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="194,5,318,32"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="257,45,258,82,253,80,254,49"/>
+<area shape="rect" id="Node000001" title="Gedmo slug&#45;handler which converts." alt="" coords="20,183,192,211"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,82,164,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,123,106,183,100,182,89,127"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_gedmo_sluggable_listener.html" title="Sluggable listener wrapper giving access to the app&#45;container." alt="" coords="188,82,373,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="246,119,130,185,128,180,242,117"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="212,5,349,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="282,46,283,83,278,81,279,51"/>
 </map>

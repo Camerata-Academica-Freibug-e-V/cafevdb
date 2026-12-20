@@ -1,3 +1,21 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_toolkit_1_1_service_1_1_app_info_service.html" title="Access info from the appinfo/info.xml." alt="" coords="5,5,116,32"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,188,131,216"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="179,188,250,216"/>
+<area shape="poly" id="edge138_Node000000_Node000001" title=" " alt="" coords="145,199,180,200,176,203,147,204"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_bank_transactions_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="311,5,496,33"/>
+<area shape="poly" id="edge139_Node000001_Node000002" title=" " alt="" coords="221,172,231,142,247,107,268,73,296,44,321,32,317,35,300,48,272,76,251,110,236,144,225,175"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html" title="Read&#45;only finance storage containing links to written debit mandates." alt="" coords="318,57,489,85"/>
+<area shape="poly" id="edge140_Node000001_Node000003" title=" " alt="" coords="228,173,256,133,275,113,297,96,325,84,321,87,299,100,279,117,260,136,232,176"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_donation_receipts_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="310,109,497,137"/>
+<area shape="poly" id="edge141_Node000001_Node000004" title=" " alt="" coords="245,177,297,147,336,136,331,139,299,152,248,181"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="341,161,466,189"/>
+<area shape="poly" id="edge142_Node000001_Node000005" title=" " alt="" coords="265,192,343,183,338,185,266,197"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_lost_and_found_storage.html" title="Inspection and conservative deletion of recovered directory trees." alt="" coords="322,213,485,241"/>
+<area shape="poly" id="edge143_Node000001_Node000006" title=" " alt="" coords="265,206,325,215,320,217,266,211"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_balance_supporting_documents_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="310,265,498,310"/>
+<area shape="poly" id="edge144_Node000001_Node000007" title=" " alt="" coords="249,222,299,250,329,264,324,264,297,255,248,227"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_project_participants_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="308,333,500,361"/>
+<area shape="poly" id="edge145_Node000001_Node000008" title=" " alt="" coords="229,227,257,276,277,300,300,320,321,333,316,333,296,324,273,304,253,279,227,232"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_tax_exemption_notices_storage.html" title="Storage implementation for data&#45;base storage, including access to encrypted entities." alt="" coords="298,385,509,413"/>
+<area shape="poly" id="edge146_Node000001_Node000009" title=" " alt="" coords="223,228,234,263,249,301,271,339,300,370,321,385,316,384,296,375,266,342,244,303,229,265,221,233"/>
 </map>

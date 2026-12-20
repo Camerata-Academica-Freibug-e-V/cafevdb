@@ -1,0 +1,5 @@
+<map id="testBeforeRenameUsesSourceType" name="testBeforeRenameUsesSourceType">
+<area shape="rect" id="Node000001" title="The target of a pre&#45;rename event need not exist yet." alt="" coords="5,5,255,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_participant_field_cloud_folder_listener_test.html#a5c866ef5cf50819e382c399532d6820d" title="Stop handling after extracting the node information." alt="" coords="303,5,454,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="255,17,289,19,284,19,255,22"/>
+</map>

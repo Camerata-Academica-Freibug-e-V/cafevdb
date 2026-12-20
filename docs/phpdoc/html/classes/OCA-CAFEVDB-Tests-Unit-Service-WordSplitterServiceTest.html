@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-            <title>    Documentation &raquo; \OCA\CAFEVDB\Tests\Unit\Service\WordSplitterServiceTest
-</title>
+            <title>Documentation</title>
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
@@ -69,7 +68,7 @@
                 
             </li>
                     <li>
-                <a href="namespaces/oca-rotdrop.html" class="">RotDrop</a>
+                <a href="namespaces/oca-usersql.html" class="">UserSQL</a>
                 
             </li>
             </ul>
@@ -132,12 +131,13 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">37</span>
+    <span class="phpdocumentor-element-found-in__line">43</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.37" class="phpdocumentor-element-found-in__source" data-line="37" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.43" class="phpdocumentor-element-found-in__source" data-line="43" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
     </aside>
 
-        
+            <p class="phpdocumentor-summary">Word Splitter Service Test.</p>
+
 
 
 
@@ -217,6 +217,18 @@
 </h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testInfoReturnsServiceInformation">testInfoReturnsServiceInformation()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testLocalServiceStartsWithInstalledLocalesOnly">testLocalServiceStartsWithInstalledLocalesOnly()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testSplitPassesRequestedMethodAndFallsBackToOriginalWord">testSplitPassesRequestedMethodAndFallsBackToOriginalWord()</a>
     <span>
                                 &nbsp;: void    </span>
@@ -240,6 +252,24 @@
                                 &nbsp;: void    </span>
 </dt>
 
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testSystemServiceWithoutAppLocaleFallsBackToLocalServiceAndNotifiesOnce">testSystemServiceWithoutAppLocaleFallsBackToLocalServiceAndNotifiesOnce()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testUninstalledAppLocaleThrowsAfterNotifyingAboutBothProblemsOnce">testUninstalledAppLocaleThrowsAfterNotifyingAboutBothProblemsOnce()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testUninstalledAppLocaleWithoutRunningServiceNotifiesAboutLocalProblemOnly">testUninstalledAppLocaleWithoutRunningServiceNotifiesAboutLocalProblemOnly()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+
             <dt class="phpdocumentor-table-of-contents__entry -method -protected">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_setUp">setUp()</a>
     <span>
@@ -256,6 +286,12 @@
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_createService">createService()</a>
+    <span>
+                                &nbsp;: <a href="classes/OCA-CAFEVDB-Service-WordSplitterService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterService">WordSplitterService</abbr></a>    </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_createServiceWithMisconfiguredSystemService">createServiceWithMisconfiguredSystemService()</a>
     <span>
                                 &nbsp;: <a href="classes/OCA-CAFEVDB-Service-WordSplitterService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterService">WordSplitterService</abbr></a>    </span>
 </dt>
@@ -290,9 +326,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">48</span>
+    <span class="phpdocumentor-element-found-in__line">54</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.48" class="phpdocumentor-element-found-in__source" data-line="48" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.54" class="phpdocumentor-element-found-in__source" data-line="54" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
     </aside>
 
     
@@ -328,9 +364,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">44</span>
+    <span class="phpdocumentor-element-found-in__line">50</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.44" class="phpdocumentor-element-found-in__source" data-line="44" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.50" class="phpdocumentor-element-found-in__source" data-line="50" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
     </aside>
 
     
@@ -366,9 +402,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">40</span>
+    <span class="phpdocumentor-element-found-in__line">46</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.40" class="phpdocumentor-element-found-in__source" data-line="40" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.46" class="phpdocumentor-element-found-in__source" data-line="46" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
     </aside>
 
     
@@ -404,9 +440,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">46</span>
+    <span class="phpdocumentor-element-found-in__line">52</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.46" class="phpdocumentor-element-found-in__source" data-line="46" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.52" class="phpdocumentor-element-found-in__source" data-line="52" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
     </aside>
 
     
@@ -442,9 +478,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">42</span>
+    <span class="phpdocumentor-element-found-in__line">48</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.42" class="phpdocumentor-element-found-in__source" data-line="42" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.48" class="phpdocumentor-element-found-in__source" data-line="48" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
     </aside>
 
     
@@ -477,6 +513,76 @@
             -public
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_testInfoReturnsServiceInformation">
+        testInfoReturnsServiceInformation()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testInfoReturnsServiceInformation" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">207</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.207" class="phpdocumentor-element-found-in__source" data-line="207" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testInfoReturnsServiceInformation</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testLocalServiceStartsWithInstalledLocalesOnly">
+        testLocalServiceStartsWithInstalledLocalesOnly()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testLocalServiceStartsWithInstalledLocalesOnly" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">146</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.146" class="phpdocumentor-element-found-in__source" data-line="146" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testLocalServiceStartsWithInstalledLocalesOnly</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_testSplitPassesRequestedMethodAndFallsBackToOriginalWord">
         testSplitPassesRequestedMethodAndFallsBackToOriginalWord()
         <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testSplitPassesRequestedMethodAndFallsBackToOriginalWord" class="headerlink"><i class="fas fa-link"></i></a>
@@ -485,9 +591,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">115</span>
+    <span class="phpdocumentor-element-found-in__line">123</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.115" class="phpdocumentor-element-found-in__source" data-line="115" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.123" class="phpdocumentor-element-found-in__source" data-line="123" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
     </aside>
 
     
@@ -520,9 +626,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">85</span>
+    <span class="phpdocumentor-element-found-in__line">92</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.85" class="phpdocumentor-element-found-in__source" data-line="85" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.92" class="phpdocumentor-element-found-in__source" data-line="92" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
     </aside>
 
     
@@ -555,9 +661,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">137</span>
+    <span class="phpdocumentor-element-found-in__line">183</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.137" class="phpdocumentor-element-found-in__source" data-line="137" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.183" class="phpdocumentor-element-found-in__source" data-line="183" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
     </aside>
 
     
@@ -590,15 +696,120 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">160</span>
+    <span class="phpdocumentor-element-found-in__line">322</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.160" class="phpdocumentor-element-found-in__source" data-line="160" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.322" class="phpdocumentor-element-found-in__source" data-line="322" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">public</span>
                     <span class="phpdocumentor-signature__name">testSplitWrapsHttpClientFailures</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testSystemServiceWithoutAppLocaleFallsBackToLocalServiceAndNotifiesOnce">
+        testSystemServiceWithoutAppLocaleFallsBackToLocalServiceAndNotifiesOnce()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testSystemServiceWithoutAppLocaleFallsBackToLocalServiceAndNotifiesOnce" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">261</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.261" class="phpdocumentor-element-found-in__source" data-line="261" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testSystemServiceWithoutAppLocaleFallsBackToLocalServiceAndNotifiesOnce</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testUninstalledAppLocaleThrowsAfterNotifyingAboutBothProblemsOnce">
+        testUninstalledAppLocaleThrowsAfterNotifyingAboutBothProblemsOnce()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testUninstalledAppLocaleThrowsAfterNotifyingAboutBothProblemsOnce" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">287</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.287" class="phpdocumentor-element-found-in__source" data-line="287" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testUninstalledAppLocaleThrowsAfterNotifyingAboutBothProblemsOnce</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_testUninstalledAppLocaleWithoutRunningServiceNotifiesAboutLocalProblemOnly">
+        testUninstalledAppLocaleWithoutRunningServiceNotifiesAboutLocalProblemOnly()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testUninstalledAppLocaleWithoutRunningServiceNotifiesAboutLocalProblemOnly" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">305</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.305" class="phpdocumentor-element-found-in__source" data-line="305" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">testUninstalledAppLocaleWithoutRunningServiceNotifiesAboutLocalProblemOnly</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -625,9 +836,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">51</span>
+    <span class="phpdocumentor-element-found-in__line">57</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.51" class="phpdocumentor-element-found-in__source" data-line="51" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.57" class="phpdocumentor-element-found-in__source" data-line="57" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">{@inheritdoc}</p>
@@ -661,9 +872,9 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">63</span>
+    <span class="phpdocumentor-element-found-in__line">69</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.63" class="phpdocumentor-element-found-in__source" data-line="63" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.69" class="phpdocumentor-element-found-in__source" data-line="69" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">{@inheritdoc}</p>
@@ -697,15 +908,15 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">174</span>
+    <span class="phpdocumentor-element-found-in__line">346</span>
 
-            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.174" class="phpdocumentor-element-found-in__source" data-line="174" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.346" class="phpdocumentor-element-found-in__source" data-line="346" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
     </aside>
 
     
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">createService</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\Http\Client\IClient">IClient</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$client</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$useDefaultSocket</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Service-WordSplitterService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterService">WordSplitterService</abbr></a></span></code>
+                    <span class="phpdocumentor-signature__name">createService</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type"><abbr title="\OCP\Http\Client\IClient">IClient</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$client</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">bool&nbsp;</span><span class="phpdocumentor-signature__argument__name">$useDefaultSocket</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">false</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$transliterationLocales</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">''</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$appLocale</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">'C.UTF-8'</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|<abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$logger</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|<a href="classes/OCA-CAFEVDB-Service-WordSplitterNotificationService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterNotificationService">WordSplitterNotificationService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$notifications</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Service-WordSplitterService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterService">WordSplitterService</abbr></a></span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -724,6 +935,97 @@
                 <span class="phpdocumentor-argument-list__argument__name">$useDefaultSocket</span>
                 : <span class="phpdocumentor-argument-list__argument__type">bool</span>
                  = <span class="phpdocumentor-argument-list__argument__default-value">false</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$transliterationLocales</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">''</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$appLocale</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">'C.UTF-8'</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$logger</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|<abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr></span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$notifications</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|<a href="classes/OCA-CAFEVDB-Service-WordSplitterNotificationService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterNotificationService">WordSplitterNotificationService</abbr></a></span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Service-WordSplitterService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterService">WordSplitterService</abbr></a></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_createServiceWithMisconfiguredSystemService">
+        createServiceWithMisconfiguredSystemService()
+        <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_createServiceWithMisconfiguredSystemService" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php"><a href="files/tests-phpunit-unit-service-wordsplitterservicetest.html"><abbr title="tests/phpunit/Unit/Service/WordSplitterServiceTest.php">WordSplitterServiceTest.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">237</span>
+
+            <a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#source-view.237" class="phpdocumentor-element-found-in__source" data-line="237" data-modal="source-view" data-src="files/tests/phpunit/Unit/Service/WordSplitterServiceTest.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+                    <span class="phpdocumentor-signature__name">createServiceWithMisconfiguredSystemService</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$appLocale</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type"><a href="classes/OCA-CAFEVDB-Service-WordSplitterNotificationService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterNotificationService">WordSplitterNotificationService</abbr></a>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$notifications</span></span><span class="phpdocumentor-signature__argument"><span>[</span><span>, </span><span class="phpdocumentor-signature__argument__type">null|<abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr>&nbsp;</span><span class="phpdocumentor-signature__argument__name">$logger</span><span> = </span><span class="phpdocumentor-signature__argument__default-value">null</span><span> ]</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><a href="classes/OCA-CAFEVDB-Service-WordSplitterService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterService">WordSplitterService</abbr></a></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$appLocale</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$notifications</span>
+                : <span class="phpdocumentor-argument-list__argument__type"><a href="classes/OCA-CAFEVDB-Service-WordSplitterNotificationService.html"><abbr title="\OCA\CAFEVDB\Service\WordSplitterNotificationService">WordSplitterNotificationService</abbr></a></span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$logger</span>
+                : <span class="phpdocumentor-argument-list__argument__type">null|<abbr title="\Psr\Log\LoggerInterface">LoggerInterface</abbr></span>
+                 = <span class="phpdocumentor-argument-list__argument__default-value">null</span>            </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
             </dd>
@@ -865,13 +1167,19 @@
                         <li class="phpdocumentor-on-this-page-section__title">Methods</li>
             <li>
                 <ul class="phpdocumentor-list -clean">
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testInfoReturnsServiceInformation">testInfoReturnsServiceInformation()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testLocalServiceStartsWithInstalledLocalesOnly">testLocalServiceStartsWithInstalledLocalesOnly()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testSplitPassesRequestedMethodAndFallsBackToOriginalWord">testSplitPassesRequestedMethodAndFallsBackToOriginalWord()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testSplitUsesCharsplitByDefault">testSplitUsesCharsplitByDefault()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testSplitUsesRunningSystemServiceWithoutStartingAppService">testSplitUsesRunningSystemServiceWithoutStartingAppService()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testSplitWrapsHttpClientFailures">testSplitWrapsHttpClientFailures()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testSystemServiceWithoutAppLocaleFallsBackToLocalServiceAndNotifiesOnce">testSystemServiceWithoutAppLocaleFallsBackToLocalServiceAndNotifiesOnce()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testUninstalledAppLocaleThrowsAfterNotifyingAboutBothProblemsOnce">testUninstalledAppLocaleThrowsAfterNotifyingAboutBothProblemsOnce()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_testUninstalledAppLocaleWithoutRunningServiceNotifiesAboutLocalProblemOnly">testUninstalledAppLocaleWithoutRunningServiceNotifiesAboutLocalProblemOnly()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_setUp">setUp()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_tearDown">tearDown()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_createService">createService()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Tests-Unit-Service-WordSplitterServiceTest.html#method_createServiceWithMisconfiguredSystemService">createServiceWithMisconfiguredSystemService()</a></li>
                                     </ul>
             </li>
                     </ul>

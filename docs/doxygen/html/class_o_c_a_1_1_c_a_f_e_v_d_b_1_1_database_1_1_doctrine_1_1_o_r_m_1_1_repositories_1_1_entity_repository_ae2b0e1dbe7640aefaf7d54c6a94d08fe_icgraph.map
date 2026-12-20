@@ -1,35 +1,30 @@
 <map id="getEntityManager" name="getEntityManager">
-<area shape="rect" id="Node000001" title="Public export of parent function." alt="" coords="586,212,709,239"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_sepa_debit_mandates_repository.html#a3435ec579db5b0ae00575b8f516a8e24" title="Ban a SEPA&#45;mandate (timeout, withdrawn, erroneous data etc.)." alt="" coords="307,7,538,65"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="629,198,591,144,565,114,536,87,507,68,506,63,540,83,569,110,595,141,634,199"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_sepa_debit_mandates_repository.html#a5592d318f18909a8b81537a3dce08164" title="Delete the given mandate if it is not used." alt="" coords="5,5,259,64"/>
-<area shape="poly" id="edge19_Node000001_Node000003" title=" " alt="" coords="622,200,585,166,537,133,476,108,425,98,373,92,306,80,255,67,253,62,307,75,373,87,426,93,477,103,539,128,588,162,627,200"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_images_repository.html#a9c87ed6646d36ad79c36d3d6daeca656" title="Find images for the given &quot;using&quot; entity class." alt="" coords="318,143,527,201"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="571,209,528,199,527,194,576,207"/>
-<area shape="rect" id="Node000006" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a28a64f0eb0f49382d6349b5ab65c4b23" title="Set and get the given name as the current database target entity." alt="" coords="341,253,504,296"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="569,243,505,259,503,254,573,241"/>
-<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_sepa_bulk_transactions_repository.html#a69dc357aa9cce8f801221dadfdd273a2" title="Test whether the given obrject URI is tied to a SepaBulkTransaction entity." alt="" coords="313,320,532,395"/>
-<area shape="poly" id="edge17_Node000001_Node000013" title=" " alt="" coords="622,247,583,281,539,310,518,322,516,317,537,306,580,276,617,250"/>
-<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_project_web_pages_repository.html#a7beca857a9256c414d23d82cc4aaf0c3" title=" " alt="" coords="326,419,518,493"/>
-<area shape="poly" id="edge18_Node000001_Node000014" title=" " alt="" coords="638,251,602,330,574,372,540,409,520,423,518,418,536,405,570,368,597,327,634,255"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="289,37,260,38,258,33,293,34"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_images_repository.html#ae9058a484b4d2461ac8fb60b4c761db8" title="Find the first or only image for the given using entity." alt="" coords="15,88,249,147"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="300,151,250,142,248,137,305,148"/>
-<area shape="poly" id="edge14_Node000006_Node000006" title=" " alt="" coords="457,238,445,234,422,232,401,234,388,239,383,245,385,253,380,252,378,243,385,234,400,229,422,227,446,229,463,237"/>
-<area shape="rect" id="Node000007" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#aa2c090f15ee2bc4eb276cbb84b839c45" title="Counts entities by a set of criteria." alt="" coords="54,171,210,213"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="334,250,258,228,211,214,209,209,259,223,339,247"/>
-<area shape="rect" id="Node000008" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a032c772d2cec3fdb4f824d3c741fc12c" title="Finds an entity by its primary key / identifier." alt="" coords="42,261,222,288"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="324,276,224,277,222,272,328,273"/>
-<area shape="rect" id="Node000009" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a711b32acbac8d6e5019df0087ccf7fdb" title="Finds all entities in the repository." alt="" coords="54,336,210,379"/>
-<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="328,303,211,338,208,333,332,299"/>
-<area shape="rect" id="Node000010" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a9e8702ec38e941341a0d5251897e36c3" title="Finds entities by a set of criteria." alt="" coords="54,427,210,469"/>
-<area shape="poly" id="edge11_Node000006_Node000010" title=" " alt="" coords="325,297,308,310,292,329,284,349,277,371,261,393,233,413,203,428,200,424,230,408,257,389,272,368,279,348,287,327,305,306,329,294"/>
-<area shape="rect" id="Node000011" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#ad38fcff61d5b7940cf9b4911e16b1e39" title="Finds a single entity by a set of criteria." alt="" coords="54,493,210,536"/>
-<area shape="poly" id="edge13_Node000006_Node000011" title=" " alt="" coords="325,295,309,310,293,331,286,352,286,395,285,439,277,461,261,483,237,500,211,510,209,505,235,495,257,479,272,459,280,438,280,395,281,351,288,328,305,306,329,291"/>
-<area shape="rect" id="Node000012" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#ad9829bdefbdf3098ba512082b136ab4e" title="Select all elements from a selectable that match the expression and return a new collection containin..." alt="" coords="54,584,210,627"/>
-<area shape="poly" id="edge15_Node000006_Node000012" title=" " alt="" coords="325,294,309,310,289,339,280,368,280,397,283,426,287,456,287,486,280,517,261,550,238,571,211,586,209,581,235,566,257,546,275,515,282,485,281,456,278,426,274,397,275,367,284,337,305,306,329,290"/>
-<area shape="poly" id="edge8_Node000008_Node000008" title=" " alt="" coords="181,248,166,242,132,240,101,242,84,247,80,252,88,260,83,261,75,252,81,243,100,237,132,235,167,237,186,245"/>
-<area shape="poly" id="edge10_Node000009_Node000009" title=" " alt="" coords="178,322,162,317,132,315,104,317,87,321,81,327,83,335,78,335,75,326,85,317,103,311,132,309,163,312,183,320"/>
-<area shape="poly" id="edge12_Node000010_Node000010" title=" " alt="" coords="178,412,162,408,132,405,104,407,87,412,81,418,83,426,78,426,75,417,85,407,103,402,132,400,163,402,183,410"/>
-<area shape="poly" id="edge16_Node000012_Node000012" title=" " alt="" coords="178,569,162,565,132,563,104,565,87,569,81,575,83,584,78,583,75,574,85,565,103,559,132,557,163,560,183,568"/>
+<area shape="rect" id="Node000001" title="Public export of parent function." alt="" coords="636,206,773,234"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_sepa_debit_mandates_repository.html#a3435ec579db5b0ae00575b8f516a8e24" title="Ban a SEPA&#45;mandate (timeout, withdrawn, erroneous data etc.)." alt="" coords="334,7,588,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="683,193,643,143,616,115,586,90,555,72,555,66,590,86,620,111,647,139,688,194"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_sepa_debit_mandates_repository.html#a5592d318f18909a8b81537a3dce08164" title="Delete the given mandate if it is not used." alt="" coords="5,5,286,67"/>
+<area shape="poly" id="edge14_Node000001_Node000003" title=" " alt="" coords="675,196,636,166,587,137,519,112,463,102,406,95,333,83,280,70,278,65,334,78,407,90,464,97,520,107,589,132,639,162,680,196"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_images_repository.html#a9c87ed6646d36ad79c36d3d6daeca656" title="Find images for the given &quot;using&quot; entity class." alt="" coords="346,147,576,208"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="618,206,576,200,576,195,623,205"/>
+<area shape="rect" id="Node000006" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a28a64f0eb0f49382d6349b5ab65c4b23" title="Set and get the given name as the current database target entity." alt="" coords="372,236,550,281"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="618,234,551,247,550,242,623,232"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_sepa_bulk_transactions_repository.html#a69dc357aa9cce8f801221dadfdd273a2" title="Test whether the given obrject URI is tied to a SepaBulkTransaction entity." alt="" coords="342,305,580,384"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="673,242,589,296,567,307,565,302,587,291,669,244"/>
+<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_project_web_pages_repository.html#a7beca857a9256c414d23d82cc4aaf0c3" title=" " alt="" coords="358,408,564,486"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="693,247,654,322,625,362,590,397,565,414,563,409,586,393,621,358,649,319,689,250"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="316,38,287,39,285,34,320,35"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_images_repository.html#ae9058a484b4d2461ac8fb60b4c761db8" title="Find the first or only image for the given using entity." alt="" coords="18,91,273,152"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="328,156,275,147,273,142,333,153"/>
+<area shape="rect" id="Node000007" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#aa2c090f15ee2bc4eb276cbb84b839c45" title="Counts entities by a set of criteria." alt="" coords="68,176,223,221"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="354,240,224,216,223,211,358,238"/>
+<area shape="rect" id="Node000008" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a032c772d2cec3fdb4f824d3c741fc12c" title="Finds an entity by its primary key / identifier." alt="" coords="54,245,237,273"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="354,260,238,261,236,256,358,257"/>
+<area shape="rect" id="Node000009" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a711b32acbac8d6e5019df0087ccf7fdb" title="Finds all entities in the repository." alt="" coords="68,296,223,341"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="354,280,224,307,222,302,358,277"/>
+<area shape="rect" id="Node000010" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a9e8702ec38e941341a0d5251897e36c3" title="Finds entities by a set of criteria." alt="" coords="68,366,223,410"/>
+<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="355,281,335,294,320,309,312,324,303,340,287,356,257,371,224,381,222,376,255,366,284,351,299,337,307,322,316,306,332,290,359,278"/>
+<area shape="rect" id="Node000011" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#ad38fcff61d5b7940cf9b4911e16b1e39" title="Finds a single entity by a set of criteria." alt="" coords="68,435,223,480"/>
+<area shape="poly" id="edge10_Node000006_Node000011" title=" " alt="" coords="355,278,335,294,323,309,316,325,312,358,309,392,301,408,287,425,257,444,224,455,222,450,255,439,284,421,297,406,304,390,307,357,311,324,318,307,332,290,360,275"/>
+<area shape="rect" id="Node000012" href="$namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#ad9829bdefbdf3098ba512082b136ab4e" title="Select all elements from a selectable that match the expression and return a new collection containin..." alt="" coords="68,504,223,549"/>
+<area shape="poly" id="edge11_Node000006_Node000012" title=" " alt="" coords="355,277,336,294,318,318,311,342,310,367,312,392,315,418,314,443,306,469,288,494,258,514,224,525,223,520,256,510,284,490,301,466,309,442,310,418,307,393,305,367,306,341,314,316,332,290,359,274"/>
 </map>

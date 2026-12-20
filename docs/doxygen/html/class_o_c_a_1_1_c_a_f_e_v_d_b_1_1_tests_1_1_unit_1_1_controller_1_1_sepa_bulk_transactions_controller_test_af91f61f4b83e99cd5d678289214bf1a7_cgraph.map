@@ -1,0 +1,13 @@
+<map id="testGenerateBulkTransactions" name="testGenerateBulkTransactions">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,117,222,145"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_sepa_bulk_transactions_controller_test.html#a0daa68e8662aa197f69ea92964504c4b" title=" " alt="" coords="295,5,476,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,115,194,79,269,43,297,36,292,39,271,48,196,84,138,119"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#a637eb11e9d855bad1249754812eff95c" title="Set firstName." alt="" coords="295,58,476,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="205,114,282,104,277,106,207,119"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_sepa_bank_account.html#a9f6baa62c9b3071d9b1a4a7f18da4164" title="Set musician." alt="" coords="273,143,498,205"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="206,143,261,153,256,155,206,148"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_sepa_debit_mandate.html#a9f6baa62c9b3071d9b1a4a7f18da4164" title="Set musician." alt="" coords="270,228,501,290"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="139,143,199,177,271,214,285,222,280,222,269,219,196,182,138,148"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_sepa_bank_account.html#aaaa70f227c74a7188f3cca243f2b41e0" title="Get bankAccountOwner." alt="" coords="549,143,843,205"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="498,171,536,174,531,174,498,176"/>
+</map>

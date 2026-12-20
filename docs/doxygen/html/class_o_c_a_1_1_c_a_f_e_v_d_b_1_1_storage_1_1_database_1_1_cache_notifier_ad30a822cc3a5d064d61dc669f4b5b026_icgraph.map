@@ -1,0 +1,9 @@
+<map id="processPendingChanges" name="processPendingChanges">
+<area shape="rect" id="Node000001" title="Apply pending changes and delete their outbox rows only after all cache operations succeed." alt="" coords="287,32,466,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_cache_notifier.html#a69334780e93e04c051ccb14fe012cd3f" title="Retry durable cache changes when an authorized storage is accessed." alt="" coords="121,5,230,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="269,32,230,29,230,24,274,32"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_cache_notifier.html#ae2f43c77f6f6c68dffc9a56fd9835744" title="Process the durable outbox for mounted storages." alt="" coords="112,57,239,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="274,59,240,66,239,61,269,59"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_cache_notifier.html#adbea05a07070d459bc2aeb0d0c18de40" title=" " alt="" coords="5,57,64,85"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="94,72,64,74,64,69,99,71"/>
+</map>

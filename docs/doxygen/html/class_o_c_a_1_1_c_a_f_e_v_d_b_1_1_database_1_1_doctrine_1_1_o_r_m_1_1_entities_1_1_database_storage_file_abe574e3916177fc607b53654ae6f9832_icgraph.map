@@ -1,5 +1,9 @@
 <map id="setFile" name="setFile">
-<area shape="rect" id="Node000001" title="Install a file entity." alt="" coords="262,21,322,48"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_downloads_controller_test.html#ac62f84d316d7ff2bba9f797ade982970" title="Generate a couple of Entities\DatabaseStorageFile instances for testing." alt="" coords="5,5,214,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,35,214,37,214,32,249,34"/>
+<area shape="rect" id="Node000001" title="Install a file entity." alt="" coords="358,108,422,135"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_downloads_controller_test.html#ac62f84d316d7ff2bba9f797ade982970" title="Generate a couple of Entities\DatabaseStorageFile instances for testing." alt="" coords="43,5,272,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="349,100,309,81,273,68,272,63,311,76,354,99"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_invoices_storage_test.html#ad3b6211adc2ebcb016fab87a24760028" title=" " alt="" coords="5,91,310,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="339,122,310,124,310,119,344,121"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_email_form_controller_test.html#a3a6d4e07a6cff21ffff3651f17f84434" title=" " alt="" coords="20,177,295,256"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="354,142,311,167,281,179,279,174,309,162,349,144"/>
 </map>

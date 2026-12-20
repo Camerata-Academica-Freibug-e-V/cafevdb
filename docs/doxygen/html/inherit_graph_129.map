@@ -1,3 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_images_service.html" title="Some services for icons/images." alt="" coords="5,5,114,32"/>
+<area shape="rect" id="Node000000" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_project_group_service.html" title="Subset of the project&#45;group service of the cafevdbmembers companion app which is needed by this app." alt="" coords="5,5,163,33"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_group_service_adapter.html" title="Adapter for the project&#45;group service of the cafevdbmembers app." alt="" coords="211,5,415,33"/>
+<area shape="poly" id="edge462_Node000000_Node000001" title=" " alt="" coords="178,17,213,19,208,19,178,22"/>
 </map>

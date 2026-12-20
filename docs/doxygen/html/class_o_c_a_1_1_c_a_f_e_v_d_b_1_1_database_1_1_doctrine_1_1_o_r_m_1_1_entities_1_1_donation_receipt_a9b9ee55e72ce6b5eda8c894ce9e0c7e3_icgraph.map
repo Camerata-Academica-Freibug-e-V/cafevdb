@@ -1,0 +1,15 @@
+<map id="setDonation" name="setDonation">
+<area shape="rect" id="Node000001" title="Set donation." alt="" coords="687,219,787,246"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a80326cef8a9fe08aefa73c518d099d7a" title=" " alt="" coords="358,116,639,178"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="689,212,638,192,607,181,607,176,640,188,695,212"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_storage_1_1_database_1_1_invoices_storage_test.html#a1c2128c35cef4aa2f7c32a0aae3909e7" title=" " alt="" coords="363,202,634,264"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="669,233,634,235,634,230,674,232"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_email_form_controller_test.html#a3cc1504bee3547a04fef012eedc0cd69" title=" " alt="" coords="364,287,633,349"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="695,253,640,278,608,289,606,284,638,273,689,254"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#ab6dbd94d860196813119710e62486c3c" title=" " alt="" coords="25,5,290,84"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="377,113,290,87,290,82,382,111"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a37af5171afe56e2d88187902c2edb229" title=" " alt="" coords="5,108,310,187"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="339,148,311,150,310,145,344,147"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_document_storage_upload_controller_test.html#a39d5ce7b4f20d19510f6654869fea2f9" title=" " alt="" coords="25,211,290,289"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="377,184,291,213,289,208,382,182"/>
+</map>

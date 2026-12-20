@@ -1,0 +1,4 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_sub_admin_event_listener_test =
+[
+    [ "testBothSubadminEventsAreRegistered", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_listener_1_1_sub_admin_event_listener_test.html#a7b5427333415f683d90f0136edde09a8", null ]
+];

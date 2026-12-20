@@ -34,15 +34,19 @@ use Psr\Log\LoggerInterface;
 use OCA\CAFEVDB\Service\AuthorizationService;
 use OCA\CAFEVDB\Service\L10N\L10NFactory;
 use OCA\CAFEVDB\Service\OrganizationalRolesService;
+use OCA\CAFEVDB\Service\WordSplitterNotificationService;
 
 /** Notification support class. */
 class Notifier implements \OCP\Notification\INotifier
 {
-  use \OCA\CAFEVDB\Toolkit\Traits\LoggerTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\LoggerTrait;
 
   const RECRYPT_USER_SUBJECT = 'recrypt_user';
   const RECRYPT_USER_DENIED_SUBJECT = 'recrypt_user_denied';
   const RECRYPT_USER_HANDLED_SUBJECT = 'recrypt_user_handled';
+  const WORD_SPLITTER_LOCALE_SUBJECT = 'word_splitter_locale';
+  const PARTICIPANT_FIELD_UPLOAD_CONFLICT_SUBJECT = 'participant_field_upload_conflict';
+  const LOST_FOUND_DELETE_BLOCKED_SUBJECT = 'lost_found_delete_blocked';
   const ACCEPT_ACTION = 'accept';
   const DECLINE_ACTION = 'decline';
   const PROTEST_ACTION = 'protest';
@@ -186,6 +190,53 @@ class Notifier implements \OCP\Notification\INotifier
           }
           $notification->addParsedAction($action);
         }
+        break;
+
+      case self::PARTICIPANT_FIELD_UPLOAD_CONFLICT_SUBJECT:
+        $parameters = $notification->getSubjectParameters();
+        $notification->setParsedSubject(isset($parameters['destination'])
+          ? $l->t('Upload renamed because its name is reserved for a participant-field folder')
+          : $l->t('Upload conflicts with a participant-field folder'));
+        $notification->setParsedMessage(isset($parameters['destination'])
+          ? $l->t('The file "%1$s" was renamed to "%2$s".', [$parameters['source'], $parameters['destination']])
+          : $l->t('The file "%s" could not be renamed automatically. Move or rename it to free the reserved folder path.', [$parameters['source']]));
+        return $notification;
+
+      case self::LOST_FOUND_DELETE_BLOCKED_SUBJECT:
+        $parameters = $notification->getSubjectParameters();
+        $references = array_map(
+          static fn(array $blocker): string => $blocker['reference'] . ' (entry ' . $blocker['entry_id'] . ')',
+          $parameters['blockers'],
+        );
+        $notification->setParsedSubject($l->t('Lost+found deletion blocked'));
+        $notification->setParsedMessage($l->t(
+          'The entry "%1$s" was not deleted because it has references: %2$s',
+          [$parameters['path'], implode(', ', array_unique($references))],
+        ));
+        return $notification;
+
+      case self::WORD_SPLITTER_LOCALE_SUBJECT:
+        $parameters = $notification->getSubjectParameters();
+        $problems = $parameters['problems'] ?? [];
+        $localeParameters = [
+          'locale' => [
+            'type' => 'highlight',
+            'id' => $parameters['locale'] ?? '',
+            'name' => $parameters['locale'] ?? '',
+          ],
+        ];
+
+        $subjectString = [];
+        if (in_array(WordSplitterNotificationService::PROBLEM_SYSTEM_SERVICE, $problems)) {
+          $subjectString[] = $l->t('The system-wide word-splitter service is not configured for the app locale {locale}.');
+        }
+        if (in_array(WordSplitterNotificationService::PROBLEM_LOCAL_SERVICE, $problems)) {
+          $subjectString[] = $l->t('The app locale {locale} is not installed on the server, the word-splitter service cannot be started.');
+        }
+
+        $notification
+          ->setLink($this->urlGenerator->linkToRouteAbsolute('settings.AdminSettings.index', [ 'section' => $this->appName ]))
+          ->setRichSubject(implode(' ', $subjectString), $localeParameters);
         break;
 
       default:

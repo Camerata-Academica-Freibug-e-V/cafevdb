@@ -1,12 +1,12 @@
 <map id="WebBrowserHistoryEntry" name="WebBrowserHistoryEntry">
-<area shape="rect" id="Node000001" title="Generic directory entry for a database&#45;backed file." alt="" coords="5,180,174,207"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="163,5,259,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,41,140,60,117,83,104,107,97,134,92,180,87,178,92,133,99,105,113,80,136,55,167,38"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_web_browser_history_state.html" title="Generic directory entry for a database&#45;backed file." alt="" coords="127,81,295,108"/>
-<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="212,45,213,82,208,80,209,49"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_web_browser_history_entry.html" title="Generic directory entry for a database&#45;backed file." alt="" coords="199,180,367,207"/>
-<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="259,37,287,55,309,80,318,100,321,118,312,157,297,182,293,178,307,155,316,118,313,101,305,83,284,59,259,42"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,115,151,134,102,182,99,177,148,130,171,118"/>
-<area shape="poly" id="edge6_Node000004_Node000003" title=" " alt="" coords="202,121,202,140,206,155,219,168,236,180,231,179,215,172,202,157,197,140,199,125"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="270,165,251,134,228,111,230,106,256,130,275,166"/>
+<area shape="rect" id="Node000001" title="Generic directory entry for a database&#45;backed file." alt="" coords="5,183,189,211"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="176,5,277,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,42,149,60,124,84,111,109,104,136,99,184,94,182,99,135,106,107,120,81,145,56,178,38"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_web_browser_history_state.html" title="Generic directory entry for a database&#45;backed file." alt="" coords="135,82,318,110"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="228,46,229,83,224,81,225,51"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_web_browser_history_entry.html" title="Generic directory entry for a database&#45;backed file." alt="" coords="213,183,397,211"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="280,37,310,56,333,81,343,101,346,119,344,138,337,160,320,185,317,180,332,158,338,137,341,120,338,103,328,84,306,60,280,43"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,116,162,136,133,161,110,185,107,181,129,157,158,132,183,119"/>
+<area shape="poly" id="edge6_Node000004_Node000003" title=" " alt="" coords="218,123,217,142,222,158,235,171,252,183,247,182,231,175,218,160,212,143,214,127"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="292,168,272,136,247,113,248,108,276,132,297,169"/>
 </map>

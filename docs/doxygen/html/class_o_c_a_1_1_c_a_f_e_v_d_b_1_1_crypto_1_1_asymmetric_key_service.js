@@ -7,6 +7,7 @@ var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_key_service =
     [ "getSessionUserId", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_key_service.html#ab0b59dece3c84413c4926bcac50d761b", null ],
     [ "getSharedPrivateData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_key_service.html#ad69e2fbbcaf3d8dc94c6dc087f5416f3", null ],
     [ "getSharedPrivateValue", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_key_service.html#a32f61ea261107431a8863c0cafe8901d", null ],
+    [ "getUnlockedCryptor", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_key_service.html#a5a94585eb9e540741348c77062a075de", null ],
     [ "initEncryptionKeyPair", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_key_service.html#a1b5fe2c361de6401eb0e21ceaf74a665", null ],
     [ "recryptSharedPrivateData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_key_service.html#ac7caf4a9037561d1a75fd08568df9d06", null ],
     [ "removeSharedPrivateData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_key_service.html#a7cecafa7cc63b823d2dc01909f9c67db", null ],

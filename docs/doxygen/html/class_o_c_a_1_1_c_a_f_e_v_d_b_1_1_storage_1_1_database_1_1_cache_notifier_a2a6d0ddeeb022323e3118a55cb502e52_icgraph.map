@@ -1,0 +1,7 @@
+<map id="unwrapStorage" name="unwrapStorage">
+<area shape="rect" id="Node000001" title=" " alt="" coords="287,5,406,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_cache_notifier.html#ae2f43c77f6f6c68dffc9a56fd9835744" title="Process the durable outbox for mounted storages." alt="" coords="112,5,239,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="268,19,239,22,239,17,274,19"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_cache_notifier.html#adbea05a07070d459bc2aeb0d0c18de40" title=" " alt="" coords="5,5,64,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="94,20,64,22,64,17,99,19"/>
+</map>

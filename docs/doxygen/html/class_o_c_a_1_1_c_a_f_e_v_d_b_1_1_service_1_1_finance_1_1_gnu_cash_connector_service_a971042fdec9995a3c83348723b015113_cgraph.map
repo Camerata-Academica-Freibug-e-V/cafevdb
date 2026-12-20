@@ -1,5 +1,7 @@
 <map id="getAccountsAutocompleteData" name="getAccountsAutocompleteData">
-<area shape="rect" id="Node000001" title="Gnerate autocomplete data from an accounts CSV export from GnuCash." alt="" coords="5,21,208,48"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html#a3d0963e68bb313b163a73f2803c64600" title="Get name." alt="" coords="256,5,434,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="208,32,243,34,237,35,208,37"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,40,229,68"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_gnu_cash_connector_service.html#abd8428e5fc5da2124c48c502a0e6ef53" title="Gnerate autocomplete data from an accounts CSV export from GnuCash." alt="" coords="277,5,537,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="228,38,273,35,268,36,229,43"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html#a3d0963e68bb313b163a73f2803c64600" title="Get name." alt="" coords="316,58,498,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="229,65,303,76,298,76,229,70"/>
 </map>

@@ -7,6 +7,7 @@ var dir_a919a10d2d5f017851ead04b07fe69c6 =
     [ "InstrumentFamiliesTest.php", "_instrument_families_test_8php_source.html", null ],
     [ "InstrumentInsurancesTest.php", "_instrument_insurances_test_8php_source.html", null ],
     [ "InstrumentsTest.php", "_instruments_test_8php_source.html", null ],
+    [ "InstrumentsTraitTest.php", "_instruments_trait_test_8php_source.html", null ],
     [ "InsuranceBrokersTest.php", "_insurance_brokers_test_8php_source.html", null ],
     [ "InsuranceRatesTest.php", "_insurance_rates_test_8php_source.html", null ],
     [ "InvoicesTest.php", "_invoices_test_8php_source.html", null ],

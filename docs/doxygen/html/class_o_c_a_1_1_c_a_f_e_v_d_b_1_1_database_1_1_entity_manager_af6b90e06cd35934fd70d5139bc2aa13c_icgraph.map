@@ -1,7 +1,7 @@
 <map id="getLocaleCode" name="getLocaleCode">
-<area shape="rect" id="Node000001" title="Compute the locale code from an IL10N object." alt="" coords="230,31,338,57"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a086688b4505910ea5ee775a2efe5dc2c" title=" " alt="" coords="5,5,182,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,35,182,33,182,28,217,34"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#aeda819fbe0e62e62eda837d28dd7d137" title="Set the locale for the translatable Listeners*." alt="" coords="23,56,164,83"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="212,54,165,63,164,57,217,53"/>
+<area shape="rect" id="Node000001" title="Compute the locale code from an IL10N object." alt="" coords="250,32,367,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a086688b4505910ea5ee775a2efe5dc2c" title=" " alt="" coords="5,5,202,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="232,36,202,35,202,29,237,36"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#aeda819fbe0e62e62eda837d28dd7d137" title="Set the locale for the translatable Listeners*." alt="" coords="27,57,180,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,55,181,64,180,59,237,55"/>
 </map>

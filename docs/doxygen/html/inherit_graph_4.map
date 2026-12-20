@@ -1,5 +1,57 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,128,32"/>
-<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_log_entry.html" title="OCA\CAFEVDB\Database\Doctrine\ORMntitiesLogEntryogEntity." alt="" coords="176,5,249,32"/>
-<area shape="poly" id="edge13_Node000000_Node000001" title=" " alt="" coords="143,16,178,18,173,19,143,21"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,632,109,660"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_c_a_f_e_v_d_b_initial_state.html" title="Intial state emitted for key CAFEVDB." alt="" coords="210,5,364,33"/>
+<area shape="poly" id="edge14_Node000000_Node000001" title=" " alt="" coords="56,616,61,493,76,321,89,234,106,154,127,89,140,63,155,44,180,27,211,18,207,22,182,31,159,48,145,66,132,91,111,155,94,235,82,322,67,493,62,617"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_config_check_item.html" title="DTO for the orchestra locale." alt="" coords="221,57,353,85"/>
+<area shape="poly" id="edge15_Node000000_Node000002" title=" " alt="" coords="57,616,63,503,80,347,92,267,109,195,129,136,141,113,155,96,185,76,222,68,218,72,187,81,158,100,146,116,134,139,114,197,98,269,85,347,69,503,62,617"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_confirm_feedback.html" title="DTO for communication prompts to the frontend." alt="" coords="220,109,354,137"/>
+<area shape="poly" id="edge16_Node000000_Node000003" title=" " alt="" coords="57,616,66,512,83,372,96,301,112,237,131,184,155,148,185,129,221,121,217,125,187,134,159,152,136,186,117,238,101,302,88,372,71,513,63,617"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_duplicate_musicians_response_1_1_duplicate_musician.html" title="Duplicate musician DTO." alt="" coords="216,161,358,189"/>
+<area shape="poly" id="edge18_Node000000_Node000005" title=" " alt="" coords="58,616,68,522,87,397,100,335,115,278,133,232,155,200,183,182,217,173,214,177,185,187,159,204,138,234,120,280,105,336,92,398,73,523,63,617"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_email_form_composer_request_data_types_1_1_element_data.html" title="Response DTO of the email&#45;form controller." alt="" coords="234,213,340,241"/>
+<area shape="poly" id="edge19_Node000000_Node000006" title=" " alt="" coords="59,616,71,532,90,423,118,319,135,279,155,252,172,239,192,231,235,224,231,228,193,236,175,244,159,256,140,282,123,321,96,424,76,533,64,617"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_email_form_composer_request_data_type801c00ab98367a2f985134305466718f.html" title="Response DTO of the email&#45;form controller." alt="" coords="174,265,400,293"/>
+<area shape="poly" id="edge20_Node000000_Node000007" title=" " alt="" coords="55,617,57,552,70,467,83,423,101,379,124,339,155,304,175,291,173,296,158,308,129,342,105,382,88,424,76,468,63,552,60,617"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_email_form_composer_request_data_typeb87ee27aeecbcc3484fc326364e4c97a.html" title="Response DTO of the email&#45;form controller." alt="" coords="181,317,393,345"/>
+<area shape="poly" id="edge21_Node000000_Node000008" title=" " alt="" coords="56,616,62,560,77,489,90,452,107,416,128,383,155,354,182,340,179,344,158,359,132,387,111,419,95,454,82,491,67,561,62,617"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_email_form_recipients_filter_history.html" title="Response DTO of the email&#45;form controller." alt="" coords="191,369,383,414"/>
+<area shape="poly" id="edge22_Node000000_Node000009" title=" " alt="" coords="60,616,71,573,89,522,116,469,134,445,155,424,192,404,189,408,158,428,138,448,121,472,94,524,76,575,66,617"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_gnu_cash_accounts_autocomplete_data.html" title="DTO modelling the return&#45;value of GnuCashConnectorService\generateAccountsAutocompleteData()." alt="" coords="157,437,417,465"/>
+<area shape="poly" id="edge23_Node000000_Node000010" title=" " alt="" coords="64,616,77,583,96,545,122,507,155,476,181,463,177,468,158,480,126,511,101,547,82,585,70,618"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_initial_state_type_map.html" title="Mapping initial state keys to initial state DTOs." alt="" coords="212,489,362,517"/>
+<area shape="poly" id="edge24_Node000000_Node000011" title=" " alt="" coords="72,617,106,570,129,547,155,528,182,515,213,508,209,512,184,520,158,532,133,551,110,574,77,619"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_p_m_e_initial_state.html" title="Intial state emitted for key PHPMyEdit." alt="" coords="227,541,347,569"/>
+<area shape="poly" id="edge25_Node000000_Node000012" title=" " alt="" coords="85,621,118,598,156,578,191,567,228,560,224,564,192,572,158,583,121,602,89,624"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_participant_field_property_get_default_value.html" title="Default&#45;value helper DTO fro ParticipantFieldPropertyGetResponse." alt="" coords="199,593,375,638"/>
+<area shape="poly" id="edge26_Node000000_Node000013" title=" " alt="" coords="122,635,200,625,196,629,126,639"/>
+<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_permanent_transient_messages.html" title="Used by the AdminSettingsResponse." alt="" coords="179,661,395,689"/>
+<area shape="poly" id="edge27_Node000000_Node000014" title=" " alt="" coords="123,652,180,660,176,663,126,657"/>
+<area shape="rect" id="Node000015" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_recryption_request.html" title="A pending recryption request." alt="" coords="215,713,359,741"/>
+<area shape="poly" id="edge28_Node000000_Node000015" title=" " alt="" coords="92,666,158,698,216,715,212,718,156,703,94,671"/>
+<area shape="rect" id="Node000016" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_sidebar_navigation_item.html" title="DTO for the page navigation item of a template renderer, this is used to generate navigation links in..." alt="" coords="201,765,372,793"/>
+<area shape="poly" id="edge29_Node000000_Node000016" title=" " alt="" coords="75,670,112,713,134,733,158,750,203,768,198,771,155,755,130,737,108,716,76,675"/>
+<area shape="rect" id="Node000017" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_upload_file_meta_data.html" title="DTO document storage file uploads meta data." alt="" coords="210,817,364,845"/>
+<area shape="poly" id="edge30_Node000000_Node000017" title=" " alt="" coords="68,672,83,704,102,739,127,774,158,802,183,815,211,825,207,827,181,820,155,807,123,777,98,742,79,706,68,677"/>
+<area shape="rect" id="Node000018" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_d_t_o_1_1_project_web_page.html" title="DTO for project web&#45;pages." alt="" coords="224,869,350,897"/>
+<area shape="poly" id="edge31_Node000000_Node000018" title=" " alt="" coords="63,672,76,715,94,764,121,814,138,835,158,854,189,871,226,881,221,883,188,876,155,859,134,839,116,816,89,766,71,717,63,677"/>
+<area shape="rect" id="Node000019" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_page_renderer_1_1_d_t_o_1_1_sidebar_navigation_item.html" title="DTO for the page navigation item of a template renderer, this is used to generate navigation links in..." alt="" coords="201,921,372,949"/>
+<area shape="poly" id="edge32_Node000000_Node000019" title=" " alt="" coords="60,672,70,725,86,788,115,853,134,882,158,906,178,919,203,929,198,931,176,924,155,911,130,885,110,855,81,790,65,726,60,678"/>
+<area shape="rect" id="Node000020" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_calendar_entry_change_set.html" title="Partial calendar update." alt="" coords="195,973,378,1001"/>
+<area shape="poly" id="edge33_Node000000_Node000020" title=" " alt="" coords="58,673,65,735,79,812,92,852,108,891,131,927,158,958,176,971,198,980,193,982,173,975,155,963,126,931,104,894,87,854,74,814,60,736,58,678"/>
+<area shape="rect" id="Node000023" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_calendar_event_data.html" title="Typed event data consumed by the calendar object factory." alt="" coords="213,1025,360,1053"/>
+<area shape="poly" id="edge36_Node000000_Node000023" title=" " alt="" coords="62,672,77,754,97,855,125,950,141,986,158,1011,184,1027,215,1037,210,1039,182,1032,155,1014,136,989,120,952,92,856,72,755,62,678"/>
+<area shape="rect" id="Node000024" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_event_matrix_event.html" title="DTO for the event matrix events." alt="" coords="218,1077,356,1105"/>
+<area shape="poly" id="edge37_Node000000_Node000024" title=" " alt="" coords="61,672,75,764,94,881,122,992,139,1034,159,1063,186,1080,220,1090,215,1092,184,1085,155,1066,134,1037,117,993,88,882,69,765,61,678"/>
+<area shape="rect" id="Node000025" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_event_matrix_row.html" title="DTO for the event matrix rows." alt="" coords="223,1129,351,1157"/>
+<area shape="poly" id="edge38_Node000000_Node000025" title=" " alt="" coords="60,672,72,774,90,906,103,973,118,1033,137,1082,159,1115,172,1125,188,1133,225,1143,220,1145,186,1138,169,1130,155,1118,132,1084,113,1035,98,974,85,907,67,775,60,678"/>
+<area shape="rect" id="Node000026" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_event_times.html" title="DTO for the orchestra locale." alt="" coords="238,1181,336,1209"/>
+<area shape="poly" id="edge39_Node000000_Node000026" title=" " alt="" coords="60,672,70,784,87,932,99,1007,115,1075,135,1130,159,1167,175,1179,195,1188,240,1197,234,1198,194,1193,173,1184,155,1170,130,1132,110,1076,94,1008,81,933,65,784,60,678"/>
+<area shape="rect" id="Node000027" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_human_date_time.html" title="DTO for the orchestra locale." alt="" coords="221,1233,353,1261"/>
+<area shape="poly" id="edge40_Node000000_Node000027" title=" " alt="" coords="59,672,68,793,83,957,96,1040,112,1116,133,1178,145,1201,158,1219,187,1237,223,1248,218,1248,185,1242,155,1222,141,1204,128,1180,107,1117,90,1041,78,958,62,794,59,678"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_special_projects_response_1_1_confirm_feedback.html" title="DTO for communication prompts to the frontend." alt="" coords="491,109,625,137"/>
+<area shape="poly" id="edge17_Node000003_Node000004" title=" " alt="" coords="368,121,493,121,489,125,371,125"/>
+<area shape="rect" id="Node000021" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_calendar_event_change_set.html" title="Partial VEVENT update." alt="" coords="465,948,651,976"/>
+<area shape="poly" id="edge34_Node000020_Node000021" title=" " alt="" coords="393,975,467,969,462,972,395,980"/>
+<area shape="rect" id="Node000022" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_d_t_o_1_1_calendar_task_change_set.html" title="Partial VTODO update." alt="" coords="469,1000,647,1028"/>
+<area shape="poly" id="edge35_Node000020_Node000022" title=" " alt="" coords="394,995,471,1004,466,1006,395,1000"/>
 </map>

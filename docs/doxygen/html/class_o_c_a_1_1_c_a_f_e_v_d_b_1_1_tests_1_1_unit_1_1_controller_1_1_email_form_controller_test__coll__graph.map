@@ -1,11 +1,13 @@
 <map id="EmailFormControllerTest" name="EmailFormControllerTest">
-<area shape="rect" id="Node000001" title="Test the EmailFormController class." alt="" coords="69,180,235,207"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,83,108"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,116,140,178,135,181,68,121"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_legacy_1_1_p_m_e_1_1_p_h_p_my_edit.html" title="Override phpMyEdit to use OCA\CAFEVDB\Wrapped\Doctrine DBAL and some other &quot;sugar&quot;." alt="" coords="107,81,197,108"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="154,122,154,181,150,179,150,125"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_legacy_1_1_php_my_edit_1_1_php_my_edit.html" title="@SuppressWarnings(PHPMD.ErrorControlOperator) @SuppressWarnings(PHPMD.Superglobals) @SuppressWarnings..." alt="" coords="109,5,195,32"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="153,45,155,82,149,80,151,49"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html" title="General support service, kind of inconsequent glue between Doctrine\ORM and CAFEVDB\PageRenderer." alt="" coords="222,81,328,108"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="249,118,169,182,167,177,244,118"/>
+<area shape="rect" id="Node000001" title="Test the EmailFormController class." alt="" coords="153,183,334,211"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,82,85,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,115,219,181,215,184,84,120"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_legacy_1_1_p_m_e_1_1_p_h_p_my_edit.html" title="Override phpMyEdit to use OCA\CAFEVDB\Wrapped\Doctrine DBAL and some other &quot;sugar&quot;." alt="" coords="108,82,200,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="176,119,210,157,233,183,228,182,206,161,174,124"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_legacy_1_1_php_my_edit_1_1_php_my_edit.html" title="@SuppressWarnings(PHPMD.ErrorControlOperator) @SuppressWarnings(PHPMD.Superglobals) @SuppressWarnings..." alt="" coords="109,5,200,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="156,46,157,83,152,81,153,51"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_project_service.html" title="General support service, kind of inconsequent glue between Doctrine\ORM and CAFEVDB\PageRenderer." alt="" coords="225,82,340,110"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="274,123,251,184,247,181,269,126"/>
+<area shape="rect" id="Node000006" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_i_project_group_service.html" title="Subset of the project&#45;group service of the cafevdbmembers companion app which is needed by this app." alt="" coords="364,82,521,110"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="426,121,407,144,384,161,355,175,324,185,323,180,353,170,381,157,403,140,421,123"/>
 </map>

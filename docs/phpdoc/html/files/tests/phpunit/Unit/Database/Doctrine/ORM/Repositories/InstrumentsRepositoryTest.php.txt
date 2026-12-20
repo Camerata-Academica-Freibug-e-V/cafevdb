@@ -24,6 +24,8 @@
 
 namespace OCA\CAFEVDB\Tests\Unit\Database\Doctrine\ORM\Repositories;
 
+use ReflectionProperty;
+
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes;
 use PHPUnit\Framework\MockObject\MockObject;
@@ -52,6 +54,8 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\InstrumentsRepository;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\Instrument::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\InstrumentFamily::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\LogEntry::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DatabaseStorageTimestampListener::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\StorageChangeCollector::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\DoctrineMigrationsListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\GedmoLoggableListener::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Listeners\GedmoSluggableListener::class)]
@@ -64,7 +68,8 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\InstrumentsRepository;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Database\EntityManager::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EncryptionServiceBound::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Events\EntityManagerBoundEvent::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Legacy\Calendar\OC_Calendar_Object::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\CalendarObjectFactory::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\DTO\CalendarEventData::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version19700101000001::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version19700101000002::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version19700101000003::class)]
@@ -78,6 +83,20 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\InstrumentsRepository;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20260819094422::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20260819105948::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261009150233::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261031220000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261101120000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261118191044::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261125155000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261125161000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261127091000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261129220000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261201014543::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261202140000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261217150000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\Migrations\Version20261219140000::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Maintenance\ParticipantFieldNameAudit::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\WopiCredentialsViewService::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Service\EmailTemplateDefaultsService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\CalDavService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ConfigService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\DoctrineMigrationsService::class)]
@@ -91,21 +110,24 @@ use OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\InstrumentsRepository;
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\ProjectService::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\Registration::class)]
 #[Attributes\UsesClass(\OCA\CAFEVDB\Service\VCalendarService::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\AbstractDecimalRationalType::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\ArrayType::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\DBAL\Types\UuidType::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Doctrine\ORM\EnumOrderByOptions::class)]
-#[Attributes\UsesClass(\OCA\CAFEVDB\Toolkit\Service\ExecutableFinder::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\AbstractDecimalRationalType::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\ArrayType::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\DecimalRationalMonetaryType::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\DBAL\Types\UuidType::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Doctrine\ORM\EnumOrderByOptions::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Service\ExecutableFinder::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\ArrayTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\AutoIncrementTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Database\Doctrine\ORM\Traits\TranslatableTrait::class)]
-#[Attributes\UsesTrait(\OCA\CAFEVDB\Toolkit\Traits\BackedEnumTrait::class)]
-#[Attributes\UsesTrait(\OCA\CAFEVDB\Toolkit\Traits\LoggerTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\BackedEnumTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\CamelCaseToDashesTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\LoggerTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Traits\AppConfigTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Traits\ConfigTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Traits\EntityManagerTrait::class)]
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Traits\UserPreferencesTrait::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\TranslatableEnumTrait::class)]
+#[Attributes\UsesClass(\OCA\CAFEVDB\Database\Doctrine\ORM\Entities\DoctrineMigrationsVersion::class)]
 class InstrumentsRepositoryTest extends TestCase
 {
   use \OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations\SetupMigrationTrait;
@@ -122,6 +144,46 @@ class InstrumentsRepositoryTest extends TestCase
   private const EXPECTED_INFO_KEYS = [
     'families', 'byId', 'byName', 'idGroups', 'nameGroups',
   ];
+
+  /** @return void */
+  public function testFindNonInstrumentsWithDifferentFamilyLanguages(): void
+  {
+    $translatedFamily = $this->createStub(Entities\InstrumentFamily::class);
+    $translatedFamily->method('getFamily')->willReturn('Translated role family');
+    $translatedFamily->method('getUntranslatedFamily')->willReturn(Entities\ProjectInstrument::NOT_AN_INSTRUMENT_FAMILY);
+
+    $originalFamily = $this->createStub(Entities\InstrumentFamily::class);
+    $originalFamily->method('getFamily')->willReturn(Entities\ProjectInstrument::NOT_AN_INSTRUMENT_FAMILY);
+
+    $strings = $this->createStub(Entities\InstrumentFamily::class);
+    $strings->method('getFamily')->willReturn('Strings');
+
+    $translatedRole = new Entities\Instrument();
+    $translatedRole->setName('Translated role');
+    new ReflectionProperty(Entities\Instrument::class, 'untranslatedName')->setValue($translatedRole, 'role');
+    $translatedRole->getFamilies()->add($translatedFamily);
+
+    $originalRole = new Entities\Instrument();
+    $originalRole->setName('Other role');
+    $originalRole->getFamilies()->add($originalFamily);
+
+    $violin = new Entities\Instrument();
+    $violin->setName('Violin');
+    $violin->getFamilies()->add($strings);
+
+    $repository = $this->getStubBuilder(InstrumentsRepository::class)
+      ->disableOriginalConstructor()
+      ->onlyMethods(['findAll'])
+      ->getStub();
+    $repository->method('findAll')->willReturn([$violin, $translatedRole, $originalRole]);
+
+    $this->assertSame([$translatedRole, $originalRole], $repository->findNonInstruments());
+    $this->assertSame([$translatedRole, $originalRole], $repository->findNonInstruments([]));
+    $this->assertSame([$translatedRole], $repository->findNonInstruments(['role']));
+    $this->assertSame([$translatedRole], $repository->findNonInstruments(['Translated role']));
+    $this->assertSame([$originalRole], $repository->findNonInstruments(['Other role']));
+    $this->assertSame([], $repository->findNonInstruments(['Violin']));
+  }
 
   /** @return void */
   public function testDatabaseSetup(): void
@@ -177,12 +239,12 @@ class InstrumentsRepositoryTest extends TestCase
     $this->assertEquals(1, count($onlyResult));
     $this->assertEquals($result[0], $onlyResult[0]);
 
-    // should fail as translations have not yet been flushed.
+    // Translated names are matched in memory, even before flushing.
     $only = reset($result)->getName();
     $onlyResult = $this->repository->findNonInstruments(only: [$only]);
-    $this->assertEquals(0, count($onlyResult));
+    $this->assertEquals(1, count($onlyResult));
+    $this->assertEquals($result[0], $onlyResult[0]);
 
-    // flush should "fix" this.
     $this->entityManager->flush();
     $onlyResult = $this->repository->findNonInstruments(only: [$only]);
     $this->assertEquals(1, count($onlyResult));

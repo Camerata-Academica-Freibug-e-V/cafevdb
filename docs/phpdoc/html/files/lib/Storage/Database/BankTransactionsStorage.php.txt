@@ -24,7 +24,6 @@
 
 namespace OCA\CAFEVDB\Storage\Database;
 
-
 use OCP\EventDispatcher\IEventDispatcher;
 
 use OCA\CAFEVDB\Events;
@@ -37,7 +36,7 @@ use OCA\CAFEVDB\Exceptions;
  */
 class BankTransactionsStorage extends Storage
 {
-  use \OCA\CAFEVDB\Toolkit\Traits\DateTimeTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\DateTimeTrait;
 
   /** @var \OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\SepaBulkTransactionsRepository */
   private $transactionsRepository;
@@ -69,6 +68,10 @@ class BankTransactionsStorage extends Storage
    */
   public function findDocument(Entities\SepaBulkTransaction $transaction, Entities\EncryptedFile $file):?Entities\DatabaseStorageFile
   {
+    if ($this->rootFolder === null) {
+      return null;
+    }
+
     $year = $transaction->getCreated()->format('Y');
 
     /** @var Entities\DatabaseStorageFile $dirEntry */
@@ -209,12 +212,6 @@ class BankTransactionsStorage extends Storage
   protected function findFiles(string $dirName, bool $ignored = false):array
   {
     return parent::findFiles($dirName, rootIsMandatory: true);
-  }
-
-  /** {@inheritdoc} */
-  protected function getStorageModificationDateTime():?\DateTimeInterface
-  {
-    return self::ensureDate(empty($this->rootFolder) ? null : $this->rootFolder->getUpdated());
   }
 
   /** {@inheritdoc} */

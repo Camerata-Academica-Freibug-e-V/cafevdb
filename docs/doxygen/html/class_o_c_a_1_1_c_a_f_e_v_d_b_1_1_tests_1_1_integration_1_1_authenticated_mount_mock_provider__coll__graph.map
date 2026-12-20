@@ -1,0 +1,9 @@
+<map id="AuthenticatedMountMockProvider" name="AuthenticatedMountMockProvider">
+<area shape="rect" id="Node000001" title="Provides the authenticated mount test&#39;s key service." alt="" coords="90,183,333,211"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_mock_provider.html" title="Provide a couple of important services, partially using mocked classes." alt="" coords="32,82,143,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,117,197,181,192,183,114,122"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,170,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="88,46,90,83,85,82,87,51"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_key_service.html" title="Support functions encapsulating the underlying encryption framework (currently openssl)." alt="" coords="167,82,339,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="244,123,219,184,215,181,239,125"/>
+</map>

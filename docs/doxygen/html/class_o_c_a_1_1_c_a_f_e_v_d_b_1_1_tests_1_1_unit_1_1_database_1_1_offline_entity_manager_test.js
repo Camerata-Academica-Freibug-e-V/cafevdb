@@ -1,0 +1,8 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_offline_entity_manager_test =
+[
+    [ "createEntityManager", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_offline_entity_manager_test.html#abe6e4f1aea539f767c23166f2c255af8", null ],
+    [ "testCarbonTypeRegistrationWithoutDeprecations", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_offline_entity_manager_test.html#af1a3aff5d67f152f3bcf8e196f6e5470", null ],
+    [ "testDefaultConstructionStillChecksConnectivity", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_offline_entity_manager_test.html#a6d84e8db9f785826d376a1c22c4deee6", null ],
+    [ "testExplicitPlatformDoesNotBypassEncryptionBinding", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_offline_entity_manager_test.html#a6d64c95c293f12d62b827d9182610dd9", null ],
+    [ "testMetadataWithExplicitServerVersion", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_database_1_1_offline_entity_manager_test.html#a0a9fd41cbba71301a674c507f88ba005", null ]
+];

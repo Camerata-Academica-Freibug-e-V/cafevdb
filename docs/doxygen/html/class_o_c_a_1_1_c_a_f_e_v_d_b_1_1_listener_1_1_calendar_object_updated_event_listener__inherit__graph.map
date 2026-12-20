@@ -1,5 +1,5 @@
 <map id="CalendarObjectUpdatedEventListener" name="CalendarObjectUpdatedEventListener">
-<area shape="rect" id="Node000001" title="Act on updated events and tasks." alt="" coords="5,80,200,123"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="50,5,155,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,46,105,81,100,79,101,50"/>
+<area shape="rect" id="Node000001" title="Act on updated events and tasks." alt="" coords="5,81,219,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="55,5,169,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,47,114,81,110,79,110,51"/>
 </map>

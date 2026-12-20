@@ -1,0 +1,5 @@
+<map id="userSqlConnectionHost" name="userSqlConnectionHost">
+<area shape="rect" id="Node000001" title="User_sql supplies only a host; ConnectionFactory inherits port/socket from Nextcloud." alt="" coords="5,5,178,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_cloud_user_connector_service.html#a7fa1c666c8cb55ee351c569bc5e9be3e" title=" " alt="" coords="226,5,386,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,17,213,19,207,19,178,22"/>
+</map>

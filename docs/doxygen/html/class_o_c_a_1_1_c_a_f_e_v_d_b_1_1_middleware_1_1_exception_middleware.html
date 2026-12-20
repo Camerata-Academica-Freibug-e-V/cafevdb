@@ -100,103 +100,29 @@ $(function(){initNavTree('class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_excep
 </div><!--header-->
 <div class="contents">
 
-<p>Turn an exception into a data response which can be parsed by the frontend.  
+<p>Leave OCS errors to Nextcloud's OCS middleware.  
  <a href="#details">More...</a></p>
 <div class="dynheader">
 Inheritance diagram for ExceptionMiddleware:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_exception_middleware__inherit__graph.svg" width="156" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_exception_middleware__inherit__graph.svg" width="215" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div class="dynheader">
 Collaboration diagram for ExceptionMiddleware:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_exception_middleware__coll__graph.svg" width="156" height="112"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_middleware_1_1_exception_middleware__coll__graph.svg" width="215" height="115"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a65c2fb50d66ffeea05b393a2bb88e431" id="r_a65c2fb50d66ffeea05b393a2bb88e431"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65c2fb50d66ffeea05b393a2bb88e431">__construct</a> (protected IAppContainer $appContainer, protected IControllerMethodReflector $reflector, protected IL10N $l, protected IRequest $request, protected LoggerInterface $logger,)</td></tr>
-<tr class="memitem:af9f1d49a7e4b386c094bb207e91627c0" id="r_af9f1d49a7e4b386c094bb207e91627c0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9f1d49a7e4b386c094bb207e91627c0">afterController</a> ($controller, $methodName, Response $response)</td></tr>
-<tr class="memdesc:af9f1d49a7e4b386c094bb207e91627c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">{}  <br /></td></tr>
 <tr class="memitem:a0afd698e0db15d44a1100d9564ecb257" id="r_a0afd698e0db15d44a1100d9564ecb257"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0afd698e0db15d44a1100d9564ecb257">afterException</a> ($controller, $methodName, Exception $exception)</td></tr>
 <tr class="memdesc:a0afd698e0db15d44a1100d9564ecb257"><td class="mdescLeft">&#160;</td><td class="mdescRight">{}  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Turn an exception into a data response which can be parsed by the frontend. </p>
-<p>Can be disabled by the DoNotCatchExceptions attribute. </p>
+<div class="textblock"><p>Leave OCS errors to Nextcloud's OCS middleware. </p>
 
-<p class="definition">Definition at line <a class="el" href="_exception_middleware_8php_source.html#l00054">54</a> of file <a class="el" href="_exception_middleware_8php_source.html">ExceptionMiddleware.php</a>.</p>
-</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a65c2fb50d66ffeea05b393a2bb88e431" name="a65c2fb50d66ffeea05b393a2bb88e431"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a65c2fb50d66ffeea05b393a2bb88e431">&#9670;&#160;</a></span>__construct()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">__construct </td>
-          <td>(</td>
-          <td class="paramtype">protected IAppContainer</td>          <td class="paramname"><span class="paramname"><em>$appContainer</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">protected IControllerMethodReflector</td>          <td class="paramname"><span class="paramname"><em>$reflector</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">protected IL10N</td>          <td class="paramname"><span class="paramname"><em>$l</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">protected IRequest</td>          <td class="paramname"><span class="paramname"><em>$request</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">protected LoggerInterface</td>          <td class="paramname"><span class="paramname"><em>$logger</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="_exception_middleware_8php_source.html#l00061">61</a> of file <a class="el" href="_exception_middleware_8php_source.html">ExceptionMiddleware.php</a>.</p>
-
-</div>
-</div>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="af9f1d49a7e4b386c094bb207e91627c0" name="af9f1d49a7e4b386c094bb207e91627c0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af9f1d49a7e4b386c094bb207e91627c0">&#9670;&#160;</a></span>afterController()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">afterController </td>
-          <td>(</td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>$controller</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>$methodName</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Response</td>          <td class="paramname"><span class="paramname"><em>$response</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>{} </p>
-<p>This is called just before the NC core would call Response::render() anyway. The goal is to catch exception during rendering of TemplateReponse instances. Normally an exception thrown during render ends up in the top-level exception handler which then renders the core exception template, which may be undesirable in certain contexts. </p>
-
-<p class="definition">Definition at line <a class="el" href="_exception_middleware_8php_source.html#l00080">80</a> of file <a class="el" href="_exception_middleware_8php_source.html">ExceptionMiddleware.php</a>.</p>
-
-</div>
-</div>
+<p class="definition">Definition at line <a class="el" href="_exception_middleware_8php_source.html#l00018">18</a> of file <a class="el" href="_exception_middleware_8php_source.html">ExceptionMiddleware.php</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a0afd698e0db15d44a1100d9564ecb257" name="a0afd698e0db15d44a1100d9564ecb257"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0afd698e0db15d44a1100d9564ecb257">&#9670;&#160;</a></span>afterException()</h2>
 
@@ -222,14 +148,13 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>{} </p>
-<p>Convert the exception to a data-response for the front-end. In effect this disables the exception handling of the Nextcloud core. </p>
 
-<p class="definition">Definition at line <a class="el" href="_exception_middleware_8php_source.html#l00101">101</a> of file <a class="el" href="_exception_middleware_8php_source.html">ExceptionMiddleware.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_exception_middleware_8php_source.html#l00021">21</a> of file <a class="el" href="_exception_middleware_8php_source.html">ExceptionMiddleware.php</a>.</p>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>/var/www/dev3/htdocs/nextcloud-git-32/apps/cafevdb/lib/Middleware/<a class="el" href="_exception_middleware_8php_source.html">ExceptionMiddleware.php</a></li>
+<li>/home/runner/work/cafevdb/cafevdb/server/apps/cafevdb/lib/Middleware/<a class="el" href="_exception_middleware_8php_source.html">ExceptionMiddleware.php</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

@@ -1,0 +1,5 @@
+<map id="MockProviderTest" name="MockProviderTest">
+<area shape="rect" id="Node000001" title="Verify that eager dependency injection does not require external converters." alt="" coords="5,81,142,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="34,5,113,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,47,76,81,71,80,72,51"/>
+</map>

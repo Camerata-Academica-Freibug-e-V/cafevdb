@@ -1,0 +1,25 @@
+<map id="rmdir" name="rmdir">
+<area shape="rect" id="Node000001" title="{{}}" alt="" coords="5,169,62,197"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_lost_and_found_storage.html#a03cb1c9233a1b55706cc56120f9f3000" title=" " alt="" coords="110,118,206,146"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,169,110,151,106,154,63,174"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#a7ec90cd17ef214d5fe4280b13d7c144a" title="Fetch the file entity corresponding to file&#45;name." alt="" coords="953,117,1151,179"/>
+<area shape="poly" id="edge12_Node000001_Node000006" title=" " alt="" coords="62,184,189,197,272,203,355,206,593,206,750,201,905,180,935,177,940,177,905,185,750,206,593,211,355,211,271,208,188,203,62,189"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#add7d3066b60702f4315d506c36cc73fe" title="Forget all in&#45;memory directory listings, e.g." alt="" coords="254,5,459,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="183,115,253,78,270,73,265,75,255,83,185,120"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_lost_and_found_storage.html#a2cc40bb9b69b3dbbe2235a079af7422e" title="{}" alt="" coords="309,92,404,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="206,123,296,113,291,115,207,128"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_lost_and_found_storage.html#ae2a987f4fac36a4679e3a7faa67d46d9" title=" " alt="" coords="274,144,439,171"/>
+<area shape="poly" id="edge11_Node000002_Node000011" title=" " alt="" coords="207,136,261,145,256,146,207,141"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#afafca624bd56ea0c80a7e712daa12453" title="{}" alt="" coords="507,75,677,136"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="404,103,494,105,489,106,405,108"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="677,100,786,102,905,111,940,119,935,119,905,116,786,107,677,106"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#a5f42b9146bcd5e088f0fbcde2f30ca07" title="{}" alt="" coords="725,126,905,170"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="677,119,712,128,706,128,677,124"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#ab721841df814a2337039d39cc03da82a" title=" " alt="" coords="1199,91,1405,136"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1152,132,1181,130,1187,130,1152,137"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#aa8e4fc68bcf28c10413b664b7d89ae81" title="Slightly modified pathinfo() function which also normalized directories before computing the componen..." alt="" coords="1202,160,1402,205"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="1152,159,1189,167,1184,167,1152,165"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_storage.html#ac5c1b62ecc9eb2ebe08f1e8c7ee2b283" title="Attach self\PATH_SEPARATOR to the dirname if it is not the root directory." alt="" coords="1453,152,1663,214"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1402,180,1440,183,1434,183,1402,185"/>
+<area shape="poly" id="edge10_Node000010_Node000006" title=" " alt="" coords="905,146,940,148,935,148,906,151"/>
+</map>

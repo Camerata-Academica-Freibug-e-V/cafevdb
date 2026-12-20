@@ -1,6 +1,6 @@
 var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager =
 [
-    [ "__construct", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a029f7c37dd91406644988fb6c7632190", null ],
+    [ "__construct", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af0a93f7211c59100c5b3962aaca55bcc", null ],
     [ "beginTransaction", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af3380f3b13931d581fa973a382946b32", null ],
     [ "bind", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#adbfe2d3a1d0de813eca7f57d95f9b6c1", null ],
     [ "bound", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ac00a76ffe038ef8a433357bd4114bb52", null ],
@@ -21,7 +21,6 @@ var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager =
     [ "executePostCommitActions", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#aa6cec7e89d0aeac9b0d3c067a8d0bcfa", null ],
     [ "executePreCommitActions", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a1c95b7d310f140b648d46b4e7905f57b", null ],
     [ "executePreFlushActions", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af9c47b05a584660bef61bc1fd8743583", null ],
-    [ "filterConfiguration", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a7eaaeec86a94f188e81930c4d7e4bb21", null ],
     [ "flush", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a7751f77b5263bcf940ece6e824a05b38", null ],
     [ "getClassMetadata", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a99544f0d74c7ffa77e5189056be8c0ac", null ],
     [ "getConnection", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ab7a0a080d0e721c656eef11cd641638b", null ],
@@ -32,6 +31,7 @@ var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager =
     [ "getOwnTransactionNestingLevel", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a415870f8808700038a2f2d9170bf188b", null ],
     [ "getPlatform", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#accec9beff2ce6cd137d37f5f902a42b1", null ],
     [ "getPostCommitExceptions", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a00e06dc269f0b792b00b1d5209a783b5", null ],
+    [ "getStorageChangeCollector", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ac913bb2148ecff54b28679cdfad7df8e", null ],
     [ "getTransactionExceptions", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#aaf1de23a4b8964956fb92ad159b8a308", null ],
     [ "getTransactionNestingLevel", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a74aed9b813f90aaf883c20d7bd052408", null ],
     [ "getTranslatableL10n", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a926db667ff76f453e3a709b1865dcbd8", null ],
@@ -40,7 +40,6 @@ var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager =
     [ "isOwnTransactionActive", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a601a45527143b2ad80ab11e1006faba6", null ],
     [ "isTransactionActive", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a370ba46e41143cf66506ab08d0978d81", null ],
     [ "persist", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a347f7969fc2cda724268072078f990b0", null ],
-    [ "postGenerateSchema", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a9d7b2a29a907f1aaf4323767694ad7d3", null ],
     [ "postLoad", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a35786ae67d1230c5597b97d6f3a42b4a", null ],
     [ "propertiesByAnnotation", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a3869b9ab2e448a89dfa025daa9c058f1", null ],
     [ "property", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a6d8014a727b31297a625dc1a748d1fb4", null ],

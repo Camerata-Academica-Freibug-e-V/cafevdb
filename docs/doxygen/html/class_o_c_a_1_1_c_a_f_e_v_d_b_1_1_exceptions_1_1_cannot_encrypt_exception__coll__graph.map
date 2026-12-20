@@ -1,9 +1,9 @@
 <map id="CannotEncryptException" name="CannotEncryptException">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,229,172,256"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_encryption_exception.html" title="Base class for other exceptions." alt="" coords="18,155,159,181"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,195,91,230,86,228,87,199"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_exception.html" title="General abstraction base&#45;class." alt="" coords="49,80,128,107"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="90,120,91,155,86,154,87,125"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="35,5,142,32"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="89,45,91,80,86,79,88,50"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,232,186,260"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_encryption_exception.html" title="Base class for other exceptions." alt="" coords="18,157,173,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,198,98,233,93,231,94,202"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_exception.html" title="General abstraction base&#45;class." alt="" coords="53,81,138,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="97,122,98,157,93,156,94,127"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="38,5,153,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="96,46,98,81,93,80,95,51"/>
 </map>

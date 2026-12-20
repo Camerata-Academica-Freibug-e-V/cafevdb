@@ -1,11 +1,11 @@
 <map id="ProjectEvent" name="ProjectEvent">
-<area shape="rect" id="Node000001" title="ProjectEvents." alt="" coords="240,80,337,107"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_after_project_deleted_event.html" title="Event fired after project deletion." alt="" coords="5,155,175,181"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="242,113,126,157,124,152,238,111"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_before_project_deleted_event.html" title="Fired before the project is actually deleted or soft&#45;deleted." alt="" coords="199,155,378,181"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="291,121,291,156,287,153,287,124"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_created_event.html" title="Event fired after project creation." alt="" coords="403,155,545,181"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="335,110,444,154,439,154,334,115"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="240,5,337,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="290,46,291,81,286,78,287,50"/>
+<area shape="rect" id="Node000001" title="ProjectEvents." alt="" coords="262,81,366,109"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_after_project_deleted_event.html" title="Event fired after project deletion." alt="" coords="5,157,191,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="264,115,137,159,136,154,259,113"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_before_project_deleted_event.html" title="Fired before the project is actually deleted or soft&#45;deleted." alt="" coords="215,157,413,184"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="316,123,316,158,312,155,312,126"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_created_event.html" title="Event fired after project creation." alt="" coords="437,157,591,184"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="364,112,481,156,476,156,363,117"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="263,5,365,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="316,47,316,82,312,79,312,51"/>
 </map>

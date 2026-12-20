@@ -1,15 +1,15 @@
 <map id="persistInMemoryFileNode" name="persistInMemoryFileNode">
-<area shape="rect" id="Node000001" title="Persist an InMemoryFileNode to the database, kind of copy&#45;on&#45;write operation." alt="" coords="5,228,176,255"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node.html#ab6db9386e5d9022fd8d30991f0e82891" title=" " alt="" coords="224,5,419,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,226,144,155,180,112,222,74,230,71,227,75,225,78,184,116,149,158,102,229"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node.html#ac06e9f7b10fca30eb41e41d4dc108b1c" title=" " alt="" coords="224,88,419,147"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="110,226,160,192,222,156,235,152,231,156,225,161,163,197,114,229"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node.html#a3d0963e68bb313b163a73f2803c64600" title=" " alt="" coords="224,171,419,229"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="168,225,210,219,206,222,170,230"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node.html#a95ecaee3537b1ad29b04ef383a57bbae" title=" " alt="" coords="224,253,419,312"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="168,253,211,261,206,264,170,258"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node.html#a6a47ef9c1ef8b9a53111f4fbe177b90c" title=" " alt="" coords="224,336,419,395"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="112,253,163,286,225,322,236,329,231,329,222,326,160,290,112,258"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node.html#ac45152766c0f56129cbfca39951a4eb6" title=" " alt="" coords="224,419,419,477"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="100,253,149,324,184,367,225,405,231,411,226,410,222,409,180,370,144,327,99,258"/>
+<area shape="rect" id="Node000001" title="Persist an InMemoryFileNode to the database, kind of copy&#45;on&#45;write operation." alt="" coords="5,236,194,263"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node.html#ab6db9386e5d9022fd8d30991f0e82891" title=" " alt="" coords="242,5,456,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,234,157,160,196,116,240,77,248,73,245,77,243,81,199,120,162,164,111,236"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node.html#ac06e9f7b10fca30eb41e41d4dc108b1c" title=" " alt="" coords="242,91,456,152"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="120,233,174,199,240,162,254,157,250,161,243,167,177,203,124,237"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node.html#a3d0963e68bb313b163a73f2803c64600" title=" " alt="" coords="242,176,456,238"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="183,233,229,226,224,229,186,237"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node.html#a95ecaee3537b1ad29b04ef383a57bbae" title=" " alt="" coords="242,261,456,323"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="184,261,229,270,224,272,185,267"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node.html#a6a47ef9c1ef8b9a53111f4fbe177b90c" title=" " alt="" coords="242,347,456,408"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="122,261,177,296,243,332,255,340,249,340,240,337,174,300,122,267"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_in_memory_file_node.html#ac45152766c0f56129cbfca39951a4eb6" title=" " alt="" coords="242,432,456,494"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="110,261,162,335,199,379,243,418,249,424,244,423,240,422,196,383,157,339,108,266"/>
 </map>

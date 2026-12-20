@@ -51,6 +51,7 @@ use OCA\CAFEVDB\Wrapped\Ramsey\Uuid\UuidInterface;
  */
 #[ORM\Table(name: DatabaseTables::PROJECT_PARTICIPANT_FIELDS_TABLE)]
 #[ORM\Index(fields: ['id', 'project'])]
+#[ORM\UniqueConstraint(columns: ['project_id', 'name'])]
 #[ORM\Entity(repositoryClass: \OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\ProjectParticipantFieldsRepository::class)]
 #[ORM\HasLifecycleCallbacks]
 #[Gedmo\TranslationEntity(class: 'TableFieldTranslation')]
@@ -72,7 +73,7 @@ class ProjectParticipantField implements \ArrayAccess
   private Project $project;
 
   #[Gedmo\Translatable(untranslated: 'untranslatedName')]
-  #[ORM\Column(type: 'string', length: 128, nullable: false)]
+  #[ORM\Column(type: 'string', length: 128, nullable: false, options: ['collation' => 'utf8mb4_bin'])]
   private string $name;
 
   /**
@@ -382,7 +383,7 @@ class ProjectParticipantField implements \ArrayAccess
   /**
    * @param ProjectParticipantFieldDatum $datum
    *
-   * @return $self
+   * @return self
    */
   public function addFieldDatum(ProjectParticipantFieldDatum $datum): self
   {
@@ -514,7 +515,7 @@ class ProjectParticipantField implements \ArrayAccess
    */
   public function getUntranslatedName()
   {
-    if ($this->isFileSystemContext()) {
+    if ($this->isFileSystemContext() || $this->dataType == FieldDataType::DB_FILE) {
       return $this->name;
     }
     return $this->untranslatedName;
@@ -825,7 +826,7 @@ class ProjectParticipantField implements \ArrayAccess
    */
   public function filterTranslatableFields(array $fields):array
   {
-    if ($this->isFileSystemContext()) {
+    if ($this->isFileSystemContext() || $this->dataType == FieldDataType::DB_FILE) {
       return array_filter($fields, fn($field) => $field !== 'name');
     }
     return $fields;

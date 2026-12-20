@@ -1,0 +1,11 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_file_audit_service_test =
+[
+    [ "assertDocumentInFolder", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_file_audit_service_test.html#ad83a7a038f4e9586b78adb5e944fd0d6", null ],
+    [ "testBlockedClubMandateReconciliationRollsBackEarlierLink", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_file_audit_service_test.html#a19a2b97ce0ba7526733b7a00e57d8e31", null ],
+    [ "testClubMandateLinksForNewAndExistingParticipants", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_file_audit_service_test.html#a3ceb5f2ca4fc3fa2e33f211155cd3b63", null ],
+    [ "testEncryptionDiagnosticsReadBinarySealMetadata", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_file_audit_service_test.html#a4572d7b670c4b949091a28689475039b", null ],
+    [ "testHardDeletingUnusedParticipantRemovesStorageAndFieldData", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_file_audit_service_test.html#aa6d2e92a1d1aa281544aaa713c583557", null ],
+    [ "testRemovingFileEntriesCleansUpOnlyTheLastLink", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_file_audit_service_test.html#afab4ae4207fff7ee669c5a484d5fc601", null ],
+    [ "testRepairMovesOrphanEntryThroughOrmAndRecordsCacheChanges", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_file_audit_service_test.html#a9492f560db89add26dc170f8b59559a6", null ],
+    [ "testSoftDeletingInUseClubParticipantPreservesDocuments", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_participant_file_audit_service_test.html#a8a4bdaf1990b7aeddd5348f6332ab02b", null ]
+];

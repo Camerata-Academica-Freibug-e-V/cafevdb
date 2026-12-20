@@ -1,0 +1,11 @@
+<map id="useSystemService" name="useSystemService">
+<area shape="rect" id="Node000001" title="Check whether the system&#45;wide service is running and knows the app locale." alt="" coords="5,32,147,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a6a7d2f9bbded75508e6be2f95d2622d3" title="Check whether the service accepts connections on its socket." alt="" coords="283,5,334,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,35,270,22,266,25,147,40"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#aac127e34ed1c358c4f92466a521e02a9" title="The locales of a running system&#45;wide service are fixed at its start and cannot be changed from here." alt="" coords="195,57,422,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="147,51,182,57,176,58,147,56"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#ac38993755f6e2150e89a8da87cb58566" title="Get the service information from the given socket without starting anything." alt="" coords="498,31,577,58"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="422,55,485,51,480,51,423,61"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_word_splitter_service.html#a4c65f8165926b6ab9b31011c15e2e0a2" title=" " alt="" coords="470,83,605,110"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="422,81,457,87,452,87,422,86"/>
+</map>

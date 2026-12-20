@@ -1,0 +1,29 @@
+<map id="audit" name="audit">
+<area shape="rect" id="Node000001" title="Include soft&#45;deleted records: the personalized views do not filter them either." alt="" coords="5,240,60,268"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#aad20a1e52394e26259d6838309afad63" title=" " alt="" coords="108,240,176,268"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,252,94,252,90,256,62,256"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#abfdd2e1221925df62246382e32b622fc" title=" " alt="" coords="254,5,371,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="142,239,148,200,161,148,185,92,202,67,222,44,241,33,238,37,226,48,206,70,190,95,166,150,153,201,147,240"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#ada8d4b725357e836c03bc14eccb1bf8d" title=" " alt="" coords="224,57,400,85"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="144,238,153,209,169,170,191,130,222,96,233,91,229,95,226,100,196,134,173,173,158,211,149,240"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#aafe0e599cd2243c5ee614b1a6b3c81c1" title="Identify missing grants justified by supporting documents, financial documents or debit mandates." alt="" coords="248,109,376,137"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="148,238,177,194,198,169,222,148,236,142,232,146,226,152,202,173,181,197,153,241"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#a7b521678606d2c1e4a0952e9615fa76f" title=" " alt="" coords="266,161,359,189"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="160,238,189,218,223,199,253,190,249,193,225,204,192,223,164,241"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#ac58574e8cad7c576777ad023938e597b" title=" " alt="" coords="258,213,366,241"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="175,246,245,236,241,240,177,251"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#a1c1c18d2e8d12d94349938c33fe69166" title=" " alt="" coords="240,265,384,293"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="176,256,227,265,222,267,177,261"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#ae6e69210b3250d01624dd0dc68cec2bb" title=" " alt="" coords="232,317,392,345"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="163,266,225,302,245,311,239,312,223,307,163,271"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#a9ff1b7694b76b5fe2e241950c36004e4" title="Inspect ownership grants and audit&#45;approved missing grants without decrypting data." alt="" coords="229,369,395,397"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="151,265,181,310,202,334,226,354,237,362,231,363,222,359,198,338,177,313,150,271"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#a2e4b589b5ecf804809d8f097fcd1ee0a" title=" " alt="" coords="270,421,354,449"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="147,266,158,297,173,334,196,373,226,406,258,425,253,425,222,411,191,376,169,337,153,298,146,271"/>
+<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#af5545c0da06f1effe66fac7802633c83" title=" " alt="" coords="250,473,375,501"/>
+<area shape="poly" id="edge13_Node000002_Node000014" title=" " alt="" coords="145,266,153,306,167,357,190,412,206,437,226,459,238,470,233,469,222,462,202,440,185,414,162,359,148,307,144,271"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#afb5497452f9dbd77a2d15a9e63371239" title="Read only the seal header and recipient trailer, not its encrypted payload." alt="" coords="448,369,565,397"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="396,381,435,383,430,384,396,386"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_participant_file_audit_service.html#a4b96ccf65461829c60bdc80e44de1e21" title=" " alt="" coords="613,369,735,397"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="565,381,600,383,594,383,565,386"/>
+</map>

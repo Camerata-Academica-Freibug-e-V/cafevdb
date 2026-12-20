@@ -1,0 +1,6 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_d_t_o_1_1_calendar_event_change_set_test =
+[
+    [ "testDatesAreSnapshotsButRemainSerializable", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_d_t_o_1_1_calendar_event_change_set_test.html#af9661d803e056ed30988b0fecc02f841", null ],
+    [ "testStartOnlyUpdateDoesNotSupplyEndOrAllDay", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_d_t_o_1_1_calendar_event_change_set_test.html#a13306b682bfb8a5f34117867057b243d", null ],
+    [ "testUnknownClassificationIsRejected", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_d_t_o_1_1_calendar_event_change_set_test.html#a29bb79d902279a2fa2c092f48619099b", null ]
+];

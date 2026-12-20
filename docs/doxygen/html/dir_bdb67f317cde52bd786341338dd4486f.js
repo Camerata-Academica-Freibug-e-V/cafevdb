@@ -3,6 +3,7 @@ var dir_bdb67f317cde52bd786341338dd4486f =
     [ "ChangeLog.php", "_change_log_8php_source.html", null ],
     [ "CompositePayment.php", "_composite_payment_8php_source.html", null ],
     [ "DatabaseStorage.php", "_database_2_doctrine_2_o_r_m_2_entities_2_database_storage_8php_source.html", null ],
+    [ "DatabaseStorageCacheChange.php", "_database_storage_cache_change_8php_source.html", null ],
     [ "DatabaseStorageDirEntry.php", "_database_storage_dir_entry_8php_source.html", null ],
     [ "DatabaseStorageFile.php", "_database_storage_file_8php_source.html", null ],
     [ "DatabaseStorageFolder.php", "_database_storage_folder_8php_source.html", null ],
@@ -67,5 +68,6 @@ var dir_bdb67f317cde52bd786341338dd4486f =
     [ "TranslationLocation.php", "_translation_location_8php_source.html", null ],
     [ "WebBrowserHistoryData.php", "_web_browser_history_data_8php_source.html", null ],
     [ "WebBrowserHistoryEntry.php", "_web_browser_history_entry_8php_source.html", null ],
-    [ "WebBrowserHistoryState.php", "_web_browser_history_state_8php_source.html", null ]
+    [ "WebBrowserHistoryState.php", "_web_browser_history_state_8php_source.html", null ],
+    [ "WopiCredential.php", "_wopi_credential_8php_source.html", null ]
 ];

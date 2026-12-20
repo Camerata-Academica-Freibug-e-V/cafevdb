@@ -1,25 +1,43 @@
 <map id="AbstractStructuralMigration" name="AbstractStructuralMigration">
-<area shape="rect" id="Node000001" title="Abstract base class for transactional migrations." alt="" coords="397,208,576,235"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version19700101000001.html" title="Auto&#45;generated Migration: Please modify to your needs!" alt="" coords="624,5,788,32"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="500,192,547,118,582,77,623,42,648,31,643,34,626,46,586,81,552,121,504,196"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version19700101000003.html" title="Add functions and routines to the initial database." alt="" coords="624,56,788,83"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="507,194,557,143,588,116,623,92,652,82,647,84,626,97,592,120,560,147,511,198"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260108084800.html" title="Auto&#45;generated Migration: Please modify to your needs!" alt="" coords="624,107,788,133"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="521,197,569,170,623,143,657,133,652,135,625,148,571,174,524,202"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260108115432.html" title="Auto&#45;generated Migration: Please modify to your needs!" alt="" coords="624,157,788,184"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="562,201,648,184,643,185,563,206"/>
-<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260130130553.html" title="Auto&#45;generated Migration: Please modify to your needs!" alt="" coords="624,208,788,235"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="591,219,626,221,621,222,592,224"/>
-<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260206193722.html" title="03:14:07 UTC on January 19, 2038 is the time when 32 bits are no longer enough to store the Unix epoc..." alt="" coords="624,259,788,285"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="562,236,648,258,642,258,562,241"/>
-<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819094146.html" title="Auto&#45;generated Migration: Please modify to your needs!" alt="" coords="624,309,788,336"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="523,240,571,268,625,295,657,309,652,309,623,300,569,273,522,246"/>
-<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819105948.html" title="Replace the web&#45;browser history entry key by the history stack position." alt="" coords="624,360,788,387"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="510,244,560,296,592,323,626,346,652,360,647,359,623,350,588,327,557,300,508,249"/>
-<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261009150233.html" title="Introduce a dummy column into file&#45;data in order to silence an error emitted by the schema tool of &gt;=..." alt="" coords="624,411,788,437"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="503,246,552,321,586,362,626,396,648,411,643,409,623,401,582,366,547,325,501,251"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_migrations_1_1_abstract_migration.html" title="Abstract base class for migrations in order to make the entity manager available for transactional mi..." alt="" coords="226,208,349,235"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="364,219,399,221,394,222,365,224"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,208,178,235"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="192,219,228,220,223,223,194,224"/>
+<area shape="rect" id="Node000001" title="Abstract base class for transactional migrations." alt="" coords="431,448,631,476"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version19700101000001.html" title="Auto&#45;generated Migration: Please modify to your needs!" alt="" coords="679,5,861,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="532,431,541,355,564,251,582,195,607,140,638,89,678,44,699,32,695,35,681,48,643,92,612,143,587,197,569,252,546,356,537,433"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version19700101000003.html" title="Add functions and routines to the initial database." alt="" coords="679,57,861,85"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="533,431,545,363,570,273,589,225,613,178,642,134,678,96,700,84,696,87,681,100,646,138,618,181,594,227,575,275,550,365,538,434"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260108084800.html" title="Auto&#45;generated Migration: Please modify to your needs!" alt="" coords="679,109,861,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="536,432,550,373,577,296,596,256,619,217,646,180,678,148,701,136,697,139,681,152,650,183,623,219,601,258,582,298,555,374,540,434"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260108115432.html" title="Auto&#45;generated Migration: Please modify to your needs!" alt="" coords="679,161,861,189"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="539,432,556,382,585,319,625,255,650,226,678,200,702,188,698,191,681,204,654,229,629,258,590,322,561,384,543,434"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260130130553.html" title="Auto&#45;generated Migration: Please modify to your needs!" alt="" coords="679,213,861,241"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="543,432,563,392,593,343,631,294,678,252,704,240,700,243,681,256,635,298,597,346,568,395,547,435"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260206193722.html" title="03:14:07 UTC on January 19, 2038 is the time when 32 bits are no longer enough to store the Unix epoc..." alt="" coords="679,265,861,293"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="549,433,602,368,638,333,678,304,708,292,703,295,681,308,641,338,606,372,553,437"/>
+<area shape="rect" id="Node000010" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819094146.html" title="Auto&#45;generated Migration: Please modify to your needs!" alt="" coords="679,317,861,345"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="559,436,612,395,678,355,713,344,708,347,681,360,615,399,562,440"/>
+<area shape="rect" id="Node000011" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20260819105948.html" title="Replace the web&#45;browser history entry key by the history stack position." alt="" coords="679,369,861,397"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="585,440,679,407,721,396,717,399,680,412,587,445"/>
+<area shape="rect" id="Node000012" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261009150233.html" title="Introduce a dummy column into file&#45;data in order to silence an error emitted by the schema tool of &gt;=..." alt="" coords="679,421,861,449"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="646,446,681,444,676,446,648,451"/>
+<area shape="rect" id="Node000013" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261118191044.html" title="Add storage and restricted connector access for token&#45;encrypted app keys." alt="" coords="679,473,861,501"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="646,472,681,477,676,478,648,477"/>
+<area shape="rect" id="Node000014" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261125155000.html" title="Persist database&#45;storage cache notifications until an authorized mount is available." alt="" coords="679,525,861,553"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="587,479,680,510,722,524,716,525,679,515,587,484"/>
+<area shape="rect" id="Node000015" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261125161000.html" title="Record directory&#45;entry identities alongside durable cache changes." alt="" coords="679,577,861,605"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="561,483,615,523,681,562,713,577,708,577,678,567,613,528,561,488"/>
+<area shape="rect" id="Node000016" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261127091000.html" title="Add timestamps to file contents without inventing historical dates." alt="" coords="679,629,861,657"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="551,486,606,551,641,585,681,614,708,629,703,629,678,619,638,589,602,555,550,491"/>
+<area shape="rect" id="Node000017" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261129220000.html" title="Give file data its own identity while retaining one payload per file." alt="" coords="679,681,861,709"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="546,487,568,528,597,576,635,625,681,666,705,681,699,681,678,671,631,629,593,579,563,531,544,492"/>
+<area shape="rect" id="Node000018" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261201014543.html" title="Match the cloud filesystem&#39;s case&#45;sensitive directory&#45;entry names." alt="" coords="679,733,861,761"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="542,488,561,539,590,601,630,664,654,693,681,718,703,733,697,732,678,723,650,697,625,668,585,604,556,541,540,493"/>
+<area shape="rect" id="Node000019" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261202140000.html" title="Create the project organizer association." alt="" coords="679,785,861,813"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="539,488,555,549,582,625,601,664,624,703,650,739,681,770,701,785,696,784,678,775,646,743,619,706,596,667,577,627,550,551,537,493"/>
+<area shape="rect" id="Node000020" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261217150000.html" title="Prevent file&#45;name collisions of file&#45;system related participant fields and options." alt="" coords="679,837,861,865"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="537,489,550,559,576,648,594,696,618,742,647,785,681,822,700,837,695,836,678,827,642,788,613,745,589,698,570,650,545,560,535,494"/>
+<area shape="rect" id="Node000021" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_maintenance_1_1_migrations_1_1_version20261219140000.html" title="Replace the separate post&#45;box and out&#45;box folder settings by a single post&#45;box folder setting with fi..." alt="" coords="679,889,861,917"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="535,489,546,568,569,671,587,726,612,780,643,830,681,875,700,889,694,888,678,878,639,834,607,783,582,728,564,672,541,568,533,494"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_migrations_1_1_abstract_migration.html" title="Abstract base class for migrations in order to make the entity manager available for transactional mi..." alt="" coords="246,448,383,476"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="397,459,433,461,428,463,399,464"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,448,198,476"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="212,460,247,460,243,463,215,464"/>
 </map>

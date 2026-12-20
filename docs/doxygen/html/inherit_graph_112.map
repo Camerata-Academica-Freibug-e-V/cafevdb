@@ -1,3 +1,7 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_hello_world.html" title=" " alt="" coords="5,5,90,32"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,32,151,60"/>
+<area shape="rect" id="Node000001" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin.html" title="Admin settings class." alt="" coords="199,5,262,33"/>
+<area shape="poly" id="edge418_Node000000_Node000001" title=" " alt="" coords="165,28,201,24,196,25,167,33"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_user_s_q_l_1_1_settings_1_1_admin.html" title="Admin." alt="" coords="199,57,262,85"/>
+<area shape="poly" id="edge419_Node000000_Node000002" title=" " alt="" coords="166,58,201,66,196,66,166,63"/>
 </map>

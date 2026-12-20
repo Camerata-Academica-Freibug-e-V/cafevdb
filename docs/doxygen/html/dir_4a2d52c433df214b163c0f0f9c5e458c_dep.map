@@ -1,8 +1,8 @@
-<map id="/var/www/dev6/htdocs/nextcloud&#45;git&#45;35/apps/cafevdb/lib/Database/Cloud" name="/var/www/dev6/htdocs/nextcloud&#45;git&#45;35/apps/cafevdb/lib/Database/Cloud">
-<area shape="rect" id="node2" href="dir_6ff96123c5ea6efa0bc9dac82f99d35d.html" title="Entities" alt="" coords="117,64,182,91"/>
-<area shape="rect" id="node3" href="dir_1d55e205456b9767ef2d205f6fcc9362.html" title="Mapper" alt="" coords="206,64,271,91"/>
-<area shape="rect" id="node4" href="dir_ba072823e7ca27dacd45506dc33d4b4a.html" title="Synchronized" alt="" coords="295,64,396,91"/>
-<area shape="rect" id="node5" href="dir_0c8d78d6c7aab81fb684893a04b4edca.html" title="Traits" alt="" coords="420,64,474,91"/>
-<area shape="rect" id="clust2" href="dir_4a2d52c433df214b163c0f0f9c5e458c.html" alt="" coords="27,53,484,101"/>
-<area shape="rect" id="clust1" href="dir_dcdf07e3db1d9451f245332dc8b99070.html" title="Database" alt="" coords="16,16,495,112"/>
+<map id="/home/runner/work/cafevdb/cafevdb/server/apps/cafevdb/lib/Database/Cloud" name="/home/runner/work/cafevdb/cafevdb/server/apps/cafevdb/lib/Database/Cloud">
+<area shape="rect" id="node2" href="dir_6ff96123c5ea6efa0bc9dac82f99d35d.html" title="Entities" alt="" coords="120,65,190,93"/>
+<area shape="rect" id="node3" href="dir_1d55e205456b9767ef2d205f6fcc9362.html" title="Mapper" alt="" coords="214,65,284,93"/>
+<area shape="rect" id="node4" href="dir_ba072823e7ca27dacd45506dc33d4b4a.html" title="Synchronized" alt="" coords="308,65,417,93"/>
+<area shape="rect" id="node5" href="dir_0c8d78d6c7aab81fb684893a04b4edca.html" title="Traits" alt="" coords="441,65,498,93"/>
+<area shape="rect" id="clust2" href="dir_4a2d52c433df214b163c0f0f9c5e458c.html" alt="" coords="27,54,508,103"/>
+<area shape="rect" id="clust1" href="dir_dcdf07e3db1d9451f245332dc8b99070.html" title="Database" alt="" coords="16,16,519,114"/>
 </map>

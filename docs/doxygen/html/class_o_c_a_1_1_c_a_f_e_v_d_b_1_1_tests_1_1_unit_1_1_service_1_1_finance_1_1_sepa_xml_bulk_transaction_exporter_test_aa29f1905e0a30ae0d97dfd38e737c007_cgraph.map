@@ -1,0 +1,11 @@
+<map id="testDebitNoteContent" name="testDebitNoteContent">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,74,169,102"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter_test.html#aa1b43628a28ea46aeb31ff9d56073ed3" title=" " alt="" coords="217,22,377,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,71,225,53,221,56,147,76"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter_test.html#a6d505e9b60437fa1f03bd84d4c36e8f9" title=" " alt="" coords="259,74,334,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="169,86,246,87,241,89,169,91"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter_test.html#a8a0debe385aa4959e0e69b0357416e4c" title=" " alt="" coords="268,126,326,154"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="146,100,255,128,250,131,146,105"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_sepa_debit_mandate.html#a9f6baa62c9b3071d9b1a4a7f18da4164" title="Set musician." alt="" coords="425,5,656,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="377,34,412,36,407,37,378,39"/>
+</map>

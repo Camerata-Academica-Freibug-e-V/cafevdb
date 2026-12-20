@@ -1,7 +1,7 @@
 <map id="ToolTipsService" name="ToolTipsService">
-<area shape="rect" id="Node000001" title="Tool&#45;tips management with translations." alt="" coords="52,80,167,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,102,32"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="74,42,102,79,97,80,71,47"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="125,5,206,32"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="149,43,121,82,117,78,144,45"/>
+<area shape="rect" id="Node000001" title="Tool&#45;tips management with translations." alt="" coords="54,81,176,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,107,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,43,107,80,102,81,75,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="131,5,218,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="157,44,127,83,124,79,152,46"/>
 </map>

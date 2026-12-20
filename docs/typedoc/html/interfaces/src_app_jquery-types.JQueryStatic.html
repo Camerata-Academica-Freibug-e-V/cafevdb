@@ -1,0 +1,346 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="../"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>JQueryStatic | cafevdb</title><meta name="description" content="Documentation for cafevdb"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="../assets/style.css"/><link rel="stylesheet" href="../assets/highlight.css"/><script defer src="../assets/main.js"></script><script async src="../assets/icons.js" id="tsd-icons-script"></script><script async src="../assets/search.js" id="tsd-search-script"></script><script async src="../assets/navigation.js" id="tsd-nav-script"></script><script async src="../assets/hierarchy.js" id="tsd-hierarchy-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="../index.html" class="title">cafevdb</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<ul class="tsd-breadcrumb" aria-label="Breadcrumb">
+<li><a href="../modules/src_app_jquery-types.html">src/app/jquery-types</a></li>
+<li><a href="" aria-current="page">JQueryStatic</a></li></ul>
+<h1>Interface JQueryStatic</h1></div>
+<div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">JQueryStatic</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#datetimepicker">datetimepicker</a><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-call-signature">setLocale</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">locale</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span> <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">window</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Window</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">discriminator</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-interface">JQueryStatic</a><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement">TElement</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-type">HTMLElement</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">html</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">ownerDocument_attributes</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Document</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">PlainObject</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement">TElement</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-1">TElement</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-type">HTMLElement</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">selector</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">context</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Document</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Element</span> <span class="tsd-signature-symbol">|</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">HTMLElement</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-1">TElement</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">element</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">HTMLSelectElement</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">HTMLSelectElement</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict">T</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">element_elementArray</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-1">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">selection</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-1">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-1">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-2">TElement</a> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-type">HTMLElement</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">this</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">$</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-interface">JQueryStatic</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-2">TElement</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-2">T</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">PlainObject</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">object</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-2">T</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-2">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-3">TElement</a> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-type">HTMLElement</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-3">TElement</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div>
+<section class="tsd-panel">
+<ul class="tsd-signatures">
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="jquerystatic"><span class="tsd-kind-call-signature">JQueryStatic</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">window</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Window</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">discriminator</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-interface">JQueryStatic</a><a href="#jquerystatic" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">window</span>: <span class="tsd-signature-type">Window</span></span></li>
+<li><span><span class="tsd-kind-parameter">discriminator</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="" class="tsd-signature-type tsd-kind-interface">JQueryStatic</a></h4><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@types/jquery/JQueryStatic.d.ts:69</li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="jquerystatic-1"><span class="tsd-kind-call-signature">JQueryStatic</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement">TElement</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">HTMLElement</span> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-type">HTMLElement</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">html</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">ownerDocument_attributes</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Document</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">PlainObject</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement">TElement</a><span class="tsd-signature-symbol">&gt;</span><a href="#jquerystatic-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Creates DOM elements on the fly from the provided string of raw HTML.</p>
+</div>
+<section class="tsd-panel">
+<h4>Type Parameters</h4>
+<ul class="tsd-type-parameter-list">
+<li><span id="jquerystatictelement"><span class="tsd-kind-type-parameter">TElement</span> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">HTMLElement</span> = <span class="tsd-signature-type">HTMLElement</span></span></li></ul></section>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">html</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p><em>@param</em> <code>html</code>
+<br></p>
+<ul>
+<li><code>html (ownerDocument)</code> — A string of HTML to create on the fly. Note that this parses HTML, not XML. <br></li>
+<li><code>html (attributes)</code> — A string defining a single, standalone, HTML element (e.g. &lt;div/&gt; or &lt;div&gt;&lt;/div&gt;).</li>
+</ul>
+</div></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">ownerDocument_attributes</span>: <span class="tsd-signature-type">Document</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">PlainObject</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p><em>@param</em> <code>ownerDocument_attributes</code>
+<br></p>
+<ul>
+<li><code>ownerDocument</code> — A document in which the new elements will be created. <br></li>
+<li><code>attributes</code> — An object of attributes, events, and methods to call on the newly-created element.</li>
+</ul>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement">TElement</a><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see">See<a href="#see" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><code>&lt;a href=&quot;https://api.jquery.com/jQuery/&quot;&gt;https://api.jquery.com/jQuery/&lt;/a&gt;</code></p>
+</div>
+<div class="tsd-tag-since">
+<h4 class="tsd-anchor-link" id="since">Since<a href="#since" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>1.0</p>
+</div>
+<div class="tsd-tag-since">
+<h4 class="tsd-anchor-link" id="since-1">Since<a href="#since-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>1.4</p>
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-create-a-div-element-and-all-of-its-contents-dynamically-and-append-it-to-the-body-element-internally-an-element-is-created-and-its-innerhtml-property-set-to-the-given-markup-javascript--divphellopdiv-appendto-body---example--create-some-dom-elements">Example: ​ ````Create a div element (and all of its contents) dynamically and append it to the body element. Internally, an element is created and its innerHTML property set to the given markup.
+```javascript
+$( &quot;&lt;div&gt;&lt;p&gt;Hello&lt;/p&gt;&lt;/div&gt;&quot; ).appendTo( &quot;body&quot; )
+```
+@example ​ ````Create some DOM elements.<a href="#example-create-a-div-element-and-all-of-its-contents-dynamically-and-append-it-to-the-body-element-internally-an-element-is-created-and-its-innerhtml-property-set-to-the-given-markup-javascript--divphellopdiv-appendto-body---example--create-some-dom-elements" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="javascript"><span class="hl-0">$</span><span class="hl-1">( </span><span class="hl-3">&quot;&lt;div/&gt;&quot;</span><span class="hl-1">, {</span><br/><span class="hl-3">&quot;class&quot;</span><span class="hl-5">:</span><span class="hl-1"> </span><span class="hl-3">&quot;test&quot;</span><span class="hl-1">,</span><br/><span class="hl-5">text:</span><span class="hl-1"> </span><span class="hl-3">&quot;Click me!&quot;</span><span class="hl-1">,</span><br/><span class="hl-0">click</span><span class="hl-5">:</span><span class="hl-1"> </span><span class="hl-2">function</span><span class="hl-1">() {</span><br/><span class="hl-0">$</span><span class="hl-1">( </span><span class="hl-2">this</span><span class="hl-1"> ).</span><span class="hl-0">toggleClass</span><span class="hl-1">( </span><span class="hl-3">&quot;test&quot;</span><span class="hl-1"> );</span><br/><span class="hl-1">}</span><br/><span class="hl-1">})</span><br/><span class="hl-1">.</span><span class="hl-0">appendTo</span><span class="hl-1">( </span><span class="hl-3">&quot;body&quot;</span><span class="hl-1"> );</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@types/jquery/JQueryStatic.d.ts:100</li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="jquerystatic-2"><span class="tsd-kind-call-signature">JQueryStatic</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-1">TElement</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-type">HTMLElement</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">selector</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-kind-parameter">context</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Document</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Element</span> <span class="tsd-signature-symbol">|</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">HTMLElement</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-1">TElement</a><span class="tsd-signature-symbol">&gt;</span><a href="#jquerystatic-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Accepts a string containing a CSS selector which is then used to match a set of elements.</p>
+</div>
+<section class="tsd-panel">
+<h4>Type Parameters</h4>
+<ul class="tsd-type-parameter-list">
+<li><span id="jquerystatictelement-1"><span class="tsd-kind-type-parameter">TElement</span> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span> = <span class="tsd-signature-type">HTMLElement</span></span></li></ul></section>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">selector</span>: <span class="tsd-signature-type">string</span></span>
+<div class="tsd-comment tsd-typography"><p>A string containing a selector expression</p>
+</div></li>
+<li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">context</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Document</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Element</span> <span class="tsd-signature-symbol">|</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">HTMLElement</span><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>A DOM Element, Document, Selector or jQuery to use as context</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-1">TElement</a><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see-1">See<a href="#see-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><code>&lt;a href=&quot;https://api.jquery.com/jQuery/&quot;&gt;https://api.jquery.com/jQuery/&lt;/a&gt;</code></p>
+</div>
+<div class="tsd-tag-since">
+<h4 class="tsd-anchor-link" id="since-2">Since<a href="#since-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>1.0</p>
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-find-all-p-elements-that-are-children-of-a-div-element-and-apply-a-border-to-them-html-doctype-html-html-langen-head-meta-charsetutf-8-titlejquery-demotitle-script-srchttpscodejquerycomjquery-331jsscript-head-body--ponep-divptwopdiv-pthreep--script--div--p-css-border-1px-solid-gray--script-body-html--example--find-all-inputs-of-type-radio-within-the-first-form-in-the-document">Example: ​ ````Find all p elements that are children of a div element and apply a border to them.
+```html
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;jQuery demo&lt;/title&gt;
+&lt;script src=&quot;https://code.jquery.com/jquery-3.3.1.js&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+​
+&lt;p&gt;one&lt;/p&gt;
+&lt;div&gt;&lt;p&gt;two&lt;/p&gt;&lt;/div&gt;
+&lt;p&gt;three&lt;/p&gt;
+​
+&lt;script&gt;
+$( &quot;div &gt; p&quot; ).css( &quot;border&quot;, &quot;1px solid gray&quot; );
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+```
+@example ​ ````Find all inputs of type radio within the first form in the document.<a href="#example-find-all-p-elements-that-are-children-of-a-div-element-and-apply-a-border-to-them-html-doctype-html-html-langen-head-meta-charsetutf-8-titlejquery-demotitle-script-srchttpscodejquerycomjquery-331jsscript-head-body--ponep-divptwopdiv-pthreep--script--div--p-css-border-1px-solid-gray--script-body-html--example--find-all-inputs-of-type-radio-within-the-first-form-in-the-document" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="javascript"><span class="hl-0">$</span><span class="hl-1">( </span><span class="hl-3">&quot;input:radio&quot;</span><span class="hl-1">, </span><span class="hl-5">document</span><span class="hl-1">.</span><span class="hl-5">forms</span><span class="hl-1">[ </span><span class="hl-7">0</span><span class="hl-1"> ] );</span>
+</code><button type="button">Copy</button></pre>
+
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-find-all-div-elements-within-an-xml-document-from-an-ajax-response">Example: ​ ````Find all div elements within an XML document from an Ajax response.<a href="#example-find-all-div-elements-within-an-xml-document-from-an-ajax-response" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="javascript"><span class="hl-0">$</span><span class="hl-1">( </span><span class="hl-3">&quot;div&quot;</span><span class="hl-1">, </span><span class="hl-5">xml</span><span class="hl-1">.</span><span class="hl-5">responseXML</span><span class="hl-1"> );</span>
+</code><button type="button">Copy</button></pre>
+
+<p>​</p>
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@types/jquery/JQueryStatic.d.ts:142</li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="jquerystatic-3"><span class="tsd-kind-call-signature">JQueryStatic</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">element</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">HTMLSelectElement</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">HTMLSelectElement</span><span class="tsd-signature-symbol">&gt;</span><a href="#jquerystatic-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Return a collection of matched elements either found in the DOM based on passed argument(s) or created by passing an HTML string.</p>
+</div>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">element</span>: <span class="tsd-signature-type">HTMLSelectElement</span></span>
+<div class="tsd-comment tsd-typography"><p>A DOM element to wrap in a jQuery object.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">HTMLSelectElement</span><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see-2">See<a href="#see-2" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><code>&lt;a href=&quot;https://api.jquery.com/jQuery/&quot;&gt;https://api.jquery.com/jQuery/&lt;/a&gt;</code></p>
+</div>
+<div class="tsd-tag-since">
+<h4 class="tsd-anchor-link" id="since-3">Since<a href="#since-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>1.0</p>
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-set-the-background-color-of-the-page-to-black">Example: ​ ````Set the background color of the page to black.<a href="#example-set-the-background-color-of-the-page-to-black" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="javascript"><span class="hl-0">$</span><span class="hl-1">( </span><span class="hl-5">document</span><span class="hl-1">.</span><span class="hl-5">body</span><span class="hl-1"> ).</span><span class="hl-0">css</span><span class="hl-1">( </span><span class="hl-3">&quot;background&quot;</span><span class="hl-1">, </span><span class="hl-3">&quot;black&quot;</span><span class="hl-1"> );</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@types/jquery/JQueryStatic.d.ts:157</li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="jquerystatic-4"><span class="tsd-kind-call-signature">JQueryStatic</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict">T</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">element_elementArray</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict">T</a><span class="tsd-signature-symbol">&gt;</span><a href="#jquerystatic-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Return a collection of matched elements either found in the DOM based on passed argument(s) or created by passing an HTML string.</p>
+</div>
+<section class="tsd-panel">
+<h4>Type Parameters</h4>
+<ul class="tsd-type-parameter-list">
+<li><span id="jquerystatict"><span class="tsd-kind-type-parameter">T</span> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">Element</span></span></li></ul></section>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">element_elementArray</span>: <a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict">T</a> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">ArrayLike</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict">T</a><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p><em>@param</em> <code>element_elementArray</code>
+<br></p>
+<ul>
+<li><code>element</code> — A DOM element to wrap in a jQuery object. <br></li>
+<li><code>elementArray</code> — An array containing a set of DOM elements to wrap in a jQuery object.</li>
+</ul>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict">T</a><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see-3">See<a href="#see-3" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><code>&lt;a href=&quot;https://api.jquery.com/jQuery/&quot;&gt;https://api.jquery.com/jQuery/&lt;/a&gt;</code></p>
+</div>
+<div class="tsd-tag-since">
+<h4 class="tsd-anchor-link" id="since-4">Since<a href="#since-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>1.0</p>
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-set-the-background-color-of-the-page-to-black-javascript--documentbody-css-background-black---example--hide-all-the-input-elements-within-a-form">Example: ​ ````Set the background color of the page to black.
+```javascript
+$( document.body ).css( &quot;background&quot;, &quot;black&quot; );
+```
+@example ​ ````Hide all the input elements within a form.<a href="#example-set-the-background-color-of-the-page-to-black-javascript--documentbody-css-background-black---example--hide-all-the-input-elements-within-a-form" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="javascript"><span class="hl-0">$</span><span class="hl-1">( </span><span class="hl-5">myForm</span><span class="hl-1">.</span><span class="hl-5">elements</span><span class="hl-1"> ).</span><span class="hl-0">hide</span><span class="hl-1">();</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@types/jquery/JQueryStatic.d.ts:175</li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="jquerystatic-5"><span class="tsd-kind-call-signature">JQueryStatic</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-1">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">selection</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-1">T</a><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-1">T</a><span class="tsd-signature-symbol">&gt;</span><a href="#jquerystatic-5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Return a collection of matched elements either found in the DOM based on passed argument(s) or created by passing an HTML string.</p>
+</div>
+<section class="tsd-panel">
+<h4>Type Parameters</h4>
+<ul class="tsd-type-parameter-list">
+<li><span id="jquerystatict-1"><span class="tsd-kind-type-parameter">T</span></span></li></ul></section>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">selection</span>: <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-1">T</a><span class="tsd-signature-symbol">&gt;</span></span>
+<div class="tsd-comment tsd-typography"><p>An existing jQuery object to clone.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-1">T</a><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see-4">See<a href="#see-4" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><code>&lt;a href=&quot;https://api.jquery.com/jQuery/&quot;&gt;https://api.jquery.com/jQuery/&lt;/a&gt;</code></p>
+</div>
+<div class="tsd-tag-since">
+<h4 class="tsd-anchor-link" id="since-5">Since<a href="#since-5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>1.0</p>
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@types/jquery/JQueryStatic.d.ts:182</li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="jquerystatic-6"><span class="tsd-kind-call-signature">JQueryStatic</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-2">TElement</a> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-type">HTMLElement</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><br/>    <span class="tsd-kind-parameter">callback</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">this</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">$</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-interface">JQueryStatic</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">,</span><br/><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-2">TElement</a><span class="tsd-signature-symbol">&gt;</span><a href="#jquerystatic-6" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Binds a function to be executed when the DOM has finished loading.</p>
+</div>
+<section class="tsd-panel">
+<h4>Type Parameters</h4>
+<ul class="tsd-type-parameter-list">
+<li><span id="jquerystatictelement-2"><span class="tsd-kind-type-parameter">TElement</span> = <span class="tsd-signature-type">HTMLElement</span></span></li></ul></section>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">callback</span>: <span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">this</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Document</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">$</span><span class="tsd-signature-symbol">:</span> <a href="" class="tsd-signature-type tsd-kind-interface">JQueryStatic</a><span class="tsd-signature-symbol">)</span> <span class="tsd-signature-symbol">=&gt;</span> <span class="tsd-signature-type">void</span></span>
+<div class="tsd-comment tsd-typography"><p>The function to execute when the DOM is ready.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-2">TElement</a><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see-5">See<a href="#see-5" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><code>&lt;a href=&quot;https://api.jquery.com/jQuery/&quot;&gt;https://api.jquery.com/jQuery/&lt;/a&gt;</code></p>
+</div>
+<div class="tsd-tag-since">
+<h4 class="tsd-anchor-link" id="since-6">Since<a href="#since-6" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>1.0</p>
+</div>
+<div class="tsd-tag-example">
+<h4 class="tsd-anchor-link" id="example-execute-the-function-when-the-dom-is-ready-to-be-used-javascript-function---document-is-ready---example--use-both-the-shortcut-for-documentready-and-the-argument-to-write-failsafe-jquery-code-using-the--alias-without-relying-on-the-global-alias">Example: ​ ````Execute the function when the DOM is ready to be used.
+```javascript
+$(function() {
+// Document is ready
+});
+```
+@example ​ ````Use both the shortcut for $(document).ready() and the argument to write failsafe jQuery code using the $ alias, without relying on the global alias.<a href="#example-execute-the-function-when-the-dom-is-ready-to-be-used-javascript-function---document-is-ready---example--use-both-the-shortcut-for-documentready-and-the-argument-to-write-failsafe-jquery-code-using-the--alias-without-relying-on-the-global-alias" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><pre><code class="javascript"><span class="hl-0">jQuery</span><span class="hl-1">(</span><span class="hl-2">function</span><span class="hl-1">( </span><span class="hl-5">$</span><span class="hl-1"> ) {</span><br/><span class="hl-6">// Your code using failsafe $ alias here...</span><br/><span class="hl-1">});</span>
+</code><button type="button">Copy</button></pre>
+
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@types/jquery/JQueryStatic.d.ts:203</li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="jquerystatic-7"><span class="tsd-kind-call-signature">JQueryStatic</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-2">T</a> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">PlainObject</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">object</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-2">T</a><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-2">T</a><span class="tsd-signature-symbol">&gt;</span><a href="#jquerystatic-7" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Return a collection of matched elements either found in the DOM based on passed argument(s) or created by passing an HTML string.</p>
+</div>
+<section class="tsd-panel">
+<h4>Type Parameters</h4>
+<ul class="tsd-type-parameter-list">
+<li><span id="jquerystatict-2"><span class="tsd-kind-type-parameter">T</span> <span class="tsd-signature-keyword">extends</span> <span class="tsd-signature-type">PlainObject</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">any</span><span class="tsd-signature-symbol">&gt;</span></span></li></ul></section>
+<div class="tsd-parameters">
+<h4 class="tsd-parameters-title">Parameters</h4>
+<ul class="tsd-parameter-list">
+<li><span><span class="tsd-kind-parameter">object</span>: <a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-2">T</a></span>
+<div class="tsd-comment tsd-typography"><p>A plain object to wrap in a jQuery object.</p>
+</div></li></ul></div>
+<h4 class="tsd-returns-title">Returns <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatict-2">T</a><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see-6">See<a href="#see-6" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><code>&lt;a href=&quot;https://api.jquery.com/jQuery/&quot;&gt;https://api.jquery.com/jQuery/&lt;/a&gt;</code></p>
+</div>
+<div class="tsd-tag-since">
+<h4 class="tsd-anchor-link" id="since-7">Since<a href="#since-7" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>1.0</p>
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@types/jquery/JQueryStatic.d.ts:211</li></ul></aside></div></li>
+<li class="">
+<div class="tsd-signature tsd-anchor-link" id="jquerystatic-8"><span class="tsd-kind-call-signature">JQueryStatic</span><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-3">TElement</a> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-type">HTMLElement</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-3">TElement</a><span class="tsd-signature-symbol">&gt;</span><a href="#jquerystatic-8" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></div>
+<div class="tsd-description">
+<div class="tsd-comment tsd-typography"><p>Returns an empty jQuery set.</p>
+</div>
+<section class="tsd-panel">
+<h4>Type Parameters</h4>
+<ul class="tsd-type-parameter-list">
+<li><span id="jquerystatictelement-3"><span class="tsd-kind-type-parameter">TElement</span> = <span class="tsd-signature-type">HTMLElement</span></span></li></ul></section>
+<h4 class="tsd-returns-title">Returns <a href="src_app_jquery-types.JQuery.html" class="tsd-signature-type tsd-kind-interface">JQuery</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#jquerystatictelement-3">TElement</a><span class="tsd-signature-symbol">&gt;</span></h4>
+<div class="tsd-comment tsd-typography">
+<div class="tsd-tag-see">
+<h4 class="tsd-anchor-link" id="see-7">See<a href="#see-7" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p><code>&lt;a href=&quot;https://api.jquery.com/jQuery/&quot;&gt;https://api.jquery.com/jQuery/&lt;/a&gt;</code></p>
+</div>
+<div class="tsd-tag-since">
+<h4 class="tsd-anchor-link" id="since-8">Since<a href="#since-8" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h4><p>1.4</p>
+</div></div><aside class="tsd-sources">
+<ul>
+<li>Defined in node_modules/@types/jquery/JQueryStatic.d.ts:218</li></ul></aside></div></li></ul></section>
+<section class="tsd-panel-group tsd-index-group">
+<section class="tsd-panel tsd-index-panel">
+<details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h5 class="tsd-index-heading uppercase">Index</h5></summary>
+<div class="tsd-accordion-details">
+<section class="tsd-index-section">
+<h3 class="tsd-index-heading tsd-anchor-link" id="properties">Properties<a href="#properties" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-index-list"><a href="#datetimepicker" class="tsd-index-link"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>datetimepicker</span></a>
+</div></section></div></details></section></section>
+<details class="tsd-panel-group tsd-member-group tsd-accordion" open><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h2 class="tsd-anchor-link" id="properties-1">Properties<a href="#properties-1" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h2></summary>
+<section>
+<section class="tsd-panel tsd-member">
+<h3 class="tsd-anchor-link" id="datetimepicker"><span>datetimepicker</span><a href="#datetimepicker" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<div class="tsd-signature"><span class="tsd-kind-property">datetimepicker</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-symbol">{</span> <span class="tsd-kind-call-signature">setLocale</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">locale</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span> <span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
+<ul>
+<li>Defined in <a href="https://github.com/Camerata-Academica-Freibug-e-V/cafevdb/blob/c3f269da0ad9cbfff48d917a061c39da9c7a17a4/src/app/jquery-types.d.ts#L63">src/app/jquery-types.d.ts:63</a></li></ul></aside></section></section></details></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details">
+<details open class="tsd-accordion tsd-page-navigation-section"><summary class="tsd-accordion-summary" data-key="section-Properties"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>Properties</summary>
+<div><a href="#datetimepicker"><svg class="tsd-kind-icon" viewBox="0 0 24 24" aria-label="Property"><use href="../assets/icons.svg#icon-1024"></use></svg><span>datetimepicker</span></a></div></details></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="../modules.html">cafevdb</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>

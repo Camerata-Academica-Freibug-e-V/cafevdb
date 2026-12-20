@@ -14,7 +14,7 @@ var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service =
     [ "isClubMembersProject", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html#a596d79ea9ec441814e6afc9290912fb1", null ],
     [ "mandateIsExpired", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html#a34074025d55ce5eebb5cf86c23237575", null ],
     [ "mandateReferenceUsage", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html#a8197b25128b1d0236931c797d4a70a80", null ],
-    [ "patchFinanceCalendarEntry", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html#ac0ac4c491a8825f68fa8fdc158779fe7", null ],
+    [ "patchFinanceCalendarEntry", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html#a19fcc5e5b8a0400a30bf99e77ae6630a", null ],
     [ "sepaMandateSequenceType", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html#ac1db31f23077c04fb529fa71f5c675e7", null ],
     [ "storeSepaMandate", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html#ae880ef74ba5660c8aaf4078e5c18301c", null ],
     [ "testCI", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html#ac6316b3a72155d428d81eca4ebc7ec8a", null ],

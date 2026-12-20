@@ -61,6 +61,8 @@ var dir_385dbe6ee1d54c8c53d353b930681365 =
     [ "ProjectOption.php", "_project_option_8php_source.html", null ],
     [ "ProjectValidationResponse.php", "_project_validation_response_8php_source.html", null ],
     [ "ReceivablesStatistics.php", "_receivables_statistics_8php_source.html", null ],
+    [ "RecryptionRequest.php", "_recryption_request_8php_source.html", null ],
+    [ "RecryptionRequestsResponse.php", "_recryption_requests_response_8php_source.html", null ],
     [ "SepaBankAccount.php", "_controller_2_d_t_o_2_sepa_bank_account_8php_source.html", null ],
     [ "SepaBulkTransactionResponse.php", "_sepa_bulk_transaction_response_8php_source.html", null ],
     [ "SepaDebitMandate.php", "_controller_2_d_t_o_2_sepa_debit_mandate_8php_source.html", null ],

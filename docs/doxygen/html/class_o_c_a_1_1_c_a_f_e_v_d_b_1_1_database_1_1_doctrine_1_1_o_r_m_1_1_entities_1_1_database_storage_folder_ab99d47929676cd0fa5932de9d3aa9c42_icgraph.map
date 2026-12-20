@@ -1,0 +1,11 @@
+<map id="getAttachedStorage" name="getAttachedStorage">
+<area shape="rect" id="Node000001" title=" " alt="" coords="628,70,778,98"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_storage.html#abc86d94c7d48b14d297752fa1e9ea230" title="Preview the current orphan trees or attach them after participant repair." alt="" coords="333,5,564,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="610,67,565,61,565,55,616,67"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_database_storage_timestamp_listener.html#a697ea51f006fd7ddd904c3976e4e2e2c" title="Record old and new paths of all changed entries, including all links of changed files,..." alt="" coords="317,92,580,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="615,100,581,109,580,104,610,101"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_command_1_1_database_storage.html#af278638dd08ac6a9beb5f54d6e651b5d" title=" " alt="" coords="25,14,249,58"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="314,37,250,39,249,34,319,35"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_database_storage_timestamp_listener.html#a72a4359e82d0c9c7a6c6632ab8efce40" title="{}" alt="" coords="5,92,269,170"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="298,131,269,133,269,128,304,131"/>
+</map>

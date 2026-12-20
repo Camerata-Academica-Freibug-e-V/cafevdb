@@ -1,9 +1,9 @@
 <map id="OpenSSLAsymmetricKeyStorage" name="OpenSSLAsymmetricKeyStorage">
-<area shape="rect" id="Node000001" title="Key&#45;storage for OpenSSL backend." alt="" coords="5,229,221,256"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_cloud_asymmetric_key_storage.html" title="Key&#45;storage base&#45;class." alt="" coords="16,155,210,181"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,195,115,230,111,228,111,199"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_abstract_asymmetric_key_storage.html" title="Abstract base providing default implementations." alt="" coords="9,80,217,107"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="114,120,116,155,110,154,112,125"/>
-<area shape="rect" id="Node000004" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_key_storage_interface.html" title="Key&#45;storage interface." alt="" coords="8,5,218,32"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="114,45,116,80,110,79,112,50"/>
+<area shape="rect" id="Node000001" title="Key&#45;storage for OpenSSL backend." alt="" coords="5,232,238,260"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_cloud_asymmetric_key_storage.html" title="Key&#45;storage base&#45;class." alt="" coords="16,157,227,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="123,198,124,233,119,231,120,202"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_abstract_asymmetric_key_storage.html" title="Abstract base providing default implementations." alt="" coords="7,81,236,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="123,122,124,157,119,155,120,127"/>
+<area shape="rect" id="Node000004" href="$interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_crypto_1_1_asymmetric_key_storage_interface.html" title="Key&#45;storage interface." alt="" coords="5,5,238,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="122,46,124,81,119,80,121,51"/>
 </map>

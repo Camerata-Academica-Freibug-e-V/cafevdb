@@ -1,20 +1,19 @@
 <map id="addPayment" name="addPayment">
-<area shape="rect" id="Node000001" title="Add a project payment and make sure the owning side is also updated." alt="" coords="5,104,100,131"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a9816f1677e0a00492792cdab5b523555" title="Get receivable." alt="" coords="148,5,353,64"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,101,147,74,163,69,159,72,149,78,87,106"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a2d19d53b87c2858af94e5caffe240a7e" title="Set receivable." alt="" coords="148,88,353,147"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="99,123,135,125,130,128,101,128"/>
-<area shape="poly" id="edge3_Node000003_Node000001" title=" " alt="" coords="145,110,116,111,114,106,150,107"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field_datum.html#a891ded7e702c079399e0aa83243f4795" title="Get dataOption." alt="" coords="470,20,575,47"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="323,85,400,56,458,44,453,46,402,61,326,90"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant_field_datum.html#a222dfbdf28e944d58d77dcba96c67a0c" title="Get projectParticipant." alt="" coords="452,71,594,97"/>
-<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="353,102,439,94,434,95,354,107"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a8413454e6ddfb601e6585d9b45fc121b" title="Set projectParticipant." alt="" coords="401,121,644,180"/>
-<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="353,127,388,133,383,134,354,133"/>
-<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a54a861ce6e1e1a04d4342fe65958ab6b" title="Set receivableOption." alt="" coords="401,204,644,263"/>
-<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="308,145,402,190,418,198,413,198,400,194,307,150"/>
-<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#abe7189da7e60469034725fe8a41b48bb" title="Set musician." alt="" coords="692,80,885,139"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="644,129,680,126,674,127,645,134"/>
-<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a832ef68f68a949a5cebdbded384a4486" title="Set project." alt="" coords="698,163,879,221"/>
-<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="645,167,685,176,680,176,645,172"/>
+<area shape="rect" id="Node000001" title="Add a project payment and make sure the owning side is also updated." alt="" coords="5,150,108,178"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a9816f1677e0a00492792cdab5b523555" title="Get receivable." alt="" coords="156,91,380,152"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,152,143,146,139,149,109,156"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a2d19d53b87c2858af94e5caffe240a7e" title="Set receivable." alt="" coords="156,176,380,238"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="107,172,143,180,139,182,108,177"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a8413454e6ddfb601e6585d9b45fc121b" title="Set projectParticipant." alt="" coords="428,133,694,195"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="379,188,415,185,410,186,380,193"/>
+<area shape="rect" id="Node000009" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a54a861ce6e1e1a04d4342fe65958ab6b" title="Set receivableOption." alt="" coords="428,219,694,280"/>
+<area shape="poly" id="edge8_Node000003_Node000009" title=" " alt="" coords="380,220,415,228,410,228,380,226"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#aabfc34e2707f9ad109ef4ce93abdf56f" title="Get musician." alt="" coords="742,5,965,67"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="625,130,741,76,753,74,758,72,743,81,627,135"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a5cb158509764d3c0103ece1443f4ee12" title="Get project." alt="" coords="749,91,958,152"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="694,142,736,138,731,140,695,147"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#abe7189da7e60469034725fe8a41b48bb" title="Set musician." alt="" coords="749,176,958,238"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="694,181,736,189,731,189,694,186"/>
+<area shape="rect" id="Node000008" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_payment.html#a832ef68f68a949a5cebdbded384a4486" title="Set project." alt="" coords="755,261,952,323"/>
+<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="672,193,696,205,711,215,720,226,744,247,753,255,747,253,741,252,717,230,707,219,693,209,672,198"/>
 </map>

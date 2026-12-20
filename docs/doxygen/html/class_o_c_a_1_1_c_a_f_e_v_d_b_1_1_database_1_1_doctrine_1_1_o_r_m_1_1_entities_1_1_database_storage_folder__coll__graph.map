@@ -1,9 +1,9 @@
 <map id="DatabaseStorageFolder" name="DatabaseStorageFolder">
-<area shape="rect" id="Node000001" title="Folder entry for a database&#45;backed file." alt="" coords="33,180,191,207"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,176,108"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,121,112,180,106,179,95,125"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage.html" title="&quot;Join table&quot; which connects storage names to their root directory entry." alt="" coords="200,81,322,108"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="232,117,133,182,130,177,226,116"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="213,5,309,32"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="263,45,264,82,259,80,260,49"/>
+<area shape="rect" id="Node000001" title="Folder entry for a database&#45;backed file." alt="" coords="33,183,206,211"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,82,192,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,123,120,183,114,182,103,127"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_database_storage.html" title="&quot;Join table&quot; which connects storage names to their root directory entry." alt="" coords="216,82,349,110"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="251,119,143,185,140,180,245,118"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="232,5,333,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="284,46,285,83,280,81,281,51"/>
 </map>

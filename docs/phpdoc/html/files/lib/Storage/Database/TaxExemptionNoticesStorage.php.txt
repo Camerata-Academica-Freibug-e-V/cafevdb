@@ -43,7 +43,7 @@ use OCA\CAFEVDB\Exceptions;
  */
 class TaxExemptionNoticesStorage extends Storage
 {
-  use \OCA\CAFEVDB\Toolkit\Traits\DateTimeTrait;
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\DateTimeTrait;
   use DatabaseStorageNodeNameTrait;
 
   /** @var \OCA\CAFEVDB\Database\Doctrine\ORM\Repositories\EntityRepository */
@@ -78,9 +78,13 @@ class TaxExemptionNoticesStorage extends Storage
    */
   public function findDocument(Entity $entity, Entities\EncryptedFile $file):?Entities\DatabaseStorageFile
   {
+    if ($this->rootFolder === null) {
+      return null;
+    }
+
     /** @var Entities\DatabaseStorageFile $dirEntry */
     foreach ($file->getDatabaseStorageDirEntries() as $dirEntry) {
-      if ($dirEntry === $this->rootFolder) {
+      if ($dirEntry->getParent() === $this->rootFolder) {
         return $dirEntry;
       }
     }
@@ -275,12 +279,6 @@ class TaxExemptionNoticesStorage extends Storage
       return false;
     }
     return true;
-  }
-
-  /** {@inheritdoc} */
-  protected function getStorageModificationDateTime():?\DateTimeInterface
-  {
-    return self::ensureDate(empty($this->rootFolder) ? null : $this->rootFolder->getUpdated());
   }
 
   /** {@inheritdoc} */

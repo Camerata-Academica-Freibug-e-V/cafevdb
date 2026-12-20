@@ -1,13 +1,16 @@
 <map id="connected" name="connected">
-<area shape="rect" id="Node000001" title="Check for a valid database connection, try to establish a connection if not connected." alt="" coords="458,31,540,57"/>
-<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#adbfe2d3a1d0de813eca7f57d95f9b6c1" title="Initialize the wrapper if the EncryptionService has been bound to a user and password." alt="" coords="365,31,410,57"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="440,44,411,47,410,41,445,44"/>
-<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a029f7c37dd91406644988fb6c7632190" title="{}" alt="" coords="228,5,317,32"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="347,36,317,31,317,26,353,36"/>
-<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ac14fbe24da920616c0e5ae6e79172f75" title="Reopen the entity&#45;manager after it has been closed, e.g." alt="" coords="242,56,302,83"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="352,52,303,65,303,60,347,53"/>
-<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ad5c19dc6ba7e3526e72b701af4cda0df" title=" " alt="" coords="5,5,180,32"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="210,19,180,21,180,16,215,18"/>
-<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#afa549adf79e3f8c09fe8f903dd5fbfa7" title="Rollback the currently failed transactions, afterwards executed the undo&#45;queues of the callback&#45;queue..." alt="" coords="59,56,126,83"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="224,70,126,72,126,67,229,69"/>
+<area shape="rect" id="Node000001" title="Check for a valid database connection, try to establish a connection if not connected." alt="" coords="595,32,683,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#adbfe2d3a1d0de813eca7f57d95f9b6c1" title="Initialize the wrapper if the EncryptionService has been bound to a user with either password credent..." alt="" coords="498,32,547,60"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="577,46,547,48,547,43,582,46"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#af0a93f7211c59100c5b3962aaca55bcc" title="{}" alt="" coords="354,5,450,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="480,37,450,32,450,27,485,37"/>
+<area shape="rect" id="Node000005" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ac14fbe24da920616c0e5ae6e79172f75" title="Reopen the entity&#45;manager after it has been closed, e.g." alt="" coords="369,57,435,85"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="485,54,436,67,435,62,480,54"/>
+<area shape="rect" id="Node000004" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#ad5c19dc6ba7e3526e72b701af4cda0df" title=" " alt="" coords="112,5,306,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="336,19,307,22,307,17,342,19"/>
+<area shape="rect" id="Node000006" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#afa549adf79e3f8c09fe8f903dd5fbfa7" title="Rollback the currently failed transactions, afterwards executed the undo&#45;queues of the callback&#45;queue..." alt="" coords="172,57,246,85"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="350,71,246,74,246,69,356,71"/>
+<area shape="rect" id="Node000007" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_entity_manager.html#a7751f77b5263bcf940ece6e824a05b38" title="{}" alt="" coords="12,57,64,85"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="156,74,64,74,64,69,157,69"/>
+<area shape="poly" id="edge7_Node000007_Node000007" title=" " alt="" coords="66,43,57,38,38,36,20,38,10,43,8,49,13,57,8,58,3,49,6,39,18,33,38,31,59,34,71,42"/>
 </map>

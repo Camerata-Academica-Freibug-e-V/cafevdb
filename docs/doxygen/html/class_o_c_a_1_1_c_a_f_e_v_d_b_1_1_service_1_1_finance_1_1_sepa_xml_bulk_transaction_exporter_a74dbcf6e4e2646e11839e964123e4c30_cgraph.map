@@ -1,0 +1,7 @@
+<map id="appendPurpose" name="appendPurpose">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,32,127,60"/>
+<area shape="rect" id="Node000002" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter.html#a0f9ef00c9cc9f3014c50ecbebef1ccc5" title=" " alt="" coords="175,5,244,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,32,162,27,157,29,128,37"/>
+<area shape="rect" id="Node000003" href="$class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_xml_bulk_transaction_exporter.html#a50dab4072e1f45e781d87607d2a601f6" title="Transliterate to the SEPA character set, strip control characters and truncate." alt="" coords="186,57,233,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="127,54,173,64,167,65,127,59"/>
+</map>

@@ -1,0 +1,5 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_authorization_test =
+[
+    [ "endpoints", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_authorization_test.html#aa00c8299159c8d2adde71de4e984b9d8", null ],
+    [ "testExistingRoutesStillRequireOrchestraSubAdmin", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_controller_1_1_orchestra_settings_authorization_test.html#ad3a266a3459ef5161f95bb8779503d4d", null ]
+];
