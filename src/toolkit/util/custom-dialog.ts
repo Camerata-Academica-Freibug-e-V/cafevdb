@@ -6,8 +6,6 @@
 import type { IDialogButton, IDialogSeverity } from '@nextcloud/dialogs';
 import type { DefineComponent } from 'vue';
 
-import type { DefineComponent } from 'vue';
-
 import { spawnDialog } from '@nextcloud/vue/functions/dialog';
 import CustomDialog from '../components/CustomDialog.vue';
 
