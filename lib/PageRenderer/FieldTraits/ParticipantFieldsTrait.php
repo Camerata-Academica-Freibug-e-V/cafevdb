@@ -2685,7 +2685,9 @@ GROUP BY " . $fdAlias . ".option_key",
    * @param Entities\ProjectParticipantField $field
    *
    * @param array $values
-   * ```[ OPTOIN_KEY => VALUE, ... ]```
+   * ```
+   * [ OPTION_KEY => VALUE, ... ]
+   * ```
    *
    * @param null|bool $labelled
    *

@@ -33,3 +33,12 @@ Additional events for the `@rotdrop/async-nextcloud-event-bus` must
 also be defined in [`event-bus-events.ts`](../src/event-bus-events.ts)
 and their arguments and results (if any) must be typed in
 [`event-bus.d.ts`](../src/types/event-bus.d.ts)
+
+## PHPDoc Syntax
+
+phpDocumentor as of version 3.10.0 does not support `class-string`
+with union types and needs parenthesis when mixing union and
+intersection types, so replace (A, B, C, D are PHP class or type names):
+
+- `class-string<A|B>` by `class-string<A>|class-string<B>`
+- `A&B|C&D` by `(A&B)|(C&D)`
