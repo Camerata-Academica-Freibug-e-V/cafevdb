@@ -1035,7 +1035,7 @@ OC.L10N.register(
     "Local Copy" : "Lokale Kopie",
     "Tax Exemption Notice" : "Freistellungsbescheid",
     "Mailing Date" : "Versanddatum",
-    "Invalidated" : "Löschdatum",
+    "Invalidated" : "Entwertet",
     "Last Updated" : "Letzte Aktualisierung",
     "Created" : "Erzeugt",
     "Instrument Insurances" : "Instrumentenversicherungen",

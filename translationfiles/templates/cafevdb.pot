@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Nextcloud 3.14159\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
-"POT-Creation-Date: 2026-12-20 13:34+0100\n"
+"POT-Creation-Date: 2026-12-20 15:40+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -5627,7 +5627,7 @@ msgstr ""
 #. TRANSLATORS: valid debit mandates.
 #: lib/PageRenderer/DonationReceipts.php:738
 #: lib/PageRenderer/PMETableViewBase.php:640
-#: lib/Storage/Database/DebitMandatesStorage.php:71
+#: lib/Storage/Database/DatabaseStorageNodeNameTrait.php:220
 msgid "Invalidated"
 msgstr ""
 
@@ -8186,13 +8186,13 @@ msgstr ""
 msgid "Probably invalid BIC: %s. Computed: %s. "
 msgstr ""
 
-#: lib/Service/Finance/GnuCashConnectorService.php:227
+#: lib/Service/Finance/GnuCashConnectorService.php:229
 msgid ""
 "GnuCash accounts autocompletion data is unavailable, please contact an "
 "administrator."
 msgstr ""
 
-#: lib/Service/Finance/GnuCashConnectorService.php:237
+#: lib/Service/Finance/GnuCashConnectorService.php:239
 #, php-format
 msgid ""
 "Unable to fetch the project entity from the database given the id-data \"%s\""
@@ -12503,20 +12503,20 @@ msgid "DebitMandates"
 msgstr ""
 
 #. TRANSLATORS: file-name
-#: lib/Storage/Database/DatabaseStorageNodeNameTrait.php:269
+#: lib/Storage/Database/DatabaseStorageNodeNameTrait.php:283
 #, php-format
 msgid "TaxExemptionNotice-%1$s-%2$04d-%3$04d"
 msgstr ""
 
 #. TRANSLATORS: file-name
-#: lib/Storage/Database/DatabaseStorageNodeNameTrait.php:321
+#: lib/Storage/Database/DatabaseStorageNodeNameTrait.php:335
 #, php-format
 msgid "DonationReceipt-%1$d-%2$s-%3$s"
 msgstr ""
 
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_INVOICE_NAME = 'invoice';
-#: lib/Storage/Database/DatabaseStorageNodeNameTrait.php:385
+#: lib/Storage/Database/DatabaseStorageNodeNameTrait.php:399
 #: lib/Storage/Database/InvoicesStorage.php:105
 #: lib/Settings/ConfigConstants.php:308
 #, php-format
@@ -17960,7 +17960,7 @@ msgstr ""
 
 #. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Service\Finance\GnuCashConnectorService::DEFAULT_RECEIVABLES_ACCOUNT_TEMPLATE = 'assets:receivables:participants:{PERSON}:{PROJECT}:{GENERATOR_TAG}';
-#: lib/Service/Finance/GnuCashConnectorService.php:383
+#: lib/Service/Finance/GnuCashConnectorService.php:385
 #, php-format
 msgid "assets:receivables:participants:{PERSON}:{PROJECT}:{GENERATOR_TAG}"
 msgstr ""
