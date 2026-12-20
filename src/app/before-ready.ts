@@ -9,8 +9,8 @@ import actionMenuHandlers from './action-menu.ts';
 import * as CAFEVDB from './cafevdb.ts';
 import * as Dialogs from './dialogs.ts';
 import { $, appContainerSelector, appName, appPrefix, globalState } from './globals.ts';
-import * as Invoices from './invoices.js';
-import * as Musicians from './musicians.js';
+import * as Invoices from './invoices.ts';
+import * as Musicians from './musicians.ts';
 import * as Page from './page.ts';
 import pmeExportMenu from './pme-export.ts';
 import { tweaks as pmeTweaks /* , unTweak as pmeUnTweak */ } from './pme-tweaks.ts';
@@ -19,7 +19,7 @@ import * as ProjectExtra from './project-participant-fields.ts';
 import * as ProjectPayments from './project-payments.ts';
 import * as Projects from './projects.ts';
 import * as SepaBulkTransactions from './sepa-bulk-transactions.ts';
-import * as SepaDebitMandate from './sepa-debit-mandate.js';
+import * as SepaDebitMandate from './sepa-debit-mandate.ts';
 import stopEnterSubmit from './stop-enter-submit.ts';
 
 const documentReady = function() {

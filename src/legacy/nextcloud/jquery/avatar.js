@@ -7,7 +7,7 @@ import { getCurrentUser } from '@nextcloud/auth';
 import { generateUrl } from '@nextcloud/router';
 import $ from 'jquery';
 
-import './placeholder.js';
+import './placeholder.ts';
 
 /**
  * This plugin inserts the right avatar for the user, depending on, whether a

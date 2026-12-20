@@ -13,7 +13,7 @@ import { awaitEmit } from '@rotdrop/async-nextcloud-event-bus';
 import { appPrefix } from '../config.ts';
 import { GET_VUE_COMPONENT } from '../event-bus-events.ts';
 import { LEGACY_QUERY_LOG } from '../mountable-component-names.ts';
-import $ from './jquery.js';
+import $ from './jquery.ts';
 
 const vueQueryLogKey = 'vueQueryLog';
 

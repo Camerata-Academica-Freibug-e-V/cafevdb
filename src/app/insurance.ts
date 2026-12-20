@@ -36,7 +36,7 @@ import {
 } from './pme-selectors.ts';
 import * as PHPMyEdit from './pme.ts';
 import * as SelectUtils from './select-utils.ts';
-import * as SepaDebitMandate from './sepa-debit-mandate.js';
+import * as SepaDebitMandate from './sepa-debit-mandate.ts';
 import { templateFromRenderer, templateRenderer } from './template-renderer.ts';
 
 import 'jquery-ui/ui/widgets/autocomplete';

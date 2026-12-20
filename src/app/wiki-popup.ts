@@ -12,7 +12,7 @@ import { appName } from '../config.ts';
 import { GET_VUE_COMPONENT } from '../event-bus-events.ts';
 import { DOKU_WIKI_WRAPPER } from '../mountable-component-names.ts';
 import { toBackButton as dialogToBackButton } from './dialog-utils.ts';
-import $ from './jquery.js';
+import $ from './jquery.ts';
 import modalizer from './modalizer.ts';
 
 require('dokuwiki-jquery-popup.scss');

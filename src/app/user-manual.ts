@@ -8,7 +8,7 @@ import * as ncRouter from '@nextcloud/router';
 import { subscribe as asyncSubscribe } from '@rotdrop/async-nextcloud-event-bus';
 import { appName, appPrefix } from '../config.ts';
 import { WIKI_POPUP } from '../event-bus-events.ts';
-import $ from './jquery.js';
+import $ from './jquery.ts';
 import { classSelector as pmeClassSelector } from './pme-selectors.ts';
 import wikiPopup from './wiki-popup.ts';
 
