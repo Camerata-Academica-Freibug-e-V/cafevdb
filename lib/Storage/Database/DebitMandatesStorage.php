@@ -65,10 +65,7 @@ class DebitMandatesStorage extends Storage
           $mandate->getProject()->getName(),
         ];
         if ($mandate->getDeleted() !== null && $mandate->getDeleted() <= $now) {
-          // TRANSLATORS: The name of a sub-folder in the debit-mandates
-          // TRANSLATORS: storage which holds the hard-copies of no longer
-          // TRANSLATORS: valid debit mandates.
-          $parts[] = $this->getAppL10n()->t('Invalidated');
+          $parts[] = $this->getInvalidatedDebitMandatesFolderName();
         }
         $extension = pathinfo($document->getName(), PATHINFO_EXTENSION);
         $parts[] = $this->getDebitMandateFileName($mandate, $extension !== '' ? $extension : null);

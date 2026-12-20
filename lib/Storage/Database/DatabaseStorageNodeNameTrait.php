@@ -207,6 +207,20 @@ trait DatabaseStorageNodeNameTrait
   }
 
   /**
+   * Get the name of the sub-folder holding hard-copies of no longer valid
+   * debit-mandates.
+   *
+   * @return string
+   */
+  protected function getInvalidatedDebitMandatesFolderName():string
+  {
+    // TRANSLATORS: The name of a sub-folder in the debit-mandates
+    // TRANSLATORS: storage which holds the hard-copies of no longer
+    // TRANSLATORS: valid debit mandates.
+    return $this->getAppL10n()->t('Invalidated');
+  }
+
+  /**
    * PME-legacy.
    *
    * Preserve the mandate reference and normalize only the extension.
