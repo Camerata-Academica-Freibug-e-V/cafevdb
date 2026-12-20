@@ -35,7 +35,7 @@ import {
   lazyDecrypt,
   reject as rejectDecryptionPromise,
 } from './lazy-decryption.ts';
-import * as Musicians from './musicians.js';
+import * as Musicians from './musicians.ts';
 import * as Notification from './notification.ts';
 import * as Page from './page.ts';
 import pmeExportMenu from './pme-export.ts';
@@ -51,7 +51,7 @@ import * as PHPMyEdit from './pme.ts';
 import participantFieldsHandlers from './project-participant-fields-display.ts';
 import { instrumentationNumbersPopup } from './projects.ts';
 import * as SelectUtils from './select-utils.ts';
-import * as SepaDebitMandate from './sepa-debit-mandate.js';
+import * as SepaDebitMandate from './sepa-debit-mandate.ts';
 import { templateRenderer } from './template-renderer.ts';
 // import { ADD_CONTACTS_TO_PROJECT } from '../event-bus-events.ts';
 // import { emit as asyncEmit } from '@rotdrop/async-nextcloud-event-bus';

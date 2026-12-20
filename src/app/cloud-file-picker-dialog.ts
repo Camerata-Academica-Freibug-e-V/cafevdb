@@ -18,7 +18,7 @@ import {
   filePicker as filePickerDialog,
   YES_NO_BUTTONS,
 } from './dialogs.ts';
-import $ from './jquery.js';
+import $ from './jquery.ts';
 import * as Notification from './notification.ts';
 import { parse as pathParse } from './path.ts';
 

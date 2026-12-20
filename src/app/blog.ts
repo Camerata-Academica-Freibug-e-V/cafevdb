@@ -6,6 +6,7 @@
 import type { BlogResponse } from '../../build/ts-types/php-modules/Controller/DTO.ts';
 
 import { translate as t } from '@nextcloud/l10n';
+import { generateUrl } from '@nextcloud/router';
 import { EnumBlogAction } from '../../build/ts-types/php-modules/Controller.ts';
 import {
   BASE_PATH,
@@ -21,8 +22,6 @@ import * as Dialogs from './dialogs.ts';
 import { appName, globalState } from './globals.ts';
 import $ from './jquery.ts';
 import * as WysiwygEditor from './wysiwyg-editor.ts';
-
-import '../legacy/nextcloud/jquery/avatar.js';
 
 require('blog.scss');
 
@@ -184,10 +183,39 @@ const avatar = function() {
 
   blogThreads.find('span.avatar').each(function() {
     const $self = $(this);
-    const author = $self.data('author');
-    const size = $self.data('size');
-    $self.avatar(author, size);
+    const author = String($self.data('author') ?? '').replace(/\//g, '');
+    const size = Number($self.data('size')) || 64;
 
+    $self.empty().css({ display: 'inline-block', width: size, height: size });
+
+    const showPlaceholder = () => {
+      $self.empty()
+        .text(author.charAt(0).toUpperCase() || '?')
+        .css({
+          'background-color': '#b9b9b9',
+          'border-radius': '50%',
+          color: '#fff',
+          'font-size': Math.round(size * 0.55),
+          'line-height': size + 'px',
+          'text-align': 'center',
+        });
+    };
+
+    if (!author) {
+      showPlaceholder();
+      return;
+    }
+
+    const img = new Image();
+    img.onload = () => $self.empty().append(img);
+    img.onerror = showPlaceholder;
+    img.width = size;
+    img.height = size;
+    img.alt = '';
+    img.src = generateUrl('/avatar/{user}/{size}', {
+      user: author,
+      size: Math.ceil(size * window.devicePixelRatio),
+    });
   });
 };
 

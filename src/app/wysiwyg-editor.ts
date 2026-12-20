@@ -74,7 +74,7 @@ const addEditor = function(selector: string|JQuery, initCallback?: () => void) {
       const plusConfig = {
       };
       const mceDeferredTimeout = 10 * 1000;
-      import('./tinymceinit.js')
+      import('./tinymceinit.ts')
         .then((myTinyMCE) => {
           const mceConfig = myTinyMCE.getConfig(plusConfig);
           // eslint-disable-next-line prefer-spread

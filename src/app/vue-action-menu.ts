@@ -14,7 +14,7 @@ import {
   GET_VUE_COMPONENT,
   PAGE_TEMPLATE_ACTION_MENU,
 } from '../event-bus-events.ts';
-import $ from './jquery.js';
+import $ from './jquery.ts';
 import {
   formSelector as pmeFormSelector,
   token as pmeToken,

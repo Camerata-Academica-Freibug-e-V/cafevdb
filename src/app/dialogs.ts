@@ -20,7 +20,7 @@ import { basename } from 'path';
 import { appName } from '../config.ts';
 import { hasProperty } from '../toolkit/types/type-traits.ts';
 import { Dialog } from '../toolkit/util/custom-dialog.ts';
-import $ from './jquery.js';
+import $ from './jquery.ts';
 
 import 'dialogs.scss';
 import { appNameTag } from 'variables.module.scss';
