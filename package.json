@@ -14,6 +14,7 @@
     "postinstall": "patch-package",
     "prettier": "prettier",
     "test": "vitest run",
+    "typecheck": "tsc --noEmit -p .",
     "watch": "vitest watch"
   },
   "devDependencies": {
