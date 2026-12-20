@@ -103,7 +103,7 @@ class FinancialDocumentStorageLookupTest extends TestCase
   }
 
   /**
-   * @param class-string<BankTransactionsStorage|DonationReceiptsStorage|TaxExemptionNoticesStorage> $class
+   * @param class-string<BankTransactionsStorage>|class-string<DonationReceiptsStorage>|class-string<TaxExemptionNoticesStorage> $class
    *
    * @return BankTransactionsStorage|DonationReceiptsStorage|TaxExemptionNoticesStorage
    */

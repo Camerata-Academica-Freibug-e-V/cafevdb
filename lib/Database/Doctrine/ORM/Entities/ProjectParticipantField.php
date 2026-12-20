@@ -383,7 +383,7 @@ class ProjectParticipantField implements \ArrayAccess
   /**
    * @param ProjectParticipantFieldDatum $datum
    *
-   * @return $self
+   * @return self
    */
   public function addFieldDatum(ProjectParticipantFieldDatum $datum): self
   {

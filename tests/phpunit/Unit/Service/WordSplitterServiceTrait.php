@@ -131,7 +131,7 @@ trait WordSplitterServiceTrait
    * stub without any expectation is generated, otherwise a mock with the
    * given matcher attached to split().
    *
-   * @return WordSplitterService&\PHPUnit\Framework\MockObject\MockObject|WordSplitterService&\PHPUnit\Framework\MockObject\Stub
+   * @return (WordSplitterService&\PHPUnit\Framework\MockObject\MockObject)|(WordSplitterService&\PHPUnit\Framework\MockObject\Stub)
    */
   private function getWordSplitterServiceMock(
     array $splits = [],
