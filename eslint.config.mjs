@@ -57,10 +57,10 @@ const configOptions = [
           ignoreTypes: true,
         },
       ],
-      '@stylistic/function-paren-newline': [
-        'error',
-        'consistent',
-      ],
+      // '@stylistic/function-paren-newline': [
+      //   'error',
+      //   'consistent',
+      // ],
       'no-mixed-spaces-and-tabs': 'error',
       'no-console': 'off',
       'antfu/top-level-function': 'off',
@@ -79,10 +79,10 @@ const configOptions = [
       '@stylistic/indent': ['error', 2],
       // '@stylistic/indent-binary-ops': ['error', 2],
       '@stylistic/indent-binary-ops': 'off', // this is just brain damaged madness leading to unreadable code
-      '@stylistic/function-paren-newline': [
-        'error',
-        'consistent',
-      ],
+      // '@stylistic/function-paren-newline': [
+      //   'error',
+      //   'consistent',
+      // ],
       '@stylistic/space-infix-ops': [
         'error',
         {
