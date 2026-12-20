@@ -47,7 +47,8 @@
       "vitest/jsdom"
     ],
     "paths": {
-      "~/*": ["./*"]
+      "~/*": ["./*"],
+      "vue": ["./node_modules/vue"]
     },
     "traceResolution": false,
     "lib": [ "ESNext", "DOM", "DOM.Iterable" ],

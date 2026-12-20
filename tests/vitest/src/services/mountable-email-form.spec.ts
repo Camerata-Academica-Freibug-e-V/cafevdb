@@ -93,12 +93,12 @@ describe('mountable email form', () => {
     // Both header and body controls belong to the replaceable page.
     for (let navigation = 0; navigation < 2; ++navigation) {
       const pageSelects = [makeSelect(header), makeSelect(body)];
-      await Promise.all(pageSelects.map(mount));
+      await Promise.all(pageSelects.map((select) => mount(select)));
       await emit(LEGACY_PAGE_CLEANUP, { containers: [header, body] });
       header.replaceChildren();
       body.replaceChildren();
       await flushPromises();
-      expect(pageSelects.map(get)).toEqual([undefined, undefined]);
+      expect(pageSelects.map((select) => get(select))).toEqual([undefined, undefined]);
       expect(pageSelects.map(hidden)).toEqual([false, false]);
       expect(get(emailSelect)).toBe(control);
       expect(hidden(emailSelect)).toBe(true);

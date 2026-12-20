@@ -8,6 +8,8 @@
  */
 
 import { NcActions, NcPopover } from '@nextcloud/vue';
+import type { VueWrapper } from '@vue/test-utils';
+
 import { mount } from '@vue/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
@@ -36,6 +38,13 @@ vi.mock('~/src/util/console.ts', () => ({
   },
 }));
 
+interface PopoverInternals {
+  afterShow: () => Promise<void> | void;
+  afterHide: () => void;
+  getPopoverContentElement: () => HTMLElement;
+  getPopoverTriggerContainerElement: () => HTMLElement;
+}
+
 describe('LegacyPageActionsMenu', () => {
   const wrappers: ReturnType<typeof mount<typeof LegacyPageActionsMenu>>[] = [];
 
@@ -50,7 +59,8 @@ describe('LegacyPageActionsMenu', () => {
     });
     wrappers.push(wrapper);
     const actions = wrapper.findComponent(NcActions);
-    const popover = actions.findComponent(NcPopover);
+    // NcPopover does not declare these internals in its public types.
+    const popover = actions.findComponent(NcPopover) as unknown as VueWrapper<PopoverInternals>;
     const originalAfterShow = popover.vm.afterShow;
     popover.vm.afterShow = vi.fn(async () => {
       await originalAfterShow.call(popover.vm);

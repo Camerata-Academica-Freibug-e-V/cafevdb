@@ -1472,7 +1472,7 @@ const emailFormCompositionHandlers = (
     if (!$fieldset[0].isConnected) {
       return;
     }
-    if (Email.autoSaveTimer || !$fieldset[0].isConnected) {
+    if (Email.autoSaveTimer) {
       clearTimeout(Email.autoSaveTimer);
     }
     Email.autoSaveTimer = null;

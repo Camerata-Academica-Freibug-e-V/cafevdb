@@ -13,6 +13,6 @@ export const emailForm: EmailFormEnvelopeProps['form'] = {
   requestToken: 'csrf-token',
   wikiNamespace: 'orchestra',
   projectId: 0,
-  projectName: null,
+  projectName: undefined,
   filterHistory: { historySize: 1, historyPosition: 0 },
 };
