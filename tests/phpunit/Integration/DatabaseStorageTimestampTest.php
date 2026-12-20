@@ -1207,7 +1207,7 @@ class DatabaseStorageTimestampTest extends TestCase
       // rename, plain touches of the same entry at the new path, rename again
       $file->setName('b.txt');
       $this->flushTransaction();
-      foreach ([1, 2] as $unused) {
+      for ($touch = 0; $touch < 2; ++$touch) {
         $this->entityManager->persist(
           new Entities\DatabaseStorageCacheChange($storageId, 'b.txt', null, $file->getId()),
         );
