@@ -27,8 +27,8 @@ import type {
   LEGACY_SANITIZE_POST_DATA,
   LEGACY_UPDATE_EVENTS_SELECTION,
   PAGE_TEMPLATE_ACTION_MENU,
-  POP_BUSY_STATE,
   PO_BOX_FOLDER_NAMES_CHANGED,
+  POP_BUSY_STATE,
   PROJECT_EVENTS_LISTING,
   PROJECT_INSTRUMENTATION_NUMBERS_POPUP,
   PROJECT_PARTICIPANT_FIELDS_POPUP,
@@ -95,8 +95,8 @@ declare module '@rotdrop/async-nextcloud-event-bus' {
     [LEGACY_SANITIZE_POST_DATA]: { post: TemplatePostData };
     [LEGACY_UPDATE_EVENTS_SELECTION]: { origin?: string; projectId: number; projectName?: string; selection: string[] };
     [PAGE_TEMPLATE_ACTION_MENU]: { template: string; entityId: number; open: boolean; x?: number; y?: number };
-    [POP_BUSY_STATE]: undefined;
     [PO_BOX_FOLDER_NAMES_CHANGED]: { incoming: string; outgoing: string };
+    [POP_BUSY_STATE]: undefined;
     [PROJECT_EVENTS_LISTING]: { projectName: string };
     [PROJECT_INSTRUMENTATION_NUMBERS_POPUP]: { projectId: number; projectName: string };
     [PROJECT_PARTICIPANT_FIELDS_POPUP]: { projectId: number; projectName: string };
