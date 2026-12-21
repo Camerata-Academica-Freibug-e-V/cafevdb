@@ -131,6 +131,7 @@ use OCA\CAFEVDB\Tests\Unit\Maintenance\Migrations\SetupMigrationTrait;
 #[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\TranslatableEnumTrait::class)]
 class MigrationsTest extends TestCase
 {
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\CamelCaseToDashesTrait;
   use SetupMigrationTrait;
 
   /** @return void */
@@ -353,6 +354,7 @@ class MigrationsTest extends TestCase
 
     $repository = $this->getEntityManager()->getRepository(Entities\EmailTemplate::class);
     foreach ($templates as $tag => $substitutions) {
+      $tag = self::dashesToCamelCase($tag, capitalizeFirstCharacter: true, dashes: ' _-');
       $template = $repository->findOneBy(['tag' => $tag]);
       $this->assertInstanceOf(Entities\EmailTemplate::class, $template);
       $this->assertStringStartsWith('<p><strong>', $template->getContents());
@@ -386,6 +388,7 @@ class MigrationsTest extends TestCase
 
     $repository = $this->getEntityManager()->getRepository(Entities\EmailTemplate::class);
     foreach ($templates as $tag => $substitutions) {
+      $tag = self::dashesToCamelCase($tag, capitalizeFirstCharacter: true, dashes: ' _-');
       $template = $repository->findOneBy(['tag' => $tag]);
       $this->assertInstanceOf(Entities\EmailTemplate::class, $template);
       $contents = $template->getContents();
