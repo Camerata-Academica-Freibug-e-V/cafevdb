@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cafevdb 10.2.3\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
-"POT-Creation-Date: 2026-12-20 15:40+0100\n"
-"PO-Revision-Date: 2026-12-20 15:38+0100\n"
+"POT-Creation-Date: 2026-12-21 12:10+0100\n"
+"PO-Revision-Date: 2026-12-21 12:11+0100\n"
 "Last-Translator: Claus-Justus Heine <himself@claus-justus-heine.de>\n"
 "Language-Team: de <himself@claus-justus-heine.de>\n"
 "Language: de\n"
@@ -1733,7 +1733,7 @@ msgstr ""
 "Fehler während beim Ausführen der geplanten Aufgaben: %1$s. Anzahl der "
 "ausgeführten Aktionen: %2$d."
 
-#: lib/Common/UndoableTextFileUpdate.php:163
+#: lib/Common/UndoableTextFileUpdate.php:173
 #, php-format
 msgid "The old ``%1$s`` content on %2$s at %3$s was:"
 msgstr "Am \"%2$s um \"%3$s war der Inhalt der alten Datei ``%1$s``:"
@@ -3846,7 +3846,7 @@ msgid "Missing parameters in request \"%s/%s\": \"%s\"."
 msgstr "Fehlende Anfrage-Parameter \"%s/%s\": \"%s\"."
 
 #: lib/Controller/ProjectParticipantFieldsController.php:451
-#: lib/PageRenderer/ProjectParticipantFields.php:1687
+#: lib/PageRenderer/ProjectParticipantFields.php:1690
 msgid "empty"
 msgstr "leer"
 
@@ -5425,8 +5425,8 @@ msgstr "Option"
 #: lib/EmailForm/Composer.php:1295
 #: lib/PageRenderer/FieldTraits/ParticipantFieldsTrait.php:592
 #: lib/PageRenderer/ProjectParticipantFields.php:666
-#: lib/PageRenderer/ProjectParticipantFields.php:1788
-#: lib/PageRenderer/ProjectParticipantFields.php:1798
+#: lib/PageRenderer/ProjectParticipantFields.php:1791
+#: lib/PageRenderer/ProjectParticipantFields.php:1801
 msgid "Deposit"
 msgstr "Anzahlung"
 
@@ -6236,7 +6236,7 @@ msgid "Payment Id"
 msgstr "Zahlungs-Id"
 
 #: lib/PageRenderer/DonationReceipts.php:512 lib/PageRenderer/Invoices.php:808
-#: lib/PageRenderer/ProjectParticipantFields.php:2135
+#: lib/PageRenderer/ProjectParticipantFields.php:2138
 #: lib/PageRenderer/ProjectPayments.php:679
 #: lib/PageRenderer/SepaBankAccounts.php:1088
 #: lib/PageRenderer/SepaBulkTransactions.php:392
@@ -6473,7 +6473,7 @@ msgstr "Nicht Bestätigt"
 #: lib/PageRenderer/FieldTraits/ParticipantFieldsTrait.php:868
 #: lib/PageRenderer/ProjectParticipantFields.php:810
 #: lib/PageRenderer/ProjectParticipantFields.php:1052
-#: lib/PageRenderer/ProjectParticipantFields.php:1668
+#: lib/PageRenderer/ProjectParticipantFields.php:1671
 #: lib/Service/ProjectParticipantFieldsService.php:719
 #: specialVueFakeDummyForL10nScript.js:1246
 #: specialVueFakeDummyForL10nScript.js:1273
@@ -6485,7 +6485,7 @@ msgstr "wahr"
 #: lib/PageRenderer/FieldTraits/ParticipantFieldsTrait.php:867
 #: lib/PageRenderer/ProjectParticipantFields.php:810
 #: lib/PageRenderer/ProjectParticipantFields.php:1053
-#: lib/PageRenderer/ProjectParticipantFields.php:1668
+#: lib/PageRenderer/ProjectParticipantFields.php:1671
 #: lib/Service/ProjectParticipantFieldsService.php:719
 #: templates/pme-table.php:56
 msgid "false"
@@ -6630,8 +6630,8 @@ msgstr "Aktionen"
 
 #: lib/PageRenderer/FieldTraits/ParticipantFieldsTrait.php:1668
 #: lib/PageRenderer/ProjectParticipantFields.php:919
-#: lib/PageRenderer/ProjectParticipantFields.php:1790
-#: lib/PageRenderer/ProjectParticipantFields.php:1800
+#: lib/PageRenderer/ProjectParticipantFields.php:1793
+#: lib/PageRenderer/ProjectParticipantFields.php:1803
 msgid "Balancing Account"
 msgstr "Ausgleichskonto"
 
@@ -7728,8 +7728,8 @@ msgid "Default"
 msgstr "Voreinstellung"
 
 #: lib/PageRenderer/ProjectParticipantFields.php:636
-#: lib/PageRenderer/ProjectParticipantFields.php:1787
-#: lib/PageRenderer/ProjectParticipantFields.php:1797
+#: lib/PageRenderer/ProjectParticipantFields.php:1790
+#: lib/PageRenderer/ProjectParticipantFields.php:1800
 msgid "Data"
 msgstr "Daten"
 
@@ -7744,8 +7744,8 @@ msgid "Default Value"
 msgstr "Voreinstellung"
 
 #: lib/PageRenderer/ProjectParticipantFields.php:936
-#: lib/PageRenderer/ProjectParticipantFields.php:1791
-#: lib/PageRenderer/ProjectParticipantFields.php:1801
+#: lib/PageRenderer/ProjectParticipantFields.php:1794
+#: lib/PageRenderer/ProjectParticipantFields.php:1804
 msgid "Tooltip"
 msgstr "Kontext-Hilfe"
 
@@ -7790,7 +7790,7 @@ msgstr "lesen und schreiben"
 msgid "Encrypted"
 msgstr "Verschlüsselt"
 
-#: lib/PageRenderer/ProjectParticipantFields.php:1186
+#: lib/PageRenderer/ProjectParticipantFields.php:1206
 #, php-format
 msgid ""
 "The name \"%1$s\" is reserved by the app in order to provide general help "
@@ -7800,31 +7800,31 @@ msgstr ""
 "Datei-System abzulegen und kann deshalb nicht als Feld-Name verwendet\n"
 "werden."
 
-#: lib/PageRenderer/ProjectParticipantFields.php:1386
+#: lib/PageRenderer/ProjectParticipantFields.php:1389
 #, php-format
 msgid "Simple field-option key is not an UUID: \"%s\"."
 msgstr "Einfachauswahl Options-Id ist keine UUID: \"%s\"."
 
-#: lib/PageRenderer/ProjectParticipantFields.php:1695
+#: lib/PageRenderer/ProjectParticipantFields.php:1698
 msgid "Show deleted items."
 msgstr "Gelöschte Einträge anzeigen."
 
-#: lib/PageRenderer/ProjectParticipantFields.php:1697
+#: lib/PageRenderer/ProjectParticipantFields.php:1700
 msgid "Show data-fields."
 msgstr "Daten-Feld anzeigen."
 
-#: lib/PageRenderer/ProjectParticipantFields.php:1785
-#: lib/PageRenderer/ProjectParticipantFields.php:1795
+#: lib/PageRenderer/ProjectParticipantFields.php:1788
+#: lib/PageRenderer/ProjectParticipantFields.php:1798
 msgid "Key"
 msgstr "Schlüssel"
 
-#: lib/PageRenderer/ProjectParticipantFields.php:1786
-#: lib/PageRenderer/ProjectParticipantFields.php:1796
+#: lib/PageRenderer/ProjectParticipantFields.php:1789
+#: lib/PageRenderer/ProjectParticipantFields.php:1799
 msgid "Label"
 msgstr "Bezeichnung"
 
-#: lib/PageRenderer/ProjectParticipantFields.php:1789
-#: lib/PageRenderer/ProjectParticipantFields.php:1799
+#: lib/PageRenderer/ProjectParticipantFields.php:1792
+#: lib/PageRenderer/ProjectParticipantFields.php:1802
 msgid "Limit"
 msgstr "Obergrenze"
 
@@ -10466,7 +10466,7 @@ msgid ""
 "```\n"
 "YYYYMMDD-HHMMSS-TRANSACTIONTYPE-PROJECTNAME-aqbanking.csv\n"
 "```\n"
-"where `TRANSACTIONTYPE` is one of `banktransfer` or `debitnote`.\n"
+"where `TRANSACTIONTYPE` is one of `bank-transfer` or `debit-note`.\n"
 msgstr ""
 "# Bankaufträge\n"
 "\n"
@@ -10480,7 +10480,7 @@ msgstr ""
 "\n"
 "Bitte beachten: die Datensätze sind hier nicht veränderbar. Sie wurden\n"
 "durch [%1$s-app](%2$s) erzeugt Jedes Orchester-Projekt hat einen\n"
-"Menü-Eintrag im linken Seitenmenü, mit dem Bankaufträge erzeught\n"
+"Menü-Eintrag im linken Seitenmenü, mit dem Bankaufträge erzeugt\n"
 "werden können. Die Datensätze können zusätzlich auch aus der\n"
 "Orchester-App heruntergeladen werden.\n"
 "\n"
@@ -10488,8 +10488,7 @@ msgstr ""
 "```\n"
 "JJJJMMTT-SSMMSS-TRANSAKTIONSTYP-PROJEKTNAME-aqbanking.csv\\\n"
 "```\n"
-"wobei `TRANSAKTIONSTYPE` entweder `banktransfer` (Überweisung) oder "
-"`debitnote` (Lastschrift) ist.\n"
+"wobei `TRANSAKTIONSTYP` entweder `bank-transfer` (Überweisung) oder `debit-note` (Lastschrift) ist.\n"
 
 #: lib/Service/ToolTipsDataService.php:302
 msgid ""
@@ -14624,8 +14623,8 @@ msgstr ""
 "Der Pfad \"%s\" muss aus genau einem Verzeichnis und einem Dateinamen "
 "bestehen."
 
-#: lib/Storage/Database/AbstractReadMeFactory.php:82
-#: lib/Storage/Database/AbstractReadMeFactory.php:83
+#: lib/Storage/Database/AbstractReadMeFactory.php:88
+#: lib/Storage/Database/AbstractReadMeFactory.php:89
 msgid "Readme"
 msgstr "Anleitung"
 
@@ -17353,10 +17352,10 @@ msgstr "Benutzer:in hat den Vorgang abgebrochen"
 msgid "Aborted"
 msgstr "Abgebrochen"
 
-#: src/app/ajax.ts:125 src/app/ajax.ts:325 src/app/blog.ts:172
-#: src/app/blog.ts:219 src/app/blog.ts:270 src/app/blog.ts:290
-#: src/app/blog.ts:308 src/app/blog.ts:329 src/app/blog.ts:356
-#: src/app/blog.ts:379 src/app/cloud-file-picker-dialog.ts:65
+#: src/app/ajax.ts:125 src/app/ajax.ts:325 src/app/blog.ts:171
+#: src/app/blog.ts:247 src/app/blog.ts:298 src/app/blog.ts:318
+#: src/app/blog.ts:336 src/app/blog.ts:357 src/app/blog.ts:384
+#: src/app/blog.ts:407 src/app/cloud-file-picker-dialog.ts:65
 #: src/app/cloud-file-picker-dialog.ts:93 src/app/email.ts:229
 #: src/app/email.ts:1007 src/app/email.ts:1147
 msgid "Error"
@@ -17442,42 +17441,42 @@ msgstr "Unbekannte JSON Fehler-Antwort auf AJAX-Anfrage: {status} / {error}"
 msgid "HTTP error response to AJAX call: {code} / {text}"
 msgstr "HTTP Fehler-Antwort auf AJAX-Anfrage: {code} / {text}"
 
-#: src/app/blog.ts:62
+#: src/app/blog.ts:61
 msgid "Edit Blog Entry"
 msgstr "Pinnwand-Eintrag bearbeiten."
 
-#: src/app/blog.ts:131
+#: src/app/blog.ts:130
 msgid ""
 "The message content has been changed and will be lost if you press `Yes'"
 msgstr ""
 "Der Text der Notiz wurde verändert. Die Änderungen gehen verloren, wenn Sie "
 "`Ja' anklicken."
 
-#: src/app/blog.ts:132
+#: src/app/blog.ts:131
 msgid "Really cancel current entry?"
 msgstr "Wirklich abbrechen?"
 
-#: src/app/blog.ts:204
+#: src/app/blog.ts:232
 msgid "One-time Blog Popup"
 msgstr "Einmalige Popup-Notiz"
 
-#: src/app/blog.ts:213
+#: src/app/blog.ts:241
 msgid "I have read this popup, please bother me no more!"
 msgstr "Ich hab's gelesen, bitte nicht wieder anzeigen!"
 
-#: src/app/blog.ts:214
+#: src/app/blog.ts:242
 msgid "Mark this popup as read; the popup will not show up again."
 msgstr ""
 "Die Nachricht als gelesen markieren; das Popup-Fenster wird nicht wieder "
 "erscheinen."
 
-#: src/app/blog.ts:322
+#: src/app/blog.ts:350
 msgid "The entire message thread will be deleted if you press `Yes'"
 msgstr ""
 "Die Nachricht und alle `Follow-Ups' werden gelöscht, wenn Sie auf `Ja' "
 "klicken."
 
-#: src/app/blog.ts:323
+#: src/app/blog.ts:351
 msgid "Really delete the entry?"
 msgstr "Den Beitrag wirklich löschen?"
 
