@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cafevdb 10.2.3\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
-"POT-Creation-Date: 2026-12-21 12:10+0100\n"
-"PO-Revision-Date: 2026-12-21 12:11+0100\n"
+"POT-Creation-Date: 2026-12-21 22:13+0100\n"
+"PO-Revision-Date: 2026-12-21 22:15+0100\n"
 "Last-Translator: Claus-Justus Heine <himself@claus-justus-heine.de>\n"
 "Language-Team: de <himself@claus-justus-heine.de>\n"
 "Language: de\n"
@@ -481,7 +481,7 @@ msgstr ""
 #. TRANSLATORS: folder-name
 #. TRANSLATORS src/components/ProjectActionsMenu.vue:143
 #: lib/Command/DatabaseStorage.php:476
-#: lib/Service/EmailTemplateDefaultsService.php:311
+#: lib/Service/EmailTemplateDefaultsService.php:344
 #: lib/Storage/Database/DatabaseStorageNodeNameTrait.php:151
 #: specialVueFakeDummyForL10nScript.js:4863
 msgid "Invoices"
@@ -5322,107 +5322,103 @@ msgstr "Hilfe-Tag \"%1$s\", unauffindbare Tags %2$s"
 msgid "Unable to obtain file-handle for path \"%s\""
 msgstr "Kann keine Datei-Deskriptor für \"%s\" erhalten."
 
-#: lib/EmailForm/Composer.php:573
-msgid "announcement"
-msgstr "Ankündigung"
-
 #: lib/EmailForm/Composer.php:601 lib/EmailForm/RecipientsFilter.php:279
 #, php-format
 msgid "Unable to find the invoice with id %d."
 msgstr "Konnte keine Rechnung mit der Id %d finden."
 
-#: lib/EmailForm/Composer.php:683
+#: lib/EmailForm/Composer.php:685
 msgid "ExampleFormletter"
 msgstr "BeispielSerienBrief"
 
-#: lib/EmailForm/Composer.php:702 src/app/email.ts:1678
+#: lib/EmailForm/Composer.php:704 src/app/email.ts:1678
 msgid "Unknown Template"
 msgstr "Unbekannte Email-Vorlage."
 
-#: lib/EmailForm/Composer.php:808 lib/EmailForm/Composer.php:867
-#: lib/EmailForm/Composer.php:1295 lib/EmailForm/Composer.php:1317
+#: lib/EmailForm/Composer.php:810 lib/EmailForm/Composer.php:869
+#: lib/EmailForm/Composer.php:1297 lib/EmailForm/Composer.php:1319
 #: lib/PageRenderer/Invoices.php:784 lib/PageRenderer/ProjectPayments.php:664
 msgid "Total Amount"
 msgstr "Gesamtbetrag"
 
-#: lib/EmailForm/Composer.php:865
+#: lib/EmailForm/Composer.php:867
 msgid "Purpose"
 msgstr "Verwendungszweck"
 
-#: lib/EmailForm/Composer.php:866
+#: lib/EmailForm/Composer.php:868
 msgid "Invoice Amount"
 msgstr "Rechnungsbetrag"
 
-#: lib/EmailForm/Composer.php:868 lib/EmailForm/Composer.php:1296
+#: lib/EmailForm/Composer.php:870 lib/EmailForm/Composer.php:1298
 msgid "Received"
 msgstr "Eingegangen"
 
-#: lib/EmailForm/Composer.php:869 lib/EmailForm/Composer.php:1297
+#: lib/EmailForm/Composer.php:871 lib/EmailForm/Composer.php:1299
 msgid "Remaining"
 msgstr "Fehlbetrag"
 
-#: lib/EmailForm/Composer.php:974 lib/EmailForm/Composer.php:975
-#: lib/Service/EmailTemplateDefaultsService.php:227
+#: lib/EmailForm/Composer.php:976 lib/EmailForm/Composer.php:977
+#: lib/Service/EmailTemplateDefaultsService.php:260
 msgid "formal"
 msgstr "förmlich"
 
-#: lib/EmailForm/Composer.php:979 lib/EmailForm/Composer.php:980
-#: lib/Service/EmailTemplateDefaultsService.php:228
+#: lib/EmailForm/Composer.php:981 lib/EmailForm/Composer.php:982
+#: lib/Service/EmailTemplateDefaultsService.php:261
 msgid "informal"
 msgstr "informell"
 
 #. TRANSLATORS: Formal start-of-letter salutation for a person with diverse gender, possible arguments firstname (1) and surname (2)
-#: lib/EmailForm/Composer.php:992
+#: lib/EmailForm/Composer.php:994
 #, php-format
 msgid "DIVERSE_SALUTATION_FORMAL: Dear %1$s %2$s"
 msgstr "Sehr geehrte*r %1$s %2$s"
 
 #. TRANSLATORS: Formal start-of-letter salutation for a female, possible arguments firstname (1) and surname (2)
-#: lib/EmailForm/Composer.php:995
+#: lib/EmailForm/Composer.php:997
 #, php-format
 msgid "FEMALE_SALUTATION_FORMAL: Dear Mrs. %2$s"
 msgstr "Sehr geehrte Frau %2$s"
 
 #. TRANSLATORS: Formal start-of-letter salutation for a male, possible arguments firstname (1) and surname (2)
-#: lib/EmailForm/Composer.php:998
+#: lib/EmailForm/Composer.php:1000
 #, php-format
 msgid "MALE_SALUTATION_FORMAL: Dear Mr. %2$s"
 msgstr "Sehr geehrter Herr %2$s"
 
 #. TRANSLATORS: Formal start-of-letter salutation for a person with unknown gender, possible arguments firstname (1) and surname (2)
-#: lib/EmailForm/Composer.php:1001
+#: lib/EmailForm/Composer.php:1003
 msgid "UNKNOWN_SALUTATION_FORMAL: Dear %1$s %2$"
 msgstr "Sehr geehrte*r %1$s %2$s"
 
 #. TRANSLATORS: Informal start-of-letter salutation for a person with diverse gender, possible arguments firstname (1) and surname (2)
-#: lib/EmailForm/Composer.php:1007
+#: lib/EmailForm/Composer.php:1009
 #, php-format
 msgid "DIVERSE_SALUTATION_INFORMAL: Dear %1$s"
 msgstr "Liebe*r %1$s"
 
 #. TRANSLATORS: Informal start-of-letter salutation for a female, possible arguments firstname (1) and surname (2)
-#: lib/EmailForm/Composer.php:1010
+#: lib/EmailForm/Composer.php:1012
 #, php-format
 msgid "FEMALE_SALUTATION_INFORMAL: Dear %1$s"
 msgstr "Liebe %1$s"
 
 #. TRANSLATORS: Informal start-of-letter salutation for a male, possible arguments firstname (1) and surname (2)
-#: lib/EmailForm/Composer.php:1013
+#: lib/EmailForm/Composer.php:1015
 #, php-format
 msgid "MALE_SALUTATION_INFORMAL: Dear %1$s"
 msgstr "Lieber %1$s"
 
 #. TRANSLATORS: Informal start-of-letter salutation for a person with unknown gender, possible arguments firstname (1) and surname (2)
-#: lib/EmailForm/Composer.php:1016
+#: lib/EmailForm/Composer.php:1018
 #, php-format
 msgid "UNKNOWN_SALUTATION_INFORMAL: Dear %1$s"
 msgstr "Liebe*r %1$s"
 
-#: lib/EmailForm/Composer.php:1294
+#: lib/EmailForm/Composer.php:1296
 msgid "Option"
 msgstr "Option"
 
-#: lib/EmailForm/Composer.php:1295
+#: lib/EmailForm/Composer.php:1297
 #: lib/PageRenderer/FieldTraits/ParticipantFieldsTrait.php:592
 #: lib/PageRenderer/ProjectParticipantFields.php:666
 #: lib/PageRenderer/ProjectParticipantFields.php:1791
@@ -5430,36 +5426,36 @@ msgstr "Option"
 msgid "Deposit"
 msgstr "Anzahlung"
 
-#: lib/EmailForm/Composer.php:1298
+#: lib/EmailForm/Composer.php:1300
 #: lib/PageRenderer/InstrumentInsurances.php:632
 #: lib/PageRenderer/Invoices.php:909 lib/PageRenderer/Invoices.php:920
 #: lib/PageRenderer/PMETableViewBase.php:628
 msgid "Due Date"
 msgstr "Fälligkeit"
 
-#: lib/EmailForm/Composer.php:1437
+#: lib/EmailForm/Composer.php:1439
 msgid "members"
 msgstr "Mitglieder"
 
-#: lib/EmailForm/Composer.php:1573
+#: lib/EmailForm/Composer.php:1575
 #: lib/PageRenderer/Export/PhpSpreadsheetValueBinder.php:145
 #: lib/PageRenderer/ProjectParticipantFields.php:902
 #: lib/PageRenderer/ProjectParticipantFields.php:908
 msgid "yes"
 msgstr "ja"
 
-#: lib/EmailForm/Composer.php:1574
+#: lib/EmailForm/Composer.php:1576
 #: lib/PageRenderer/Export/PhpSpreadsheetValueBinder.php:149
 #: lib/PageRenderer/ProjectParticipantFields.php:902
 msgid "no"
 msgstr "nein"
 
-#: lib/EmailForm/Composer.php:1862
+#: lib/EmailForm/Composer.php:1864
 #, php-format
 msgid "No substitution handler found for \"%s%s%s\"."
 msgstr "Kein Ersetzungsmethode für \"%s%s%s\" gefunden."
 
-#: lib/EmailForm/Composer.php:1946
+#: lib/EmailForm/Composer.php:1948
 msgid ""
 "Unable to lock the email-sending action, Redis ist not available. This is an "
 "internal error, please report this to the system administrator."
@@ -5468,37 +5464,37 @@ msgstr ""
 "weil Redis ist nicht verfügbar ist. Das ist ein interner Fehler, bitte\n"
 "einen Fehlerbericht senden."
 
-#: lib/EmailForm/Composer.php:1970
+#: lib/EmailForm/Composer.php:1972
 msgid "Message(s) sent out successfully!"
 msgstr "Die Nachricht(en) wurde erfolgreich gesendet!"
 
-#: lib/EmailForm/Composer.php:1981
+#: lib/EmailForm/Composer.php:1983
 msgid "Someone is already sending email, please try again later."
 msgstr ""
 "Jemand anders sendet gerade eine Email, bitte später noch einmal probieren."
 
-#: lib/EmailForm/Composer.php:2114 lib/EmailForm/Composer.php:3949
+#: lib/EmailForm/Composer.php:2116 lib/EmailForm/Composer.php:3951
 #, php-format
 msgid "Unable to find a payment for the musician \"%s\" (transaction %d)"
 msgstr "Kann keine Buchung für die Person \"%s\" finden (Banktransaktion %d)"
 
-#: lib/EmailForm/Composer.php:3042 lib/EmailForm/Composer.php:3554
+#: lib/EmailForm/Composer.php:3044 lib/EmailForm/Composer.php:3556
 msgid "DO NOT REPLY"
 msgstr "NICHT ANTWORTEN"
 
-#: lib/EmailForm/Composer.php:3755
+#: lib/EmailForm/Composer.php:3757
 msgid "*** empty content ***"
 msgstr "*** leeres Dokument ***"
 
-#: lib/EmailForm/Composer.php:3809
+#: lib/EmailForm/Composer.php:3811
 msgid "Message(s) exported successfully!"
 msgstr "Die Nachricht(en) wurde erfolgreich gesendet!"
 
-#: lib/EmailForm/Composer.php:3811
+#: lib/EmailForm/Composer.php:3813
 msgid "Prewiew generation detected errors!"
 msgstr "Bei der Erzeugung der Vorschauen gab es Fehler!"
 
-#: lib/EmailForm/Composer.php:3890
+#: lib/EmailForm/Composer.php:3892
 msgid ""
 "Cannot substitute personal information in mailing list post. Personalized "
 "emails have to be send individually."
@@ -5507,47 +5503,47 @@ msgstr ""
 "einfügen. Personalisierte Emails müssen einzeln an jeden Empfänger\n"
 "versendet werden."
 
-#: lib/EmailForm/Composer.php:3893
+#: lib/EmailForm/Composer.php:3895
 msgid "The email text contains personalized substitutions."
 msgstr "Der Email-Text enthält personalisierte Ersetzungen."
 
-#: lib/EmailForm/Composer.php:3896
+#: lib/EmailForm/Composer.php:3898
 msgid "The email contains personalized attachments."
 msgstr "Die Email enhält personalisierte Anhänge."
 
-#: lib/EmailForm/Composer.php:4280
+#: lib/EmailForm/Composer.php:4282
 msgid "Pre-composition validation has failed!"
 msgstr "Em@il Vorab-Check ist fehlgeschlagen!"
 
 #. TRANSLATORS: email prefix when writing to all musicians
-#: lib/EmailForm/Composer.php:4317
+#: lib/EmailForm/Composer.php:4319
 msgid "ALL_PERSONS: musicians"
 msgstr "Personen"
 
-#: lib/EmailForm/Composer.php:4403 lib/EmailForm/Composer.php:4419
+#: lib/EmailForm/Composer.php:4405 lib/EmailForm/Composer.php:4421
 #, php-format
 msgid "Unknown substitution \"%s\"."
 msgstr "Unbekannte Ersetzung: \"%s\"."
 
-#: lib/EmailForm/Composer.php:4526 lib/EmailForm/Composer.php:4706
-#: lib/EmailForm/Composer.php:4716
+#: lib/EmailForm/Composer.php:4528 lib/EmailForm/Composer.php:4708
+#: lib/EmailForm/Composer.php:4718
 #, php-format
 msgid "Date-time substitution of \"%s\" / \"%s\" failed."
 msgstr "Darstellung der Zeitangabe \"%s\" / \"%s\" ist fehlgeschlagen."
 
 #. TRANSLATORS: %s is substituted by the dedicated role of a member of the organization
 #. TRANSLATORS: team, like e.g. "treasurer".
-#: lib/EmailForm/Composer.php:4549
+#: lib/EmailForm/Composer.php:4551
 #, php-format
 msgid "Nothing known about \"%s\""
 msgstr "Die Rolle \"%s\" scheint nicht besetzt zu sein."
 
-#: lib/EmailForm/Composer.php:4553
+#: lib/EmailForm/Composer.php:4555
 #, php-format
 msgid "Contact subfield for \"%1$s\" is missing, should be one of %2$s."
 msgstr "Kontakt-Datenfeld für \"%1$s feht, bekannte Datenfelder sind %2$s."
 
-#: lib/EmailForm/Composer.php:4559
+#: lib/EmailForm/Composer.php:4561
 #, php-format
 msgid ""
 "Contact subfield \"%3$s\"\" for \"%1$s\" is unknown, should be one of %2$s."
@@ -5555,70 +5551,70 @@ msgstr ""
 "Kontakt-Datenfeld \"%3$s\" für \"%1$s\" ist unbekannt, bekannte Datenfelder "
 "sind %2$s."
 
-#: lib/EmailForm/Composer.php:4575
+#: lib/EmailForm/Composer.php:4577
 #, php-format
 msgid "your orchestra organizers (%s)"
 msgstr "Euer Orchestervorstand (%s)"
 
-#: lib/EmailForm/Composer.php:4580
+#: lib/EmailForm/Composer.php:4582
 msgid "UNKNOWN"
 msgstr "UNBEKANNT"
 
-#: lib/EmailForm/Composer.php:4596
+#: lib/EmailForm/Composer.php:4598
 msgid "no project involved"
 msgstr "Kein Projekt zugeordnet"
 
-#: lib/EmailForm/Composer.php:4638
-#: lib/Service/EmailTemplateDefaultsService.php:229
+#: lib/EmailForm/Composer.php:4640
+#: lib/Service/EmailTemplateDefaultsService.php:262
 msgid "phrase"
 msgstr "Phrase"
 
-#: lib/EmailForm/Composer.php:4655
+#: lib/EmailForm/Composer.php:4657
 #, php-format
 msgid "(expires at %s)"
 msgstr "(läuft ab am %s)"
 
-#: lib/EmailForm/Composer.php:4836
+#: lib/EmailForm/Composer.php:4838
 #, php-format
 msgid "REPLYTO: On %1$s %2$s, %3$s wrote:"
 msgstr "Am %1$s um %2$s schrieb %3$s:"
 
-#: lib/EmailForm/Composer.php:5189
+#: lib/EmailForm/Composer.php:5231
 msgid "Unable to load draft without id"
 msgstr "Kann keinen Entwurf ohne Entwurfs-Id laden"
 
-#: lib/EmailForm/Composer.php:5201
+#: lib/EmailForm/Composer.php:5243
 #, php-format
 msgid "Draft %s could not be loaded"
 msgstr "Der Entwurf %s konnte nicht geladen werden."
 
-#: lib/EmailForm/Composer.php:5227
+#: lib/EmailForm/Composer.php:5269
 #, php-format
 msgid "Could not clear auto-generated flag of draft %s, \"%s\"."
 msgstr ""
 "Konnte die \"automatisch generiert\"-Markierung nicht vom Entwurf %s \"%s\" "
 "löschen."
 
-#: lib/EmailForm/Composer.php:5261
+#: lib/EmailForm/Composer.php:5303
 #, php-format
 msgid "Deleting draft with id %d failed: %s"
 msgstr "Löschen des Enwurfs mit Id %d fehlgeschlagen: %s"
 
-#: lib/EmailForm/Composer.php:5319 lib/EmailForm/Composer.php:5446
+#: lib/EmailForm/Composer.php:5361 lib/EmailForm/Composer.php:5488
 #, php-format
 msgid "Cleaning temporary files failed: %s"
 msgstr "Aufräumen der temporären Dateien ist fehlgeschlagen: %s"
 
-#: lib/EmailForm/Composer.php:5355
+#: lib/EmailForm/Composer.php:5397
 msgid "Cleaning temporary files succeeded."
 msgstr "Aufräumen der temporären Dateien war erfolgreich."
 
-#: lib/EmailForm/Composer.php:5380
+#: lib/EmailForm/Composer.php:5422
 #, php-format
 msgid "Detaching temporary file attachments from draft %d failed: %s"
 msgstr "Lösen der temporären Dateien vom Entwurf %d ist fehlgeschlagen: %s"
 
-#: lib/EmailForm/Composer.php:5820
+#: lib/EmailForm/Composer.php:5862
 #, php-format
 msgid ""
 "The link \"%1$s\" refers to a file or folder \"%2$s\" inside the music "
@@ -5628,7 +5624,7 @@ msgstr ""
 "\"%2$s\"\n"
 "innerhalb des Noten-Download-Ordners \"%3$s\"."
 
-#: lib/EmailForm/Composer.php:5821
+#: lib/EmailForm/Composer.php:5863
 #, php-format
 msgid ""
 "The link \"%1$s\" is a manually generated reference to the music sheets "
@@ -5637,7 +5633,7 @@ msgstr ""
 "Der Web-Link \"%1$s\" ist scheinbar eine händisch generierter Verweis auf "
 "den Noten-Downloads-Ordner \"%2$s\"."
 
-#: lib/EmailForm/Composer.php:5839
+#: lib/EmailForm/Composer.php:5881
 #, php-format
 msgid ""
 "The link \"%1$s\" refers to a file or folder \"%2$s\" inside the post-"
@@ -5647,7 +5643,7 @@ msgstr ""
 "\"%2$s\"\n"
 "innerhalb des post-Projekt Medien-Ordner \"%3$s\"."
 
-#: lib/EmailForm/Composer.php:5840
+#: lib/EmailForm/Composer.php:5882
 #, php-format
 msgid ""
 "The link \"%1$s\" is a manually generated reference to the post-project "
@@ -5656,7 +5652,7 @@ msgstr ""
 "Der Web-Link \"%1$s\" ist scheinbar eine händisch generierter Verweis auf "
 "den post-Projekt Medien-Ordner \"%2$s\"."
 
-#: lib/EmailForm/Composer.php:5865
+#: lib/EmailForm/Composer.php:5907
 msgid ""
 "Web-references in emails are required to use \"https\", i.e. only SSL-"
 "encrypted web-sites may be referred to."
@@ -5664,17 +5660,17 @@ msgstr ""
 "Querverweise auf Web-Seiten müssen das \"https\"-Protokoll verwenden,\n"
 "denn nur die sind mit SSL verschlüsselt."
 
-#: lib/EmailForm/Composer.php:5869
+#: lib/EmailForm/Composer.php:5911
 #, php-format
 msgid "The link \"%1$s\" has been replaced by \"%2$s\"."
 msgstr "Der Web-Link \"%1$s\" wurde durch \"%2$s\" ersetzt."
 
-#: lib/EmailForm/Composer.php:5870
+#: lib/EmailForm/Composer.php:5912
 #, php-format
 msgid "Suggestion: replace \"%1$s\" by \"%2$s\"."
 msgstr "Vorschlag: ersetzt \"%1$s\" durch \"%2$s\"."
 
-#: lib/EmailForm/Composer.php:5920
+#: lib/EmailForm/Composer.php:5962
 #, php-format
 msgid ""
 "The link has been replaced by \"%1$s\" in order to guarantee proper link "
@@ -5686,7 +5682,7 @@ msgstr ""
 "unglücklichen Fall, dass Du den Vorstand verlassen solltest, zu\n"
 "verhindern, dass der Zugriff über diesen Web-Link gelöscht wird."
 
-#: lib/EmailForm/Composer.php:5924
+#: lib/EmailForm/Composer.php:5966
 #, php-format
 msgid ""
 "Please use the substitution \"%1$s\" instead. Otherwise proper link "
@@ -5699,37 +5695,37 @@ msgstr ""
 "unglücklichen Fall, dass Du den Vorstand verlässt, wird die Freigabe\n"
 "automatisch gelöscht."
 
-#: lib/EmailForm/Composer.php:5948
+#: lib/EmailForm/Composer.php:5990
 msgid "SSL validation failed. The external site is misconfigured."
 msgstr ""
 "SSL-Validierung ist fehlgeschlagen. Die externe Web-Seite ist nicht richtig "
 "konfiguriert."
 
-#: lib/EmailForm/Composer.php:5961
+#: lib/EmailForm/Composer.php:6003
 msgid "The link could not be opened."
 msgstr "Der Web-Link konnte nicht geöffnet werden."
 
-#: lib/EmailForm/Composer.php:6296
+#: lib/EmailForm/Composer.php:6338
 msgid "Blank Template"
 msgstr "Blanko-Vorlage"
 
-#: lib/EmailForm/Composer.php:6297
+#: lib/EmailForm/Composer.php:6339
 msgid "blank"
 msgstr "blanko"
 
-#: lib/EmailForm/Composer.php:6300
+#: lib/EmailForm/Composer.php:6342
 msgid "Personalized"
 msgstr "Personifiziert"
 
-#: lib/EmailForm/Composer.php:6303
+#: lib/EmailForm/Composer.php:6345
 msgid "Cloud"
 msgstr "Daten-Wolke"
 
-#: lib/EmailForm/Composer.php:6306
+#: lib/EmailForm/Composer.php:6348
 msgid "Local Filesystem"
 msgstr "Lokale Dateien"
 
-#: lib/EmailForm/Composer.php:6432
+#: lib/EmailForm/Composer.php:6474
 #, php-format
 msgid "code %1$d, %2$s:%3$d -- %4$s"
 msgstr "Code %1$d, %2$s:%3$d -- %4$s"
@@ -6492,8 +6488,8 @@ msgid "false"
 msgstr "falsch"
 
 #: lib/PageRenderer/FieldTraits/AllProjectsTrait.php:95
-#: lib/Service/EmailTemplateDefaultsService.php:246
-#: lib/Service/EmailTemplateDefaultsService.php:285
+#: lib/Service/EmailTemplateDefaultsService.php:279
+#: lib/Service/EmailTemplateDefaultsService.php:318
 msgid "Projects"
 msgstr "Projekte"
 
@@ -8306,7 +8302,7 @@ msgid "From"
 msgstr "Von"
 
 #: lib/PageRenderer/SepaBulkTransactions.php:767
-#: lib/Service/Finance/SepaBulkTransactionService.php:777
+#: lib/Service/Finance/SepaBulkTransactionService.php:778
 #, php-format
 msgid ""
 "The bulk-transaction with id \"%1$d\" has already been submitted to the "
@@ -8622,26 +8618,26 @@ msgid "Validation failed for: \"%s\"."
 msgstr "Validierung von \"%s\" fehlgeschlagen."
 
 #. TRANSLATORS: This string will be used as an email subject.
-#: lib/Service/EmailTemplateDefaultsService.php:108
+#: lib/Service/EmailTemplateDefaultsService.php:136
 msgid "Bank transfer announcement template"
 msgstr "Emailvorlage Überweisungsankündigung"
 
 #. TRANSLATORS: This string will be used as an email subject.
-#: lib/Service/EmailTemplateDefaultsService.php:114
+#: lib/Service/EmailTemplateDefaultsService.php:142
 msgid "Debit note announcement template"
 msgstr "Emailvolage Lastschriftankündigung"
 
 #. TRANSLATORS: This string will be used as an email subject.
-#: lib/Service/EmailTemplateDefaultsService.php:120
+#: lib/Service/EmailTemplateDefaultsService.php:148
 msgid "Donation receipt notification template"
 msgstr "Emailvorlage Zuwendungsbestätigung"
 
 #. TRANSLATORS: This string will be used as an email subject.
-#: lib/Service/EmailTemplateDefaultsService.php:132
+#: lib/Service/EmailTemplateDefaultsService.php:160
 msgid "Invoice notification template"
 msgstr "Emailvorlage Rechnungsstellung"
 
-#: lib/Service/EmailTemplateDefaultsService.php:171
+#: lib/Service/EmailTemplateDefaultsService.php:204
 msgid ""
 "This template lists all available substitutions. It is meant as a reference, "
 "not as a ready-to-send email."
@@ -8649,38 +8645,38 @@ msgstr ""
 "Diese Emailvorlage listet alle möglichen Ersetzungen auf. Es ist als\n"
 "Referenz gedacht, nicht als echte Emailvorlage."
 
-#: lib/Service/EmailTemplateDefaultsService.php:175
+#: lib/Service/EmailTemplateDefaultsService.php:208
 #, php-format
 msgid "%s substitutions"
 msgstr "%s Ersetzungen"
 
-#: lib/Service/EmailTemplateDefaultsService.php:185
+#: lib/Service/EmailTemplateDefaultsService.php:218
 msgid "Substitutions reference"
 msgstr "Ersetzungs-Referenz"
 
-#: lib/Service/EmailTemplateDefaultsService.php:233
-#: lib/Service/EmailTemplateDefaultsService.php:264
+#: lib/Service/EmailTemplateDefaultsService.php:266
+#: lib/Service/EmailTemplateDefaultsService.php:297
 #: src/components/settings/settings-tree.ts:74
 msgid "General"
 msgstr "Allgemeines"
 
-#: lib/Service/EmailTemplateDefaultsService.php:254
+#: lib/Service/EmailTemplateDefaultsService.php:287
 msgid "Debit notes, bank transfers and invoices"
 msgstr "Lastschriften, Überweisungen und Rechnungen"
 
-#: lib/Service/EmailTemplateDefaultsService.php:258
+#: lib/Service/EmailTemplateDefaultsService.php:291
 msgid "Debit notes and bank transfers"
 msgstr "Lastschriften und Überweisungen"
 
-#: lib/Service/EmailTemplateDefaultsService.php:291
+#: lib/Service/EmailTemplateDefaultsService.php:324
 msgid "Debit notes, bank transfers, donation receipts and invoices"
 msgstr "Lastschriften, Überweisungen, Zuwendungsbestätigungen und Rechnungen"
 
-#: lib/Service/EmailTemplateDefaultsService.php:300
+#: lib/Service/EmailTemplateDefaultsService.php:333
 msgid "Debit notes"
 msgstr "Lastschriften"
 
-#: lib/Service/EmailTemplateDefaultsService.php:304
+#: lib/Service/EmailTemplateDefaultsService.php:337
 msgid "Donation receipts"
 msgstr "Zuwendungsbestätigungen"
 
@@ -9210,7 +9206,7 @@ msgstr "Datum: %s"
 msgid "MessageId: %s"
 msgstr "MessageId: %s"
 
-#: lib/Service/Finance/SepaBulkTransactionService.php:563
+#: lib/Service/Finance/SepaBulkTransactionService.php:564
 #, php-format
 msgid ""
 "Refusing to generate payments for mismatching projects, current is \"%s\", "
@@ -9220,7 +9216,7 @@ msgstr ""
 "Aktuelles Projekt is \"%s\", die Forderung ist aber an das Projekt \"%s\" "
 "gebunden."
 
-#: lib/Service/Finance/SepaBulkTransactionService.php:578
+#: lib/Service/Finance/SepaBulkTransactionService.php:579
 #, php-format
 msgid ""
 "Payable amount \"%1$s\" and deposit amount \"%2$s\" should have the "
@@ -9229,29 +9225,29 @@ msgstr ""
 "Der Endbetrag \"%1$s\" und die Anzahlung \"%2$s\" sollten das gleiche "
 "Vorzeichen haben."
 
-#: lib/Service/Finance/SepaBulkTransactionService.php:810
+#: lib/Service/Finance/SepaBulkTransactionService.php:811
 #, php-format
 msgid "Failed to remove bulk-transaction with id %d"
 msgstr "Kann den Sammelauftrag mit Id %d nicht löschen."
 
-#: lib/Service/Finance/SepaBulkTransactionService.php:850
+#: lib/Service/Finance/SepaBulkTransactionService.php:851
 msgid "Unable to update payment subject while generating bank export data."
 msgstr ""
 "Der Zahlungsbetreff konnte nicht aktualisiert werden als versucht wurde, die "
 "Bankdaten für den Sammelauftrag zu exportieren."
 
-#: lib/Service/Finance/SepaBulkTransactionService.php:897
+#: lib/Service/Finance/SepaBulkTransactionService.php:898
 #, php-format
 msgid "Unable to find exporter for format \"%s\"."
 msgstr "Export in das Format \"%s\" ist nicht implementiert."
 
-#: lib/Service/Finance/SepaBulkTransactionService.php:914
-#: lib/Service/Finance/SepaBulkTransactionService.php:1021
+#: lib/Service/Finance/SepaBulkTransactionService.php:915
+#: lib/Service/Finance/SepaBulkTransactionService.php:1022
 #, php-format
 msgid "Conflicting projects \"%1$s\" vs. \"%2$s\"."
 msgstr "Wiedersprüchliche Projekt-Angaben, \"%1$s\" versus \"%2$s\".<\n"
 
-#: lib/Service/Finance/SepaBulkTransactionService.php:958
+#: lib/Service/Finance/SepaBulkTransactionService.php:959
 #, php-format
 msgid ""
 "Unable to generate export data for bulk-transaction id %1$d, format \"%2$s\"."
@@ -9259,12 +9255,12 @@ msgstr ""
 "Kann die Bank-Export-Daten für den Sammelauftrag %1$d nicht erzeugen, "
 "angefragtes Format war \"%2$s\"."
 
-#: lib/Service/Finance/SepaBulkTransactionService.php:1003
+#: lib/Service/Finance/SepaBulkTransactionService.php:1004
 #, php-format
 msgid "Unable to find a balancing items exporter for format \"%s\"."
 msgstr "Export in das Format \"%s\" ist nicht implementiert."
 
-#: lib/Service/Finance/SepaBulkTransactionService.php:1067
+#: lib/Service/Finance/SepaBulkTransactionService.php:1068
 #, php-format
 msgid ""
 "Unable to generate export data for the balancing items for bulk-transaction "
@@ -10488,7 +10484,8 @@ msgstr ""
 "```\n"
 "JJJJMMTT-SSMMSS-TRANSAKTIONSTYP-PROJEKTNAME-aqbanking.csv\\\n"
 "```\n"
-"wobei `TRANSAKTIONSTYP` entweder `bank-transfer` (Überweisung) oder `debit-note` (Lastschrift) ist.\n"
+"wobei `TRANSAKTIONSTYP` entweder `bank-transfer` (Überweisung) oder `debit-"
+"note` (Lastschrift) ist.\n"
 
 #: lib/Service/ToolTipsDataService.php:302
 msgid ""
@@ -14688,9 +14685,13 @@ msgid "DonationReceipt-%1$d-%2$s-%3$s"
 msgstr "ZuwendungsBestätigung-%1$d-%2$s-%3$s"
 
 #. TRANSLATORS: The expression in the sourcecode was
+#. TRANSLATORS: \OCA\CAFEVDB\Service\EmailTemplateDefaultsService::INVOICE = 'invoice';
+#. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_INVOICE_NAME = 'invoice';
 #: lib/Storage/Database/DatabaseStorageNodeNameTrait.php:399
 #: lib/Storage/Database/InvoicesStorage.php:105
+#: lib/Service/EmailTemplateDefaultsService.php:111
+#: lib/Service/EmailTemplateDefaultsService.php:113
 #: lib/Settings/ConfigConstants.php:308
 #, php-format
 msgid "invoice"
@@ -20434,7 +20435,7 @@ msgstr "Geschäftspartner*in"
 #. TRANSLATORS:   </body>
 #. TRANSLATORS: </html>';
 #. TRANSLATORS:
-#: lib/EmailForm/Composer.php:2813
+#: lib/EmailForm/Composer.php:2815
 #, php-format
 msgid ""
 "<!DOCTYPE html>\n"
@@ -20500,8 +20501,54 @@ msgid "contacts"
 msgstr "Kontakte"
 
 #. TRANSLATORS: The expression in the sourcecode was
+#. TRANSLATORS: \OCA\CAFEVDB\Service\EmailTemplateDefaultsService::BANK_TRANSFER = 'bank transfer';
+#: lib/Service/EmailTemplateDefaultsService.php:107
+#, php-format
+msgid "bank transfer"
+msgstr "Überweisung"
+
+#. TRANSLATORS: The expression in the sourcecode was
+#. TRANSLATORS: \OCA\CAFEVDB\Service\EmailTemplateDefaultsService::DEBIT_NOTE = 'debit note';
+#: lib/Service/EmailTemplateDefaultsService.php:108
+#, php-format
+msgid "debit note"
+msgstr "Lastschrift"
+
+#. TRANSLATORS: The expression in the sourcecode was
+#. TRANSLATORS: \OCA\CAFEVDB\Service\EmailTemplateDefaultsService::ANNOUNCEMENT = 'announcement';
+#: lib/Service/EmailTemplateDefaultsService.php:109
+#, php-format
+msgid "announcement"
+msgstr "Ankündigung"
+
+#. TRANSLATORS: The expression in the sourcecode was
+#. TRANSLATORS: \OCA\CAFEVDB\Service\EmailTemplateDefaultsService::DONATION_RECEIPT = 'donation receipt';
+#. TRANSLATORS: The expression in the sourcecode was
+#. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_DONATION_RECEIPT_NAME = 'donation receipt';
+#: lib/Service/EmailTemplateDefaultsService.php:110
+#: lib/Settings/ConfigConstants.php:310
+#, php-format
+msgid "donation receipt"
+msgstr "Zuwendungsbestätigung"
+
+#. TRANSLATORS: The expression in the sourcecode was
+#. TRANSLATORS: \OCA\CAFEVDB\Service\EmailTemplateDefaultsService::NOTIFICATION = 'notification';
+#: lib/Service/EmailTemplateDefaultsService.php:112
+#, php-format
+msgid "notification"
+msgstr "Mitteilung"
+
+#. TRANSLATORS: The expression in the sourcecode was
+#. TRANSLATORS: \OCA\CAFEVDB\Service\EmailTemplateDefaultsService::SUBSTITUTIONS_REFERENCE = 'all variables';
+#: lib/Service/EmailTemplateDefaultsService.php:114
+#: lib/Service/EmailTemplateDefaultsService.php:188
+#, php-format
+msgid "all variables"
+msgstr "alle Variablen"
+
+#. TRANSLATORS: The expression in the sourcecode was
 #. TRANSLATORS: \OCA\CAFEVDB\Service\EmailTemplateDefaultsService::WARNING = 'This is a starting point only, not a ready-to-send email. Please refine it before use.';
-#: lib/Service/EmailTemplateDefaultsService.php:352
+#: lib/Service/EmailTemplateDefaultsService.php:385
 #, php-format
 msgid ""
 "This is a starting point only, not a ready-to-send email. Please refine it "
@@ -20646,13 +20693,6 @@ msgstr "Standard-Brief"
 #, php-format
 msgid "standard receipt"
 msgstr "Standard-Quittung"
-
-#. TRANSLATORS: The expression in the sourcecode was
-#. TRANSLATORS: \OCA\CAFEVDB\Settings\ConfigConstants::DOCUMENT_TEMPLATE_DONATION_RECEIPT_NAME = 'donation receipt';
-#: lib/Settings/ConfigConstants.php:310
-#, php-format
-msgid "donation receipt"
-msgstr "Zuwendungsbestätigung"
 
 #. TRANSLATORS: An enum value of "enum OCA\CAFEVDB\Controller\EnumFileUploadMode".
 #. TRANSLATORS: COPY => copy
@@ -21709,6 +21749,22 @@ msgstr "GLOBAL"
 #, php-format
 msgid "ENUM_VALUE_SUBSTITUTION_NAMESPACE: MEMBER"
 msgstr "MITGLIED"
+
+#, php-format
+#~ msgid "BankTransferAnnouncement"
+#~ msgstr "ÜberweisungAnkündigung"
+
+#, php-format
+#~ msgid "DebitNoteAnnouncement"
+#~ msgstr "LastschriftAnkündigung"
+
+#, php-format
+#~ msgid "DonationReceiptNotification"
+#~ msgstr "ZuwendungsbestätigungMitteilung"
+
+#, php-format
+#~ msgid "InvoiceNotification"
+#~ msgstr "RechnungMitteilung"
 
 #, fuzzy
 #~| msgid "finance folder"
@@ -25817,9 +25873,6 @@ msgstr "MITGLIED"
 
 #~ msgid "DebitNoteAnnouncementProjectDeposit"
 #~ msgstr "LastschriftAnkuendigungProjektAnzahlung"
-
-#~ msgid "DebitNoteAnnouncementUnknown"
-#~ msgstr "LastschriftAnkuendigungWasAuchImmer"
 
 #~ msgid "Unknown error uploading files"
 #~ msgstr "Irgendein Fehler beim Lader der Dateien :("
