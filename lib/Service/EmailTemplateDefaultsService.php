@@ -36,20 +36,33 @@ use OCA\CAFEVDB\EmailForm\EnumSubstitutionNamespace;
 /** Generate localized starter templates for payment-related email flows. */
 class EmailTemplateDefaultsService
 {
+  public const LOCALES = ['en_US', 'de_DE'];
+
+  private const ANNOUNCEMENT = 'announcement';
+
+  private const NOTIFICATION = 'notification';
+
+  private const DEBIT_NOTE = 'debit note';
+
+  private const BANK_TRANSFER = 'bank transfer';
+
+  private const DONATION_RECEIPT = 'donation receipt';
+
+  private const INVOICE = 'invoice';
+
   /** Template name for bank transfer announcements. */
-  public const BANK_TRANSFER_ANNOUNCEMENT = 'BankTransferAnnouncement';
+  public const BANK_TRANSFER_ANNOUNCEMENT = self::BANK_TRANSFER . ' ' . self::ANNOUNCEMENT;
 
   /** Template name for debit note announcements. */
-  public const DEBIT_NOTE_ANNOUNCEMENT = 'DebitNoteAnnouncement';
+  public const DEBIT_NOTE_ANNOUNCEMENT = self::DEBIT_NOTE . ' ' . self::ANNOUNCEMENT;
 
   /** Template name for donation receipt notifications. */
-  public const DONATION_RECEIPT_NOTIFICATION = 'DonationReceiptNotification';
-
-  public const SUBSTITUTIONS_REFERENCE_ENGLISH = 'AllVariables';
-  public const SUBSTITUTIONS_REFERENCE_GERMAN = 'AlleVariablen';
+  public const DONATION_RECEIPT_NOTIFICATION = self::DONATION_RECEIPT . ' ' . self::NOTIFICATION;
 
   /** Template name for invoice notifications. */
-  public const INVOICE_NOTIFICATION = 'InvoiceNotification';
+  public const INVOICE_NOTIFICATION = self::INVOICE . ' ' . self::NOTIFICATION;
+
+  public const SUBSTITUTIONS_REFERENCE = 'all variables';
 
   /** Warning shown at the start of each template. */
   private const WARNING = 'This is a starting point only, not a ready-to-send email. Please refine it before use.';
@@ -84,6 +97,21 @@ class EmailTemplateDefaultsService
     private string $appName,
     private IL10NFactory $l10nFactory,
   ) {
+  }
+
+  /**
+   * @return void
+   */
+  protected function l10nInjector(): void
+  {
+    $this->l->t(self::BANK_TRANSFER);
+    $this->l->t(self::DEBIT_NOTE);
+    $this->l->t(self::ANNOUNCEMENT);
+    $this->l->t(self::DONATION_RECEIPT);
+    $this->l->t(self::INVOICE);
+    $this->l->t(self::NOTIFICATION);
+    $this->l->t(self::INVOICE);
+    $this->l->t(self::SUBSTITUTIONS_REFERENCE);
   }
 
   /**
@@ -154,10 +182,15 @@ class EmailTemplateDefaultsService
    */
   public function generateSubstitutionsReferenceTemplates(): array
   {
-    return [
-      self::SUBSTITUTIONS_REFERENCE_ENGLISH => $this->substitutionsReferenceTemplate($this->getL10N('en_US')),
-      self::SUBSTITUTIONS_REFERENCE_GERMAN => $this->substitutionsReferenceTemplate($this->getL10N('de_DE')),
-    ];
+    $result = [];
+    foreach (self::LOCALES as $locale) {
+      $l = $this->getL10N($locale);
+      $key = $l->t(self::SUBSTITUTIONS_REFERENCE);
+      if (empty($result[$key])) {
+        $result[$key] = $this->substitutionsReferenceTemplate($l);
+      }
+    }
+    return $result;
   }
 
   /**

@@ -374,11 +374,11 @@ class MigrationsTest extends TestCase
     $this->applyMigrations($migration);
 
     $templates = [
-      \OCA\CAFEVDB\Service\EmailTemplateDefaultsService::SUBSTITUTIONS_REFERENCE_ENGLISH => [
+      \OCA\CAFEVDB\Service\EmailTemplateDefaultsService::SUBSTITUTIONS_REFERENCE => [
         'MEMBER' => \OCA\CAFEVDB\EmailForm\EnumMemberSubstitutionKey::values(),
         'GLOBAL' => \OCA\CAFEVDB\EmailForm\EnumGlobalSubstitutionKey::values(),
       ],
-      \OCA\CAFEVDB\Service\EmailTemplateDefaultsService::SUBSTITUTIONS_REFERENCE_GERMAN => [
+      'alle variablen' => [
         'MITGLIED' => [ 'VORNAME', 'SPENDENBETRAG', 'RECHNUNGSNUMMER', 'SEPA_MANDAT_REFERENZ' ],
         'GLOBAL' => [ 'ABSENDER', 'BANK_AUFTRAG_FÄLLIGKEIT_DATUM' ],
       ],

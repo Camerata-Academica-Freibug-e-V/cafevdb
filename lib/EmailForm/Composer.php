@@ -570,7 +570,7 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
         $bulkTransactionService->updateBulkTransaction($this->bulkTransaction, flush: true);
         if (empty($template)) {
           $template = $bulkTransactionService->getBulkTransactionSlug($this->bulkTransaction);
-          $template = $template . '-' . $this->l->t('announcement');
+          $template = $template . '-' . EmailTemplateDefaultsService::DEBIT_NOTE_ANNOUNCEMENT;
           list($template,) = $this->normalizeTemplateName($template);
         } else {
           $this->logInfo('TEMPLATE IS ALREADY SET: "' . $template . '".');
@@ -588,7 +588,7 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
         ->find($this->donationReceiptId);
       if (empty($template)) {
         $template = Entities\DonationReceipt::NOTIFICATION_EMAIL_TEMPLATE;
-        list($template,) = $this->normalizeTemplateName($template);
+        [$template,] = $this->normalizeTemplateName($template, translate: false);
       }
       $this->paymentSign = 1;
     }
@@ -603,7 +603,7 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
       }
       if (empty($template)) {
         $template = Entities\Invoice::NOTIFICATION_EMAIL_TEMPLATE;
-        list($template,) = $this->normalizeTemplateName($template);
+        [$template,] = $this->normalizeTemplateName($template, translate: false);
       }
       $this->paymentSign = 1;
     }
@@ -682,7 +682,7 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
         if (empty($template)) {
           $template = $this->fetchTemplate($this->l->t('ExampleFormletter'), exact: false);
         }
-        $loadedTag = $template->getTag();
+        $loadedTag = $template?->getTag();
         $templateMatchesContext =
           (empty($this->bulkTransaction) && empty($this->donationReceipt) && empty($this->invoice))
           || str_ends_with($loadedTag, $initialTemplate)
@@ -4991,21 +4991,33 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
    *
    * @param string $templateName The name of the template.
    *
-   * @return array<int, string> First element is the normalized
-   * version, second element a translation of the normalized version,
-   * if it differs from the non-translated version.
+   * @param bool $translate Whether to do fancy translation attempts.
+   *
+   * @return array<int, string> First elements are translated variants of the
+   * given template name, the last element is the normalized variant.
    */
-  private function normalizeTemplateName(string $templateName):array
+  private function normalizeTemplateName(string $templateName, bool $translate = true): array
   {
     $normalizedName = Util::dashesToCamelCase(
-      Util::normalizeSpaces($templateName), true, '_- ');
+      Util::normalizeSpaces($templateName),
+      true,
+      '_- ',
+    );
     $result = [ $normalizedName ];
-    $translation = (string)$this->l->t($normalizedName);
+    if ($translate === false) {
+      return $result;
+    }
+    $l = $this->appL10n();
+    $translation = $this->transliterate($l->t($normalizedName));
     if ($translation != $normalizedName) {
       array_unshift($result, $translation);
     } else {
       $words = [];
-      foreach (explode(' ', Util::camelCaseToDashes($normalizedName, ' ')) as $word) {
+      $twoWords = [];
+      $parts = explode(' ', Util::camelCaseToDashes($normalizedName, ' '));
+      $prevVariants = null;
+      $prevWord = null;
+      foreach ($parts as $word) {
         $wordVariants = [
           $word,
           strtolower($word),
@@ -5014,16 +5026,48 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
         ];
         $translatedWord = $word;
         foreach ($wordVariants as $variant) {
-          $translatedVariant = $this->l->t($variant);
+          $translatedVariant = $l->t($variant);
           if ($translatedVariant != $variant) {
             $translatedWord = $translatedVariant;
             break;
           }
         }
-        $words[] = strtolower($this->transliterate($translatedWord));
+        $words[] = $translatedOneWord = strtolower($this->transliterate($translatedWord));
+        if (empty($prevVariants)) {
+          $prevVariants = $wordVariants;
+          $prevWord = $translatedOneWord;
+          continue;
+        }
+        foreach ($prevVariants as $prevVariant) {
+          foreach ($wordVariants as $variant) {
+            foreach ([' ', '-'] as $separator) {
+              $twoWord = $prevVariant . $separator . $variant;
+              $translatedVariant = $l->t($twoWord);
+              if ($translatedVariant != $twoWord) {
+                $twoWords[] = strtolower($this->transliterate($translatedVariant));
+                $prevVariants = null;
+                break 3;
+              }
+            }
+          }
+        }
+        if (!empty($prevVariants)) {
+          // no translation found
+          $twoWords[] = $prevWord;
+          $prevVariants = $wordVariants;
+          $prevWord = $translatedOneWord;
+        }
       }
       if (!empty($words)) {
         $translation = Util::dashesToCamelCase(implode(' ', $words), true, ' ');
+        array_unshift($result, $translation);
+      }
+      if (!empty($prevVariants)) {
+        // no translation found
+        $twoWords[] = $prevWord;
+      }
+      if (!empty($twoWords)) {
+        $translation = Util::dashesToCamelCase(implode(' ', $twoWords), true, ' ');
         array_unshift($result, $translation);
       }
     }
