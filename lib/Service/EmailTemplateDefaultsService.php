@@ -64,6 +64,21 @@ class EmailTemplateDefaultsService
 
   public const SUBSTITUTIONS_REFERENCE = 'all variables';
 
+  /**
+   * Build the announcement template name for a bulk-transaction slug.
+   *
+   * The slug already carries the transaction type, so only the announcement
+   * label is appended.
+   *
+   * @param string $slug Bulk-transaction slug, e.g. "debit-note-Fees".
+   *
+   * @return string
+   */
+  public static function announcementTemplateName(string $slug): string
+  {
+    return $slug . '-' . self::ANNOUNCEMENT;
+  }
+
   /** Warning shown at the start of each template. */
   private const WARNING = 'This is a starting point only, not a ready-to-send email. Please refine it before use.';
 

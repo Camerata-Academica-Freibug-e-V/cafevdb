@@ -570,7 +570,7 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
         $bulkTransactionService->updateBulkTransaction($this->bulkTransaction, flush: true);
         if (empty($template)) {
           $template = $bulkTransactionService->getBulkTransactionSlug($this->bulkTransaction);
-          $template = $template . '-' . EmailTemplateDefaultsService::DEBIT_NOTE_ANNOUNCEMENT;
+          $template = EmailTemplateDefaultsService::announcementTemplateName($template);
           list($template,) = $this->normalizeTemplateName($template);
         } else {
           $this->logInfo('TEMPLATE IS ALREADY SET: "' . $template . '".');
