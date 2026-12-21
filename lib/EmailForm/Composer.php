@@ -5099,7 +5099,7 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
           $templateNames = $this->normalizeTemplateName($templateIdentifier);
           $templateNames = implode('|', array_map(fn($name) => '([0-9]+-)?' . $name, $templateNames));
           // Attention: DQL needs SINGLE quotes.
-          $criteria = [ "tag#REGEXP(%s, '^" . $templateNames . "$')" => 1 ];
+          $criteria = [ "tag#REGEXP(%s, '^(" . $templateNames . ")$')" => 1 ];
         } else {
           $criteria = [ 'tag' => $templateIdentifier ];
         }
