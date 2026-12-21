@@ -84,8 +84,8 @@ class SepaBulkTransactionService
    */
   public const DEBIT_NOTE_SUBMISSION_EXTRA_WORKING_DAYS = 1;
 
-  public const TRANSACTION_TYPE_DEBIT_NOTE = EnumSepaTransaction::DEBIT_NOTE->value;
-  public const TRANSACTION_TYPE_BANK_TRANSFER = EnumSepaTransaction::BANK_TRANSFER->value;
+  private const TRANSACTION_TYPE_DEBIT_NOTE = 'debit-note';
+  private const TRANSACTION_TYPE_BANK_TRANSFER = 'bank-transfer';
 
   private const SUBMISSION_EVENT = 'submissionEvent';
   private const SUBMISSION_TASK = 'submisisonTask';
