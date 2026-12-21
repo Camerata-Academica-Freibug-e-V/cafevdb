@@ -33,6 +33,8 @@ use OCA\CAFEVDB\Service\EmailTemplateDefaultsService;
 /** Test the announcement template names derived from bulk-transaction slugs. */
 #[Attributes\CoversClass(EmailTemplateDefaultsService::class)]
 #[Attributes\CoversMethod(EmailTemplateDefaultsService::class, 'announcementTemplateName')]
+#[Attributes\UsesClass(Util::class)]
+#[Attributes\UsesTrait(\OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\CamelCaseToDashesTrait::class)]
 class EmailTemplateDefaultsServiceTest extends TestCase
 {
   /**
