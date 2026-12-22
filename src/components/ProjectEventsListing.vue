@@ -598,6 +598,10 @@ const matrixEntryYear = reactive<{ [Key in CalendarUris | '']?: number }>({})
 for (const uri of Object.keys(calendarOrdering) as ((CalendarUris | '')[])) {
   matrixEntryYear[uri] = currentYear
 }
+const calendarUriByEventObject: Record<string, EventMatrixRow['uri']|undefined> = {}
+const instanceIdByEventObject: Record<string, string> = {}
+const eventsByYear = reactive<{ [Key in EventMatrixRow['uri']]?: Record<string, EventMatrixEvent[]> }>({})
+const yearsByEvent = reactive<Record<string, number>>({})
 // Keep a still valid selection, otherwise prefer the first year starting
 // with the current one which has events, falling back to the latest year.
 const defaultEventYear = (uri: EventMatrixRow['uri']) => {
@@ -606,12 +610,8 @@ const defaultEventYear = (uri: EventMatrixRow['uri']) => {
   if (years.length === 0 || (selected !== undefined && years.includes(+selected))) {
     return selected
   }
-  return years.find(year => year >= currentYear) ?? years[years.length - 1]
+  return years.find((year) => year >= currentYear) ?? years[years.length - 1]
 }
-const calendarUriByEventObject: Record<string, EventMatrixRow['uri']|undefined> = {}
-const instanceIdByEventObject: Record<string, string> = {}
-const eventsByYear = reactive<{ [Key in EventMatrixRow['uri']]?: Record<string, EventMatrixEvent[]> }>({})
-const yearsByEvent = reactive<Record<string, number>>({})
 const expandedState = ref<{ [Key in CalendarUriKey]?: boolean }>({})
 const hasAbsenceField = ref<Record<string, boolean>>({})
 const attachmentMark = ref<Record<string, boolean>>({})
@@ -1239,7 +1239,7 @@ const deleteSingleEvent = async (matrixEntry: EventMatrixRow, event: EventMatrix
   const yearBuckets = eventsByYear[matrixEntry.uri]
   const eventYear = yearsByEvent[event.instanceId]
   if (yearBuckets?.[eventYear]) {
-    yearBuckets[eventYear] = yearBuckets[eventYear].filter(yearEvent => yearEvent !== event)
+    yearBuckets[eventYear] = yearBuckets[eventYear].filter((yearEvent) => yearEvent !== event)
     if (yearBuckets[eventYear].length === 0) {
       delete yearBuckets[eventYear]
     }
