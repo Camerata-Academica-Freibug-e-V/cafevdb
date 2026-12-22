@@ -603,9 +603,27 @@ const calendarUriByEventObject: Record<string, EventMatrixRow['uri']|undefined> 
 const instanceIdByRouteParams: Record<string, string> = {}
 const eventsByYear = reactive<{ [Key in EventMatrixRow['uri']]?: Record<string, EventMatrixEvent[]> }>({})
 const yearsByEvent = reactive<Record<string, number>>({})
-// Keep a still valid selection, otherwise prefer the first year starting
-// with the current one which has events, falling back to the latest year.
+// An event opened in the calendar app route determines the year of its
+// calendar, the route may be processed before the event data is loaded.
+const routeEventYear = (uri: EventMatrixRow['uri']) => {
+  if (!CALENDAR_APP_ROUTES.includes(currentRoute.name as string)) {
+    return undefined
+  }
+  const object = currentRoute.params.object as string|undefined
+  if (!object || calendarUriByEventObject[object] !== uri) {
+    return undefined
+  }
+  const instanceId = instanceIdByRouteParams[`${object}@${currentRoute.params.recurrenceId}`]
+  return instanceId ? yearsByEvent[instanceId] : undefined
+}
+// Prefer the year of the event opened in the route, then keep a still valid
+// selection, otherwise prefer the first year starting with the current one
+// which has events, falling back to the latest year.
 const defaultEventYear = (uri: EventMatrixRow['uri']) => {
+  const routeYear = routeEventYear(uri)
+  if (routeYear !== undefined) {
+    return routeYear
+  }
   const years = Object.keys(eventsByYear[uri] ?? {}).map(Number).sort((a, b) => a - b)
   const selected = matrixEntryYear[uri]
   if (years.length === 0 || (selected !== undefined && years.includes(+selected))) {
