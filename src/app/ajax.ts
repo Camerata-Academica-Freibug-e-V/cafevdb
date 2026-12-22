@@ -260,6 +260,11 @@ done automatically when cloud click "ok" or close this dialog window.
       });
       break;
     }
+    default:
+      // no dialog for other statuses (e.g. 503), but callers still must
+      // get the chance to release their busy state.
+      callbacks.cleanup(failData);
+      break;
   }
 
   // console.info(info);

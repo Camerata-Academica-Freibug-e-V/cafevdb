@@ -176,9 +176,12 @@ const destroyEmailForm = () => {
   Email.envelope = undefined;
   Email.host = undefined;
 };
+let emailFormBlockCount = 0;
 const setEmailFormBlocked = (blocked: boolean, message?: string) => {
-  Email.blocked = blocked;
-  asyncEmit(EMAIL_FORM_COMMAND, { action: 'blocked', blocked, message });
+  emailFormBlockCount = Math.max(0, emailFormBlockCount + (blocked ? 1 : -1));
+  const effectivelyBlocked = emailFormBlockCount > 0;
+  Email.blocked = effectivelyBlocked;
+  asyncEmit(EMAIL_FORM_COMMAND, { action: 'blocked', blocked: effectivelyBlocked, message: effectivelyBlocked ? message : undefined });
   if (!blocked && Email.host && !Email.host.isConnected) {
     const host = Email.host;
     queueMicrotask(() => {
@@ -1308,11 +1311,21 @@ const emailFormCompositionHandlers = (
 
       // save a draft while entering the preview ...
       let busyCount = 2;
-      const setPreviewBusy = (busy: boolean) => {
-        pageBusyIcon(busy);
-        setEmailFormBlocked(busy, busy ? t(appName, 'Generating the email preview, please wait…') : undefined);
+      let openStatusTab = false;
+      // Each of the two requests calls this once, the form is released and
+      // the status tab opened only after both have finished.
+      const finishPreviewRequest = () => {
+        if (--busyCount > 0) {
+          return;
+        }
+        pageBusyIcon(false);
+        setEmailFormBlocked(false);
+        if (openStatusTab) {
+          selectEmailTab('status');
+        }
       };
-      setPreviewBusy(true);
+      pageBusyIcon(true);
+      setEmailFormBlocked(true, t(appName, 'Generating the email preview, please wait…'));
 
       if (Email.autoSaveTimer) {
         clearTimeout(Email.autoSaveTimer);
@@ -1334,9 +1347,7 @@ const emailFormCompositionHandlers = (
             return;
           }
           startDraftAutoSave($draftAutoSave);
-          if (--busyCount <= 0) {
-            setPreviewBusy(false);
-          }
+          finishPreviewRequest();
         },
       );
 
@@ -1377,7 +1388,7 @@ const emailFormCompositionHandlers = (
                 $debugOutput.find('.for-dialog').addClass(hiddenCssClass);
 
                 if (previewData) {
-                  selectEmailTab('status');
+                  openStatusTab = true;
                 }
 
                 $.fn.cafevTooltip.remove();
@@ -1386,9 +1397,7 @@ const emailFormCompositionHandlers = (
                   WysiwygEditor.updateEditor($messageText, requestData.messageText!);
                 }
 
-                if (--busyCount <= 0) {
-                  setPreviewBusy(false);
-                }
+                finishPreviewRequest();
               },
             },
           );
@@ -1397,11 +1406,7 @@ const emailFormCompositionHandlers = (
           if (!ajaxValidateResponse(
             data,
             ['requestData'],
-            function() {
-              if (--busyCount <= 0) {
-                setPreviewBusy(false);
-              }
-            },
+            finishPreviewRequest,
           )) {
             return;
           }
@@ -1409,11 +1414,7 @@ const emailFormCompositionHandlers = (
           if (!ajaxValidateResponse(
             data.requestData,
             ['previewData'],
-            function() {
-              if (--busyCount <= 0) {
-                setPreviewBusy(false);
-              }
-            },
+            finishPreviewRequest,
           )) {
             return;
           }
@@ -1425,7 +1426,7 @@ const emailFormCompositionHandlers = (
           previewText += requestData.previewData;
           $debugOutput.html(previewText);
 
-          selectEmailTab('status');
+          openStatusTab = true;
 
           $.fn.cafevTooltip.remove();
 
@@ -1433,9 +1434,7 @@ const emailFormCompositionHandlers = (
             WysiwygEditor.updateEditor($messageText, requestData.messageText!);
           }
 
-          if (--busyCount <= 0) {
-            setPreviewBusy(false);
-          }
+          finishPreviewRequest();
         });
       return false;
     });
@@ -2481,6 +2480,7 @@ const emailFormPopup = (post: string|JQuery.PlainObject, _modal: boolean, single
         $(container).off();
         Email.active = false;
         Email.blocked = false;
+        emailFormBlockCount = 0;
       };
       /**
        * Coordinate the legacy widgets without importing their asset into Vue.
