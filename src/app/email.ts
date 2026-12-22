@@ -1310,7 +1310,7 @@ const emailFormCompositionHandlers = (
       let busyCount = 2;
       const setPreviewBusy = (busy: boolean) => {
         pageBusyIcon(busy);
-        setEmailFormBlocked(busy, busy ? t(appName, 'Generating the email preview, please wait ...') : undefined);
+        setEmailFormBlocked(busy, busy ? t(appName, 'Generating the email preview, please wait…') : undefined);
       };
       setPreviewBusy(true);
 
