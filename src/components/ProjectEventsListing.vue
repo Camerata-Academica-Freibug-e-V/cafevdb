@@ -599,12 +599,35 @@ for (const uri of Object.keys(calendarOrdering) as ((CalendarUris | '')[])) {
   matrixEntryYear[uri] = currentYear
 }
 const calendarUriByEventObject: Record<string, EventMatrixRow['uri']|undefined> = {}
-const instanceIdByEventObject: Record<string, string> = {}
+// keyed by "OBJECT@RECURRENCE_ID" as found in the route params
+const instanceIdByRouteParams: Record<string, string> = {}
 const eventsByYear = reactive<{ [Key in EventMatrixRow['uri']]?: Record<string, EventMatrixEvent[]> }>({})
 const yearsByEvent = reactive<Record<string, number>>({})
-// Keep a still valid selection, otherwise prefer the first year starting
-// with the current one which has events, falling back to the latest year.
+// An event opened in the calendar app route determines the year of its
+// calendar, the route may be processed before the event data is loaded.
+const routeEventYear = (uri: EventMatrixRow['uri']) => {
+  if (!CALENDAR_APP_ROUTES.includes(currentRoute.name as string)) {
+    return undefined
+  }
+  const object = currentRoute.params.object as string|undefined
+  if (!object || calendarUriByEventObject[object] !== uri) {
+    return undefined
+  }
+  const instanceId = instanceIdByRouteParams[`${object}@${currentRoute.params.recurrenceId}`]
+  const year = instanceId ? yearsByEvent[instanceId] : undefined
+  // the lookup state may be stale after a reload, so require the instance in the current matrix
+  return year !== undefined && eventsByYear[uri]?.[year]?.some((event) => event.instanceId === instanceId)
+    ? year
+    : undefined
+}
+// Prefer the year of the event opened in the route, then keep a still valid
+// selection, otherwise prefer the first year starting with the current one
+// which has events, falling back to the latest year.
 const defaultEventYear = (uri: EventMatrixRow['uri']) => {
+  const routeYear = routeEventYear(uri)
+  if (routeYear !== undefined) {
+    return routeYear
+  }
   const years = Object.keys(eventsByYear[uri] ?? {}).map(Number).sort((a, b) => a - b)
   const selected = matrixEntryYear[uri]
   if (years.length === 0 || (selected !== undefined && years.includes(+selected))) {
@@ -661,7 +684,7 @@ router.afterEach((to, _from, _failure, _transition) => {
     return
   }
   const calendarUri = calendarUriByEventObject[to.params.object as string]
-  const instanceId = instanceIdByEventObject[to.params.object as string]
+  const instanceId = instanceIdByRouteParams[`${to.params.object}@${to.params.recurrenceId}`]
   if (calendarUri) {
     expandedState.value[calendarUri] = true
     if (instanceId && yearsByEvent[instanceId]) {
@@ -771,7 +794,6 @@ const syncProjectData = async (projectName: string) => {
           const context = {}
           const eventObject = btoa(event.urlPath)
           calendarUriByEventObject[eventObject] = entry.uri
-          instanceIdByEventObject[eventObject] = event.instanceId
           const params = {
             ...currentRoute.params,
             object: eventObject,
@@ -779,6 +801,7 @@ const syncProjectData = async (projectName: string) => {
             recurrenceId: '' + (+event.recurrenceId > 0 ? event.recurrenceId : event.times.start.stamp),
             context: btoa(JSON.stringify(context)),
           }
+          instanceIdByRouteParams[`${params.object}@${params.recurrenceId}`] = event.instanceId
           const query = currentRoute.query as Record<string, string>
           routerEventEdit.value[event.instanceId] = { name, params, query }
 
