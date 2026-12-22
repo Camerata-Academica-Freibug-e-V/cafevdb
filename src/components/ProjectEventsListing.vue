@@ -599,7 +599,8 @@ for (const uri of Object.keys(calendarOrdering) as ((CalendarUris | '')[])) {
   matrixEntryYear[uri] = currentYear
 }
 const calendarUriByEventObject: Record<string, EventMatrixRow['uri']|undefined> = {}
-const instanceIdByEventObject: Record<string, string> = {}
+// keyed by "OBJECT@RECURRENCE_ID" as found in the route params
+const instanceIdByRouteParams: Record<string, string> = {}
 const eventsByYear = reactive<{ [Key in EventMatrixRow['uri']]?: Record<string, EventMatrixEvent[]> }>({})
 const yearsByEvent = reactive<Record<string, number>>({})
 // Keep a still valid selection, otherwise prefer the first year starting
@@ -661,7 +662,7 @@ router.afterEach((to, _from, _failure, _transition) => {
     return
   }
   const calendarUri = calendarUriByEventObject[to.params.object as string]
-  const instanceId = instanceIdByEventObject[to.params.object as string]
+  const instanceId = instanceIdByRouteParams[`${to.params.object}@${to.params.recurrenceId}`]
   if (calendarUri) {
     expandedState.value[calendarUri] = true
     if (instanceId && yearsByEvent[instanceId]) {
@@ -771,7 +772,6 @@ const syncProjectData = async (projectName: string) => {
           const context = {}
           const eventObject = btoa(event.urlPath)
           calendarUriByEventObject[eventObject] = entry.uri
-          instanceIdByEventObject[eventObject] = event.instanceId
           const params = {
             ...currentRoute.params,
             object: eventObject,
@@ -779,6 +779,7 @@ const syncProjectData = async (projectName: string) => {
             recurrenceId: '' + (+event.recurrenceId > 0 ? event.recurrenceId : event.times.start.stamp),
             context: btoa(JSON.stringify(context)),
           }
+          instanceIdByRouteParams[`${params.object}@${params.recurrenceId}`] = event.instanceId
           const query = currentRoute.query as Record<string, string>
           routerEventEdit.value[event.instanceId] = { name, params, query }
 
