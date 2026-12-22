@@ -598,6 +598,16 @@ const matrixEntryYear = reactive<{ [Key in CalendarUris | '']?: number }>({})
 for (const uri of Object.keys(calendarOrdering) as ((CalendarUris | '')[])) {
   matrixEntryYear[uri] = currentYear
 }
+// Keep a still valid selection, otherwise prefer the first year starting
+// with the current one which has events, falling back to the latest year.
+const defaultEventYear = (uri: EventMatrixRow['uri']) => {
+  const years = Object.keys(eventsByYear[uri] ?? {}).map(Number).sort((a, b) => a - b)
+  const selected = matrixEntryYear[uri]
+  if (years.length === 0 || (selected !== undefined && years.includes(+selected))) {
+    return selected
+  }
+  return years.find(year => year >= currentYear) ?? years[years.length - 1]
+}
 const calendarUriByEventObject: Record<string, EventMatrixRow['uri']|undefined> = {}
 const instanceIdByEventObject: Record<string, string> = {}
 const eventsByYear = reactive<{ [Key in EventMatrixRow['uri']]?: Record<string, EventMatrixEvent[]> }>({})
@@ -813,6 +823,7 @@ const syncProjectData = async (projectName: string) => {
             }
           }
         }
+        matrixEntryYear[entry.uri] = defaultEventYear(entry.uri)
       }
       for (const entry of emptyEventMatrix) {
         entry.name = calendarNames[entry.uri] || entry.uri
