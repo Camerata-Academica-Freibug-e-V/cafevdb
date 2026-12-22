@@ -614,7 +614,11 @@ const routeEventYear = (uri: EventMatrixRow['uri']) => {
     return undefined
   }
   const instanceId = instanceIdByRouteParams[`${object}@${currentRoute.params.recurrenceId}`]
-  return instanceId ? yearsByEvent[instanceId] : undefined
+  const year = instanceId ? yearsByEvent[instanceId] : undefined
+  // the lookup state may be stale after a reload, so require the instance in the current matrix
+  return year !== undefined && eventsByYear[uri]?.[year]?.some((event) => event.instanceId === instanceId)
+    ? year
+    : undefined
 }
 // Prefer the year of the event opened in the route, then keep a still valid
 // selection, otherwise prefer the first year starting with the current one
