@@ -1236,6 +1236,16 @@ const deleteSingleEvent = async (matrixEntry: EventMatrixRow, event: EventMatrix
   }
 
   matrixEntry.events.splice(matrixEntry.events.indexOf(event), 1)
+  const yearBuckets = eventsByYear[matrixEntry.uri]
+  const eventYear = yearsByEvent[event.instanceId]
+  if (yearBuckets?.[eventYear]) {
+    yearBuckets[eventYear] = yearBuckets[eventYear].filter(yearEvent => yearEvent !== event)
+    if (yearBuckets[eventYear].length === 0) {
+      delete yearBuckets[eventYear]
+    }
+    matrixEntryYear[matrixEntry.uri] = defaultEventYear(matrixEntry.uri)
+  }
+  delete yearsByEvent[event.instanceId]
   if (event.seriesUid !== UUID_NIL) {
     relatedEvents[event.seriesUid].splice(relatedEvents[event.seriesUid].indexOf(event), 1)
     if (+event.recurrenceId > 0) {
