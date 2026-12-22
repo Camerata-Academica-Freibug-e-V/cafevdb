@@ -33,6 +33,8 @@ use OCA\CAFEVDB\Wrapped\Doctrine\DBAL\Schema\Schema;
 /** Install two reference templates listing all available email substitutions. */
 final class Version20261101120000 extends AbstractTransactionalMigration
 {
+  use \OCA\CAFEVDB\Wrapped\OCA\RotDrop\Toolkit\Traits\CamelCaseToDashesTrait;
+
   /** {@inheritdoc} */
   public function getDescription(): string
   {
@@ -47,6 +49,7 @@ final class Version20261101120000 extends AbstractTransactionalMigration
     $templates = $this->defaultTemplates();
 
     foreach ($templates as $tag => $templateData) {
+      $tag = self::dashesToCamelCase($tag, capitalizeFirstCharacter: true, dashes: ' _-');
       $this->addSql(
         'INSERT INTO EmailTemplates (tag, subject, contents)
          SELECT ?, ?, ?
@@ -62,6 +65,7 @@ final class Version20261101120000 extends AbstractTransactionalMigration
     $templates = $this->defaultTemplates();
 
     foreach ($templates as $tag => $templateData) {
+      $tag = self::dashesToCamelCase($tag, capitalizeFirstCharacter: true, dashes: ' _-');
       $this->addSql(
         'DELETE FROM EmailTemplates WHERE tag = ? AND subject = ? AND contents = ?',
         [ $tag, $templateData['subject'], $templateData['contents'] ],
