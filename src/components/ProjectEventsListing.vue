@@ -156,7 +156,7 @@
               </NcButton>
             </template>
           </NcListItem>
-          <li v-if="matrixEntry.events.length > 20 && Object.keys(eventsByYear[matrixEntry.uri] ?? {}).length > 1"
+          <li v-if="hasYearFilter(matrixEntry)"
               v-show="showCalendarEvent(matrixEntry)"
               class="year-select-wrapper"
           >
@@ -869,17 +869,22 @@ const handleReload = async () => {
 const toggleCalendarVisibility = (entry: EventMatrixRow) => {
   expandedState.value[entry.uri] = !expandedState.value[entry.uri]
 }
+const YEAR_FILTER_MIN_EVENTS = 20
+
+// the year selector is only offered for large calendars spanning several years
+const hasYearFilter = (matrixEntry: EventMatrixRow) =>
+  matrixEntry.events.length > YEAR_FILTER_MIN_EVENTS
+  && Object.keys(eventsByYear[matrixEntry.uri] ?? {}).length > 1
+
 const showCalendarEvent = (matrixEntry: EventMatrixRow, event?: EventMatrixEvent) => {
-  const show = !!expandedState.value[matrixEntry.uri]
-  if (!event || !show) {
-    return show
+  if (!expandedState.value[matrixEntry.uri]) {
+    return false
   }
-  // so show here is true
-  if (matrixEntry.events.length > 20 && Object.keys(eventsByYear?.[matrixEntry.uri] ?? {}).length > 1) {
-    return (+(matrixEntryYear?.[matrixEntry.uri] ?? -1) === +yearsByEvent[event.instanceId])
-  } else {
+  if (!event || !hasYearFilter(matrixEntry)) {
     return true
   }
+  // NcSelect yields the year as string, yearsByEvent holds numbers
+  return Number(matrixEntryYear[matrixEntry.uri]) === yearsByEvent[event.instanceId]
 }
 
 const briefEventDate = (event: EventMatrixEvent) => {
