@@ -42,6 +42,20 @@ $rowClass: #{$appName}#{$classSeparator}#{$rowCssClass};
   overflow:hidden;
   max-height: calc(100vh - var(--header-height));
   padding:0;
+  position: relative;
+
+  .emailform-busy-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    background: color-mix(in srgb, var(--color-main-background) 70%, transparent);
+    cursor: progress;
+  }
 
   .no-margin {
     margin: 0;

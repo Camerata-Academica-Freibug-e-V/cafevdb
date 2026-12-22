@@ -10,7 +10,7 @@
              :style="{ zIndex }"
              role="region"
              :aria-labelledby="appPrefix('email-form-title')"
-             :aria-busy="blocked"
+             :aria-busy="showBusy"
     >
       <header class="emailform-envelope-header">
         <h2 :id="appPrefix('email-form-title')" ref="heading" tabindex="-1">
@@ -130,6 +130,14 @@
           </div>
         </div>
       </div>
+      <div v-if="showBusy"
+           class="emailform-busy-overlay"
+           role="status"
+           aria-live="polite"
+      >
+        <NcLoadingIcon :size="64" />
+        <span class="emailform-busy-message">{{ busyMessage || t(appName, 'Working, please wait ...') }}</span>
+      </div>
     </section>
   </div>
 </template>
@@ -139,13 +147,14 @@ import type { EmailFormCommand, EmailFormEnvelopeProps, EmailFormTab } from '../
 
 import { translate as t } from '@nextcloud/l10n'
 import { generateUrl } from '@nextcloud/router'
-import { NcActionButton, NcActions, NcButton } from '@nextcloud/vue'
+import { NcActionButton, NcActions, NcButton, NcLoadingIcon } from '@nextcloud/vue'
 import { emit as emitEvent, subscribe, unsubscribe } from '@rotdrop/async-nextcloud-event-bus'
-import { nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watchEffect } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watchEffect } from 'vue'
 import CloseIcon from 'vue-material-design-icons/Close.vue'
 import MinimizeIcon from 'vue-material-design-icons/WindowMinimize.vue'
 import { appName, appNameTag, appPrefix } from '../config.ts'
 import { EMAIL_FORM_COMMAND, EMAIL_FORM_EVENT, WIKI_POPUP } from '../event-bus-events.ts'
+import useAppDataStore from '../stores/app-data.ts'
 import { setMinimizedEmailFormTitle } from '../services/email-form-state.ts'
 
 const props = defineProps<EmailFormEnvelopeProps>()
@@ -162,6 +171,9 @@ const panelId = (tab: EmailFormTab) => tab === 'status' ? 'emailformdebug' : `em
 const isDisabled = (tab: EmailFormTab) => tab === 'recipients' && recipientsDisabled.value
 const visible = ref(true)
 const blocked = ref(false)
+const busyMessage = ref('')
+const appData = useAppDataStore()
+const showBusy = computed(() => blocked.value || appData.busyState)
 watchEffect(() => setMinimizedEmailFormTitle(visible.value ? null : title.value))
 const zIndex = ref(100)
 const envelope = useTemplateRef<HTMLElement>('envelope')
@@ -254,6 +266,7 @@ const handleCommand = (command: EmailFormCommand) => {
       break
     case 'blocked':
       blocked.value = command.blocked
+      busyMessage.value = command.blocked ? command.message ?? '' : ''
       break
     case 'select-tab': return selectTab(command.tab)
     case 'enable-recipients':

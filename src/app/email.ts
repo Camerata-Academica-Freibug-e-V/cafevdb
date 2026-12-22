@@ -176,9 +176,9 @@ const destroyEmailForm = () => {
   Email.envelope = undefined;
   Email.host = undefined;
 };
-const setEmailFormBlocked = (blocked: boolean) => {
+const setEmailFormBlocked = (blocked: boolean, message?: string) => {
   Email.blocked = blocked;
-  asyncEmit(EMAIL_FORM_COMMAND, { action: 'blocked', blocked });
+  asyncEmit(EMAIL_FORM_COMMAND, { action: 'blocked', blocked, message });
   if (!blocked && Email.host && !Email.host.isConnected) {
     const host = Email.host;
     queueMicrotask(() => {
@@ -1308,7 +1308,11 @@ const emailFormCompositionHandlers = (
 
       // save a draft while entering the preview ...
       let busyCount = 2;
-      pageBusyIcon(true);
+      const setPreviewBusy = (busy: boolean) => {
+        pageBusyIcon(busy);
+        setEmailFormBlocked(busy, busy ? t(appName, 'Generating the email preview, please wait ...') : undefined);
+      };
+      setPreviewBusy(true);
 
       if (Email.autoSaveTimer) {
         clearTimeout(Email.autoSaveTimer);
@@ -1331,7 +1335,7 @@ const emailFormCompositionHandlers = (
           }
           startDraftAutoSave($draftAutoSave);
           if (--busyCount <= 0) {
-            pageBusyIcon(false);
+            setPreviewBusy(false);
           }
         },
       );
@@ -1383,7 +1387,7 @@ const emailFormCompositionHandlers = (
                 }
 
                 if (--busyCount <= 0) {
-                  pageBusyIcon(false);
+                  setPreviewBusy(false);
                 }
               },
             },
@@ -1395,7 +1399,7 @@ const emailFormCompositionHandlers = (
             ['requestData'],
             function() {
               if (--busyCount <= 0) {
-                pageBusyIcon(false);
+                setPreviewBusy(false);
               }
             },
           )) {
@@ -1407,7 +1411,7 @@ const emailFormCompositionHandlers = (
             ['previewData'],
             function() {
               if (--busyCount <= 0) {
-                pageBusyIcon(false);
+                setPreviewBusy(false);
               }
             },
           )) {
@@ -1430,7 +1434,7 @@ const emailFormCompositionHandlers = (
           }
 
           if (--busyCount <= 0) {
-            pageBusyIcon(false);
+            setPreviewBusy(false);
           }
         });
       return false;
