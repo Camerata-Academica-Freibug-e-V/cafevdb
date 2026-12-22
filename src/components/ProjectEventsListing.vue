@@ -871,13 +871,14 @@ const toggleCalendarVisibility = (entry: EventMatrixRow) => {
 }
 const showCalendarEvent = (matrixEntry: EventMatrixRow, event?: EventMatrixEvent) => {
   const show = !!expandedState.value[matrixEntry.uri]
-  if (!event) {
+  if (!event || !show) {
     return show
   }
-  if (matrixEntry.events.length > 20 && Object.keys(eventsByYear[matrixEntry.uri]!).length > 1) {
-    return show && (+matrixEntryYear[matrixEntry.uri]! === +yearsByEvent[event.instanceId])
+  // so show here is true
+  if (matrixEntry.events.length > 20 && Object.keys(eventsByYear?.[matrixEntry.uri] ?? {}).length > 1) {
+    return (+(matrixEntryYear?.[matrixEntry.uri] ?? -1) === +yearsByEvent[event.instanceId])
   } else {
-    return show
+    return true
   }
 }
 
