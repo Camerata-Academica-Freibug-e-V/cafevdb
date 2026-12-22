@@ -683,9 +683,15 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
           $template = $this->fetchTemplate($this->l->t('ExampleFormletter'), exact: false);
         }
         $loadedTag = $template?->getTag();
+        // The selector may carry the canonical name while the stored tag is translated.
+        $tagMatchesSelector = !empty($loadedTag) && array_reduce(
+          $this->normalizeTemplateName($initialTemplate),
+          fn(bool $matches, string $name) => $matches || str_ends_with($loadedTag, $name),
+          false,
+        );
         $templateMatchesContext =
           (empty($this->bulkTransaction) && empty($this->donationReceipt) && empty($this->invoice))
-          || str_ends_with($loadedTag ?? '', $initialTemplate)
+          || $tagMatchesSelector
           || $bulkTransactionFallback
           || (!empty($this->invoice) && $loadedTag === Entities\Invoice::NOTIFICATION_EMAIL_TEMPLATE)
           || (!empty($this->donationReceipt) && $loadedTag === Entities\DonationReceipt::NOTIFICATION_EMAIL_TEMPLATE);
