@@ -571,7 +571,7 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
         if (empty($template)) {
           $template = $bulkTransactionService->getBulkTransactionSlug($this->bulkTransaction);
           $template = EmailTemplateDefaultsService::announcementTemplateName($template);
-          list($template,) = $this->normalizeTemplateName($template);
+          [$template,] = $this->normalizeTemplateName($template, translate: false);
         } else {
           $this->logInfo('TEMPLATE IS ALREADY SET: "' . $template . '".');
         }
@@ -685,11 +685,11 @@ Euer Camerata Vorstand (${GLOBAL::ORGANIZER})
         $loadedTag = $template?->getTag();
         $templateMatchesContext =
           (empty($this->bulkTransaction) && empty($this->donationReceipt) && empty($this->invoice))
-          || str_ends_with($loadedTag, $initialTemplate)
+          || str_ends_with($loadedTag ?? '', $initialTemplate)
           || $bulkTransactionFallback
           || (!empty($this->invoice) && $loadedTag === Entities\Invoice::NOTIFICATION_EMAIL_TEMPLATE)
           || (!empty($this->donationReceipt) && $loadedTag === Entities\DonationReceipt::NOTIFICATION_EMAIL_TEMPLATE);
-        if ($templateMatchesContext) {
+        if ($templateMatchesContext && $template !== null) {
           $initialTemplate = $template->getTag();
           $this->cgiData[ComposerCgiKeys::TEMPLATE_MESSAGES_SELECTOR] = $initialTemplate;
           $this->templateName = $initialTemplate;
