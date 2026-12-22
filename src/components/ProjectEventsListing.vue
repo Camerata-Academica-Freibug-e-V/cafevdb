@@ -156,7 +156,7 @@
               </NcButton>
             </template>
           </NcListItem>
-          <li v-if="matrixEntry.events.length > 20 && Object.keys(eventsByYear[matrixEntry.uri] ?? {}).length > 1"
+          <li v-if="hasYearFilter(matrixEntry)"
               v-show="showCalendarEvent(matrixEntry)"
               class="year-select-wrapper"
           >
@@ -602,6 +602,16 @@ const calendarUriByEventObject: Record<string, EventMatrixRow['uri']|undefined> 
 const instanceIdByEventObject: Record<string, string> = {}
 const eventsByYear = reactive<{ [Key in EventMatrixRow['uri']]?: Record<string, EventMatrixEvent[]> }>({})
 const yearsByEvent = reactive<Record<string, number>>({})
+// Keep a still valid selection, otherwise prefer the first year starting
+// with the current one which has events, falling back to the latest year.
+const defaultEventYear = (uri: EventMatrixRow['uri']) => {
+  const years = Object.keys(eventsByYear[uri] ?? {}).map(Number).sort((a, b) => a - b)
+  const selected = matrixEntryYear[uri]
+  if (years.length === 0 || (selected !== undefined && years.includes(+selected))) {
+    return selected
+  }
+  return years.find((year) => year >= currentYear) ?? years[years.length - 1]
+}
 const expandedState = ref<{ [Key in CalendarUriKey]?: boolean }>({})
 const hasAbsenceField = ref<Record<string, boolean>>({})
 const attachmentMark = ref<Record<string, boolean>>({})
@@ -813,6 +823,7 @@ const syncProjectData = async (projectName: string) => {
             }
           }
         }
+        matrixEntryYear[entry.uri] = defaultEventYear(entry.uri)
       }
       for (const entry of emptyEventMatrix) {
         entry.name = calendarNames[entry.uri] || entry.uri
@@ -869,16 +880,22 @@ const handleReload = async () => {
 const toggleCalendarVisibility = (entry: EventMatrixRow) => {
   expandedState.value[entry.uri] = !expandedState.value[entry.uri]
 }
+const YEAR_FILTER_MIN_EVENTS = 20
+
+// the year selector is only offered for large calendars spanning several years
+const hasYearFilter = (matrixEntry: EventMatrixRow) =>
+  matrixEntry.events.length > YEAR_FILTER_MIN_EVENTS
+  && Object.keys(eventsByYear[matrixEntry.uri] ?? {}).length > 1
+
 const showCalendarEvent = (matrixEntry: EventMatrixRow, event?: EventMatrixEvent) => {
-  const show = !!expandedState.value[matrixEntry.uri]
-  if (!event) {
-    return show
+  if (!expandedState.value[matrixEntry.uri]) {
+    return false
   }
-  if (matrixEntry.events.length > 20 && Object.keys(eventsByYear[matrixEntry.uri]!).length > 1) {
-    return show && (+matrixEntryYear[matrixEntry.uri]! === +yearsByEvent[event.instanceId])
-  } else {
-    return show
+  if (!event || !hasYearFilter(matrixEntry)) {
+    return true
   }
+  // NcSelect yields the year as string, yearsByEvent holds numbers
+  return Number(matrixEntryYear[matrixEntry.uri]) === yearsByEvent[event.instanceId]
 }
 
 const briefEventDate = (event: EventMatrixEvent) => {
@@ -1219,6 +1236,16 @@ const deleteSingleEvent = async (matrixEntry: EventMatrixRow, event: EventMatrix
   }
 
   matrixEntry.events.splice(matrixEntry.events.indexOf(event), 1)
+  const yearBuckets = eventsByYear[matrixEntry.uri]
+  const eventYear = yearsByEvent[event.instanceId]
+  if (yearBuckets?.[eventYear]) {
+    yearBuckets[eventYear] = yearBuckets[eventYear].filter((yearEvent) => yearEvent !== event)
+    if (yearBuckets[eventYear].length === 0) {
+      delete yearBuckets[eventYear]
+    }
+    matrixEntryYear[matrixEntry.uri] = defaultEventYear(matrixEntry.uri)
+  }
+  delete yearsByEvent[event.instanceId]
   if (event.seriesUid !== UUID_NIL) {
     relatedEvents[event.seriesUid].splice(relatedEvents[event.seriesUid].indexOf(event), 1)
     if (+event.recurrenceId > 0) {
