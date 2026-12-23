@@ -15,7 +15,7 @@ export interface EmailFormEnvelopeProps {
 export type EmailFormCommand =
   | { action: 'show' }
   | { action: 'title'; title: string }
-  | { action: 'blocked'; blocked: boolean }
+  | { action: 'blocked'; blocked: boolean; message?: string }
   | { action: 'select-tab'; tab: EmailFormTab }
   | { action: 'enable-recipients' };
 

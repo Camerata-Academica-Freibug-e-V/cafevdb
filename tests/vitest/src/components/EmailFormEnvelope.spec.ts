@@ -122,6 +122,17 @@ describe('EmailFormEnvelope', () => {
     expect(replacement.find('button').exists()).toBe(false);
   });
 
+  it('shows a busy overlay with the supplied message only while blocked', async () => {
+    const { wrapper } = render();
+    expect(wrapper.find('.emailform-busy-overlay').exists()).toBe(false);
+    emit(EMAIL_FORM_COMMAND, { action: 'blocked', blocked: true, message: 'Generating preview' });
+    await flushPromises();
+    expect(wrapper.get('.emailform-busy-overlay').text()).toContain('Generating preview');
+    emit(EMAIL_FORM_COMMAND, { action: 'blocked', blocked: false });
+    await flushPromises();
+    expect(wrapper.find('.emailform-busy-overlay').exists()).toBe(false);
+  });
+
   it('blocks closing, minimizing and legacy input during a protected operation', async () => {
     const { wrapper, controls, onClose } = render();
     controls.setBlocked(true);
