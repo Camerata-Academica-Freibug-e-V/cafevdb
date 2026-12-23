@@ -193,6 +193,6 @@
     "file:../3rdparty/vuejs-router/packages/router": true
   },
   "dependencies": {
-    "ckeditor5": "^48.5.2"
+    "ckeditor5": "^49.3.2"
   }
 }
