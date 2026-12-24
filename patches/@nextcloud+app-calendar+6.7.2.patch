@@ -779,10 +779,10 @@ index b3a3dcf..d002b45 100644
  const props = defineProps<{
  	start: number
 diff --git a/node_modules/@nextcloud/app-calendar/src/components/CalendarGrid.vue b/node_modules/@nextcloud/app-calendar/src/components/CalendarGrid.vue
-index b1e0da0..8d1aaa0 100644
+index 4ed4d60..efede20 100644
 --- a/node_modules/@nextcloud/app-calendar/src/components/CalendarGrid.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/components/CalendarGrid.vue
-@@ -47,40 +47,40 @@ import debounce from 'debounce'
+@@ -47,41 +47,41 @@ import debounce from 'debounce'
  import { mapState, mapStores } from 'pinia'
  import { isNavigationFailure, NavigationFailureType } from 'vue-router'
  // Import event sources
@@ -835,6 +835,7 @@ index b1e0da0..8d1aaa0 100644
 -import useFetchedTimeRangesStore from '@/store/fetchedTimeRanges.js'
 -import useSettingsStore from '@/store/settings.js'
 -import useWidgetStore from '@/store/widget.js'
+-import { findCalendarByUrl } from '@/utils/calendar.ts'
 -import { getAllObjectsInTimeRange } from '@/utils/calendarObject.js'
 -import { getYYYYMMDDFromFirstdayParam } from '@/utils/date.js'
 +import VTimezoneNamedTimezone from '../../src/fullcalendar/timezones/vtimezoneNamedTimezoneImpl.js'
@@ -844,6 +845,7 @@ index b1e0da0..8d1aaa0 100644
 +import useFetchedTimeRangesStore from '../../src/store/fetchedTimeRanges.js'
 +import useSettingsStore from '../../src/store/settings.js'
 +import useWidgetStore from '../../src/store/widget.js'
++import { findCalendarByUrl } from '../../src/utils/calendar.ts'
 +import { getAllObjectsInTimeRange } from '../../src/utils/calendarObject.js'
 +import { getYYYYMMDDFromFirstdayParam } from '../../src/utils/date.js'
  
@@ -1160,10 +1162,10 @@ index 7537cd3..2985e07 100644
  export default {
  	name: 'InviteesListItem',
 diff --git a/node_modules/@nextcloud/app-calendar/src/components/Editor/Invitees/InviteesListSearch.vue b/node_modules/@nextcloud/app-calendar/src/components/Editor/Invitees/InviteesListSearch.vue
-index 2b96456..7ff3c25 100644
+index c46ff6e..960624b 100644
 --- a/node_modules/@nextcloud/app-calendar/src/components/Editor/Invitees/InviteesListSearch.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/components/Editor/Invitees/InviteesListSearch.vue
-@@ -66,11 +66,11 @@ import GoogleCirclesCommunitiesIcon from 'vue-material-design-icons/GoogleCircle
+@@ -69,11 +69,11 @@ import GoogleCirclesCommunitiesIcon from 'vue-material-design-icons/GoogleCircle
  import {
  	circleGetMembers,
  	circleSearchByName,
@@ -1645,10 +1647,10 @@ index 94785dd..d2766c2 100644
  const props = defineProps<{
  	proposalParticipant: ProposalParticipantInterface
 diff --git a/node_modules/@nextcloud/app-calendar/src/components/Proposal/ProposalResponseMatrix.vue b/node_modules/@nextcloud/app-calendar/src/components/Proposal/ProposalResponseMatrix.vue
-index 74cec29..c8301f8 100644
+index c49a0c5..f0b249e 100644
 --- a/node_modules/@nextcloud/app-calendar/src/components/Proposal/ProposalResponseMatrix.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/components/Proposal/ProposalResponseMatrix.vue
-@@ -125,7 +125,7 @@
+@@ -149,7 +149,7 @@
  
  <script setup lang="ts">
  import type { Component } from 'vue'
@@ -1657,7 +1659,7 @@ index 74cec29..c8301f8 100644
  
  import { t } from '@nextcloud/l10n'
  import moment from '@nextcloud/moment'
-@@ -140,8 +140,8 @@ import VoteNoneIcon from 'vue-material-design-icons/Minus'
+@@ -165,8 +165,8 @@ import VoteNoneIcon from 'vue-material-design-icons/Minus'
  import NcAvatar from '@nextcloud/vue/components/NcAvatar'
  import NcButton from '@nextcloud/vue/components/NcButton'
  import NcCheckboxRadioSwitch from '@nextcloud/vue/components/NcCheckboxRadioSwitch'
@@ -2156,7 +2158,7 @@ index a26e2b9..85c71a4 100644
  const pinia = createPinia()
  
 diff --git a/node_modules/@nextcloud/app-calendar/src/mixins/EditorMixin.js b/node_modules/@nextcloud/app-calendar/src/mixins/EditorMixin.js
-index 35077bd..61c4d92 100644
+index 6f81403..7cbacb9 100644
 --- a/node_modules/@nextcloud/app-calendar/src/mixins/EditorMixin.js
 +++ b/node_modules/@nextcloud/app-calendar/src/mixins/EditorMixin.js
 @@ -8,21 +8,21 @@ import { translate as t } from '@nextcloud/l10n'
@@ -2820,7 +2822,7 @@ index 585dc4d..7225b61 100644
  export default defineStore('calendarObjectInstance', {
  	state: () => {
 diff --git a/node_modules/@nextcloud/app-calendar/src/store/calendarObjects.js b/node_modules/@nextcloud/app-calendar/src/store/calendarObjects.js
-index 41a30b5..0625288 100644
+index cb3db57..7ad47a7 100644
 --- a/node_modules/@nextcloud/app-calendar/src/store/calendarObjects.js
 +++ b/node_modules/@nextcloud/app-calendar/src/store/calendarObjects.js
 @@ -10,11 +10,11 @@ import {
@@ -2841,7 +2843,7 @@ index 41a30b5..0625288 100644
  export default defineStore('calendarObjects', {
  	state: () => {
 diff --git a/node_modules/@nextcloud/app-calendar/src/store/calendars.js b/node_modules/@nextcloud/app-calendar/src/store/calendars.js
-index f994e57..3d1c0c5 100644
+index f569ed6..4de41b0 100644
 --- a/node_modules/@nextcloud/app-calendar/src/store/calendars.js
 +++ b/node_modules/@nextcloud/app-calendar/src/store/calendars.js
 @@ -4,12 +4,12 @@ import { translate as t } from '@nextcloud/l10n'
@@ -3104,15 +3106,18 @@ index 28d1d9a..d67dcd9 100644
  /**
   * Get the factor for a given unit
 diff --git a/node_modules/@nextcloud/app-calendar/src/utils/calendar.ts b/node_modules/@nextcloud/app-calendar/src/utils/calendar.ts
-index 97aee93..10503c5 100644
+index 0ac836f..1f636ff 100644
 --- a/node_modules/@nextcloud/app-calendar/src/utils/calendar.ts
 +++ b/node_modules/@nextcloud/app-calendar/src/utils/calendar.ts
-@@ -3,7 +3,7 @@
+@@ -3,9 +3,9 @@
   * SPDX-License-Identifier: AGPL-3.0-or-later
   */
  
 -import type { CalendarInterface } from '@/types/calendar.ts'
 +import type { CalendarInterface } from '../../src/types/calendar.ts'
+ 
+-import logger from '@/utils/logger.js'
++import logger from '../../src/utils/logger.js'
  
  const DECK_CALENDAR_URL_FRAGMENT = 'app-generated--deck--board'
  
@@ -3470,10 +3475,10 @@ index 9e89640..1614527 100644
  export default {
  	name: 'EditFull',
 diff --git a/node_modules/@nextcloud/app-calendar/src/views/EditSimple.vue b/node_modules/@nextcloud/app-calendar/src/views/EditSimple.vue
-index 35fc063..49972bc 100644
+index 2a32902..c1788d2 100644
 --- a/node_modules/@nextcloud/app-calendar/src/views/EditSimple.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/views/EditSimple.vue
-@@ -333,27 +333,27 @@ import EditIcon from 'vue-material-design-icons/PencilOutline.vue'
+@@ -334,27 +334,27 @@ import EditIcon from 'vue-material-design-icons/PencilOutline.vue'
  import Delete from 'vue-material-design-icons/TrashCanOutline.vue'
  import Download from 'vue-material-design-icons/TrayArrowDown.vue'
  import IconVideo from 'vue-material-design-icons/VideoOutline.vue'
@@ -3518,8 +3523,8 @@ index 35fc063..49972bc 100644
 +import logger from '../../src/utils/logger.js'
 +import { getPrefixedRoute } from '../../src/utils/router.js'
  
- export default {
- 	name: 'EditSimple',
+ // The hotkey sees Escape in the capture phase, before these widgets can use it to close their own dropdown (until nextcloud-libraries/nextcloud-vue@64cff0ca3 is released)
+ const ESCAPE_OWNING_WIDGETS = '[role="combobox"], [aria-expanded="true"], .vue-date-time-picker'
 diff --git a/node_modules/@nextcloud/app-calendar/src/views/NewEventDialog.vue b/node_modules/@nextcloud/app-calendar/src/views/NewEventDialog.vue
 index 78afb05..71325f8 100644
 --- a/node_modules/@nextcloud/app-calendar/src/views/NewEventDialog.vue
@@ -3597,7 +3602,7 @@ index c2c7671..4c759d9 100644
  // Helper interface for participants emitted by InviteesListSearch
  interface ParticipantSearchInterface {
 diff --git a/node_modules/@nextcloud/app-calendar/src/views/Proposal/ProposalPublic.vue b/node_modules/@nextcloud/app-calendar/src/views/Proposal/ProposalPublic.vue
-index 48c685e..b7798ed 100644
+index 19d91d1..784f2b3 100644
 --- a/node_modules/@nextcloud/app-calendar/src/views/Proposal/ProposalPublic.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/views/Proposal/ProposalPublic.vue
 @@ -65,7 +65,7 @@
@@ -3608,8 +3613,8 @@ index 48c685e..b7798ed 100644
 +import type { Proposal, ProposalDate } from '../../../src/models/proposals/proposals'
  
  import { t } from '@nextcloud/l10n'
- import { computed, onMounted, ref } from 'vue'
-@@ -80,12 +80,12 @@ import NcEmptyContent from '@nextcloud/vue/components/NcEmptyContent'
+ import { useIsMobile } from '@nextcloud/vue/composables/useIsMobile'
+@@ -81,12 +81,12 @@ import NcEmptyContent from '@nextcloud/vue/components/NcEmptyContent'
  // components
  import NcGuestContent from '@nextcloud/vue/components/NcGuestContent'
  import NcTimezonePicker from '@nextcloud/vue/components/NcTimezonePicker'
@@ -3626,4 +3631,4 @@ index 48c685e..b7798ed 100644
 +import logger from '../../../src/utils/logger.js'
  
  const proposalStore = useProposalStore()
- 
+ const isMobile = useIsMobile()
