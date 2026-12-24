@@ -204,7 +204,7 @@ trait ParticipantFileFieldsTrait
       $file = $this->findEntity(Entities\DatabaseStorageFile::class, $optionValue);
       $dbPathName = $file->getName();
       $dbPathInfo = pathinfo($dbPathName);
-      $dbFileName = $dbPathInfo['basename'];
+      $dbFileName = $dbPathInfo['filename'];
       $dbExtension = $dbPathInfo['extension'] ?? null;
       if (empty($dbExtension)) {
         $dbExtension = Util::fileExtensionFromMimeType($file->getMimeType());
