@@ -13,7 +13,7 @@
   },
   "plugins": [
     "plugins/markdown",
-    "doc/jsdoc/typescript-plugin.cjs"
+    "doc/jsdoc/typescript-plugin.mjs"
   ],
   "opts": {
     "template": "node_modules/docdash",
