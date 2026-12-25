@@ -23,9 +23,9 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">28.35% </span>
+                <span class="strong">28.88% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>38/134</span>
+                <span class='fraction'>39/135</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">28.78% </span>
+                <span class="strong">29.32% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>38/132</span>
+                <span class='fraction'>39/133</span>
             </div>
         
             
@@ -506,7 +506,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1251,11 +1251,11 @@ const filePicker = <span class="fstat-no" title="function not covered" >async &l
 <span class="cstat-no" title="statement not covered" >          label = n('appName', 'Choose %n file', 'Choose %n files', nodes.length);</span>
         }
 <span class="cstat-no" title="statement not covered" >        buttons.push({</span>
-          callback: options.multiple === <span class="fstat-no" title="function not covered" >true</span>
+          callback: options.multiple === true
             // @ts-expect-error 2345 Do not understand why ...
-            ? (nodes: INode[]) =&gt; <span class="cstat-no" title="statement not covered" >options.callback(nodes.map(getNodePath), nodes, FilePickerType.Choose<span class="fstat-no" title="function not covered" >)</span></span>
+            ? (<span class="fstat-no" title="function not covered" >nodes: INode[]) =&gt; <span class="cstat-no" title="statement not covered" >o</span>ptions.callback(nodes.map(getNodePath), nodes, FilePickerType.Choose)</span>
             // @ts-expect-error 2345 Do not understand why ...
-            : (nodes: INode[]) =&gt; <span class="cstat-no" title="statement not covered" >options.callback(getNodePath(nodes[0]), nodes[0], FilePickerType.Choose),</span>
+            : (<span class="fstat-no" title="function not covered" >nodes: INode[]) =&gt; <span class="cstat-no" title="statement not covered" >o</span>ptions.callback(getNodePath(nodes[0]), nodes[0], FilePickerType.Choose),</span>
           label,
           variant: 'primary',
           disabled: !options.allowDirectories &amp;&amp; isDirectory,
@@ -1263,11 +1263,11 @@ const filePicker = <span class="fstat-no" title="function not covered" >async &l
       } else {
 <span class="cstat-no" title="statement not covered" >        if (type === FilePickerType.CopyMove || type === FilePickerType.Copy) {</span>
 <span class="cstat-no" title="statement not covered" >          buttons.push({</span>
-            callback: options.multiple === <span class="fstat-no" title="function not covered" >true</span>
+            callback: options.multiple === true
               // @ts-expect-error 2345 Do not understand why ...
-              ? (nodes: INode[]) =&gt; <span class="cstat-no" title="statement not covered" >options.callback(nodes.map(getNodePath), nodes, FilePickerType.Copy<span class="fstat-no" title="function not covered" >)</span></span>
+              ? (<span class="fstat-no" title="function not covered" >nodes: INode[]) =&gt; <span class="cstat-no" title="statement not covered" >o</span>ptions.callback(nodes.map(getNodePath), nodes, FilePickerType.Copy)</span>
               // @ts-expect-error 2345 Do not understand why ...
-              : (nodes: INode[]) =&gt; <span class="cstat-no" title="statement not covered" >options.callback(getNodePath(nodes[0]), nodes[0], FilePickerType.Copy),</span>
+              : (<span class="fstat-no" title="function not covered" >nodes: INode[]) =&gt; <span class="cstat-no" title="statement not covered" >o</span>ptions.callback(getNodePath(nodes[0]), nodes[0], FilePickerType.Copy),</span>
             label: target
               ? (options.target
                 ? t('appName', 'Copy {target}', { target })
@@ -1281,11 +1281,11 @@ const filePicker = <span class="fstat-no" title="function not covered" >async &l
 <span class="cstat-no" title="statement not covered" >        if (type === FilePickerType.CopyMove || type === FilePickerType.Move) {</span>
 &nbsp;
 <span class="cstat-no" title="statement not covered" >          buttons.push({</span>
-            callback: options.multiple === <span class="fstat-no" title="function not covered" >true</span>
+            callback: options.multiple === true
               // @ts-expect-error 2345 Do not understand why ...
-              ? (nodes: INode[]) =&gt; <span class="cstat-no" title="statement not covered" >options.callback(nodes.map(getNodePath), nodes, FilePickerType.Move<span class="fstat-no" title="function not covered" >)</span></span>
+              ? (<span class="fstat-no" title="function not covered" >nodes: INode[]) =&gt; <span class="cstat-no" title="statement not covered" >o</span>ptions.callback(nodes.map(getNodePath), nodes, FilePickerType.Move)</span>
               // @ts-expect-error 2345 Do not understand why ...
-              : (nodes: INode[]) =&gt; <span class="cstat-no" title="statement not covered" >options.callback(getNodePath(nodes[0]), nodes[0], FilePickerType.Move),</span>
+              : (<span class="fstat-no" title="function not covered" >nodes: INode[]) =&gt; <span class="cstat-no" title="statement not covered" >o</span>ptions.callback(getNodePath(nodes[0]), nodes[0], FilePickerType.Move),</span>
             label: target
               ? (options.target
                 ? t('appName', 'Move {target}', { target })
@@ -1360,7 +1360,7 @@ export {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-24T22:00:16.188Z
+                at 2026-12-25T14:46:06.225Z
             </div>
         <script src="../../prettify.js"></script>
         <script>

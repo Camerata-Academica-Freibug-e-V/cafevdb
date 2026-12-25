@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">48.14% </span>
+                <span class="strong">49.38% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>39/81</span>
+                <span class='fraction'>40/81</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">40.69% </span>
+                <span class="strong">50% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>35/86</span>
+                <span class='fraction'>43/86</span>
             </div>
         
             
@@ -273,7 +273,7 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -328,16 +328,16 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -379,8 +379,8 @@
 * @license MIT
 */
 import { computed, defineComponent, getCurrentInstance, h, inject, nextTick, provide, shallowRef, unref, watch } from "vue";
-import { a as routerViewOnRouteRenderedKey, f as assign, h as isArray, i as routerViewLocationKey, n as routeLocationKey, o as viewDepthKey, s as diagnostics, t as matchedRouteKey } from "./injectionSymbols-2bf5de2c.js";
-import { O as isBrowser, c as START_LOCATION_NORMALIZED, f as isSameRouteRecord, l as createReactiveRoute } from "./RouterLink-dc81c628.js";
+import { assign, diagnostics, isArray, matchedRouteKey, routeLocationKey, routerViewLocationKey, routerViewOnRouteRenderedKey, viewDepthKey } from "./injectionSymbols-2bf5de2c.js";
+import { START_LOCATION_NORMALIZED, createReactiveRoute, isBrowser, isSameRouteRecord } from "./RouterLink-dc81c628.js";
 // src/RouterView.ts
 /**
 * Props of the VDOM and Vapor `RouterView`.
@@ -428,7 +428,7 @@ function <span class="fstat-no" title="function not covered" >useRouterViewState
 <span class="cstat-no" title="statement not covered" >				if (!to.updateGuards.size) <span class="cstat-no" title="statement not covered" >to.updateGuards = from.updateGuards;</span></span>
 			}
 		}
-<span class="cstat-no" title="statement not covered" >		if (__VUE_OPTIONS_API__ &amp;&amp; instance &amp;&amp; to &amp;&amp; (!from || !isSameRouteRecord(to, from) || !oldInstance)) <span class="cstat-no" title="statement not covered" >(<span class="branch-0 cbranch-no" title="branch not covered" >to.enterCallbacks[name] </span>|| []).<span class="fstat-no" title="function not covered" >forEach((c</span>allback) =&gt; <span class="cstat-no" title="statement not covered" >callback(instance))</span>;</span></span>
+		<span class="missing-if-branch" title="else path not taken" >E</span>if (__VUE_OPTIONS_API__ &amp;&amp; instance &amp;&amp; to &amp;&amp; (!from || <span class="branch-4 cbranch-no" title="branch not covered" >!isSameRouteRecord(to, from) </span>|| <span class="branch-5 cbranch-no" title="branch not covered" >!oldInstance)</span>) (to.enterCallbacks[name] || []).<span class="fstat-no" title="function not covered" >forEach((c</span>allback) =&gt; <span class="cstat-no" title="statement not covered" >callback(instance))</span>;
 	}, { flush: "post" });
 	/**
 	* Calls the `onRouteRendered()` callbacks if `route` is displayed. Call it
@@ -465,7 +465,7 @@ function normalizeSlot(slot, data) {
 /**
 * Component to display the current route the user is at.
 */
-const RouterView = /* @__PURE__ */ <span class="cstat-no" title="statement not covered" >defineComponent({</span>
+const RouterView = /*#__PURE__*/ <span class="cstat-no" title="statement not covered" >defineComponent({</span>
 	name: "RouterView",
 	inheritAttrs: false,
 	props: routerViewProps,
@@ -483,16 +483,16 @@ const RouterView = /* @__PURE__ */ <span class="cstat-no" title="statement not c
 				Component: ViewComponent,
 				route
 			});
-			const onVnodeSettled = (vnode) =&gt; {
+			const <span class="cstat-no" title="statement not covered" >onVnodeSettled = (vnode) =&gt; {</span>
 				<span class="missing-if-branch" title="else path not taken" >E</span>if (__VUE_OPTIONS_API__) matchedRoute.instances[currentName] = viewRef.value;
 				nextTick(() =&gt; {
 					while (!vnode.el &amp;&amp; <span class="branch-1 cbranch-no" title="branch not covered" >vnode.component)</span> <span class="cstat-no" title="statement not covered" >vnode = vnode.component.subTree;</span>
 					<span class="missing-if-branch" title="else path not taken" >E</span>if (vnode.el?.getRootNode() === app._container.getRootNode()) settle(route);
 				});
 			};
-			const routePropsOption = matchedRoute.props[currentName];
-			const routeProps = <span class="cstat-no" title="statement not covered" >routePropsOption ? routePropsOption === true ? route.params : typeof routePropsOption === "function" ? routePropsOption(route) : routePropsOption : null;</span>
-			const component = <span class="cstat-no" title="statement not covered" >h(ViewComponent, assign({}, routeProps, attrs, {</span>
+			const routePropsOption = <span class="cstat-no" title="statement not covered" >matchedRoute.props[currentName];</span>
+			const routeProps = <span class="cstat-no" title="statement not covered" >routePropsOption ? routePropsOption === true ? <span class="branch-0 cbranch-no" title="branch not covered" >route.params </span>: typeof routePropsOption === "function" ? routePropsOption(route) : <span class="branch-1 cbranch-no" title="branch not covered" >routePropsOption </span>: null;</span>
+			const component = h(ViewComponent, assign({}, routeProps, attrs, {
 				onVnodeUnmounted: <span class="fstat-no" title="function not covered" >__VUE_OPTIONS_API__ ? (v</span>node) =&gt; {
 <span class="cstat-no" title="statement not covered" >					if (vnode.component.isUnmounted) <span class="cstat-no" title="statement not covered" >matchedRoute.instances[currentName] = null;</span></span>
 				} : void 0,
@@ -527,7 +527,7 @@ function warnDeprecatedUsage() {
 <span class="cstat-no" title="statement not covered" >		diagnostics.VUE_ROUTER_R0060({ comp });</span>
 	}
 }
-export { routerViewProps as n, useRouterViewState as r, RouterView as t };
+export { RouterView, routerViewProps, useRouterViewState };
 &nbsp;</pre></td></tr></table></pre>
 
                 <div class='push'></div><!-- for sticky footer -->
@@ -535,7 +535,7 @@ export { routerViewProps as n, useRouterViewState as r, RouterView as t };
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-24T22:00:16.188Z
+                at 2026-12-25T14:46:06.225Z
             </div>
         <script src="../../../../../prettify.js"></script>
         <script>
