@@ -3,9 +3,9 @@
  * parses the source. Replaces the unmaintained jsdoc-babel; JSDoc itself
  * parses modern JavaScript, only the type annotations need to go.
  */
-const babel = require('@babel/core');
+import * as babel from '@babel/core';
 
-exports.handlers = {
+export const handlers = {
   beforeParse(event) {
     if (!/\.(ts|tsx)$/.test(event.filename)) {
       return;
