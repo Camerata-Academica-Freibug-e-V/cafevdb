@@ -84,8 +84,8 @@ class SepaBulkTransactionService
    */
   public const DEBIT_NOTE_SUBMISSION_EXTRA_WORKING_DAYS = 1;
 
-  public const TRANSACTION_TYPE_DEBIT_NOTE = EnumSepaTransaction::DEBIT_NOTE->value;
-  public const TRANSACTION_TYPE_BANK_TRANSFER = EnumSepaTransaction::BANK_TRANSFER->value;
+  private const TRANSACTION_TYPE_DEBIT_NOTE = 'debit-note';
+  private const TRANSACTION_TYPE_BANK_TRANSFER = 'bank-transfer';
 
   private const SUBMISSION_EVENT = 'submissionEvent';
   private const SUBMISSION_TASK = 'submisisonTask';
@@ -484,7 +484,7 @@ class SepaBulkTransactionService
     if ($transaction instanceof Entities\SepaBankTransfer) {
       return self::TRANSACTION_TYPE_BANK_TRANSFER;
     }
-    $slugParts = [ self::TRANSACTION_TYPE_DEBIT_NOTE => true ];
+    $slugParts = [];
 
     $filterState = $this->disableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
 
@@ -502,16 +502,17 @@ class SepaBulkTransactionService
         } else {
           $optionSlug = $field->getName();
         }
-        $slugParts[$optionSlug] = true;
+        $slugParts[] = $optionSlug;
       }
     }
 
     $filterState && $this->enableFilter(EntityManager::SOFT_DELETEABLE_FILTER);
 
-    $slugParts = array_keys($slugParts);
-    if (count($slugParts) > 2) {
-      return $slugParts[0];
+    $slugParts = array_unique($slugParts);
+    if (count($slugParts) > 1) {
+      return self::TRANSACTION_TYPE_DEBIT_NOTE;
     } else {
+      array_unshift($slugParts, self::TRANSACTION_TYPE_DEBIT_NOTE);
       return implode('-', $slugParts);
     }
   }

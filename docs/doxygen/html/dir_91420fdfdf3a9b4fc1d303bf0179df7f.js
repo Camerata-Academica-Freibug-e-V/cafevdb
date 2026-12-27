@@ -16,6 +16,7 @@ var dir_91420fdfdf3a9b4fc1d303bf0179df7f =
     [ "DebitMandatesRefreshServiceTest.php", "_debit_mandates_refresh_service_test_8php_source.html", null ],
     [ "DoctrineMigrationsServiceTest.php", "_doctrine_migrations_service_test_8php_source.html", null ],
     [ "DomainNameServiceTest.php", "_domain_name_service_test_8php_source.html", null ],
+    [ "EmailTemplateDefaultsServiceTest.php", "_email_template_defaults_service_test_8php_source.html", null ],
     [ "EncryptionServiceTest.php", "_encryption_service_test_8php_source.html", null ],
     [ "EventsServiceCalendarChangeSetTest.php", "_events_service_calendar_change_set_test_8php_source.html", null ],
     [ "EventsServiceTest.php", "_events_service_test_8php_source.html", null ],

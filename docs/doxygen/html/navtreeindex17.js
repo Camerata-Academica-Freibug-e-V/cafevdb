@@ -1,5 +1,6 @@
 var NAVTREEINDEX17 =
 {
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument_insurance.html#a17776b19fe06ac3b92dc5b11a317a3b2":[6,0,0,0,8,1,2,0,28,5],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument_insurance.html#a17776b19fe06ac3b92dc5b11a317a3b2":[7,0,0,0,8,1,2,0,28,5],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument_insurance.html#a31cb9e8b70419544e2a75390bac6e575":[6,0,0,0,8,1,2,0,28,2],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_instrument_insurance.html#a31cb9e8b70419544e2a75390bac6e575":[7,0,0,0,8,1,2,0,28,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX17 =
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice_item.html#a9c0d8ff97922cc054ac3aa2394beaf1f":[6,0,0,0,8,1,2,0,32,2],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice_item.html#a9c0d8ff97922cc054ac3aa2394beaf1f":[7,0,0,0,8,1,2,0,32,2],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice_item.html#aacb5ca7346af599afce58b591882b78e":[6,0,0,0,8,1,2,0,32,15],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice_item.html#aacb5ca7346af599afce58b591882b78e":[7,0,0,0,8,1,2,0,32,15],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice_item.html#aba11e961f6245a2985b8267f07eef77b":[6,0,0,0,8,1,2,0,32,3]
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice_item.html#aacb5ca7346af599afce58b591882b78e":[7,0,0,0,8,1,2,0,32,15]
 };

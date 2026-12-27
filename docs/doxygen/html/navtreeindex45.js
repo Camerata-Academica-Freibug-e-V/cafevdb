@@ -1,5 +1,10 @@
 var NAVTREEINDEX45 =
 {
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin.html#a3d0963e68bb313b163a73f2803c64600":[6,0,0,0,20,0,2],
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin.html#a3d0963e68bb313b163a73f2803c64600":[7,0,0,0,21,0,2],
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin.html#a6aed11d79758a2d06062c8cd94bab221":[6,0,0,0,20,0,1],
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin.html#a6aed11d79758a2d06062c8cd94bab221":[7,0,0,0,21,0,1],
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin.html#ab5d8f77c3b0dbe9e0eeb16fee0912762":[6,0,0,0,20,0,4],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin.html#ab5d8f77c3b0dbe9e0eeb16fee0912762":[7,0,0,0,21,0,4],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin.html#acc6617d1a84f4a094043f11f8746732e":[6,0,0,0,20,0,0],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_settings_1_1_admin.html#acc6617d1a84f4a094043f11f8746732e":[7,0,0,0,21,0,0],
@@ -244,10 +249,5 @@ var NAVTREEINDEX45 =
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a4a308bf47558de1c77a9d51ff3b11c3d":[6,0,0,0,21,0,4,37],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a4a308bf47558de1c77a9d51ff3b11c3d":[7,0,0,0,22,0,4,37],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a51add72a70bb63635b4005570de29b32":[6,0,0,0,21,0,4,22],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a51add72a70bb63635b4005570de29b32":[7,0,0,0,22,0,4,22],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a5c2fb19d078f1905ecd5988d7add2c9b":[6,0,0,0,21,0,4,34],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a5c2fb19d078f1905ecd5988d7add2c9b":[7,0,0,0,22,0,4,34],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a5cd6c51091e975eac8d3c4a57160c8a0":[6,0,0,0,21,0,4,19],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a5cd6c51091e975eac8d3c4a57160c8a0":[7,0,0,0,22,0,4,19],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a5dfe312b58b1d4f0dddbe0d1cf96fa2e":[6,0,0,0,21,0,4,9]
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a51add72a70bb63635b4005570de29b32":[7,0,0,0,22,0,4,22]
 };

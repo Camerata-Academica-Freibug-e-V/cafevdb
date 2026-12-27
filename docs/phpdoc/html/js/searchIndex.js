@@ -39771,10 +39771,20 @@ Search.appendIndex(
             "summary": "Generate\u0020localized\u0020starter\u0020templates\u0020for\u0020payment\u002Drelated\u0020email\u0020flows.",
             "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html"
         },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003AannouncementTemplateName\u0028\u0029",
+            "name": "announcementTemplateName",
+            "summary": "Build\u0020the\u0020announcement\u0020template\u0020name\u0020for\u0020a\u0020bulk\u002Dtransaction\u0020slug.",
+            "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_announcementTemplateName"
+        },                {
             "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003A__construct\u0028\u0029",
             "name": "__construct",
             "summary": "",
             "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method___construct"
+        },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003Al10nInjector\u0028\u0029",
+            "name": "l10nInjector",
+            "summary": "",
+            "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_l10nInjector"
         },                {
             "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003AgenerateDefaultTemplates\u0028\u0029",
             "name": "generateDefaultTemplates",
@@ -39811,6 +39821,41 @@ Search.appendIndex(
             "summary": "Build\u0020starter\u0020contents\u0020from\u0020the\u0020supplied\u0020substitution\u0020placeholders.",
             "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_template"
         },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003ALOCALES",
+            "name": "LOCALES",
+            "summary": "",
+            "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_LOCALES"
+        },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003AANNOUNCEMENT",
+            "name": "ANNOUNCEMENT",
+            "summary": "",
+            "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_ANNOUNCEMENT"
+        },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003ANOTIFICATION",
+            "name": "NOTIFICATION",
+            "summary": "",
+            "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_NOTIFICATION"
+        },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003ADEBIT_NOTE",
+            "name": "DEBIT_NOTE",
+            "summary": "",
+            "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_DEBIT_NOTE"
+        },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003ABANK_TRANSFER",
+            "name": "BANK_TRANSFER",
+            "summary": "",
+            "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_BANK_TRANSFER"
+        },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003ADONATION_RECEIPT",
+            "name": "DONATION_RECEIPT",
+            "summary": "",
+            "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_DONATION_RECEIPT"
+        },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003AINVOICE",
+            "name": "INVOICE",
+            "summary": "",
+            "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_INVOICE"
+        },                {
             "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003ABANK_TRANSFER_ANNOUNCEMENT",
             "name": "BANK_TRANSFER_ANNOUNCEMENT",
             "summary": "Template\u0020name\u0020for\u0020bank\u0020transfer\u0020announcements.",
@@ -39826,20 +39871,15 @@ Search.appendIndex(
             "summary": "Template\u0020name\u0020for\u0020donation\u0020receipt\u0020notifications.",
             "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_DONATION_RECEIPT_NOTIFICATION"
         },                {
-            "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003ASUBSTITUTIONS_REFERENCE_ENGLISH",
-            "name": "SUBSTITUTIONS_REFERENCE_ENGLISH",
-            "summary": "",
-            "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_SUBSTITUTIONS_REFERENCE_ENGLISH"
-        },                {
-            "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003ASUBSTITUTIONS_REFERENCE_GERMAN",
-            "name": "SUBSTITUTIONS_REFERENCE_GERMAN",
-            "summary": "",
-            "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_SUBSTITUTIONS_REFERENCE_GERMAN"
-        },                {
             "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003AINVOICE_NOTIFICATION",
             "name": "INVOICE_NOTIFICATION",
             "summary": "Template\u0020name\u0020for\u0020invoice\u0020notifications.",
             "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_INVOICE_NOTIFICATION"
+        },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003ASUBSTITUTIONS_REFERENCE",
+            "name": "SUBSTITUTIONS_REFERENCE",
+            "summary": "",
+            "url": "classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_SUBSTITUTIONS_REFERENCE"
         },                {
             "fqsen": "\\OCA\\CAFEVDB\\Service\\EmailTemplateDefaultsService\u003A\u003AWARNING",
             "name": "WARNING",
@@ -52491,6 +52531,11 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/OCA-CAFEVDB-Tests-Integration-DatabaseStorageTimestampTest.html#method_testStorageAccessRetriesAfterPartialCacheFailure"
         },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Tests\\Integration\\DatabaseStorageTimestampTest\u003A\u003AtestTouchRowsBetweenRenamesDoNotBlockChain\u0028\u0029",
+            "name": "testTouchRowsBetweenRenamesDoNotBlockChain",
+            "summary": "",
+            "url": "classes/OCA-CAFEVDB-Tests-Integration-DatabaseStorageTimestampTest.html#method_testTouchRowsBetweenRenamesDoNotBlockChain"
+        },                {
             "fqsen": "\\OCA\\CAFEVDB\\Tests\\Integration\\DatabaseStorageTimestampTest\u003A\u003AtestStorageAccessRetriesPersistentPlannerFailure\u0028\u0029",
             "name": "testStorageAccessRetriesPersistentPlannerFailure",
             "summary": "",
@@ -61305,6 +61350,21 @@ Search.appendIndex(
             "name": "testUnknownClassificationIsRejected",
             "summary": "",
             "url": "classes/OCA-CAFEVDB-Tests-Unit-Service-DTO-CalendarEventChangeSetTest.html#method_testUnknownClassificationIsRejected"
+        },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Tests\\Unit\\Service\\EmailTemplateDefaultsServiceTest",
+            "name": "EmailTemplateDefaultsServiceTest",
+            "summary": "Test\u0020the\u0020announcement\u0020template\u0020names\u0020derived\u0020from\u0020bulk\u002Dtransaction\u0020slugs.",
+            "url": "classes/OCA-CAFEVDB-Tests-Unit-Service-EmailTemplateDefaultsServiceTest.html"
+        },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Tests\\Unit\\Service\\EmailTemplateDefaultsServiceTest\u003A\u003AtestAnnouncementTemplateName\u0028\u0029",
+            "name": "testAnnouncementTemplateName",
+            "summary": "The\u0020transaction\u0020type\u0020must\u0020not\u0020be\u0020repeated\u0020in\u0020the\u0020template\u0020name.",
+            "url": "classes/OCA-CAFEVDB-Tests-Unit-Service-EmailTemplateDefaultsServiceTest.html#method_testAnnouncementTemplateName"
+        },                {
+            "fqsen": "\\OCA\\CAFEVDB\\Tests\\Unit\\Service\\EmailTemplateDefaultsServiceTest\u003A\u003AslugProvider\u0028\u0029",
+            "name": "slugProvider",
+            "summary": "",
+            "url": "classes/OCA-CAFEVDB-Tests-Unit-Service-EmailTemplateDefaultsServiceTest.html#method_slugProvider"
         },                {
             "fqsen": "\\OCA\\CAFEVDB\\Tests\\Unit\\Service\\EncryptionServiceTest",
             "name": "EncryptionServiceTest",

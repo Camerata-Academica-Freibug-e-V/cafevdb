@@ -1,5 +1,6 @@
 var NAVTREEINDEX29 =
 {
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_created_event.html#a410885d2913ebde040515a5f23767663":[6,0,0,0,11,19,25],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_created_event.html#a410885d2913ebde040515a5f23767663":[7,0,0,0,11,19,25],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_created_event.html#a554c795877037b560c1c2d71dad30925":[6,0,0,0,11,19,11],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_events_1_1_project_created_event.html#a554c795877037b560c1c2d71dad30925":[7,0,0,0,11,19,11],
@@ -248,6 +249,5 @@ var NAVTREEINDEX29 =
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_mailing_lists_registration_confirmation_listener.html":[6,0,0,0,13,21],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_mailing_lists_registration_confirmation_listener.html":[7,0,0,0,14,21],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_musician_email_address_entity_listener.html":[6,0,0,0,13,22],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_musician_email_address_entity_listener.html":[7,0,0,0,14,22],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_musician_email_address_entity_listener.html#a52f2ee9ff2009eabb9bad8143673d5f7":[6,0,0,0,13,22,6]
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_listener_1_1_musician_email_address_entity_listener.html":[7,0,0,0,14,22]
 };

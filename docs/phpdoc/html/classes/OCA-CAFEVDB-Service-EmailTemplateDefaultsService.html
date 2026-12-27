@@ -160,41 +160,53 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_BANK_TRANSFER_ANNOUNCEMENT">BANK_TRANSFER_ANNOUNCEMENT</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;BankTransferAnnouncement&#039;                            </span>
+        &nbsp;: mixed&nbsp;= self::BANK_TRANSFER . &#039; &#039; . self::ANNOUNCEMENT                            </span>
 </dt>
 <dd>Template name for bank transfer announcements.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_DEBIT_NOTE_ANNOUNCEMENT">DEBIT_NOTE_ANNOUNCEMENT</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;DebitNoteAnnouncement&#039;                            </span>
+        &nbsp;: mixed&nbsp;= self::DEBIT_NOTE . &#039; &#039; . self::ANNOUNCEMENT                            </span>
 </dt>
 <dd>Template name for debit note announcements.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_DONATION_RECEIPT_NOTIFICATION">DONATION_RECEIPT_NOTIFICATION</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;DonationReceiptNotification&#039;                            </span>
+        &nbsp;: mixed&nbsp;= self::DONATION_RECEIPT . &#039; &#039; . self::NOTIFICATION                            </span>
 </dt>
 <dd>Template name for donation receipt notifications.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_INVOICE_NOTIFICATION">INVOICE_NOTIFICATION</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;InvoiceNotification&#039;                            </span>
+        &nbsp;: mixed&nbsp;= self::INVOICE . &#039; &#039; . self::NOTIFICATION                            </span>
 </dt>
 <dd>Template name for invoice notifications.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
-    <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_SUBSTITUTIONS_REFERENCE_ENGLISH">SUBSTITUTIONS_REFERENCE_ENGLISH</a>
+    <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_LOCALES">LOCALES</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;AllVariables&#039;                            </span>
+        &nbsp;: mixed&nbsp;= [&#039;en_US&#039;, &#039;de_DE&#039;]                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
-    <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_SUBSTITUTIONS_REFERENCE_GERMAN">SUBSTITUTIONS_REFERENCE_GERMAN</a>
+    <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_SUBSTITUTIONS_REFERENCE">SUBSTITUTIONS_REFERENCE</a>
     <span>
-        &nbsp;: mixed&nbsp;= &#039;AlleVariablen&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;all variables&#039;                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -private">
+    <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_ANNOUNCEMENT">ANNOUNCEMENT</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;announcement&#039;                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -private">
+    <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_BANK_TRANSFER">BANK_TRANSFER</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;bank transfer&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
@@ -203,6 +215,30 @@
         &nbsp;: mixed&nbsp;= [&#039;${GLOBAL::BANK_TRANSACTION_DUE_DATE}&#039;, &#039;${GLO...                            </span>
 </dt>
 <dd>Additional substitution placeholders for bulk transactions.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -private">
+    <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_DEBIT_NOTE">DEBIT_NOTE</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;debit note&#039;                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -private">
+    <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_DONATION_RECEIPT">DONATION_RECEIPT</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;donation receipt&#039;                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -private">
+    <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_INVOICE">INVOICE</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;invoice&#039;                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -private">
+    <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_NOTIFICATION">NOTIFICATION</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;notification&#039;                            </span>
+</dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_PAYMENT_SUBSTITUTIONS">PAYMENT_SUBSTITUTIONS</a>
@@ -254,6 +290,13 @@
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_announcementTemplateName">announcementTemplateName()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>Build the announcement template name for a bulk-transaction slug.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_generateDefaultTemplates">generateDefaultTemplates()</a>
     <span>
                                 &nbsp;: array&lt;string, array{subject: string, contents: string}&gt;    </span>
@@ -267,6 +310,12 @@
 </dt>
 <dd>Generate two reference templates listing all available substitutions,
 one with the English and one with the German variable names.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -protected">
+    <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_l10nInjector">l10nInjector()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_getL10N">getL10N()</a>
@@ -323,9 +372,9 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">40</span>
+    <span class="phpdocumentor-element-found-in__line">54</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.40" class="phpdocumentor-element-found-in__source" data-line="40" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.54" class="phpdocumentor-element-found-in__source" data-line="54" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Template name for bank transfer announcements.</p>
@@ -335,7 +384,7 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">BANK_TRANSFER_ANNOUNCEMENT</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;BankTransferAnnouncement&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">self::BANK_TRANSFER . &#039; &#039; . self::ANNOUNCEMENT</span>
 </code>
 
 
@@ -355,9 +404,9 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">43</span>
+    <span class="phpdocumentor-element-found-in__line">57</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.43" class="phpdocumentor-element-found-in__source" data-line="43" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.57" class="phpdocumentor-element-found-in__source" data-line="57" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Template name for debit note announcements.</p>
@@ -367,7 +416,7 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">DEBIT_NOTE_ANNOUNCEMENT</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;DebitNoteAnnouncement&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">self::DEBIT_NOTE . &#039; &#039; . self::ANNOUNCEMENT</span>
 </code>
 
 
@@ -387,9 +436,9 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">46</span>
+    <span class="phpdocumentor-element-found-in__line">60</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.46" class="phpdocumentor-element-found-in__source" data-line="46" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.60" class="phpdocumentor-element-found-in__source" data-line="60" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Template name for donation receipt notifications.</p>
@@ -399,7 +448,7 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">DONATION_RECEIPT_NOTIFICATION</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;DonationReceiptNotification&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">self::DONATION_RECEIPT . &#039; &#039; . self::NOTIFICATION</span>
 </code>
 
 
@@ -419,9 +468,9 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">52</span>
+    <span class="phpdocumentor-element-found-in__line">63</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.52" class="phpdocumentor-element-found-in__source" data-line="52" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.63" class="phpdocumentor-element-found-in__source" data-line="63" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Template name for invoice notifications.</p>
@@ -431,7 +480,7 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">INVOICE_NOTIFICATION</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;InvoiceNotification&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">self::INVOICE . &#039; &#039; . self::NOTIFICATION</span>
 </code>
 
 
@@ -442,18 +491,18 @@ is a list consisting of the substitution key and optional arguments.</dd>
         
     </article>
                     <article class="phpdocumentor-element -constant -public ">
-    <h4 class="phpdocumentor-element__name" id="constant_SUBSTITUTIONS_REFERENCE_ENGLISH">
-        SUBSTITUTIONS_REFERENCE_ENGLISH
-        <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_SUBSTITUTIONS_REFERENCE_ENGLISH" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="constant_LOCALES">
+        LOCALES
+        <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_LOCALES" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">48</span>
+    <span class="phpdocumentor-element-found-in__line">39</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.48" class="phpdocumentor-element-found-in__source" data-line="48" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.39" class="phpdocumentor-element-found-in__source" data-line="39" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
     
@@ -461,8 +510,8 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <code class="phpdocumentor-signature phpdocumentor-code ">
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
-    <span class="phpdocumentor-signature__name">SUBSTITUTIONS_REFERENCE_ENGLISH</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;AllVariables&#039;</span>
+    <span class="phpdocumentor-signature__name">LOCALES</span>
+    = <span class="phpdocumentor-signature__default-value">[&#039;en_US&#039;, &#039;de_DE&#039;]</span>
 </code>
 
 
@@ -473,18 +522,18 @@ is a list consisting of the substitution key and optional arguments.</dd>
         
     </article>
                     <article class="phpdocumentor-element -constant -public ">
-    <h4 class="phpdocumentor-element__name" id="constant_SUBSTITUTIONS_REFERENCE_GERMAN">
-        SUBSTITUTIONS_REFERENCE_GERMAN
-        <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_SUBSTITUTIONS_REFERENCE_GERMAN" class="headerlink"><i class="fas fa-link"></i></a>
+    <h4 class="phpdocumentor-element__name" id="constant_SUBSTITUTIONS_REFERENCE">
+        SUBSTITUTIONS_REFERENCE
+        <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_SUBSTITUTIONS_REFERENCE" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h4>
 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">49</span>
+    <span class="phpdocumentor-element-found-in__line">65</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.49" class="phpdocumentor-element-found-in__source" data-line="49" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.65" class="phpdocumentor-element-found-in__source" data-line="65" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
     
@@ -492,8 +541,70 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <code class="phpdocumentor-signature phpdocumentor-code ">
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
-    <span class="phpdocumentor-signature__name">SUBSTITUTIONS_REFERENCE_GERMAN</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;AlleVariablen&#039;</span>
+    <span class="phpdocumentor-signature__name">SUBSTITUTIONS_REFERENCE</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;all variables&#039;</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -private ">
+    <h4 class="phpdocumentor-element__name" id="constant_ANNOUNCEMENT">
+        ANNOUNCEMENT
+        <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_ANNOUNCEMENT" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">41</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.41" class="phpdocumentor-element-found-in__source" data-line="41" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">ANNOUNCEMENT</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;announcement&#039;</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -private ">
+    <h4 class="phpdocumentor-element__name" id="constant_BANK_TRANSFER">
+        BANK_TRANSFER
+        <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_BANK_TRANSFER" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">47</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.47" class="phpdocumentor-element-found-in__source" data-line="47" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">BANK_TRANSFER</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;bank transfer&#039;</span>
 </code>
 
 
@@ -513,9 +624,9 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">71</span>
+    <span class="phpdocumentor-element-found-in__line">99</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.71" class="phpdocumentor-element-found-in__source" data-line="71" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.99" class="phpdocumentor-element-found-in__source" data-line="99" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Additional substitution placeholders for bulk transactions.</p>
@@ -536,6 +647,130 @@ is a list consisting of the substitution key and optional arguments.</dd>
         
     </article>
                     <article class="phpdocumentor-element -constant -private ">
+    <h4 class="phpdocumentor-element__name" id="constant_DEBIT_NOTE">
+        DEBIT_NOTE
+        <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_DEBIT_NOTE" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">45</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.45" class="phpdocumentor-element-found-in__source" data-line="45" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">DEBIT_NOTE</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;debit note&#039;</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -private ">
+    <h4 class="phpdocumentor-element__name" id="constant_DONATION_RECEIPT">
+        DONATION_RECEIPT
+        <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_DONATION_RECEIPT" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">49</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.49" class="phpdocumentor-element-found-in__source" data-line="49" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">DONATION_RECEIPT</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;donation receipt&#039;</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -private ">
+    <h4 class="phpdocumentor-element__name" id="constant_INVOICE">
+        INVOICE
+        <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_INVOICE" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">51</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.51" class="phpdocumentor-element-found-in__source" data-line="51" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">INVOICE</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;invoice&#039;</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -private ">
+    <h4 class="phpdocumentor-element__name" id="constant_NOTIFICATION">
+        NOTIFICATION
+        <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_NOTIFICATION" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">43</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.43" class="phpdocumentor-element-found-in__source" data-line="43" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">NOTIFICATION</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;notification&#039;</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -private ">
     <h4 class="phpdocumentor-element__name" id="constant_PAYMENT_SUBSTITUTIONS">
         PAYMENT_SUBSTITUTIONS
         <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_PAYMENT_SUBSTITUTIONS" class="headerlink"><i class="fas fa-link"></i></a>
@@ -545,9 +780,9 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">58</span>
+    <span class="phpdocumentor-element-found-in__line">86</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.58" class="phpdocumentor-element-found-in__source" data-line="58" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.86" class="phpdocumentor-element-found-in__source" data-line="86" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Substitution placeholders shared by all payment templates.</p>
@@ -577,9 +812,9 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">55</span>
+    <span class="phpdocumentor-element-found-in__line">83</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.55" class="phpdocumentor-element-found-in__source" data-line="55" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.83" class="phpdocumentor-element-found-in__source" data-line="83" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Warning shown at the start of each template.</p>
@@ -625,9 +860,9 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">84</span>
+    <span class="phpdocumentor-element-found-in__line">112</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.84" class="phpdocumentor-element-found-in__source" data-line="84" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.112" class="phpdocumentor-element-found-in__source" data-line="112" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
     
@@ -663,9 +898,9 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">85</span>
+    <span class="phpdocumentor-element-found-in__line">113</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.85" class="phpdocumentor-element-found-in__source" data-line="85" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.113" class="phpdocumentor-element-found-in__source" data-line="113" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
     
@@ -706,9 +941,9 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">83</span>
+    <span class="phpdocumentor-element-found-in__line">111</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.83" class="phpdocumentor-element-found-in__source" data-line="83" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.111" class="phpdocumentor-element-found-in__source" data-line="111" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
     
@@ -752,6 +987,61 @@ is a list consisting of the substitution key and optional arguments.</dd>
         class="phpdocumentor-element
             -method
             -public
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_announcementTemplateName">
+        announcementTemplateName()
+        <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_announcementTemplateName" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">77</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.77" class="phpdocumentor-element-found-in__source" data-line="77" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+    </aside>
+
+        <p class="phpdocumentor-summary">Build the announcement template name for a bulk-transaction slug.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">announcementTemplateName</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$slug</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>The slug already carries the transaction type, so only the announcement
+label is appended.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$slug</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Bulk-transaction slug, e.g. &quot;debit-note-Fees&quot;.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
                                                         "
 >
     <h4 class="phpdocumentor-element__name" id="method_generateDefaultTemplates">
@@ -762,9 +1052,9 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">96</span>
+    <span class="phpdocumentor-element-found-in__line">139</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.96" class="phpdocumentor-element-found-in__source" data-line="96" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.139" class="phpdocumentor-element-found-in__source" data-line="139" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Generate localized email subjects and starter contents keyed by template name.</p>
@@ -814,9 +1104,9 @@ is a list consisting of the substitution key and optional arguments.</dd>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">155</span>
+    <span class="phpdocumentor-element-found-in__line">198</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.155" class="phpdocumentor-element-found-in__source" data-line="155" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.198" class="phpdocumentor-element-found-in__source" data-line="198" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Generate two reference templates listing all available substitutions,
@@ -844,6 +1134,41 @@ one with the English and one with the German variable names.</p>
                     <article
         class="phpdocumentor-element
             -method
+            -protected
+                                                        "
+>
+    <h4 class="phpdocumentor-element__name" id="method_l10nInjector">
+        l10nInjector()
+        <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_l10nInjector" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">120</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.120" class="phpdocumentor-element-found-in__source" data-line="120" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+    </aside>
+
+    
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">protected</span>
+                    <span class="phpdocumentor-signature__name">l10nInjector</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+    
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
             -private
                                                         "
 >
@@ -855,9 +1180,9 @@ one with the English and one with the German variable names.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">329</span>
+    <span class="phpdocumentor-element-found-in__line">377</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.329" class="phpdocumentor-element-found-in__source" data-line="329" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.377" class="phpdocumentor-element-found-in__source" data-line="377" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
     
@@ -906,9 +1231,9 @@ one with the English and one with the German variable names.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">204</span>
+    <span class="phpdocumentor-element-found-in__line">252</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.204" class="phpdocumentor-element-found-in__source" data-line="204" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.252" class="phpdocumentor-element-found-in__source" data-line="252" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Generate a single substitution in the given language.</p>
@@ -980,9 +1305,9 @@ substitution keys are translated as well.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">225</span>
+    <span class="phpdocumentor-element-found-in__line">273</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.225" class="phpdocumentor-element-found-in__source" data-line="225" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.273" class="phpdocumentor-element-found-in__source" data-line="273" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Group all substitutions by namespace and purpose. Each entry of a group
@@ -1031,9 +1356,9 @@ is a list consisting of the substitution key and optional arguments.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">168</span>
+    <span class="phpdocumentor-element-found-in__line">216</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.168" class="phpdocumentor-element-found-in__source" data-line="168" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.216" class="phpdocumentor-element-found-in__source" data-line="216" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
     
@@ -1080,9 +1405,9 @@ is a list consisting of the substitution key and optional arguments.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/EmailTemplateDefaultsService.php"><a href="files/lib-service-emailtemplatedefaultsservice.html"><abbr title="lib/Service/EmailTemplateDefaultsService.php">EmailTemplateDefaultsService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">349</span>
+    <span class="phpdocumentor-element-found-in__line">397</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.349" class="phpdocumentor-element-found-in__source" data-line="349" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#source-view.397" class="phpdocumentor-element-found-in__source" data-line="397" data-modal="source-view" data-src="files/lib/Service/EmailTemplateDefaultsService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Build starter contents from the supplied substitution placeholders.</p>
@@ -1255,9 +1580,15 @@ is a list consisting of the substitution key and optional arguments.</p>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_DEBIT_NOTE_ANNOUNCEMENT">DEBIT_NOTE_ANNOUNCEMENT</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_DONATION_RECEIPT_NOTIFICATION">DONATION_RECEIPT_NOTIFICATION</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_INVOICE_NOTIFICATION">INVOICE_NOTIFICATION</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_SUBSTITUTIONS_REFERENCE_ENGLISH">SUBSTITUTIONS_REFERENCE_ENGLISH</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_SUBSTITUTIONS_REFERENCE_GERMAN">SUBSTITUTIONS_REFERENCE_GERMAN</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_LOCALES">LOCALES</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_SUBSTITUTIONS_REFERENCE">SUBSTITUTIONS_REFERENCE</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_ANNOUNCEMENT">ANNOUNCEMENT</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_BANK_TRANSFER">BANK_TRANSFER</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_BULK_TRANSACTION_SUBSTITUTIONS">BULK_TRANSACTION_SUBSTITUTIONS</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_DEBIT_NOTE">DEBIT_NOTE</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_DONATION_RECEIPT">DONATION_RECEIPT</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_INVOICE">INVOICE</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_NOTIFICATION">NOTIFICATION</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_PAYMENT_SUBSTITUTIONS">PAYMENT_SUBSTITUTIONS</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#constant_WARNING">WARNING</a></li>
                                             </ul>
@@ -1275,8 +1606,10 @@ is a list consisting of the substitution key and optional arguments.</p>
             <li>
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method___construct">__construct()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_announcementTemplateName">announcementTemplateName()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_generateDefaultTemplates">generateDefaultTemplates()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_generateSubstitutionsReferenceTemplates">generateSubstitutionsReferenceTemplates()</a></li>
+                                            <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_l10nInjector">l10nInjector()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_getL10N">getL10N()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_substitution">substitution()</a></li>
                                             <li class=""><a href="classes/OCA-CAFEVDB-Service-EmailTemplateDefaultsService.html#method_substitutionGroups">substitutionGroups()</a></li>

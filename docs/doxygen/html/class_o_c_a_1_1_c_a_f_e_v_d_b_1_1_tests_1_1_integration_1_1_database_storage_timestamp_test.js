@@ -21,5 +21,6 @@ var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage
     [ "testSameSecondChangeThroughShallowScans", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a8c1709a6b5c876bf9d530020ffd954eb", null ],
     [ "testSameSecondCreateFolderMoveRenameAndDelete", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a0bc84fcb8bc25a5db2ca667b54e740a1", null ],
     [ "testStorageAccessRetriesAfterPartialCacheFailure", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#a2e5f2e726975434cb91f527c7d4819a5", null ],
-    [ "testStorageAccessRetriesPersistentPlannerFailure", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#adc5473f4b7df0c4aee5bcd6a1402a4c1", null ]
+    [ "testStorageAccessRetriesPersistentPlannerFailure", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#adc5473f4b7df0c4aee5bcd6a1402a4c1", null ],
+    [ "testTouchRowsBetweenRenamesDoNotBlockChain", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_integration_1_1_database_storage_timestamp_test.html#ac4b0b8d8c155e2ff01e9f058b2d7eccd", null ]
 ];

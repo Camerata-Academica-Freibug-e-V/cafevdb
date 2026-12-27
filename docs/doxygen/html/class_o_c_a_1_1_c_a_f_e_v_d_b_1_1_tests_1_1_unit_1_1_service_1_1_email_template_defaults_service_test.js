@@ -1,0 +1,5 @@
+var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_email_template_defaults_service_test =
+[
+    [ "slugProvider", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_email_template_defaults_service_test.html#a28864d9731ba389999d8572d4519bbf5", null ],
+    [ "testAnnouncementTemplateName", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_tests_1_1_unit_1_1_service_1_1_email_template_defaults_service_test.html#a24dea3fe3e0b4dca44a2e7f27f01a1dc", null ]
+];

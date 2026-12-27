@@ -1,5 +1,6 @@
 var NAVTREEINDEX19 =
 {
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#ae8d8c6baf83b3e602ac4fcb4620f2dad":[6,0,0,0,8,1,2,0,35,37],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#ae8d8c6baf83b3e602ac4fcb4620f2dad":[7,0,0,0,8,1,2,0,35,37],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#ae99b217e7524ad372c55ac663a3ae31a":[6,0,0,0,8,1,2,0,35,83],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#ae99b217e7524ad372c55ac663a3ae31a":[7,0,0,0,8,1,2,0,35,83],
@@ -248,6 +249,5 @@ var NAVTREEINDEX19 =
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_event.html#a130cf2ffdef2c5e5078c2a2de1c73f88":[6,0,0,0,8,1,2,0,41,14],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_event.html#a130cf2ffdef2c5e5078c2a2de1c73f88":[7,0,0,0,8,1,2,0,41,14],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_event.html#a24f39a2962924659c620a8da23ba67a1":[6,0,0,0,8,1,2,0,41,7],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_event.html#a24f39a2962924659c620a8da23ba67a1":[7,0,0,0,8,1,2,0,41,7],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_event.html#a2eb4b960cd8795cd2eff389b8d7cae93":[6,0,0,0,8,1,2,0,41,1]
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_event.html#a24f39a2962924659c620a8da23ba67a1":[7,0,0,0,8,1,2,0,41,7]
 };

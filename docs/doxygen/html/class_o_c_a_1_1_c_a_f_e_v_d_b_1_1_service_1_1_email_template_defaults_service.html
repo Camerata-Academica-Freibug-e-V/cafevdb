@@ -111,18 +111,27 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae913102b6771bb9be4f1b7e011195955" id="r_ae913102b6771bb9be4f1b7e011195955"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae913102b6771bb9be4f1b7e011195955">generateSubstitutionsReferenceTemplates</a> ()</td></tr>
 <tr class="memdesc:ae913102b6771bb9be4f1b7e011195955"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generate two reference templates listing all available substitutions, one with the English and one with the German variable names.  <br /></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:a5b69649decf6497505193f234515ef4c" id="r_a5b69649decf6497505193f234515ef4c"><td class="memItemLeft" align="right" valign="top">static&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b69649decf6497505193f234515ef4c">announcementTemplateName</a> (string $slug)</td></tr>
+<tr class="memdesc:a5b69649decf6497505193f234515ef4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the announcement template name for a bulk-transaction slug.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
-<tr class="memitem:a0f6b1a4229523dd3811a47f6fb9c60c4" id="r_a0f6b1a4229523dd3811a47f6fb9c60c4"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f6b1a4229523dd3811a47f6fb9c60c4">BANK_TRANSFER_ANNOUNCEMENT</a> = 'BankTransferAnnouncement'</td></tr>
+<tr class="memitem:ad1ddd744721f2242675660af73676d30" id="r_ad1ddd744721f2242675660af73676d30"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad1ddd744721f2242675660af73676d30">LOCALES</a> = ['en_US', 'de_DE']</td></tr>
+<tr class="memitem:a0f6b1a4229523dd3811a47f6fb9c60c4" id="r_a0f6b1a4229523dd3811a47f6fb9c60c4"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f6b1a4229523dd3811a47f6fb9c60c4">BANK_TRANSFER_ANNOUNCEMENT</a> = self::BANK_TRANSFER . ' ' . self::ANNOUNCEMENT</td></tr>
 <tr class="memdesc:a0f6b1a4229523dd3811a47f6fb9c60c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Template name for bank transfer announcements.  <br /></td></tr>
-<tr class="memitem:a74879beec16256aa56ac68b542085cd7" id="r_a74879beec16256aa56ac68b542085cd7"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a74879beec16256aa56ac68b542085cd7">DEBIT_NOTE_ANNOUNCEMENT</a> = 'DebitNoteAnnouncement'</td></tr>
+<tr class="memitem:a74879beec16256aa56ac68b542085cd7" id="r_a74879beec16256aa56ac68b542085cd7"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a74879beec16256aa56ac68b542085cd7">DEBIT_NOTE_ANNOUNCEMENT</a> = self::DEBIT_NOTE . ' ' . self::ANNOUNCEMENT</td></tr>
 <tr class="memdesc:a74879beec16256aa56ac68b542085cd7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Template name for debit note announcements.  <br /></td></tr>
-<tr class="memitem:a2739dd6d67bb8f07738a813ab8084d2d" id="r_a2739dd6d67bb8f07738a813ab8084d2d"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2739dd6d67bb8f07738a813ab8084d2d">DONATION_RECEIPT_NOTIFICATION</a> = 'DonationReceiptNotification'</td></tr>
+<tr class="memitem:a2739dd6d67bb8f07738a813ab8084d2d" id="r_a2739dd6d67bb8f07738a813ab8084d2d"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2739dd6d67bb8f07738a813ab8084d2d">DONATION_RECEIPT_NOTIFICATION</a> = self::DONATION_RECEIPT . ' ' . self::NOTIFICATION</td></tr>
 <tr class="memdesc:a2739dd6d67bb8f07738a813ab8084d2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Template name for donation receipt notifications.  <br /></td></tr>
-<tr class="memitem:a9e58973a58c0b3cb535aa8d419e54881" id="r_a9e58973a58c0b3cb535aa8d419e54881"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e58973a58c0b3cb535aa8d419e54881">SUBSTITUTIONS_REFERENCE_ENGLISH</a> = 'AllVariables'</td></tr>
-<tr class="memitem:ace6c41ed4bb0c608d5e8da0f37b57071" id="r_ace6c41ed4bb0c608d5e8da0f37b57071"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace6c41ed4bb0c608d5e8da0f37b57071">SUBSTITUTIONS_REFERENCE_GERMAN</a> = 'AlleVariablen'</td></tr>
-<tr class="memitem:ad0763bf7ec52ab9577c6396b5df84f30" id="r_ad0763bf7ec52ab9577c6396b5df84f30"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0763bf7ec52ab9577c6396b5df84f30">INVOICE_NOTIFICATION</a> = 'InvoiceNotification'</td></tr>
+<tr class="memitem:ad0763bf7ec52ab9577c6396b5df84f30" id="r_ad0763bf7ec52ab9577c6396b5df84f30"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0763bf7ec52ab9577c6396b5df84f30">INVOICE_NOTIFICATION</a> = self::INVOICE . ' ' . self::NOTIFICATION</td></tr>
 <tr class="memdesc:ad0763bf7ec52ab9577c6396b5df84f30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Template name for invoice notifications.  <br /></td></tr>
+<tr class="memitem:a59ac0bb60360c278d86abd855ab3d977" id="r_a59ac0bb60360c278d86abd855ab3d977"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59ac0bb60360c278d86abd855ab3d977">SUBSTITUTIONS_REFERENCE</a> = 'all variables'</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="memitem:a4507ba3f6533aed6cc960e3ec6b357c5" id="r_a4507ba3f6533aed6cc960e3ec6b357c5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4507ba3f6533aed6cc960e3ec6b357c5">l10nInjector</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -137,6 +146,12 @@ Private Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
+<tr class="memitem:a0fb654ac2acfba8ef6bf12dd48b65304" id="r_a0fb654ac2acfba8ef6bf12dd48b65304"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0fb654ac2acfba8ef6bf12dd48b65304">ANNOUNCEMENT</a> = 'announcement'</td></tr>
+<tr class="memitem:a47c870d03dfd289a21cf2d99a1ea6b3d" id="r_a47c870d03dfd289a21cf2d99a1ea6b3d"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47c870d03dfd289a21cf2d99a1ea6b3d">NOTIFICATION</a> = 'notification'</td></tr>
+<tr class="memitem:a665b4e2704661ab04bf29d956c402cee" id="r_a665b4e2704661ab04bf29d956c402cee"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a665b4e2704661ab04bf29d956c402cee">DEBIT_NOTE</a> = 'debit note'</td></tr>
+<tr class="memitem:a2a0714ff272a9a1542ceec2d65901cf4" id="r_a2a0714ff272a9a1542ceec2d65901cf4"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a0714ff272a9a1542ceec2d65901cf4">BANK_TRANSFER</a> = 'bank transfer'</td></tr>
+<tr class="memitem:a4ed6cb5d0e033a1993e1aeecce962e91" id="r_a4ed6cb5d0e033a1993e1aeecce962e91"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ed6cb5d0e033a1993e1aeecce962e91">DONATION_RECEIPT</a> = 'donation receipt'</td></tr>
+<tr class="memitem:a7c6ffe00f4122813f38f9a3f1dbe64da" id="r_a7c6ffe00f4122813f38f9a3f1dbe64da"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c6ffe00f4122813f38f9a3f1dbe64da">INVOICE</a> = 'invoice'</td></tr>
 <tr class="memitem:ad0c7ccd2f8b92a760391d21d0ec7b339" id="r_ad0c7ccd2f8b92a760391d21d0ec7b339"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0c7ccd2f8b92a760391d21d0ec7b339">WARNING</a> = 'This is a starting point only, not a ready-to-send email. Please refine it before use.'</td></tr>
 <tr class="memdesc:ad0c7ccd2f8b92a760391d21d0ec7b339"><td class="mdescLeft">&#160;</td><td class="mdescRight">Warning shown at the start of each template.  <br /></td></tr>
 <tr class="memitem:ad7a70c42987b3086f8699022f05ceb40" id="r_ad7a70c42987b3086f8699022f05ceb40"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7a70c42987b3086f8699022f05ceb40">PAYMENT_SUBSTITUTIONS</a></td></tr>
@@ -175,11 +190,48 @@ Private Attributes</h2></td></tr>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00083">83</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00111">111</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a5b69649decf6497505193f234515ef4c" name="a5b69649decf6497505193f234515ef4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b69649decf6497505193f234515ef4c">&#9670;&#160;</a></span>announcementTemplateName()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">announcementTemplateName </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>$slug</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build the announcement template name for a bulk-transaction slug. </p>
+<p>The slug already carries the transaction type, so only the announcement label is appended.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramtype">string</td><td class="paramname">$slug</td><td>Bulk-transaction slug, e.g. "debit-note-Fees".</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>string </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00077">77</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+
+</div>
+</div>
 <a id="abf15906d75e4db9f610f158204d4c869" name="abf15906d75e4db9f610f158204d4c869"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abf15906d75e4db9f610f158204d4c869">&#9670;&#160;</a></span>generateDefaultTemplates()</h2>
 
@@ -204,9 +256,9 @@ Private Attributes</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>array&lt;string, array{subject: string, contents: string}&gt; </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00096">96</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00139">139</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
-<p class="reference">References <a class="el" href="_email_template_defaults_service_8php_source.html#l00329">getL10N()</a>.</p>
+<p class="reference">References <a class="el" href="_email_template_defaults_service_8php_source.html#l00377">getL10N()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -233,9 +285,9 @@ Here is the call graph for this function:</div>
 <p>Generate two reference templates listing all available substitutions, one with the English and one with the German variable names. </p>
 <dl class="section return"><dt>Returns</dt><dd>array&lt;string, array{subject: string, contents: string}&gt; </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00155">155</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00198">198</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
-<p class="reference">References <a class="el" href="_email_template_defaults_service_8php_source.html#l00329">getL10N()</a>, and <a class="el" href="_email_template_defaults_service_8php_source.html#l00168">substitutionsReferenceTemplate()</a>.</p>
+<p class="reference">References <a class="el" href="_email_template_defaults_service_8php_source.html#l00377">getL10N()</a>, and <a class="el" href="_email_template_defaults_service_8php_source.html#l00216">substitutionsReferenceTemplate()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -274,14 +326,42 @@ Here is the call graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>IL10N </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00329">329</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00377">377</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_email_template_defaults_service_8php_source.html#l00096">generateDefaultTemplates()</a>, and <a class="el" href="_email_template_defaults_service_8php_source.html#l00155">generateSubstitutionsReferenceTemplates()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_email_template_defaults_service_8php_source.html#l00139">generateDefaultTemplates()</a>, and <a class="el" href="_email_template_defaults_service_8php_source.html#l00198">generateSubstitutionsReferenceTemplates()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service_a53aa2143cd195fc72f36069b9b46be28_icgraph.svg" width="364" height="107"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+
+</div>
+</div>
+<a id="a4507ba3f6533aed6cc960e3ec6b357c5" name="a4507ba3f6533aed6cc960e3ec6b357c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4507ba3f6533aed6cc960e3ec6b357c5">&#9670;&#160;</a></span>l10nInjector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">l10nInjector </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>void </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00120">120</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
 </div>
 </div>
@@ -334,9 +414,9 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>string </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00204">204</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00252">252</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_email_template_defaults_service_8php_source.html#l00168">substitutionsReferenceTemplate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_email_template_defaults_service_8php_source.html#l00216">substitutionsReferenceTemplate()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -378,9 +458,9 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>array&lt;string, array&lt;string, list&lt;list&lt;string|GlobalKey|MemberKey&gt;&gt;&gt;&gt; </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00225">225</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00273">273</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_email_template_defaults_service_8php_source.html#l00168">substitutionsReferenceTemplate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_email_template_defaults_service_8php_source.html#l00216">substitutionsReferenceTemplate()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -419,11 +499,11 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>array{subject: string, contents: string} </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00168">168</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00216">216</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
-<p class="reference">References <a class="el" href="_email_template_defaults_service_8php_source.html#l00204">substitution()</a>, and <a class="el" href="_email_template_defaults_service_8php_source.html#l00225">substitutionGroups()</a>.</p>
+<p class="reference">References <a class="el" href="_email_template_defaults_service_8php_source.html#l00252">substitution()</a>, and <a class="el" href="_email_template_defaults_service_8php_source.html#l00273">substitutionGroups()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_email_template_defaults_service_8php_source.html#l00155">generateSubstitutionsReferenceTemplates()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_email_template_defaults_service_8php_source.html#l00198">generateSubstitutionsReferenceTemplates()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -480,11 +560,59 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>array{subject: string, contents: string} </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00349">349</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00397">397</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Field Documentation</h2>
+<a id="a0fb654ac2acfba8ef6bf12dd48b65304" name="a0fb654ac2acfba8ef6bf12dd48b65304"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fb654ac2acfba8ef6bf12dd48b65304">&#9670;&#160;</a></span>ANNOUNCEMENT</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const ANNOUNCEMENT = 'announcement'</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00041">41</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+
+</div>
+</div>
+<a id="a2a0714ff272a9a1542ceec2d65901cf4" name="a2a0714ff272a9a1542ceec2d65901cf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a0714ff272a9a1542ceec2d65901cf4">&#9670;&#160;</a></span>BANK_TRANSFER</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const BANK_TRANSFER = 'bank transfer'</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00047">47</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+
+</div>
+</div>
 <a id="a0f6b1a4229523dd3811a47f6fb9c60c4" name="a0f6b1a4229523dd3811a47f6fb9c60c4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0f6b1a4229523dd3811a47f6fb9c60c4">&#9670;&#160;</a></span>BANK_TRANSFER_ANNOUNCEMENT</h2>
 
@@ -492,16 +620,16 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const BANK_TRANSFER_ANNOUNCEMENT = 'BankTransferAnnouncement'</td>
+          <td class="memname">const BANK_TRANSFER_ANNOUNCEMENT = self::BANK_TRANSFER . ' ' . self::ANNOUNCEMENT</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Template name for bank transfer announcements. </p>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00040">40</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00054">54</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_migrations_test_8php_source.html#l00322">MigrationsTest\testVersion20261031220000()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_migrations_test_8php_source.html#l00323">MigrationsTest\testVersion20261031220000()</a>.</p>
 
 </div>
 </div>
@@ -533,7 +661,31 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment -->
 <p>Additional substitution placeholders for bulk transactions. </p>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00071">71</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00099">99</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+
+</div>
+</div>
+<a id="a665b4e2704661ab04bf29d956c402cee" name="a665b4e2704661ab04bf29d956c402cee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a665b4e2704661ab04bf29d956c402cee">&#9670;&#160;</a></span>DEBIT_NOTE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const DEBIT_NOTE = 'debit note'</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00045">45</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
 </div>
 </div>
@@ -544,16 +696,40 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const DEBIT_NOTE_ANNOUNCEMENT = 'DebitNoteAnnouncement'</td>
+          <td class="memname">const DEBIT_NOTE_ANNOUNCEMENT = self::DEBIT_NOTE . ' ' . self::ANNOUNCEMENT</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Template name for debit note announcements. </p>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00043">43</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00057">57</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_migrations_test_8php_source.html#l00322">MigrationsTest\testVersion20261031220000()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_migrations_test_8php_source.html#l00323">MigrationsTest\testVersion20261031220000()</a>.</p>
+
+</div>
+</div>
+<a id="a4ed6cb5d0e033a1993e1aeecce962e91" name="a4ed6cb5d0e033a1993e1aeecce962e91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ed6cb5d0e033a1993e1aeecce962e91">&#9670;&#160;</a></span>DONATION_RECEIPT</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const DONATION_RECEIPT = 'donation receipt'</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00049">49</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
 </div>
 </div>
@@ -564,16 +740,40 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const DONATION_RECEIPT_NOTIFICATION = 'DonationReceiptNotification'</td>
+          <td class="memname">const DONATION_RECEIPT_NOTIFICATION = self::DONATION_RECEIPT . ' ' . self::NOTIFICATION</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Template name for donation receipt notifications. </p>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00046">46</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00060">60</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_migrations_test_8php_source.html#l00322">MigrationsTest\testVersion20261031220000()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_migrations_test_8php_source.html#l00323">MigrationsTest\testVersion20261031220000()</a>.</p>
+
+</div>
+</div>
+<a id="a7c6ffe00f4122813f38f9a3f1dbe64da" name="a7c6ffe00f4122813f38f9a3f1dbe64da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c6ffe00f4122813f38f9a3f1dbe64da">&#9670;&#160;</a></span>INVOICE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const INVOICE = 'invoice'</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00051">51</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
 </div>
 </div>
@@ -584,16 +784,56 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const INVOICE_NOTIFICATION = 'InvoiceNotification'</td>
+          <td class="memname">const INVOICE_NOTIFICATION = self::INVOICE . ' ' . self::NOTIFICATION</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Template name for invoice notifications. </p>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00052">52</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00063">63</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_migrations_test_8php_source.html#l00322">MigrationsTest\testVersion20261031220000()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_migrations_test_8php_source.html#l00323">MigrationsTest\testVersion20261031220000()</a>.</p>
+
+</div>
+</div>
+<a id="ad1ddd744721f2242675660af73676d30" name="ad1ddd744721f2242675660af73676d30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1ddd744721f2242675660af73676d30">&#9670;&#160;</a></span>LOCALES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const LOCALES = ['en_US', 'de_DE']</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00039">39</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+
+</div>
+</div>
+<a id="a47c870d03dfd289a21cf2d99a1ea6b3d" name="a47c870d03dfd289a21cf2d99a1ea6b3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47c870d03dfd289a21cf2d99a1ea6b3d">&#9670;&#160;</a></span>NOTIFICATION</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const NOTIFICATION = 'notification'</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00043">43</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
 </div>
 </div>
@@ -630,39 +870,23 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment -->
 <p>Substitution placeholders shared by all payment templates. </p>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00058">58</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00086">86</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
 </div>
 </div>
-<a id="a9e58973a58c0b3cb535aa8d419e54881" name="a9e58973a58c0b3cb535aa8d419e54881"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9e58973a58c0b3cb535aa8d419e54881">&#9670;&#160;</a></span>SUBSTITUTIONS_REFERENCE_ENGLISH</h2>
+<a id="a59ac0bb60360c278d86abd855ab3d977" name="a59ac0bb60360c278d86abd855ab3d977"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59ac0bb60360c278d86abd855ab3d977">&#9670;&#160;</a></span>SUBSTITUTIONS_REFERENCE</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const SUBSTITUTIONS_REFERENCE_ENGLISH = 'AllVariables'</td>
+          <td class="memname">const SUBSTITUTIONS_REFERENCE = 'all variables'</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00048">48</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
-
-</div>
-</div>
-<a id="ace6c41ed4bb0c608d5e8da0f37b57071" name="ace6c41ed4bb0c608d5e8da0f37b57071"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ace6c41ed4bb0c608d5e8da0f37b57071">&#9670;&#160;</a></span>SUBSTITUTIONS_REFERENCE_GERMAN</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">const SUBSTITUTIONS_REFERENCE_GERMAN = 'AlleVariablen'</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00049">49</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00065">65</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
 </div>
 </div>
@@ -688,7 +912,7 @@ Here is the caller graph for this function:</div>
 
 <p>Warning shown at the start of each template. </p>
 
-<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00055">55</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_email_template_defaults_service_8php_source.html#l00083">83</a> of file <a class="el" href="_email_template_defaults_service_8php_source.html">EmailTemplateDefaultsService.php</a>.</p>
 
 </div>
 </div>

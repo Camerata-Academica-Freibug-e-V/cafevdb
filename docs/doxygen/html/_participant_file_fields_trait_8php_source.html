@@ -232,7 +232,7 @@ $(function(){initNavTree('_participant_file_fields_trait_8php_source.html','',''
 <div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>      $file = $this-&gt;findEntity(Entities\DatabaseStorageFile::class, $optionValue);</div>
 <div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>      $dbPathName = $file-&gt;getName();</div>
 <div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>      $dbPathInfo = pathinfo($dbPathName);</div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>      $dbFileName = $dbPathInfo[<span class="stringliteral">&#39;basename&#39;</span>];</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>      $dbFileName = $dbPathInfo[<span class="stringliteral">&#39;filename&#39;</span>];</div>
 <div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>      $dbExtension = $dbPathInfo[<span class="stringliteral">&#39;extension&#39;</span>] ?? <span class="keyword">null</span>;</div>
 <div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>      <span class="keywordflow">if</span> (empty($dbExtension)) {</div>
 <div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>        $dbExtension = Util::fileExtensionFromMimeType($file-&gt;getMimeType());</div>

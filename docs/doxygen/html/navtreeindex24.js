@@ -1,5 +1,6 @@
 var NAVTREEINDEX24 =
 {
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_hydrators_1_1_column_hydrator.html#abbecf3a7ef9717b70b68f3f04857c914":[6,0,0,0,8,1,2,2,0,0],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_hydrators_1_1_column_hydrator.html#abbecf3a7ef9717b70b68f3f04857c914":[7,0,0,0,8,1,2,2,0,0],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_database_storage_timestamp_listener.html":[6,0,0,0,8,1,2,3,3],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_listeners_1_1_database_storage_timestamp_listener.html":[7,0,0,0,8,1,2,3,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX24 =
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_mapping_1_1_reserved_word_quote_strategy.html#ab1cbfe2e8d0767c3d4837225279692a7":[6,0,0,0,8,1,2,4,2,3],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_mapping_1_1_reserved_word_quote_strategy.html#ab1cbfe2e8d0767c3d4837225279692a7":[7,0,0,0,8,1,2,4,2,3],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_mapping_1_1_reserved_word_quote_strategy.html#afecd4cb4f58ef5ef9fad86edc2fcff35":[6,0,0,0,8,1,2,4,2,1],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_mapping_1_1_reserved_word_quote_strategy.html#afecd4cb4f58ef5ef9fad86edc2fcff35":[7,0,0,0,8,1,2,4,2,1],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_repositories_1_1_composite_payments_repository.html":[6,0,0,0,8,1,2,5,0]
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_mapping_1_1_reserved_word_quote_strategy.html#afecd4cb4f58ef5ef9fad86edc2fcff35":[7,0,0,0,8,1,2,4,2,1]
 };

@@ -174,6 +174,7 @@ class CacheNotifier
         $intervening = [];
         $blocked = false;
         $lastMoveIndex = $index;
+        $refresh = false;
         for ($next = $index + 1; $oldPath !== null && $next < $count; ++$next) {
           if (isset($consumed[$next])) {
             continue;
@@ -182,6 +183,15 @@ class CacheNotifier
           $sameEntry = $entryId !== null && $later->getEntryId() === $entryId;
           // Legacy outbox rows can only be combined when consecutive.
           $legacyAdjacent = $entryId === null && $later->getEntryId() === null && $next === $lastMoveIndex + 1;
+          if ($sameEntry && $later->getOldPath() === null && $later->getPath() === $path) {
+            // Plain touch of the entry at its current path: the final
+            // reconcile of the chain covers it, so it neither blocks the
+            // chain nor needs a separate operation.
+            $changeIds[] = $later->getId();
+            $consumed[$next] = true;
+            $refresh = true;
+            continue;
+          }
           if (($sameEntry || $legacyAdjacent) && $later->getOldPath() === $path) {
             foreach ($intervening as $other) {
               if ($this->changeOverlapsPath($other, $later->getPath())) {
@@ -216,12 +226,16 @@ class CacheNotifier
         if ($oldPath === $path) {
           $oldPath = null;
         }
-        $operations[] = [$path, $oldPath, $changeIds];
+        $operations[] = [$path, $oldPath, $changeIds, $refresh && $oldPath !== null];
       }
       $operations = $this->orderOperations($operations, $shortId);
-      foreach ($operations as [$path, $oldPath, $changeIds]) {
+      foreach ($operations as [$path, $oldPath, $changeIds, $refresh]) {
         try {
           $this->reconcile($storage, $path, $oldPath);
+          if ($refresh) {
+            // folded touches still need the metadata refresh at the destination
+            $this->reconcile($storage, $path, null);
+          }
         } catch (Throwable $t) {
           $this->logger->error(
             'Unable to update the file cache of storage "' . $shortId . '" for path "' . $path
@@ -269,10 +283,10 @@ class CacheNotifier
    * Order renames such that a rename vacating a path is applied before
    * another rename moving onto that path.
    *
-   * @param array<int, array{0:string, 1:?string, 2:array<int, int>}> $operations
+   * @param array<int, array{0:string, 1:?string, 2:array<int, int>, 3:bool}> $operations
    * @param string $shortId
    *
-   * @return array<int, array{0:string, 1:?string, 2:array<int, int>}>
+   * @return array<int, array{0:string, 1:?string, 2:array<int, int>, 3:bool}>
    */
   private function orderOperations(array $operations, string $shortId): array
   {

@@ -270,7 +270,7 @@ shallower ancestors when needed so new nested paths become visible.</dd>
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#method_orderOperations">orderOperations()</a>
     <span>
-                                &nbsp;: array&lt;int, array{0: string, 1: ?string, 2: array<int,int>}&gt;    </span>
+                                &nbsp;: array&lt;int, array{0: string, 1: ?string, 2: array<int,int>, 3: bool}&gt;    </span>
 </dt>
 <dd>Order renames such that a rename vacating a path is applied before
 another rename moving onto that path.</dd>
@@ -756,9 +756,9 @@ not be applied.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Storage/Database/CacheNotifier.php"><a href="files/lib-storage-database-cachenotifier.html"><abbr title="lib/Storage/Database/CacheNotifier.php">CacheNotifier.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">318</span>
+    <span class="phpdocumentor-element-found-in__line">332</span>
 
-            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.318" class="phpdocumentor-element-found-in__source" data-line="318" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.332" class="phpdocumentor-element-found-in__source" data-line="332" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Whether a change affects a different path in the same subtree. Identical
@@ -814,9 +814,9 @@ paths are not reported as they are handled by re-ordering.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Storage/Database/CacheNotifier.php"><a href="files/lib-storage-database-cachenotifier.html"><abbr title="lib/Storage/Database/CacheNotifier.php">CacheNotifier.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">438</span>
+    <span class="phpdocumentor-element-found-in__line">452</span>
 
-            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.438" class="phpdocumentor-element-found-in__source" data-line="438" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.452" class="phpdocumentor-element-found-in__source" data-line="452" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
     </aside>
 
     
@@ -861,9 +861,9 @@ paths are not reported as they are handled by re-ordering.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Storage/Database/CacheNotifier.php"><a href="files/lib-storage-database-cachenotifier.html"><abbr title="lib/Storage/Database/CacheNotifier.php">CacheNotifier.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">374</span>
+    <span class="phpdocumentor-element-found-in__line">388</span>
 
-            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.374" class="phpdocumentor-element-found-in__source" data-line="374" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.388" class="phpdocumentor-element-found-in__source" data-line="388" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Make sure scans start below a known cache entry. Scan progressively
@@ -915,9 +915,9 @@ shallower ancestors when needed so new nested paths become visible.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Storage/Database/CacheNotifier.php"><a href="files/lib-storage-database-cachenotifier.html"><abbr title="lib/Storage/Database/CacheNotifier.php">CacheNotifier.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">277</span>
+    <span class="phpdocumentor-element-found-in__line">291</span>
 
-            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.277" class="phpdocumentor-element-found-in__source" data-line="277" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.291" class="phpdocumentor-element-found-in__source" data-line="291" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Order renames such that a rename vacating a path is applied before
@@ -925,7 +925,7 @@ another rename moving onto that path.</p>
 
     <code class="phpdocumentor-code phpdocumentor-signature ">
     <span class="phpdocumentor-signature__visibility">private</span>
-                    <span class="phpdocumentor-signature__name">orderOperations</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;int, array{0: string, 1: ?string, 2: array<int,int>}&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$operations</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shortId</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;int, array{0: string, 1: ?string, 2: array<int,int>}&gt;</span></code>
+                    <span class="phpdocumentor-signature__name">orderOperations</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;int, array{0: string, 1: ?string, 2: array<int,int>, 3: bool}&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$operations</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$shortId</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;int, array{0: string, 1: ?string, 2: array<int,int>, 3: bool}&gt;</span></code>
 
     <div class="phpdocumentor-label-line">
         </div>
@@ -935,7 +935,7 @@ another rename moving onto that path.</p>
     <dl class="phpdocumentor-argument-list">
                     <dt class="phpdocumentor-argument-list__entry">
                 <span class="phpdocumentor-argument-list__argument__name">$operations</span>
-                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, array{0: string, 1: ?string, 2: array<int,int>}&gt;</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, array{0: string, 1: ?string, 2: array<int,int>, 3: bool}&gt;</span>
                             </dt>
             <dd class="phpdocumentor-argument-list__definition">
                 
@@ -955,7 +955,7 @@ another rename moving onto that path.</p>
     
             <section>
         <h5 class="phpdocumentor-return-value__heading">Return values</h5>
-        <span class="phpdocumentor-signature__response_type">array&lt;int, array{0: string, 1: ?string, 2: array<int,int>}&gt;</span>
+        <span class="phpdocumentor-signature__response_type">array&lt;int, array{0: string, 1: ?string, 2: array<int,int>, 3: bool}&gt;</span>
             </section>
 
 </article>
@@ -1041,9 +1041,9 @@ operations succeed.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Storage/Database/CacheNotifier.php"><a href="files/lib-storage-database-cachenotifier.html"><abbr title="lib/Storage/Database/CacheNotifier.php">CacheNotifier.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">338</span>
+    <span class="phpdocumentor-element-found-in__line">352</span>
 
-            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.338" class="phpdocumentor-element-found-in__source" data-line="338" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.352" class="phpdocumentor-element-found-in__source" data-line="352" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
     </aside>
 
     
@@ -1100,9 +1100,9 @@ operations succeed.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Storage/Database/CacheNotifier.php"><a href="files/lib-storage-database-cachenotifier.html"><abbr title="lib/Storage/Database/CacheNotifier.php">CacheNotifier.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">413</span>
+    <span class="phpdocumentor-element-found-in__line">427</span>
 
-            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.413" class="phpdocumentor-element-found-in__source" data-line="413" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.427" class="phpdocumentor-element-found-in__source" data-line="427" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Nextcloud&#039;s scanner reuses the cached size and etag of an entry if its
@@ -1157,9 +1157,9 @@ explicitly and propagate the size difference to the ancestors.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Storage/Database/CacheNotifier.php"><a href="files/lib-storage-database-cachenotifier.html"><abbr title="lib/Storage/Database/CacheNotifier.php">CacheNotifier.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">448</span>
+    <span class="phpdocumentor-element-found-in__line">462</span>
 
-            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.448" class="phpdocumentor-element-found-in__source" data-line="448" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Storage-Database-CacheNotifier.html#source-view.462" class="phpdocumentor-element-found-in__source" data-line="462" data-modal="source-view" data-src="files/lib/Storage/Database/CacheNotifier.php.txt"></a>
     </aside>
 
     

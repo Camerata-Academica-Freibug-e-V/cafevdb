@@ -46,7 +46,7 @@ var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer =
     [ "messageDraftId", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#ad898ece7f3ae7d21feaedaef97802604", null ],
     [ "messageIdFromOutBoxSubFolder", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#a4c011d39b66793b8969a1a66e8a74cb6", null ],
     [ "messageText", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#a016db532796f0e82eb53352cd95baf70", null ],
-    [ "normalizeTemplateName", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#a28c3e766ec95a8d1201a7dc1c857b0b3", null ],
+    [ "normalizeTemplateName", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#a6953e7ba641ff26bbf35456fc9344e56", null ],
     [ "outBoxSubFolderFromMessageId", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#a01fa63e084ed727e9a7e0eb0bc2bbba5", null ],
     [ "recordMessageDiagnostics", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#a91e639d9817255254574e35ba821deab", null ],
     [ "rememberTemporaryFile", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_email_form_1_1_composer.html#aff3752314b3d46511ec4a1df2e4f41c0", null ],

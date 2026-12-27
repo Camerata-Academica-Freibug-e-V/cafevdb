@@ -132,8 +132,6 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Data Fields</h2></td></tr>
 <tr class="memitem:a34133bdfd50d32a2e1c54b2c2f8a5a9e" id="r_a34133bdfd50d32a2e1c54b2c2f8a5a9e"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34133bdfd50d32a2e1c54b2c2f8a5a9e">BANK_TRANSFER_SUBMISSION_DEADLINE</a> = 1</td></tr>
-<tr class="memitem:aba56337a54b223f49d653c7eca53fa10" id="r_aba56337a54b223f49d653c7eca53fa10"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba56337a54b223f49d653c7eca53fa10">TRANSACTION_TYPE_DEBIT_NOTE</a> = EnumSepaTransaction::DEBIT_NOTE-&gt;value</td></tr>
-<tr class="memitem:aaad07d34b41b98bae90087fa64b1cb34" id="r_aaad07d34b41b98bae90087fa64b1cb34"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaad07d34b41b98bae90087fa64b1cb34">TRANSACTION_TYPE_BANK_TRANSFER</a> = EnumSepaTransaction::BANK_TRANSFER-&gt;value</td></tr>
 <tr class="memitem:a03d14a968c347457dd2958170f4e6e56" id="r_a03d14a968c347457dd2958170f4e6e56"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a03d14a968c347457dd2958170f4e6e56">BALANCING_ITEMS_EXPORTERS</a></td></tr>
 <tr class="memitem:a1d544acdc7a604af5f3b2493222468ea" id="r_a1d544acdc7a604af5f3b2493222468ea"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d544acdc7a604af5f3b2493222468ea">EXPORT_SERVICE_ALIAS</a> = 'export:bank-bulk-transaction:'</td></tr>
 <tr class="memitem:a0d47cdb1526ca72a3635d1becf6027c6" id="r_a0d47cdb1526ca72a3635d1becf6027c6"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d47cdb1526ca72a3635d1becf6027c6">EXPORT_BALANCING_ITEMS_SERVICE_ALIAS</a> = self::EXPORT_SERVICE_ALIAS . 'balancing-items:'</td></tr>
@@ -145,6 +143,8 @@ Data Fields</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
+<tr class="memitem:aba56337a54b223f49d653c7eca53fa10" id="r_aba56337a54b223f49d653c7eca53fa10"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba56337a54b223f49d653c7eca53fa10">TRANSACTION_TYPE_DEBIT_NOTE</a> = 'debit-note'</td></tr>
+<tr class="memitem:aaad07d34b41b98bae90087fa64b1cb34" id="r_aaad07d34b41b98bae90087fa64b1cb34"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaad07d34b41b98bae90087fa64b1cb34">TRANSACTION_TYPE_BANK_TRANSFER</a> = 'bank-transfer'</td></tr>
 <tr class="memitem:a26b27cbaeeb27e44dad4a71b252a18e5" id="r_a26b27cbaeeb27e44dad4a71b252a18e5"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a26b27cbaeeb27e44dad4a71b252a18e5">SUBMISSION_EVENT</a> = 'submissionEvent'</td></tr>
 <tr class="memitem:af554f18f2a8d22c5c5d028b48928c37e" id="r_af554f18f2a8d22c5c5d028b48928c37e"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af554f18f2a8d22c5c5d028b48928c37e">SUBMISSION_TASK</a> = 'submisisonTask'</td></tr>
 <tr class="memitem:ad6de66964373d44cfc5e58e585fa3b42" id="r_ad6de66964373d44cfc5e58e585fa3b42"><td class="memItemLeft" align="right" valign="top">const&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6de66964373d44cfc5e58e585fa3b42">DUE_EVENT</a> = 'dueEvent'</td></tr>
@@ -471,9 +471,9 @@ Private Attributes</h2></td></tr>
 </dl>
 <p>\DatabaseException </p>
 
-<p class="definition">Definition at line <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00773">773</a> of file <a class="el" href="_sepa_bulk_transaction_service_8php_source.html">SepaBulkTransactionService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00774">774</a> of file <a class="el" href="_sepa_bulk_transaction_service_8php_source.html">SepaBulkTransactionService.php</a>.</p>
 
-<p class="reference">References <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00754">restoreCalendarObjects()</a>, and <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00718">stashCalendarObjects()</a>.</p>
+<p class="reference">References <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00755">restoreCalendarObjects()</a>, and <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00719">stashCalendarObjects()</a>.</p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -505,9 +505,9 @@ Here is the call graph for this function:</div>
 <dl class="section return"><dt>Returns</dt><dd>void</dd></dl>
 <dl class="section see"><dt>See also</dt><dd>stashCalendarObjects() </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00754">754</a> of file <a class="el" href="_sepa_bulk_transaction_service_8php_source.html">SepaBulkTransactionService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00755">755</a> of file <a class="el" href="_sepa_bulk_transaction_service_8php_source.html">SepaBulkTransactionService.php</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00773">removeBulkTransaction()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00774">removeBulkTransaction()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -553,9 +553,9 @@ Here is the caller graph for this function:</div>
 </div><!-- fragment --></dd></dl>
 <dl class="section see"><dt>See also</dt><dd>CALENDAR_EVENTS </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00718">718</a> of file <a class="el" href="_sepa_bulk_transaction_service_8php_source.html">SepaBulkTransactionService.php</a>.</p>
+<p class="definition">Definition at line <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00719">719</a> of file <a class="el" href="_sepa_bulk_transaction_service_8php_source.html">SepaBulkTransactionService.php</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00773">removeBulkTransaction()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00774">removeBulkTransaction()</a>.</p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -837,11 +837,19 @@ Here is the caller graph for this function:</div>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const TRANSACTION_TYPE_BANK_TRANSFER = EnumSepaTransaction::BANK_TRANSFER-&gt;value</td>
+          <td class="memname">const TRANSACTION_TYPE_BANK_TRANSFER = 'bank-transfer'</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00088">88</a> of file <a class="el" href="_sepa_bulk_transaction_service_8php_source.html">SepaBulkTransactionService.php</a>.</p>
@@ -853,11 +861,19 @@ Here is the caller graph for this function:</div>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const TRANSACTION_TYPE_DEBIT_NOTE = EnumSepaTransaction::DEBIT_NOTE-&gt;value</td>
+          <td class="memname">const TRANSACTION_TYPE_DEBIT_NOTE = 'debit-note'</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p class="definition">Definition at line <a class="el" href="_sepa_bulk_transaction_service_8php_source.html#l00087">87</a> of file <a class="el" href="_sepa_bulk_transaction_service_8php_source.html">SepaBulkTransactionService.php</a>.</p>

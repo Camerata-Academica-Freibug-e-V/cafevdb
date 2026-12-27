@@ -1,5 +1,10 @@
 var NAVTREEINDEX46 =
 {
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a5c2fb19d078f1905ecd5988d7add2c9b":[6,0,0,0,21,0,4,34],
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a5c2fb19d078f1905ecd5988d7add2c9b":[7,0,0,0,22,0,4,34],
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a5cd6c51091e975eac8d3c4a57160c8a0":[6,0,0,0,21,0,4,19],
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a5cd6c51091e975eac8d3c4a57160c8a0":[7,0,0,0,22,0,4,19],
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a5dfe312b58b1d4f0dddbe0d1cf96fa2e":[6,0,0,0,21,0,4,9],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a5dfe312b58b1d4f0dddbe0d1cf96fa2e":[7,0,0,0,22,0,4,9],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a5f42b9146bcd5e088f0fbcde2f30ca07":[6,0,0,0,21,0,4,20],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_debit_mandates_storage.html#a5f42b9146bcd5e088f0fbcde2f30ca07":[7,0,0,0,22,0,4,20],
@@ -244,10 +249,5 @@ var NAVTREEINDEX46 =
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html#a5cd6c51091e975eac8d3c4a57160c8a0":[6,0,0,0,21,0,9,20],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html#a5cd6c51091e975eac8d3c4a57160c8a0":[7,0,0,0,22,0,9,20],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html#a5dfe312b58b1d4f0dddbe0d1cf96fa2e":[6,0,0,0,21,0,9,8],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html#a5dfe312b58b1d4f0dddbe0d1cf96fa2e":[7,0,0,0,22,0,9,8],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html#a5f42b9146bcd5e088f0fbcde2f30ca07":[6,0,0,0,21,0,9,21],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html#a5f42b9146bcd5e088f0fbcde2f30ca07":[7,0,0,0,22,0,9,21],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html#a61376e0a39cf487bb169d02e86d5239a":[6,0,0,0,21,0,9,34],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html#a61376e0a39cf487bb169d02e86d5239a":[7,0,0,0,22,0,9,34],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html#a6adbf5f98e24ede0698c3c8cabf43067":[6,0,0,0,21,0,9,41]
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_storage_1_1_database_1_1_invoices_storage.html#a5dfe312b58b1d4f0dddbe0d1cf96fa2e":[7,0,0,0,22,0,9,8]
 };

@@ -1,9 +1,11 @@
 var class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service =
 [
     [ "__construct", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#ad4d9dfe31c2bb4ea04c1025551727395", null ],
+    [ "announcementTemplateName", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#a5b69649decf6497505193f234515ef4c", null ],
     [ "generateDefaultTemplates", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#abf15906d75e4db9f610f158204d4c869", null ],
     [ "generateSubstitutionsReferenceTemplates", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#ae913102b6771bb9be4f1b7e011195955", null ],
     [ "getL10N", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#a53aa2143cd195fc72f36069b9b46be28", null ],
+    [ "l10nInjector", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#a4507ba3f6533aed6cc960e3ec6b357c5", null ],
     [ "substitution", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#a8423e30ac2557282042b4cd4ac322da7", null ],
     [ "substitutionGroups", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#aac6e7604dfae7f6a047e5629ce0aa8a3", null ],
     [ "substitutionsReferenceTemplate", "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_email_template_defaults_service.html#a9718c44578deb3fbf601ae726edfd75e", null ],

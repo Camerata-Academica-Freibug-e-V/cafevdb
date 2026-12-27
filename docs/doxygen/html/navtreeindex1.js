@@ -79,6 +79,7 @@ var NAVTREEINDEX1 =
 "_email_form_recipients_filter_snapshot_response_test_8php_source.html":[8,0,2,0,2,3,0,17],
 "_email_template_8php_source.html":[8,0,0,8,1,2,0,11],
 "_email_template_defaults_service_8php_source.html":[8,0,0,20,24],
+"_email_template_defaults_service_test_8php_source.html":[8,0,2,0,2,11,16],
 "_email_templates_repository_8php_source.html":[8,0,0,8,1,2,5,6],
 "_email_validation_response_8php_source.html":[8,0,0,6,0,27],
 "_email_validation_response_d_t_o_test_8php_source.html":[8,0,2,0,2,3,0,18],
@@ -99,7 +100,7 @@ var NAVTREEINDEX1 =
 "_encryption_key_exception_8php_source.html":[8,0,0,12,24],
 "_encryption_service_8php_source.html":[8,0,0,20,25],
 "_encryption_service_bound_8php_source.html":[8,0,0,11,4],
-"_encryption_service_test_8php_source.html":[8,0,2,0,2,11,16],
+"_encryption_service_test_8php_source.html":[8,0,2,0,2,11,17],
 "_enduser_notification_exception_8php_source.html":[8,0,0,12,25],
 "_enduser_notification_exception_test_8php_source.html":[8,0,2,0,2,14,3,1],
 "_ensure_entity_trait_8php_source.html":[8,0,0,23,3],
@@ -192,8 +193,8 @@ var NAVTREEINDEX1 =
 "_event_times_8php_source.html":[8,0,0,20,1,7],
 "_events_2_project_event_8php_source.html":[8,0,0,11,20],
 "_events_service_8php_source.html":[8,0,0,20,27],
-"_events_service_calendar_change_set_test_8php_source.html":[8,0,2,0,2,11,17],
-"_events_service_test_8php_source.html":[8,0,2,0,2,11,18],
+"_events_service_calendar_change_set_test_8php_source.html":[8,0,2,0,2,11,18],
+"_events_service_test_8php_source.html":[8,0,2,0,2,11,19],
 "_exception_8php_source.html":[8,0,0,12,27],
 "_exception_middleware_8php_source.html":[8,0,0,16,3],
 "_executive_board_8php_source.html":[8,0,0,4,6],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "_gnu_cash_bulk_transaction_balancing_items_exporter_8php_source.html":[8,0,0,20,2,8],
 "_gnu_cash_commodity_8php_source.html":[8,0,0,8,1,2,0,23],
 "_gnu_cash_connector_service_8php_source.html":[8,0,0,20,2,9],
-"_gnu_cash_connector_service_test_8php_source.html":[8,0,2,0,2,11,1,4],
-"_gnu_cash_database_service_8php_source.html":[8,0,0,20,2,10]
+"_gnu_cash_connector_service_test_8php_source.html":[8,0,2,0,2,11,1,4]
 };

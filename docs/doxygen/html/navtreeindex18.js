@@ -1,5 +1,6 @@
 var NAVTREEINDEX18 =
 {
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice_item.html#aba11e961f6245a2985b8267f07eef77b":[6,0,0,0,8,1,2,0,32,3],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice_item.html#aba11e961f6245a2985b8267f07eef77b":[7,0,0,0,8,1,2,0,32,3],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice_item.html#acc6bc51a5fd5b725e81e144243675369":[6,0,0,0,8,1,2,0,32,23],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_invoice_item.html#acc6bc51a5fd5b725e81e144243675369":[7,0,0,0,8,1,2,0,32,23],
@@ -248,6 +249,5 @@ var NAVTREEINDEX18 =
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#add9856818e0644c7c822ef37b80cf1b5":[6,0,0,0,8,1,2,0,35,25],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#add9856818e0644c7c822ef37b80cf1b5":[7,0,0,0,8,1,2,0,35,25],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#ae2becd97351e58291e8694f84a4d5ee3":[6,0,0,0,8,1,2,0,35,93],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#ae2becd97351e58291e8694f84a4d5ee3":[7,0,0,0,8,1,2,0,35,93],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#ae8d8c6baf83b3e602ac4fcb4620f2dad":[6,0,0,0,8,1,2,0,35,37]
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_musician.html#ae2becd97351e58291e8694f84a4d5ee3":[7,0,0,0,8,1,2,0,35,93]
 };

@@ -140,8 +140,8 @@ $(function(){initNavTree('_sepa_bulk_transaction_service_8php_source.html','',''
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span></div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>  <span class="keyword">public</span> <span class="keyword">const</span> DEBIT_NOTE_SUBMISSION_EXTRA_WORKING_DAYS = 1;</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>  <span class="keyword">public</span> <span class="keyword">const</span> TRANSACTION_TYPE_DEBIT_NOTE = EnumSepaTransaction::DEBIT_NOTE-&gt;value;</div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  <span class="keyword">public</span> <span class="keyword">const</span> TRANSACTION_TYPE_BANK_TRANSFER = EnumSepaTransaction::BANK_TRANSFER-&gt;value;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>  <span class="keyword">private</span> <span class="keyword">const</span> TRANSACTION_TYPE_DEBIT_NOTE = <span class="stringliteral">&#39;debit-note&#39;</span>;</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>  <span class="keyword">private</span> <span class="keyword">const</span> TRANSACTION_TYPE_BANK_TRANSFER = <span class="stringliteral">&#39;bank-transfer&#39;</span>;</div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span> </div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>  <span class="keyword">private</span> <span class="keyword">const</span> SUBMISSION_EVENT = <span class="stringliteral">&#39;submissionEvent&#39;</span>;</div>
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>  <span class="keyword">private</span> <span class="keyword">const</span> SUBMISSION_TASK = <span class="stringliteral">&#39;submisisonTask&#39;</span>;</div>
@@ -464,7 +464,7 @@ $(function(){initNavTree('_sepa_bulk_transaction_service_8php_source.html','',''
 <div class="line"><a id="l00484" name="l00484"></a><span class="lineno">  484</span>    <span class="keywordflow">if</span> ($transaction instanceof <a class="code hl_namespace" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_cloud_1_1_entities.html">Entities</a>\<a class="code hl_class" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_sepa_bank_transfer.html">SepaBankTransfer</a>) {</div>
 <div class="line"><a id="l00485" name="l00485"></a><span class="lineno">  485</span>      <span class="keywordflow">return</span> self::TRANSACTION_TYPE_BANK_TRANSFER;</div>
 <div class="line"><a id="l00486" name="l00486"></a><span class="lineno">  486</span>    }</div>
-<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span>    $slugParts = [ self::TRANSACTION_TYPE_DEBIT_NOTE =&gt; true ];</div>
+<div class="line"><a id="l00487" name="l00487"></a><span class="lineno">  487</span>    $slugParts = [];</div>
 <div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span> </div>
 <div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span>    $filterState = $this-&gt;disableFilter(EntityManager::SOFT_DELETEABLE_FILTER);</div>
 <div class="line"><a id="l00490" name="l00490"></a><span class="lineno">  490</span></div>
@@ -479,469 +479,470 @@ $(function(){initNavTree('_sepa_bulk_transaction_service_8php_source.html','',''
 <div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>        } <span class="keywordflow">else</span> {</div>
 <div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>          $optionSlug = $field-&gt;getName();</div>
 <div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>        }</div>
-<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>        $slugParts[$optionSlug] = <span class="keyword">true</span>;</div>
+<div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span>        $slugParts[] = $optionSlug;</div>
 <div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>      }</div>
 <div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>    }</div>
 <div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span> </div>
 <div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span>    $filterState &amp;&amp; $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a16b8435fe1253f9b38af865a4f71443d">enableFilter</a>(EntityManager::SOFT_DELETEABLE_FILTER);</div>
 <div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span> </div>
-<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>    $slugParts = array_keys($slugParts);</div>
-<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#aa2c090f15ee2bc4eb276cbb84b839c45">count</a>($slugParts) &gt; 2) {</div>
-<div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>      <span class="keywordflow">return</span> $slugParts[0];</div>
+<div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>    $slugParts = array_unique($slugParts);</div>
+<div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span>    <span class="keywordflow">if</span> (<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#aa2c090f15ee2bc4eb276cbb84b839c45">count</a>($slugParts) &gt; 1) {</div>
+<div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>      <span class="keywordflow">return</span> self::TRANSACTION_TYPE_DEBIT_NOTE;</div>
 <div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span>      <span class="keywordflow">return</span> implode(<span class="charliteral">&#39;-&#39;</span>, $slugParts);</div>
-<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span>    }</div>
-<div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span>  }</div>
-<div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span></div>
-<div class="line"><a id="l00538" name="l00538"></a><span class="lineno">  538</span>  <span class="keyword">public</span> <span class="keyword">function</span> generateProjectPayments(</div>
-<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>    Entities\ProjectParticipant $participant,</div>
-<div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span>    array $receivableOptions,</div>
-<div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span>    ?\DateTimeInterface $transactionDueDate = <span class="keyword">null</span>,</div>
-<div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span>  ): Entities\CompositePayment {</div>
-<div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span>    $payments = new ArrayCollection();</div>
-<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span>    $totalAmount = MonetaryNumberType::zero();</div>
-<div class="line"><a id="l00545" name="l00545"></a><span class="lineno">  545</span>    $project = $participant-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a5cb158509764d3c0103ece1443f4ee12">getProject</a>();</div>
-<div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span>    $musician = $participant-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#aabfc34e2707f9ad109ef4ce93abdf56f">getMusician</a>();</div>
-<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span></div>
-<div class="line"><a id="l00549" name="l00549"></a><span class="lineno">  549</span>    $compositePayment = (<span class="keyword">new</span> Entities\CompositePayment)</div>
-<div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span>      -&gt;setProjectParticipant($participant)</div>
-<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span>      -&gt;setProjectPayments($payments)</div>
-<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span>      -&gt;setAmount($totalAmount)</div>
-<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span>      -&gt;setSubject(<span class="stringliteral">&#39;&#39;</span>);</div>
-<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span> </div>
-<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span>    <span class="keywordflow">if</span> (empty($receivableOptions)) {</div>
-<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>      <span class="keywordflow">return</span> $compositePayment;</div>
-<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>    }</div>
-<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span></div>
-<div class="line"><a id="l00560" name="l00560"></a><span class="lineno">  560</span>    <span class="keywordflow">foreach</span> ($receivableOptions as $receivableOption) {</div>
-<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>      <span class="keywordflow">if</span> ($project != $receivableOption-&gt;getField()-&gt;getProject()) {</div>
-<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span>        <span class="keywordflow">throw</span> <span class="keyword">new</span> RuntimeException(</div>
-<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span>          $this-&gt;l-&gt;t(<span class="stringliteral">&#39;Refusing to generate payments for mismatching projects, current is &quot;%s&quot;, but the receivable belongs to project &quot;%s&quot;.&#39;</span>, [</div>
-<div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span>            $project-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html#a3d0963e68bb313b163a73f2803c64600">getName</a>(),</div>
-<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>            $receivableOption-&gt;getField()-&gt;getProject()-&gt;getName(),</div>
-<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>          ]));</div>
-<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>      }</div>
-<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>      $receivableDueDate = $receivableOption-&gt;getField()-&gt;getDueDate();</div>
-<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>      $depositDueDate = $receivableOption-&gt;getField()-&gt;getDepositDueDate();</div>
-<div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span>      <span class="keywordflow">foreach</span> ($receivableOption-&gt;getMusicianFieldData($musician) as $receivable) {</div>
-<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>        $paidAmount = $receivable-&gt;amountPaid();</div>
-<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>        $payableAmount = $receivable-&gt;amountPayable();</div>
-<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>        $depositAmount = $receivable-&gt;depositAmount() ?? MonetaryNumberType::zero();</div>
-<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>        <span class="keywordflow">if</span> ($payableAmount-&gt;sign() * $depositAmount-&gt;sign() &lt; 0) {</div>
-<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>          <span class="keywordflow">throw</span> <span class="keyword">new</span> RuntimeException(</div>
-<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>            $this-&gt;l-&gt;t(</div>
-<div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span>              <span class="stringliteral">&#39;Payable amount &quot;%1$s&quot; and deposit amount &quot;%2$s&quot; should have the compatible signs.&#39;</span>, [</div>
-<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>                $payableAmount-&gt;toDecimal(2), $depositAmount-&gt;toDecimal(2),</div>
-<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>              ]));</div>
-<div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>        }</div>
-<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>        <span class="keywordflow">if</span> (!empty($transactionDueDate) &amp;&amp; !empty($receivableDueDate)) {</div>
-<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span>          <span class="keywordflow">if</span> ($payableAmount-&gt;gt(0)) {</div>
-<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>            <span class="comment">// debit note</span></div>
-<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>            <span class="keywordflow">if</span> ($receivableDueDate &lt;= $transactionDueDate) {</div>
-<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>              <span class="comment">// past due-date, just keep billing the entire amount</span></div>
-<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>            } elseif ($depositDueDate &lt;= $transactionDueDate) {</div>
-<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span>              <span class="comment">// past deposit-due date, charge the deposit</span></div>
-<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>              $payableAmount = $depositAmount;</div>
-<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span>            } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>              <span class="comment">// too early, just don&#39;t charge anything</span></div>
-<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span>              $payableAmount-&gt;assign(0);</div>
-<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span>              $this-&gt;logInfo(<span class="stringliteral">&#39;NOT YET DUE; DOING NOTHING&#39;</span>);</div>
-<div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span>            }</div>
-<div class="line"><a id="l00595" name="l00595"></a><span class="lineno">  595</span>          } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00596" name="l00596"></a><span class="lineno">  596</span>            <span class="comment">// bank transfer</span></div>
-<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span>            <span class="keywordflow">if</span> ($transactionDueDate &lt;= $depositDueDate) {</div>
-<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>              <span class="comment">// early payment, only up to deposit</span></div>
-<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span>              $payableAmount = $depositAmount;</div>
-<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>            } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>              <span class="comment">// just transfer anything, i.e. keep the amount as is</span></div>
-<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>            }</div>
-<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>          }</div>
-<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>        }</div>
-<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>        $debitAmount = $payableAmount-&gt;sub($paidAmount)-&gt;round(2);</div>
-<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>        <span class="keywordflow">if</span> ($debitAmount-&gt;eq(0)) {</div>
-<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>          <span class="comment">// No need to debit empty amounts</span></div>
-<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>          <span class="comment">// @todo Perhaps empty amounts should also be recorded.</span></div>
-<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>          <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span>        }</div>
-<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>        $this-&gt;logInfo(<span class="stringliteral">&#39;RECEIVABLE FIELD ID &#39;</span> . $receivable-&gt;getField()-&gt;getId());</div>
-<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>        $this-&gt;logInfo(<span class="stringliteral">&#39;RECEIVABLE FIELD MULTIPLICITY &#39;</span> . $receivable-&gt;getField()-&gt;getMultiplicity()-&gt;value);</div>
-<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>        $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a13fbc3af716e8535e5312b3e1c088eb3">refreshEntity</a>($receivable-&gt;getField());</div>
-<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>        $this-&gt;logInfo(<span class="stringliteral">&#39;RECEIVABLE FIELD NAME &#39;</span> . $receivable-&gt;getField()-&gt;getName());</div>
-<div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span>        $payment = (<span class="keyword">new</span> Entities\ProjectPayment)</div>
-<div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span>                 -&gt;setProject($project)</div>
-<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>                 -&gt;setMusician($musician)</div>
-<div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span>                 -&gt;setReceivable($receivable)</div>
-<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>                 -&gt;setReceivableOption($receivableOption)</div>
-<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>                 -&gt;setAmount($debitAmount)</div>
-<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>                 -&gt;setCompositePayment($compositePayment)</div>
-<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>                 -&gt;setSubject($receivable-&gt;paymentReference())</div>
-<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>                 -&gt;setIsDonation(<span class="keyword">false</span>)</div>
-<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>          ;</div>
-<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span> </div>
-<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>        $payments-&gt;add($payment);</div>
-<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>        $totalAmount-&gt;addEq($debitAmount);</div>
-<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>      }</div>
-<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span>    }</div>
-<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span> </div>
-<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span>    $compositePayment</div>
-<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>      -&gt;setAmount($totalAmount)</div>
-<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>      -&gt;updateSubject(</div>
-<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>        maxLength: FinanceService::SEPA_PURPOSE_LENGTH,</div>
-<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>        transliterate: fn($x) =&gt; $this-&gt;sepaTransliterator-&gt;translit($x),</div>
-<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>      );</div>
-<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span> </div>
-<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>    <span class="keywordflow">return</span> $compositePayment;</div>
-<div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span>  }</div>
-<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span></div>
-<div class="line"><a id="l00656" name="l00656"></a><span class="lineno">  656</span>  <span class="keyword">public</span> <span class="keyword">function</span> getCalendarObjects(</div>
-<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>    Entities\SepaBulkTransaction $bulkTransaction,</div>
-<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>  ):array {</div>
-<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>    <span class="comment">// Undoing calendar entry deletion would be a bit hard ... so just</span></div>
-<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span>    <span class="comment">// delete them after we have successfully removed the bulk-transaction.</span></div>
-<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span>    $calendarObjects = [</div>
-<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span>      <span class="stringliteral">&#39;submission&#39;</span> =&gt; [</div>
-<div class="line"><a id="l00663" name="l00663"></a><span class="lineno">  663</span>        <span class="stringliteral">&#39;event&#39;</span> =&gt; [</div>
-<div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span>          <span class="stringliteral">&#39;uri&#39;</span> =&gt; $bulkTransaction-&gt;getSubmissionEventUri(),</div>
-<div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span>          <span class="stringliteral">&#39;uid&#39;</span> =&gt; $bulkTransaction-&gt;getSubmissionEventUid(),</div>
-<div class="line"><a id="l00666" name="l00666"></a><span class="lineno">  666</span>        ],</div>
-<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span>        <span class="stringliteral">&#39;task&#39;</span> =&gt; [</div>
-<div class="line"><a id="l00668" name="l00668"></a><span class="lineno">  668</span>          <span class="stringliteral">&#39;uri&#39;</span> =&gt; $bulkTransaction-&gt;getSubmissionTaskUri(),</div>
-<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span>          <span class="stringliteral">&#39;uid&#39;</span> =&gt; $bulkTransaction-&gt;getSubmissionTaskUid(),</div>
-<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>        ],</div>
-<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>      ],</div>
-<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>      <span class="stringliteral">&#39;due&#39;</span> =&gt; [</div>
-<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>        <span class="stringliteral">&#39;event&#39;</span> =&gt; [</div>
-<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>          <span class="stringliteral">&#39;uri&#39;</span> =&gt; $bulkTransaction-&gt;getDueEventUri(),</div>
-<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>          <span class="stringliteral">&#39;uid&#39;</span> =&gt; $bulkTransaction-&gt;getDueEventUid(),</div>
-<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span>        ],</div>
-<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span>      ],</div>
-<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span>    ];</div>
-<div class="line"><a id="l00679" name="l00679"></a><span class="lineno">  679</span> </div>
-<div class="line"><a id="l00680" name="l00680"></a><span class="lineno">  680</span>    <span class="keywordflow">if</span> ($bulkTransaction instanceof Entities\SepaDebitNote) {</div>
-<div class="line"><a id="l00682" name="l00682"></a><span class="lineno">  682</span>      $calendarObjects[<span class="stringliteral">&#39;preNotification&#39;</span>] = [</div>
-<div class="line"><a id="l00683" name="l00683"></a><span class="lineno">  683</span>        <span class="stringliteral">&#39;event&#39;</span> =&gt; [</div>
-<div class="line"><a id="l00684" name="l00684"></a><span class="lineno">  684</span>          <span class="stringliteral">&#39;uri&#39;</span> =&gt; $bulkTransaction-&gt;getPreNotificationEventUri(),</div>
-<div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span>          <span class="stringliteral">&#39;uid&#39;</span> =&gt; $bulkTransaction-&gt;getPreNotificationEventUid(),</div>
-<div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span>        ],</div>
-<div class="line"><a id="l00687" name="l00687"></a><span class="lineno">  687</span>        <span class="stringliteral">&#39;task&#39;</span> =&gt; [</div>
-<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span>          <span class="stringliteral">&#39;uri&#39;</span> =&gt; $bulkTransaction-&gt;getPreNotificationTaskUri(),</div>
-<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span>          <span class="stringliteral">&#39;uid&#39;</span> =&gt; $bulkTransaction-&gt;getPreNotificationTaskUid(),</div>
-<div class="line"><a id="l00690" name="l00690"></a><span class="lineno">  690</span>        ]</div>
-<div class="line"><a id="l00691" name="l00691"></a><span class="lineno">  691</span>      ];</div>
-<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span>    }</div>
-<div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span>    <span class="keywordflow">return</span> $calendarObjects;</div>
-<div class="line"><a id="l00694" name="l00694"></a><span class="lineno">  694</span>  }</div>
-<div class="line"><a id="l00695" name="l00695"></a><span class="lineno">  695</span></div>
-<div class="line"><a id="l00717" name="l00717"></a><span class="lineno">  717</span>  <span class="keyword">public</span> <span class="keyword">function</span> stashCalendarObjects(Entities\SepaBulkTransaction $bulkTransaction, ?array $only = <span class="keyword">null</span>):array</div>
-<div class="foldopen" id="foldopen00718" data-start="{" data-end="}">
-<div class="line"><a id="l00718" name="l00718"></a><span class="lineno"><a class="line" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a8a85d3ae55e994be5e0e98756465e81f">  718</a></span>  {</div>
-<div class="line"><a id="l00719" name="l00719"></a><span class="lineno">  719</span>    $calendarIds = $this-&gt;getCalendarObjects($bulkTransaction);</div>
-<div class="line"><a id="l00720" name="l00720"></a><span class="lineno">  720</span> </div>
-<div class="line"><a id="l00721" name="l00721"></a><span class="lineno">  721</span>    <span class="comment">// $this-&gt;logInfo(&#39;CALIDS &#39; . print_r($calendarIds, true));</span></div>
-<div class="line"><a id="l00722" name="l00722"></a><span class="lineno">  722</span> </div>
-<div class="line"><a id="l00723" name="l00723"></a><span class="lineno">  723</span>    <span class="keywordflow">if</span> ($only === <span class="keyword">null</span>) {</div>
-<div class="line"><a id="l00724" name="l00724"></a><span class="lineno">  724</span>      $only = array_keys($calendarIds);</div>
-<div class="line"><a id="l00725" name="l00725"></a><span class="lineno">  725</span>    } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00726" name="l00726"></a><span class="lineno">  726</span>      $only = array_intersect($only, array_keys($calendarIds));</div>
-<div class="line"><a id="l00727" name="l00727"></a><span class="lineno">  727</span>    }</div>
-<div class="line"><a id="l00728" name="l00728"></a><span class="lineno">  728</span> </div>
-<div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span>    $calendarObjects = [];</div>
-<div class="line"><a id="l00730" name="l00730"></a><span class="lineno">  730</span>    <span class="keywordflow">foreach</span> ($only as $eventKind) {</div>
-<div class="line"><a id="l00731" name="l00731"></a><span class="lineno">  731</span>      $eventIds = $calendarIds[$eventKind];</div>
-<div class="line"><a id="l00732" name="l00732"></a><span class="lineno">  732</span>      <span class="keywordflow">foreach</span> ($eventIds as $objectType =&gt; $objectIds) {</div>
-<div class="line"><a id="l00733" name="l00733"></a><span class="lineno">  733</span>        <span class="keywordflow">foreach</span> (array_filter($objectIds) as $objectId) {</div>
-<div class="line"><a id="l00734" name="l00734"></a><span class="lineno">  734</span>          $calendarObject = $this-&gt;financeService-&gt;findFinanceCalendarEntry($objectId);</div>
-<div class="line"><a id="l00735" name="l00735"></a><span class="lineno">  735</span>          <span class="keywordflow">if</span> (!empty($calendarObject)) {</div>
-<div class="line"><a id="l00736" name="l00736"></a><span class="lineno">  736</span>            $calendarObjects[$eventKind][$objectType] = Util::cloneArray($calendarObject);</div>
-<div class="line"><a id="l00737" name="l00737"></a><span class="lineno">  737</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00738" name="l00738"></a><span class="lineno">  738</span>          }</div>
-<div class="line"><a id="l00739" name="l00739"></a><span class="lineno">  739</span>        }</div>
-<div class="line"><a id="l00740" name="l00740"></a><span class="lineno">  740</span>      }</div>
-<div class="line"><a id="l00741" name="l00741"></a><span class="lineno">  741</span>    }</div>
-<div class="line"><a id="l00742" name="l00742"></a><span class="lineno">  742</span> </div>
-<div class="line"><a id="l00743" name="l00743"></a><span class="lineno">  743</span>    <span class="keywordflow">return</span> $calendarObjects;</div>
-<div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span>  }</div>
-<div class="line"><a id="l00745" name="l00745"></a><span class="lineno">  745</span></div>
-</div>
+<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span>      array_unshift($slugParts, self::TRANSACTION_TYPE_DEBIT_NOTE);</div>
+<div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span>      <span class="keywordflow">return</span> implode(<span class="charliteral">&#39;-&#39;</span>, $slugParts);</div>
+<div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span>    }</div>
+<div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span>  }</div>
+<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span></div>
+<div class="line"><a id="l00539" name="l00539"></a><span class="lineno">  539</span>  <span class="keyword">public</span> <span class="keyword">function</span> generateProjectPayments(</div>
+<div class="line"><a id="l00540" name="l00540"></a><span class="lineno">  540</span>    Entities\ProjectParticipant $participant,</div>
+<div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span>    array $receivableOptions,</div>
+<div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span>    ?\DateTimeInterface $transactionDueDate = <span class="keyword">null</span>,</div>
+<div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span>  ): Entities\CompositePayment {</div>
+<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span>    $payments = new ArrayCollection();</div>
+<div class="line"><a id="l00545" name="l00545"></a><span class="lineno">  545</span>    $totalAmount = MonetaryNumberType::zero();</div>
+<div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span>    $project = $participant-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#a5cb158509764d3c0103ece1443f4ee12">getProject</a>();</div>
+<div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span>    $musician = $participant-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project_participant.html#aabfc34e2707f9ad109ef4ce93abdf56f">getMusician</a>();</div>
+<div class="line"><a id="l00548" name="l00548"></a><span class="lineno">  548</span></div>
+<div class="line"><a id="l00550" name="l00550"></a><span class="lineno">  550</span>    $compositePayment = (<span class="keyword">new</span> Entities\CompositePayment)</div>
+<div class="line"><a id="l00551" name="l00551"></a><span class="lineno">  551</span>      -&gt;setProjectParticipant($participant)</div>
+<div class="line"><a id="l00552" name="l00552"></a><span class="lineno">  552</span>      -&gt;setProjectPayments($payments)</div>
+<div class="line"><a id="l00553" name="l00553"></a><span class="lineno">  553</span>      -&gt;setAmount($totalAmount)</div>
+<div class="line"><a id="l00554" name="l00554"></a><span class="lineno">  554</span>      -&gt;setSubject(<span class="stringliteral">&#39;&#39;</span>);</div>
+<div class="line"><a id="l00555" name="l00555"></a><span class="lineno">  555</span> </div>
+<div class="line"><a id="l00556" name="l00556"></a><span class="lineno">  556</span>    <span class="keywordflow">if</span> (empty($receivableOptions)) {</div>
+<div class="line"><a id="l00557" name="l00557"></a><span class="lineno">  557</span>      <span class="keywordflow">return</span> $compositePayment;</div>
+<div class="line"><a id="l00558" name="l00558"></a><span class="lineno">  558</span>    }</div>
+<div class="line"><a id="l00559" name="l00559"></a><span class="lineno">  559</span></div>
+<div class="line"><a id="l00561" name="l00561"></a><span class="lineno">  561</span>    <span class="keywordflow">foreach</span> ($receivableOptions as $receivableOption) {</div>
+<div class="line"><a id="l00562" name="l00562"></a><span class="lineno">  562</span>      <span class="keywordflow">if</span> ($project != $receivableOption-&gt;getField()-&gt;getProject()) {</div>
+<div class="line"><a id="l00563" name="l00563"></a><span class="lineno">  563</span>        <span class="keywordflow">throw</span> <span class="keyword">new</span> RuntimeException(</div>
+<div class="line"><a id="l00564" name="l00564"></a><span class="lineno">  564</span>          $this-&gt;l-&gt;t(<span class="stringliteral">&#39;Refusing to generate payments for mismatching projects, current is &quot;%s&quot;, but the receivable belongs to project &quot;%s&quot;.&#39;</span>, [</div>
+<div class="line"><a id="l00565" name="l00565"></a><span class="lineno">  565</span>            $project-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html#a3d0963e68bb313b163a73f2803c64600">getName</a>(),</div>
+<div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>            $receivableOption-&gt;getField()-&gt;getProject()-&gt;getName(),</div>
+<div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>          ]));</div>
+<div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>      }</div>
+<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>      $receivableDueDate = $receivableOption-&gt;getField()-&gt;getDueDate();</div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>      $depositDueDate = $receivableOption-&gt;getField()-&gt;getDepositDueDate();</div>
+<div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>      <span class="keywordflow">foreach</span> ($receivableOption-&gt;getMusicianFieldData($musician) as $receivable) {</div>
+<div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>        $paidAmount = $receivable-&gt;amountPaid();</div>
+<div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>        $payableAmount = $receivable-&gt;amountPayable();</div>
+<div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>        $depositAmount = $receivable-&gt;depositAmount() ?? MonetaryNumberType::zero();</div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>        <span class="keywordflow">if</span> ($payableAmount-&gt;sign() * $depositAmount-&gt;sign() &lt; 0) {</div>
+<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>          <span class="keywordflow">throw</span> <span class="keyword">new</span> RuntimeException(</div>
+<div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span>            $this-&gt;l-&gt;t(</div>
+<div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>              <span class="stringliteral">&#39;Payable amount &quot;%1$s&quot; and deposit amount &quot;%2$s&quot; should have the compatible signs.&#39;</span>, [</div>
+<div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>                $payableAmount-&gt;toDecimal(2), $depositAmount-&gt;toDecimal(2),</div>
+<div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>              ]));</div>
+<div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>        }</div>
+<div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span>        <span class="keywordflow">if</span> (!empty($transactionDueDate) &amp;&amp; !empty($receivableDueDate)) {</div>
+<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>          <span class="keywordflow">if</span> ($payableAmount-&gt;gt(0)) {</div>
+<div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>            <span class="comment">// debit note</span></div>
+<div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span>            <span class="keywordflow">if</span> ($receivableDueDate &lt;= $transactionDueDate) {</div>
+<div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span>              <span class="comment">// past due-date, just keep billing the entire amount</span></div>
+<div class="line"><a id="l00588" name="l00588"></a><span class="lineno">  588</span>            } elseif ($depositDueDate &lt;= $transactionDueDate) {</div>
+<div class="line"><a id="l00589" name="l00589"></a><span class="lineno">  589</span>              <span class="comment">// past deposit-due date, charge the deposit</span></div>
+<div class="line"><a id="l00590" name="l00590"></a><span class="lineno">  590</span>              $payableAmount = $depositAmount;</div>
+<div class="line"><a id="l00591" name="l00591"></a><span class="lineno">  591</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00592" name="l00592"></a><span class="lineno">  592</span>              <span class="comment">// too early, just don&#39;t charge anything</span></div>
+<div class="line"><a id="l00593" name="l00593"></a><span class="lineno">  593</span>              $payableAmount-&gt;assign(0);</div>
+<div class="line"><a id="l00594" name="l00594"></a><span class="lineno">  594</span>              $this-&gt;logInfo(<span class="stringliteral">&#39;NOT YET DUE; DOING NOTHING&#39;</span>);</div>
+<div class="line"><a id="l00595" name="l00595"></a><span class="lineno">  595</span>            }</div>
+<div class="line"><a id="l00596" name="l00596"></a><span class="lineno">  596</span>          } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00597" name="l00597"></a><span class="lineno">  597</span>            <span class="comment">// bank transfer</span></div>
+<div class="line"><a id="l00598" name="l00598"></a><span class="lineno">  598</span>            <span class="keywordflow">if</span> ($transactionDueDate &lt;= $depositDueDate) {</div>
+<div class="line"><a id="l00599" name="l00599"></a><span class="lineno">  599</span>              <span class="comment">// early payment, only up to deposit</span></div>
+<div class="line"><a id="l00600" name="l00600"></a><span class="lineno">  600</span>              $payableAmount = $depositAmount;</div>
+<div class="line"><a id="l00601" name="l00601"></a><span class="lineno">  601</span>            } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00602" name="l00602"></a><span class="lineno">  602</span>              <span class="comment">// just transfer anything, i.e. keep the amount as is</span></div>
+<div class="line"><a id="l00603" name="l00603"></a><span class="lineno">  603</span>            }</div>
+<div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>          }</div>
+<div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>        }</div>
+<div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>        $debitAmount = $payableAmount-&gt;sub($paidAmount)-&gt;round(2);</div>
+<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>        <span class="keywordflow">if</span> ($debitAmount-&gt;eq(0)) {</div>
+<div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span>          <span class="comment">// No need to debit empty amounts</span></div>
+<div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>          <span class="comment">// @todo Perhaps empty amounts should also be recorded.</span></div>
+<div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span>          <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>        }</div>
+<div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>        $this-&gt;logInfo(<span class="stringliteral">&#39;RECEIVABLE FIELD ID &#39;</span> . $receivable-&gt;getField()-&gt;getId());</div>
+<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>        $this-&gt;logInfo(<span class="stringliteral">&#39;RECEIVABLE FIELD MULTIPLICITY &#39;</span> . $receivable-&gt;getField()-&gt;getMultiplicity()-&gt;value);</div>
+<div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>        $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a13fbc3af716e8535e5312b3e1c088eb3">refreshEntity</a>($receivable-&gt;getField());</div>
+<div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span>        $this-&gt;logInfo(<span class="stringliteral">&#39;RECEIVABLE FIELD NAME &#39;</span> . $receivable-&gt;getField()-&gt;getName());</div>
+<div class="line"><a id="l00617" name="l00617"></a><span class="lineno">  617</span>        $payment = (<span class="keyword">new</span> Entities\ProjectPayment)</div>
+<div class="line"><a id="l00618" name="l00618"></a><span class="lineno">  618</span>                 -&gt;setProject($project)</div>
+<div class="line"><a id="l00619" name="l00619"></a><span class="lineno">  619</span>                 -&gt;setMusician($musician)</div>
+<div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span>                 -&gt;setReceivable($receivable)</div>
+<div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>                 -&gt;setReceivableOption($receivableOption)</div>
+<div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>                 -&gt;setAmount($debitAmount)</div>
+<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>                 -&gt;setCompositePayment($compositePayment)</div>
+<div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>                 -&gt;setSubject($receivable-&gt;paymentReference())</div>
+<div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>                 -&gt;setIsDonation(<span class="keyword">false</span>)</div>
+<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>          ;</div>
+<div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span> </div>
+<div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>        $payments-&gt;add($payment);</div>
+<div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span>        $totalAmount-&gt;addEq($debitAmount);</div>
+<div class="line"><a id="l00630" name="l00630"></a><span class="lineno">  630</span>      }</div>
+<div class="line"><a id="l00631" name="l00631"></a><span class="lineno">  631</span>    }</div>
+<div class="line"><a id="l00632" name="l00632"></a><span class="lineno">  632</span> </div>
+<div class="line"><a id="l00633" name="l00633"></a><span class="lineno">  633</span>    $compositePayment</div>
+<div class="line"><a id="l00634" name="l00634"></a><span class="lineno">  634</span>      -&gt;setAmount($totalAmount)</div>
+<div class="line"><a id="l00635" name="l00635"></a><span class="lineno">  635</span>      -&gt;updateSubject(</div>
+<div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>        maxLength: FinanceService::SEPA_PURPOSE_LENGTH,</div>
+<div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>        transliterate: fn($x) =&gt; $this-&gt;sepaTransliterator-&gt;translit($x),</div>
+<div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span>      );</div>
+<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span> </div>
+<div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span>    <span class="keywordflow">return</span> $compositePayment;</div>
+<div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>  }</div>
+<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span></div>
+<div class="line"><a id="l00657" name="l00657"></a><span class="lineno">  657</span>  <span class="keyword">public</span> <span class="keyword">function</span> getCalendarObjects(</div>
+<div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span>    Entities\SepaBulkTransaction $bulkTransaction,</div>
+<div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>  ):array {</div>
+<div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span>    <span class="comment">// Undoing calendar entry deletion would be a bit hard ... so just</span></div>
+<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span>    <span class="comment">// delete them after we have successfully removed the bulk-transaction.</span></div>
+<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span>    $calendarObjects = [</div>
+<div class="line"><a id="l00663" name="l00663"></a><span class="lineno">  663</span>      <span class="stringliteral">&#39;submission&#39;</span> =&gt; [</div>
+<div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span>        <span class="stringliteral">&#39;event&#39;</span> =&gt; [</div>
+<div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span>          <span class="stringliteral">&#39;uri&#39;</span> =&gt; $bulkTransaction-&gt;getSubmissionEventUri(),</div>
+<div class="line"><a id="l00666" name="l00666"></a><span class="lineno">  666</span>          <span class="stringliteral">&#39;uid&#39;</span> =&gt; $bulkTransaction-&gt;getSubmissionEventUid(),</div>
+<div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span>        ],</div>
+<div class="line"><a id="l00668" name="l00668"></a><span class="lineno">  668</span>        <span class="stringliteral">&#39;task&#39;</span> =&gt; [</div>
+<div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span>          <span class="stringliteral">&#39;uri&#39;</span> =&gt; $bulkTransaction-&gt;getSubmissionTaskUri(),</div>
+<div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>          <span class="stringliteral">&#39;uid&#39;</span> =&gt; $bulkTransaction-&gt;getSubmissionTaskUid(),</div>
+<div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>        ],</div>
+<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>      ],</div>
+<div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span>      <span class="stringliteral">&#39;due&#39;</span> =&gt; [</div>
+<div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>        <span class="stringliteral">&#39;event&#39;</span> =&gt; [</div>
+<div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>          <span class="stringliteral">&#39;uri&#39;</span> =&gt; $bulkTransaction-&gt;getDueEventUri(),</div>
+<div class="line"><a id="l00676" name="l00676"></a><span class="lineno">  676</span>          <span class="stringliteral">&#39;uid&#39;</span> =&gt; $bulkTransaction-&gt;getDueEventUid(),</div>
+<div class="line"><a id="l00677" name="l00677"></a><span class="lineno">  677</span>        ],</div>
+<div class="line"><a id="l00678" name="l00678"></a><span class="lineno">  678</span>      ],</div>
+<div class="line"><a id="l00679" name="l00679"></a><span class="lineno">  679</span>    ];</div>
+<div class="line"><a id="l00680" name="l00680"></a><span class="lineno">  680</span> </div>
+<div class="line"><a id="l00681" name="l00681"></a><span class="lineno">  681</span>    <span class="keywordflow">if</span> ($bulkTransaction instanceof Entities\SepaDebitNote) {</div>
+<div class="line"><a id="l00683" name="l00683"></a><span class="lineno">  683</span>      $calendarObjects[<span class="stringliteral">&#39;preNotification&#39;</span>] = [</div>
+<div class="line"><a id="l00684" name="l00684"></a><span class="lineno">  684</span>        <span class="stringliteral">&#39;event&#39;</span> =&gt; [</div>
+<div class="line"><a id="l00685" name="l00685"></a><span class="lineno">  685</span>          <span class="stringliteral">&#39;uri&#39;</span> =&gt; $bulkTransaction-&gt;getPreNotificationEventUri(),</div>
+<div class="line"><a id="l00686" name="l00686"></a><span class="lineno">  686</span>          <span class="stringliteral">&#39;uid&#39;</span> =&gt; $bulkTransaction-&gt;getPreNotificationEventUid(),</div>
+<div class="line"><a id="l00687" name="l00687"></a><span class="lineno">  687</span>        ],</div>
+<div class="line"><a id="l00688" name="l00688"></a><span class="lineno">  688</span>        <span class="stringliteral">&#39;task&#39;</span> =&gt; [</div>
+<div class="line"><a id="l00689" name="l00689"></a><span class="lineno">  689</span>          <span class="stringliteral">&#39;uri&#39;</span> =&gt; $bulkTransaction-&gt;getPreNotificationTaskUri(),</div>
+<div class="line"><a id="l00690" name="l00690"></a><span class="lineno">  690</span>          <span class="stringliteral">&#39;uid&#39;</span> =&gt; $bulkTransaction-&gt;getPreNotificationTaskUid(),</div>
+<div class="line"><a id="l00691" name="l00691"></a><span class="lineno">  691</span>        ]</div>
+<div class="line"><a id="l00692" name="l00692"></a><span class="lineno">  692</span>      ];</div>
+<div class="line"><a id="l00693" name="l00693"></a><span class="lineno">  693</span>    }</div>
+<div class="line"><a id="l00694" name="l00694"></a><span class="lineno">  694</span>    <span class="keywordflow">return</span> $calendarObjects;</div>
+<div class="line"><a id="l00695" name="l00695"></a><span class="lineno">  695</span>  }</div>
+<div class="line"><a id="l00696" name="l00696"></a><span class="lineno">  696</span></div>
+<div class="line"><a id="l00718" name="l00718"></a><span class="lineno">  718</span>  <span class="keyword">public</span> <span class="keyword">function</span> stashCalendarObjects(Entities\SepaBulkTransaction $bulkTransaction, ?array $only = <span class="keyword">null</span>):array</div>
+<div class="foldopen" id="foldopen00719" data-start="{" data-end="}">
+<div class="line"><a id="l00719" name="l00719"></a><span class="lineno"><a class="line" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a8a85d3ae55e994be5e0e98756465e81f">  719</a></span>  {</div>
+<div class="line"><a id="l00720" name="l00720"></a><span class="lineno">  720</span>    $calendarIds = $this-&gt;getCalendarObjects($bulkTransaction);</div>
+<div class="line"><a id="l00721" name="l00721"></a><span class="lineno">  721</span> </div>
+<div class="line"><a id="l00722" name="l00722"></a><span class="lineno">  722</span>    <span class="comment">// $this-&gt;logInfo(&#39;CALIDS &#39; . print_r($calendarIds, true));</span></div>
+<div class="line"><a id="l00723" name="l00723"></a><span class="lineno">  723</span> </div>
+<div class="line"><a id="l00724" name="l00724"></a><span class="lineno">  724</span>    <span class="keywordflow">if</span> ($only === <span class="keyword">null</span>) {</div>
+<div class="line"><a id="l00725" name="l00725"></a><span class="lineno">  725</span>      $only = array_keys($calendarIds);</div>
+<div class="line"><a id="l00726" name="l00726"></a><span class="lineno">  726</span>    } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00727" name="l00727"></a><span class="lineno">  727</span>      $only = array_intersect($only, array_keys($calendarIds));</div>
+<div class="line"><a id="l00728" name="l00728"></a><span class="lineno">  728</span>    }</div>
+<div class="line"><a id="l00729" name="l00729"></a><span class="lineno">  729</span> </div>
+<div class="line"><a id="l00730" name="l00730"></a><span class="lineno">  730</span>    $calendarObjects = [];</div>
+<div class="line"><a id="l00731" name="l00731"></a><span class="lineno">  731</span>    <span class="keywordflow">foreach</span> ($only as $eventKind) {</div>
+<div class="line"><a id="l00732" name="l00732"></a><span class="lineno">  732</span>      $eventIds = $calendarIds[$eventKind];</div>
+<div class="line"><a id="l00733" name="l00733"></a><span class="lineno">  733</span>      <span class="keywordflow">foreach</span> ($eventIds as $objectType =&gt; $objectIds) {</div>
+<div class="line"><a id="l00734" name="l00734"></a><span class="lineno">  734</span>        <span class="keywordflow">foreach</span> (array_filter($objectIds) as $objectId) {</div>
+<div class="line"><a id="l00735" name="l00735"></a><span class="lineno">  735</span>          $calendarObject = $this-&gt;financeService-&gt;findFinanceCalendarEntry($objectId);</div>
+<div class="line"><a id="l00736" name="l00736"></a><span class="lineno">  736</span>          <span class="keywordflow">if</span> (!empty($calendarObject)) {</div>
+<div class="line"><a id="l00737" name="l00737"></a><span class="lineno">  737</span>            $calendarObjects[$eventKind][$objectType] = Util::cloneArray($calendarObject);</div>
+<div class="line"><a id="l00738" name="l00738"></a><span class="lineno">  738</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00739" name="l00739"></a><span class="lineno">  739</span>          }</div>
+<div class="line"><a id="l00740" name="l00740"></a><span class="lineno">  740</span>        }</div>
+<div class="line"><a id="l00741" name="l00741"></a><span class="lineno">  741</span>      }</div>
+<div class="line"><a id="l00742" name="l00742"></a><span class="lineno">  742</span>    }</div>
+<div class="line"><a id="l00743" name="l00743"></a><span class="lineno">  743</span> </div>
+<div class="line"><a id="l00744" name="l00744"></a><span class="lineno">  744</span>    <span class="keywordflow">return</span> $calendarObjects;</div>
+<div class="line"><a id="l00745" name="l00745"></a><span class="lineno">  745</span>  }</div>
 <div class="line"><a id="l00746" name="l00746"></a><span class="lineno">  746</span></div>
-<div class="line"><a id="l00753" name="l00753"></a><span class="lineno">  753</span>  <span class="keyword">public</span> <span class="keyword">function</span> restoreCalendarObjects(array $calendarObjects):void</div>
-<div class="foldopen" id="foldopen00754" data-start="{" data-end="}">
-<div class="line"><a id="l00754" name="l00754"></a><span class="lineno"><a class="line" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a140fb83fcab1cc3efcefcfb1c2819e86">  754</a></span>  {</div>
-<div class="line"><a id="l00755" name="l00755"></a><span class="lineno">  755</span>    <span class="keywordflow">foreach</span> ($calendarObjects as $object) {</div>
-<div class="line"><a id="l00756" name="l00756"></a><span class="lineno">  756</span>      $this-&gt;financeService-&gt;updateFinanceCalendarEntry($object);</div>
-<div class="line"><a id="l00757" name="l00757"></a><span class="lineno">  757</span>    }</div>
-<div class="line"><a id="l00758" name="l00758"></a><span class="lineno">  758</span>  }</div>
-<div class="line"><a id="l00759" name="l00759"></a><span class="lineno">  759</span></div>
 </div>
+<div class="line"><a id="l00747" name="l00747"></a><span class="lineno">  747</span></div>
+<div class="line"><a id="l00754" name="l00754"></a><span class="lineno">  754</span>  <span class="keyword">public</span> <span class="keyword">function</span> restoreCalendarObjects(array $calendarObjects):void</div>
+<div class="foldopen" id="foldopen00755" data-start="{" data-end="}">
+<div class="line"><a id="l00755" name="l00755"></a><span class="lineno"><a class="line" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a140fb83fcab1cc3efcefcfb1c2819e86">  755</a></span>  {</div>
+<div class="line"><a id="l00756" name="l00756"></a><span class="lineno">  756</span>    <span class="keywordflow">foreach</span> ($calendarObjects as $object) {</div>
+<div class="line"><a id="l00757" name="l00757"></a><span class="lineno">  757</span>      $this-&gt;financeService-&gt;updateFinanceCalendarEntry($object);</div>
+<div class="line"><a id="l00758" name="l00758"></a><span class="lineno">  758</span>    }</div>
+<div class="line"><a id="l00759" name="l00759"></a><span class="lineno">  759</span>  }</div>
 <div class="line"><a id="l00760" name="l00760"></a><span class="lineno">  760</span></div>
-<div class="line"><a id="l00772" name="l00772"></a><span class="lineno">  772</span>  <span class="keyword">public</span> <span class="keyword">function</span> removeBulkTransaction(<a class="code hl_namespace" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_cloud_1_1_entities.html">Entities</a>\SepaBulkTransaction $bulkTransaction, <span class="keywordtype">bool</span> $force = <span class="keyword">false</span>):void</div>
-<div class="foldopen" id="foldopen00773" data-start="{" data-end="}">
-<div class="line"><a id="l00773" name="l00773"></a><span class="lineno"><a class="line" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#ab20f3ad9c15ce483067508762d7287d7">  773</a></span>  {</div>
-<div class="line"><a id="l00774" name="l00774"></a><span class="lineno">  774</span>    <span class="keywordflow">if</span> (!$force &amp;&amp; $bulkTransaction-&gt;getSubmitDate() !== <span class="keyword">null</span>) {</div>
-<div class="line"><a id="l00775" name="l00775"></a><span class="lineno">  775</span>      <span class="keywordflow">throw</span> <span class="keyword">new</span> <a class="code hl_class" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_readonly_exception.html">Exceptions\DatabaseReadonlyException</a>(</div>
-<div class="line"><a id="l00776" name="l00776"></a><span class="lineno">  776</span>        $this-&gt;l-&gt;t(</div>
-<div class="line"><a id="l00777" name="l00777"></a><span class="lineno">  777</span>          <span class="stringliteral">&#39;The bulk-transaction with id &quot;%1$d&quot; has already been submitted to the bank, it cannot be deleted.&#39;</span>, $bulkTransaction-&gt;getId())</div>
-<div class="line"><a id="l00778" name="l00778"></a><span class="lineno">  778</span>      );</div>
-<div class="line"><a id="l00779" name="l00779"></a><span class="lineno">  779</span>    }</div>
-<div class="line"><a id="l00780" name="l00780"></a><span class="lineno">  780</span> </div>
-<div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span>    $this-&gt;entityManager-&gt;beginTransaction();</div>
-<div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span> </div>
-<div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span>    $this-&gt;entityManager-&gt;registerPreCommitAction(</div>
-<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span>      <span class="keyword">function</span>() use ($bulkTransaction) {</div>
-<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span>        $stash = $this-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a8a85d3ae55e994be5e0e98756465e81f">stashCalendarObjects</a>($bulkTransaction);</div>
-<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span>        $calendarObjects = $this-&gt;getCalendarObjects($bulkTransaction);</div>
-<div class="line"><a id="l00787" name="l00787"></a><span class="lineno">  787</span>        <span class="keywordflow">foreach</span> ($calendarObjects as $eventIds) {</div>
-<div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span>          <span class="keywordflow">foreach</span> ($eventIds as $calIds) {</div>
-<div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span>            <span class="keywordflow">if</span> (empty($calIds[<span class="stringliteral">&#39;uri&#39;</span>]) &amp;&amp; empty($calIds[<span class="stringliteral">&#39;uid&#39;</span>])) {</div>
-<div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span>              <span class="keywordflow">continue</span>;</div>
-<div class="line"><a id="l00791" name="l00791"></a><span class="lineno">  791</span>            }</div>
-<div class="line"><a id="l00792" name="l00792"></a><span class="lineno">  792</span>            $this-&gt;financeService-&gt;deleteFinanceCalendarEntry($calIds);</div>
-<div class="line"><a id="l00793" name="l00793"></a><span class="lineno">  793</span>          }</div>
-<div class="line"><a id="l00794" name="l00794"></a><span class="lineno">  794</span>        }</div>
-<div class="line"><a id="l00795" name="l00795"></a><span class="lineno">  795</span>        <span class="keywordflow">return</span> $stash;</div>
-<div class="line"><a id="l00796" name="l00796"></a><span class="lineno">  796</span>      },</div>
-<div class="line"><a id="l00797" name="l00797"></a><span class="lineno">  797</span>      <span class="keyword">function</span>($stash) {</div>
-<div class="line"><a id="l00798" name="l00798"></a><span class="lineno">  798</span>        $this-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a140fb83fcab1cc3efcefcfb1c2819e86">restoreCalendarObjects</a>($stash);</div>
-<div class="line"><a id="l00799" name="l00799"></a><span class="lineno">  799</span>      },</div>
-<div class="line"><a id="l00800" name="l00800"></a><span class="lineno">  800</span>    );</div>
-<div class="line"><a id="l00801" name="l00801"></a><span class="lineno">  801</span> </div>
-<div class="line"><a id="l00802" name="l00802"></a><span class="lineno">  802</span>    <span class="keywordflow">try</span> {</div>
-<div class="line"><a id="l00803" name="l00803"></a><span class="lineno">  803</span>      <span class="comment">// transaction data is handled in a separate listener.</span></div>
-<div class="line"><a id="l00804" name="l00804"></a><span class="lineno">  804</span>      $this-&gt;<span class="keyword">remove</span>($bulkTransaction, flush: <span class="keyword">true</span>);</div>
-<div class="line"><a id="l00805" name="l00805"></a><span class="lineno">  805</span>      $this-&gt;entityManager-&gt;commit();</div>
-<div class="line"><a id="l00806" name="l00806"></a><span class="lineno">  806</span> </div>
-<div class="line"><a id="l00807" name="l00807"></a><span class="lineno">  807</span>    } <span class="keywordflow">catch</span> (Throwable $t) {</div>
-<div class="line"><a id="l00808" name="l00808"></a><span class="lineno">  808</span>      $this-&gt;entityManager-&gt;rollback();</div>
-<div class="line"><a id="l00809" name="l00809"></a><span class="lineno">  809</span>      <span class="keywordflow">throw</span> <span class="keyword">new</span> Exceptions\DatabaseException(</div>
-<div class="line"><a id="l00810" name="l00810"></a><span class="lineno">  810</span>        $this-&gt;l-&gt;t(<span class="stringliteral">&#39;Failed to remove bulk-transaction with id %d&#39;</span>, $bulkTransaction-&gt;getId()),</div>
-<div class="line"><a id="l00811" name="l00811"></a><span class="lineno">  811</span>        $t-&gt;getCode(),</div>
-<div class="line"><a id="l00812" name="l00812"></a><span class="lineno">  812</span>        $t</div>
-<div class="line"><a id="l00813" name="l00813"></a><span class="lineno">  813</span>      );</div>
-<div class="line"><a id="l00814" name="l00814"></a><span class="lineno">  814</span>    }</div>
-<div class="line"><a id="l00815" name="l00815"></a><span class="lineno">  815</span>  }</div>
-<div class="line"><a id="l00816" name="l00816"></a><span class="lineno">  816</span></div>
 </div>
+<div class="line"><a id="l00761" name="l00761"></a><span class="lineno">  761</span></div>
+<div class="line"><a id="l00773" name="l00773"></a><span class="lineno">  773</span>  <span class="keyword">public</span> <span class="keyword">function</span> removeBulkTransaction(<a class="code hl_namespace" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_cloud_1_1_entities.html">Entities</a>\SepaBulkTransaction $bulkTransaction, <span class="keywordtype">bool</span> $force = <span class="keyword">false</span>):void</div>
+<div class="foldopen" id="foldopen00774" data-start="{" data-end="}">
+<div class="line"><a id="l00774" name="l00774"></a><span class="lineno"><a class="line" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#ab20f3ad9c15ce483067508762d7287d7">  774</a></span>  {</div>
+<div class="line"><a id="l00775" name="l00775"></a><span class="lineno">  775</span>    <span class="keywordflow">if</span> (!$force &amp;&amp; $bulkTransaction-&gt;getSubmitDate() !== <span class="keyword">null</span>) {</div>
+<div class="line"><a id="l00776" name="l00776"></a><span class="lineno">  776</span>      <span class="keywordflow">throw</span> <span class="keyword">new</span> <a class="code hl_class" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_exceptions_1_1_database_readonly_exception.html">Exceptions\DatabaseReadonlyException</a>(</div>
+<div class="line"><a id="l00777" name="l00777"></a><span class="lineno">  777</span>        $this-&gt;l-&gt;t(</div>
+<div class="line"><a id="l00778" name="l00778"></a><span class="lineno">  778</span>          <span class="stringliteral">&#39;The bulk-transaction with id &quot;%1$d&quot; has already been submitted to the bank, it cannot be deleted.&#39;</span>, $bulkTransaction-&gt;getId())</div>
+<div class="line"><a id="l00779" name="l00779"></a><span class="lineno">  779</span>      );</div>
+<div class="line"><a id="l00780" name="l00780"></a><span class="lineno">  780</span>    }</div>
+<div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span> </div>
+<div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span>    $this-&gt;entityManager-&gt;beginTransaction();</div>
+<div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span> </div>
+<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span>    $this-&gt;entityManager-&gt;registerPreCommitAction(</div>
+<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span>      <span class="keyword">function</span>() use ($bulkTransaction) {</div>
+<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span>        $stash = $this-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a8a85d3ae55e994be5e0e98756465e81f">stashCalendarObjects</a>($bulkTransaction);</div>
+<div class="line"><a id="l00787" name="l00787"></a><span class="lineno">  787</span>        $calendarObjects = $this-&gt;getCalendarObjects($bulkTransaction);</div>
+<div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span>        <span class="keywordflow">foreach</span> ($calendarObjects as $eventIds) {</div>
+<div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span>          <span class="keywordflow">foreach</span> ($eventIds as $calIds) {</div>
+<div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span>            <span class="keywordflow">if</span> (empty($calIds[<span class="stringliteral">&#39;uri&#39;</span>]) &amp;&amp; empty($calIds[<span class="stringliteral">&#39;uid&#39;</span>])) {</div>
+<div class="line"><a id="l00791" name="l00791"></a><span class="lineno">  791</span>              <span class="keywordflow">continue</span>;</div>
+<div class="line"><a id="l00792" name="l00792"></a><span class="lineno">  792</span>            }</div>
+<div class="line"><a id="l00793" name="l00793"></a><span class="lineno">  793</span>            $this-&gt;financeService-&gt;deleteFinanceCalendarEntry($calIds);</div>
+<div class="line"><a id="l00794" name="l00794"></a><span class="lineno">  794</span>          }</div>
+<div class="line"><a id="l00795" name="l00795"></a><span class="lineno">  795</span>        }</div>
+<div class="line"><a id="l00796" name="l00796"></a><span class="lineno">  796</span>        <span class="keywordflow">return</span> $stash;</div>
+<div class="line"><a id="l00797" name="l00797"></a><span class="lineno">  797</span>      },</div>
+<div class="line"><a id="l00798" name="l00798"></a><span class="lineno">  798</span>      <span class="keyword">function</span>($stash) {</div>
+<div class="line"><a id="l00799" name="l00799"></a><span class="lineno">  799</span>        $this-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a140fb83fcab1cc3efcefcfb1c2819e86">restoreCalendarObjects</a>($stash);</div>
+<div class="line"><a id="l00800" name="l00800"></a><span class="lineno">  800</span>      },</div>
+<div class="line"><a id="l00801" name="l00801"></a><span class="lineno">  801</span>    );</div>
+<div class="line"><a id="l00802" name="l00802"></a><span class="lineno">  802</span> </div>
+<div class="line"><a id="l00803" name="l00803"></a><span class="lineno">  803</span>    <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00804" name="l00804"></a><span class="lineno">  804</span>      <span class="comment">// transaction data is handled in a separate listener.</span></div>
+<div class="line"><a id="l00805" name="l00805"></a><span class="lineno">  805</span>      $this-&gt;<span class="keyword">remove</span>($bulkTransaction, flush: <span class="keyword">true</span>);</div>
+<div class="line"><a id="l00806" name="l00806"></a><span class="lineno">  806</span>      $this-&gt;entityManager-&gt;commit();</div>
+<div class="line"><a id="l00807" name="l00807"></a><span class="lineno">  807</span> </div>
+<div class="line"><a id="l00808" name="l00808"></a><span class="lineno">  808</span>    } <span class="keywordflow">catch</span> (Throwable $t) {</div>
+<div class="line"><a id="l00809" name="l00809"></a><span class="lineno">  809</span>      $this-&gt;entityManager-&gt;rollback();</div>
+<div class="line"><a id="l00810" name="l00810"></a><span class="lineno">  810</span>      <span class="keywordflow">throw</span> <span class="keyword">new</span> Exceptions\DatabaseException(</div>
+<div class="line"><a id="l00811" name="l00811"></a><span class="lineno">  811</span>        $this-&gt;l-&gt;t(<span class="stringliteral">&#39;Failed to remove bulk-transaction with id %d&#39;</span>, $bulkTransaction-&gt;getId()),</div>
+<div class="line"><a id="l00812" name="l00812"></a><span class="lineno">  812</span>        $t-&gt;getCode(),</div>
+<div class="line"><a id="l00813" name="l00813"></a><span class="lineno">  813</span>        $t</div>
+<div class="line"><a id="l00814" name="l00814"></a><span class="lineno">  814</span>      );</div>
+<div class="line"><a id="l00815" name="l00815"></a><span class="lineno">  815</span>    }</div>
+<div class="line"><a id="l00816" name="l00816"></a><span class="lineno">  816</span>  }</div>
 <div class="line"><a id="l00817" name="l00817"></a><span class="lineno">  817</span></div>
-<div class="line"><a id="l00829" name="l00829"></a><span class="lineno">  829</span>  <span class="keyword">public</span> <span class="keyword">function</span> updateBulkTransaction(</div>
-<div class="line"><a id="l00830" name="l00830"></a><span class="lineno">  830</span>    <a class="code hl_namespace" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_cloud_1_1_entities.html">Entities</a>\SepaBulkTransaction $bulkTransaction,</div>
-<div class="line"><a id="l00831" name="l00831"></a><span class="lineno">  831</span>    <span class="keywordtype">bool</span> $flush = <span class="keyword">false</span>,</div>
-<div class="line"><a id="l00832" name="l00832"></a><span class="lineno">  832</span>  ): <a class="code hl_namespace" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_cloud_1_1_entities.html">Entities</a>\SepaBulkTransaction {</div>
-<div class="line"><a id="l00834" name="l00834"></a><span class="lineno">  834</span>    foreach ($bulkTransaction-&gt;getPayments() as $compositePayment) {</div>
-<div class="line"><a id="l00835" name="l00835"></a><span class="lineno">  835</span>      $compositePayment-&gt;updateSubject(</div>
-<div class="line"><a id="l00836" name="l00836"></a><span class="lineno">  836</span>        maxLength: FinanceService::SEPA_PURPOSE_LENGTH,</div>
-<div class="line"><a id="l00837" name="l00837"></a><span class="lineno">  837</span>        transliterate: fn(<span class="keywordtype">string</span> $x) =&gt; $this-&gt;sepaTransliterator-&gt;translit($x),</div>
-<div class="line"><a id="l00838" name="l00838"></a><span class="lineno">  838</span>      );</div>
-<div class="line"><a id="l00839" name="l00839"></a><span class="lineno">  839</span>    }</div>
-<div class="line"><a id="l00840" name="l00840"></a><span class="lineno">  840</span> </div>
-<div class="line"><a id="l00841" name="l00841"></a><span class="lineno">  841</span>    <span class="keywordflow">if</span> ($flush) {</div>
-<div class="line"><a id="l00842" name="l00842"></a><span class="lineno">  842</span>      $this-&gt;entityManager-&gt;beginTransaction();</div>
-<div class="line"><a id="l00843" name="l00843"></a><span class="lineno">  843</span>      <span class="keywordflow">try</span> {</div>
-<div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span>        $this-&gt;flush();</div>
-<div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span>        $this-&gt;entityManager-&gt;commit();</div>
-<div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span>      } <span class="keywordflow">catch</span> (Throwable $t) {</div>
-<div class="line"><a id="l00847" name="l00847"></a><span class="lineno">  847</span>        $this-&gt;logException($t);</div>
-<div class="line"><a id="l00848" name="l00848"></a><span class="lineno">  848</span>        $this-&gt;entityManager-&gt;rollback();</div>
-<div class="line"><a id="l00849" name="l00849"></a><span class="lineno">  849</span>        <span class="keywordflow">throw</span> <span class="keyword">new</span> Exceptions\DatabaseException(</div>
-<div class="line"><a id="l00850" name="l00850"></a><span class="lineno">  850</span>          $this-&gt;l-&gt;t(<span class="stringliteral">&#39;Unable to update payment subject while generating bank export data.&#39;</span>),</div>
-<div class="line"><a id="l00851" name="l00851"></a><span class="lineno">  851</span>          $t-&gt;getCode(),</div>
-<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span>          $t);</div>
-<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span>      }</div>
-<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span>    }</div>
-<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span> </div>
-<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span>    <span class="keywordflow">return</span> $bulkTransaction;</div>
-<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>  }</div>
-<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span></div>
-<div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span>  <span class="keyword">public</span> <span class="keyword">function</span> generateTransactionData(</div>
-<div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span>    Entities\SepaBulkTransaction $bulkTransaction,</div>
-<div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span>    ?Entities\Project $project = <span class="keyword">null</span>,</div>
-<div class="line"><a id="l00873" name="l00873"></a><span class="lineno">  873</span>    <span class="keywordtype">string</span> $format = self::EXPORT_AQBANKING,</div>
-<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span>  ): ?Entities\DatabaseStorageFile {</div>
-<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span>    <span class="comment">// as a safe-guard regenerate the subject in order to catch changes in</span></div>
-<div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span>    <span class="comment">// linked supporting documents.</span></div>
-<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span>    $this-&gt;updateBulkTransaction($bulkTransaction, <a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a4045f8408f5496b8669b840bbd726dfe">flush</a>: true);</div>
-<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span> </div>
-<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span>    $exportDocument = <span class="keyword">null</span>;</div>
-<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span>    $transcationData = $bulkTransaction-&gt;getSepaTransactionData();</div>
-<div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span>    <span class="keywordflow">foreach</span> ($transcationData as $exportDocument) {</div>
-<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span>      <span class="keywordflow">if</span> (strpos($exportDocument-&gt;getName(), $format) !== <span class="keyword">false</span>) {</div>
-<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span>      }</div>
-<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span>      $exportDocument = <span class="keyword">null</span>;</div>
-<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span>    }</div>
-<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span> </div>
-<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span>    <span class="keywordflow">if</span> (<span class="keyword">true</span> || empty($exportDocument) || $bulkTransaction-&gt;getUpdated() &gt; $exportDocument-&gt;getUpdated()) {</div>
-<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span></div>
-<div class="line"><a id="l00892" name="l00892"></a><span class="lineno">  892</span>      $storage = $this-&gt;appContainer-&gt;get(BankTransactionsStorage::class);</div>
-<div class="line"><a id="l00893" name="l00893"></a><span class="lineno">  893</span></div>
-<div class="line"><a id="l00895" name="l00895"></a><span class="lineno">  895</span>      $exporter = $this-&gt;getTransactionExporter($format);</div>
-<div class="line"><a id="l00896" name="l00896"></a><span class="lineno">  896</span>      if (empty($exporter)) {</div>
-<div class="line"><a id="l00897" name="l00897"></a><span class="lineno">  897</span>        throw new InvalidArgumentException($this-&gt;l-&gt;t(<span class="stringliteral">&#39;Unable to find exporter for format &quot;%s&quot;.&#39;</span>, $format));</div>
-<div class="line"><a id="l00898" name="l00898"></a><span class="lineno">  898</span>      }</div>
-<div class="line"><a id="l00899" name="l00899"></a><span class="lineno">  899</span>      if ($bulkTransaction instanceof Entities\SepaBankTransfer) {</div>
-<div class="line"><a id="l00900" name="l00900"></a><span class="lineno">  900</span>        $transactionType = self::TRANSACTION_TYPE_BANK_TRANSFER;</div>
-<div class="line"><a id="l00901" name="l00901"></a><span class="lineno">  901</span>      } elseif ($bulkTransaction instanceof Entities\SepaDebitNote) {</div>
-<div class="line"><a id="l00902" name="l00902"></a><span class="lineno">  902</span>        $transactionType = self::TRANSACTION_TYPE_DEBIT_NOTE;</div>
-<div class="line"><a id="l00903" name="l00903"></a><span class="lineno">  903</span>      }</div>
-<div class="line"><a id="l00904" name="l00904"></a><span class="lineno">  904</span> </div>
-<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span>      $timeStamp = $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#acb2db4a2ed5a42b78ec3a8d64881f961">timeStamp</a>();</div>
-<div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span></div>
-<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>      <span class="keywordflow">foreach</span> ($bulkTransaction-&gt;getPayments() as $payment) {</div>
-<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>        $paymentProject = $payment-&gt;getProject();</div>
-<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>        <span class="keywordflow">if</span> (empty($project)) {</div>
-<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span>          $project = $paymentProject;</div>
-<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>        } elseif ($project != $paymentProject) {</div>
-<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span>          <span class="keywordflow">throw</span> <span class="keyword">new</span> UnexpectedValueException($this-&gt;l-&gt;t(</div>
-<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>            <span class="stringliteral">&#39;Conflicting projects &quot;%1$s&quot; vs. &quot;%2$s&quot;.&#39;</span>, [</div>
-<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>              (<span class="keywordtype">string</span>)$project,  (<span class="keywordtype">string</span>)$paymentProject</div>
-<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>            ]));</div>
-<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span>        }</div>
-<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span>      }</div>
-<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span> </div>
-<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span>      $fileName = implode(<span class="charliteral">&#39;-&#39;</span>, array_filter([</div>
-<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span>        $timeStamp,</div>
-<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span>        $transactionType,</div>
-<div class="line"><a id="l00923" name="l00923"></a><span class="lineno">  923</span>        !empty($project) ? $project-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html#a3d0963e68bb313b163a73f2803c64600">getName</a>() : <span class="keyword">null</span>,</div>
-<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span>        $format,</div>
-<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span>      ])) . <span class="charliteral">&#39;.&#39;</span> . $exporter-&gt;fileExtension($bulkTransaction);</div>
-<div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span> </div>
-<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>      $fileData = $exporter-&gt;fileData($bulkTransaction);</div>
-<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span> </div>
-<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span>      <span class="keywordflow">if</span> (empty($exportDocument)) {</div>
-<div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span>        $exportFile = <span class="keyword">new</span> Entities\EncryptedFile(</div>
-<div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span>          fileName: $fileName,</div>
-<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span>          data: $fileData,</div>
-<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span>          mimeType: $exporter-&gt;mimeType($bulkTransaction)</div>
-<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span>        );</div>
-<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span>        $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a347f7969fc2cda724268072078f990b0">persist</a>($exportFile);</div>
-<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span>      } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span>        $exportDocument</div>
-<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span>          -&gt;setName($fileName);</div>
-<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span>        $exportFile = $exportDocument-&gt;getFile();</div>
-<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>        $exportFile</div>
-<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span>          -&gt;setFileName($fileName)</div>
-<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span>          -&gt;setMimeType($exporter-&gt;mimeType($bulkTransaction))</div>
-<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span>          -&gt;setSize(strlen($fileData))</div>
-<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span>          -&gt;getFileData()-&gt;setData($fileData);</div>
-<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span> </div>
-<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span>      }</div>
-<div class="line"><a id="l00947" name="l00947"></a><span class="lineno">  947</span> </div>
-<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span>      $this-&gt;entityManager-&gt;beginTransaction();</div>
-<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>      <span class="keywordflow">try</span> {</div>
-<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>        $exportDocument = $storage-&gt;addDocument($bulkTransaction, $exportFile, flush: <span class="keyword">false</span>);</div>
-<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>        $bulkTransaction-&gt;addTransactionData($exportDocument);</div>
-<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>        $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a4045f8408f5496b8669b840bbd726dfe">flush</a>();</div>
-<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span>        $this-&gt;entityManager-&gt;commit();</div>
-<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span>      } <span class="keywordflow">catch</span> (Throwable $t) {</div>
-<div class="line"><a id="l00955" name="l00955"></a><span class="lineno">  955</span>        $this-&gt;entityManager-&gt;rollback();</div>
-<div class="line"><a id="l00956" name="l00956"></a><span class="lineno">  956</span>        <span class="keywordflow">throw</span> <span class="keyword">new</span> Exceptions\DatabaseException(</div>
-<div class="line"><a id="l00957" name="l00957"></a><span class="lineno">  957</span>          $this-&gt;l-&gt;t(</div>
-<div class="line"><a id="l00958" name="l00958"></a><span class="lineno">  958</span>            <span class="stringliteral">&#39;Unable to generate export data for bulk-transaction id %1$d, format &quot;%2$s&quot;.&#39;</span>, [</div>
-<div class="line"><a id="l00959" name="l00959"></a><span class="lineno">  959</span>              $bulkTransaction-&gt;getId(), $format</div>
-<div class="line"><a id="l00960" name="l00960"></a><span class="lineno">  960</span>            ]</div>
-<div class="line"><a id="l00961" name="l00961"></a><span class="lineno">  961</span>          ),</div>
-<div class="line"><a id="l00962" name="l00962"></a><span class="lineno">  962</span>          $t-&gt;getCode(),</div>
-<div class="line"><a id="l00963" name="l00963"></a><span class="lineno">  963</span>          $t</div>
-<div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span>        );</div>
-<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span>      }</div>
-<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>    }</div>
-<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>    <span class="keywordflow">return</span> $exportDocument;</div>
-<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>  }</div>
-<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span></div>
-<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span>  <span class="keyword">public</span> <span class="keyword">function</span> generateBalancingItems(</div>
-<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span>    Entities\SepaBulkTransaction $bulkTransaction,</div>
-<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span>    <span class="keywordtype">string</span> $format = self::EXPORT_GNU_CASH,</div>
-<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span>  ): ?Entities\DatabaseStorageFile {</div>
-<div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span>    $exportDocument = null;</div>
-<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span>    $balancingItemsData = $bulkTransaction-&gt;getBalancingItemsData();</div>
-<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span>    <span class="keywordflow">foreach</span> ($balancingItemsData as $exportDocument) {</div>
-<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span>      <span class="keywordflow">if</span> (strpos($exportDocument-&gt;getName(), $format) !== <span class="keyword">false</span>) {</div>
-<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span>        <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>      }</div>
-<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>      $exportDocument = <span class="keyword">null</span>;</div>
-<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span>    }</div>
-<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span> </div>
-<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span>    <span class="keywordflow">if</span> (<span class="keyword">true</span> || empty($exportDocument) || $bulkTransaction-&gt;getUpdated() &gt; $exportDocument-&gt;getUpdated()) {</div>
-<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span></div>
-<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span>      $storage = $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a3a2983317152273aaf635e4bd61f0c7a">appContainer</a>-&gt;get(BankTransactionsStorage::class);</div>
-<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span></div>
-<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span>      $exporter = $this-&gt;getBalancingItemsExporter($format);</div>
-<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>      <span class="keywordflow">if</span> (empty($exporter)) {</div>
-<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>        <span class="keywordflow">throw</span> <span class="keyword">new</span> InvalidArgumentException($this-&gt;l-&gt;t(<span class="stringliteral">&#39;Unable to find a balancing items exporter for format &quot;%s&quot;.&#39;</span>, $format));</div>
-<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>      }</div>
-<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>      <span class="keywordflow">if</span> ($bulkTransaction instanceof Entities\SepaBankTransfer) {</div>
-<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>        $transactionType = self::TRANSACTION_TYPE_BANK_TRANSFER;</div>
-<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>      } elseif ($bulkTransaction instanceof Entities\SepaDebitNote) {</div>
-<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>        $transactionType = self::TRANSACTION_TYPE_DEBIT_NOTE;</div>
-<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>      }</div>
-<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span> </div>
-<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>      $timeStamp = $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#acb2db4a2ed5a42b78ec3a8d64881f961">timeStamp</a>();</div>
-<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span> </div>
-<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>      $project = <span class="keyword">null</span>;</div>
-<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>      <span class="keywordflow">foreach</span> ($bulkTransaction-&gt;getPayments() as $payment) {</div>
-<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>        $paymentProject = $payment-&gt;getProject();</div>
-<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>        <span class="keywordflow">if</span> (empty($project)) {</div>
-<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>          $project = $paymentProject;</div>
-<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>        } elseif ($project != $paymentProject) {</div>
-<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>          <span class="keywordflow">throw</span> <span class="keyword">new</span> UnexpectedValueException($this-&gt;l-&gt;t(</div>
-<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>            <span class="stringliteral">&#39;Conflicting projects &quot;%1$s&quot; vs. &quot;%2$s&quot;.&#39;</span>, [</div>
-<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>              (<span class="keywordtype">string</span>)$project,  (<span class="keywordtype">string</span>)$paymentProject</div>
-<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>            ]));</div>
-<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span>        }</div>
-<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>      }</div>
-<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span> </div>
-<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span>      $fileName = implode(<span class="charliteral">&#39;-&#39;</span>, array_filter([</div>
-<div class="line"><a id="l01028" name="l01028"></a><span class="lineno"> 1028</span>        $timeStamp,</div>
-<div class="line"><a id="l01029" name="l01029"></a><span class="lineno"> 1029</span>        $transactionType,</div>
-<div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span>        !empty($project) ? $project-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html#a3d0963e68bb313b163a73f2803c64600">getName</a>() : <span class="keyword">null</span>,</div>
-<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span>        <span class="stringliteral">&#39;balancing&#39;</span>,</div>
-<div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span>        <span class="stringliteral">&#39;items&#39;</span>,</div>
-<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span>        $format,</div>
-<div class="line"><a id="l01034" name="l01034"></a><span class="lineno"> 1034</span>      ])) . <span class="charliteral">&#39;.&#39;</span> . $exporter-&gt;fileExtension($bulkTransaction);</div>
-<div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span> </div>
-<div class="line"><a id="l01036" name="l01036"></a><span class="lineno"> 1036</span>      $fileData = $exporter-&gt;fileData($bulkTransaction);</div>
-<div class="line"><a id="l01037" name="l01037"></a><span class="lineno"> 1037</span> </div>
-<div class="line"><a id="l01038" name="l01038"></a><span class="lineno"> 1038</span>      <span class="keywordflow">if</span> (empty($exportDocument)) {</div>
-<div class="line"><a id="l01039" name="l01039"></a><span class="lineno"> 1039</span>        $exportFile = <span class="keyword">new</span> Entities\EncryptedFile(</div>
-<div class="line"><a id="l01040" name="l01040"></a><span class="lineno"> 1040</span>          fileName: $fileName,</div>
-<div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span>          data: $fileData,</div>
-<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span>          mimeType: $exporter-&gt;mimeType($bulkTransaction)</div>
-<div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span>        );</div>
-<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span>        $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a347f7969fc2cda724268072078f990b0">persist</a>($exportFile);</div>
-<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span>      } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span>        $exportDocument</div>
-<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span>          -&gt;setName($fileName);</div>
-<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span>        $exportFile = $exportDocument-&gt;getFile();</div>
-<div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span>        $exportFile</div>
-<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span>          -&gt;setFileName($fileName)</div>
-<div class="line"><a id="l01051" name="l01051"></a><span class="lineno"> 1051</span>          -&gt;setMimeType($exporter-&gt;mimeType($bulkTransaction))</div>
-<div class="line"><a id="l01052" name="l01052"></a><span class="lineno"> 1052</span>          -&gt;setSize(strlen($fileData))</div>
-<div class="line"><a id="l01053" name="l01053"></a><span class="lineno"> 1053</span>          -&gt;getFileData()-&gt;setData($fileData);</div>
-<div class="line"><a id="l01054" name="l01054"></a><span class="lineno"> 1054</span> </div>
-<div class="line"><a id="l01055" name="l01055"></a><span class="lineno"> 1055</span>      }</div>
-<div class="line"><a id="l01056" name="l01056"></a><span class="lineno"> 1056</span> </div>
-<div class="line"><a id="l01057" name="l01057"></a><span class="lineno"> 1057</span>      $this-&gt;entityManager-&gt;beginTransaction();</div>
-<div class="line"><a id="l01058" name="l01058"></a><span class="lineno"> 1058</span>      <span class="keywordflow">try</span> {</div>
-<div class="line"><a id="l01059" name="l01059"></a><span class="lineno"> 1059</span>        $exportDocument = $storage-&gt;addDocument($bulkTransaction, $exportFile, flush: <span class="keyword">false</span>);</div>
-<div class="line"><a id="l01060" name="l01060"></a><span class="lineno"> 1060</span>        $bulkTransaction-&gt;addBalancingItemsData($exportDocument);</div>
-<div class="line"><a id="l01061" name="l01061"></a><span class="lineno"> 1061</span>        $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a4045f8408f5496b8669b840bbd726dfe">flush</a>();</div>
-<div class="line"><a id="l01062" name="l01062"></a><span class="lineno"> 1062</span>        $this-&gt;entityManager-&gt;commit();</div>
-<div class="line"><a id="l01063" name="l01063"></a><span class="lineno"> 1063</span>      } <span class="keywordflow">catch</span> (Throwable $t) {</div>
-<div class="line"><a id="l01064" name="l01064"></a><span class="lineno"> 1064</span>        $this-&gt;entityManager-&gt;rollback();</div>
-<div class="line"><a id="l01065" name="l01065"></a><span class="lineno"> 1065</span>        <span class="keywordflow">throw</span> <span class="keyword">new</span> Exceptions\DatabaseException(</div>
-<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span>          $this-&gt;l-&gt;t(</div>
-<div class="line"><a id="l01067" name="l01067"></a><span class="lineno"> 1067</span>            <span class="stringliteral">&#39;Unable to generate export data for the balancing items for bulk-transaction id %1$d, format &quot;%2$s&quot;.&#39;</span>, [</div>
-<div class="line"><a id="l01068" name="l01068"></a><span class="lineno"> 1068</span>              $bulkTransaction-&gt;getId(), $format</div>
-<div class="line"><a id="l01069" name="l01069"></a><span class="lineno"> 1069</span>            ]</div>
-<div class="line"><a id="l01070" name="l01070"></a><span class="lineno"> 1070</span>          ),</div>
-<div class="line"><a id="l01071" name="l01071"></a><span class="lineno"> 1071</span>          $t-&gt;getCode(),</div>
-<div class="line"><a id="l01072" name="l01072"></a><span class="lineno"> 1072</span>          $t</div>
-<div class="line"><a id="l01073" name="l01073"></a><span class="lineno"> 1073</span>        );</div>
-<div class="line"><a id="l01074" name="l01074"></a><span class="lineno"> 1074</span>      }</div>
-<div class="line"><a id="l01075" name="l01075"></a><span class="lineno"> 1075</span>    }</div>
-<div class="line"><a id="l01076" name="l01076"></a><span class="lineno"> 1076</span> </div>
-<div class="line"><a id="l01077" name="l01077"></a><span class="lineno"> 1077</span>    <span class="keywordflow">return</span> $exportDocument;</div>
-<div class="line"><a id="l01078" name="l01078"></a><span class="lineno"> 1078</span>  }</div>
-<div class="line"><a id="l01079" name="l01079"></a><span class="lineno"> 1079</span>}</div>
+</div>
+<div class="line"><a id="l00818" name="l00818"></a><span class="lineno">  818</span></div>
+<div class="line"><a id="l00830" name="l00830"></a><span class="lineno">  830</span>  <span class="keyword">public</span> <span class="keyword">function</span> updateBulkTransaction(</div>
+<div class="line"><a id="l00831" name="l00831"></a><span class="lineno">  831</span>    <a class="code hl_namespace" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_cloud_1_1_entities.html">Entities</a>\SepaBulkTransaction $bulkTransaction,</div>
+<div class="line"><a id="l00832" name="l00832"></a><span class="lineno">  832</span>    <span class="keywordtype">bool</span> $flush = <span class="keyword">false</span>,</div>
+<div class="line"><a id="l00833" name="l00833"></a><span class="lineno">  833</span>  ): <a class="code hl_namespace" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_cloud_1_1_entities.html">Entities</a>\SepaBulkTransaction {</div>
+<div class="line"><a id="l00835" name="l00835"></a><span class="lineno">  835</span>    foreach ($bulkTransaction-&gt;getPayments() as $compositePayment) {</div>
+<div class="line"><a id="l00836" name="l00836"></a><span class="lineno">  836</span>      $compositePayment-&gt;updateSubject(</div>
+<div class="line"><a id="l00837" name="l00837"></a><span class="lineno">  837</span>        maxLength: FinanceService::SEPA_PURPOSE_LENGTH,</div>
+<div class="line"><a id="l00838" name="l00838"></a><span class="lineno">  838</span>        transliterate: fn(<span class="keywordtype">string</span> $x) =&gt; $this-&gt;sepaTransliterator-&gt;translit($x),</div>
+<div class="line"><a id="l00839" name="l00839"></a><span class="lineno">  839</span>      );</div>
+<div class="line"><a id="l00840" name="l00840"></a><span class="lineno">  840</span>    }</div>
+<div class="line"><a id="l00841" name="l00841"></a><span class="lineno">  841</span> </div>
+<div class="line"><a id="l00842" name="l00842"></a><span class="lineno">  842</span>    <span class="keywordflow">if</span> ($flush) {</div>
+<div class="line"><a id="l00843" name="l00843"></a><span class="lineno">  843</span>      $this-&gt;entityManager-&gt;beginTransaction();</div>
+<div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span>      <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span>        $this-&gt;flush();</div>
+<div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span>        $this-&gt;entityManager-&gt;commit();</div>
+<div class="line"><a id="l00847" name="l00847"></a><span class="lineno">  847</span>      } <span class="keywordflow">catch</span> (Throwable $t) {</div>
+<div class="line"><a id="l00848" name="l00848"></a><span class="lineno">  848</span>        $this-&gt;logException($t);</div>
+<div class="line"><a id="l00849" name="l00849"></a><span class="lineno">  849</span>        $this-&gt;entityManager-&gt;rollback();</div>
+<div class="line"><a id="l00850" name="l00850"></a><span class="lineno">  850</span>        <span class="keywordflow">throw</span> <span class="keyword">new</span> Exceptions\DatabaseException(</div>
+<div class="line"><a id="l00851" name="l00851"></a><span class="lineno">  851</span>          $this-&gt;l-&gt;t(<span class="stringliteral">&#39;Unable to update payment subject while generating bank export data.&#39;</span>),</div>
+<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span>          $t-&gt;getCode(),</div>
+<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span>          $t);</div>
+<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span>      }</div>
+<div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span>    }</div>
+<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span> </div>
+<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>    <span class="keywordflow">return</span> $bulkTransaction;</div>
+<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span>  }</div>
+<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span></div>
+<div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span>  <span class="keyword">public</span> <span class="keyword">function</span> generateTransactionData(</div>
+<div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span>    Entities\SepaBulkTransaction $bulkTransaction,</div>
+<div class="line"><a id="l00873" name="l00873"></a><span class="lineno">  873</span>    ?Entities\Project $project = <span class="keyword">null</span>,</div>
+<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span>    <span class="keywordtype">string</span> $format = self::EXPORT_AQBANKING,</div>
+<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span>  ): ?Entities\DatabaseStorageFile {</div>
+<div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span>    <span class="comment">// as a safe-guard regenerate the subject in order to catch changes in</span></div>
+<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span>    <span class="comment">// linked supporting documents.</span></div>
+<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span>    $this-&gt;updateBulkTransaction($bulkTransaction, <a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a4045f8408f5496b8669b840bbd726dfe">flush</a>: true);</div>
+<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span> </div>
+<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span>    $exportDocument = <span class="keyword">null</span>;</div>
+<div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span>    $transcationData = $bulkTransaction-&gt;getSepaTransactionData();</div>
+<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span>    <span class="keywordflow">foreach</span> ($transcationData as $exportDocument) {</div>
+<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span>      <span class="keywordflow">if</span> (strpos($exportDocument-&gt;getName(), $format) !== <span class="keyword">false</span>) {</div>
+<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span>      }</div>
+<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span>      $exportDocument = <span class="keyword">null</span>;</div>
+<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span>    }</div>
+<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span> </div>
+<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span>    <span class="keywordflow">if</span> (<span class="keyword">true</span> || empty($exportDocument) || $bulkTransaction-&gt;getUpdated() &gt; $exportDocument-&gt;getUpdated()) {</div>
+<div class="line"><a id="l00891" name="l00891"></a><span class="lineno">  891</span></div>
+<div class="line"><a id="l00893" name="l00893"></a><span class="lineno">  893</span>      $storage = $this-&gt;appContainer-&gt;get(BankTransactionsStorage::class);</div>
+<div class="line"><a id="l00894" name="l00894"></a><span class="lineno">  894</span></div>
+<div class="line"><a id="l00896" name="l00896"></a><span class="lineno">  896</span>      $exporter = $this-&gt;getTransactionExporter($format);</div>
+<div class="line"><a id="l00897" name="l00897"></a><span class="lineno">  897</span>      if (empty($exporter)) {</div>
+<div class="line"><a id="l00898" name="l00898"></a><span class="lineno">  898</span>        throw new InvalidArgumentException($this-&gt;l-&gt;t(<span class="stringliteral">&#39;Unable to find exporter for format &quot;%s&quot;.&#39;</span>, $format));</div>
+<div class="line"><a id="l00899" name="l00899"></a><span class="lineno">  899</span>      }</div>
+<div class="line"><a id="l00900" name="l00900"></a><span class="lineno">  900</span>      if ($bulkTransaction instanceof Entities\SepaBankTransfer) {</div>
+<div class="line"><a id="l00901" name="l00901"></a><span class="lineno">  901</span>        $transactionType = self::TRANSACTION_TYPE_BANK_TRANSFER;</div>
+<div class="line"><a id="l00902" name="l00902"></a><span class="lineno">  902</span>      } elseif ($bulkTransaction instanceof Entities\SepaDebitNote) {</div>
+<div class="line"><a id="l00903" name="l00903"></a><span class="lineno">  903</span>        $transactionType = self::TRANSACTION_TYPE_DEBIT_NOTE;</div>
+<div class="line"><a id="l00904" name="l00904"></a><span class="lineno">  904</span>      }</div>
+<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span> </div>
+<div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span>      $timeStamp = $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#acb2db4a2ed5a42b78ec3a8d64881f961">timeStamp</a>();</div>
+<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span></div>
+<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>      <span class="keywordflow">foreach</span> ($bulkTransaction-&gt;getPayments() as $payment) {</div>
+<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>        $paymentProject = $payment-&gt;getProject();</div>
+<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span>        <span class="keywordflow">if</span> (empty($project)) {</div>
+<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>          $project = $paymentProject;</div>
+<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span>        } elseif ($project != $paymentProject) {</div>
+<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>          <span class="keywordflow">throw</span> <span class="keyword">new</span> UnexpectedValueException($this-&gt;l-&gt;t(</div>
+<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>            <span class="stringliteral">&#39;Conflicting projects &quot;%1$s&quot; vs. &quot;%2$s&quot;.&#39;</span>, [</div>
+<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>              (<span class="keywordtype">string</span>)$project,  (<span class="keywordtype">string</span>)$paymentProject</div>
+<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span>            ]));</div>
+<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span>        }</div>
+<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span>      }</div>
+<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span> </div>
+<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span>      $fileName = implode(<span class="charliteral">&#39;-&#39;</span>, array_filter([</div>
+<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span>        $timeStamp,</div>
+<div class="line"><a id="l00923" name="l00923"></a><span class="lineno">  923</span>        $transactionType,</div>
+<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span>        !empty($project) ? $project-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html#a3d0963e68bb313b163a73f2803c64600">getName</a>() : <span class="keyword">null</span>,</div>
+<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span>        $format,</div>
+<div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span>      ])) . <span class="charliteral">&#39;.&#39;</span> . $exporter-&gt;fileExtension($bulkTransaction);</div>
+<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span> </div>
+<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span>      $fileData = $exporter-&gt;fileData($bulkTransaction);</div>
+<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span> </div>
+<div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span>      <span class="keywordflow">if</span> (empty($exportDocument)) {</div>
+<div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span>        $exportFile = <span class="keyword">new</span> Entities\EncryptedFile(</div>
+<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span>          fileName: $fileName,</div>
+<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span>          data: $fileData,</div>
+<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span>          mimeType: $exporter-&gt;mimeType($bulkTransaction)</div>
+<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span>        );</div>
+<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span>        $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a347f7969fc2cda724268072078f990b0">persist</a>($exportFile);</div>
+<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span>      } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span>        $exportDocument</div>
+<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span>          -&gt;setName($fileName);</div>
+<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>        $exportFile = $exportDocument-&gt;getFile();</div>
+<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span>        $exportFile</div>
+<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span>          -&gt;setFileName($fileName)</div>
+<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span>          -&gt;setMimeType($exporter-&gt;mimeType($bulkTransaction))</div>
+<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span>          -&gt;setSize(strlen($fileData))</div>
+<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span>          -&gt;getFileData()-&gt;setData($fileData);</div>
+<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span> </div>
+<div class="line"><a id="l00947" name="l00947"></a><span class="lineno">  947</span>      }</div>
+<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span> </div>
+<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>      $this-&gt;entityManager-&gt;beginTransaction();</div>
+<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>      <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>        $exportDocument = $storage-&gt;addDocument($bulkTransaction, $exportFile, flush: <span class="keyword">false</span>);</div>
+<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>        $bulkTransaction-&gt;addTransactionData($exportDocument);</div>
+<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span>        $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a4045f8408f5496b8669b840bbd726dfe">flush</a>();</div>
+<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span>        $this-&gt;entityManager-&gt;commit();</div>
+<div class="line"><a id="l00955" name="l00955"></a><span class="lineno">  955</span>      } <span class="keywordflow">catch</span> (Throwable $t) {</div>
+<div class="line"><a id="l00956" name="l00956"></a><span class="lineno">  956</span>        $this-&gt;entityManager-&gt;rollback();</div>
+<div class="line"><a id="l00957" name="l00957"></a><span class="lineno">  957</span>        <span class="keywordflow">throw</span> <span class="keyword">new</span> Exceptions\DatabaseException(</div>
+<div class="line"><a id="l00958" name="l00958"></a><span class="lineno">  958</span>          $this-&gt;l-&gt;t(</div>
+<div class="line"><a id="l00959" name="l00959"></a><span class="lineno">  959</span>            <span class="stringliteral">&#39;Unable to generate export data for bulk-transaction id %1$d, format &quot;%2$s&quot;.&#39;</span>, [</div>
+<div class="line"><a id="l00960" name="l00960"></a><span class="lineno">  960</span>              $bulkTransaction-&gt;getId(), $format</div>
+<div class="line"><a id="l00961" name="l00961"></a><span class="lineno">  961</span>            ]</div>
+<div class="line"><a id="l00962" name="l00962"></a><span class="lineno">  962</span>          ),</div>
+<div class="line"><a id="l00963" name="l00963"></a><span class="lineno">  963</span>          $t-&gt;getCode(),</div>
+<div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span>          $t</div>
+<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span>        );</div>
+<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>      }</div>
+<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>    }</div>
+<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>    <span class="keywordflow">return</span> $exportDocument;</div>
+<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span>  }</div>
+<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span></div>
+<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span>  <span class="keyword">public</span> <span class="keyword">function</span> generateBalancingItems(</div>
+<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span>    Entities\SepaBulkTransaction $bulkTransaction,</div>
+<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span>    <span class="keywordtype">string</span> $format = self::EXPORT_GNU_CASH,</div>
+<div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span>  ): ?Entities\DatabaseStorageFile {</div>
+<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span>    $exportDocument = null;</div>
+<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span>    $balancingItemsData = $bulkTransaction-&gt;getBalancingItemsData();</div>
+<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span>    <span class="keywordflow">foreach</span> ($balancingItemsData as $exportDocument) {</div>
+<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span>      <span class="keywordflow">if</span> (strpos($exportDocument-&gt;getName(), $format) !== <span class="keyword">false</span>) {</div>
+<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>        <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>      }</div>
+<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span>      $exportDocument = <span class="keyword">null</span>;</div>
+<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span>    }</div>
+<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span> </div>
+<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span>    <span class="keywordflow">if</span> (<span class="keyword">true</span> || empty($exportDocument) || $bulkTransaction-&gt;getUpdated() &gt; $exportDocument-&gt;getUpdated()) {</div>
+<div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span></div>
+<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span>      $storage = $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a3a2983317152273aaf635e4bd61f0c7a">appContainer</a>-&gt;get(BankTransactionsStorage::class);</div>
+<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span></div>
+<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>      $exporter = $this-&gt;getBalancingItemsExporter($format);</div>
+<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>      <span class="keywordflow">if</span> (empty($exporter)) {</div>
+<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>        <span class="keywordflow">throw</span> <span class="keyword">new</span> InvalidArgumentException($this-&gt;l-&gt;t(<span class="stringliteral">&#39;Unable to find a balancing items exporter for format &quot;%s&quot;.&#39;</span>, $format));</div>
+<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>      }</div>
+<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>      <span class="keywordflow">if</span> ($bulkTransaction instanceof Entities\SepaBankTransfer) {</div>
+<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>        $transactionType = self::TRANSACTION_TYPE_BANK_TRANSFER;</div>
+<div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span>      } elseif ($bulkTransaction instanceof Entities\SepaDebitNote) {</div>
+<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>        $transactionType = self::TRANSACTION_TYPE_DEBIT_NOTE;</div>
+<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>      }</div>
+<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span> </div>
+<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>      $timeStamp = $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#acb2db4a2ed5a42b78ec3a8d64881f961">timeStamp</a>();</div>
+<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span> </div>
+<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>      $project = <span class="keyword">null</span>;</div>
+<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>      <span class="keywordflow">foreach</span> ($bulkTransaction-&gt;getPayments() as $payment) {</div>
+<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>        $paymentProject = $payment-&gt;getProject();</div>
+<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>        <span class="keywordflow">if</span> (empty($project)) {</div>
+<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>          $project = $paymentProject;</div>
+<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span>        } elseif ($project != $paymentProject) {</div>
+<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>          <span class="keywordflow">throw</span> <span class="keyword">new</span> UnexpectedValueException($this-&gt;l-&gt;t(</div>
+<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>            <span class="stringliteral">&#39;Conflicting projects &quot;%1$s&quot; vs. &quot;%2$s&quot;.&#39;</span>, [</div>
+<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>              (<span class="keywordtype">string</span>)$project,  (<span class="keywordtype">string</span>)$paymentProject</div>
+<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span>            ]));</div>
+<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>        }</div>
+<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span>      }</div>
+<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span> </div>
+<div class="line"><a id="l01028" name="l01028"></a><span class="lineno"> 1028</span>      $fileName = implode(<span class="charliteral">&#39;-&#39;</span>, array_filter([</div>
+<div class="line"><a id="l01029" name="l01029"></a><span class="lineno"> 1029</span>        $timeStamp,</div>
+<div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span>        $transactionType,</div>
+<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span>        !empty($project) ? $project-&gt;<a class="code hl_function" href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_project.html#a3d0963e68bb313b163a73f2803c64600">getName</a>() : <span class="keyword">null</span>,</div>
+<div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span>        <span class="stringliteral">&#39;balancing&#39;</span>,</div>
+<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span>        <span class="stringliteral">&#39;items&#39;</span>,</div>
+<div class="line"><a id="l01034" name="l01034"></a><span class="lineno"> 1034</span>        $format,</div>
+<div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span>      ])) . <span class="charliteral">&#39;.&#39;</span> . $exporter-&gt;fileExtension($bulkTransaction);</div>
+<div class="line"><a id="l01036" name="l01036"></a><span class="lineno"> 1036</span> </div>
+<div class="line"><a id="l01037" name="l01037"></a><span class="lineno"> 1037</span>      $fileData = $exporter-&gt;fileData($bulkTransaction);</div>
+<div class="line"><a id="l01038" name="l01038"></a><span class="lineno"> 1038</span> </div>
+<div class="line"><a id="l01039" name="l01039"></a><span class="lineno"> 1039</span>      <span class="keywordflow">if</span> (empty($exportDocument)) {</div>
+<div class="line"><a id="l01040" name="l01040"></a><span class="lineno"> 1040</span>        $exportFile = <span class="keyword">new</span> Entities\EncryptedFile(</div>
+<div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span>          fileName: $fileName,</div>
+<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span>          data: $fileData,</div>
+<div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span>          mimeType: $exporter-&gt;mimeType($bulkTransaction)</div>
+<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span>        );</div>
+<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span>        $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a347f7969fc2cda724268072078f990b0">persist</a>($exportFile);</div>
+<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span>      } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span>        $exportDocument</div>
+<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span>          -&gt;setName($fileName);</div>
+<div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span>        $exportFile = $exportDocument-&gt;getFile();</div>
+<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span>        $exportFile</div>
+<div class="line"><a id="l01051" name="l01051"></a><span class="lineno"> 1051</span>          -&gt;setFileName($fileName)</div>
+<div class="line"><a id="l01052" name="l01052"></a><span class="lineno"> 1052</span>          -&gt;setMimeType($exporter-&gt;mimeType($bulkTransaction))</div>
+<div class="line"><a id="l01053" name="l01053"></a><span class="lineno"> 1053</span>          -&gt;setSize(strlen($fileData))</div>
+<div class="line"><a id="l01054" name="l01054"></a><span class="lineno"> 1054</span>          -&gt;getFileData()-&gt;setData($fileData);</div>
+<div class="line"><a id="l01055" name="l01055"></a><span class="lineno"> 1055</span> </div>
+<div class="line"><a id="l01056" name="l01056"></a><span class="lineno"> 1056</span>      }</div>
+<div class="line"><a id="l01057" name="l01057"></a><span class="lineno"> 1057</span> </div>
+<div class="line"><a id="l01058" name="l01058"></a><span class="lineno"> 1058</span>      $this-&gt;entityManager-&gt;beginTransaction();</div>
+<div class="line"><a id="l01059" name="l01059"></a><span class="lineno"> 1059</span>      <span class="keywordflow">try</span> {</div>
+<div class="line"><a id="l01060" name="l01060"></a><span class="lineno"> 1060</span>        $exportDocument = $storage-&gt;addDocument($bulkTransaction, $exportFile, flush: <span class="keyword">false</span>);</div>
+<div class="line"><a id="l01061" name="l01061"></a><span class="lineno"> 1061</span>        $bulkTransaction-&gt;addBalancingItemsData($exportDocument);</div>
+<div class="line"><a id="l01062" name="l01062"></a><span class="lineno"> 1062</span>        $this-&gt;<a class="code hl_function" href="namespace_o_c_a_1_1_c_a_f_e_v_d_b_1_1_traits.html#a4045f8408f5496b8669b840bbd726dfe">flush</a>();</div>
+<div class="line"><a id="l01063" name="l01063"></a><span class="lineno"> 1063</span>        $this-&gt;entityManager-&gt;commit();</div>
+<div class="line"><a id="l01064" name="l01064"></a><span class="lineno"> 1064</span>      } <span class="keywordflow">catch</span> (Throwable $t) {</div>
+<div class="line"><a id="l01065" name="l01065"></a><span class="lineno"> 1065</span>        $this-&gt;entityManager-&gt;rollback();</div>
+<div class="line"><a id="l01066" name="l01066"></a><span class="lineno"> 1066</span>        <span class="keywordflow">throw</span> <span class="keyword">new</span> Exceptions\DatabaseException(</div>
+<div class="line"><a id="l01067" name="l01067"></a><span class="lineno"> 1067</span>          $this-&gt;l-&gt;t(</div>
+<div class="line"><a id="l01068" name="l01068"></a><span class="lineno"> 1068</span>            <span class="stringliteral">&#39;Unable to generate export data for the balancing items for bulk-transaction id %1$d, format &quot;%2$s&quot;.&#39;</span>, [</div>
+<div class="line"><a id="l01069" name="l01069"></a><span class="lineno"> 1069</span>              $bulkTransaction-&gt;getId(), $format</div>
+<div class="line"><a id="l01070" name="l01070"></a><span class="lineno"> 1070</span>            ]</div>
+<div class="line"><a id="l01071" name="l01071"></a><span class="lineno"> 1071</span>          ),</div>
+<div class="line"><a id="l01072" name="l01072"></a><span class="lineno"> 1072</span>          $t-&gt;getCode(),</div>
+<div class="line"><a id="l01073" name="l01073"></a><span class="lineno"> 1073</span>          $t</div>
+<div class="line"><a id="l01074" name="l01074"></a><span class="lineno"> 1074</span>        );</div>
+<div class="line"><a id="l01075" name="l01075"></a><span class="lineno"> 1075</span>      }</div>
+<div class="line"><a id="l01076" name="l01076"></a><span class="lineno"> 1076</span>    }</div>
+<div class="line"><a id="l01077" name="l01077"></a><span class="lineno"> 1077</span> </div>
+<div class="line"><a id="l01078" name="l01078"></a><span class="lineno"> 1078</span>    <span class="keywordflow">return</span> $exportDocument;</div>
+<div class="line"><a id="l01079" name="l01079"></a><span class="lineno"> 1079</span>  }</div>
+<div class="line"><a id="l01080" name="l01080"></a><span class="lineno"> 1080</span>}</div>
 </div>
 <div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_time_factory_html"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_common_1_1_time_factory.html">OCA\CAFEVDB\Common\TimeFactory</a></div><div class="ttdef"><b>Definition</b> <a href="_time_factory_8php_source.html#l00054">TimeFactory.php:55</a></div></div>
 <div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment_html"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_database_1_1_doctrine_1_1_o_r_m_1_1_entities_1_1_composite_payment.html">OCA\CAFEVDB\Database\Doctrine\ORM\Entities\CompositePayment</a></div><div class="ttdoc">CompositePayments collect a couple of ProjectPayments of the same ProjectParticipant.</div><div class="ttdef"><b>Definition</b> <a href="_composite_payment_8php_source.html#l00063">CompositePayment.php:64</a></div></div>
@@ -961,14 +962,14 @@ $(function(){initNavTree('_sepa_bulk_transaction_service_8php_source.html','',''
 <div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_events_service_html"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_events_service.html">OCA\CAFEVDB\Service\EventsService</a></div><div class="ttdoc">Events and tasks handling.</div><div class="ttdef"><b>Definition</b> <a href="_events_service_8php_source.html#l00083">EventsService.php:84</a></div></div>
 <div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service_html"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_finance_service.html">OCA\CAFEVDB\Service\Finance\FinanceService</a></div><div class="ttdoc">Finance and bank related stuff.</div><div class="ttdef"><b>Definition</b> <a href="_finance_service_8php_source.html#l00057">FinanceService.php:58</a></div></div>
 <div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_html_a08d0e1c1471abe69f0bcb8fdbfbea375"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a08d0e1c1471abe69f0bcb8fdbfbea375">OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService\calculateDebitNoteDueDate</a></div><div class="ttdeci">calculateDebitNoteDueDate(Entities\SepaDebitMandate $debitMandate,)</div><div class="ttdoc">Calculate the debit-note due-date based on the current date.</div><div class="ttdef"><b>Definition</b> <a href="#l00437">SepaBulkTransactionService.php:437</a></div></div>
-<div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_html_a140fb83fcab1cc3efcefcfb1c2819e86"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a140fb83fcab1cc3efcefcfb1c2819e86">OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService\restoreCalendarObjects</a></div><div class="ttdeci">restoreCalendarObjects(array $calendarObjects)</div><div class="ttdef"><b>Definition</b> <a href="#l00754">SepaBulkTransactionService.php:754</a></div></div>
+<div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_html_a140fb83fcab1cc3efcefcfb1c2819e86"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a140fb83fcab1cc3efcefcfb1c2819e86">OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService\restoreCalendarObjects</a></div><div class="ttdeci">restoreCalendarObjects(array $calendarObjects)</div><div class="ttdef"><b>Definition</b> <a href="#l00755">SepaBulkTransactionService.php:755</a></div></div>
 <div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_html_a6e43b6ccd245ece1bf1a19f6a2d776c6"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a6e43b6ccd245ece1bf1a19f6a2d776c6">OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService\markBulkTransactionSubmitted</a></div><div class="ttdeci">markBulkTransactionSubmitted(Entities\SepaBulkTransaction $bulkTransaction, ?DateTimeInterface $submitDate,)</div><div class="ttdoc">Mark the bulk-transaction as submitted.</div><div class="ttdef"><b>Definition</b> <a href="#l00278">SepaBulkTransactionService.php:278</a></div></div>
-<div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_html_a8a85d3ae55e994be5e0e98756465e81f"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a8a85d3ae55e994be5e0e98756465e81f">OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService\stashCalendarObjects</a></div><div class="ttdeci">stashCalendarObjects(Entities\SepaBulkTransaction $bulkTransaction, ?array $only=null)</div><div class="ttdoc">Make a backup-copy of the associated calendar entries in order to restore them after failed database ...</div><div class="ttdef"><b>Definition</b> <a href="#l00718">SepaBulkTransactionService.php:718</a></div></div>
+<div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_html_a8a85d3ae55e994be5e0e98756465e81f"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a8a85d3ae55e994be5e0e98756465e81f">OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService\stashCalendarObjects</a></div><div class="ttdeci">stashCalendarObjects(Entities\SepaBulkTransaction $bulkTransaction, ?array $only=null)</div><div class="ttdoc">Make a backup-copy of the associated calendar entries in order to restore them after failed database ...</div><div class="ttdef"><b>Definition</b> <a href="#l00719">SepaBulkTransactionService.php:719</a></div></div>
 <div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_html_a912f27e2e0ccd74268f359c7e7343bfb"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a912f27e2e0ccd74268f359c7e7343bfb">OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService\handlePreNotification</a></div><div class="ttdeci">handlePreNotification(Entities\SepaDebitNote $debitNote, Entities\CompositePayment $payment,)</div><div class="ttdoc">Handle bulk transaction pre notifications and gradually complete the pre-notification task.</div><div class="ttdef"><b>Definition</b> <a href="#l00344">SepaBulkTransactionService.php:344</a></div></div>
 <div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_html_a96f670ef02f4a46af4158489bc6ff1e4"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a96f670ef02f4a46af4158489bc6ff1e4">OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService\calculateDebitNotePreNotificationDeadline</a></div><div class="ttdeci">calculateDebitNotePreNotificationDeadline(Entities\SepaDebitMandate $debitMandate, DateTimeImmutable $dueDate,)</div><div class="ttdoc">Given the due-date calculate the pre-notification deadline for the debit mandate.</div><div class="ttdef"><b>Definition</b> <a href="#l00411">SepaBulkTransactionService.php:411</a></div></div>
 <div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_html_a9a2861d37e7eb4e36f3e0abb60a4937f"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#a9a2861d37e7eb4e36f3e0abb60a4937f">OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService\getBalancingItemsExporter</a></div><div class="ttdeci">getBalancingItemsExporter(string $format)</div><div class="ttdef"><b>Definition</b> <a href="#l00467">SepaBulkTransactionService.php:467</a></div></div>
 <div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_html_aafa9fa2a56ffb301c0e661bd1e8273ac"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#aafa9fa2a56ffb301c0e661bd1e8273ac">OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService\__construct</a></div><div class="ttdeci">__construct(private ConfigService $configService, private EventsService $eventsService, private FinanceService $financeService, private IDateTimeFormatter $dateTimeFormatter, private SepaTransliterator $sepaTransliterator, private TimeFactory $timeFactory, protected ContainerInterface $appContainer, protected EntityManager $entityManager, protected IL10N $l, protected ILogger $logger,)</div><div class="ttdoc">{}</div><div class="ttdef"><b>Definition</b> <a href="#l00148">SepaBulkTransactionService.php:148</a></div></div>
-<div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_html_ab20f3ad9c15ce483067508762d7287d7"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#ab20f3ad9c15ce483067508762d7287d7">OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService\removeBulkTransaction</a></div><div class="ttdeci">removeBulkTransaction(Entities\SepaBulkTransaction $bulkTransaction, bool $force=false)</div><div class="ttdoc">Remove the given bulk-transaction if it is essentially unused.</div><div class="ttdef"><b>Definition</b> <a href="#l00773">SepaBulkTransactionService.php:773</a></div></div>
+<div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_html_ab20f3ad9c15ce483067508762d7287d7"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#ab20f3ad9c15ce483067508762d7287d7">OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService\removeBulkTransaction</a></div><div class="ttdeci">removeBulkTransaction(Entities\SepaBulkTransaction $bulkTransaction, bool $force=false)</div><div class="ttdoc">Remove the given bulk-transaction if it is essentially unused.</div><div class="ttdef"><b>Definition</b> <a href="#l00774">SepaBulkTransactionService.php:774</a></div></div>
 <div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service_html_acc9134d5b786dd2f1bcd1463f23d6649"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_bulk_transaction_service.html#acc9134d5b786dd2f1bcd1463f23d6649">OCA\CAFEVDB\Service\Finance\SepaBulkTransactionService\getTransactionExporter</a></div><div class="ttdeci">getTransactionExporter(string $format)</div><div class="ttdef"><b>Definition</b> <a href="#l00457">SepaBulkTransactionService.php:457</a></div></div>
 <div class="ttc" id="aclass_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_transliterator_html"><div class="ttname"><a href="class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_sepa_transliterator.html">OCA\CAFEVDB\Service\Finance\SepaTransliterator</a></div><div class="ttdoc">Special transliterator for SEPA stuff.</div><div class="ttdef"><b>Definition</b> <a href="_sepa_transliterator_8php_source.html#l00030">SepaTransliterator.php:31</a></div></div>
 <div class="ttc" id="ainterface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_i_bulk_transaction_exporter_html"><div class="ttname"><a href="interface_o_c_a_1_1_c_a_f_e_v_d_b_1_1_service_1_1_finance_1_1_i_bulk_transaction_exporter.html">OCA\CAFEVDB\Service\Finance\IBulkTransactionExporter</a></div><div class="ttdoc">Extremely generic debit-note exporter.</div><div class="ttdef"><b>Definition</b> <a href="_i_bulk_transaction_exporter_8php_source.html#l00040">IBulkTransactionExporter.php:41</a></div></div>

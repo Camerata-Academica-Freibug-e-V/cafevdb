@@ -1,5 +1,6 @@
 var NAVTREEINDEX9 =
 {
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_messages_response.html":[6,0,0,0,6,0,41],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_messages_response.html":[7,0,0,0,6,0,41],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_messages_response.html#a03af6452b3ff02618dfef97106d6f30c":[6,0,0,0,6,0,41,0],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_d_t_o_1_1_messages_response.html#a03af6452b3ff02618dfef97106d6f30c":[7,0,0,0,6,0,41,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX9 =
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_legacy_page_controller.html#a403e6021d6708b8a10f496a1521a7ebb":[6,0,0,0,6,17,2],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_legacy_page_controller.html#a403e6021d6708b8a10f496a1521a7ebb":[7,0,0,0,6,17,2],
 "class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_mail_merge_controller.html":[6,0,0,0,6,19],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_mail_merge_controller.html":[7,0,0,0,6,19],
-"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_mailing_lists_controller.html":[6,0,0,0,6,18]
+"class_o_c_a_1_1_c_a_f_e_v_d_b_1_1_controller_1_1_mail_merge_controller.html":[7,0,0,0,6,19]
 };

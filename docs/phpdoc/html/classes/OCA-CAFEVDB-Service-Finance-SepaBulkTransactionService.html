@@ -264,18 +264,6 @@ respective bank.</p>
         &nbsp;: mixed&nbsp;= &#039; / &#039;                            </span>
 </dt>
 
-            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
-    <a class="" href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_TRANSACTION_TYPE_BANK_TRANSFER">TRANSACTION_TYPE_BANK_TRANSFER</a>
-    <span>
-        &nbsp;: mixed&nbsp;= \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumS...                            </span>
-</dt>
-
-            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
-    <a class="" href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_TRANSACTION_TYPE_DEBIT_NOTE">TRANSACTION_TYPE_DEBIT_NOTE</a>
-    <span>
-        &nbsp;: mixed&nbsp;= \OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumS...                            </span>
-</dt>
-
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_CALENDAR_EVENTS">CALENDAR_EVENTS</a>
     <span>
@@ -310,6 +298,18 @@ respective bank.</p>
     <a class="" href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_SUBMISSION_TASK">SUBMISSION_TASK</a>
     <span>
         &nbsp;: mixed&nbsp;= &#039;submisisonTask&#039;                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -private">
+    <a class="" href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_TRANSACTION_TYPE_BANK_TRANSFER">TRANSACTION_TYPE_BANK_TRANSFER</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;bank-transfer&#039;                            </span>
+</dt>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -private">
+    <a class="" href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_TRANSACTION_TYPE_DEBIT_NOTE">TRANSACTION_TYPE_DEBIT_NOTE</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;debit-note&#039;                            </span>
 </dt>
 
     </dl>
@@ -1313,68 +1313,6 @@ to 2 days. Mmmh.</p>
 
         
     </article>
-                    <article class="phpdocumentor-element -constant -public ">
-    <h4 class="phpdocumentor-element__name" id="constant_TRANSACTION_TYPE_BANK_TRANSFER">
-        TRANSACTION_TYPE_BANK_TRANSFER
-        <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_TRANSACTION_TYPE_BANK_TRANSFER" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/Finance/SepaBulkTransactionService.php"><a href="files/lib-service-finance-sepabulktransactionservice.html"><abbr title="lib/Service/Finance/SepaBulkTransactionService.php">SepaBulkTransactionService.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">88</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.88" class="phpdocumentor-element-found-in__source" data-line="88" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
-    </aside>
-
-    
-    
-    <code class="phpdocumentor-signature phpdocumentor-code ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-        <span class="phpdocumentor-signature__type">mixed</span>
-    <span class="phpdocumentor-signature__name">TRANSACTION_TYPE_BANK_TRANSFER</span>
-    = <span class="phpdocumentor-signature__default-value">\OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumSepaTransaction::BANK_TRANSFER-&gt;value</span>
-</code>
-
-
-    
-    
-    
-
-        
-    </article>
-                    <article class="phpdocumentor-element -constant -public ">
-    <h4 class="phpdocumentor-element__name" id="constant_TRANSACTION_TYPE_DEBIT_NOTE">
-        TRANSACTION_TYPE_DEBIT_NOTE
-        <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_TRANSACTION_TYPE_DEBIT_NOTE" class="headerlink"><i class="fas fa-link"></i></a>
-
-    </h4>
-
-    <aside class="phpdocumentor-element-found-in">
-    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/Finance/SepaBulkTransactionService.php"><a href="files/lib-service-finance-sepabulktransactionservice.html"><abbr title="lib/Service/Finance/SepaBulkTransactionService.php">SepaBulkTransactionService.php</abbr></a></abbr>
-    :
-    <span class="phpdocumentor-element-found-in__line">87</span>
-
-            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.87" class="phpdocumentor-element-found-in__source" data-line="87" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
-    </aside>
-
-    
-    
-    <code class="phpdocumentor-signature phpdocumentor-code ">
-    <span class="phpdocumentor-signature__visibility">public</span>
-        <span class="phpdocumentor-signature__type">mixed</span>
-    <span class="phpdocumentor-signature__name">TRANSACTION_TYPE_DEBIT_NOTE</span>
-    = <span class="phpdocumentor-signature__default-value">\OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumSepaTransaction::DEBIT_NOTE-&gt;value</span>
-</code>
-
-
-    
-    
-    
-
-        
-    </article>
                     <article class="phpdocumentor-element -constant -private ">
     <h4 class="phpdocumentor-element__name" id="constant_CALENDAR_EVENTS">
         CALENDAR_EVENTS
@@ -1554,6 +1492,68 @@ to 2 days. Mmmh.</p>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">SUBMISSION_TASK</span>
     = <span class="phpdocumentor-signature__default-value">&#039;submisisonTask&#039;</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -private ">
+    <h4 class="phpdocumentor-element__name" id="constant_TRANSACTION_TYPE_BANK_TRANSFER">
+        TRANSACTION_TYPE_BANK_TRANSFER
+        <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_TRANSACTION_TYPE_BANK_TRANSFER" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/Finance/SepaBulkTransactionService.php"><a href="files/lib-service-finance-sepabulktransactionservice.html"><abbr title="lib/Service/Finance/SepaBulkTransactionService.php">SepaBulkTransactionService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">88</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.88" class="phpdocumentor-element-found-in__source" data-line="88" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">TRANSACTION_TYPE_BANK_TRANSFER</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;bank-transfer&#039;</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -private ">
+    <h4 class="phpdocumentor-element__name" id="constant_TRANSACTION_TYPE_DEBIT_NOTE">
+        TRANSACTION_TYPE_DEBIT_NOTE
+        <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_TRANSACTION_TYPE_DEBIT_NOTE" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/Finance/SepaBulkTransactionService.php"><a href="files/lib-service-finance-sepabulktransactionservice.html"><abbr title="lib/Service/Finance/SepaBulkTransactionService.php">SepaBulkTransactionService.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">87</span>
+
+            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.87" class="phpdocumentor-element-found-in__source" data-line="87" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
+    </aside>
+
+    
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">TRANSACTION_TYPE_DEBIT_NOTE</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;debit-note&#039;</span>
 </code>
 
 
@@ -2446,9 +2446,9 @@ using the default time-zone if none is specified.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/Finance/SepaBulkTransactionService.php"><a href="files/lib-service-finance-sepabulktransactionservice.html"><abbr title="lib/Service/Finance/SepaBulkTransactionService.php">SepaBulkTransactionService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">981</span>
+    <span class="phpdocumentor-element-found-in__line">982</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.981" class="phpdocumentor-element-found-in__source" data-line="981" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.982" class="phpdocumentor-element-found-in__source" data-line="982" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Generate import data for accounting software.</p>
@@ -2523,9 +2523,9 @@ using the default time-zone if none is specified.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/Finance/SepaBulkTransactionService.php"><a href="files/lib-service-finance-sepabulktransactionservice.html"><abbr title="lib/Service/Finance/SepaBulkTransactionService.php">SepaBulkTransactionService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">538</span>
+    <span class="phpdocumentor-element-found-in__line">539</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.538" class="phpdocumentor-element-found-in__source" data-line="538" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.539" class="phpdocumentor-element-found-in__source" data-line="539" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Generate the payments for the specified service-fee options. The payments
@@ -2610,9 +2610,9 @@ should only return more than one item if there are also deleted items.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/Finance/SepaBulkTransactionService.php"><a href="files/lib-service-finance-sepabulktransactionservice.html"><abbr title="lib/Service/Finance/SepaBulkTransactionService.php">SepaBulkTransactionService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">870</span>
+    <span class="phpdocumentor-element-found-in__line">871</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.870" class="phpdocumentor-element-found-in__source" data-line="870" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.871" class="phpdocumentor-element-found-in__source" data-line="871" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Generate the export data for the given bulk-transaction and project.</p>
@@ -2793,9 +2793,9 @@ insurance fees) and otherwise just self::TRANSACTION_TYPE_DEBIT_NOTE.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/Finance/SepaBulkTransactionService.php"><a href="files/lib-service-finance-sepabulktransactionservice.html"><abbr title="lib/Service/Finance/SepaBulkTransactionService.php">SepaBulkTransactionService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">656</span>
+    <span class="phpdocumentor-element-found-in__line">657</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.656" class="phpdocumentor-element-found-in__source" data-line="656" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.657" class="phpdocumentor-element-found-in__source" data-line="657" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
     </aside>
 
     
@@ -3077,9 +3077,9 @@ and calendar events are reset to their &quot;unsubmitted&quot; state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/Finance/SepaBulkTransactionService.php"><a href="files/lib-service-finance-sepabulktransactionservice.html"><abbr title="lib/Service/Finance/SepaBulkTransactionService.php">SepaBulkTransactionService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">772</span>
+    <span class="phpdocumentor-element-found-in__line">773</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.772" class="phpdocumentor-element-found-in__source" data-line="772" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.773" class="phpdocumentor-element-found-in__source" data-line="773" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Remove the given bulk-transaction if it is essentially unused.</p>
@@ -3152,9 +3152,9 @@ and calendar events are reset to their &quot;unsubmitted&quot; state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/Finance/SepaBulkTransactionService.php"><a href="files/lib-service-finance-sepabulktransactionservice.html"><abbr title="lib/Service/Finance/SepaBulkTransactionService.php">SepaBulkTransactionService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">753</span>
+    <span class="phpdocumentor-element-found-in__line">754</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.753" class="phpdocumentor-element-found-in__source" data-line="753" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.754" class="phpdocumentor-element-found-in__source" data-line="754" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
     </aside>
 
     
@@ -3213,9 +3213,9 @@ and calendar events are reset to their &quot;unsubmitted&quot; state.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/Finance/SepaBulkTransactionService.php"><a href="files/lib-service-finance-sepabulktransactionservice.html"><abbr title="lib/Service/Finance/SepaBulkTransactionService.php">SepaBulkTransactionService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">717</span>
+    <span class="phpdocumentor-element-found-in__line">718</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.717" class="phpdocumentor-element-found-in__source" data-line="717" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.718" class="phpdocumentor-element-found-in__source" data-line="718" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Make a backup-copy of the associated calendar entries in order to restore
@@ -3358,9 +3358,9 @@ them after failed database transactions and the like.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="lib/Service/Finance/SepaBulkTransactionService.php"><a href="files/lib-service-finance-sepabulktransactionservice.html"><abbr title="lib/Service/Finance/SepaBulkTransactionService.php">SepaBulkTransactionService.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">829</span>
+    <span class="phpdocumentor-element-found-in__line">830</span>
 
-            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.829" class="phpdocumentor-element-found-in__source" data-line="829" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
+            <a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#source-view.830" class="phpdocumentor-element-found-in__source" data-line="830" data-modal="source-view" data-src="files/lib/Service/Finance/SepaBulkTransactionService.php.txt"></a>
     </aside>
 
         <p class="phpdocumentor-summary">Update the given bulk-transaction. ATM this &quot;just&quot; updates the
@@ -5204,14 +5204,14 @@ or not. This parameter is ignored if $flush is false.</p>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_SUBJECT_OPTION_SEPARATOR">SUBJECT_OPTION_SEPARATOR</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_SUBJECT_PREFIX_LIMIT">SUBJECT_PREFIX_LIMIT</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_SUBJECT_PREFIX_SEPARATOR">SUBJECT_PREFIX_SEPARATOR</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_TRANSACTION_TYPE_BANK_TRANSFER">TRANSACTION_TYPE_BANK_TRANSFER</a></li>
-                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_TRANSACTION_TYPE_DEBIT_NOTE">TRANSACTION_TYPE_DEBIT_NOTE</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_CALENDAR_EVENTS">CALENDAR_EVENTS</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_DUE_EVENT">DUE_EVENT</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_PRE_NOTIFICATION_EVENT">PRE_NOTIFICATION_EVENT</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_PRE_NOTIFICATION_TASK">PRE_NOTIFICATION_TASK</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_SUBMISSION_EVENT">SUBMISSION_EVENT</a></li>
                                                     <li class=""><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_SUBMISSION_TASK">SUBMISSION_TASK</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_TRANSACTION_TYPE_BANK_TRANSFER">TRANSACTION_TYPE_BANK_TRANSFER</a></li>
+                                                    <li class=""><a href="classes/OCA-CAFEVDB-Service-Finance-SepaBulkTransactionService.html#constant_TRANSACTION_TYPE_DEBIT_NOTE">TRANSACTION_TYPE_DEBIT_NOTE</a></li>
                                             </ul>
                 </li>
             
