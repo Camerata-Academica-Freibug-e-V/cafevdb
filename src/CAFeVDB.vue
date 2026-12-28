@@ -511,7 +511,7 @@ const configCheck = async () => {
   const url = generateAppUrl(configCheckEndPoint)
   try {
     const response: AxiosResponse<ConfigCheckResponse> = await axios.get(url)
-    logger.debug('CONFIG CHECK RESULT', response)
+    logger.debug('CONFIG CHECK RESULT', { response })
     if (!response.data.summary) {
       const target = {
         name: 'legacy-page',
@@ -533,7 +533,7 @@ const updateNavigationItems = async () => {
     return
   }
   const url = generateAppUrl(`${END_POINT_NAVIGATION}/{pageTemplate}`, { pageTemplate: pageTemplate.value })
-  logger.debug('URL', url)
+  logger.debug('UPDATE NAV ITEMS URL', { url, pageTemplate: pageTemplate.value })
   try {
     const response: AxiosResponse<{ navigation: NavigationItem[] }> = await axios.post(
       url,
@@ -559,7 +559,7 @@ const updateNavigationItems = async () => {
         item.template = item.template.replace('/', ':')
       }
     }
-    logger.debug('NAVIGATION ITEMS TO INSTALL', newNavigationItems)
+    logger.debug('NAVIGATION ITEMS TO INSTALL', { newNavigationItems })
     navigationItems.value = newNavigationItems
   } catch (error) {
     logger.error('Unable to update navigation items', url, error)
@@ -568,7 +568,12 @@ const updateNavigationItems = async () => {
 }
 
 const updateDebugModes = async (newValue: number, oldValue?: number) => {
-  logger.debug('DEBUG MODES CHANGED', newValue, oldValue, isMounted.value, settingsLocked.value)
+  logger.debug('DEBUG MODES CHANGED', {
+    newValue,
+    oldValue,
+    isMounted: isMounted.value,
+    settingsLocked: settingsLocked.value,
+  })
   if (settingsLocked.value) {
     return
   }
@@ -706,7 +711,7 @@ watch(
 watch(
   pageTemplate,
   async (value, oldValue) => {
-    logger.debug('CURRENT TEMPLATE CHANGED', value, oldValue)
+    logger.debug('CURRENT TEMPLATE CHANGED', { value, oldValue })
     if (value === 'home') {
       await appData.setCurrentProject(0)
       // should also run the config checks ... all other templates
@@ -727,7 +732,11 @@ watch(
 watch(
   triggerNavigationUpdate,
   async (value, oldValue) => {
-    logger.debug('TRIGGER NAVIGATION UPDATE CHANGED', value, oldValue)
+    logger.debug('TRIGGER NAVIGATION UPDATE CHANGED', {
+      value,
+      oldValue,
+      pageTemplate: pageTemplate.value,
+    })
     if (value) {
       triggerNavigationUpdate.value = false
       if (pageTemplate.value) {
