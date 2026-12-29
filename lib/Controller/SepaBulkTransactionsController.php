@@ -417,7 +417,7 @@ class SepaBulkTransactionsController extends Controller
             'More than one bank account submitted for musician %1$s, multiple IBANs %2$s, %3$s.', [
               $participant->getPublicName(),
               $ambiguousAccounts[$musicianId][0]->getIban(),
-              implode(', ', array_map(fn(Entities\SepaBankAccount $a) => $a->getIban(), array_slice($ambiguousAccounts[$musicianId], 1))),
+              implode(', ', array_map(fn(Entities\SepaBankAccount $account) => $account->getIban(), array_slice($ambiguousAccounts[$musicianId], 1))),
             ]),
         );
       }
@@ -427,7 +427,7 @@ class SepaBulkTransactionsController extends Controller
             'More than one debit-mandate submitted for musician %1$s, multiple references %2$s, %3$s.', [
               $participant->getPublicName(),
               $ambiguousMandates[$musicianId][0]->getMandateReference(),
-              implode(', ', array_map(fn(Entities\SepaDebitMandate $m) => $m->getMandateReference(), array_slice($ambiguousMandates[$musicianId], 1))),
+              implode(', ', array_map(fn(Entities\SepaDebitMandate $mandate) => $mandate->getMandateReference(), array_slice($ambiguousMandates[$musicianId], 1))),
             ]),
         );
       }
