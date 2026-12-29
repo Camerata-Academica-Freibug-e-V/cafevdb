@@ -98,7 +98,17 @@ class FinanceService
     protected EntityManager $entityManager,
   ) {
     $this->l = $this->l10n();
+  }
 
+  /**
+   * Register the business-day mixin and the holidays of the configured
+   * region. This is not done in the constructor as the service may be
+   * lazily initialized while the code below only uses static Carbon calls.
+   *
+   * @return void
+   */
+  private function initializeBusinessDays():void
+  {
     BusinessDay::enable([
       Carbon::class,
       CarbonImmutable::class,
@@ -110,6 +120,7 @@ class FinanceService
       CarbonImmutable::addHolidays(strtolower($bankHolidays), self::TARGET2_HOLIDAYS);
     } else {
       CarbonImmutable::setHolidays('target2', self::TARGET2_HOLIDAYS);
+      CarbonImmutable::setHolidaysRegion('target2');
     }
   }
 
@@ -176,7 +187,7 @@ class FinanceService
         ]));
     }
 
-    CarbonImmutable::setHolidaysRegion('target2');
+    $this->initializeBusinessDays();
     $businessDeadline = $fromDate->addBusinessDays($businessOffset);
     if (!empty($calendarOffset)) {
       $calendarDeadline = $fromDate->addDays($calendarOffset);
