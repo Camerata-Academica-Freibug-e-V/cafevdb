@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">44.81% </span>
+                <span class="strong">44.66% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>134/299</span>
+                <span class='fraction'>138/309</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">46.61% </span>
+                <span class="strong">44.68% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>62/133</span>
+                <span class='fraction'>63/141</span>
             </div>
         
             
@@ -44,9 +44,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">46.59% </span>
+                <span class="strong">46.36% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>130/279</span>
+                <span class='fraction'>134/289</span>
             </div>
         
             
@@ -925,7 +925,21 @@
 <a name='L860'></a><a href='#L860'>860</a>
 <a name='L861'></a><a href='#L861'>861</a>
 <a name='L862'></a><a href='#L862'>862</a>
-<a name='L863'></a><a href='#L863'>863</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L863'></a><a href='#L863'>863</a>
+<a name='L864'></a><a href='#L864'>864</a>
+<a name='L865'></a><a href='#L865'>865</a>
+<a name='L866'></a><a href='#L866'>866</a>
+<a name='L867'></a><a href='#L867'>867</a>
+<a name='L868'></a><a href='#L868'>868</a>
+<a name='L869'></a><a href='#L869'>869</a>
+<a name='L870'></a><a href='#L870'>870</a>
+<a name='L871'></a><a href='#L871'>871</a>
+<a name='L872'></a><a href='#L872'>872</a>
+<a name='L873'></a><a href='#L873'>873</a>
+<a name='L874'></a><a href='#L874'>874</a>
+<a name='L875'></a><a href='#L875'>875</a>
+<a name='L876'></a><a href='#L876'>876</a>
+<a name='L877'></a><a href='#L877'>877</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1456,10 +1470,16 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -1469,8 +1489,13 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -1485,6 +1510,9 @@
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -2317,11 +2345,17 @@ const configCheck = async () =&gt; {
   }
 }
 &nbsp;
+let navigationAbortController: AbortController|null = null
+&nbsp;
 const updateNavigationItems = async () =&gt; {
   <span class="missing-if-branch" title="else path not taken" >E</span>if (!pageTemplate.value) {
     return
   }
-  const url = generateAppUrl(`${END_POINT_NAVIGATION}/{pageTemplate}`, { pageTemplate: pageTemplate.value })
+  const requestTemplate = pageTemplate.value
+  navigationAbortController?.abort()
+  const abortController = new AbortController()
+  navigationAbortController = abortController
+  const url = <span class="cstat-no" title="statement not covered" >generateAppUrl(`${END_POINT_NAVIGATION}/{pageTemplate}`, { pageTemplate: pageTemplate.value })</span>
   logger.debug('UPDATE NAV ITEMS URL', { url, pageTemplate: pageTemplate.value })
   try {
     const response: AxiosResponse&lt;{ navigation: NavigationItem[] }&gt; = await axios.post(
@@ -2330,9 +2364,14 @@ const updateNavigationItems = async () =&gt; {
         projectId: currentProjectId.value,
         projectName: route.params.projectName || currentProjectName.value,
       },
+      { signal: abortController.signal },
     )
-    const newNavigationItems = response.data?.navigation
-    if (!newNavigationItems) {
+    <span class="missing-if-branch" title="else path not taken" >E</span>if (abortController.signal.aborted || requestTemplate !== pageTemplate.value) {
+      logger.debug('DISCARDING STALE NAV ITEMS', { requestTemplate, pageTemplate: pageTemplate.value })
+<span class="cstat-no" title="statement not covered" >      return</span>
+    }
+    const newNavigationItems = <span class="cstat-no" title="statement not covered" >response.data?.navigation</span>
+<span class="cstat-no" title="statement not covered" >    if (!newNavigationItems) {</span>
       // TODO: notify user etc.
     } else {
       // naturally legacy templates refere to file-system objects
@@ -2351,6 +2390,9 @@ const updateNavigationItems = async () =&gt; {
 <span class="cstat-no" title="statement not covered" >    logger.debug('NAVIGATION ITEMS TO INSTALL', { newNavigationItems })</span>
 <span class="cstat-no" title="statement not covered" >    navigationItems.value = newNavigationItems</span>
   } catch (error) {
+<span class="cstat-no" title="statement not covered" >    if (axios.isCancel(error) || abortController.signal.aborted) {</span>
+<span class="cstat-no" title="statement not covered" >      return</span>
+    }
 <span class="cstat-no" title="statement not covered" >    logger.error('Unable to update navigation items', url, error)</span>
 <span class="cstat-no" title="statement not covered" >    appError.value = new AppError({ component: COMPONENT_NAME }, t(appName, 'Unable to update navigation items.'), { cause: error })</span>
   }
@@ -2656,7 +2698,7 @@ onMounted(() =&gt; {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-29T00:43:41.621Z
+                at 2026-12-29T00:52:16.328Z
             </div>
         <script src="../prettify.js"></script>
         <script>
