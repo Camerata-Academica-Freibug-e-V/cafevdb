@@ -150,7 +150,7 @@ class MailingListsService
   // some config keys to avoid typos
   const LIST_CONFIG_DISPLAY_NAME = 'display_name';
   const LIST_CONFIG_FQDN_LISTNAME = 'fqdn_listname';
-  const LIST_CONFIG_ACCEPTABLE_ALIASES = 'acceptabl_aliases';
+  const LIST_CONFIG_SUBJECT_PREFIX = 'subject_prefix';
 
   // some list-info keys in order to avoid typos
   const LIST_INFO_DISPLAY_NAME = self::LIST_CONFIG_DISPLAY_NAME;
@@ -450,60 +450,32 @@ class MailingListsService
   /**
    * Rename an existing list.
    *
-   * Unfortunately, changing the fqdn (email address) is not supported or at
-   * least to exposed to the API by mm3. So we do not actually change the
-   * address of the list, but just the display name and add the desired
-   * email-address to the list of acceptable aliases and then: how to add an
-   * email-alias?
+   * The list-id and the list address are kept, as changing them is not
+   * supported by the mm3 REST API and would need mail-server specific
+   * alias handling. Only the display name and the subject prefix are
+   * updated.
    *
-   * @param string $listId The list-id or FQDN. If a list-fqdn, then an
-   * additional query is needed to retrieve the list-id from the server.
+   * @param string $listId The list-id or FQDN.
    *
-   * @param null|string $newFqdn The new name.
-   *
-   * @param null|string $newDisplayName The new display name.
+   * @param string $displayName The new display name.
    *
    * @return bool Execution status.
    */
-  public function renameList(string $listId, ?string $newFqdn = null, ?string $newDisplayName = null)
+  public function renameList(string $listId, string $displayName):bool
   {
-    $listConfig = $this->getListConfig($listId);
-    $acceptableAliases = $listConfig[self::LIST_CONFIG_ACCEPTABLE_ALIASES];
-    $displayName = $listConfig[self::LIST_CONFIG_DISPLAY_NAME];
-    $fqdnListName = $listConfig[self::LIST_CONFIG_FQDN_LISTNAME];
-    if (!empty($newFqdn) && $fqdnListName != $newFqdn) {
-      // - add a new entry to the acceptable aliases entries
-      // - add an email alias
-
-      $acceptableAliases[] = $newFqdn;
-      $this->addEmailAlias(fromAddress: $newFqdn, toAddress: $fqdnListName);
-    }
-    if (!empty($newDisplayName)) {
-      $displayName = $newDisplayName;
+    $listId = $this->ensureListId($listId);
+    if (empty($listId) || empty($displayName)) {
+      return false;
     }
     /* $response = */ $this->restClient->patch(
       $this->restUri . '3.1/lists/' . $listId . '/config', [
         'json' => [
           self::LIST_CONFIG_DISPLAY_NAME => $displayName,
-          self::LIST_CONFIG_ACCEPTABLE_ALIASES => $acceptableAliases,
+          self::LIST_CONFIG_SUBJECT_PREFIX => '[' . $displayName . ']',
         ],
         'auth' => $this->restAuth,
       ]);
     return true;
-  }
-
-  /**
-   * Somehow add an email alias to the mail system ...
-   *
-   * @param string $fromAddress Incoming email address.
-   *
-   * @param string $toAddress Resulting email address.
-   *
-   * @return void
-   */
-  private function addEmailAlias(string $fromAddress, string $toAddress):void
-  {
-    throw new RuntimeException($this->l->t('Adding email alias is not yet supported'));
   }
 
   /**
@@ -557,7 +529,7 @@ class MailingListsService
     ];
     if ($displayName !== null) {
       $config['display_name'] = $displayName;
-      $config['subject_prefix'] = '[' . $displayName . ']';
+      $config[self::LIST_CONFIG_SUBJECT_PREFIX] = '[' . $displayName . ']';
     }
     $this->setListConfig($listId, $config);
 

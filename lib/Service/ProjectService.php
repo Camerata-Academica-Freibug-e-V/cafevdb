@@ -3285,7 +3285,7 @@ Whatever.',
       /** @var MailingListsService $listsService */
       $listsService = $this->di(MailingListsService::class);
       $this->entityManager->registerPreFlushAction(new Common\GenericUndoable(
-        function() use ($oldProject, $newProject) {
+        function() use ($oldProject, $newProject, $listsService, $listId) {
           $displayName = $newProject['name'];
           $tag = $this->getConfigValue('bulkEmailSubjectTag');
           if (!empty($tag)) {
@@ -3293,7 +3293,7 @@ Whatever.',
           }
           $listsService->renameList($listId, displayName: $displayName);
         },
-        function() use ($oldProject, $newProject) {
+        function() use ($oldProject, $newProject, $listsService, $listId) {
           $displayName = $oldProject['name'];
           $tag = $this->getConfigValue('bulkEmailSubjectTag');
           if (!empty($tag)) {
