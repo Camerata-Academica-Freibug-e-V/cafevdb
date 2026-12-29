@@ -39,6 +39,7 @@ use OCA\CAFEVDB\Common\TimeFactory;
 use OCA\CAFEVDB\Controller;
 use OCA\CAFEVDB\Database\Doctrine\DBAL\Types\EnumParticipantFieldDataType;
 use OCA\CAFEVDB\Database\Doctrine\ORM\Entities;
+use OCA\CAFEVDB\Exceptions\EnduserNotificationException;
 use OCA\CAFEVDB\Database\EntityManager;
 use OCA\CAFEVDB\Database\Legacy\PME\PHPMyEdit;
 use OCA\CAFEVDB\PageRenderer\DatabaseTables;
@@ -420,6 +421,8 @@ class SepaBulkTransactionsControllerTest extends TestCase
    */
   #[Attributes\Depends('testRoutesAreDefined')]
   #[Attributes\Depends('testGenerateBulkTransactions')]
+  #[Attributes\Depends('testAmbiguousAccountsIgnoredWithoutOpenPayments')]
+  #[Attributes\Depends('testAmbiguousAccountsRejectedWithOpenPayments')]
   public function testUnapplyMigrations(): void
   {
     $this->unapplyMigrations();
@@ -525,6 +528,94 @@ class SepaBulkTransactionsControllerTest extends TestCase
     );
     $this->assertCalendarRelations($debitNote);
     $this->assertCalendarRelations($bankTransfer);
+  }
+
+  /**
+   * Submit two bank accounts for a new participant.
+   *
+   * @param string $name Distinguishes the generated musicians.
+   *
+   * @return Entities\Musician
+   */
+  private function submitAmbiguousAccounts(string $name): Entities\Musician
+  {
+    $musician = new Entities\Musician()
+      ->setFirstName('Ambiguous')
+      ->setSurName($name)
+      ->setEmail('ambiguous.' . strtolower($name) . '@example.org')
+      ->setCloudAccountDeactivated(true);
+    $this->entityManager->persist($musician);
+    $this->entityManager->flush();
+    $this->entityManager->beginTransaction();
+    try {
+      $this->entityManager->persist(new Entities\ProjectParticipant($musician, $this->project));
+      foreach ([ 1 => 'DE02700100800030876808', 2 => 'DE07123412341234123412' ] as $sequence => $iban) {
+        $this->entityManager->persist(
+          new Entities\SepaBankAccount()
+            ->setMusician($musician)
+            ->setSequence($sequence)
+            ->setIban($iban)
+            ->setBic('PBNKDEFFXXX')
+            ->setBlz('70010080')
+            ->setBankAccountOwner($musician->getPublicName())
+        );
+      }
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+    } catch (Throwable $t) {
+      if ($this->entityManager->isTransactionActive()) {
+        $this->entityManager->rollBack();
+      }
+      throw $t;
+    }
+
+    $this->postData[$this->pme->cgiSysName(PHPMyEdit::MRECS_KEY)] = array_map(
+      fn(int $sequence) => json_encode([
+        'musician_id' => $musician->getId(),
+        'sequence' => $sequence,
+        PMETableViewBase::joinTableMasterFieldName(DatabaseTables::SEPA_DEBIT_MANDATES_TABLE) => null,
+      ]),
+      [ 1, 2 ],
+    );
+
+    return $musician;
+  }
+
+  /** @return void */
+  #[Attributes\Depends('testGenerateBulkTransactions')]
+  public function testAmbiguousAccountsIgnoredWithoutOpenPayments(): void
+  {
+    $this->submitAmbiguousAccounts('Ignored');
+
+    // without receivables there are no open payments
+    $response = $this->controller->serviceSwitch(
+      bulkTransactionId: 0,
+      projectId: self::$projectId,
+      sepaBulkTransactions: [],
+      sepaDueDeadline: '2099-01-15',
+      topic: Controller\EnumSepaBulkTransactionsTopic::CREATE,
+    );
+    $this->assertSame(200, $response->getStatus());
+    $this->assertSame(0, $response->getData()['debitNoteId']);
+    $this->assertSame(0, $response->getData()['bankTransferId']);
+  }
+
+  /** @return void */
+  #[Attributes\Depends('testGenerateBulkTransactions')]
+  public function testAmbiguousAccountsRejectedWithOpenPayments(): void
+  {
+    $this->submitAmbiguousAccounts('Rejected');
+
+    // the receivable has a non-zero default value for participants without data
+    $this->expectException(EnduserNotificationException::class);
+    $this->expectExceptionMessageMatches('/DE02700100800030876808.*DE07123412341234123412/');
+    $this->controller->serviceSwitch(
+      bulkTransactionId: 0,
+      projectId: self::$projectId,
+      sepaBulkTransactions: [ self::$fieldId ],
+      sepaDueDeadline: '2099-01-15',
+      topic: Controller\EnumSepaBulkTransactionsTopic::CREATE,
+    );
   }
 
   /**

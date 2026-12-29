@@ -175,6 +175,8 @@ class SepaBulkTransactionsController extends Controller
     $participantsRepository = $this->getDatabaseRepository(Entities\ProjectParticipant::class);
 
     $bankAccounts = [];
+    $ambiguousAccounts = [];
+    $ambiguousMandates = [];
     $debitMandates = [];
     $participants = [];
     foreach ($bankAccountRecords as $accountRecord) {
@@ -211,14 +213,11 @@ class SepaBulkTransactionsController extends Controller
         );
       }
       if (!empty($bankAccounts[$musicianId])) {
-        throw new Exceptions\EnduserNotificationException(
-          $this->l->t(
-            'More than one bank account submitted for musician %1$s, multiple IBANs %2$s, %3$s.', [
-              $bankAccounts[$musicianId]->getMusician()->getPublicName(),
-              $bankAccounts[$musicianId]->getIban(),
-              $account->getIban(),
-            ]),
-        );
+        // Defer the error until we know that the musician has open
+        // payments, musicians without open payments are skipped later.
+        $ambiguousAccounts[$musicianId] ??= [ $bankAccounts[$musicianId] ];
+        $ambiguousAccounts[$musicianId][] = $account;
+        continue;
       }
       $bankAccounts[$musicianId] = $account;
 
@@ -249,14 +248,10 @@ class SepaBulkTransactionsController extends Controller
           );
         }
         if (!empty($debitMandates[$musicianId])) {
-          throw new Exceptions\EnduserNotificationException(
-            $this->l->t(
-              'More than one debit-mandate submitted for musician %1$s, multiple references %2$s, %3$s.', [
-                $mandate[$musicianId]->getMusician()->getPublicName(),
-                $debitMandates[$musicianId]->getMandateReference(),
-                $mandate->getMandateReference(),
-              ]),
-          );
+          // Defer the error, see above.
+          $ambiguousMandates[$musicianId] ??= [ $debitMandates[$musicianId] ];
+          $ambiguousMandates[$musicianId][] = $mandate;
+          continue;
         }
         if ($mandate->getSepaBankAccount() != $account) {
           throw new Exceptions\EnduserNotificationException(
@@ -414,7 +409,31 @@ class SepaBulkTransactionsController extends Controller
       $compositePayment = $this->bulkTransactionService->generateProjectPayments($participant, $receivables, $dueDateEstimate);
       if ($compositePayment->getAmount()->eq(0)) {
         $this->logDebug('AMOUNT IS 0 ' . $participant->getPublicName());
+        // The unused payment is already linked to its project and
+        // musician, unlink it in order to avoid flushing a stray new entity.
+        $compositePayment->getProject()?->getCompositePayments()->removeElement($compositePayment);
+        $compositePayment->getMusician()?->getPayments()->removeElement($compositePayment);
         continue;
+      }
+      if (!empty($ambiguousAccounts[$musicianId])) {
+        throw new Exceptions\EnduserNotificationException(
+          $this->l->t(
+            'More than one bank account submitted for musician %1$s, multiple IBANs %2$s, %3$s.', [
+              $participant->getPublicName(),
+              $ambiguousAccounts[$musicianId][0]->getIban(),
+              implode(', ', array_map(fn(Entities\SepaBankAccount $account) => $account->getIban(), array_slice($ambiguousAccounts[$musicianId], 1))),
+            ]),
+        );
+      }
+      if (!empty($ambiguousMandates[$musicianId])) {
+        throw new Exceptions\EnduserNotificationException(
+          $this->l->t(
+            'More than one debit-mandate submitted for musician %1$s, multiple references %2$s, %3$s.', [
+              $participant->getPublicName(),
+              $ambiguousMandates[$musicianId][0]->getMandateReference(),
+              implode(', ', array_map(fn(Entities\SepaDebitMandate $mandate) => $mandate->getMandateReference(), array_slice($ambiguousMandates[$musicianId], 1))),
+            ]),
+        );
       }
       $compositePayment->setSepaBankAccount($bankAccounts[$musicianId]);
       if ($compositePayment->getAmount()->gt(0)) {
