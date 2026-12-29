@@ -459,23 +459,26 @@ class MailingListsService
    *
    * @param string $displayName The new display name.
    *
-   * @return bool Execution status.
+   * @param string $subjectPrefix The new subject prefix.
+   *
+   * @return null|array The previous display name and subject prefix, suitable
+   * for restoring them with setListConfig(), or null if nothing was changed.
    */
-  public function renameList(string $listId, string $displayName):bool
+  public function renameList(string $listId, string $displayName, string $subjectPrefix):?array
   {
     $listId = $this->ensureListId($listId);
     if (empty($listId) || empty($displayName)) {
-      return false;
+      return null;
     }
-    /* $response = */ $this->restClient->patch(
-      $this->restUri . '3.1/lists/' . $listId . '/config', [
-        'json' => [
-          self::LIST_CONFIG_DISPLAY_NAME => $displayName,
-          self::LIST_CONFIG_SUBJECT_PREFIX => '[' . $displayName . ']',
-        ],
-        'auth' => $this->restAuth,
-      ]);
-    return true;
+    $oldConfig = $this->getListConfig($listId);
+    $this->setListConfig($listId, [
+      self::LIST_CONFIG_DISPLAY_NAME => $displayName,
+      self::LIST_CONFIG_SUBJECT_PREFIX => $subjectPrefix,
+    ]);
+    return [
+      self::LIST_CONFIG_DISPLAY_NAME => $oldConfig[self::LIST_CONFIG_DISPLAY_NAME] ?? '',
+      self::LIST_CONFIG_SUBJECT_PREFIX => $oldConfig[self::LIST_CONFIG_SUBJECT_PREFIX] ?? '',
+    ];
   }
 
   /**
