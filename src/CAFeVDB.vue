@@ -528,10 +528,16 @@ const configCheck = async () => {
   }
 }
 
+let navigationAbortController: AbortController|null = null
+
 const updateNavigationItems = async () => {
   if (!pageTemplate.value) {
     return
   }
+  const requestTemplate = pageTemplate.value
+  navigationAbortController?.abort()
+  const abortController = new AbortController()
+  navigationAbortController = abortController
   const url = generateAppUrl(`${END_POINT_NAVIGATION}/{pageTemplate}`, { pageTemplate: pageTemplate.value })
   logger.debug('UPDATE NAV ITEMS URL', { url, pageTemplate: pageTemplate.value })
   try {
@@ -541,7 +547,12 @@ const updateNavigationItems = async () => {
         projectId: currentProjectId.value,
         projectName: route.params.projectName || currentProjectName.value,
       },
+      { signal: abortController.signal },
     )
+    if (abortController.signal.aborted || requestTemplate !== pageTemplate.value) {
+      logger.debug('DISCARDING STALE NAV ITEMS', { requestTemplate, pageTemplate: pageTemplate.value })
+      return
+    }
     const newNavigationItems = response.data?.navigation
     if (!newNavigationItems) {
       // TODO: notify user etc.
@@ -562,6 +573,9 @@ const updateNavigationItems = async () => {
     logger.debug('NAVIGATION ITEMS TO INSTALL', { newNavigationItems })
     navigationItems.value = newNavigationItems
   } catch (error) {
+    if (axios.isCancel(error) || abortController.signal.aborted) {
+      return
+    }
     logger.error('Unable to update navigation items', url, error)
     appError.value = new AppError({ component: COMPONENT_NAME }, t(appName, 'Unable to update navigation items.'), { cause: error })
   }
