@@ -150,7 +150,8 @@ class MailingListsService
   // some config keys to avoid typos
   const LIST_CONFIG_DISPLAY_NAME = 'display_name';
   const LIST_CONFIG_FQDN_LISTNAME = 'fqdn_listname';
-  const LIST_CONFIG_ACCEPTABLE_ALIASES = 'acceptabl_aliases';
+  const LIST_CONFIG_SUBJECT_PREFIX = 'subject_prefix';
+  const LIST_CONFIG_ACCEPTABLE_ALIASES = 'acceptable_aliases';
 
   // some list-info keys in order to avoid typos
   const LIST_INFO_DISPLAY_NAME = self::LIST_CONFIG_DISPLAY_NAME;
@@ -468,25 +469,26 @@ class MailingListsService
   public function renameList(string $listId, ?string $newFqdn = null, ?string $newDisplayName = null)
   {
     $listConfig = $this->getListConfig($listId);
-    $acceptableAliases = $listConfig[self::LIST_CONFIG_ACCEPTABLE_ALIASES];
-    $displayName = $listConfig[self::LIST_CONFIG_DISPLAY_NAME];
+    $patch = [];
     $fqdnListName = $listConfig[self::LIST_CONFIG_FQDN_LISTNAME];
     if (!empty($newFqdn) && $fqdnListName != $newFqdn) {
       // - add a new entry to the acceptable aliases entries
       // - add an email alias
-
+      $acceptableAliases = $listConfig[self::LIST_CONFIG_ACCEPTABLE_ALIASES] ?? [];
       $acceptableAliases[] = $newFqdn;
       $this->addEmailAlias(fromAddress: $newFqdn, toAddress: $fqdnListName);
+      $patch[self::LIST_CONFIG_ACCEPTABLE_ALIASES] = $acceptableAliases;
     }
     if (!empty($newDisplayName)) {
-      $displayName = $newDisplayName;
+      $patch[self::LIST_CONFIG_DISPLAY_NAME] = $newDisplayName;
+      $patch[self::LIST_CONFIG_SUBJECT_PREFIX] = '[' . $newDisplayName . ']';
+    }
+    if (empty($patch)) {
+      return true;
     }
     /* $response = */ $this->restClient->patch(
       $this->restUri . '3.1/lists/' . $listId . '/config', [
-        'json' => [
-          self::LIST_CONFIG_DISPLAY_NAME => $displayName,
-          self::LIST_CONFIG_ACCEPTABLE_ALIASES => $acceptableAliases,
-        ],
+        'json' => $patch,
         'auth' => $this->restAuth,
       ]);
     return true;
@@ -557,7 +559,7 @@ class MailingListsService
     ];
     if ($displayName !== null) {
       $config['display_name'] = $displayName;
-      $config['subject_prefix'] = '[' . $displayName . ']';
+      $config[self::LIST_CONFIG_SUBJECT_PREFIX] = '[' . $displayName . ']';
     }
     $this->setListConfig($listId, $config);
 
