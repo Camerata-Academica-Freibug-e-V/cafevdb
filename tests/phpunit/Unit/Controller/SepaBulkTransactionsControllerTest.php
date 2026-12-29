@@ -546,19 +546,28 @@ class SepaBulkTransactionsControllerTest extends TestCase
       ->setCloudAccountDeactivated(true);
     $this->entityManager->persist($musician);
     $this->entityManager->flush();
-    $this->entityManager->persist(new Entities\ProjectParticipant($musician, $this->project));
-    foreach ([ 1 => 'DE02700100800030876808', 2 => 'DE07123412341234123412' ] as $sequence => $iban) {
-      $this->entityManager->persist(
-        new Entities\SepaBankAccount()
-          ->setMusician($musician)
-          ->setSequence($sequence)
-          ->setIban($iban)
-          ->setBic('PBNKDEFFXXX')
-          ->setBlz('70010080')
-          ->setBankAccountOwner($musician->getPublicName())
-      );
+    $this->entityManager->beginTransaction();
+    try {
+      $this->entityManager->persist(new Entities\ProjectParticipant($musician, $this->project));
+      foreach ([ 1 => 'DE02700100800030876808', 2 => 'DE07123412341234123412' ] as $sequence => $iban) {
+        $this->entityManager->persist(
+          new Entities\SepaBankAccount()
+            ->setMusician($musician)
+            ->setSequence($sequence)
+            ->setIban($iban)
+            ->setBic('PBNKDEFFXXX')
+            ->setBlz('70010080')
+            ->setBankAccountOwner($musician->getPublicName())
+        );
+      }
+      $this->entityManager->flush();
+      $this->entityManager->commit();
+    } catch (Throwable $t) {
+      if ($this->entityManager->isTransactionActive()) {
+        $this->entityManager->rollBack();
+      }
+      throw $t;
     }
-    $this->entityManager->flush();
 
     $this->postData[$this->pme->cgiSysName(PHPMyEdit::MRECS_KEY)] = array_map(
       fn(int $sequence) => json_encode([
