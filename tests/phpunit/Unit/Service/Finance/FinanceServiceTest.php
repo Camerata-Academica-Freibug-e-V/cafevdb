@@ -188,6 +188,25 @@ class FinanceServiceTest extends TestCase
   }
 
   /** @return void */
+  public function testTargetDeadlineHonorsConfiguredHolidayRegion(): void
+  {
+    // Epiphany is a public holiday in Baden-Württemberg, but no TARGET2 holiday.
+    $start = new DateTimeImmutable('2027-01-04 12:00:00');
+    $bankHolidays = ConfigConstants::BANK_ACCOUNT_BANK_HOLIDAYS;
+    try {
+      $this->configService->setConfigValue($bankHolidays, '');
+      $deadline = $this->financeService->targetDeadline(2, null, $start);
+      $this->assertSame('2027-01-06', $deadline->format('Y-m-d'));
+
+      $this->configService->setConfigValue($bankHolidays, 'DE-BW');
+      $deadline = $this->financeService->targetDeadline(2, null, $start);
+      $this->assertSame('2027-01-07', $deadline->format('Y-m-d'));
+    } finally {
+      $this->configService->setConfigValue($bankHolidays, '');
+    }
+  }
+
+  /** @return void */
   public function testGenerateSepaMandateReference(): void
   {
     $sepaDebitMandate = new Entities\SepaDebitMandate()
