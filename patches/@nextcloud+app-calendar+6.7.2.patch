@@ -779,7 +779,7 @@ index b3a3dcf..d002b45 100644
  const props = defineProps<{
  	start: number
 diff --git a/node_modules/@nextcloud/app-calendar/src/components/CalendarGrid.vue b/node_modules/@nextcloud/app-calendar/src/components/CalendarGrid.vue
-index 4ed4d60..efede20 100644
+index 63e6132..3d0b124 100644
 --- a/node_modules/@nextcloud/app-calendar/src/components/CalendarGrid.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/components/CalendarGrid.vue
 @@ -47,41 +47,41 @@ import debounce from 'debounce'
@@ -1018,7 +1018,7 @@ index 8ced7d7..7e0aefe 100644
  interface DurationOption {
  	value: number | 'custom'
 diff --git a/node_modules/@nextcloud/app-calendar/src/components/Editor/FreeBusy/FreeBusy.vue b/node_modules/@nextcloud/app-calendar/src/components/Editor/FreeBusy/FreeBusy.vue
-index 0fb609e..e78eeb5 100644
+index 277c597..b09d3a4 100644
 --- a/node_modules/@nextcloud/app-calendar/src/components/Editor/FreeBusy/FreeBusy.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/components/Editor/FreeBusy/FreeBusy.vue
 @@ -277,23 +277,23 @@ import ChevronLeftIcon from 'vue-material-design-icons/ChevronLeft.vue'
@@ -1108,7 +1108,7 @@ index 30c3a5d..b873722 100644
  export default {
  	name: 'InvitationResponseButtons',
 diff --git a/node_modules/@nextcloud/app-calendar/src/components/Editor/Invitees/InviteesList.vue b/node_modules/@nextcloud/app-calendar/src/components/Editor/Invitees/InviteesList.vue
-index 2bfb38b..4958703 100644
+index ee85be6..c2083ab 100644
 --- a/node_modules/@nextcloud/app-calendar/src/components/Editor/Invitees/InviteesList.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/components/Editor/Invitees/InviteesList.vue
 @@ -102,17 +102,17 @@ import { mapState, mapStores } from 'pinia'
@@ -2227,7 +2227,7 @@ index 2a894c5..366c960 100644
  /**
   * Creates a complete alarm object based on given props
 diff --git a/node_modules/@nextcloud/app-calendar/src/models/calendar.js b/node_modules/@nextcloud/app-calendar/src/models/calendar.js
-index c281e95..c3ae685 100644
+index 67b3197..7cb035f 100644
 --- a/node_modules/@nextcloud/app-calendar/src/models/calendar.js
 +++ b/node_modules/@nextcloud/app-calendar/src/models/calendar.js
 @@ -1,10 +1,10 @@
@@ -2405,18 +2405,19 @@ index 7ecabcc..280ad3a 100644
  __webpack_nonce__ = getCSPNonce()!
  
 diff --git a/node_modules/@nextcloud/app-calendar/src/reference.js b/node_modules/@nextcloud/app-calendar/src/reference.js
-index 1fb7d7e..14f0662 100644
+index 0602de6..2f61d6f 100644
 --- a/node_modules/@nextcloud/app-calendar/src/reference.js
 +++ b/node_modules/@nextcloud/app-calendar/src/reference.js
-@@ -7,14 +7,14 @@ import { linkTo } from '@nextcloud/router'
+@@ -7,7 +7,7 @@ import { linkTo } from '@nextcloud/router'
   */
- import { NcCustomPickerRenderResult, registerWidget } from '@nextcloud/vue/functions/registerReference'
+ import { registerWidget } from '@nextcloud/vue/functions/registerReference'
  
 -import '@/styles/calendar.scss'
 +import '../src/styles/calendar.scss'
  
  __webpack_nonce__ = btoa(getRequestToken())
  __webpack_public_path__ = linkTo('calendar', 'js/') // eslint-disable-line
+@@ -33,7 +33,7 @@ function unmountWidget(el) {
  
  registerWidget('calendar_widget', async (el, { richObject }) => {
  	const { createApp } = await import('vue')
@@ -2770,7 +2771,7 @@ index 271e7fe..1ba807a 100644
  export default defineStore('appointmentConfigs', {
  	state: () => {
 diff --git a/node_modules/@nextcloud/app-calendar/src/store/calendarObjectInstance.js b/node_modules/@nextcloud/app-calendar/src/store/calendarObjectInstance.js
-index 585dc4d..7225b61 100644
+index 840f340..cee1a42 100644
 --- a/node_modules/@nextcloud/app-calendar/src/store/calendarObjectInstance.js
 +++ b/node_modules/@nextcloud/app-calendar/src/store/calendarObjectInstance.js
 @@ -9,18 +9,18 @@ import { translate as t } from '@nextcloud/l10n'
@@ -3305,7 +3306,7 @@ index 4e27f6b..d3f9382 100644
  import { generateUrl } from '@nextcloud/router'
  import {
 diff --git a/node_modules/@nextcloud/app-calendar/src/views/Calendar.vue b/node_modules/@nextcloud/app-calendar/src/views/Calendar.vue
-index 87c336b..a568bfc 100644
+index ec70444..cbdc0eb 100644
 --- a/node_modules/@nextcloud/app-calendar/src/views/Calendar.vue
 +++ b/node_modules/@nextcloud/app-calendar/src/views/Calendar.vue
 @@ -108,48 +108,48 @@ import {
