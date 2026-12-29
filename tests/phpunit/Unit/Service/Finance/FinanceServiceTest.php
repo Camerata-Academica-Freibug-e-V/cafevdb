@@ -45,6 +45,7 @@ use OCA\CAFEVDB\Service\Finance\SepaTransliterator;
 use OCA\CAFEVDB\Service\OrganizationalRolesService;
 use OCA\CAFEVDB\Service\VCalendarService;
 use OCA\CAFEVDB\Settings\ConfigConstants;
+use OCA\CAFEVDB\Wrapped\Carbon\CarbonImmutable;
 use OCA\CAFEVDB\Tests\MockProvider;
 use OCA\CAFEVDB\Tests\Unit\Database\Doctrine\EnableDeprecationsTrait;
 use OCA\CAFEVDB\Tests\Unit\Service\SetupEventsServiceTrait;
@@ -193,6 +194,7 @@ class FinanceServiceTest extends TestCase
     // Epiphany is a public holiday in Baden-Württemberg, but no TARGET2 holiday.
     $start = new DateTimeImmutable('2027-01-04 12:00:00');
     $bankHolidays = ConfigConstants::BANK_ACCOUNT_BANK_HOLIDAYS;
+    $previousRegion = CarbonImmutable::hasMacro('getHolidaysRegion') ? CarbonImmutable::getHolidaysRegion() : null;
     try {
       $this->configService->setConfigValue($bankHolidays, '');
       $deadline = $this->financeService->targetDeadline(2, null, $start);
@@ -203,6 +205,9 @@ class FinanceServiceTest extends TestCase
       $this->assertSame('2027-01-07', $deadline->format('Y-m-d'));
     } finally {
       $this->configService->setConfigValue($bankHolidays, '');
+      if (!empty($previousRegion)) {
+        CarbonImmutable::setHolidaysRegion($previousRegion);
+      }
     }
   }
 
