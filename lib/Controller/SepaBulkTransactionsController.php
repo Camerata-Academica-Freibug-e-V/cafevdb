@@ -409,6 +409,10 @@ class SepaBulkTransactionsController extends Controller
       $compositePayment = $this->bulkTransactionService->generateProjectPayments($participant, $receivables, $dueDateEstimate);
       if ($compositePayment->getAmount()->eq(0)) {
         $this->logDebug('AMOUNT IS 0 ' . $participant->getPublicName());
+        // The unused payment is already linked to its project and
+        // musician, unlink it in order to avoid flushing a stray new entity.
+        $compositePayment->getProject()?->getCompositePayments()->removeElement($compositePayment);
+        $compositePayment->getMusician()?->getPayments()->removeElement($compositePayment);
         continue;
       }
       if (!empty($ambiguousAccounts[$musicianId])) {
