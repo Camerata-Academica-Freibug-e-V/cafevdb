@@ -288,7 +288,8 @@ function init(parameters: Partial<Options>) {
   };
 
   if ($container.length > 0) {
-    $(fileUploadHandler);
+    // initialize synchronously, callers may use the plugin immediately
+    fileUploadHandler();
   }
 
   $container.find('div.uploadprogresswrapper input.stop').on('click', function() {
